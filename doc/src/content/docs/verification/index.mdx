@@ -1,0 +1,24 @@
+---
+title: "Verification"
+description: "Ideal arithmetic only. Both hardware releases are blocked."
+sidebar_position: 1
+---
+
+Run `python3 verification/check.py` from the repository root. Seven frozen internal sums pass. The 135 combinations use five gains and three values each for input, manual offset and CV. Four positive and four negative overloads include ±15 V ideal sums. Never require that swing at a loaded jack.
+
+## Release evidence
+
+| Check | 1U | 3U |
+| --- | --- | --- |
+| Ideal grid | Pass | Pass |
+| Original minimum-width orientation | Fail | Fail |
+| Panel tolerance | Unknown | Unknown |
+| Mated depth | Unknown | Unknown |
+| Schematic ERC | Unverified | Unverified |
+| Board DRC | Unverified | Unverified |
+| Pin mapping | Unverified | Unverified |
+| Loaded transfer | Unverified | Unverified |
+| Overload recovery | Unverified | Unverified |
+| Physical qualification | Hold | Hold |
+
+The [hardware gate](https://github.com/Takazudo/tzdm-ao/tree/main/verification) stays blocked. Manual inventory validation covers no boards.

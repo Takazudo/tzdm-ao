@@ -1,0 +1,26 @@
+{
+  "name": "tzdm-ao",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.5.2",
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "scripts": {
+    "dev": "pnpm --dir doc dev",
+    "build": "zudo-circuit-doc models && zudo-circuit-doc generate && pnpm --dir doc build",
+    "check": "zudo-circuit-doc check && pnpm --dir doc check",
+    "circuit:check": "zudo-circuit-doc validate",
+    "circuit:generate": "zudo-circuit-doc generate",
+    "circuit:doctor": "zudo-circuit-doc doctor",
+    "check:site": "zudo-circuit-doc check-built && zudo-circuit-doc scan && pnpm --dir doc check:links -- --strict-anchors --strict-broken",
+    "previews:generate": "zudo-circuit-doc footprints generate"
+  },
+  "devDependencies": {
+    "@takazudo/zudo-circuit-doc": "0.5.0",
+    "cf": "1.1.0",
+    "playwright": "1.58.2",
+    "wrangler": "4.173.1"
+  }
+}
