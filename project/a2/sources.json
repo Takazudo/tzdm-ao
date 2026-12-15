@@ -1,0 +1,54 @@
+{
+  "adg": {
+    "url": "https://www.analog.com/media/en/technical-documentation/data-sheets/ADG5412F_5413F.pdf",
+    "sha256": "ea3d12f983fc79a728d302675a0428a6d244e95828154bc4c970d34e23195a96"
+  },
+  "tmux7412f": {
+    "url": "https://www.ti.com/lit/ds/symlink/tmux7412f.pdf",
+    "sha256": "7396d8a34f80b178a8b5c72272b5bb0eb7da7ad3182e7d3cd80d294fc32f26e5"
+  },
+  "opa4197": {
+    "url": "https://www.ti.com/lit/ds/symlink/opa4197.pdf",
+    "sha256": "27653a7d5e965cbb2d23f7998919ebd774efd5cd3e126b8f0881469ae91166fd"
+  },
+  "opa4196": {
+    "url": "https://www.ti.com/lit/ds/symlink/opa4196.pdf",
+    "sha256": "c68223d51715ef65baa6a8f549278f2f451365ccc3b95864c0d815c8797d5fde"
+  },
+  "ref50": {
+    "url": "https://www.ti.com/lit/ds/symlink/ref50.pdf",
+    "sha256": "33b13191ad54693f9a4f52e226b354757ad092d2cec6b2c31dba2fecb710d0c6"
+  },
+  "lm393": {
+    "url": "https://www.ti.com/lit/ds/symlink/lm393.pdf",
+    "sha256": "2efbb8b0b19e558c85ccae12984a631d20386e3ffac3905fbf400de86c872066"
+  },
+  "pt6": {
+    "url": "https://www.pk-components.de/fileadmin/Datenblaetter/PIHER/11-PT6v03.pdf",
+    "sha256": "b248907a4ba8b4fbb30cc6e1bd5905004f093af3fa5390c2121213f098b0a2e4"
+  },
+  "pj": {
+    "url": "https://uploadcdn.oneyac.com/attachments/files/brand_pdf/xkbconnectivity/PJ-320A.pdf",
+    "sha256": "337dd3cf756ef9a494c45bac6ff8d9787568fb59363a770f41ac907289a0f7d7"
+  },
+  "jst": {
+    "url": "https://www.jst-mfg.com/product/pdf/eng/ePH.pdf",
+    "sha256": "447624f4f2f7d37c58c1eaa7ee314ad757fe7aff48f6186491ef6f69fbc00b96"
+  },
+  "jack": {
+    "url": "https://www.thonk.co.uk/wp-content/uploads/2018/07/Thonkiconn_Jack_Datasheet-new.jpg",
+    "sha256": "fae736d9826acd87360abe74ec0cffc51388e491647030139d2479617b482413"
+  },
+  "ptv": {
+    "url": "https://github.com/Takazudo/zudo-osc-hole-field/blob/d999b9294e7f78d4cff384ba3511597bba7894d7/design/mechanical/sources/bourns-ptv09.pdf",
+    "sha256": "411cdb6a62e61f9c5bc2df76ed64ee21d7bcfbee035c1ba36beff08c43f28558"
+  },
+  "rails": {
+    "url": "https://intellijel.com/wp-content/uploads/2016/02/1U-vs.-3U-01.png",
+    "sha256": "c0cb7ca3b64db13891f10b9753325b53adde50c5c893aaee72579d4107ea9a82"
+  },
+  "holes": {
+    "url": "https://intellijel.com/wp-content/uploads/2016/02/1U-HOLES-01-01.png",
+    "sha256": "752e0837048234b56a3d3bea55c9dbd064c7991201646eb864b9c90e22c3a9e1"
+  }
+}
