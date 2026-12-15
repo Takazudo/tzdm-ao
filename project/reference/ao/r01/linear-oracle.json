@@ -1,0 +1,63 @@
+{
+  "source": "design/reports/spice/offset.json",
+  "sha": "d999b9294e7f78d4cff384ba3511597bba7894d7",
+  "boundary": "Ideal OUT_INTERNAL before isolation only. Values are mathematical sums. ±15 V are overload stimuli for the real circuit.",
+  "runs": [
+    [
+      -1,
+      1,
+      0,
+      0,
+      -1
+    ],
+    [
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      1,
+      0,
+      0,
+      1
+    ],
+    [
+      -1,
+      -5,
+      -5,
+      -5,
+      -5
+    ],
+    [
+      1,
+      5,
+      5,
+      5,
+      15
+    ],
+    [
+      1,
+      1,
+      2,
+      -3,
+      0
+    ],
+    [
+      -0.5,
+      4,
+      1,
+      -2,
+      -3
+    ]
+  ],
+  "columns": [
+    "gain",
+    "in_V",
+    "manual_V",
+    "offset_cv_V",
+    "ideal_sum_V"
+  ]
+}

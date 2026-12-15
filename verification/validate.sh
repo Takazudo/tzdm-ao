@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+set -euo pipefail
+python3 verification/check.py
+pnpm circuit:doctor
+pnpm circuit:check
+pnpm circuit:generate
+pnpm check
+# Exercise source exclusion without overwriting any existing agent files.
+probe=$(mktemp -d .claude/skills/private-probe.XXXXXXXX)
+trap 'unlink "$probe/SKILL.md"; rmdir "$probe"' EXIT
+printf '%s\n' '---' 'name: private-probe' 'description: AO_PRIVATE_CANARY' '---' 'AO_PRIVATE_CANARY' > "$probe/SKILL.md"
+pnpm build
+pnpm check:site
+python3 verification/publication.py
+test -z "$(git status --porcelain -- circuit/generated doc/src/content/docs/components)"
+pnpm exec cf deploy ./doc/dist --dry-run --no-provision
+diff -qr doc/dist .cloudflare/output/v1/workers/default/assets

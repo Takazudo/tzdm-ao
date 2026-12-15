@@ -1,0 +1,88 @@
+{
+  "schema": 1,
+  "readOnly": true,
+  "repository": "https://github.com/Takazudo/zudo-osc-hole-field",
+  "commit": "d999b9294e7f78d4cff384ba3511597bba7894d7",
+  "files": [
+    {
+      "path": "project/osc-hole-field/block-contracts.json",
+      "sha256": "ebcad1c68b5a93a08b5b62f43f80360fa1205ef07b7bab6b678681651cf8c6b1",
+      "gitBlob": "50576f1a48d1b569190e7b44ecd965dfb082cca6"
+    },
+    {
+      "path": "doc/src/content/docs/architecture/osc-block-ao.mdx",
+      "sha256": "aae398244c72570571ccc0ef9c7e6148bc20b05db702e13e6f9c753dd192b927",
+      "gitBlob": "b558e2f2337e3b8215dd3b603935004d03138a2b"
+    },
+    {
+      "path": "design/spec/modules/offset.py",
+      "sha256": "f25f3430ae1263dad830d255b653707afc8b2d502e1e7070cf3a977e51d1b642",
+      "gitBlob": "27afb5d1df7ec3e4f96af300594f1bd061f6a27c"
+    },
+    {
+      "path": "design/spec/modules/io_partition.py",
+      "sha256": "930acc3bf74937358668edfc05f0a4ffe590c5e242d1c1ea2f7bd28fdb12d395",
+      "gitBlob": "b4a49a3bdd6bdbfbc3c633129b7f83330e760eab"
+    },
+    {
+      "path": "design/spec/cells/_builder.py",
+      "sha256": "38974710ca3b0fd23d4608cea04251cf5110d91141e6a1e89385f46211ad2a56",
+      "gitBlob": "f0a463b0ec17a7c431c98ff52e16c961176a19b1"
+    },
+    {
+      "path": "design/spec/instrument.py",
+      "sha256": "48f89873b023d929f621b6b3d8c12fa0c0afd2fcc17c9d4ee226dd59eef38c35",
+      "gitBlob": "8fea794b8215dc0b4c286e7c08eb50c15a67563f"
+    },
+    {
+      "path": "design/reports/current/offset.json",
+      "sha256": "72ddeb0690244426ba93811afe3579008ddf87eb0f4a8b643292bb41ef10885d",
+      "gitBlob": "6a630a9b03e2155f11e48afb9291109c48ed6ad9"
+    },
+    {
+      "path": "design/reports/spice/offset.json",
+      "sha256": "2d0ac631c9687d27bf5778aa3d8b1f71fac2c25db848452c97d0a32b4108235a",
+      "gitBlob": "87a1b3a8245e0717d28c022ba239a55d325e941c"
+    },
+    {
+      "path": "schematic/sheets/offset.kicad_sch",
+      "sha256": "b48125fe295dc220443194865cdc5254c247641bf474d44fef51571966a051b0",
+      "gitBlob": "b4e12e2093bbed91fb3c6ff20535285ab5ee72d7"
+    },
+    {
+      "path": "schematic/sheets/offset_tssop.kicad_sch",
+      "sha256": "880c51eec56566df6572dffc011ba6c443829341f883b730b27a540269f5db80",
+      "gitBlob": "6ee0acfa49e32c2fc4ed0412b671dcc8ff30e0ef"
+    },
+    {
+      "path": "design/mechanical/facts/pot.json",
+      "sha256": "927b517d782a5831a4e3e573eed8df8ada015944f92b92a71494a71425db9aa5",
+      "gitBlob": "be6b22eaf13df6e91d52b78a6d41e15a4a58f7b0"
+    },
+    {
+      "path": "design/mechanical/facts/jack.json",
+      "sha256": "d858de77f8333182e806b02d693200802de40b6892bd21e5b069844c9e115bf2",
+      "gitBlob": "621e5fb65a60cd939f651665f92ac99fa67add6c"
+    },
+    {
+      "path": "footprints/kicad/zudo-osc-hole-field.pretty/PTV09A-4020F.kicad_mod",
+      "sha256": "c0dafcafeba8f3570b1c395c12e844ab8d237bb54edfd65130cf98f25939c557",
+      "gitBlob": "52826dff8f4ceb27edccdde4c9c6b4acbaf2f9b7"
+    },
+    {
+      "path": "footprints/kicad/zudo-osc-hole-field.pretty/Jack_3.5mm_QingPu_WQP518MA.kicad_mod",
+      "sha256": "51a6cc131190b3b1f7f9aa925d4ce08e05a796f62dc8c00d3a89086354b80a20",
+      "gitBlob": "42a4b5e5797bc5f16df4b14a5c293c61a53cbb11"
+    }
+  ],
+  "restart": "https://github.com/Takazudo/zudo-osc-hole-field/blob/f0d2a768dd39ee04a81b7d758b6b84bf25c6390f/doc/src/content/docs/project/restart.mdx",
+  "comparison": [
+    "https://github.com/Takazudo/zudo-led-block/blob/6f989cf03c6bc634b13d82b2be4fa63b25078e94/doc/src/content/docs/project/a7.mdx",
+    "https://github.com/Takazudo/zudo-bus/blob/1a2f5bec916b09914d71c53187d65b8e57bf6ac1/doc/src/content/docs/overview/index.mdx"
+  ],
+  "mechanical": [
+    "https://doepfer.de/a100_man/a100m_e.htm",
+    "https://intellijel.com/support/1u-technical-specifications/",
+    "https://jlcpcb.com/capabilities/pcb-assembly-capabilities"
+  ]
+}
