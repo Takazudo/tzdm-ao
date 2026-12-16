@@ -1,0 +1,256 @@
+{
+  "osc_commit": "d999b9294e7f78d4cff384ba3511597bba7894d7",
+  "kicad": "10.0.9",
+  "symbols": [
+    {
+      "symbol": "WQP518MA",
+      "from": "osc:WQP518MA",
+      "source_file_sha256": "0b51ff7f153d11413e8ff073426f4adfc92c5c9c3bc1356f6f97d0f0f0f34197"
+    },
+    {
+      "symbol": "APHHS1005QWF-D",
+      "from": "osc:Kingbright_White_0402",
+      "source_file_sha256": "0b51ff7f153d11413e8ff073426f4adfc92c5c9c3bc1356f6f97d0f0f0f34197"
+    },
+    {
+      "symbol": "APG1005SEC-E-T",
+      "from": "osc:Kingbright_Red_0402",
+      "source_file_sha256": "0b51ff7f153d11413e8ff073426f4adfc92c5c9c3bc1356f6f97d0f0f0f34197"
+    },
+    {
+      "symbol": "TMUX7412FRRPR",
+      "from": "osc:TMUX7412FRRPR",
+      "source_file_sha256": "0b51ff7f153d11413e8ff073426f4adfc92c5c9c3bc1356f6f97d0f0f0f34197"
+    },
+    {
+      "symbol": "PTV09A-4020F-B103",
+      "from": "osc:PTV09A-4020F-B103",
+      "source_file_sha256": "0b51ff7f153d11413e8ff073426f4adfc92c5c9c3bc1356f6f97d0f0f0f34197"
+    },
+    {
+      "symbol": "BAS16GW-QX",
+      "from": "osc:BAS16GW_QX",
+      "source_file_sha256": "0b51ff7f153d11413e8ff073426f4adfc92c5c9c3bc1356f6f97d0f0f0f34197"
+    },
+    {
+      "symbol": "BAT54S-215",
+      "from": "osc:BAT54S_215",
+      "source_file_sha256": "0b51ff7f153d11413e8ff073426f4adfc92c5c9c3bc1356f6f97d0f0f0f34197"
+    },
+    {
+      "symbol": "OPA4197IPWR",
+      "from": "osc:OPA4197IPWR",
+      "source_file_sha256": "0b51ff7f153d11413e8ff073426f4adfc92c5c9c3bc1356f6f97d0f0f0f34197"
+    },
+    {
+      "symbol": "REF5050AIDGKR",
+      "from": "osc:REF5050AIDR",
+      "source_file_sha256": "0b51ff7f153d11413e8ff073426f4adfc92c5c9c3bc1356f6f97d0f0f0f34197"
+    },
+    {
+      "symbol": "LM393BIPWR",
+      "from": "osc:LM393BIDR",
+      "source_file_sha256": "0b51ff7f153d11413e8ff073426f4adfc92c5c9c3bc1356f6f97d0f0f0f34197"
+    },
+    {
+      "symbol": "R",
+      "from": "stock:Device:R",
+      "source_file_sha256": "d8cd2847723eef0397104b8647872c80147795358312230604a502750f87023d"
+    },
+    {
+      "symbol": "C",
+      "from": "stock:Device:C",
+      "source_file_sha256": "d8cd2847723eef0397104b8647872c80147795358312230604a502750f87023d"
+    },
+    {
+      "symbol": "D_Schottky",
+      "from": "stock:Device:D_Schottky",
+      "source_file_sha256": "d8cd2847723eef0397104b8647872c80147795358312230604a502750f87023d"
+    },
+    {
+      "symbol": "Conn_01x03",
+      "from": "stock:Connector_Generic:Conn_01x03",
+      "source_file_sha256": "b40057d620867e58e8c3d1be9ab822bba6955e76ccfc566fd0945eedcf527fd3"
+    },
+    {
+      "symbol": "TestPoint",
+      "from": "stock:Connector:TestPoint",
+      "source_file_sha256": "50b42bf755009d3d459c310182dca1c37e1ff1a01fa6ae23846b416fafffc914"
+    },
+    {
+      "symbol": "PWR_FLAG",
+      "from": "stock:power:PWR_FLAG",
+      "source_file_sha256": "dfd086b4029e347d7a0041744b684ba8dda351ba8d8f7838cc0cbaeb06c87b54"
+    }
+  ],
+  "footprints": [
+    {
+      "footprint": "TI_RRP0016A",
+      "from": "osc:TI_RRP0016A",
+      "source_sha256": "e12d5c3599e7c6e7bd4426cae9f62ea22c5f786b4069eb11c2cf833c06bfbdc7",
+      "models": [
+        "${KIPRJMOD}/../../shared/lib/tzdm-ao.3dshapes/IC_TI_RRP0016A.wrl"
+      ]
+    },
+    {
+      "footprint": "PTV09A-4020F",
+      "from": "osc:PTV09A-4020F",
+      "source_sha256": "c0dafcafeba8f3570b1c395c12e844ab8d237bb54edfd65130cf98f25939c557",
+      "models": [
+        "${KIPRJMOD}/../../shared/lib/tzdm-ao.3dshapes/PTV09A-4020F.wrl"
+      ]
+    },
+    {
+      "footprint": "Jack_3.5mm_QingPu_WQP518MA",
+      "from": "osc:Jack_3.5mm_QingPu_WQP518MA",
+      "source_sha256": "51a6cc131190b3b1f7f9aa925d4ce08e05a796f62dc8c00d3a89086354b80a20",
+      "models": [
+        "${KIPRJMOD}/../../shared/lib/tzdm-ao.3dshapes/Jack_3.5mm_QingPu_WQP518MA.wrl"
+      ]
+    },
+    {
+      "footprint": "LED0402-Kingbright-White",
+      "from": "osc:LED0402-Kingbright-White",
+      "source_sha256": "5fd510e04081eabe44d47fd8094a64ceec03e65a0b3b772237ce1d92be71b4c2",
+      "models": [
+        "${KIPRJMOD}/../../shared/lib/tzdm-ao.3dshapes/LED0402-Kingbright-White.wrl"
+      ]
+    },
+    {
+      "footprint": "LED0402-Kingbright-Red",
+      "from": "osc:LED0402-Kingbright-Red",
+      "source_sha256": "4a16e45298e7f349499aaf1157d1ee422e4775819e21859d34767c241a1eb51b",
+      "models": [
+        "${KIPRJMOD}/../../shared/lib/tzdm-ao.3dshapes/LED0402-Kingbright-Red.wrl"
+      ]
+    },
+    {
+      "footprint": "TSSOP-14_4.4x5mm_P0.65mm",
+      "from": "osc:TSSOP-14_4.4x5mm_P0.65mm",
+      "source_sha256": "de16d50ed6610086f0827082055257c9648031d8db6e7a7da797838f2c422ec6",
+      "models": [
+        "${KIPRJMOD}/../../shared/lib/tzdm-ao.3dshapes/IC_TSSOP-14_4.4x5.0.wrl"
+      ]
+    },
+    {
+      "footprint": "SOD-123",
+      "from": "osc:SOD-123",
+      "source_sha256": "163732fa59fe99507f882db80a34ee17a997baec1df55939509fa78c709408d6",
+      "models": [
+        "${KIPRJMOD}/../../shared/lib/tzdm-ao.3dshapes/D_SOD-123.wrl"
+      ]
+    },
+    {
+      "footprint": "SOT-23",
+      "from": "osc:SOT-23",
+      "source_sha256": "d506ab85b553354a097c310d00106e1a8e7f5cc90c8d7643d956ae1a557c03ec",
+      "models": [
+        "${KIPRJMOD}/../../shared/lib/tzdm-ao.3dshapes/IC_SOT-23.wrl"
+      ]
+    },
+    {
+      "footprint": "R_0603_1608Metric",
+      "from": "stock:Resistor_SMD.pretty/R_0603_1608Metric",
+      "source_sha256": "7190ac4a00125b807e54129ef0d87d87f2a658eeb74d025a7028203419b09f23",
+      "models": [
+        "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+      ]
+    },
+    {
+      "footprint": "C_0603_1608Metric",
+      "from": "stock:Capacitor_SMD.pretty/C_0603_1608Metric",
+      "source_sha256": "fe0dbfefbb181a0466f93a8de52d84ba7b00fcd9acdbb69575f4128a0af4e405",
+      "models": [
+        "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
+      ]
+    },
+    {
+      "footprint": "TSSOP-8_4.4x3mm_P0.65mm",
+      "from": "stock:Package_SO.pretty/TSSOP-8_4.4x3mm_P0.65mm",
+      "source_sha256": "b3b1082ff89af06488785595322b89f9c3b28cf847da06658f13abd5d7888f4b",
+      "models": [
+        "${KICAD10_3DMODEL_DIR}/Package_SO.3dshapes/TSSOP-8_4.4x3mm_P0.65mm.step"
+      ]
+    },
+    {
+      "footprint": "MSOP-8_3x3mm_P0.65mm",
+      "from": "stock:Package_SO.pretty/MSOP-8_3x3mm_P0.65mm",
+      "source_sha256": "c85207be7edf4b5e1a128249fb05f91b67d622f536fc832d7a9f2a7f1e9a1223",
+      "models": [
+        "${KICAD10_3DMODEL_DIR}/Package_SO.3dshapes/MSOP-8_3x3mm_P0.65mm.step"
+      ]
+    },
+    {
+      "footprint": "D_SMA",
+      "from": "stock:Diode_SMD.pretty/D_SMA",
+      "source_sha256": "f7cba3b52ed8b34dce89170722de58324eac04e9e61a095e0eab37b9ca93cb7f",
+      "models": [
+        "${KICAD10_3DMODEL_DIR}/Diode_SMD.3dshapes/D_SMA.step"
+      ]
+    },
+    {
+      "footprint": "JST_PH_B3B-PH-K_1x03_P2.00mm_Vertical",
+      "from": "stock:Connector_JST.pretty/JST_PH_B3B-PH-K_1x03_P2.00mm_Vertical",
+      "source_sha256": "dd50eb4b509c1f7584aff9b58968d46cfac74ce253d4d5cf31c0565c3bf53f4c",
+      "models": [
+        "${KICAD10_3DMODEL_DIR}/Connector_JST.3dshapes/JST_PH_B3B-PH-K_1x03_P2.00mm_Vertical.step"
+      ]
+    },
+    {
+      "footprint": "R_1210_3225Metric",
+      "from": "stock:Resistor_SMD.pretty/R_1210_3225Metric",
+      "source_sha256": "8816a8edfa0e619a86c5a65a59048b0fa2c3472d0df5a62244290224abacf7ff",
+      "models": [
+        "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_1210_3225Metric.step"
+      ]
+    },
+    {
+      "footprint": "C_1206_3216Metric",
+      "from": "stock:Capacitor_SMD.pretty/C_1206_3216Metric",
+      "source_sha256": "b2e4a08e3aaf40bc587090190c0e3969e962d7ae962c172cce0581ae8327651c",
+      "models": [
+        "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_1206_3216Metric.step"
+      ]
+    },
+    {
+      "footprint": "TestPoint_Pad_D1.5mm",
+      "from": "stock:TestPoint.pretty/TestPoint_Pad_D1.5mm",
+      "source_sha256": "d7ae230b69d8c3dad5082515a51aac9e4840360c8f4324a00673353676d43042",
+      "models": []
+    }
+  ],
+  "models": [
+    {
+      "model": "D_SOD-123.wrl",
+      "sha256": "4838583ceb56c1d56b370bf6fa70697da444dd50e05da4ea9c1d50b94617ed92"
+    },
+    {
+      "model": "IC_SOT-23.wrl",
+      "sha256": "e89e53b2806fb56bbfab3fa26b373a8549c58b6d48f63f6687dd83de90bf7fe4"
+    },
+    {
+      "model": "IC_TI_RRP0016A.wrl",
+      "sha256": "0bccb5c641f7b253d78b12e1550ab6c24745b0a19cc8dc432da0435d1bfbd0b5"
+    },
+    {
+      "model": "IC_TSSOP-14_4.4x5.0.wrl",
+      "sha256": "099f76e52198655010867ac38b604f41bcb2cff53ea5bd7e440b8b93b2b92d32"
+    },
+    {
+      "model": "Jack_3.5mm_QingPu_WQP518MA.wrl",
+      "sha256": "da96487f1d0c1daf0433d20b1992dd7009cda51a0c2ebef3819dd26fa2c0b655"
+    },
+    {
+      "model": "LED0402-Kingbright-Red.wrl",
+      "sha256": "6a109b4dfed83ee0ef076f88aae38c0d37a915cd56b9b31d53a7e830ae8fd18f"
+    },
+    {
+      "model": "LED0402-Kingbright-White.wrl",
+      "sha256": "5e14d39e5baabde9a9f0df9b1dc0cacd5f4941757a951767b597a199e5216fb7"
+    },
+    {
+      "model": "PTV09A-4020F.wrl",
+      "sha256": "24a986336911e221acec40227a58a2df02e364e367cc5bcc049ae6542db447df"
+    }
+  ]
+}
