@@ -4,8 +4,8 @@
   "placement": {
    "netlist_refs": 97,
    "placed": 97,
-   "front": 21,
-   "back": 76,
+   "front": 30,
+   "back": 67,
    "front_refs": [
     "D10",
     "D11",
@@ -26,6 +26,15 @@
     "J1",
     "J2",
     "J3",
+    "R19",
+    "R20",
+    "R21",
+    "R22",
+    "R23",
+    "R24",
+    "R25",
+    "R26",
+    "R27",
     "RV1",
     "RV2"
    ],
@@ -53,28 +62,28 @@
   },
   "drc": {
    "violations": {},
-   "unconnected": 208,
+   "unconnected": 0,
    "parity": 0
   },
   "card_edge": [
-   0.325,
+   0.4,
    10.25,
-   14.575,
+   19.6,
    118.25
   ],
-  "card_in_face_margin": 0.075,
+  "card_in_face_margin": 0.05,
   "rail_margin_per_end": 1.0,
   "panel_edge": [
    0.0,
    0.0,
-   14.9,
+   20.0,
    128.5
   ],
-  "panel_slot_spare": 0.14,
-  "pot_courtyard_edge_margin": 0.03,
+  "panel_slot_spare": 0.12,
+  "pot_courtyard_edge_margin": 2.405,
   "lamp_guide_clearance": {
-   "D9": 0.775,
-   "D14": 0.775,
+   "D9": 0.75,
+   "D14": 0.75,
    "D19": 0.15,
    "D20": 0.15
   }
