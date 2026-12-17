@@ -6,58 +6,75 @@
 
 | Layer | Use |
 | --- | --- |
-| F (panel side) | Panel parts, lamps and their bridges and dividers, Kelvin pair, long vertical runs. 893.5 mm of track. |
-| In1 | Signal and supply tracks (533.0 mm). VCC poured left of the jack axis and VEE right of it, after routing. |
-| In2 | Continuous AGND, AGND only: 1 piece, 1766.2 mm², 85 % of the card. |
-| B (rear) | ICs, summing and reference networks. 793.5 mm of track. |
+| F (panel side) | Panel parts, lamps and their bridges and dividers, Kelvin pair, long vertical runs. 846.8 mm of track. |
+| In1 | Signal and supply tracks (630.8 mm). VCC poured left of the jack axis (440.2 mm², 4 pieces) and VEE right of it (464.8 mm², 1 piece), after routing. |
+| In2 | Continuous AGND, AGND only: 1 piece, 1768.0 mm², 85 % of the card. |
+| B (rear) | ICs, summing and reference networks. 764.8 mm of track. |
 
 This differs from FIT.md's plan, which put AGND on L2 and power on L3. In2 is the plane next to B, and B is where the summing junctions, reference dividers and op-amp feedback loops sit. Putting AGND there gives those loops the 0.0994 mm 3313 prepreg reference, with no In1 track crossing between them and their return. In1 supply pours added after routing keep the 0.5 mm core between VCC/VEE and AGND as interplane capacitance. A plane on In1 during routing was tried and dropped: other nets broke it into 4–5 pieces (ROUTING.md, attempts 1–7).
 
-## Return paths are continuous for the summing and reference loops
+## Summing junctions sit next to AGND except 7.62 mm of INV_SJ on F
 
-- SUM_SJ is 19.06 mm, all on B, with no vias. ATTEN_SJ is 20.55 mm (B 19.41, 2 vias). INV_SJ is 23.58 mm (B 18.05, In1 5.54, 4 vias). Every B segment lies over the unbroken In2 AGND.
+- ATTEN_SJ is 22.45 mm, all on B, with no vias. SUM_SJ is 17.49 mm (B 10.77, In1 6.72, 2 vias). INV_SJ is 24.58 mm (B 11.40, F 7.62, In1 5.56, 3 vias). B and In1 both lie next to the unbroken In2 AGND, B across the 0.0994 prepreg and In1 across the core. The 7.62 mm of INV_SJ on F lies over the In1 supply pours, not over AGND. Two routes that kept the junctions off F left 4 connections open (ROUTING.md, attempts 12 and 13).
 - No track runs on In2 (`layer_rules` in check_board.py fails on any non-AGND copper there, or on an In2 AGND plane under 80 % of the card or in more than one piece).
-- AGND reaches In2 through 27 vias. AGND also has 56.1 mm of track (B 50.3, F 5.8), as short stubs from pads to those vias.
-- Lamp currents stay away from the high-impedance nodes. The `lamp to sense` rule (0.50 mm from LIN/LCV/LOUT to SUM_SJ, ATTEN_SJ, INV_SJ, REF5, REFN5) passes DRC with no exclusions. The lamp bridges and dividers (D5–D8, D10–D13, D15–D18, R19–R27) are on F, so their loops never share B with the summing network.
+- AGND reaches In2 through 29 vias. AGND also has 60.1 mm of track (B 51.3, F 8.8), as short stubs from pads to those vias.
+
+## Lamp and CLIP LED currents stay at least 0.51 from the summing junctions and references
+
+The `lamp to sense` DRC rule requires 0.50 from 14 nets to SUM_SJ, ATTEN_SJ, INV_SJ, REF5 and REFN5. The 14 nets are the bridge nets (LIN/LCV/LOUT _P/_N), the U3 drive outputs (*_DRV), the sense resistors (*_SNS) and the CLIP LED (CLIP_N, CLIP_A). DRC passes with no exclusions. `check_board.py` measures every pair independently (`lamp_separation` in `test/board-report.json`). The smallest gaps are:
+
+| Lamp-current net | Quiet net | Gap |
+| --- | --- | --- |
+| CLIP_N | REFN5 (U4 pins 7 and 6, pad to pad) | 0.25, fixed by the LM393 pinout, the only rule exemption |
+| CLIP_N | REFN5, all other copper | 0.51 |
+| LCV_SNS | REF5 | 0.516 |
+| LIN_SNS | REFN5 | 0.542 |
+| LIN_N | REF5 | 0.656 |
+| LCV_P | REFN5 | 0.664 |
+| CLIP_N | REF5 | 0.715 |
+
+The previous route covered only the bridge nets. On it, CLIP_N ran 0.20 from REF5, LCV_DRV 0.24 and LCV_SNS 0.47. The CLIP_N and REFN5 stubs at U4 leave their pads off centre so the copper beyond the pads keeps 0.51 (ROUTING.md). The lamp bridges and dividers (D5–D8, D10–D13, D15–D18, R19–R27) are on F, so their loops never share B with the summing network.
 
 ## Decoupling capacitors are within 1.75–4.45 mm of their supply pins
 
-Measured from the capacitor's supply pad centre to the IC supply pin centre, with the distance from the capacitor's AGND pad to the nearest AGND via:
+Measured by `check_board.py` (`decoupling` in `test/board-report.json`): the capacitor's supply pad centre to the IC supply pin centre, and the capacitor's AGND pad centre to the nearest AGND via.
 
 | Cap → pin | Rail | Pad to pin | AGND via |
 | --- | --- | --- | --- |
-| C7 / C9 → U1.4 | VCC | 2.04 / 4.23 | 2.54 / 1.46 |
-| C8 / C10 → U1.11 | VEE | 2.04 / 4.23 | 0.99 / 0.84 |
-| C11 / C13 → U2.4 | VCC | 2.04 / 3.11 | 0.97 / 0.88 |
-| C12 / C14 → U2.11 | VEE | 2.04 / 4.45 | 0.91 / 1.27 |
-| C15 / C17 → U3.4 | VCC | 2.04 / 4.23 | 2.71 / 1.02 |
-| C16 / C18 → U3.11 | VEE | 2.04 / 4.23 | 1.17 / 1.98 |
-| C19 → U4.8, C20 → U4.4 | VCC, VEE | 2.25, 1.98 | 0.95, 1.27 |
-| C21 → U5.11, C22 → U5.2 | VCC, VEE | 1.81, 1.75 | 3.42, 0.93 |
-| C3 → U6.2 | VCC | 2.77 | 3.66 |
+| C7 / C9 → U1.4 | VCC | 2.04 / 4.23 | 1.29 / 1.02 |
+| C8 / C10 → U1.11 | VEE | 2.04 / 4.23 | 0.85 / 1.03 |
+| C11 / C13 → U2.4 | VCC | 2.04 / 3.11 | 1.58 / 0.86 |
+| C12 / C14 → U2.11 | VEE | 2.04 / 4.45 | 0.85 / 0.87 |
+| C15 / C17 → U3.4 | VCC | 2.04 / 4.23 | 2.53 / 0.85 |
+| C16 / C18 → U3.11 | VEE | 2.04 / 4.23 | 2.24 / 1.13 |
+| C19 → U4.8, C20 → U4.4 | VCC, VEE | 1.98, 1.98 | 1.00, 1.03 |
+| C21 → U5.11, C22 → U5.2 | VCC, VEE | 1.81, 1.75 | 1.36, 1.05 |
+| C3 → U6.2 | VCC | 2.77 | 1.58 |
 
-The first capacitor of each quad op-amp pair is 2.04 from its pin. Four AGND returns are longer than 2.5 mm to their via: C7, C15, C21 and C3. Adding a via beside each of those pads is the first change for a later revision.
+The first capacitor of each quad op-amp pair is 2.04 from its pin. The re-route left C8 and C17 3.0 mm from a via, so `route.py FIXUPS` adds a via beside each. C15 is the longest return at 2.53. Its ground pad shares C17's ground track, and the clearance search found no free via spot beside it.
 
 ## OUT sense loop is Kelvin: the legs meet only at the J3 tip pad
 
 - The OUT_TIP drive leg (U5 S3, pin 9) and sense leg (U5 S4, pin 4) are separate 0.25 mm pre-routes. Each goes B stub, via, F, into the J3 tip pad, 0.7 mm apart along the J3 pads, and they join only at that pad. OUT_TIP totals 37.7 mm (F 32.0, B 5.7, 2 vias). The router added no OUT_TIP copper.
-- OUT_SENSE is 23.47 mm (B 7.11, In1 16.37, 2 vias). OUT_FB is 18.11 and OUT_DRV 16.69, both all on B with no vias.
+- OUT_SENSE is 22.69 mm (B 6.64, In1 16.05, 2 vias). OUT_FB is 18.45 (B 7.01, In1 11.44, 2 vias). OUT_DRV is 16.12, all on B with no vias.
 
 ## Long reference and protected-input runs are open risks
 
-| Net | Length | Layers |
-| --- | --- | --- |
-| IN_PROT | 92.9 | F 73.0, B 13.9, In1 6.0; 4 vias |
-| CV_PROT | 99.5 | F 73.9, B 12.4, In1 13.2; 5 vias |
-| REF5 | 112.7 | In1 68.9, F 35.5, B 8.3; 6 vias |
-| REFN5 | 119.4 | F 56.8, In1 49.6, B 13.0; 7 vias |
-| REF_OUT | 77.3 | F 52.9, B 17.4, In1 7.0; 4 vias |
+| Net | Length | Layers | Previous route |
+| --- | --- | --- | --- |
+| IN_PROT | 91.6 | F 73.25, In1 13.25, B 5.09; 6 vias | 92.9 |
+| CV_PROT | 94.2 | F 68.55, B 25.67; 2 vias | 99.5 |
+| REF5 | 122.6 | In1 75.56, F 37.45, B 9.57; 5 vias | 112.7 |
+| REFN5 | 125.6 | In1 85.13, F 27.95, B 12.55; 7 vias | 119.4 |
+| REF_OUT | 82.4 | F 54.36, B 28.01; 2 vias | 77.3 |
 
-U1 (input buffers) stays at the top because no other band fits a TSSOP-14 courtyard. The protected inputs therefore run from the jack area near Y 64–84 up to Y 14 on F. On F they sit over In1, a supply pour, not over AGND, and they have no guard tracks. IN_PROT and CV_PROT come after the protection network, so they are driven by the source through the series resistor. Expect pickup from the lamp drive runs (LIN_DRV 43.7 mm, mostly F). The 0.5 mm lamp rule does not cover IN_PROT and CV_PROT. Measure the noise floor at TP outputs on the first sample. The variant-local fix is to move U1 next to U5, which needs a smaller buffer package or a shared schematic change (proposed to the manager).
+The re-route did not shorten them. REF5 and REFN5 grew by about 6–10 mm because the 0.5 rule now also keeps them off the lamp-drive and CLIP runs. The lengths are set by placement: U1 is at the top, the jacks and U5 are near the bottom, and RV2 takes REF5/REFN5 at Y 42. No router setting changes that.
+
+U1 (input buffers) stays at the top because no other band fits a TSSOP-14 courtyard. The protected inputs therefore run from the jack area near Y 64–84 up to Y 14 on F. On F they sit over In1, a supply pour, not over AGND, and they have no guard tracks. IN_PROT and CV_PROT come after the protection network, so they are driven by the source through the series resistor. Expect pickup from the lamp drive runs (LIN_DRV 47.8 mm: In1 24.9, F 14.9, B 8.0). The 0.5 mm lamp rule does not cover IN_PROT and CV_PROT. Measure the noise floor at TP outputs on the first sample. The variant-local fix is to move U1 next to U5, which needs a smaller buffer package or a shared schematic change (proposed to the manager).
 
 ## Silkscreen passes DRC
 
-`tzdm ao-3u` and the revision `A5-r1` are on B (visible in the case). J4 has `-12` under pin 1 (NEG_RAW, X 8.0) and `+12` under pin 3 (POS_RAW, X 12.75), each in line with its pin and about 8 mm below the pin row (the nearest free silk). 71 reference designators fit on silk. Every part is on the Fab-layer assembly drawings in `fab/assembly/`. Polarity marks come from the footprints. Silk DRC (`--severity-all`) is clean.
+`tzdm ao-3u` and the revision `A5-r1` are on B (visible in the case). J4 has `-12` under pin 1 (NEG_RAW, X 8.0) and `+12` under pin 3 (POS_RAW, X 12.75), each in line with its pin and about 8 mm below the pin row (the nearest free silk). 70 reference designators fit on silk (R29 lost its label when the re-route moved it). Every part is on the Fab-layer assembly drawings in `fab/assembly/`. Polarity marks come from the footprints. Silk DRC (`--severity-all`) is clean.
 
 ## JLCPCB manufacturability: a standard 4-layer order plus explicit stack-up and Standard PCBA
 
@@ -84,4 +101,9 @@ Capability pages fetched 2026-12-17 21:12 UTC (`jlcpcb.com/capabilities/pcb-capa
 
 ## Fabrication files are regenerated by `gen/fab.py`
 
-`fab/` holds Gerbers and drill files for the card and the panel (creation dates stripped), the JLCPCB BOM and CPL (deterministic), Fab and copper SVGs plus F/B Fab PDFs, raytraced PNG renders, `3d-manifest.json` and the panel GLB. Card and panel STEP and the card GLB (5.2 MB, over the 5 MB commit limit) go to `/tmp/tzdm-ao-3u-3d` and are recorded by hash. 64 card parts have no 3D model, because the KiCad 3D library is not installed on the build machine. The manifest lists them. Renders and 3D files are illustrations, not fit evidence. Fit evidence is `test/check_fit.py` plus the analytic stack in `test/check_board.py`.
+`fab/` holds Gerbers and drill files for the card and the panel (creation dates stripped), the JLCPCB BOM and CPL, Fab and copper SVGs plus F/B Fab PDFs, PNG renders (front, rear, edge and iso for card and panel), `3d-manifest.json`, and two viewer GLBs. Every committed file is the output of the last `fab.py` run. `fab.py` builds into a scratch directory beside `fab/` and replaces `fab/` only after every step has succeeded.
+
+- Byte-reproducible across runs: Gerbers, drill files, BOM, CPL, SVGs, PDFs, and the front and rear PNGs.
+- Not byte-reproducible: KiCad's edge and iso renders differ by a few anti-aliased pixels between runs (up to 5104 pixels, at most 29/255 per channel). The GLBs also differ byte-wise between runs.
+- Viewer GLBs (`fab/3d/*-viewer.glb`): board body, parts, outer pads, solder mask and silkscreen. The card is 3,437,040 bytes and the panel 212,108 bytes. The manifest records each file's SHA-256 and the SHA-256 of the board it came from (`source_sha256`). The tracks and pours are what pushed the full card GLB to 5.1 MB.
+- Not committed: both full-copper GLBs (the card one is 5,089,968 bytes) and both STEP files. They go to `/tmp/tzdm-ao-3u-3d` and are recorded by hash. 64 card parts have no 3D model, because the KiCad 3D library is not installed on the build machine. The manifest lists them. Renders and 3D files are illustrations, not fit evidence. Fit evidence is `test/check_fit.py` plus the analytic stack in `test/check_board.py`.
