@@ -1,0 +1,536 @@
+"""Route cad/tzdm-ao-1u.kicad_pcb: planes, scripted critical pre-routes, freerouting bulk, zone fill.
+
+Run with the KiCad python after gen_board.py: /usr/bin/python3 route_board.py [--reroute]
+
+The bulk routing comes from the committed Specctra session route/tzdm-ao-1u.ses, so a normal
+build is deterministic. --reroute runs freerouting (single process, -mt 1) on a freshly exported
+DSN and replaces the committed session. The DSN is rewritten before routing: In1.Cu becomes a
+power layer (the continuous AGND plane, never used for tracks), the power/sense/signal classes
+get their widths and clearances, the via becomes 0.45/0.20 and the boundary is pulled in so
+freerouting keeps the 0.30 copper-to-edge rule.
+"""
+from math import cos, pi, sin
+from pathlib import Path
+import argparse
+import fnmatch
+import re
+import subprocess
+import sys
+import tempfile
+import uuid
+
+import pcbnew
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import layout as L  # noqa: E402
+import maze  # noqa: E402
+import silk  # noqa: E402
+
+PCB = L.CAD / 'tzdm-ao-1u.kicad_pcb'
+SES = L.CAD / 'route' / 'tzdm-ao-1u.ses'
+FREEROUTING = '/opt/tools/freerouting-2.1.0.jar'
+NS = uuid.UUID('6f4b8d0e-2c55-4c41-9a1f-0a0e1a401001')
+
+POWER = ['/AO/AGND', '/AO/VCC', '/AO/VEE', '/AO/POS_RAW', '/AO/NEG_RAW', '/AO/POS_D', '/AO/NEG_D']
+SENSE = ['/AO/OUT_SENSE', '/AO/OUT_FB', '/AO/OUT_TIP', '/AO/REF*', '/AO/*_SJ', '/AO/*_TIP', '/AO/*_PROT',
+         '/AO/*_CLAMP', '/AO/ATTEN_G', '/AO/MANUAL_G', '/AO/ATTEN_W', '/AO/MANUAL_W']
+# router width/clearance in um; the DRC minima live in tzdm-ao-1u.kicad_dru
+CLASS_RULES = dict(Power=(250, 200), Sense=(150, 200), Signal=(150, 150))
+VIA = (450, 200)
+EDGE_INSET = 0.15
+
+
+def mm(v):
+    return pcbnew.FromMM(float(v))
+
+
+def kpt(x, y):
+    return pcbnew.VECTOR2I(mm(L.ORIGIN[0] + x), mm(L.ORIGIN[1] + y))
+
+
+def net_class(name):
+    if name in POWER:
+        return 'Power'
+    if any(fnmatch.fnmatch(name, p) for p in SENSE):
+        return 'Sense'
+    return 'Signal'
+
+
+def add_zone(board, layer, net, outline, prio=0, clearance=0.20, thermal=True):
+    z = pcbnew.ZONE(board)
+    z.SetLayer(layer)
+    z.SetNet(board.FindNet(net))
+    z.SetAssignedPriority(prio)
+    ol = z.Outline()
+    ol.NewOutline()
+    for x, y in outline:
+        ol.Append(kpt(x, y))
+    z.SetLocalClearance(mm(clearance))
+    z.SetMinThickness(mm(0.20))
+    z.SetThermalReliefGap(mm(0.25))
+    z.SetThermalReliefSpokeWidth(mm(0.30))
+    z.SetPadConnection(pcbnew.ZONE_CONNECTION_THERMAL if thermal else pcbnew.ZONE_CONNECTION_FULL)
+    z.SetIslandRemovalMode(pcbnew.ISLAND_REMOVAL_MODE_ALWAYS)
+    board.Add(z)
+    return z
+
+
+def board_rect(inset=0.0):
+    (x0, x1), (y0, y1) = L.BOARD_X, L.BOARD_Y
+    return [(x0 + inset, y0 + inset), (x1 - inset, y0 + inset), (x1 - inset, y1 - inset), (x0 + inset, y1 - inset)]
+
+
+def add_planes(board):
+    # L2: continuous AGND reference under the whole card; no tracks are allowed on it.
+    add_zone(board, pcbnew.In1_Cu, '/AO/AGND', board_rect(0.0), prio=0)
+
+
+def add_pours(board):
+    # Outer and L3 leftovers become AGND copper stitched to L2 by the router's AGND vias.
+    for layer in (pcbnew.F_Cu, pcbnew.In2_Cu, pcbnew.B_Cu):
+        add_zone(board, layer, '/AO/AGND', board_rect(0.0), prio=0, clearance=0.25)
+
+
+def _sense(name):
+    return net_class(name) == 'Sense'
+
+
+class Fanout:
+    """Scripted short track + via from an SMD pad, placed clear of every other-net item already on the board."""
+
+    VIA_D, VIA_HOLE = VIA[0] / 1000, VIA[1] / 1000
+
+    def __init__(self, board):
+        self.b = board
+        (x0, x1), (y0, y1) = L.BOARD_X, L.BOARD_Y
+        self.box = (x0, y0, x1, y1)
+        self.pads = list(board.GetPads())
+
+    @staticmethod
+    def _cl(a, b):
+        return 0.20 if (_sense(a) or _sense(b) or a in POWER or b in POWER) else 0.15
+
+    def clear(self, net, layers, via=None, seg=None, width=0.30, avoid=()):
+        """True when a via (centre) or a track (seg) on `layers` keeps every rule from other-net copper.
+
+        avoid: UUIDs of same-net pads, tracks and vias that must still be kept clear (the other Kelvin leg)."""
+        r = self.VIA_D / 2
+        if via is not None:
+            x, y = pcbnew.ToMM(via.x) - L.ORIGIN[0], pcbnew.ToMM(via.y) - L.ORIGIN[1]
+            x0, y0, x1, y1 = self.box
+            if min(x - x0, x1 - x, y - y0, y1 - y) < r + 0.30 + 0.05:
+                return False
+            shape = pcbnew.SHAPE_CIRCLE(via, mm(r))
+        else:
+            shape = pcbnew.SHAPE_SEGMENT(seg[0], seg[1], mm(width))
+        for p in self.pads:
+            other = p.GetNetname() != net or p.m_Uuid.AsString() in avoid
+            if p.HasHole():
+                hole = pcbnew.ToMM(max(p.GetDrillSize().x, p.GetDrillSize().y)) / 2
+                if via is not None:
+                    d = pcbnew.ToMM((p.GetPosition() - via).EuclideanNorm())
+                    if d < hole + self.VIA_HOLE / 2 + 0.45 + 0.05 or (other and d < hole + r + 0.28 + 0.05):
+                        return False
+                elif other and p.GetEffectiveHoleShape().Collide(shape, mm(0.28 + 0.05)):
+                    return False
+            if not other:
+                continue
+            for ly in layers:
+                if p.IsOnLayer(ly) and p.GetEffectiveShape(ly).Collide(shape, mm(self._cl(net, p.GetNetname()) + 0.05)):
+                    return False
+        for t in self.b.GetTracks():
+            same = t.GetNetname() == net and t.m_Uuid.AsString() not in avoid
+            if t.GetClass() == 'PCB_VIA':
+                if via is not None:
+                    d = pcbnew.ToMM((t.GetPosition() - via).EuclideanNorm())
+                    if d < self.VIA_HOLE + 0.45 + 0.05:
+                        return False
+                elif not same and shape.Collide(pcbnew.SHAPE_CIRCLE(t.GetPosition(), mm(self.VIA_HOLE / 2)), mm(0.20 + 0.05)):
+                    return False
+            if same:
+                continue
+            for ly in layers:
+                if t.IsOnLayer(ly) and t.GetEffectiveShape(ly).Collide(shape, mm(self._cl(net, t.GetNetname()) + 0.05)):
+                    return False
+        return True
+
+    def track(self, net, layer, a, b, width):
+        t = pcbnew.PCB_TRACK(self.b)
+        t.SetStart(a)
+        t.SetEnd(b)
+        t.SetWidth(mm(width))
+        t.SetLayer(layer)
+        t.SetNet(self.b.FindNet(net))
+        t.SetLocked(True)
+        self.b.Add(t)
+        return t
+
+    def via(self, net, pos):
+        v = pcbnew.PCB_VIA(self.b)
+        v.SetPosition(pos)
+        v.SetWidth(mm(self.VIA_D))
+        v.SetDrill(mm(self.VIA_HOLE))
+        v.SetNet(self.b.FindNet(net))
+        v.SetLocked(True)
+        self.b.Add(v)
+        return v
+
+    def add(self, pad, width=0.30, prefer=None, avoid=()):
+        """Track + via from pad; returns (via position, track, via) or None. prefer = (ux, uy) favoured direction."""
+        net = pad.GetNetname()
+        layer = pcbnew.B_Cu if pad.IsOnLayer(pcbnew.B_Cu) else pcbnew.F_Cu
+        c = pad.GetPosition()
+        fc = pad.GetParentFootprint().GetPosition()
+        bb = pad.GetBoundingBox()
+        half = pcbnew.ToMM(max(bb.GetWidth(), bb.GetHeight())) / 2
+        r = self.VIA_D / 2
+        cands = []
+        for k in range(16):
+            a = 2 * pi * k / 16
+            ux, uy = round(cos(a), 6), round(sin(a), 6)
+            out = ux * pcbnew.ToMM(c.x - fc.x) + uy * pcbnew.ToMM(c.y - fc.y)
+            pref = prefer is not None and ux * prefer[0] + uy * prefer[1] > 0.7
+            for step in range(16):
+                d = r + 0.10 + step * 0.10 + (half if step else min(half, 0.6))
+                cands.append((d - 0.3 * (out > 0.05) - 0.05 * (k % 4 == 0) - 1.0 * pref, k, d, ux, uy))
+        all_cu = [pcbnew.F_Cu, pcbnew.In2_Cu, pcbnew.B_Cu]
+        for _, k, d, ux, uy in sorted(cands):
+            pos = pcbnew.VECTOR2I(c.x + mm(d * ux), c.y + mm(d * uy))
+            if pad.GetEffectiveShape(layer).Collide(pcbnew.SHAPE_CIRCLE(pos, mm(r)), 0):
+                continue  # never a via in the pad
+            if not self.clear(net, all_cu, via=pos, avoid=avoid):
+                continue
+            if not self.clear(net, [layer], seg=(c, pos), width=width, avoid=avoid):
+                continue
+            return pos, self.track(net, layer, c, pos, width), self.via(net, pos)
+        return None
+
+
+def fanout_agnd(board):
+    f = Fanout(board)
+    net = '/AO/AGND'
+    report, failed = [], []
+    for fp in sorted(board.GetFootprints(), key=lambda f: f.GetReference()):
+        for pad in sorted(fp.Pads(), key=lambda p: p.GetNumber()):
+            if pad.GetNetname() != net or pad.HasHole() or not pad.GetNumber():
+                continue
+            if fp.GetReference() == 'U5' and pad.GetNumber() == '17':
+                # exposed pad: tied to the AGND pin 3 inside the footprint, which carries the via
+                f.track(net, pcbnew.B_Cu, fp.FindPadByNumber('3').GetPosition(), pad.GetPosition(), 0.25)
+                continue
+            pos = f.add(pad)
+            pos = pos and pos[0]
+            (report if pos is not None else failed).append((fp.GetReference(), pad.GetNumber()))
+    return report, failed
+
+
+# Kelvin output: separate drive and sense legs from the J3 tip pad (the only junction of OUT_TIP) to the
+# two switch pins, run on L3 under the L2 AGND plane along the first clear lane from the bottom edge. (pin, width)
+KELVIN = [('4', 0.20), ('9', 0.30)]  # sense leg (left pin) takes the lower lane, drive leg passes above it
+LANES = [round(L.BOARD_Y[1] - 0.6 - 0.05 * k, 2) for k in range(0, 360)]  # bottom edge first: least blocking
+
+
+def kelvin_out_tip(board):
+    f = Fanout(board)
+    net = '/AO/OUT_TIP'
+    u5 = board.FindFootprintByReference('U5')
+    tip = board.FindFootprintByReference('J3').FindPadByNumber('T').GetPosition()
+    tx, ty = pcbnew.ToMM(tip.x) - L.ORIGIN[0], pcbnew.ToMM(tip.y) - L.ORIGIN[1]
+    legs, first = [], []
+    for n, (pin, width) in enumerate(KELVIN):
+        pad = u5.FindPadByNumber(pin)
+        side = 1 if pcbnew.ToMM(pad.GetPosition().x - u5.GetPosition().x) > 0 else -1
+        # the second leg's fanout keeps clear of every item of the first leg (its pad, stub, via and lane)
+        avoid = {x.m_Uuid.AsString() for x in first}
+        got = f.add(pad, width=width, prefer=(side, 0), avoid=avoid)
+        assert got is not None, f'Kelvin leg U5.{pin}: no via position'
+        via = got[0]
+        vx, vy = pcbnew.ToMM(via.x) - L.ORIGIN[0], pcbnew.ToMM(via.y) - L.ORIGIN[1]
+        found = None
+        for lane in LANES:
+            for dx in sorted((k * 0.25 for k in range(-16, 17)), key=lambda v: (abs(v), v)):
+                head = [via, kpt(vx + dx, vy + abs(dx)), kpt(vx + dx, lane)]
+                # leg 0 meets the tip pad at 45 degrees, leg 1 horizontally: the legs share no copper off the pad
+                tail = ([kpt(tx - abs(ty - lane), lane), tip] if n == 0 else
+                        [kpt(tx - 3.0 - abs(ty - lane), lane), kpt(tx - 3.0, ty), tip])
+                pts = head + tail
+                segs = [(a, b) for a, b in zip(pts, pts[1:]) if a != b]
+                a, b = segs[-1]
+                k = 1.0 - mm(1.4) / max((b - a).EuclideanNorm(), 1)
+                segs[-1] = (a, pcbnew.VECTOR2I(int(a.x + (b.x - a.x) * k), int(a.y + (b.y - a.y) * k)))  # pad entry
+                if all(f.clear(net, [pcbnew.In2_Cu], seg=sg, width=width, avoid=avoid) for sg in segs):
+                    found = pts
+                    break
+            if found:
+                break
+        if not found:
+            raise SystemExit(f'Kelvin leg U5.{pin}: no clear L3 path')
+        first += [pad, got[1], got[2]]
+        for a, b in zip(found, found[1:]):
+            if a != b:
+                first.append(f.track(net, pcbnew.In2_Cu, a, b, width))
+        legs.append((pin, round(sum(pcbnew.ToMM((b - a).EuclideanNorm()) for a, b in zip(found, found[1:])), 2)))
+    return legs
+
+
+def rewrite_dsn(text):
+    m = re.search(r'\n    \(class kicad_default(.*?)\n      \(circuit', text, re.S)
+    names = re.findall(r'"[^"]*"|\S+', m.group(1))
+    groups = {}
+    for n in names:
+        groups.setdefault(net_class(n.strip('"')), []).append(n)
+    via = 'Via[0-3]_%d:%d_um' % VIA
+    out = ''
+    for c, (w, cl) in CLASS_RULES.items():
+        out += (f'\n    (class {c} ' + ' '.join(groups.get(c, [])) +
+                f'\n      (circuit (use_via "{via}"))\n      (rule (width {w}) (clearance {cl}))\n    )')
+    end = text.index('\n    )', text.index('(rule', m.end())) + 6
+    text = text[:m.start()] + out + text[end:]
+    text = re.sub(r'\(via "Via\[0-3\]_[^)]*\)', f'(via "{via}")', text, count=1)
+    shapes = ''.join(f'\n      (shape (circle {ly} {VIA[0]} 0 0))' for ly in ('F.Cu', 'In1.Cu', 'In2.Cu', 'B.Cu'))
+    text = re.sub(r'\(padstack "Via\[0-3\]_\d+:\d+_um"(.*?)\n    \)\n', '', text, flags=re.S)
+    text = text.replace('  (library\n', f'  (library\n    (padstack "{via}"{shapes}\n      (attach off)\n    )\n', 1)
+    text = re.sub(r'\(rule\s*\(width \d+\)\s*\(clearance \d+\)\s*\(clearance \d+ \(type smd_smd\)\)\s*\)',
+                  '(rule (width 150) (clearance 150))', text, count=1)
+    text = re.sub(r'\(layer In1\.Cu\s*\(type signal\)', '(layer In1.Cu\n      (type power)', text, count=1)
+    # boundary pulled in by EDGE_INSET so router copper keeps the 0.30 edge rule
+    (x0, x1), (y0, y1) = L.BOARD_X, L.BOARD_Y
+    um = lambda v: round(v * 1000)  # noqa: E731
+    X0, X1 = um(L.ORIGIN[0] + x0 + EDGE_INSET), um(L.ORIGIN[0] + x1 - EDGE_INSET)
+    Y0, Y1 = -um(L.ORIGIN[1] + y0 + EDGE_INSET), -um(L.ORIGIN[1] + y1 - EDGE_INSET)
+    text = re.sub(r'\(boundary\s*\(path pcb 0 [^)]*\)\s*\)',
+                  f'(boundary\n      (path pcb 0  {X1} {Y1}  {X0} {Y1}  {X0} {Y0}  {X1} {Y0}  {X1} {Y1})\n    )',
+                  text, count=1)
+    return text
+
+
+def export_dsn(board, dsn):
+    assert pcbnew.ExportSpecctraDSN(board, str(dsn))
+    dsn.write_text(rewrite_dsn(dsn.read_text()))
+
+
+FR_SETTINGS = ('{"profile": {"allow_telemetry": false, "allow_contact": false}, "gui": {"enabled": false},'
+               ' "router": {"max_threads": 1, "optimizer": {"enabled": false, "max_threads": 1}},'
+               ' "usage_and_diagnostic_data": {"disable_analytics": true}}')
+
+
+def freeroute(board, ses_out, seconds, pcb=PCB):
+    """freerouting 2.1.0 through route/FrDriver.java: one router thread, no telemetry, private settings dir."""
+    with tempfile.TemporaryDirectory() as d:
+        d = Path(d)
+        dsn = d / 'in.dsn'
+        export_dsn(board, dsn)
+        (d / 'freerouting').mkdir()
+        (d / 'freerouting' / 'freerouting.json').write_text(FR_SETTINGS)
+        subprocess.run(['javac', '-proc:none', '-cp', FREEROUTING, '-d', str(d), str(L.CAD / 'route' / 'FrDriver.java')],
+                       check=True, capture_output=True)
+        log = d / 'fr.log'
+        with open(log, 'w') as fh:
+            subprocess.run(['java', f'-Djava.io.tmpdir={d}', f'-Dfr.stop={seconds}', f'-Dfr.best={d / "best.ses"}', '-Xmx3g',
+                            '-cp', f'{d}:{FREEROUTING}', 'FrDriver', '-de', str(dsn), '-do', str(d / 'out.ses'),
+                            '-mt', '1', '--gui.enabled=false'],
+                           cwd=d, stdout=fh, stderr=subprocess.STDOUT, check=True, timeout=seconds + 900)
+        passes = re.findall(r'\((\d+) unrouted\)', log.read_text())
+        print('freerouting passes, unrouted:', ' '.join(passes))
+        ses_out.parent.mkdir(exist_ok=True)
+        opens = {}
+        for name in ('out.ses', 'best.ses'):
+            if (d / name).exists():
+                r = subprocess.run([sys.executable, __file__, '--pcb', str(pcb), '--count-open', str(d / name)],
+                                   capture_output=True, text=True, check=True)
+                opens[name] = int(r.stdout.split()[-1])
+        pick = min(opens, key=lambda k: (opens[k], k))
+        print('open nets after import', opens, '-> using', pick)
+        text = (d / pick).read_text()
+        ses_out.write_text(re.sub(r'\(session \S+', '(session tzdm-ao-1u.ses', text, count=1))
+
+
+def stamp_all(board):
+    n = 0
+    for t in sorted(board.GetTracks(), key=lambda t: (t.GetClass(), t.GetLayer(), t.GetStart().x, t.GetStart().y,
+                                                       t.GetEnd().x, t.GetEnd().y, t.GetNetname())):
+        n += 1
+        t.SetUuid(pcbnew.KIID(str(uuid.uuid5(NS, 'track-%d' % n))))
+    for i, z in enumerate(board.Zones()):
+        z.SetUuid(pcbnew.KIID(str(uuid.uuid5(NS, 'zone-%d' % i))))
+    for d in board.GetDrawings():
+        if d.GetClass() == 'PCB_TEXT':
+            p = d.GetPosition()
+            d.SetUuid(pcbnew.KIID(str(uuid.uuid5(NS, f'text-{d.GetText()}-{d.GetLayer()}-{p.x}-{p.y}'))))
+
+
+def remove_dangling(board):
+    """Drop unlocked track ends that touch nothing (freerouting leftovers), repeatedly."""
+    removed = 0
+    seen = set()
+    for t in list(board.GetTracks()):   # exact duplicates (a segment and its reverse) first
+        if t.GetClass() != 'PCB_TRACK':
+            continue
+        a, b = (t.GetStart().x, t.GetStart().y), (t.GetEnd().x, t.GetEnd().y)
+        key = (t.GetLayer(), t.GetNetCode(), min(a, b), max(a, b))
+        if key in seen and not t.IsLocked():
+            board.Remove(t)
+            removed += 1
+        seen.add(key)
+    while True:
+        items = list(board.GetPads()) + list(board.GetTracks())
+        gone = []
+        for t in board.GetTracks():
+            if t.GetClass() != 'PCB_TRACK' or t.IsLocked():
+                continue
+            for end in (t.GetStart(), t.GetEnd()):
+                hit = False
+                tid = t.m_Uuid.AsString()
+                for o in items:
+                    if o.m_Uuid.AsString() == tid or o.GetNetCode() != t.GetNetCode() or not o.IsOnLayer(t.GetLayer()):
+                        continue
+                    if o.GetEffectiveShape(t.GetLayer()).Collide(pcbnew.SHAPE_CIRCLE(end, 1), 0):
+                        hit = True
+                        break
+                if not hit:
+                    gone.append(t)
+                    break
+        vias = [v for v in board.GetTracks() if v.GetClass() == 'PCB_VIA' and not v.IsLocked()]
+        for v in vias:
+            touch = [o for o in items if o.m_Uuid.AsString() != v.m_Uuid.AsString() and o.GetNetCode() == v.GetNetCode() and o.GetClass() != 'PCB_VIA'
+                     and any(o.IsOnLayer(ly) and o.GetEffectiveShape(ly).Collide(v.GetEffectiveShape(ly), 0)
+                             for ly in (pcbnew.F_Cu, pcbnew.In2_Cu, pcbnew.B_Cu))]
+            if len(touch) < 2 and v.GetNetname() != '/AO/AGND':
+                gone.append(v)
+        if not gone:
+            return removed
+        for t in gone:
+            board.Remove(t)
+        removed += len(gone)
+
+
+HOLE_TO_HOLE = 0.45     # JLC hole-to-hole minimum (tzdm-ao-1u.kicad_dru); the Specctra via clearance does not enforce it
+
+
+def _drills(board, skip=None):
+    sid = skip.m_Uuid.AsString() if skip is not None else None
+    out = [(t.GetPosition(), pcbnew.ToMM(t.GetDrillValue()) / 2, t) for t in board.GetTracks()
+           if t.GetClass() == 'PCB_VIA' and t.m_Uuid.AsString() != sid]
+    return out + [(p.GetPosition(), pcbnew.ToMM(max(p.GetDrillSize().x, p.GetDrillSize().y)) / 2, p)
+                  for p in board.GetPads() if p.HasHole()]
+
+
+def _legal_move(board, via, to):
+    """True when `via` moved to `to` (dragging its track ends) keeps hole-to-hole and every other-net clearance."""
+    c = via.GetPosition()
+    r = pcbnew.ToMM(via.GetDrillValue()) / 2
+    if any(pcbnew.ToMM((to - q).EuclideanNorm()) - r - rq < HOLE_TO_HOLE + 0.005 for q, rq, _ in _drills(board, via)):
+        return False
+    net = via.GetNetname()
+    shapes = [(ly, pcbnew.SHAPE_CIRCLE(to, mm(VIA[0] / 2000))) for ly in (pcbnew.F_Cu, pcbnew.In2_Cu, pcbnew.B_Cu)]
+    for t in board.GetTracks():
+        if t.GetClass() == 'PCB_TRACK' and t.GetNetname() == net and c in (t.GetStart(), t.GetEnd()):
+            a, b = (to, t.GetEnd()) if t.GetStart() == c else (t.GetStart(), to)
+            shapes.append((t.GetLayer(), pcbnew.SHAPE_SEGMENT(a, b, t.GetWidth())))
+    others = [x for x in list(board.GetTracks()) + list(board.GetPads()) if x.GetNetname() != net]
+    for ly, sh in shapes:
+        for o in others:
+            cl = Fanout._cl(net, o.GetNetname())
+            if o.IsOnLayer(ly) and o.GetEffectiveShape(ly).Collide(sh, mm(cl + 0.005)):
+                return False
+    return True
+
+
+def fix_hole_to_hole(board):
+    """Where two drills sit closer than HOLE_TO_HOLE, move one unlocked router via (dragging the track ends on it)
+    the shortest legal distance: hole-to-hole and every other-net clearance must hold after the move."""
+    moved = []
+    while True:
+        holes = _drills(board)
+        bad = next(((a, b) for i, (pa, ra, a) in enumerate(holes) for pb, rb, b in holes[i + 1:]
+                    if pcbnew.ToMM((pa - pb).EuclideanNorm()) - ra - rb < HOLE_TO_HOLE), None)
+        if bad is None:
+            return moved
+        best = None
+        for v in bad:
+            if v.GetClass() != 'PCB_VIA' or v.IsLocked():
+                continue
+            c = v.GetPosition()
+            for step in range(1, 31):
+                d = 0.01 * step
+                for k in range(16):
+                    to = pcbnew.VECTOR2I(c.x + mm(d * cos(2 * pi * k / 16)), c.y + mm(d * sin(2 * pi * k / 16)))
+                    if (best is None or d < best[0]) and _legal_move(board, v, to):
+                        best = (d, v, to)
+                        break
+                if best is not None and best[0] <= d:
+                    break
+        assert best is not None, f'hole-to-hole: no legal via move for {[x.GetNetname() for x in bad]}'
+        _, v, to = best
+        c = v.GetPosition()
+        for t in board.GetTracks():
+            if t.GetClass() == 'PCB_TRACK' and t.GetNetCode() == v.GetNetCode():
+                if t.GetStart() == c:
+                    t.SetStart(to)
+                if t.GetEnd() == c:
+                    t.SetEnd(to)
+        v.SetPosition(to)
+        moved.append((v.GetNetname(), round(best[0], 2)))
+
+
+def prepare(board):
+    add_planes(board)
+    kel = kelvin_out_tip(board)
+    done, failed = fanout_agnd(board)
+    assert not failed, failed
+    return kel, done
+
+
+def count_open(pcb, ses):
+    board = pcbnew.LoadBoard(pcb)
+    prepare(board)
+    assert pcbnew.ImportSpecctraSES(board, ses)
+    fix_hole_to_hole(board)
+    remove_dangling(board)
+    return len(maze.open_nets(board))
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--reroute', action='store_true', help='run freerouting and replace route/tzdm-ao-1u.ses')
+    ap.add_argument('--pcb', default=str(PCB))
+    ap.add_argument('--ses', default=str(SES))
+    ap.add_argument('--seconds', type=int, default=1800, help='freerouting stop time when it has not finished')
+    ap.add_argument('--count-open', help=argparse.SUPPRESS)
+    ap.add_argument('--dsn', help='only write the rewritten DSN here (router experiments)')
+    a = ap.parse_args()
+    if a.count_open:
+        print(count_open(a.pcb, a.count_open))
+        return
+    board = pcbnew.LoadBoard(a.pcb)
+    assert not any(t for t in board.GetTracks()), 'route_board.py expects the placed, unrouted board'
+    kel, done = prepare(board)
+    print(f'Kelvin legs (pin, mm) {kel}; AGND fanout {len(done)} vias')
+    if a.dsn:
+        export_dsn(board, Path(a.dsn))
+        return
+    if a.reroute:
+        freeroute(board, Path(a.ses), a.seconds, a.pcb)
+    assert pcbnew.ImportSpecctraSES(board, a.ses)
+    print('hole-to-hole vias nudged', fix_hole_to_hole(board))
+    print('dangling removed', remove_dangling(board))
+    log, left = maze.finish(board, net_class)
+    print('maze finisher', log)
+    assert not left, f'still open: {left}'
+    add_pours(board)
+    print('silk', {k: v for k, v in silk.finish(board).items() if k != 'shown'})
+    stamp_all(board)
+    filler = pcbnew.ZONE_FILLER(board)
+    filler.Fill(board.Zones())
+    pro = Path(a.pcb).with_suffix('.kicad_pro')
+    keep = pro.read_bytes() if pro.exists() else None   # SaveBoard rewrites the shared-generator-owned project
+    pcbnew.SaveBoard(a.pcb, board)
+    if keep is not None:
+        pro.write_bytes(keep)
+    tracks = [t for t in board.GetTracks() if t.GetClass() == 'PCB_TRACK']
+    vias = [t for t in board.GetTracks() if t.GetClass() == 'PCB_VIA']
+    print(f'routed: {len(tracks)} track segments, {sum(t.GetLength() for t in tracks) / 1e6:.1f} mm, {len(vias)} vias')
+
+
+if __name__ == '__main__':
+    main()

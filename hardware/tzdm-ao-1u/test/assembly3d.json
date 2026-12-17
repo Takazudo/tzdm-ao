@@ -1,0 +1,28 @@
+{
+ "bare_depth_from_panel_rear": 15.8,
+ "bore_radial_nominal": {
+  "J1": 0.225,
+  "J2": 0.225,
+  "J3": 0.225,
+  "RV1": 0.4,
+  "RV2": 0.4
+ },
+ "envelopes": 97,
+ "front_gap_min": 2.5,
+ "front_gap_worst_part": "RV1",
+ "front_tallest_smt": [
+  1.35,
+  "D8"
+ ],
+ "light_column_intrusions": [],
+ "panel_rear_above_board_front": 9.0,
+ "pass": true,
+ "rear_tallest": [
+  6.0,
+  "J4"
+ ],
+ "rear_tallest_smt": [
+  2.44,
+  "D2"
+ ]
+}

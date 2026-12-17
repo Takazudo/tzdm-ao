@@ -1,0 +1,185 @@
+"""Single geometry source for the tzdm-ao-1u board, panel, width study and checks.
+
+Front-view panel coordinates in mm: origin at the panel's top-left corner seen from
+the front, X right, Y down. Z is depth into the case from the panel's rear face.
+The KiCad board and panel use the same axes, shifted by ORIGIN, and both are
+viewed from F (the panel-facing side of the board, the front of the panel).
+"""
+from math import cos, radians, sin
+import os
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[3]
+CAD = Path(__file__).resolve().parent
+LIB = ROOT / 'hardware/shared/lib/tzdm-ao.pretty'
+ORIGIN = (100.0, 100.0)
+
+# Intellijel "1U Technical Specifications" (fetched 2026-12-17, see test/width-study.md):
+# 39.65 panel height, Ø3.2 x4 fixing holes 3.0 from top/bottom edge (33.65 pitch), first
+# hole 7.5 from the left edge, typical PCB height 22.5 between the rail lips.
+PANEL_H = 39.65
+FIX_Y = (3.0, PANEL_H - 3.0)
+FIX_D = 3.2
+FIX_X0 = 7.5
+RAIL_OPENING = 22.5
+# Doepfer A-100 table 1 face widths (the Intellijel page scales the Doepfer 3U system).
+HP_WIDTH = {10: 50.5, 12: 60.6, 14: 70.8}
+HP_PITCH = 5.08
+
+# A2 (project/a2/FIT.md) study allowances kept unchanged.
+BOARD_H = 21.6               # centred in the 22.5 opening: 0.45 per side
+BOARD_INSET_X = 0.4          # board = face width - 0.8
+EDGE_ALLOW = 0.30            # courtyard to board edge: 0.1 outline + 0.1 placement + 0.1 body
+PAIR_ALLOW = 0.40            # 0.20 per facing part
+KNOB_D = 10.0                # trial knob
+PLUG_D = 8.0                 # trial plug barrel
+NUT_D = 8.0                  # trial jack nut OD (WQP518MA panel hardware UNSOURCED)
+SCREW_HEAD_D = 5.5           # trial rack screw head
+SWEEP_ALLOW = 0.6            # combined diameter/registration allowance on front sweeps
+FINGER_MIN = 6.0             # project trial: free gap between two knobs for a bare finger
+
+HP = int(os.environ.get('AO1U_HP', '14'))   # override only to reproduce test/routing-attempts.md
+PANEL_W = HP_WIDTH[HP]
+FIX_X = (FIX_X0, FIX_X0 + HP_PITCH * (HP - 3))
+BOARD_X = (BOARD_INSET_X, PANEL_W - BOARD_INSET_X)
+BOARD_Y = ((PANEL_H - BOARD_H) / 2, (PANEL_H + BOARD_H) / 2)
+
+# Panel-facing stations per width (front-view panel coordinates, KiCad rotation in degrees).
+# 12HP is the phase-A placement that could not be routed over a continuous AGND plane (test/routing-attempts.md);
+# 14HP is the same stacked topology with the width_study spare split, rounded to 0.05.
+STATIONS_BY_HP = {
+    12: {'J1': dict(role='IN', x=8.85, y=14.608, rot=90),
+         'J2': dict(role='CV', x=8.85, y=25.042, rot=90),
+         'RV1': dict(role='ATTEN', x=24.25, y=19.5, rot=0),
+         'RV2': dict(role='OFFSET', x=40.75, y=19.5, rot=0),
+         'J3': dict(role='OUT', x=54.65, y=19.5, rot=0)},
+    14: {'J1': dict(role='IN', x=9.5, y=14.608, rot=90),
+         'J2': dict(role='CV', x=9.5, y=25.042, rot=90),
+         'RV1': dict(role='ATTEN', x=27.6, y=19.5, rot=0),
+         'RV2': dict(role='OFFSET', x=47.6, y=19.5, rot=0),
+         'J3': dict(role='OUT', x=64.2, y=19.5, rot=0)},
+}
+# Indicator LEDs on F, lit through panel bores (light guide trial Ø1.8 in Ø2.2 bores).
+LEDS_BY_HP = {
+    12: {'D9': dict(role='IN', x=16.75, y=11.6, rot=0),
+         'D14': dict(role='CV', x=16.75, y=28.9, rot=0),
+         'D19': dict(role='OUT', x=52.65, y=28.6, rot=0),
+         'D20': dict(role='CLIP', x=56.65, y=28.6, rot=0)},
+    14: {'D9': dict(role='IN', x=17.4, y=11.6, rot=0),
+         'D14': dict(role='CV', x=17.4, y=28.9, rot=0),
+         'D19': dict(role='OUT', x=62.2, y=28.6, rot=0),
+         'D20': dict(role='CLIP', x=66.2, y=28.6, rot=0)},
+}
+J4_BY_HP = {12: dict(x=33.0, y=12.95, rot=0), 14: dict(x=37.6, y=12.95, rot=0)}  # rear, top-entry; pin 1 at origin
+STATIONS = STATIONS_BY_HP[HP]
+LEDS = LEDS_BY_HP[HP]
+J4 = J4_BY_HP[HP]
+LED_BORE_D = 2.2
+LIGHT_GUIDE_D = 1.8
+POT_BORE_D = 6.8              # Ø6 +0/-0.1 shaft, 0.4 radial
+JACK_BORE_D = 6.6             # Ø6±0.15 thread (WQP518MA body fact), A2 6.6±0.1 bore
+
+# Depth stack (Z from panel rear face, mm). See test/mechanical.md.
+PANEL_T = 1.6
+BOARD_T = 0.8
+BOARD_FRONT_Z = 9.0           # jack body depth 9 sets the board front face
+
+
+def panel_holes():
+    """(ref, role, x, y, diameter) for every panel hole, in panel coordinates."""
+    holes = []
+    n = 1
+    for x in FIX_X:
+        for y in FIX_Y:
+            holes.append((f'H{n}', 'fixing', x, y, FIX_D))
+            n += 1
+    for ref, s in STATIONS.items():
+        d = POT_BORE_D if ref.startswith('RV') else JACK_BORE_D
+        holes.append((f'B_{ref}', s['role'], s['x'], s['y'], d))
+    for ref, s in LEDS.items():
+        holes.append((f'L_{ref}', s['role'] + ' light', s['x'], s['y'], LED_BORE_D))
+    return holes
+
+
+def footprint_name(fp):
+    return fp.split(':', 1)[1]
+
+
+def sexpr(text):
+    """Balanced s-expression tree of a KiCad file: nested lists of atoms (quoted strings unquoted)."""
+    stack = [[]]
+    for tok in re.findall(r'"(?:[^"\\]|\\.)*"|[()]|[^\s()"]+', text):
+        if tok == '(':
+            stack.append([])
+        elif tok == ')':
+            node = stack.pop()
+            stack[-1].append(node)
+        else:
+            stack[-1].append(tok[1:-1] if tok.startswith('"') else tok)
+    return stack[0][0]
+
+
+def parse_courtyard(name, layer='F.CrtYd'):
+    """Bounding box of the courtyard graphics on `layer`, each graphic item read on its own."""
+    xs, ys = [], []
+    for g in sexpr((LIB / f'{name}.kicad_mod').read_text())[1:]:
+        if not isinstance(g, list) or g[0] not in ('fp_line', 'fp_rect', 'fp_poly', 'fp_circle', 'fp_arc'):
+            continue
+        if not any(isinstance(c, list) and c[0] == 'layer' and c[1] == layer for c in g):
+            continue
+        pts = {}
+        for c in g:
+            if isinstance(c, list) and c[0] in ('start', 'mid', 'end', 'center'):
+                pts[c[0]] = (float(c[1]), float(c[2]))
+            if isinstance(c, list) and c[0] == 'pts':
+                pts.update({('xy', i): (float(q[1]), float(q[2])) for i, q in enumerate(c[1:]) if q[0] == 'xy'})
+        if g[0] == 'fp_circle':
+            (cx, cy), (ex, ey) = pts['center'], pts['end']
+            r = ((ex - cx) ** 2 + (ey - cy) ** 2) ** 0.5
+            pts = {'a': (cx - r, cy - r), 'b': (cx + r, cy + r)}
+        elif g[0] == 'fp_arc':
+            raise ValueError(f'{name}: arc courtyard not supported')
+        for x, y in pts.values():
+            xs.append(x)
+            ys.append(y)
+    if not xs:
+        raise ValueError(f'{name}: no courtyard')
+    return min(xs), min(ys), max(xs), max(ys)
+
+
+def parse_pads(name):
+    text = (LIB / f'{name}.kicad_mod').read_text()
+    pads = []
+    for m in re.finditer(r'\(pad "([^"]*)" (\w+) (\w+) \(at ([-\d.]+) ([-\d.]+)(?: [-\d.]+)?\) \(size ([-\d.]+) ([-\d.]+)\)(?: \(drill ([-\d.]+)\))?', text):
+        num, kind, shape, x, y, w, h, drill = m.groups()
+        pads.append(dict(num=num, kind=kind, x=float(x), y=float(y), w=float(w), h=float(h),
+                         drill=float(drill) if drill else None))
+    return pads
+
+
+def rot_pt(x, y, deg):
+    """KiCad footprint rotation: +deg is counter-clockwise on screen (Y down)."""
+    a = radians(deg)
+    return x * cos(a) + y * sin(a), -x * sin(a) + y * cos(a)
+
+
+def place_rect(rect, x, y, deg, back=False):
+    x0, y0, x1, y1 = rect
+    if back:
+        x0, x1 = -x1, -x0
+    pts = [rot_pt(px, py, deg) for px in (x0, x1) for py in (y0, y1)]
+    return (x + min(p[0] for p in pts), y + min(p[1] for p in pts),
+            x + max(p[0] for p in pts), y + max(p[1] for p in pts))
+
+
+def place_pt(px, py, x, y, deg, back=False):
+    if back:
+        px = -px
+    dx, dy = rot_pt(px, py, deg)
+    return x + dx, y + dy
+
+
+def rect_gap(a, b):
+    """Separating-axis gap between two axis-aligned rectangles (negative = overlap)."""
+    return max(b[0] - a[2], a[0] - b[2], b[1] - a[3], a[1] - b[3])
