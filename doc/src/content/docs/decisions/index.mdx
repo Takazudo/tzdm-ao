@@ -1,7 +1,36 @@
 ---
 title: "Decisions"
-description: "Scope and evidence precedence."
+description: "Scope, part selections, circuit changes, panel widths and the inrush hold."
 sidebar_position: 1
 ---
 
+## Scope: R01 is comparison only
+
 The historical 6HP and 16HP AO layouts are superseded. Use R01 as a comparison only. Exclude divergent upstream PR 371. Current approved AO decisions and revision-matched design files govern implementation. Exact owner evidence governs component claims. Moya resolves conflicts and release holds.
+
+## Parts: one shared selection for both boards
+
+OPA4197IPWR (three quads), LM393BIPWR, REF5050AIDGKR and TMUX7412FRRPR carry the circuit. Bourns PTV09A-4020F-B103 pots, Qingpu WQP518MA jacks and a JST PH header set the panel and power interface. Passive identities and their rejected candidates are on [A3 passive selection](/docs/research/a3-passive-selection/). The per-board result is in the [1U BOM](/docs/project/tzdm-ao-1u/bom/) and [3U BOM](/docs/project/tzdm-ao-3u/bom/).
+
+## Clamps: BAV199-7-F replaces BAT54S,215
+
+The BAT54S Schottky clamp's leakage at 50 °C pulled the simulated input impedance to 94.1 kΩ against the 98–102 kΩ gate. The Diodes Inc. BAV199-7-F low-leakage pair, with the same SOT-23 pin order, replaced it, and the clamp series resistance became 1 kΩ. BAT54S,215 keeps its evidence as a rejected candidate.
+
+## Compensation: 10 pF and 22 pF feedback capacitors
+
+The schematic-derived simulation set 10 pF C0G across the attenuverter, summer and sign-restore feedback, and 22 pF across the REFN5 inverter. With them every amplifier loop meets PM ≥ 50° and GM ≥ 8 dB in the model.
+
+## Widths: 1U at 14HP, 3U at 4HP
+
+| Variant | Rejected | Reason | Selected |
+| --- | --- | --- | --- |
+| tzdm-ao-1u | 10HP | −2.20 mm with A2 allowances | 14HP |
+| tzdm-ao-1u | 12HP | Routing left 17–50 connections open | |
+| tzdm-ao-3u | 2HP | −2.55 mm pot courtyard to card edge | 4HP |
+| tzdm-ao-3u | 3HP | Routing left at least 5 connections open | |
+
+Both boards use four layers at 0.8 mm (JLC04081H-3313) to keep rear depth low with a continuous inner AGND plane.
+
+## Inrush: kept as an open hold
+
+Fast hot-plug exceeds the 150 mA inrush limit. The author keeps it as an open hold rather than fitting a limiter now; the simulation records the minimum safe J4 rise time and the limiter options for that later decision.

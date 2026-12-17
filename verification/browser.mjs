@@ -40,7 +40,9 @@ try {
       assert.equal(data.overflow+data.clipped+data.images,0,key);
       return data;
     }
-    for (const [route,name] of [['/docs/project/how-we-work/','fixture'],['/docs/project/','project'],['/docs/components/','catalog']]) {
+    for (const [route,name] of [['/docs/project/how-we-work/','fixture'],['/docs/project/','project'],['/docs/components/','catalog'],
+        ['/docs/project/next-actions/','next-actions'],['/docs/decisions/','decisions'],['/docs/architecture/overview/','overview'],
+        ['/docs/project/tzdm-ao-1u/','variant-1u'],['/docs/project/tzdm-ao-3u/','variant-3u']]) {
       const before = baseline && await capture(baseline,route,'before-'+name);
       const after = await capture(origin,route,'after-'+name);
       if (before) for (const field of ['font','line','spacing']) assert.equal(after[field],before[field]);
@@ -56,6 +58,26 @@ try {
         ['/docs/components/integration/','integration',/No cross-component integration rule is declared/]]) {
       await capture(origin,route,name);
       assert.match(await page.locator('article').innerText(),expect,name);
+    }
+    for (const id of ['tzdm-ao-1u','tzdm-ao-3u']) {
+      const route = '/docs/project/'+id+'/bom/';
+      await capture(origin,route,'bom-'+id.slice(-2));
+      const article = page.locator('article');
+      const text = await article.innerText();
+      assert.match(text,/OPA4197IPWR/);
+      assert.match(text,/C2057327/);
+      assert.match(text,/not verified/);
+      assert.match(text,/BAT54S,215/);
+      assert.match(text,/Unverified · physical hold/);
+      assert.equal(await page.locator('#opa4197ipwr').count(),1);
+      const href = await article.locator('table a[href="/docs/components/records/opa4197ipwr/"]').first().getAttribute('href');
+      assert.equal((await fetch(origin+href)).status,200,href);
+      const fitted = article.locator('table').nth(1);
+      assert(await fitted.evaluate(t=>t.parentElement.scrollWidth>=t.parentElement.clientWidth && getComputedStyle(t.parentElement).overflowX==='auto'));
+      await fitted.scrollIntoViewIfNeeded();
+      await page.screenshot({path:out+'/after-bom-'+id.slice(-2)+'-table-'+width+'-'+colorScheme+'.png'});
+      await page.goto(origin+'/docs/project/'+id+'/',{waitUntil:'networkidle'});
+      assert.equal(await page.locator('article a[href="'+route+'"]').count()>0,true,'variant links its BOM');
     }
     await capture(origin,'/','home');
     await capture(origin,'/docs/verification/','grid');

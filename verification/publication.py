@@ -23,7 +23,7 @@ class Page(HTMLParser):
 root = Path('doc/dist')
 icons = {'favicon.svg','favicon.ico','favicon-16x16.png','favicon-32x32.png'}
 routes = """project project/next-actions project/how-we-work project/tzdm-ao-1u
-project/tzdm-ao-3u architecture architecture/overview research research/a3-passive-selection
+project/tzdm-ao-3u project/tzdm-ao-1u/bom project/tzdm-ao-3u/bom architecture architecture/overview research research/a3-passive-selection
 decisions verification components components/catalog components/records components/integration""".split()
 # Exact generated record routes: one per selected record, and the catalog must be populated.
 selection = json.loads(Path('circuit/publication/selection.json').read_text())
