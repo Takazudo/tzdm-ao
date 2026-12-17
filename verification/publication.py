@@ -1,6 +1,7 @@
 """Read-only release surface check, including hydration, search, and LLM outputs."""
 from html.parser import HTMLParser
 from pathlib import Path
+import json
 import re
 import sys
 
@@ -22,8 +23,14 @@ class Page(HTMLParser):
 root = Path('doc/dist')
 icons = {'favicon.svg','favicon.ico','favicon-16x16.png','favicon-32x32.png'}
 routes = """project project/next-actions project/how-we-work project/tzdm-ao-1u
-project/tzdm-ao-3u architecture architecture/overview research decisions verification
-components components/catalog components/records components/integration""".split()
+project/tzdm-ao-3u architecture architecture/overview research research/a3-passive-selection
+decisions verification components components/catalog components/records components/integration""".split()
+# Exact generated record routes: one per selected record, and the catalog must be populated.
+selection = json.loads(Path('circuit/publication/selection.json').read_text())
+records = sorted(p.name for p in Path('doc/src/content/docs/components/records').iterdir() if p.is_dir())
+if not records or len(records) != selection['expect']['records'] or len(records) != len(selection['recordIds']):
+    sys.exit(f"Record pages {len(records)} disagree with selection {selection['expect']['records']}")
+routes += [f'components/records/{slug}' for slug in records]
 expected = icons | {'404.html','index.html','__zfb/routes.json','llms.txt','llms-full.txt',
                     'search-index.json','robots.txt','theme-packs/index.json',
                     'theme-packs/graphite/meta.json','theme-packs/graphite/pack.css'}
