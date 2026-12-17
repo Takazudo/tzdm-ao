@@ -155,7 +155,7 @@ def build() -> Family:
        'jack fault protection', 'TMUX7412FRRPR', 'Texas Instruments', f'{LIB}:TI_RRP0016A')
     passive('R10K_1', 'VCC', 'SW_EN', 'switch enable feed')
     passive('R100K_1', 'SW_EN', 'AGND', 'switch enable pull-down')
-    passive('R10K_1', 'FAULT_N', 'REF5', 'fault flag pull-up to 5 V')
+    passive('R1K_1', 'FAULT_N', 'REF5', 'fault flag pull-up to 5 V')
 
     # Standalone +5 V reference and buffered +/-5 V.
     ic('U', 'REF5050AIDGKR', {1: {'1': None, '2': 'VCC', '3': None, '4': 'AGND', '5': 'REF_NR', '6': 'REF_RAW', '7': None, '8': None}},

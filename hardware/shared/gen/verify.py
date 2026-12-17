@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import re
 import json
 import shutil
 import subprocess
@@ -42,7 +43,7 @@ def expected():
 
 def kicad(*args):
     r = subprocess.run(['kicad-cli', *args], capture_output=True, text=True)
-    if r.returncode not in (0, 5):
+    if r.returncode:
         raise SystemExit(f'kicad-cli {" ".join(args)} failed: {r.stdout}{r.stderr}')
     return r
 
@@ -63,10 +64,46 @@ def netlist(path: Path):
         nodes = list(net.iter('node'))
         for node in nodes:
             n = name if not name.startswith('unconnected-') else None
-            got[(node.get('ref'), node.get('pin'))] = n
+            key = node.get('ref'), node.get('pin')
+            if key in got:
+                raise ValueError(f'duplicate XML pin {key}')
+            got[key] = n
     comps = {c.get('ref'): (c.findtext('fields/field[@name="MPN"]') or '', c.findtext('footprint') or '', c.findtext('value') or '')
              for c in root.iter('comp')}
     return got, comps
+
+
+def bom(rows):
+    seen = {}
+    for refs, value, fp, mpn, mfr, qty, dnp in rows:
+        names = []
+        for ref in refs.split(','):
+            if '-' not in ref:
+                names.append(ref)
+                continue
+            match = re.fullmatch(r'([A-Z]+)(\d+)-\1(\d+)', ref)
+            if not match or int(match[2]) >= int(match[3]):
+                raise ValueError(f'invalid range {ref}')
+            names.extend(match[1]+str(i) for i in range(int(match[2]), int(match[3])+1))
+        if dnp or len(names) != int(qty):
+            raise ValueError(f'quantity or population mismatch {refs}')
+        for ref in names:
+            if ref in seen:
+                raise ValueError(f'duplicate {ref}')
+            seen[ref] = value, fp, mpn, mfr
+    expected = {designator(p, spec.INSTANCE): (p.value, p.footprint, p.attributes['MPN'],
+                p.attributes['Manufacturer']) for p in spec.build().parts if p.in_bom}
+    if seen != expected:
+        raise ValueError(f'BOM mismatch {sorted(k for k in seen.keys() | expected.keys() if seen.get(k) != expected.get(k))}')
+    return seen
+
+
+def read_bom(path):
+    with path.open(newline='') as stream:
+        reader = csv.reader(stream, strict=True)
+        if next(reader) != ['Reference','Value','Footprint','MPN','Manufacturer','QUANTITY','DNP']:
+            raise ValueError('unexpected BOM header')
+        return list(reader)
 
 
 def check(out: Path, name: str, exp_pins, exp_meta) -> list[str]:
@@ -75,6 +112,11 @@ def check(out: Path, name: str, exp_pins, exp_meta) -> list[str]:
     n = sum(len(s['violations']) for s in erc['sheets'])
     if n:
         errs.append(f'{name}: {n} ERC violations')
+    rows = read_bom(out / f'{name}-bom.csv')
+    actual = bom(rows)
+    missing = sorted(k for k, fields in actual.items() if not all(fields))
+    if missing:
+        print(name, 'HOLD missing identity', *missing)
     got, comps = netlist(out / f'{name}.xml')
     for key, net in sorted(exp_pins.items()):
         if key[0].startswith('#'):
@@ -113,16 +155,26 @@ def mutate(kind: str, out: Path) -> list[str]:
         shutil.copytree(REPO / 'hardware', t / 'hardware')
         sheet = t / 'hardware/shared/ao.kicad_sch'
         s = sheet.read_text()
-        if kind == 'net-inversion':
-            # Swap the summer's polarity-restoring nets: the inverter output becomes SUM_NEG.
-            s = s.replace('(label "OUT_INTERNAL"', '(label "TMP_SWAP"', 1)
-        elif kind == 'swapped-pin':
-            # Exchange two labels on the attenuverter: + and - inputs.
-            s = s.replace('(label "ATTEN_G"', '(label "TMP_G"').replace('(label "ATTEN_SJ"', '(label "ATTEN_G"').replace('(label "TMP_G"', '(label "ATTEN_SJ"')
+        a, b, pin_a, pin_b = {
+            'net-inversion': ('SUM_NEG', 'OUT_INTERNAL', '8', '14'),
+            'swapped-pin': ('ATTEN_G', 'ATTEN_SJ', '3', '2'),
+        }[kind]
+        s = s.replace(f'(label "{a}"', '(label "TMP_SWAP"', 1)
+        s = s.replace(f'(label "{b}"', f'(label "{a}"', 1)
+        s = s.replace('(label "TMP_SWAP"', f'(label "{b}"', 1)
         sheet.write_text(s)
         o = out / f'mutant-{kind}'
         o.mkdir(parents=True, exist_ok=True)
-        return run(t, o)
+        errors = run(t, o)
+        for v in VARIANTS:
+            pins = netlist(out / f'{v}.xml')[0]
+            pins['U2', pin_a], pins['U2', pin_b] = b, a
+            if netlist(o / f'{v}.xml')[0] != pins:
+                raise ValueError(f'{v}: wrong mutation {kind}')
+            for pin, old, new in [(pin_a, a, b), (pin_b, b, a)]:
+                if f'{v}: U2.{pin} on {new}, expected {old}' not in errors:
+                    raise ValueError(f'{v}: missing diagnostic for {kind}')
+        return errors
 
 
 def main() -> int:
@@ -132,6 +184,8 @@ def main() -> int:
     a = ap.parse_args()
     out = a.out or Path(tempfile.mkdtemp(prefix='ao-verify-'))
     out.mkdir(parents=True, exist_ok=True)
+    if kicad('version').stdout.strip() != '10.0.9':
+        raise SystemExit('requires KiCad CLI 10.0.9')
     errs = run(REPO, out)
     for e in errs:
         print('FAIL', e)
@@ -140,6 +194,17 @@ def main() -> int:
     exp_pins, _ = expected()
     print(f'PASS: 2 variants, 0 ERC violations, {sum(1 for k in exp_pins if not k[0].startswith("#"))} pins match spec, variants identical; outputs in {out}')
     if a.mutate:
+        for v in VARIANTS:
+            rows = read_bom(out / f'{v}-bom.csv')
+            corrupt = [rows[1:], rows + rows[:1]]
+            for i in range(7):
+                corrupt.append([rows[0][:i] + ['999'] + rows[0][i+1:]] + rows[1:])
+            for bad in corrupt:
+                try:
+                    bom(bad)
+                except ValueError:
+                    continue
+                raise ValueError('corrupt BOM accepted')
         for kind in ('net-inversion', 'swapped-pin'):
             m = mutate(kind, out)
             if not m:
