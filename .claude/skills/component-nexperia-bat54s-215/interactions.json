@@ -8,9 +8,10 @@
       ],
       "fact_ids": [
         "fact-bat54s-215-ir-cd",
-        "fact-bat54s-215-vr-margin"
+        "fact-bat54s-215-vr-margin",
+        "fact-bat54s-215-zin-gate"
       ],
-      "conditions": "COM pin 3 on IN_CLAMP / CV_CLAMP behind 10 kOhm; up to 2 uA (25 C) reverse leakage imbalance could shift the clamp node by up to about 20 mV before the buffer.",
+      "conditions": "Historical: COM pin 3 on IN_CLAMP / CV_CLAMP behind 10 kOhm (later 1 kOhm); maximum reverse leakage at 50 C loaded the 100 kOhm input termination and broke the input impedance gate in simulation (94.1 kOhm). Reason for rejection.",
       "verdict": "NEEDS BENCH"
     }
   ]

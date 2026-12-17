@@ -36,6 +36,8 @@ Four columns describe state. None of them is a grade, and there is deliberately 
   | <EvidenceAnchor id="rec-rc0603fr-071r2l" />[RC0603FR-071R2L](/docs/components/records/rc0603fr-071r2l/)          | `rec-rc0603fr-071r2l`    | 1.2 Ohm 1% reference output damping                             | Fitted | VERIFIED   | AVAILABLE          | 0 of 3       |
   | <EvidenceAnchor id="rec-rc1210fr-07499rl" />[RC1210FR-07499RL](/docs/components/records/rc1210fr-07499rl/)       | `rec-rc1210fr-07499rl`   | 499 Ohm 1% 1210 output isolation                                | Fitted | VERIFIED   | AVAILABLE          | 1 of 4       |
   | <EvidenceAnchor id="rec-c0603c102j5gactu" />[C0603C102J5GACTU](/docs/components/records/c0603c102j5gactu/)       | `rec-c0603c102j5gactu`   | 1 nF C0G output loop compensation capacitor                     | Fitted | VERIFIED   | AVAILABLE          | 0 of 3       |
+  | <EvidenceAnchor id="rec-cc0603jrnpo9bn100" />[CC0603JRNPO9BN100](/docs/components/records/cc0603jrnpo9bn100/)    | `rec-cc0603jrnpo9bn100`  | 10 pF 5% 50 V C0G feedback compensation capacitor               | Fitted | VERIFIED   | AVAILABLE          | 0 of 3       |
+  | <EvidenceAnchor id="rec-cc0603jrnpo9bn220" />[CC0603JRNPO9BN220](/docs/components/records/cc0603jrnpo9bn220/)    | `rec-cc0603jrnpo9bn220`  | 22 pF 5% 50 V C0G feedback compensation capacitor               | Fitted | VERIFIED   | AVAILABLE          | 0 of 3       |
   | <EvidenceAnchor id="rec-grm188r71h104ka93d" />[GRM188R71H104KA93D](/docs/components/records/grm188r71h104ka93d/) | `rec-grm188r71h104ka93d` | 100 nF X7R IC supply decoupling capacitor                       | Fitted | UNRESOLVED | SOURCE UNAVAILABLE | 2 of 3       |
   | <EvidenceAnchor id="rec-cl31a106kbhnnne" />[CL31A106KBHNNNE](/docs/components/records/cl31a106kbhnnne/)          | `rec-cl31a106kbhnnne`    | 10 uF rail bulk and reference output capacitor                  | Fitted | VERIFIED   | AVAILABLE          | 1 of 4       |
   | <EvidenceAnchor id="rec-cl10a105kb8nnnc" />[CL10A105KB8NNNC](/docs/components/records/cl10a105kb8nnnc/)          | `rec-cl10a105kb8nnnc`    | 1 uF local rail and reference noise-reduction capacitor         | Fitted | VERIFIED   | AVAILABLE          | 1 of 4       |
@@ -47,7 +49,7 @@ Four columns describe state. None of them is a grade, and there is deliberately 
   | <EvidenceAnchor id="rec-lm393bipwr" />[LM393BIPWR](/docs/components/records/lm393bipwr/)                         | `rec-lm393bipwr`         | CLIP window comparator                                          | Fitted | VERIFIED   | AVAILABLE          | 3 of 7       |
   | <EvidenceAnchor id="rec-ref5050aidgkr" />[REF5050AIDGKR](/docs/components/records/ref5050aidgkr/)                | `rec-ref5050aidgkr`      | 5 V precision reference                                         | Fitted | VERIFIED   | AVAILABLE          | 3 of 7       |
   | <EvidenceAnchor id="rec-tmux7412frrpr" />[TMUX7412FRRPR](/docs/components/records/tmux7412frrpr/)                | `rec-tmux7412frrpr`      | jack fault protection switch                                    | Fitted | VERIFIED   | AVAILABLE          | 3 of 7       |
-  | <EvidenceAnchor id="rec-bat54s-215" />[BAT54S,215](/docs/components/records/bat54s-215/)                         | `rec-bat54s-215`         | series Schottky rail clamp                                      | Fitted | VERIFIED   | AVAILABLE          | 4 of 7       |
+  | <EvidenceAnchor id="rec-bav199-7-f" />[BAV199-7-F](/docs/components/records/bav199-7-f/)                         | `rec-bav199-7-f`         | low-leakage series diode pair, IN and OFFSET CV rail clamps     | Fitted | VERIFIED   | AVAILABLE          | 4 of 7       |
   | <EvidenceAnchor id="rec-bas16gw-qx" />[BAS16GW-QX](/docs/components/records/bas16gw-qx/)                         | `rec-bas16gw-qx`         | light bridge switching diode                                    | Fitted | VERIFIED   | AVAILABLE          | 2 of 6       |
   | <EvidenceAnchor id="rec-ss14-e3-61t" />[SS14-E3/61T](/docs/components/records/ss14-e3-61t/)                      | `rec-ss14-e3-61t`        | rail reverse-polarity Schottky                                  | Fitted | VERIFIED   | AVAILABLE          | 2 of 6       |
   | <EvidenceAnchor id="rec-aphhs1005qwf-d" />[APHHS1005QWF/D](/docs/components/records/aphhs1005qwf-d/)             | `rec-aphhs1005qwf-d`     | white indicator LED                                             | Fitted | VERIFIED   | AVAILABLE          | 3 of 6       |
@@ -101,7 +103,7 @@ One entry per record, carrying the orderable identity and every board placement.
 | Inventory line | `line-rc0603fr-0710kl`                |
 | Owner skill    | `component-yageo-rc-l-resistors`      |
 
-**Placements:** tzdm-ao-1u R3, R8, R10; tzdm-ao-3u R3, R8, R10
+**Placements:** tzdm-ao-1u R3; tzdm-ao-3u R3
 
 **Fit:** Fitted
 
@@ -126,7 +128,7 @@ One entry per record, carrying the orderable identity and every board placement.
 | Inventory line | `line-rc0603fr-071kl`                 |
 | Owner skill    | `component-yageo-rc-l-resistors`      |
 
-**Placements:** tzdm-ao-1u R5, R11, R13; tzdm-ao-3u R5, R11, R13
+**Placements:** tzdm-ao-1u R5, R8, R10, R11, R13; tzdm-ao-3u R5, R8, R10, R11, R13
 
 **Fit:** Fitted
 
@@ -335,6 +337,58 @@ One entry per record, carrying the orderable identity and every board placement.
 **Open coverage domains:** 0 open of 3 published
 
 [C0603C102J5GACTU record details](/docs/components/records/c0603c102j5gactu/) — Stored in the `component-kemet-c0603c102j5gactu` evidence bundle. Agent-resource links are disabled for this project.
+
+### CC0603JRNPO9BN100
+
+| Field          | Recorded value                                    |
+| -------------- | ------------------------------------------------- |
+| Record ID      | `rec-cc0603jrnpo9bn100`                           |
+| Kind           | standalone — audited in its own right             |
+| Manufacturer   | YAGEO                                             |
+| Function       | 10 pF 5% 50 V C0G feedback compensation capacitor |
+| Orderable ID   | `C106245`                                         |
+| Package        | `C0603`                                           |
+| Inventory line | `line-cc0603jrnpo9bn100`                          |
+| Also known as  | `10 pF C0G feedback compensation capacitor`       |
+| Owner skill    | `component-yageo-cc0603-c0g`                      |
+
+**Placements:** tzdm-ao-1u C23, C24, C25; tzdm-ao-3u C23, C24, C25
+
+**Fit:** Fitted
+
+**Identity state:** VERIFIED
+
+**Source state:** AVAILABLE
+
+**Open coverage domains:** 0 open of 3 published
+
+[CC0603JRNPO9BN100 record details](/docs/components/records/cc0603jrnpo9bn100/) — Stored in the `component-yageo-cc0603-c0g` evidence bundle. Agent-resource links are disabled for this project.
+
+### CC0603JRNPO9BN220
+
+| Field          | Recorded value                                    |
+| -------------- | ------------------------------------------------- |
+| Record ID      | `rec-cc0603jrnpo9bn220`                           |
+| Kind           | standalone — audited in its own right             |
+| Manufacturer   | YAGEO                                             |
+| Function       | 22 pF 5% 50 V C0G feedback compensation capacitor |
+| Orderable ID   | `C105620`                                         |
+| Package        | `C0603`                                           |
+| Inventory line | `line-cc0603jrnpo9bn220`                          |
+| Also known as  | `22 pF C0G feedback compensation capacitor`       |
+| Owner skill    | `component-yageo-cc0603-c0g`                      |
+
+**Placements:** tzdm-ao-1u C26; tzdm-ao-3u C26
+
+**Fit:** Fitted
+
+**Identity state:** VERIFIED
+
+**Source state:** AVAILABLE
+
+**Open coverage domains:** 0 open of 3 published
+
+[CC0603JRNPO9BN220 record details](/docs/components/records/cc0603jrnpo9bn220/) — Stored in the `component-yageo-cc0603-c0g` evidence bundle. Agent-resource links are disabled for this project.
 
 ### GRM188R71H104KA93D
 
@@ -609,18 +663,19 @@ One entry per record, carrying the orderable identity and every board placement.
 
 [TMUX7412FRRPR record details](/docs/components/records/tmux7412frrpr/) — Stored in the `component-ti-tmux7412frrpr` evidence bundle. Agent-resource links are disabled for this project.
 
-### BAT54S,215
+### BAV199-7-F
 
-| Field          | Recorded value                        |
-| -------------- | ------------------------------------- |
-| Record ID      | `rec-bat54s-215`                      |
-| Kind           | standalone — audited in its own right |
-| Manufacturer   | Nexperia                              |
-| Function       | series Schottky rail clamp            |
-| Orderable ID   | `C47546`                              |
-| Package        | `SOT23`                               |
-| Inventory line | `line-bat54s-215`                     |
-| Owner skill    | `component-nexperia-bat54s-215`       |
+| Field          | Recorded value                                              |
+| -------------- | ----------------------------------------------------------- |
+| Record ID      | `rec-bav199-7-f`                                            |
+| Kind           | standalone — audited in its own right                       |
+| Manufacturer   | Diodes Incorporated                                         |
+| Function       | low-leakage series diode pair, IN and OFFSET CV rail clamps |
+| Orderable ID   | `C155248`                                                   |
+| Package        | `SOT23`                                                     |
+| Inventory line | `line-bav199-7-f`                                           |
+| Also known as  | `low-leakage series diode rail clamp`                       |
+| Owner skill    | `component-diodes-bav199-7-f`                               |
 
 **Placements:** tzdm-ao-1u D3, D4; tzdm-ao-3u D3, D4
 
@@ -632,7 +687,7 @@ One entry per record, carrying the orderable identity and every board placement.
 
 **Open coverage domains:** 4 open of 7 published
 
-[BAT54S,215 record details](/docs/components/records/bat54s-215/) — Stored in the `component-nexperia-bat54s-215` evidence bundle. Agent-resource links are disabled for this project.
+[BAV199-7-F record details](/docs/components/records/bav199-7-f/) — Stored in the `component-diodes-bav199-7-f` evidence bundle. Agent-resource links are disabled for this project.
 
 ### BAS16GW-QX
 

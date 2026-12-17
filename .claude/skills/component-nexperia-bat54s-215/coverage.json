@@ -92,6 +92,20 @@
       "blocking_fact_ids": [
         "fact-bat54s-215-vr-margin"
       ]
+    },
+    {
+      "coverage_id": "cov-bat54s-215-selection",
+      "record_id": "rec-bat54s-215",
+      "domain": "selection",
+      "status": "OPEN",
+      "reason": "Rejected candidate: the schematic-derived simulation with this part maximum leakage gives 94.1 kOhm input impedance at 50 C against the 98-102 kOhm gate; a model result (NEEDS BENCH), not a measured violation.",
+      "fact_ids": [
+        "fact-bat54s-215-zin-gate",
+        "fact-bat54s-215-rejection"
+      ],
+      "blocking_fact_ids": [
+        "fact-bat54s-215-zin-gate"
+      ]
     }
   ]
 }

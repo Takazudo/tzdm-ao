@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "coverage": [
+    {
+      "coverage_id": "cov-cc0603jrnpo9bn100-identity",
+      "record_id": "rec-cc0603jrnpo9bn100",
+      "domain": "identity",
+      "status": "COVERED",
+      "reason": "Complete MPN and manufacturer named on the part-specific YAGEO sheet; LCSC listing confirms the order code.",
+      "fact_ids": [
+        "fact-cc0603jrnpo9bn100-manufacturer",
+        "fact-cc0603jrnpo9bn100-identity",
+        "fact-cc0603jrnpo9bn100-lcsc-identity"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-cc0603jrnpo9bn100-electrical-limits",
+      "record_id": "rec-cc0603jrnpo9bn100",
+      "domain": "electrical-limits",
+      "status": "COVERED",
+      "reason": "Capacitance, tolerance, rated voltage and C0G class are primary-source confirmed.",
+      "fact_ids": [
+        "fact-cc0603jrnpo9bn100-capacitance",
+        "fact-cc0603jrnpo9bn100-tolerance",
+        "fact-cc0603jrnpo9bn100-voltage",
+        "fact-cc0603jrnpo9bn100-dielectric"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-cc0603jrnpo9bn100-package",
+      "record_id": "rec-cc0603jrnpo9bn100",
+      "domain": "package",
+      "status": "COVERED",
+      "reason": "Case dimensions primary-source confirmed; land pattern is the project 0603 footprint.",
+      "fact_ids": [
+        "fact-cc0603jrnpo9bn100-dimensions"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-cc0603jrnpo9bn220-identity",
+      "record_id": "rec-cc0603jrnpo9bn220",
+      "domain": "identity",
+      "status": "COVERED",
+      "reason": "Complete MPN and manufacturer named on the part-specific YAGEO sheet; LCSC listing confirms the order code.",
+      "fact_ids": [
+        "fact-cc0603jrnpo9bn220-manufacturer",
+        "fact-cc0603jrnpo9bn220-identity",
+        "fact-cc0603jrnpo9bn220-lcsc-identity"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-cc0603jrnpo9bn220-electrical-limits",
+      "record_id": "rec-cc0603jrnpo9bn220",
+      "domain": "electrical-limits",
+      "status": "COVERED",
+      "reason": "Capacitance, tolerance, rated voltage and C0G class are primary-source confirmed.",
+      "fact_ids": [
+        "fact-cc0603jrnpo9bn220-capacitance",
+        "fact-cc0603jrnpo9bn220-tolerance",
+        "fact-cc0603jrnpo9bn220-voltage",
+        "fact-cc0603jrnpo9bn220-dielectric"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-cc0603jrnpo9bn220-package",
+      "record_id": "rec-cc0603jrnpo9bn220",
+      "domain": "package",
+      "status": "COVERED",
+      "reason": "Case dimensions primary-source confirmed; land pattern is the project 0603 footprint.",
+      "fact_ids": [
+        "fact-cc0603jrnpo9bn220-dimensions"
+      ],
+      "blocking_fact_ids": []
+    }
+  ]
+}

@@ -24,6 +24,7 @@ export default {
     integrationRules: ".claude/skills/circuit-spec-integration/references/rules.json",
     directRouting: ".claude/skills/component-spec-audit/references/direct-routing.json",
     vendorQualifiers: ".claude/skills/component-spec-audit/references/external-vendor-qualifiers.json",
+    candidates: ".claude/skills/component-spec-audit/references/candidates.json",
     sourceCache: ".circuit-cache/sources",
   },
   inventoryProvider: { kind: "manual" },

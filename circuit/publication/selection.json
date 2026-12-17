@@ -23,7 +23,6 @@
     "rec-lm393bipwr",
     "rec-ref5050aidgkr",
     "rec-tmux7412frrpr",
-    "rec-bat54s-215",
     "rec-bas16gw-qx",
     "rec-ss14-e3-61t",
     "rec-aphhs1005qwf-d",
@@ -32,7 +31,10 @@
     "rec-ptv09a-4020f-b103",
     "rec-b3b-ph-k-s",
     "rec-phr-3",
-    "rec-sph-002t-p0-5s"
+    "rec-sph-002t-p0-5s",
+    "rec-bav199-7-f",
+    "rec-cc0603jrnpo9bn100",
+    "rec-cc0603jrnpo9bn220"
   ],
   "sourceIds": [
     "src-acasa1003u1003p1at-a2-limits",
@@ -87,9 +89,6 @@
     "src-tmux7412frrpr-ds",
     "src-tmux7412frrpr-project",
     "src-tmux7412frrpr-lcsc",
-    "src-bat54s-215-ds",
-    "src-bat54s-215-project",
-    "src-bat54s-215-lcsc",
     "src-bas16gw-qx-ds",
     "src-bas16gw-qx-opn",
     "src-bas16gw-qx-project",
@@ -114,7 +113,17 @@
     "src-phr-3-ds",
     "src-phr-3-project",
     "src-sph-002t-p0-5s-ds",
-    "src-sph-002t-p0-5s-project"
+    "src-sph-002t-p0-5s-project",
+    "src-bav199-7-f-ds",
+    "src-bav199-7-f-lcsc",
+    "src-bav199-7-f-project",
+    "src-bav199-7-f-sim",
+    "src-cc0603jrnpo9bn100-ds",
+    "src-cc0603jrnpo9bn100-lcsc",
+    "src-cc0603jrnpo9bn100-project",
+    "src-cc0603jrnpo9bn220-ds",
+    "src-cc0603jrnpo9bn220-lcsc",
+    "src-cc0603jrnpo9bn220-project"
   ],
   "linkableSourceIds": [
     "src-acasa1003u1003p1at-ds",
@@ -149,9 +158,6 @@
     "src-tmux7412frrpr-ds",
     "src-tmux7412frrpr-project",
     "src-tmux7412frrpr-lcsc",
-    "src-bat54s-215-ds",
-    "src-bat54s-215-project",
-    "src-bat54s-215-lcsc",
     "src-bas16gw-qx-ds",
     "src-bas16gw-qx-opn",
     "src-bas16gw-qx-project",
@@ -175,7 +181,17 @@
     "src-phr-3-ds",
     "src-phr-3-project",
     "src-sph-002t-p0-5s-ds",
-    "src-sph-002t-p0-5s-project"
+    "src-sph-002t-p0-5s-project",
+    "src-bav199-7-f-ds",
+    "src-bav199-7-f-lcsc",
+    "src-bav199-7-f-project",
+    "src-bav199-7-f-sim",
+    "src-cc0603jrnpo9bn100-ds",
+    "src-cc0603jrnpo9bn100-lcsc",
+    "src-cc0603jrnpo9bn100-project",
+    "src-cc0603jrnpo9bn220-ds",
+    "src-cc0603jrnpo9bn220-lcsc",
+    "src-cc0603jrnpo9bn220-project"
   ],
   "documentSelections": [
     {
@@ -284,11 +300,6 @@
       "documentKind": "datasheet"
     },
     {
-      "recordId": "rec-bat54s-215",
-      "sourceId": "src-bat54s-215-ds",
-      "documentKind": "datasheet"
-    },
-    {
       "recordId": "rec-bas16gw-qx",
       "sourceId": "src-bas16gw-qx-ds",
       "documentKind": "datasheet"
@@ -332,6 +343,21 @@
       "recordId": "rec-sph-002t-p0-5s",
       "sourceId": "src-sph-002t-p0-5s-ds",
       "documentKind": "datasheet"
+    },
+    {
+      "recordId": "rec-bav199-7-f",
+      "sourceId": "src-bav199-7-f-ds",
+      "documentKind": "datasheet"
+    },
+    {
+      "recordId": "rec-cc0603jrnpo9bn100",
+      "sourceId": "src-cc0603jrnpo9bn100-ds",
+      "documentKind": "specification"
+    },
+    {
+      "recordId": "rec-cc0603jrnpo9bn220",
+      "sourceId": "src-cc0603jrnpo9bn220-ds",
+      "documentKind": "specification"
     }
   ],
   "documentExceptions": [
@@ -341,8 +367,8 @@
     }
   ],
   "expect": {
-    "records": 32,
-    "sources": 80,
+    "records": 34,
+    "sources": 87,
     "integrationRules": 0,
     "packages": 0
   }

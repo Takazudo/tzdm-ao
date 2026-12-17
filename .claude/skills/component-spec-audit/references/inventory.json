@@ -2,10 +2,10 @@
   "schema_version": 1,
   "generator_specs": [],
   "assertions": {
-    "orderable_lines": 32,
-    "fitted_lines": 32,
+    "orderable_lines": 34,
+    "fitted_lines": 34,
     "dnp_or_hand_fit_lines": 0,
-    "fitted_placements": 174,
+    "fitted_placements": 182,
     "dnp_placements": 0
   },
   "exclusions": [],
@@ -162,28 +162,8 @@
           "dnp": false
         },
         {
-          "board": "tzdm-ao-1u",
-          "refdes": "R8",
-          "dnp": false
-        },
-        {
-          "board": "tzdm-ao-1u",
-          "refdes": "R10",
-          "dnp": false
-        },
-        {
           "board": "tzdm-ao-3u",
           "refdes": "R3",
-          "dnp": false
-        },
-        {
-          "board": "tzdm-ao-3u",
-          "refdes": "R8",
-          "dnp": false
-        },
-        {
-          "board": "tzdm-ao-3u",
-          "refdes": "R10",
           "dnp": false
         }
       ],
@@ -217,6 +197,16 @@
         },
         {
           "board": "tzdm-ao-1u",
+          "refdes": "R8",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "R10",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-1u",
           "refdes": "R11",
           "dnp": false
         },
@@ -228,6 +218,16 @@
         {
           "board": "tzdm-ao-3u",
           "refdes": "R5",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "R8",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "R10",
           "dnp": false
         },
         {
@@ -540,6 +540,74 @@
         {
           "board": "tzdm-ao-3u",
           "refdes": "C6",
+          "dnp": false
+        }
+      ]
+    },
+    {
+      "line_id": "line-cc0603jrnpo9bn100",
+      "mpn": "CC0603JRNPO9BN100",
+      "manufacturer": "YAGEO",
+      "lcsc": "C106245",
+      "package": "C0603",
+      "dnp": false,
+      "owner_skill": "component-yageo-cc0603-c0g",
+      "identity_state": "VERIFIED",
+      "source_state": "AVAILABLE",
+      "function": "10 pF 5% 50 V C0G feedback compensation capacitor",
+      "placements": [
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "C23",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "C24",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "C25",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "C23",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "C24",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "C25",
+          "dnp": false
+        }
+      ]
+    },
+    {
+      "line_id": "line-cc0603jrnpo9bn220",
+      "mpn": "CC0603JRNPO9BN220",
+      "manufacturer": "YAGEO",
+      "lcsc": "C105620",
+      "package": "C0603",
+      "dnp": false,
+      "owner_skill": "component-yageo-cc0603-c0g",
+      "identity_state": "VERIFIED",
+      "source_state": "AVAILABLE",
+      "function": "22 pF 5% 50 V C0G feedback compensation capacitor",
+      "placements": [
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "C26",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "C26",
           "dnp": false
         }
       ]
@@ -966,27 +1034,33 @@
       "placements": [
         {
           "board": "tzdm-ao-1u",
-          "refdes": "U1"
+          "refdes": "U1",
+          "dnp": false
         },
         {
           "board": "tzdm-ao-1u",
-          "refdes": "U2"
+          "refdes": "U2",
+          "dnp": false
         },
         {
           "board": "tzdm-ao-1u",
-          "refdes": "U3"
+          "refdes": "U3",
+          "dnp": false
         },
         {
           "board": "tzdm-ao-3u",
-          "refdes": "U1"
+          "refdes": "U1",
+          "dnp": false
         },
         {
           "board": "tzdm-ao-3u",
-          "refdes": "U2"
+          "refdes": "U2",
+          "dnp": false
         },
         {
           "board": "tzdm-ao-3u",
-          "refdes": "U3"
+          "refdes": "U3",
+          "dnp": false
         }
       ]
     },
@@ -1004,11 +1078,13 @@
       "placements": [
         {
           "board": "tzdm-ao-1u",
-          "refdes": "U4"
+          "refdes": "U4",
+          "dnp": false
         },
         {
           "board": "tzdm-ao-3u",
-          "refdes": "U4"
+          "refdes": "U4",
+          "dnp": false
         }
       ]
     },
@@ -1026,11 +1102,13 @@
       "placements": [
         {
           "board": "tzdm-ao-1u",
-          "refdes": "U6"
+          "refdes": "U6",
+          "dnp": false
         },
         {
           "board": "tzdm-ao-3u",
-          "refdes": "U6"
+          "refdes": "U6",
+          "dnp": false
         }
       ]
     },
@@ -1048,41 +1126,47 @@
       "placements": [
         {
           "board": "tzdm-ao-1u",
-          "refdes": "U5"
+          "refdes": "U5",
+          "dnp": false
         },
         {
           "board": "tzdm-ao-3u",
-          "refdes": "U5"
+          "refdes": "U5",
+          "dnp": false
         }
       ]
     },
     {
-      "line_id": "line-bat54s-215",
-      "mpn": "BAT54S,215",
-      "manufacturer": "Nexperia",
-      "lcsc": "C47546",
+      "line_id": "line-bav199-7-f",
+      "mpn": "BAV199-7-F",
+      "manufacturer": "Diodes Incorporated",
+      "lcsc": "C155248",
       "package": "SOT23",
       "dnp": false,
-      "owner_skill": "component-nexperia-bat54s-215",
+      "owner_skill": "component-diodes-bav199-7-f",
       "identity_state": "VERIFIED",
       "source_state": "AVAILABLE",
-      "function": "series Schottky rail clamp",
+      "function": "low-leakage series diode pair, IN and OFFSET CV rail clamps",
       "placements": [
         {
           "board": "tzdm-ao-1u",
-          "refdes": "D3"
+          "refdes": "D3",
+          "dnp": false
         },
         {
           "board": "tzdm-ao-1u",
-          "refdes": "D4"
+          "refdes": "D4",
+          "dnp": false
         },
         {
           "board": "tzdm-ao-3u",
-          "refdes": "D3"
+          "refdes": "D3",
+          "dnp": false
         },
         {
           "board": "tzdm-ao-3u",
-          "refdes": "D4"
+          "refdes": "D4",
+          "dnp": false
         }
       ]
     },
@@ -1100,99 +1184,123 @@
       "placements": [
         {
           "board": "tzdm-ao-1u",
-          "refdes": "D5"
+          "refdes": "D5",
+          "dnp": false
         },
         {
           "board": "tzdm-ao-1u",
-          "refdes": "D6"
+          "refdes": "D6",
+          "dnp": false
         },
         {
           "board": "tzdm-ao-1u",
-          "refdes": "D7"
+          "refdes": "D7",
+          "dnp": false
         },
         {
           "board": "tzdm-ao-1u",
-          "refdes": "D8"
+          "refdes": "D8",
+          "dnp": false
         },
         {
           "board": "tzdm-ao-1u",
-          "refdes": "D10"
+          "refdes": "D10",
+          "dnp": false
         },
         {
           "board": "tzdm-ao-1u",
-          "refdes": "D11"
+          "refdes": "D11",
+          "dnp": false
         },
         {
           "board": "tzdm-ao-1u",
-          "refdes": "D12"
+          "refdes": "D12",
+          "dnp": false
         },
         {
           "board": "tzdm-ao-1u",
-          "refdes": "D13"
+          "refdes": "D13",
+          "dnp": false
         },
         {
           "board": "tzdm-ao-1u",
-          "refdes": "D15"
+          "refdes": "D15",
+          "dnp": false
         },
         {
           "board": "tzdm-ao-1u",
-          "refdes": "D16"
+          "refdes": "D16",
+          "dnp": false
         },
         {
           "board": "tzdm-ao-1u",
-          "refdes": "D17"
+          "refdes": "D17",
+          "dnp": false
         },
         {
           "board": "tzdm-ao-1u",
-          "refdes": "D18"
+          "refdes": "D18",
+          "dnp": false
         },
         {
           "board": "tzdm-ao-3u",
-          "refdes": "D5"
+          "refdes": "D5",
+          "dnp": false
         },
         {
           "board": "tzdm-ao-3u",
-          "refdes": "D6"
+          "refdes": "D6",
+          "dnp": false
         },
         {
           "board": "tzdm-ao-3u",
-          "refdes": "D7"
+          "refdes": "D7",
+          "dnp": false
         },
         {
           "board": "tzdm-ao-3u",
-          "refdes": "D8"
+          "refdes": "D8",
+          "dnp": false
         },
         {
           "board": "tzdm-ao-3u",
-          "refdes": "D10"
+          "refdes": "D10",
+          "dnp": false
         },
         {
           "board": "tzdm-ao-3u",
-          "refdes": "D11"
+          "refdes": "D11",
+          "dnp": false
         },
         {
           "board": "tzdm-ao-3u",
-          "refdes": "D12"
+          "refdes": "D12",
+          "dnp": false
         },
         {
           "board": "tzdm-ao-3u",
-          "refdes": "D13"
+          "refdes": "D13",
+          "dnp": false
         },
         {
           "board": "tzdm-ao-3u",
-          "refdes": "D15"
+          "refdes": "D15",
+          "dnp": false
         },
         {
           "board": "tzdm-ao-3u",
-          "refdes": "D16"
+          "refdes": "D16",
+          "dnp": false
         },
         {
           "board": "tzdm-ao-3u",
-          "refdes": "D17"
+          "refdes": "D17",
+          "dnp": false
         },
         {
           "board": "tzdm-ao-3u",
-          "refdes": "D18"
+          "refdes": "D18",
+          "dnp": false
         }
       ]
     },
@@ -1210,19 +1318,23 @@
       "placements": [
         {
           "board": "tzdm-ao-1u",
-          "refdes": "D1"
+          "refdes": "D1",
+          "dnp": false
         },
         {
           "board": "tzdm-ao-1u",
-          "refdes": "D2"
+          "refdes": "D2",
+          "dnp": false
         },
         {
           "board": "tzdm-ao-3u",
-          "refdes": "D1"
+          "refdes": "D1",
+          "dnp": false
         },
         {
           "board": "tzdm-ao-3u",
-          "refdes": "D2"
+          "refdes": "D2",
+          "dnp": false
         }
       ]
     },
@@ -1240,27 +1352,33 @@
       "placements": [
         {
           "board": "tzdm-ao-1u",
-          "refdes": "D9"
+          "refdes": "D9",
+          "dnp": false
         },
         {
           "board": "tzdm-ao-1u",
-          "refdes": "D14"
+          "refdes": "D14",
+          "dnp": false
         },
         {
           "board": "tzdm-ao-1u",
-          "refdes": "D19"
+          "refdes": "D19",
+          "dnp": false
         },
         {
           "board": "tzdm-ao-3u",
-          "refdes": "D9"
+          "refdes": "D9",
+          "dnp": false
         },
         {
           "board": "tzdm-ao-3u",
-          "refdes": "D14"
+          "refdes": "D14",
+          "dnp": false
         },
         {
           "board": "tzdm-ao-3u",
-          "refdes": "D19"
+          "refdes": "D19",
+          "dnp": false
         }
       ]
     },
@@ -1278,11 +1396,13 @@
       "placements": [
         {
           "board": "tzdm-ao-1u",
-          "refdes": "D20"
+          "refdes": "D20",
+          "dnp": false
         },
         {
           "board": "tzdm-ao-3u",
-          "refdes": "D20"
+          "refdes": "D20",
+          "dnp": false
         }
       ]
     },
@@ -1300,27 +1420,33 @@
       "placements": [
         {
           "board": "tzdm-ao-1u",
-          "refdes": "J1"
+          "refdes": "J1",
+          "dnp": false
         },
         {
           "board": "tzdm-ao-1u",
-          "refdes": "J2"
+          "refdes": "J2",
+          "dnp": false
         },
         {
           "board": "tzdm-ao-1u",
-          "refdes": "J3"
+          "refdes": "J3",
+          "dnp": false
         },
         {
           "board": "tzdm-ao-3u",
-          "refdes": "J1"
+          "refdes": "J1",
+          "dnp": false
         },
         {
           "board": "tzdm-ao-3u",
-          "refdes": "J2"
+          "refdes": "J2",
+          "dnp": false
         },
         {
           "board": "tzdm-ao-3u",
-          "refdes": "J3"
+          "refdes": "J3",
+          "dnp": false
         }
       ]
     },
@@ -1338,19 +1464,23 @@
       "placements": [
         {
           "board": "tzdm-ao-1u",
-          "refdes": "RV1"
+          "refdes": "RV1",
+          "dnp": false
         },
         {
           "board": "tzdm-ao-1u",
-          "refdes": "RV2"
+          "refdes": "RV2",
+          "dnp": false
         },
         {
           "board": "tzdm-ao-3u",
-          "refdes": "RV1"
+          "refdes": "RV1",
+          "dnp": false
         },
         {
           "board": "tzdm-ao-3u",
-          "refdes": "RV2"
+          "refdes": "RV2",
+          "dnp": false
         }
       ]
     },
@@ -1368,11 +1498,13 @@
       "placements": [
         {
           "board": "tzdm-ao-1u",
-          "refdes": "J4"
+          "refdes": "J4",
+          "dnp": false
         },
         {
           "board": "tzdm-ao-3u",
-          "refdes": "J4"
+          "refdes": "J4",
+          "dnp": false
         }
       ]
     },
