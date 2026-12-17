@@ -70,3 +70,7 @@ The first nine attempts were at 3HP (14.25 card). "Open" is freerouting's incomp
 Why 3HP did not route. Between the jack courtyards (9.5 wide on the axis) a 14.25 card leaves 2.0–2.1 mm strips on each side for everything that runs the length of the card. Those strips carry IN_PROT and CV_PROT (U1 sits at the top, 60–70 mm from the inputs), both reference rails, both supply rails and the three lamp drives. Every 3HP run ran out of track channels around J1–J3. The leftovers moved between runs but never fell below 5. The TSSOP-14 courtyard (6.0 × 7.7) is wider than the 5.9 mm axis band between jack pads and the 5.5 mm side strips, so U1–U3 cannot leave the pot and bottom regions to shorten the runs.
 
 The 3HP precision-outline route also had a fabrication problem. On the JLCPCB capability page, the ±0.10 routed-edge tolerance needs a board at least 50 × 50 with three tooling holes. A single 14.25 card could get it only inside an array. 4HP passes the width study at the regular ±0.20.
+
+## Rebuilds can change the In1 pour outlines slightly
+
+The KiCad 10.0.9 zone filler does not give byte-identical In1 VCC/VEE fills from run to run. Between two builds from the same committed inputs, the VCC fill came out at 512.167 and 512.098 mm², and the VEE fill at 593.998 and 594.072 mm². The In2 AGND fill, tracks, vias and footprints were identical. A rebuild can therefore show a diff confined to `filled_polygon` blocks. `test/check_board.py` is the acceptance gate. Byte equality of the board file is not.
