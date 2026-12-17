@@ -45,8 +45,8 @@
     ]
   },
   "sources": {
-    "available": 87,
-    "selected": 87,
+    "available": 88,
+    "selected": 88,
     "linkable": 66,
     "ids": [
       "src-acasa1003u1003p1at-a2-limits",
@@ -99,6 +99,7 @@
       "src-phr-3-ds",
       "src-phr-3-project",
       "src-ptv09a-4020f-b103-ds",
+      "src-ptv09a-4020f-b103-footprint",
       "src-ptv09a-4020f-b103-lcsc",
       "src-ptv09a-4020f-b103-project",
       "src-rc0603fr-07100kl-ds",
@@ -268,68 +269,68 @@
     {
       "key": "source.sourceId",
       "decision": "PUBLISH",
-      "emitted": 87,
+      "emitted": 88,
       "withheld": 0
     },
     {
       "key": "source.documentTitle",
       "decision": "PUBLISH",
-      "emitted": 87,
+      "emitted": 88,
       "withheld": 0
     },
     {
       "key": "source.documentNumber",
       "decision": "PUBLISH",
-      "emitted": 87,
+      "emitted": 88,
       "withheld": 0
     },
     {
       "key": "source.revision",
       "decision": "PUBLISH",
-      "emitted": 87,
+      "emitted": 88,
       "withheld": 0
     },
     {
       "key": "source.documentDate",
       "decision": "PUBLISH",
-      "emitted": 87,
+      "emitted": 88,
       "withheld": 0
     },
     {
       "key": "source.retrievalDate",
       "decision": "PUBLISH",
-      "emitted": 87,
+      "emitted": 88,
       "withheld": 0
     },
     {
       "key": "source.authorityClass",
       "decision": "PUBLISH",
-      "emitted": 87,
+      "emitted": 88,
       "withheld": 0
     },
     {
       "key": "source.availability",
       "decision": "PUBLISH",
-      "emitted": 87,
+      "emitted": 88,
       "withheld": 0
     },
     {
       "key": "source.locator",
       "decision": "PUBLISH",
-      "emitted": 87,
+      "emitted": 88,
       "withheld": 0
     },
     {
       "key": "source.printedPageLabel",
       "decision": "PUBLISH",
-      "emitted": 87,
+      "emitted": 88,
       "withheld": 0
     },
     {
       "key": "source.physicalPdfPageIndex",
       "decision": "DENY",
       "emitted": 0,
-      "withheld": 87
+      "withheld": 88
     },
     {
       "key": "source.authoritativeUrl",
@@ -341,19 +342,19 @@
       "key": "source.alternateAuthoritativeUrl",
       "decision": "DENY",
       "emitted": 0,
-      "withheld": 87
+      "withheld": 88
     },
     {
       "key": "source.sha256",
       "decision": "DENY",
       "emitted": 0,
-      "withheld": 87
+      "withheld": 88
     },
     {
       "key": "source.evidenceExtract",
       "decision": "DENY",
       "emitted": 0,
-      "withheld": 87
+      "withheld": 88
     },
     {
       "key": "fact.factId",
@@ -1036,6 +1037,12 @@
       "reason": "ABSOLUTE_HTTP_URL"
     },
     {
+      "sourceId": "src-ptv09a-4020f-b103-footprint",
+      "url": "",
+      "decision": "DENY",
+      "reason": "SOURCE_NOT_LINKABLE"
+    },
+    {
       "sourceId": "src-ptv09a-4020f-b103-lcsc",
       "url": "https://www.lcsc.com/product-detail/C5848782.html",
       "decision": "ALLOW",
@@ -1266,6 +1273,6 @@
     "publishedInteractions": 18,
     "publishedPinMaps": 34,
     "publishedRecords": 34,
-    "publishedSources": 87
+    "publishedSources": 88
   }
 }

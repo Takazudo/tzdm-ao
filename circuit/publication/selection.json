@@ -123,7 +123,8 @@
     "src-cc0603jrnpo9bn100-project",
     "src-cc0603jrnpo9bn220-ds",
     "src-cc0603jrnpo9bn220-lcsc",
-    "src-cc0603jrnpo9bn220-project"
+    "src-cc0603jrnpo9bn220-project",
+    "src-ptv09a-4020f-b103-footprint"
   ],
   "linkableSourceIds": [
     "src-acasa1003u1003p1at-ds",
@@ -368,7 +369,7 @@
   ],
   "expect": {
     "records": 34,
-    "sources": 87,
+    "sources": 88,
     "integrationRules": 0,
     "packages": 0
   }

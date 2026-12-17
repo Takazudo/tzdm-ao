@@ -33,7 +33,7 @@ This record in the catalog: [PTV09A-4020F-B103](/docs/components/catalog/#rec-pt
 
 **Source state:** AVAILABLE
 
-**Coverage:** 3 open of 6 published
+**Coverage:** 2 open of 6 published
 
 ## Documents and package
 
@@ -108,17 +108,13 @@ Coverage is stated one domain at a time and is never rolled up. A domain marked 
 
 <EvidenceAnchor id="cov-ptv09a-4020f-b103-package-and-land" />
 
-**Coverage ID:** `cov-ptv09a-4020f-b103-package-and-land` · **Status:** OPEN
+**Coverage ID:** `cov-ptv09a-4020f-b103-package-and-land` · **Status:** COVERED
 
-**Reason:** Tab holes deviate from the recommended slots.
+**Reason:** Footprint tab slots match the recommended 1.8 x 2.2 mm layout; physical tab entry stays NEEDS BENCH.
 
 **Facts in this domain:**
 
 - [`fact-ptv09a-4020f-b103-pcb-layout`](#fact-ptv09a-4020f-b103-pcb-layout)
-- [`fact-ptv09a-4020f-b103-tab-hole-fit`](#fact-ptv09a-4020f-b103-tab-hole-fit)
-
-**Blocked by:** these facts must be resolved before the domain can close. Each is listed in full under Facts.
-
 - [`fact-ptv09a-4020f-b103-tab-hole-fit`](#fact-ptv09a-4020f-b103-tab-hole-fit)
 
 ### mechanical fit
@@ -257,9 +253,9 @@ A value this project recorded about how the part is used here — a chosen opera
 
   **Fact:** `fact-ptv09a-4020f-b103-pcb-layout`
 
-  **Value:** `project`=pins dia 1.0 at y 7, x -2.5/0/2.5; tabs ROUND dia 1.8 at x +/-5.3; `row_offset_mm`=7; `tab_holes`=2 x 1.8 x 2.2 (+0.2) slots, 10.6 apart; `terminal_holes`=3 x dia 1.0 +0.2, pitch 2.5 (5.0 span) · **Unit:** `mm`
+  **Value:** `project`=pins dia 1.0 at y 7, x -2.5/0/2.5; tabs 1.8 x 2.2 oval slots at x +/-5.3; `row_offset_mm`=7; `tab_holes`=2 x 1.8 x 2.2 (+0.2) slots, 10.6 apart; `terminal_holes`=3 x dia 1.0 +0.2, pitch 2.5 (5.0 span) · **Unit:** `mm`
 
-  **Conditions:** Rear-mount layout; project tab holes are round 1.8 instead of 1.8 x 2.2 slots.
+  **Conditions:** Rear-mount layout; project tab slots now equal the recommended 1.8 x 2.2 nominal size.
 
   **Verdict:** PASS - primary-source confirmed · **Provenance:** PRIMARY-SPEC
 
@@ -271,13 +267,13 @@ A value this project recorded about how the part is used here — a chosen opera
 
   **Fact:** `fact-ptv09a-4020f-b103-tab-hole-fit`
 
-  **Value:** Round 1.8 mm tab holes are smaller than the 1.8 x 2.2 mm recommended slots; the tab may not enter. · **Unit:** `NONE`
+  **Value:** Project tab slots are 1.8 x 2.2 mm, equal to the recommended nominal slot; tab entry within the +0.2 hole tolerance and fabricated slot size is not measured. · **Unit:** `NONE`
 
-  **Conditions:** Needs a sample or an oval pad change.
+  **Conditions:** Footprint derived from the Bourns recommended layout; physical tab entry needs a sample.
 
   **Verdict:** NEEDS BENCH · **Provenance:** PROJECT-CHOICE
 
-  **Evidence:** [`src-ptv09a-4020f-b103-project`](#src-ptv09a-4020f-b103-project) — Section/table audit: footprint PTV09A-4020F pads 4/5 versus recommended layout figure
+  **Evidence:** [`src-ptv09a-4020f-b103-footprint`](#src-ptv09a-4020f-b103-footprint) — Section pads 4/5 of footprint PTV09A-4020F versus the recommended layout figure
 </EvidenceFact>
 
 <EvidenceFact>
@@ -411,6 +407,26 @@ Every document cited above, with its identification, when it was retrieved, and 
 **Availability:** AVAILABLE
 
 **Document URL:** [https://github.com/Takazudo/tzdm-ao/blob/cbb135ed30724d5efb6c7f69fd90828d214e0886/hardware/shared/gen/spec.py](https://github.com/Takazudo/tzdm-ao/blob/cbb135ed30724d5efb6c7f69fd90828d214e0886/hardware/shared/gen/spec.py)
+
+### AO derived PTV09A-4020F footprint
+
+<EvidenceAnchor id="src-ptv09a-4020f-b103-footprint" />
+
+**Source ID:** `src-ptv09a-4020f-b103-footprint` · **Authority:** PROJECT\_GENERATOR
+
+| Field           | Recorded value                                             |
+| --------------- | ---------------------------------------------------------- |
+| Document number | hardware/shared/lib/tzdm-ao.pretty/PTV09A-4020F.kicad\_mod |
+| Revision        | derived by hardware/shared/gen/library.py FOOTPRINT\_EDITS |
+| Document date   | 2026-12-17                                                 |
+| Retrieved       | 2026-12-17                                                 |
+| Printed page    | not paginated                                              |
+
+**Locator:** Section pads 4 and 5: thru\_hole oval, size 2.4 x 2.8, drill oval 1.8 x 2.2 at x -5.3 and +5.3
+
+**Availability:** AVAILABLE
+
+**Document URL:** no link is published for this source
 
 ### LCSC product page C5848782
 
