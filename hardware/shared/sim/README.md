@@ -95,5 +95,34 @@ partial power, rail loss, missing wiper and open sense are NOT RUN.
 
 ## Recorded results
 
-See `results/gates.csv`. The circuit changes proposed from these results are evaluated on a scratch copy only; this
-directory never edits `hardware/shared/gen/spec.py`.
+`results/` holds the full run of commit 3928f0e (`summary.json` lists the script hashes of that run; the later
+`record()` refactor and gate-label fix do not change any simulation). 37 solver fallbacks are listed in
+`retries.log`. The Monte Carlo row label says "8 vectors"; the run used the 10 vectors named above.
+
+| Gate | Status | Worst value and vector |
+| --- | --- | --- |
+| Combined loaded error | FAIL | 103.11 mV, id 142 (±9 V case), corner−, 12.6/12.6 V, 50 °C, Rs 100 Ω |
+| Gain and CV unity | FAIL | 0.0123 V/V at g = −1, same corner |
+| Input impedance DC / 1 kHz | FAIL | 94.1 kΩ at 50 °C with maximum BAT54 leakage |
+| Step response | FAIL | 99 % overshoot (100 pF load) |
+| Loop stability | FAIL | PM 12.3° U2A (U2C 28°, U2D 12°, U1D 39°) |
+| Inrush | FAIL | 5.3 A at 1 µs J4 rise; 218 mA at 1 ms; 120 mA at 2 ms (passes from 2 ms) |
+| R01 ordered, Monte Carlo, manual offset, REF accuracy/start/excursion, clip, overload, frequency, lamps, faults (powered), supply, thermal | PASS | see `gates.csv` |
+| Bridge loops at +5 V, unpowered isolation, noise, THD+N | NOT RUN | no operating point / not modelled |
+
+Diagnosis. The DC, gain and impedance failures share one cause: BAT54S reverse leakage (the fitted curve reaches
+the 2 µA/25 V maximum at 25 °C and grows ×5 by 50 °C) flows through the 10 kΩ clamp series resistors
+(R10/R12) and loads the 100 kΩ input termination. The step and stability failures come from the 100 kΩ inverting
+stages (U2A, U2C, U2D) and the 10 kΩ REFN5 inverter (U1D): the op amp input capacitance against the feedback
+resistance leaves 12–39° of phase margin, with up to 44 dB of closed-loop peaking near 1.4 MHz. The frequency gate
+still passes because it only judges flatness to 20 kHz. Inrush is set by the bulk capacitors behind the 2.2 Ω
+fusible resistors; LIMITS.md does not state a J4 rise time.
+
+Candidate fix, evaluated on a scratch copy only (not applied to `spec.py`): R10/R12 10 kΩ → 1 kΩ, 10 pF C0G
+across each 100 kΩ feedback resistor (ATTEN_SJ–ATTEN_OUT, SUM_SJ–SUM_NEG, INV_SJ–OUT_INTERNAL) and 22 pF C0G
+across REF_INV–REFN5. With it the combined error passes (50.3 mV), the step passes (2.9 % overshoot, 6.5 µs), the
+loops pass (minimum PM 62.0°, GM 13.4 dB), the frequency response passes (−3 dB at 83 kHz) and R01 ordered drops
+to 19.5 mV. Two failures remain: gain at the corner− stack (0.0065 V/V at 11.4/11.4 V, 50 °C; the grid without
+corner stacking reaches 0.0020) and input impedance (94.1 kΩ at 50 °C). Both need a clamp whose leakage at 50 °C
+is at most about 0.36× the BAT54 maximum curve (about 0.23 µS on the input node); the series resistor value does
+not change that.

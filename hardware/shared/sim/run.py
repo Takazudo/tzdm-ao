@@ -790,6 +790,21 @@ FID_CMP = 'LM393B via TI LM2903B vendor PSpice; ' + FID_SIG
 FID_SUP = 'SS14 datasheet-fitted substitute; downstream ICs as rail-scaled current sinks'
 
 
+BIG = ('dc-grid.csv', 'mc.csv', 'ordered-grid.csv')
+
+
+def record(out: Path):
+    """Copy one run's summaries into results/ (large per-vector CSVs gzipped with a fixed mtime)."""
+    rec = HERE / 'results'
+    rec.mkdir(exist_ok=True)
+    for p in sorted(out.iterdir()):
+        if p.name in BIG:
+            with p.open('rb') as src, gzip.GzipFile(rec / (p.name + '.gz'), 'wb', mtime=0) as dst:
+                shutil.copyfileobj(src, dst)
+        elif p.suffix in ('.json', '.csv', '.gz', '.log'):
+            shutil.copy(p, rec / p.name)
+
+
 class guard:
     """Run one gate block; a crash becomes a NOT RUN row with the error instead of aborting every later gate."""
 
@@ -925,7 +940,7 @@ def main():
             rows = solved(rows, 'Monte Carlo', gates)
             acc = [r for r in rows if abs(r['ideal']) <= 9]
             w = max(acc, key=lambda r: abs(r['err_mV']))
-            gates.append(gate(f'Monte Carlo seed {SEED}, {len(jobs)} draws, nominal case, 8 vectors', '<=100 mV',
+            gates.append(gate(f'Monte Carlo seed {SEED}, {len(jobs)} draws, nominal case, {len(jobs[0]["vectors"])} vectors', '<=100 mV',
                               f"{abs(w['err_mV']):.2f} mV", f"id {w['id']} | {w['batch']}",
                               'PASS' if abs(w['err_mV']) <= 100 else 'FAIL', FID_SIG,
                               'Draw parameters are reproduced from the seed by mc_draw(); see README for the subset.'))
@@ -1202,15 +1217,7 @@ def main():
         print(f"{g['gate'][:70]:70s} {g['status']:8s} {g['worst']}")
     print(f'elapsed {time.time() - t0:.0f} s')
     if a.record:
-        rec = HERE / 'results'
-        rec.mkdir(exist_ok=True)
-        for p in out.iterdir():
-            if p.suffix in ('.json', '.csv', '.gz', '.log') and p.name != 'mc.csv' and p.name != 'dc-grid.csv':
-                shutil.copy(p, rec / p.name)
-        for name in ('dc-grid.csv', 'mc.csv'):
-            if (out / name).exists():
-                with (out / name).open('rb') as src, gzip.open(rec / (name + '.gz'), 'wb', mtime=0) as dst:
-                    shutil.copyfileobj(src, dst)
+        record(out)
     return 1 if any(g['status'] == 'FAIL' for g in gates) else 0
 
 
