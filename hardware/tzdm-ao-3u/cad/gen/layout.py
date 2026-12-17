@@ -1,0 +1,74 @@
+"""Single geometry source for the tzdm-ao-3u card, panel, study and checks.
+
+Frame: millimetres, X right and Y down from the panel's top-left corner as seen
+from the front. The KiCad board origin is ORIGIN, so KiCad = ORIGIN + frame.
+The card's F side faces the panel; viewing KiCad from the top is the front view.
+"""
+
+ORIGIN = (100.0, 40.0)
+
+# Doepfer A-100 mechanical page: 128.5 mm panel height, 2 mm Al reference panel.
+# 3HP has no Doepfer row; 14.90 actual width per Elby Designs mechanical spec.
+HP_PITCH = 5.08
+HP = 3
+PANEL_W = 14.90
+PANEL_H = 128.5
+PANEL_T = 1.6  # JLCPCB FR-4 panel; Doepfer reference is 2.0 Al (see MECHANICAL.md)
+
+# Card: 108 tall centred (Elby: max PCB height 110), width chosen by test/width_study.py.
+CARD_W = 14.25
+CARD_H = 108.0
+CARD_X0 = (PANEL_W - CARD_W) / 2
+CARD_Y0 = (PANEL_H - CARD_H) / 2
+CARD_T = 0.8
+CARD_SEAT_Z = 9.0  # panel back to card F face, set by the 9.0 jack body depth
+
+AXIS_X = PANEL_W / 2
+
+# A2 stations (FIT.md): ATTEN, manual OFFSET, IN, OFFSET CV, OUT.
+STATIONS = {
+    'RV1': (AXIS_X, 20.0),
+    'RV2': (AXIS_X, 42.0),
+    'J1': (AXIS_X, 64.0),
+    'J2': (AXIS_X, 84.0),
+    'J3': (AXIS_X, 104.0),
+}
+LED_DROP = 9.4
+LEDS = {
+    'D9': (AXIS_X, 64.0 + LED_DROP),    # IN magnitude, white
+    'D14': (AXIS_X, 84.0 + LED_DROP),   # OFFSET CV magnitude, white
+    'D19': (AXIS_X - 2.0, 104.0 + LED_DROP),  # OUT magnitude, white
+    'D20': (AXIS_X + 2.0, 104.0 + LED_DROP),  # CLIP, red
+}
+
+# Board-only support: M3 hex standoff between the two pot courtyards.
+STANDOFF = (AXIS_X, 31.45)  # head 28.7-34.2 clears ATTEN label and OFFSET "0"
+STANDOFF_HOLE = 3.2
+PANEL_STANDOFF_HOLE = 3.4  # panel clearance for the front M3 screw
+STANDOFF_KEEPOUT = 6.6  # hex 5.5 AF = 6.35 across corners, plus 0.25
+
+# J4 power header on the B side, pins along X, pin row between RV2 pins and J1 sleeve pad.
+J4_PIN1 = (AXIS_X - 2.0, 53.6)
+
+# Panel holes.
+POT_HOLE = 6.8    # Bourns 6.0 +0/-0.1 shaft
+JACK_HOLE = 6.8   # WQP518MA 6.0 thread, tolerance 0.15; 6.6 goes negative at worst axis error
+LED_HOLE = 2.2    # trial 1.8 light guide
+FIX_X = 7.5       # Doepfer horizontal grid from panel left edge
+FIX_Y = (3.0, PANEL_H - 3.0)
+FIX_SLOT_W = 3.2
+FIX_SLOT_L = 4.2  # +/-0.5 horizontal float
+
+# Tolerances used by the width study and checks.
+OUTLINE_TOL_PRECISION = 0.10  # JLCPCB CNC outline, precision option
+OUTLINE_TOL_REGULAR = 0.20    # JLCPCB CNC outline, regular
+PLACEMENT_TOL = 0.10
+BODY_RESERVE = 0.10
+FACE_LOSS = 0.05
+ALIGN_TOL = 0.10
+AXIS_TOL = 0.05  # panel-hole to part-axis coincidence limit in the checks
+
+
+def k(x, y):
+    """Frame to KiCad absolute millimetres."""
+    return ORIGIN[0] + x, ORIGIN[1] + y

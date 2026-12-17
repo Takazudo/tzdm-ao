@@ -1,0 +1,46 @@
+(version 1)
+# tzdm-ao-3u design rules. Values from jlcpcb.com/capabilities/pcb-capabilities read
+# 2026-12-17 (multilayer 1 oz): trace/space 0.09/0.09, via 0.15 hole / 0.25 pad
+# (0.2 hole preferred), PTH annular 0.15 min / 0.20 recommended, via-to-hole 0.2,
+# pad-to-hole 0.45, copper to routed edge >= 0.2, silk line 0.15, text 1.0 high.
+# Silk-to-silk spacing stays at the board default (overlap only); fab text is excluded.
+# Project rules keep margin above those minimums. Net classes live in the shared
+# generator's .kicad_pro (not owned here), so classes are expressed as net-name rules.
+
+(rule "board edge copper"
+  (constraint edge_clearance (min 0.3mm)))
+
+(rule "default clearance"
+  (constraint clearance (min 0.12mm)))
+
+(rule "default track"
+  (constraint track_width (min 0.12mm) (opt 0.15mm)))
+
+(rule "via size"
+  (constraint hole_size (min 0.2mm))
+  (constraint via_diameter (min 0.45mm)))
+
+(rule "annular ring"
+  (constraint annular_width (min 0.15mm)))
+
+(rule "hole to hole"
+  (constraint hole_to_hole (min 0.25mm)))
+
+# Power class: raw, protected and return rails.
+(rule "power track"
+  (condition "A.NetName == '/AO/POS_RAW' || A.NetName == '/AO/NEG_RAW' || A.NetName == '/AO/POS_D' || A.NetName == '/AO/NEG_D' || A.NetName == '/AO/VCC' || A.NetName == '/AO/VEE' || A.NetName == '/AO/AGND'")
+  (constraint track_width (min 0.3mm) (opt 0.4mm)))
+
+(rule "power clearance"
+  (condition "A.NetName == '/AO/POS_RAW' || A.NetName == '/AO/NEG_RAW' || A.NetName == '/AO/POS_D' || A.NetName == '/AO/NEG_D'")
+  (constraint clearance (min 0.2mm)))
+
+# Sense class: references, Kelvin output sense, summing junctions and high-impedance wiper nodes.
+(rule "sense clearance"
+  (condition "A.NetName == '/AO/REF5' || A.NetName == '/AO/REFN5' || A.NetName == '/AO/REF_NR' || A.NetName == '/AO/REF_RAW' || A.NetName == '/AO/REF_OUT' || A.NetName == '/AO/REF_INV' || A.NetName == '/AO/OUT_SENSE' || A.NetName == '/AO/OUT_FB' || A.NetName == '/AO/OUT_TIP' || A.NetName == '/AO/SUM_SJ' || A.NetName == '/AO/ATTEN_SJ' || A.NetName == '/AO/INV_SJ' || A.NetName == '/AO/ATTEN_G' || A.NetName == '/AO/MANUAL_G'")
+  (constraint clearance (min 0.2mm)))
+
+# Light current loops stay off the summing and reference nets.
+(rule "lamp to sense"
+  (condition "(A.NetName == '/AO/LIN_P' || A.NetName == '/AO/LIN_N' || A.NetName == '/AO/LCV_P' || A.NetName == '/AO/LCV_N' || A.NetName == '/AO/LOUT_P' || A.NetName == '/AO/LOUT_N') && (B.NetName == '/AO/SUM_SJ' || B.NetName == '/AO/ATTEN_SJ' || B.NetName == '/AO/INV_SJ' || B.NetName == '/AO/REF5' || B.NetName == '/AO/REFN5')")
+  (constraint clearance (min 0.5mm)))
