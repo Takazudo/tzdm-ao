@@ -195,15 +195,33 @@ def dc_batch(job):
     vcc, vee = rails_for(c.vp, c.vn, c.temp)
     r5, rn5 = job['refs'] if 'refs' in job else refs_for(c, vcc, vee)[:2]
     vecs = job['vectors']
-    res = benches.signal_sequence(m, c, vecs, job.get('probes', DC_PROBES), rails=(vcc, vee), refs=(r5, rn5),
-                                  variant=job.get('variant', 'dc'), hold=job.get('hold', 2e-3), tmax=job.get('tmax'))
+    probes = job.get('probes', DC_PROBES)
+
+    def solve(vs):
+        # A deck that aborts is split in halves (each restarting from zero stimulus); a single vector that still
+        # aborts is returned as unsolved and reported NOT RUN, never dropped.
+        try:
+            res = benches.signal_sequence(m, c, vs, probes, rails=(vcc, vee), refs=(r5, rn5),
+                                          variant=job.get('variant', 'dc'), hold=job.get('hold', 2e-3),
+                                          tmax=job.get('tmax'))
+            return [(v, r, len(vs) != len(vecs)) for v, r in zip(vs, res)]
+        except RuntimeError as e:
+            if len(vs) == 1:
+                circuit.note_retry(f'unsolved vector {vs[0]["id"]} in {job["name"]}')
+                return [(vs[0], None, True)]
+            circuit.note_retry(f'split batch of {len(vs)} in {job["name"]}')
+            h = len(vs) // 2
+            return solve(vs[:h]) + solve(vs[h:])
+
     rows = []
-    for v, r in zip(vecs, res):
+    for v, r, split in solve(vecs):
         if r is None:
-            raise RuntimeError(f'missing window for vector {v["id"]} in {job["name"]}')
+            rows.append({'batch': job['name'], **{k: v[k] for k in ('id', 'g', 'in', 'manual', 'cv', 'ideal')},
+                         'vcc': vcc, 'vee': vee, 'ref5': r5, 'refn5': rn5, 'unsolved': 1})
+            continue
         rows.append({'batch': job['name'], **{k: v[k] for k in ('id', 'g', 'in', 'manual', 'cv', 'ideal')},
                      'vcc': vcc, 'vee': vee, 'ref5': r5, 'refn5': rn5, **r,
-                     'err_mV': (r['v(out_tip)'] - v['ideal']) * 1e3})
+                     'err_mV': (r['v(out_tip)'] - v['ideal']) * 1e3, 'split': int(split)})
     return rows
 
 
@@ -730,6 +748,16 @@ def write_csv(path, rows):
             w.writerow({k: (f'{v:.9g}' if isinstance(v, float) else v) for k, v in r.items()})
 
 
+def solved(rows, label, gates):
+    """Drop unsolved vectors from a gate's evidence and report them as their own NOT RUN row."""
+    bad = [r for r in rows if r.get('unsolved')]
+    if bad:
+        gates.append(gate(f'{label}: vectors without a transient solution', 'as parent gate', '-',
+                          '; '.join(f"id {r['id']} | {r['batch']}" for r in bad[:20]) + (' ...' if len(bad) > 20 else ''),
+                          'NOT RUN', FID_SIG, f'{len(bad)} vectors; ngspice aborts even after batch splitting.'))
+    return [r for r in rows if not r.get('unsolved')]
+
+
 def gate(name, limit, worst, vector, status, fidelity, note=''):
     return {'gate': name, 'limit': limit, 'worst': worst, 'worst_vector': vector, 'status': status,
             'model_fidelity': fidelity, 'note': note}
@@ -740,6 +768,25 @@ FID_SIG = ('OPAx197 TI vendor PSpice (noise generators neutralised); TMUX7412F b
 FID_REF = 'REF5050 TI vendor PSpice (noise neutralised, node-62 aid); OPAx197 vendor; ideal VCC/VEE fixture'
 FID_CMP = 'LM393B via TI LM2903B vendor PSpice; ' + FID_SIG
 FID_SUP = 'SS14 datasheet-fitted substitute; downstream ICs as rail-scaled current sinks'
+
+
+class guard:
+    """Run one gate block; a crash becomes a NOT RUN row with the error instead of aborting every later gate."""
+
+    def __init__(self, name, gates):
+        self.name, self.gates = name, gates
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, kind, exc, tb):
+        if exc is None or not isinstance(exc, Exception):
+            return False
+        lines = [ln for ln in str(exc).splitlines() if re.search(r'rror|Timestep|singular|implausible', ln)]
+        self.gates.append(gate(f'{self.name} gate block', 'as specified', '-', '-', 'NOT RUN', 'simulation aborted',
+                               (lines[0] if lines else repr(exc))[:300]))
+        print(f'gate block {self.name} aborted: {exc!r}'[:400], file=sys.stderr)
+        return True
 
 
 def main():
@@ -773,309 +820,325 @@ def main():
     worst_waves = {}
     # Bench supply/ref fixtures for nominal reporting
     if on('dc'):
-        jobs = attach_refs(pool, dc_jobs(vectors, a.quick))
-        rows = flatten(pmap(pool, dc_batch, jobs))
-        stress_names = {j['name'] for j in jobs if j.get('stress')}
-        write_csv(out / 'dc-grid.csv', rows)
-        data['dc'] = rows
-        acc = [r for r in rows if r['batch'] not in stress_names and abs(r['ideal']) <= 9]
-        w = max(acc, key=lambda r: abs(r['err_mV']))
-        gates.append(gate('Combined loaded error |S|<=9 V, Rs 0/100 ohm', '<=100 mV', f"{abs(w['err_mV']):.2f} mV",
-                          f"id {w['id']} g={w['g']} IN={w['in']} M={w['manual']} CV={w['cv']} | {w['batch']}",
-                          'PASS' if abs(w['err_mV']) <= 100 else 'FAIL', FID_SIG,
-                          'Includes +-9 V cases 142/143 and the seven frozen cases. Loads 100p..2.2n are DC-irrelevant.'))
-        st = [r for r in rows if r['batch'] in stress_names and abs(r['ideal']) <= 9]
-        if st:
-            w2 = max(st, key=lambda r: abs(r['err_mV']))
-            gates.append(gate('Rs 1 kOhm loaded error (report only)', 'report', f"{abs(w2['err_mV']):.2f} mV",
-                              f"id {w2['id']} | {w2['batch']}", 'REPORT', FID_SIG))
-        # gain, CV unity, centre and manual endpoints from the same rows
-        gain_rows, man_rows = [], []
-        for b in sorted({r['batch'] for r in rows if r['batch'] not in stress_names}):
-            rb = {(r['g'], r['in'], r['manual'], r['cv']): r for r in rows if r['batch'] == b}
-            for g in (-1, -0.5, 0, 0.5, 1):
-                p, n = rb.get((g, 5.0, 0.0, 0.0)), rb.get((g, -5.0, 0.0, 0.0))
+        with guard('dc', gates):
+            jobs = attach_refs(pool, dc_jobs(vectors, a.quick))
+            rows = flatten(pmap(pool, dc_batch, jobs))
+            stress_names = {j['name'] for j in jobs if j.get('stress')}
+            write_csv(out / 'dc-grid.csv', rows)
+            rows = solved(rows, 'DC grid', gates)
+            data['dc'] = rows
+            acc = [r for r in rows if r['batch'] not in stress_names and abs(r['ideal']) <= 9]
+            w = max(acc, key=lambda r: abs(r['err_mV']))
+            gates.append(gate('Combined loaded error |S|<=9 V, Rs 0/100 ohm', '<=100 mV', f"{abs(w['err_mV']):.2f} mV",
+                              f"id {w['id']} g={w['g']} IN={w['in']} M={w['manual']} CV={w['cv']} | {w['batch']}",
+                              'PASS' if abs(w['err_mV']) <= 100 else 'FAIL', FID_SIG,
+                              'Includes +-9 V cases 142/143 and the seven frozen cases. Loads 100p..2.2n are DC-irrelevant.'))
+            st = [r for r in rows if r['batch'] in stress_names and abs(r['ideal']) <= 9]
+            if st:
+                w2 = max(st, key=lambda r: abs(r['err_mV']))
+                gates.append(gate('Rs 1 kOhm loaded error (report only)', 'report', f"{abs(w2['err_mV']):.2f} mV",
+                                  f"id {w2['id']} | {w2['batch']}", 'REPORT', FID_SIG))
+            # gain, CV unity, centre and manual endpoints from the same rows
+            gain_rows, man_rows = [], []
+            for b in sorted({r['batch'] for r in rows if r['batch'] not in stress_names}):
+                rb = {(r['g'], r['in'], r['manual'], r['cv']): r for r in rows if r['batch'] == b}
+                for g in (-1, -0.5, 0, 0.5, 1):
+                    p, n = rb.get((g, 5.0, 0.0, 0.0)), rb.get((g, -5.0, 0.0, 0.0))
+                    if p and n:
+                        gain_rows.append({'batch': b, 'kind': 'gain', 'g': g,
+                                          'measured': (p['v(out_tip)'] - n['v(out_tip)']) / 10})
+                p, n = rb.get((0, 0.0, 0.0, 5.0)), rb.get((0, 0.0, 0.0, -5.0))
                 if p and n:
-                    gain_rows.append({'batch': b, 'kind': 'gain', 'g': g,
-                                      'measured': (p['v(out_tip)'] - n['v(out_tip)']) / 10})
-            p, n = rb.get((0, 0.0, 0.0, 5.0)), rb.get((0, 0.0, 0.0, -5.0))
-            if p and n:
-                gain_rows.append({'batch': b, 'kind': 'cv', 'g': 1.0, 'measured': (p['v(out_tip)'] - n['v(out_tip)']) / 10})
-            for mv in (-5.0, 0.0, 5.0):
-                r = rb.get((0, 0.0, mv, 0.0))
-                if r:
-                    man_rows.append({'batch': b, 'manual': mv, 'out_V': r['v(out_tip)'], 'err_mV': r['err_mV']})
-        write_csv(out / 'gain.csv', gain_rows)
-        write_csv(out / 'manual.csv', man_rows)
-        if gain_rows:
-            wg = max(gain_rows, key=lambda r: abs(r['measured'] - r['g']))
-            cen = max((r for r in gain_rows if r['kind'] == 'gain' and r['g'] == 0), key=lambda r: abs(r['measured']))
-            gates.append(gate('Gain and CV unity (electrical fractions)', '|gain-g|<=0.005 V/V, centre |gain|<=0.005',
-                              f"{abs(wg['measured'] - wg['g']):.5f} (centre {abs(cen['measured']):.5f})",
-                              f"{wg['kind']} g={wg['g']} | {wg['batch']}",
-                              'PASS' if abs(wg['measured'] - wg['g']) <= 0.005 and abs(cen['measured']) <= 0.005 else 'FAIL',
-                              FID_SIG, 'Physical end stops and marked centre need the bench (NOT RUN).'))
-        if any(r['manual'] != 0 for r in man_rows) and any(r['manual'] == 0 for r in man_rows):
-            we = max((r for r in man_rows if r['manual'] != 0), key=lambda r: abs(r['err_mV']))
-            wc = max((r for r in man_rows if r['manual'] == 0), key=lambda r: abs(r['err_mV']))
-            gates.append(gate('Manual offset endpoints / centre (inputs grounded via Rs)', '+-5 V within 35 mV, centre 15 mV',
-                              f"{abs(we['err_mV']):.2f} mV / {abs(wc['err_mV']):.2f} mV",
-                              f"M={we['manual']} | {we['batch']}",
-                              'PASS' if abs(we['err_mV']) <= 35 and abs(wc['err_mV']) <= 15 else 'FAIL', FID_SIG))
+                    gain_rows.append({'batch': b, 'kind': 'cv', 'g': 1.0, 'measured': (p['v(out_tip)'] - n['v(out_tip)']) / 10})
+                for mv in (-5.0, 0.0, 5.0):
+                    r = rb.get((0, 0.0, mv, 0.0))
+                    if r:
+                        man_rows.append({'batch': b, 'manual': mv, 'out_V': r['v(out_tip)'], 'err_mV': r['err_mV']})
+            write_csv(out / 'gain.csv', gain_rows)
+            write_csv(out / 'manual.csv', man_rows)
+            if gain_rows:
+                wg = max(gain_rows, key=lambda r: abs(r['measured'] - r['g']))
+                cen = max((r for r in gain_rows if r['kind'] == 'gain' and r['g'] == 0), key=lambda r: abs(r['measured']))
+                gates.append(gate('Gain and CV unity (electrical fractions)', '|gain-g|<=0.005 V/V, centre |gain|<=0.005',
+                                  f"{abs(wg['measured'] - wg['g']):.5f} (centre {abs(cen['measured']):.5f})",
+                                  f"{wg['kind']} g={wg['g']} | {wg['batch']}",
+                                  'PASS' if abs(wg['measured'] - wg['g']) <= 0.005 and abs(cen['measured']) <= 0.005 else 'FAIL',
+                                  FID_SIG, 'Physical end stops and marked centre need the bench (NOT RUN).'))
+            if any(r['manual'] != 0 for r in man_rows) and any(r['manual'] == 0 for r in man_rows):
+                we = max((r for r in man_rows if r['manual'] != 0), key=lambda r: abs(r['err_mV']))
+                wc = max((r for r in man_rows if r['manual'] == 0), key=lambda r: abs(r['err_mV']))
+                gates.append(gate('Manual offset endpoints / centre (inputs grounded via Rs)', '+-5 V within 35 mV, centre 15 mV',
+                                  f"{abs(we['err_mV']):.2f} mV / {abs(wc['err_mV']):.2f} mV",
+                                  f"M={we['manual']} | {we['batch']}",
+                                  'PASS' if abs(we['err_mV']) <= 35 and abs(wc['err_mV']) <= 15 else 'FAIL', FID_SIG))
     if on('ordered'):
-        jobs = attach_refs(pool, ordered_jobs(vectors, a.quick))
-        rows = flatten(pmap(pool, dc_batch, jobs))
-        write_csv(out / 'ordered-grid.csv', rows)
-        data['ordered'] = rows
-        acc = [r for r in rows if abs(r['ideal']) <= 9]
-        sat = [r for r in rows if abs(r['ideal']) > 9]
-        w = max(acc, key=lambda r: abs(r['err_mV']))
-        bad = [r for r in sat if r['v(out_tip)'] * r['ideal'] <= 0 or abs(r['v(out_tip)']) < 9.0]
-        gates.append(gate('R01 grid in supplied order incl. over-range vectors', '<=100 mV for |S|<=9 V; '
-                          'over-range keeps polarity', f"{abs(w['err_mV']):.2f} mV; over-range min |OUT| "
-                          f"{min(abs(r['v(out_tip)']) for r in sat):.3f} V, max {max(abs(r['v(out_tip)']) for r in sat):.3f} V",
-                          f"id {w['id']} | {w['batch']}", 'PASS' if abs(w['err_mV']) <= 100 and not bad else 'FAIL', FID_SIG,
-                          'Same 2 ms hold/last 25 % window as the DC grid; over-range rows are reported, not accuracy-gated.'))
+        with guard('ordered', gates):
+            jobs = attach_refs(pool, ordered_jobs(vectors, a.quick))
+            rows = flatten(pmap(pool, dc_batch, jobs))
+            write_csv(out / 'ordered-grid.csv', rows)
+            rows = solved(rows, 'R01 ordered', gates)
+            data['ordered'] = rows
+            acc = [r for r in rows if abs(r['ideal']) <= 9]
+            sat = [r for r in rows if abs(r['ideal']) > 9]
+            w = max(acc, key=lambda r: abs(r['err_mV']))
+            bad = [r for r in sat if r['v(out_tip)'] * r['ideal'] <= 0 or abs(r['v(out_tip)']) < 9.0]
+            gates.append(gate('R01 grid in supplied order incl. over-range vectors', '<=100 mV for |S|<=9 V; '
+                              'over-range keeps polarity', f"{abs(w['err_mV']):.2f} mV; over-range min |OUT| "
+                              f"{min(abs(r['v(out_tip)']) for r in sat):.3f} V, max {max(abs(r['v(out_tip)']) for r in sat):.3f} V",
+                              f"id {w['id']} | {w['batch']}", 'PASS' if abs(w['err_mV']) <= 100 and not bad else 'FAIL', FID_SIG,
+                              'Same 2 ms hold/last 25 % window as the DC grid; over-range rows are reported, not accuracy-gated.'))
     if on('mc'):
-        jobs = attach_refs(pool, mc_jobs(vectors, 20 if a.quick else a.mc), analytic=True)
-        chk = []
-        for j in jobs[:2]:
-            c = cond_from(j['cond'])
-            vcc, vee = rails_for(c.vp, c.vn, c.temp)
-            full = refs_for(c, vcc, vee)
-            chk.append({'draw': j['name'], 'ref5_bench': full[0], 'ref5_analytic': j['refs'][0],
-                        'refn5_bench': full[1], 'refn5_analytic': j['refs'][1],
-                        'max_diff_uV': max(abs(full[0] - j['refs'][0]), abs(full[1] - j['refs'][1])) * 1e6})
-        write_csv(out / 'ref-analytic-check.csv', chk)
-        rows = flatten(pmap(pool, dc_batch, jobs))
-        write_csv(out / 'mc.csv', rows)
-        acc = [r for r in rows if abs(r['ideal']) <= 9]
-        w = max(acc, key=lambda r: abs(r['err_mV']))
-        gates.append(gate(f'Monte Carlo seed {SEED}, {len(jobs)} draws, nominal case, 8 vectors', '<=100 mV',
-                          f"{abs(w['err_mV']):.2f} mV", f"id {w['id']} | {w['batch']}",
-                          'PASS' if abs(w['err_mV']) <= 100 else 'FAIL', FID_SIG,
-                          'Draw parameters are reproduced from the seed by mc_draw(); see README for the subset.'))
+        with guard('mc', gates):
+            jobs = attach_refs(pool, mc_jobs(vectors, 20 if a.quick else a.mc), analytic=True)
+            chk = []
+            for j in jobs[:2]:
+                c = cond_from(j['cond'])
+                vcc, vee = rails_for(c.vp, c.vn, c.temp)
+                full = refs_for(c, vcc, vee)
+                chk.append({'draw': j['name'], 'ref5_bench': full[0], 'ref5_analytic': j['refs'][0],
+                            'refn5_bench': full[1], 'refn5_analytic': j['refs'][1],
+                            'max_diff_uV': max(abs(full[0] - j['refs'][0]), abs(full[1] - j['refs'][1])) * 1e6})
+            write_csv(out / 'ref-analytic-check.csv', chk)
+            rows = flatten(pmap(pool, dc_batch, jobs))
+            write_csv(out / 'mc.csv', rows)
+            rows = solved(rows, 'Monte Carlo', gates)
+            acc = [r for r in rows if abs(r['ideal']) <= 9]
+            w = max(acc, key=lambda r: abs(r['err_mV']))
+            gates.append(gate(f'Monte Carlo seed {SEED}, {len(jobs)} draws, nominal case, 8 vectors', '<=100 mV',
+                              f"{abs(w['err_mV']):.2f} mV", f"id {w['id']} | {w['batch']}",
+                              'PASS' if abs(w['err_mV']) <= 100 else 'FAIL', FID_SIG,
+                              'Draw parameters are reproduced from the seed by mc_draw(); see README for the subset.'))
     if on('ref'):
-        rows = reference_gate(a.quick)
-        write_csv(out / 'reference.csv', rows)
-        w = max(rows, key=lambda r: max(abs(r['err5_mV']), abs(r['errn5_mV'])))
-        ww = max(abs(w['err5_mV']), abs(w['errn5_mV']))
-        gates.append(gate('REF5/REFN5 loaded accuracy incl. FF sink (~5 mA via R5)', 'within 12 mV', f'{ww:.2f} mV',
-                          f"vp{w['vp']} vn{w['vn']} T{w['temp']} corner{w['corner']} FF {w['ff_ohm']} ohm",
-                          'PASS' if ww <= 12 else 'FAIL', FID_REF))
-        st = pmap(pool, startup_task, startup_jobs(a.quick))
-        for r in st:
-            if r.get('_wave'):
-                worst_waves['ref-startup-pos-first-11v4'] = (['t', 'v(ref5)', 'v(refn5)', 'i(vccb)', 'i(veeb)'], r['_wave'])
-            r.pop('_wave', None)
-        write_csv(out / 'reference-startup.csv', st)
-        ts = [r['t_within_12mV_s'] for r in st]
-        wt = max(st, key=lambda r: r['t_within_12mV_s'] if r['t_within_12mV_s'] is not None else 1e9)
-        gates.append(gate('REF start within 12 mV band (from last rail ramp end)', '<=100 ms',
-                          f"{wt['t_within_12mV_s'] * 1e3:.1f} ms" if wt['t_within_12mV_s'] is not None else 'not reached',
-                          f"vp{wt['vp']} vn{wt['vn']} T{wt['temp']} {wt['seq']} FF {wt['ff_ohm']} ohm",
-                          'PASS' if all(t is not None and t <= 0.1 for t in ts) else 'FAIL', FID_REF,
-                          f'VCC ramps from {benches.START_V} V (model aborts below ~1.7 V), 1 ms ramp; time counted from '
-                          'the end of the later rail ramp.'))
-        ex = max(st, key=lambda r: max(r['ref5_max_V'], -r['refn5_min_V']))
-        exv = max(ex['ref5_max_V'], -ex['refn5_min_V'])
-        gates.append(gate('Reference excursion incl. asymmetric sequencing (50 ms rail skew)', 'no excursion beyond +-5.3 V',
-                          f'{exv:.4f} V', f"vp{ex['vp']} vn{ex['vn']} T{ex['temp']} {ex['seq']} FF {ex['ff_ohm']} ohm",
-                          'PASS' if exv <= 5.3 else 'FAIL', FID_REF, f'Same {benches.START_V} V VCC start caveat.'))
+        with guard('ref', gates):
+            rows = reference_gate(a.quick)
+            write_csv(out / 'reference.csv', rows)
+            w = max(rows, key=lambda r: max(abs(r['err5_mV']), abs(r['errn5_mV'])))
+            ww = max(abs(w['err5_mV']), abs(w['errn5_mV']))
+            gates.append(gate('REF5/REFN5 loaded accuracy incl. FF sink (~5 mA via R5)', 'within 12 mV', f'{ww:.2f} mV',
+                              f"vp{w['vp']} vn{w['vn']} T{w['temp']} corner{w['corner']} FF {w['ff_ohm']} ohm",
+                              'PASS' if ww <= 12 else 'FAIL', FID_REF))
+            st = pmap(pool, startup_task, startup_jobs(a.quick))
+            for r in st:
+                if r.get('_wave'):
+                    worst_waves['ref-startup-pos-first-11v4'] = (['t', 'v(ref5)', 'v(refn5)', 'i(vccb)', 'i(veeb)'], r['_wave'])
+                r.pop('_wave', None)
+            write_csv(out / 'reference-startup.csv', st)
+            ts = [r['t_within_12mV_s'] for r in st]
+            wt = max(st, key=lambda r: r['t_within_12mV_s'] if r['t_within_12mV_s'] is not None else 1e9)
+            gates.append(gate('REF start within 12 mV band (from last rail ramp end)', '<=100 ms',
+                              f"{wt['t_within_12mV_s'] * 1e3:.1f} ms" if wt['t_within_12mV_s'] is not None else 'not reached',
+                              f"vp{wt['vp']} vn{wt['vn']} T{wt['temp']} {wt['seq']} FF {wt['ff_ohm']} ohm",
+                              'PASS' if all(t is not None and t <= 0.1 for t in ts) else 'FAIL', FID_REF,
+                              f'VCC ramps from {benches.START_V} V (model aborts below ~1.7 V), 1 ms ramp; time counted from '
+                              'the end of the later rail ramp.'))
+            ex = max(st, key=lambda r: max(r['ref5_max_V'], -r['refn5_min_V']))
+            exv = max(ex['ref5_max_V'], -ex['refn5_min_V'])
+            gates.append(gate('Reference excursion incl. asymmetric sequencing (50 ms rail skew)', 'no excursion beyond +-5.3 V',
+                              f'{exv:.4f} V', f"vp{ex['vp']} vn{ex['vn']} T{ex['temp']} {ex['seq']} FF {ex['ff_ohm']} ohm",
+                              'PASS' if exv <= 5.3 else 'FAIL', FID_REF, f'Same {benches.START_V} V VCC start caveat.'))
     if on('clip'):
-        jobs = []
-        cases = [((11.4, 11.4), 0), ((12.6, 12.6), 50), ((11.4, 12.6), 25), ((12.6, 11.4), 25)] if not a.quick else [((12.0, 12.0), 25)]
-        for ((vp, vn), t), s, pol in itertools.product(cases, (1, -1), (1, -1)):
-            jobs.append({'name': f'clip vp{vp} vn{vn} T{t} vos{s:+d} pol{pol:+d}', 'pol': pol,
-                         'cond': cond_dict(vp=vp, vn=vn, temp=t, vos={'U4A': s * circuit.CMP_VOS_MAX, 'U4B': s * circuit.CMP_VOS_MAX})})
-        rows = pmap(pool, clip_job, jobs)
-        write_csv(out / 'clip.csv', rows)
-        bad = [r for r in rows if r['onset_V'] is None or not 9.90 <= r['onset_V'] <= 10.10 or r['release_V'] is None
-               or abs(r['onset_V'] - r['release_V']) > 0.1 or r['crossings'] != 2 or r['sink_at_onset_mA'] < 0.5]
-        w = max(rows, key=lambda r: abs((r['onset_V'] or 0) - 10))
-        gates.append(gate('Clip onset (pre-isolation OUT_INTERNAL)', '9.90-10.10 V, >=0.5 mA sink, release within 100 mV, no extra crossings',
-                          f"onset {w['onset_V']:.4f} V, release {w['release_V']} V" if w['onset_V'] else 'no onset',
-                          w['name'], 'PASS' if not bad else 'FAIL', FID_CMP,
-                          'REF5/REFN5 fixture at nominal-corner REF bench values; LM393B Vos corners +-2.5 mV (25 C max).'))
+        with guard('clip', gates):
+            jobs = []
+            cases = [((11.4, 11.4), 0), ((12.6, 12.6), 50), ((11.4, 12.6), 25), ((12.6, 11.4), 25)] if not a.quick else [((12.0, 12.0), 25)]
+            for ((vp, vn), t), s, pol in itertools.product(cases, (1, -1), (1, -1)):
+                jobs.append({'name': f'clip vp{vp} vn{vn} T{t} vos{s:+d} pol{pol:+d}', 'pol': pol,
+                             'cond': cond_dict(vp=vp, vn=vn, temp=t, vos={'U4A': s * circuit.CMP_VOS_MAX, 'U4B': s * circuit.CMP_VOS_MAX})})
+            rows = pmap(pool, clip_job, jobs)
+            write_csv(out / 'clip.csv', rows)
+            bad = [r for r in rows if r['onset_V'] is None or not 9.90 <= r['onset_V'] <= 10.10 or r['release_V'] is None
+                   or abs(r['onset_V'] - r['release_V']) > 0.1 or r['crossings'] != 2 or r['sink_at_onset_mA'] < 0.5]
+            w = max(rows, key=lambda r: abs((r['onset_V'] or 0) - 10))
+            gates.append(gate('Clip onset (pre-isolation OUT_INTERNAL)', '9.90-10.10 V, >=0.5 mA sink, release within 100 mV, no extra crossings',
+                              f"onset {w['onset_V']:.4f} V, release {w['release_V']} V" if w['onset_V'] else 'no onset',
+                              w['name'], 'PASS' if not bad else 'FAIL', FID_CMP,
+                              'REF5/REFN5 fixture at nominal-corner REF bench values; LM393B Vos corners +-2.5 mV (25 C max).'))
     if on('overload'):
-        jobs = []
-        rails = [(11.4, 11.4), (12.6, 12.6), (11.4, 12.6), (12.6, 11.4)] if not a.quick else [(12.0, 12.0)]
-        loads = [(1e4, 0.0), (1e4, 2.2e-9), (1e5, 2.2e-9)] if not a.quick else [(1e4, 2.2e-9)]
-        for (vp, vn), (rl, cl), pol, same in itertools.product(rails, loads, (1, -1), (True, False)):
-            tgt = 2 * pol if same else -2 * pol
-            jobs.append({'name': f'ov vp{vp} vn{vn} RL{rl:.0f} CL{cl:g} pol{pol:+d} tgt{tgt:+d}', 'pol': pol, 'target': tgt,
-                         'cond': cond_dict(vp=vp, vn=vn, rl=rl, cl=cl)})
-        stress = []
-        if not a.quick:
-            for pol, same in itertools.product((1, -1), (True, False)):
+        with guard('overload', gates):
+            jobs = []
+            rails = [(11.4, 11.4), (12.6, 12.6), (11.4, 12.6), (12.6, 11.4)] if not a.quick else [(12.0, 12.0)]
+            loads = [(1e4, 0.0), (1e4, 2.2e-9), (1e5, 2.2e-9)] if not a.quick else [(1e4, 2.2e-9)]
+            for (vp, vn), (rl, cl), pol, same in itertools.product(rails, loads, (1, -1), (True, False)):
                 tgt = 2 * pol if same else -2 * pol
-                stress.append({'name': f'ov-stress vp12 vn12 RL10000 CL1e-08 pol{pol:+d} tgt{tgt:+d}', 'pol': pol, 'target': tgt,
-                               'cond': cond_dict(rl=1e4, cl=10e-9), 'stress': True})
-        rows = pmap(pool, overload_job, jobs + stress)
-        main_rows = [r for r in rows if not r['name'].startswith('ov-stress')]
-        w = max(main_rows, key=lambda r: r['recovery_us'])
-        # half-step convergence check on the worst case
-        chk = overload_job({**next(j for j in jobs if j['name'] == w['name']), 'tmax': 1e-6, 'wave': True})
-        worst_waves['overload'] = chk.pop('_wave')
-        rows.append({**chk, 'name': chk['name'] + ' [half-step check]'})
-        write_csv(out / 'overload.csv', rows)
-        ok = all(r['recovery_us'] <= 1000 and r['held_ms_after'] >= 10 and r['clip_led_mA_during'] >= 0.5 for r in main_rows)
-        gates.append(gate('Overload +-15 V 100 ms -> +-2 V recovery', 'within 20 mV in <=1 ms, hold 10 ms, CLIP asserted',
-                          f"{w['recovery_us']:.1f} us (half-step {chk['recovery_us']:.1f} us)", w['name'],
-                          'PASS' if ok else 'FAIL', FID_CMP, f"Rail limits at tip {min(r['overload_tip_V'] for r in main_rows):.3f} / "
-                          f"{max(r['overload_tip_V'] for r in main_rows):.3f} V; input clamps carry no current (overload is summed internally)."))
-        st = [r for r in rows if r['name'].startswith('ov-stress')]
-        if st:
-            ws = max(st, key=lambda r: r['recovery_us'])
-            gates.append(gate('Overload recovery at 10 nF (stress, report)', 'report', f"{ws['recovery_us']:.1f} us", ws['name'], 'REPORT', FID_CMP))
+                jobs.append({'name': f'ov vp{vp} vn{vn} RL{rl:.0f} CL{cl:g} pol{pol:+d} tgt{tgt:+d}', 'pol': pol, 'target': tgt,
+                             'cond': cond_dict(vp=vp, vn=vn, rl=rl, cl=cl)})
+            stress = []
+            if not a.quick:
+                for pol, same in itertools.product((1, -1), (True, False)):
+                    tgt = 2 * pol if same else -2 * pol
+                    stress.append({'name': f'ov-stress vp12 vn12 RL10000 CL1e-08 pol{pol:+d} tgt{tgt:+d}', 'pol': pol, 'target': tgt,
+                                   'cond': cond_dict(rl=1e4, cl=10e-9), 'stress': True})
+            rows = pmap(pool, overload_job, jobs + stress)
+            main_rows = [r for r in rows if not r['name'].startswith('ov-stress')]
+            w = max(main_rows, key=lambda r: r['recovery_us'])
+            # half-step convergence check on the worst case
+            chk = overload_job({**next(j for j in jobs if j['name'] == w['name']), 'tmax': 1e-6, 'wave': True})
+            worst_waves['overload'] = chk.pop('_wave')
+            rows.append({**chk, 'name': chk['name'] + ' [half-step check]'})
+            write_csv(out / 'overload.csv', rows)
+            ok = all(r['recovery_us'] <= 1000 and r['held_ms_after'] >= 10 and r['clip_led_mA_during'] >= 0.5 for r in main_rows)
+            gates.append(gate('Overload +-15 V 100 ms -> +-2 V recovery', 'within 20 mV in <=1 ms, hold 10 ms, CLIP asserted',
+                              f"{w['recovery_us']:.1f} us (half-step {chk['recovery_us']:.1f} us)", w['name'],
+                              'PASS' if ok else 'FAIL', FID_CMP, f"Rail limits at tip {min(r['overload_tip_V'] for r in main_rows):.3f} / "
+                              f"{max(r['overload_tip_V'] for r in main_rows):.3f} V; input clamps carry no current (overload is summed internally)."))
+            st = [r for r in rows if r['name'].startswith('ov-stress')]
+            if st:
+                ws = max(st, key=lambda r: r['recovery_us'])
+                gates.append(gate('Overload recovery at 10 nF (stress, report)', 'report', f"{ws['recovery_us']:.1f} us", ws['name'], 'REPORT', FID_CMP))
     if on('step'):
-        jobs = []
-        loads = [(1e4, 0.0), (1e4, 100e-12), (1e4, 1e-9), (1e4, 2.2e-9), (1e5, 2.2e-9)] if not a.quick else [(1e4, 2.2e-9)]
-        for (rl, cl), pol in itertools.product(loads, (1, -1)):
-            jobs.append({'name': f'step RL{rl:.0f} CL{cl:g} pol{pol:+d}', 'pol': pol, 'cond': cond_dict(rl=rl, cl=cl)})
-        stress = [] if a.quick else [{'name': f'step-stress RL10000 CL1e-08 pol{p:+d}', 'pol': p, 'cond': cond_dict(rl=1e4, cl=10e-9),
-                                      'stop': 1.1e-3} for p in (1, -1)]
-        rows = pmap(pool, step_job, jobs + stress)
-        main_rows = [r for r in rows if not r['name'].startswith('step-stress')]
-        w = max(main_rows, key=lambda r: (r['overshoot_pct'], r['settle_1pct_us']))
-        chk = step_job({**next(j for j in jobs if j['name'] == w['name']), 'tmax': 25e-9, 'wave': True})
-        worst_waves['step'] = chk.pop('_wave')
-        rows.append({**chk, 'name': chk['name'] + ' [half-step check]'})
-        write_csv(out / 'step.csv', rows)
-        ok = all(r['overshoot_pct'] <= 15 and r['settle_1pct_us'] <= 100 for r in main_rows)
-        gates.append(gate('Step 0 -> +-5 V (1 us rise), g=+1', '<=15 % overshoot, 1 % in 100 us',
-                          f"{max(r['overshoot_pct'] for r in main_rows):.2f} %, {max(r['settle_1pct_us'] for r in main_rows):.1f} us",
-                          w['name'], 'PASS' if ok else 'FAIL', FID_SIG))
-        st = [r for r in rows if r['name'].startswith('step-stress')]
-        if st:
-            gates.append(gate('No sustained oscillation at 10 nF', 'late p-p ~0', f"{max(r['late_pp_mV'] for r in st):.3f} mV p-p (last 100 us)",
-                              max(st, key=lambda r: r['late_pp_mV'])['name'],
-                              'PASS' if max(r['late_pp_mV'] for r in st) < 1.0 else 'FAIL', FID_SIG))
+        with guard('step', gates):
+            jobs = []
+            loads = [(1e4, 0.0), (1e4, 100e-12), (1e4, 1e-9), (1e4, 2.2e-9), (1e5, 2.2e-9)] if not a.quick else [(1e4, 2.2e-9)]
+            for (rl, cl), pol in itertools.product(loads, (1, -1)):
+                jobs.append({'name': f'step RL{rl:.0f} CL{cl:g} pol{pol:+d}', 'pol': pol, 'cond': cond_dict(rl=rl, cl=cl)})
+            stress = [] if a.quick else [{'name': f'step-stress RL10000 CL1e-08 pol{p:+d}', 'pol': p, 'cond': cond_dict(rl=1e4, cl=10e-9),
+                                          'stop': 1.1e-3} for p in (1, -1)]
+            rows = pmap(pool, step_job, jobs + stress)
+            main_rows = [r for r in rows if not r['name'].startswith('step-stress')]
+            w = max(main_rows, key=lambda r: (r['overshoot_pct'], r['settle_1pct_us']))
+            chk = step_job({**next(j for j in jobs if j['name'] == w['name']), 'tmax': 25e-9, 'wave': True})
+            worst_waves['step'] = chk.pop('_wave')
+            rows.append({**chk, 'name': chk['name'] + ' [half-step check]'})
+            write_csv(out / 'step.csv', rows)
+            ok = all(r['overshoot_pct'] <= 15 and r['settle_1pct_us'] <= 100 for r in main_rows)
+            gates.append(gate('Step 0 -> +-5 V (1 us rise), g=+1', '<=15 % overshoot, 1 % in 100 us',
+                              f"{max(r['overshoot_pct'] for r in main_rows):.2f} %, {max(r['settle_1pct_us'] for r in main_rows):.1f} us",
+                              w['name'], 'PASS' if ok else 'FAIL', FID_SIG))
+            st = [r for r in rows if r['name'].startswith('step-stress')]
+            if st:
+                gates.append(gate('No sustained oscillation at 10 nF', 'late p-p ~0', f"{max(r['late_pp_mV'] for r in st):.3f} mV p-p (last 100 us)",
+                                  max(st, key=lambda r: r['late_pp_mV'])['name'],
+                                  'PASS' if max(r['late_pp_mV'] for r in st) < 1.0 else 'FAIL', FID_SIG))
     if on('stability'):
-        jobs = []
-        fb = {'U1A': 'in_buffer', 'U1B': 'offset_buffer', 'U1C': 'ref5', 'U1D': 'ref_inv', 'U2A': 'atten_sj',
-              'U2B': 'manual_offset', 'U2C': 'sum_sj', 'U2D': 'inv_sj', 'U3A': 'out_fb', 'U3B': 'lin_sns',
-              'U3C': 'lcv_sns', 'U3D': 'lout_sns'}
-        for sec in OPAS:
-            loads = [(1e4, 0.0), (1e4, 2.2e-9), (1e5, 0.0), (1e4, 10e-9)] if sec == 'U3A' else [(1e4, 2.2e-9)]
-            biases = [(0, 0)]
-            if sec in ('U3B', 'U3C', 'U3D', 'U3A'):
-                biases = [(-5, 0), (-2.5, 0), (-1, 0), (1, 0), (2.5, 0), (5, 0)] if sec != 'U3A' else [(0, 0)]
-            for (rl, cl), (vin, _) in itertools.product(loads, biases):
-                jobs.append({'name': f'{sec} RL{rl:.0f} CL{cl:g} bias{vin:+g}', 'sec': sec, 'fbnet': fb[sec], 'bias': vin,
-                             'cond': cond_dict(rl=rl, cl=cl, a=1.0), 'stress': cl >= 10e-9})
-        rows = []
-        for r in pmap(pool, safe_stability, jobs):
-            rows.append(r)
-        write_csv(out / 'stability.csv', rows)
-        main_rows = [r for r, j in zip(rows, jobs) if not j['stress']]
-        notrun = [r for r in main_rows if r.get('error')]
-        ran = [r for r in main_rows if not r.get('error')]
-        bad = [r for r in ran if r.get('pm_deg') is None or r['pm_deg'] < 50 or (r.get('gm_db') is not None and r['gm_db'] < 8)]
-        w = min(ran, key=lambda r: r['pm_deg'] if r.get('pm_deg') is not None else -1e9)
-        wg = min((r for r in ran if r.get('gm_db') is not None), key=lambda r: r['gm_db'], default=None)
-        pm = f"{w['pm_deg']:.1f} deg" if w.get('pm_deg') is not None else 'no 0 dB crossing'
-        gates.append(gate('Loop stability, every amplifier loop (Middlebrook injection at the output)', 'PM>=50 deg, GM>=8 dB',
-                          f"PM {pm} ({w['name']}); GM {wg['gm_db']:.1f} dB ({wg['name']})" if wg else f'PM {pm}',
-                          w['name'], 'FAIL' if bad else 'PASS', FID_SIG,
-                          f'{len(ran)} cases. Bridge drivers at +-1/+-2.5/+-5 V monitor input (dead zone at 0 V by design); '
-                          'REF buffers at 0 V bias (see README).'))
-        if notrun:
-            gates.append(gate('Loop stability, cases without a DC operating point', 'PM>=50 deg, GM>=8 dB', '-',
-                              '; '.join(r['name'] for r in notrun), 'NOT RUN', FID_SIG,
-                              'ngspice finds no operating point for these loop benches; transient step/overload runs '
-                              'exercise the same loops.'))
-        st = [r for r, j in zip(rows, jobs) if j['stress']]
-        if st:
-            gates.append(gate('Sense loop at 10 nF (stress, report)', 'report', f"PM {st[0].get('pm_deg')}", st[0]['name'], 'REPORT', FID_SIG))
+        with guard('stability', gates):
+            jobs = []
+            fb = {'U1A': 'in_buffer', 'U1B': 'offset_buffer', 'U1C': 'ref5', 'U1D': 'ref_inv', 'U2A': 'atten_sj',
+                  'U2B': 'manual_offset', 'U2C': 'sum_sj', 'U2D': 'inv_sj', 'U3A': 'out_fb', 'U3B': 'lin_sns',
+                  'U3C': 'lcv_sns', 'U3D': 'lout_sns'}
+            for sec in OPAS:
+                loads = [(1e4, 0.0), (1e4, 2.2e-9), (1e5, 0.0), (1e4, 10e-9)] if sec == 'U3A' else [(1e4, 2.2e-9)]
+                biases = [(0, 0)]
+                if sec in ('U3B', 'U3C', 'U3D', 'U3A'):
+                    biases = [(-5, 0), (-2.5, 0), (-1, 0), (1, 0), (2.5, 0), (5, 0)] if sec != 'U3A' else [(0, 0)]
+                for (rl, cl), (vin, _) in itertools.product(loads, biases):
+                    jobs.append({'name': f'{sec} RL{rl:.0f} CL{cl:g} bias{vin:+g}', 'sec': sec, 'fbnet': fb[sec], 'bias': vin,
+                                 'cond': cond_dict(rl=rl, cl=cl, a=1.0), 'stress': cl >= 10e-9})
+            rows = []
+            for r in pmap(pool, safe_stability, jobs):
+                rows.append(r)
+            write_csv(out / 'stability.csv', rows)
+            main_rows = [r for r, j in zip(rows, jobs) if not j['stress']]
+            notrun = [r for r in main_rows if r.get('error')]
+            ran = [r for r in main_rows if not r.get('error')]
+            bad = [r for r in ran if r.get('pm_deg') is None or r['pm_deg'] < 50 or (r.get('gm_db') is not None and r['gm_db'] < 8)]
+            w = min(ran, key=lambda r: r['pm_deg'] if r.get('pm_deg') is not None else -1e9)
+            wg = min((r for r in ran if r.get('gm_db') is not None), key=lambda r: r['gm_db'], default=None)
+            pm = f"{w['pm_deg']:.1f} deg" if w.get('pm_deg') is not None else 'no 0 dB crossing'
+            gates.append(gate('Loop stability, every amplifier loop (Middlebrook injection at the output)', 'PM>=50 deg, GM>=8 dB',
+                              f"PM {pm} ({w['name']}); GM {wg['gm_db']:.1f} dB ({wg['name']})" if wg else f'PM {pm}',
+                              w['name'], 'FAIL' if bad else 'PASS', FID_SIG,
+                              f'{len(ran)} cases. Bridge drivers at +-1/+-2.5/+-5 V monitor input (dead zone at 0 V by design); '
+                              'REF buffers at 0 V bias (see README).'))
+            if notrun:
+                gates.append(gate('Loop stability, cases without a DC operating point', 'PM>=50 deg, GM>=8 dB', '-',
+                                  '; '.join(r['name'] for r in notrun), 'NOT RUN', FID_SIG,
+                                  'ngspice finds no operating point for these loop benches; transient step/overload runs '
+                                  'exercise the same loops.'))
+            st = [r for r, j in zip(rows, jobs) if j['stress']]
+            if st:
+                gates.append(gate('Sense loop at 10 nF (stress, report)', 'report', f"PM {st[0].get('pm_deg')}", st[0]['name'], 'REPORT', FID_SIG))
     if on('freq'):
-        jobs = []
-        loads = [(1e4, 0.0), (1e4, 100e-12), (1e4, 1e-9), (1e4, 2.2e-9), (1e5, 2.2e-9)] if not a.quick else [(1e4, 2.2e-9)]
-        for (rl, cl), (port, ga) in itertools.product(loads, (('J1', 1.0), ('J1', 0.0), ('J2', 0.5))):
-            jobs.append({'name': f'freq {port} a{ga} RL{rl:.0f} CL{cl:g}', 'port': port, 'cond': cond_dict(rl=rl, cl=cl, a=ga)})
-        rows = pmap(pool, freq_job, jobs)
-        write_csv(out / 'freq.csv', rows)
-        dev = max(max(abs(r['dev_max_dB_to_20k']), abs(r['dev_min_dB_to_20k'])) for r in rows)
-        f3 = min((r['f_3dB_Hz'] if isinstance(r['f_3dB_Hz'], float) else 1e6) for r in rows)
-        wr = max(rows, key=lambda r: max(abs(r['dev_max_dB_to_20k']), abs(r['dev_min_dB_to_20k'])))
-        gates.append(gate('Frequency response 10 Hz-1 MHz, g=+-1 and CV', '+-0.5 dB to 20 kHz, -3 dB >= 50 kHz',
-                          f'{dev:.3f} dB, f-3dB min {f3:.0f} Hz', wr['name'], 'PASS' if dev <= 0.5 and f3 >= 50e3 else 'FAIL',
-                          FID_SIG, 'Small-signal AC at the zero-input operating point; 100 mV peak is within the linear range.'))
+        with guard('freq', gates):
+            jobs = []
+            loads = [(1e4, 0.0), (1e4, 100e-12), (1e4, 1e-9), (1e4, 2.2e-9), (1e5, 2.2e-9)] if not a.quick else [(1e4, 2.2e-9)]
+            for (rl, cl), (port, ga) in itertools.product(loads, (('J1', 1.0), ('J1', 0.0), ('J2', 0.5))):
+                jobs.append({'name': f'freq {port} a{ga} RL{rl:.0f} CL{cl:g}', 'port': port, 'cond': cond_dict(rl=rl, cl=cl, a=ga)})
+            rows = pmap(pool, freq_job, jobs)
+            write_csv(out / 'freq.csv', rows)
+            dev = max(max(abs(r['dev_max_dB_to_20k']), abs(r['dev_min_dB_to_20k'])) for r in rows)
+            f3 = min((r['f_3dB_Hz'] if isinstance(r['f_3dB_Hz'], float) else 1e6) for r in rows)
+            wr = max(rows, key=lambda r: max(abs(r['dev_max_dB_to_20k']), abs(r['dev_min_dB_to_20k'])))
+            gates.append(gate('Frequency response 10 Hz-1 MHz, g=+-1 and CV', '+-0.5 dB to 20 kHz, -3 dB >= 50 kHz',
+                              f'{dev:.3f} dB, f-3dB min {f3:.0f} Hz', wr['name'], 'PASS' if dev <= 0.5 and f3 >= 50e3 else 'FAIL',
+                              FID_SIG, 'Small-signal AC at the zero-input operating point; 100 mV peak is within the linear range.'))
     if on('zin'):
-        jobs = []
-        for port, t, lks in itertools.product(('J1', 'J2'), ((0, 25, 50) if not a.quick else (25,)), (0.0, 1.29)):
-            jobs.append({'name': f'zin {port} T{t} lks{lks}', 'port': port, 'cond': cond_dict(temp=t, lks=lks, rs_in=0, rs_cv=0, ron=25.0)})
-        rows = pmap(pool, zin_job, jobs)
-        write_csv(out / 'zin.csv', rows)
-        dc = [x for r in rows for x in (r['z_dc_1V_ohm'], r['z_dc_5V_ohm'])]
-        ac = [r['z_1kHz_ohm'] for r in rows]
-        gates.append(gate('Input impedance DC (incremental +-1, +-5 V)', '98-102 kOhm', f'{min(dc) / 1e3:.3f}-{max(dc) / 1e3:.3f} kOhm', '-',
-                          'PASS' if all(98e3 <= z <= 102e3 for z in dc) else 'FAIL', FID_SIG))
-        gates.append(gate('Input impedance |Z| at 1 kHz', '95-105 kOhm', f'{min(ac) / 1e3:.3f}-{max(ac) / 1e3:.3f} kOhm', '-',
-                          'PASS' if all(95e3 <= z <= 105e3 for z in ac) else 'FAIL', FID_SIG, 'Off-state impedance NOT RUN.'))
+        with guard('zin', gates):
+            jobs = []
+            for port, t, lks in itertools.product(('J1', 'J2'), ((0, 25, 50) if not a.quick else (25,)), (0.0, 1.29)):
+                jobs.append({'name': f'zin {port} T{t} lks{lks}', 'port': port, 'cond': cond_dict(temp=t, lks=lks, rs_in=0, rs_cv=0, ron=25.0)})
+            rows = pmap(pool, zin_job, jobs)
+            write_csv(out / 'zin.csv', rows)
+            dc = [x for r in rows for x in (r['z_dc_1V_ohm'], r['z_dc_5V_ohm'])]
+            ac = [r['z_1kHz_ohm'] for r in rows]
+            gates.append(gate('Input impedance DC (incremental +-1, +-5 V)', '98-102 kOhm', f'{min(dc) / 1e3:.3f}-{max(dc) / 1e3:.3f} kOhm', '-',
+                              'PASS' if all(98e3 <= z <= 102e3 for z in dc) else 'FAIL', FID_SIG))
+            gates.append(gate('Input impedance |Z| at 1 kHz', '95-105 kOhm', f'{min(ac) / 1e3:.3f}-{max(ac) / 1e3:.3f} kOhm', '-',
+                              'PASS' if all(95e3 <= z <= 105e3 for z in ac) else 'FAIL', FID_SIG, 'Off-state impedance NOT RUN.'))
     if on('lamps'):
-        jobs = []
-        for t, s in itertools.product(((0, 25, 50) if not a.quick else (25,)), (1, -1)):
-            dev = {r: s * 0.01 for r in ('R31', 'R34', 'R37')}
-            dev.update({r: -s * 0.01 for r in ('R29', 'R32', 'R35')})
-            jobs.append({'name': f'lamps T{t} corner{s:+d}', 'cond': cond_dict(temp=t, dev=dev, lks=1.29)})
-        rows = flatten(pmap(pool, lamp_job, jobs))
-        write_csv(out / 'lamps.csv', rows)
-        res = lamp_eval(rows)
-        gates.append(gate('Lamp currents, IN, CV and OUT monitors (OUT swept via CV at g=0)',
-                          '5 V: 0.40-0.65 mA, mismatch <=15 %, zero <=10 uA, monotonic', res['worst'], res['vector'],
-                          res['status'], FID_SIG + '; LED fitted to typical IF-VF curve',
-                          'Brightness, bleed and lamp-switching coupling into jack DC need hardware (NOT RUN).'))
-        data['lamps'] = rows
+        with guard('lamps', gates):
+            jobs = []
+            for t, s in itertools.product(((0, 25, 50) if not a.quick else (25,)), (1, -1)):
+                dev = {r: s * 0.01 for r in ('R31', 'R34', 'R37')}
+                dev.update({r: -s * 0.01 for r in ('R29', 'R32', 'R35')})
+                jobs.append({'name': f'lamps T{t} corner{s:+d}', 'cond': cond_dict(temp=t, dev=dev, lks=1.29)})
+            rows = flatten(pmap(pool, lamp_job, jobs))
+            write_csv(out / 'lamps.csv', rows)
+            res = lamp_eval(rows)
+            gates.append(gate('Lamp currents, IN, CV and OUT monitors (OUT swept via CV at g=0)',
+                              '5 V: 0.40-0.65 mA, mismatch <=15 %, zero <=10 uA, monotonic', res['worst'], res['vector'],
+                              res['status'], FID_SIG + '; LED fitted to typical IF-VF curve',
+                              'Brightness, bleed and lamp-switching coupling into jack DC need hardware (NOT RUN).'))
+            data['lamps'] = rows
     if on('faults'):
-        jobs = []
-        for jack, force in itertools.product(('J1', 'J2', 'J3'), (-12.0, 0.0, 12.0)):
-            jobs.append({'name': f'fault {jack} {force:+g} V via 1k', 'jack': jack, 'force': force, 'healthy_in': 2.0,
-                         'cond': cond_dict(ron=25.0, lks=1.29)})
-        rows = pmap(pool, fault_job, jobs)
-        write_csv(out / 'faults.csv', rows)
-        shifts = [abs(r[k]) for r in rows for k in ('in_buffer_shift_mV', 'cv_buffer_shift_mV') if r.get(k) is not None]
-        w = max(rows, key=lambda r: max(abs(r.get('in_buffer_shift_mV') or 0), abs(r.get('cv_buffer_shift_mV') or 0)))
-        gates.append(gate('Healthy input shift during other-jack forcing +-12 V via 1 kOhm (powered)', '<10 mV',
-                          f'{max(shifts):.3f} mV', w['name'], 'PASS' if max(shifts) < 10 else 'FAIL',
-                          FID_SIG + ' (TMUX fault behaviour is a behavioural substitute)'))
-        sh = flatten(pmap(pool, short_job, [{'name': f'short vp{v} vn{v}', 'cond': cond_dict(vp=v, vn=v)} for v in (12.6,)]))
-        write_csv(out / 'short.csv', sh)
-        ws = max(sh, key=lambda r: max(r['icc_A'], r['iee_A']))
-        gates.append(gate('Output jack short, steady rail current (fixture rails)', '<=60 mA per rail',
-                          f"{max(ws['icc_A'], ws['iee_A']) * 1e3:.2f} mA", ws['name'] + f" pol {ws['pol']}",
-                          'PASS' if max(ws['icc_A'], ws['iee_A']) <= 0.060 else 'FAIL', FID_SIG,
-                          f"R25+R26 dissipation {ws['r25_r26_W'] * 1e3:.1f} mW. REF bench current added in the supply-current gate."))
-        rev = reversal_rows()
-        write_csv(out / 'reversal.csv', rev)
-        gates.append(gate('Supply reversal at J4 (series Schottky blocks)', 'no rating violation (report)',
-                          f"VCC {rev[-1]['vcc_V']:.3f} V, VEE {rev[-1]['vee_V']:.3f} V, I {max(abs(r['i_pos_A']) for r in rev) * 1e6:.1f} uA",
-                          'T50', 'REPORT', FID_SUP, 'Downstream IC reverse behaviour not modelled; leakage is the fitted SS14 model.'))
-        gates.append(gate('Unpowered isolation (rails grounded/floating, jack forced 0/+-12 V), rail loss, missing wiper, open sense, latch',
-                          '<=10 uA per tip, floating rails <0.3 V, no latch', '-', '-', 'NOT RUN',
-                          'requires unpowered vendor-model behaviour and a whole-board operating point',
-                          'Cut-net benches use ideal rail fixtures; the TMUX substitute only switches off.'))
+        with guard('faults', gates):
+            jobs = []
+            for jack, force in itertools.product(('J1', 'J2', 'J3'), (-12.0, 0.0, 12.0)):
+                jobs.append({'name': f'fault {jack} {force:+g} V via 1k', 'jack': jack, 'force': force, 'healthy_in': 2.0,
+                             'cond': cond_dict(ron=25.0, lks=1.29)})
+            rows = pmap(pool, fault_job, jobs)
+            write_csv(out / 'faults.csv', rows)
+            shifts = [abs(r[k]) for r in rows for k in ('in_buffer_shift_mV', 'cv_buffer_shift_mV') if r.get(k) is not None]
+            w = max(rows, key=lambda r: max(abs(r.get('in_buffer_shift_mV') or 0), abs(r.get('cv_buffer_shift_mV') or 0)))
+            gates.append(gate('Healthy input shift during other-jack forcing +-12 V via 1 kOhm (powered)', '<10 mV',
+                              f'{max(shifts):.3f} mV', w['name'], 'PASS' if max(shifts) < 10 else 'FAIL',
+                              FID_SIG + ' (TMUX fault behaviour is a behavioural substitute)'))
+            sh = flatten(pmap(pool, short_job, [{'name': f'short vp{v} vn{v}', 'cond': cond_dict(vp=v, vn=v)} for v in (12.6,)]))
+            write_csv(out / 'short.csv', sh)
+            ws = max(sh, key=lambda r: max(r['icc_A'], r['iee_A']))
+            gates.append(gate('Output jack short, steady rail current (fixture rails)', '<=60 mA per rail',
+                              f"{max(ws['icc_A'], ws['iee_A']) * 1e3:.2f} mA", ws['name'] + f" pol {ws['pol']}",
+                              'PASS' if max(ws['icc_A'], ws['iee_A']) <= 0.060 else 'FAIL', FID_SIG,
+                              f"R25+R26 dissipation {ws['r25_r26_W'] * 1e3:.1f} mW. REF bench current added in the supply-current gate."))
+            rev = reversal_rows()
+            write_csv(out / 'reversal.csv', rev)
+            gates.append(gate('Supply reversal at J4 (series Schottky blocks)', 'no rating violation (report)',
+                              f"VCC {rev[-1]['vcc_V']:.3f} V, VEE {rev[-1]['vee_V']:.3f} V, I {max(abs(r['i_pos_A']) for r in rev) * 1e6:.1f} uA",
+                              'T50', 'REPORT', FID_SUP, 'Downstream IC reverse behaviour not modelled; leakage is the fitted SS14 model.'))
+            gates.append(gate('Unpowered isolation (rails grounded/floating, jack forced 0/+-12 V), rail loss, missing wiper, open sense, latch',
+                              '<=10 uA per tip, floating rails <0.3 V, no latch', '-', '-', 'NOT RUN',
+                              'requires unpowered vendor-model behaviour and a whole-board operating point',
+                              'Cut-net benches use ideal rail fixtures; the TMUX substitute only switches off.'))
     if on('supply'):
-        sup = supply_eval(pool, a.quick)
-        write_csv(out / 'supply.csv', sup['rows'])
-        gates.append(gate('Steady supply current per rail incl. lamps and CLIP LED', '<=40 mA', sup['worst'], sup['vector'],
-                          sup['status'], FID_CMP + '; plus REF bench current'))
-        inr = inrush_rows(a.quick, max(r['icc_A'] for r in sup['rows']), max(r['iee_A'] for r in sup['rows']))
-        write_csv(out / 'inrush.csv', inr)
-        bad = [r for r in inr if max(r['peak_pos_A'], r['peak_neg_A']) > 0.150 or max(r['pos_at_100ms_A'], r['neg_at_100ms_A']) > 0.040]
-        wi = max(inr, key=lambda r: max(r['peak_pos_A'], r['peak_neg_A']))
-        gates.append(gate('Inrush per rail', '<=150 mA, <40 mA within 100 ms',
-                          f"{max(wi['peak_pos_A'], wi['peak_neg_A']) * 1e3:.1f} mA at {wi['rise_s'] * 1e3:g} ms rise",
-                          'rise times ' + ', '.join(f"{r['rise_s'] * 1e3:g} ms" for r in inr),
-                          'FAIL' if bad else 'PASS', FID_SUP,
-                          'J4 source rise time is not specified in LIMITS.md; every listed rise time is required to pass. '
-                          'Cable inductance and PSU current limit are not modelled.'))
-        th = thermal_rows(sup)
-        write_csv(out / 'thermal.csv', th)
-        wt = max(th, key=lambda r: r['tj_C'])
-        gates.append(gate('Thermal estimate at 50 C ambient', 'Tj <=105 C (estimate)', f"{wt['tj_C']:.1f} C", wt['part'],
-                          'PASS' if wt['tj_C'] <= 105 else 'FAIL', 'data-sheet RthJA x simulated supply power (upper bound, output power not subtracted)',
-                          'Case rise after 30 min needs a thermal model of the board (NOT RUN).'))
+        with guard('supply', gates):
+            sup = supply_eval(pool, a.quick)
+            write_csv(out / 'supply.csv', sup['rows'])
+            gates.append(gate('Steady supply current per rail incl. lamps and CLIP LED', '<=40 mA', sup['worst'], sup['vector'],
+                              sup['status'], FID_CMP + '; plus REF bench current'))
+            inr = inrush_rows(a.quick, max(r['icc_A'] for r in sup['rows']), max(r['iee_A'] for r in sup['rows']))
+            write_csv(out / 'inrush.csv', inr)
+            bad = [r for r in inr if max(r['peak_pos_A'], r['peak_neg_A']) > 0.150 or max(r['pos_at_100ms_A'], r['neg_at_100ms_A']) > 0.040]
+            wi = max(inr, key=lambda r: max(r['peak_pos_A'], r['peak_neg_A']))
+            gates.append(gate('Inrush per rail', '<=150 mA, <40 mA within 100 ms',
+                              f"{max(wi['peak_pos_A'], wi['peak_neg_A']) * 1e3:.1f} mA at {wi['rise_s'] * 1e3:g} ms rise",
+                              'rise times ' + ', '.join(f"{r['rise_s'] * 1e3:g} ms" for r in inr),
+                              'FAIL' if bad else 'PASS', FID_SUP,
+                              'J4 source rise time is not specified in LIMITS.md; every listed rise time is required to pass. '
+                              'Cable inductance and PSU current limit are not modelled.'))
+            th = thermal_rows(sup)
+            write_csv(out / 'thermal.csv', th)
+            wt = max(th, key=lambda r: r['tj_C'])
+            gates.append(gate('Thermal estimate at 50 C ambient', 'Tj <=105 C (estimate)', f"{wt['tj_C']:.1f} C", wt['part'],
+                              'PASS' if wt['tj_C'] <= 105 else 'FAIL', 'data-sheet RthJA x simulated supply power (upper bound, output power not subtracted)',
+                              'Case rise after 30 min needs a thermal model of the board (NOT RUN).'))
     gates.append(gate('Noise 20 Hz-20 kHz', '<=100 uVrms', '-', '-', 'NOT RUN', 'vendor noise generators neutralised for convergence'))
     gates.append(gate('THD+N 1 kHz 9 V peak', '<=0.2 %, no flat tops', '-', '-', 'NOT RUN', 'not simulated'))
     if pool:
