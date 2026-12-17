@@ -33,9 +33,9 @@
       "source_file_sha256": "0b51ff7f153d11413e8ff073426f4adfc92c5c9c3bc1356f6f97d0f0f0f34197"
     },
     {
-      "symbol": "BAT54S-215",
-      "from": "osc:BAT54S_215",
-      "source_file_sha256": "0b51ff7f153d11413e8ff073426f4adfc92c5c9c3bc1356f6f97d0f0f0f34197"
+      "symbol": "BAV199-7-F",
+      "from": "stock:Diode:BAV99",
+      "source_file_sha256": "e6a8ac06651527e2700b3e1a7ca8b077a2c28ac1ebdbf57aae163f5777d4c65c"
     },
     {
       "symbol": "OPA4197IPWR",

@@ -83,7 +83,7 @@ def audit(boms, lcsc, lines, records):
     for v, parts in boms.items():
         claimed = {}
         for line in lines:
-            refs = [p['refdes'] for p in line['placements'] if p['board'] == v and not p['dnp']]
+            refs = [p['refdes'] for p in line['placements'] if p['board'] == v and not p.get('dnp', False)]
             for ref in refs:
                 if ref in claimed:
                     errors.append(f'{v} {ref}: placed by {claimed[ref]} and {line["line_id"]}')

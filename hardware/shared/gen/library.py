@@ -32,7 +32,8 @@ SYMBOLS = [
     ('TMUX7412FRRPR', 'osc', 'TMUX7412FRRPR', {'Footprint': f'{NAME}:TI_RRP0016A', 'LCSC': ''}),
     ('PTV09A-4020F-B103', 'osc', 'PTV09A-4020F-B103', {'Footprint': f'{NAME}:PTV09A-4020F', 'LCSC': ''}),
     ('BAS16GW-QX', 'osc', 'BAS16GW_QX', {'Footprint': f'{NAME}:SOD-123'}),
-    ('BAT54S-215', 'osc', 'BAT54S_215', {'Footprint': f'{NAME}:SOT-23'}),
+    # Diodes Inc. DS30232 shows the same series pair as BAV99: pin 1 A1, pin 2 K2, pin 3 K1/A2.
+    ('BAV199-7-F', 'stock', 'Diode:BAV99', {'Footprint': f'{NAME}:SOT-23', 'Value': 'BAV199-7-F'}),
     ('OPA4197IPWR', 'osc', 'OPA4197IPWR', {'Footprint': f'{NAME}:TSSOP-14_4.4x5mm_P0.65mm', 'LCSC': ''}),
     # Same die and pin numbering as the D (SOIC-8) symbols; only the package changes.
     ('REF5050AIDGKR', 'osc', 'REF5050AIDR', {'Footprint': f'{NAME}:MSOP-8_3x3mm_P0.65mm', 'MPN': 'REF5050AIDGKR', 'Value': 'REF5050AIDGKR', 'LCSC': ''}),

@@ -35,7 +35,9 @@ PARTS = {
     'C4U7': ('4.7u 50V X7R', 'C1206', 'CL31B475KBHNNNE', 'Samsung Electro-Mechanics', 'C51205'),
     'C10U': ('10u 50V X5R', 'C1206', 'CL31A106KBHNNNE', 'Samsung Electro-Mechanics', 'C13585'),
     'C1N_C0G': ('1n 50V C0G', 'C0603', 'C0603C102J5GACTU', 'KEMET', ''),
-    'SS14': ('SS14', 'SMA', 'SS14-E3/61T', 'Vishay', ''),
+    'C10P_C0G': ('10p 50V C0G', 'C0603', 'CC0603JRNPO9BN100', 'YAGEO', 'C106245'),
+    'C22P_C0G': ('22p 50V C0G', 'C0603', 'CC0603JRNPO9BN220', 'YAGEO', 'C105620'),
+    'SS14': ('SS14', 'SMA', 'SS14-E3/61T', 'Vishay', 'C47460'),
 }
 
 # Matched thin-film arrays: one package per critical ratio group (A2 0.05% opposing elements).
@@ -66,7 +68,17 @@ def _next(prefix: str) -> int:
     return _ord[prefix]
 
 
+# LCSC codes read from the supplier listing for the semiconductor and electromechanical
+# owner records; MPNs absent here have no verified listing yet.
+LCSC_BY_MPN = {
+    'OPA4197IPWR': 'C2057327', 'LM393BIPWR': 'C2869777', 'REF5050AIDGKR': 'C194571',
+    'TMUX7412FRRPR': 'C2982617', 'APG1005SEC/E-T': 'C5360599', 'PTV09A-4020F-B103': 'C5848782',
+    'B3B-PH-K-S(LF)(SN)': 'C131339', 'BAV199-7-F': 'C155248',
+}
+
+
 def _attrs(role, mpn='', mfr='', lcsc='', **extra):
+    lcsc = lcsc or LCSC_BY_MPN.get(mpn, '')
     return {'MPN': mpn, 'Manufacturer': mfr, 'LCSC': lcsc, 'Role': role, **extra}
 
 
@@ -196,8 +208,8 @@ def build() -> Family:
 
     for prot, clamp, role in (('IN_PROT', 'IN_CLAMP', 'IN'), ('CV_PROT', 'CV_CLAMP', 'OFFSET CV')):
         passive('R100K_1', prot, 'AGND', f'{role} input termination')
-        passive('R10K_1', prot, clamp, f'{role} clamp series')
-        single('D', 'BAT54S-215', {'1': 'VEE', '2': 'VCC', '3': clamp}, f'{role} rail clamp', 'BAT54S', f'{LIB}:SOT-23', 'BAT54S,215', 'Nexperia')
+        passive('R1K_1', prot, clamp, f'{role} clamp series')
+        single('D', 'BAV199-7-F', {'1': 'VEE', '2': 'VCC', '3': clamp}, f'{role} rail clamp', 'BAV199-7-F', f'{LIB}:SOT-23', 'BAV199-7-F', 'Diodes Incorporated')
 
     passive('R1K_1', 'ATTEN_W', 'ATTEN_G', 'ATTEN wiper guard series')
     passive('R10M_1', 'ATTEN_G', 'AGND', 'ATTEN wiper loss bias')
@@ -241,6 +253,12 @@ def build() -> Family:
     for u in ('U4', 'U5'):
         passive('C100N', 'VCC', 'AGND', f'{u} VCC decoupling')
         passive('C100N', 'AGND', 'VEE', f'{u} VEE decoupling')
+
+    # Feedback compensation from the schematic-derived loop analysis (hardware/shared/sim).
+    passive('C10P_C0G', 'ATTEN_SJ', 'ATTEN_OUT', 'attenuverter feedback compensation')
+    passive('C10P_C0G', 'SUM_SJ', 'SUM_NEG', 'summer feedback compensation')
+    passive('C10P_C0G', 'INV_SJ', 'OUT_INTERNAL', 'sign restore feedback compensation')
+    passive('C22P_C0G', 'REF_INV', 'REFN5', 'REFN5 inverter feedback compensation')
 
     for net in ('VCC', 'VEE', 'AGND', 'REF5', 'REFN5', 'OUT_INTERNAL'):
         single('TP', 'TestPoint', {'1': net}, f'{net} test pad', net, FP['TP'], in_bom=False)
