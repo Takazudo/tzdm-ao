@@ -1,9 +1,32 @@
 ---
-title: "Next fit study"
-description: "Select a credible circuit and compact layouts."
+title: "Next actions"
+description: "Current state, the open inrush hold, remaining evidence gaps and the next task."
 sidebar_position: 2
 ---
 
-[A2 · fit decision](https://github.com/Takazudo/tzdm-ao/issues/3) owns the next result. Record dimensioned alternatives, tolerances and rejected orientations for [1U](/docs/project/tzdm-ao-1u/) and [3U](/docs/project/tzdm-ao-3u/). Check adjacent plugs, fingers, lamps, fasteners, rail lips and worst-case depth with the power cable mated and bent.
+## Shared circuit merged; both boards routed; physical hold stays
 
-Resolve pot availability, jack drawings and switch package and power-off behavior. Define loaded gain error, clipping and recovery limits before A3 simulation. A4 and A5 need a reviewed shared schematic. A6 reconciles both layouts and actual usage before Moya reviews release.
+- The shared schematic and its simulation are merged ([#14](https://github.com/Takazudo/tzdm-ao/pull/14)).
+- [tzdm-ao-1u](/docs/project/tzdm-ao-1u/) is routed at 14HP ([#16](https://github.com/Takazudo/tzdm-ao/pull/16)) and [tzdm-ao-3u](/docs/project/tzdm-ao-3u/) at 4HP ([#17](https://github.com/Takazudo/tzdm-ao/pull/17)). Both pass KiCad DRC with schematic parity.
+- Fab data (Gerbers, drill, BOM and CPL, assembly drawings) exists for review only. Nothing is ordered.
+
+## Inrush fails at fast hot-plug and is held open
+
+Each rail draws up to 5.3 A for a 1 µs J4 rise against the 150 mA limit. The limit is met only for rises of 1.52 ms or slower with typical MLCC bias derating, 1.96 ms without derating. The author keeps this as an open hold; no limiter is fitted. The simulation also reports limiter options and their entry drop.
+
+## Evidence gaps remain before release
+
+| Gap | Where |
+| --- | --- |
+| Unpowered isolation, rail loss, missing wiper, open sense and latch: NOT RUN | [Verification](/docs/verification/) |
+| GRM188R71H104KA93D and WQP518MA identity or source unresolved | [1U BOM](/docs/project/tzdm-ao-1u/bom/), [3U BOM](/docs/project/tzdm-ao-3u/bom/) |
+| Seven lines have no verified LCSC code (global sourcing or consignment) | BOM pages |
+| Summing ratio about 43.8 mV against a 35.04 mV allocation; bulk 10 µF effective wording | [A3 passive selection](/docs/research/a3-passive-selection/) |
+| Knobs, jack nuts and washers, light guides, screws and the 3U standoff have no owner record | BOM pages |
+| 1U card stiffness on three jack nuts and LED visibility without guides: NEEDS BENCH | [1U mechanical report](https://github.com/Takazudo/tzdm-ao/blob/87fd1db394203742eb94a089134e1973b212f10a/hardware/tzdm-ao-1u/test/mechanical.md) |
+| The bundled pot and jack 3D models are not usable for fit | [3U mechanical report](https://github.com/Takazudo/tzdm-ao/blob/87fd1db394203742eb94a089134e1973b212f10a/hardware/tzdm-ao-3u/cad/MECHANICAL.md) |
+| 1U return path: B.Cu references a fragmented In2 pour; In2 as the plane needs a re-route | [1U board review](https://github.com/Takazudo/tzdm-ao/blob/87fd1db394203742eb94a089134e1973b212f10a/hardware/tzdm-ao-1u/test/board-review.md) |
+
+## Next: a published 3D viewer
+
+Publish the board, panel and assembly viewer models through a reviewed publication allowlist change, then link them from each variant page. After that: decide inrush, close the evidence gaps above, reconcile actual usage across both boards, and hand release review to Moya.

@@ -1,0 +1,35 @@
+---
+title: "tzdm-ao-1u"
+description: "Intellijel 1U at 14HP: routed four-layer board, FR-4 panel, depth stack and fab outputs. Physical hold."
+sidebar_position: 3
+---
+
+One [shared channel](/docs/architecture/overview/) on ±12 V. **Unverified · physical hold**. Routed and DRC-clean, with fab data for review. Nothing is ordered, fitted or bench-proven. [Parts list (BOM)](/docs/project/tzdm-ao-1u/bom/)
+
+## 14HP selected: 10HP is 2.20 mm short and 12HP did not route
+
+The smallest part arrangement needs 51.90 mm with A2 allowances, 2.20 mm more than the 10HP board. 12HP fit mechanically, but every routing run left 17 to 50 connections open over a continuous inner AGND plane. 14HP routes completely.
+
+## Board and panel
+
+| Item | Value |
+| --- | --- |
+| Board | 70.00 × 21.60 mm, 4 layers, 0.8 mm (JLC04081H-3313), In1 one AGND plane over 86 % of the board |
+| Parts | 91 fitted on 32 lines plus 6 test pads; 34 front, 63 rear |
+| Panel | 70.80 × 39.65 mm, 1.6 mm FR-4, 13 NPTH holes, silk only |
+| Support | Three jack nuts; the bushingless pots carry no panel load. Card stiffness NEEDS BENCH |
+| Assembly | JLC Standard PCBA, two sides; 22 THT joints, selective or hand soldered |
+
+## Depth: 15.8 mm bare, 27.8 mm installed (nominal)
+
+Worst case is 16.15 mm bare and 30.55 mm with a mated PHR-3 plug and its bend volume. The mating and bend figures are A2 trials.
+
+## KiCad DRC: 0 violations, 0 unconnected, 0 parity issues
+
+`check_board.py` also checks the In1 plane, the Kelvin output legs, silk placement, BOM and CPL against the netlist and inventory, and panel holes against part axes. It rejects eight mutated copies.
+
+## Sources at the merged commit
+
+[CAD and fab outputs](https://github.com/Takazudo/tzdm-ao/tree/87fd1db394203742eb94a089134e1973b212f10a/hardware/tzdm-ao-1u/cad) · [Mechanical report](https://github.com/Takazudo/tzdm-ao/blob/87fd1db394203742eb94a089134e1973b212f10a/hardware/tzdm-ao-1u/test/mechanical.md) · [Board review](https://github.com/Takazudo/tzdm-ao/blob/87fd1db394203742eb94a089134e1973b212f10a/hardware/tzdm-ao-1u/test/board-review.md) · [Routing attempts](https://github.com/Takazudo/tzdm-ao/blob/87fd1db394203742eb94a089134e1973b212f10a/hardware/tzdm-ao-1u/test/routing-attempts.md) · [Test register](https://github.com/Takazudo/tzdm-ao/tree/87fd1db394203742eb94a089134e1973b212f10a/hardware/tzdm-ao-1u/test) · [Release hold](https://github.com/Takazudo/tzdm-ao/blob/87fd1db394203742eb94a089134e1973b212f10a/hardware/tzdm-ao-1u/release/README.md)
+
+[BOM](/docs/project/tzdm-ao-1u/bom/) · [Next actions](/docs/project/next-actions/) · [Compare variants](/docs/project/)
