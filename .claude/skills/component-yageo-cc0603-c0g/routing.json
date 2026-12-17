@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "routes": [
+    {
+      "route_id": "route-cc0603jrnpo9bn100",
+      "record_id": "rec-cc0603jrnpo9bn100",
+      "aliases": {
+        "mpn": [
+          "CC0603JRNPO9BN100"
+        ],
+        "lcsc": [
+          "C106245"
+        ],
+        "manufacturer": [
+          "YAGEO"
+        ],
+        "function": [
+          "10 pF C0G feedback compensation capacitor"
+        ]
+      },
+      "positive": [
+        "CC0603JRNPO9BN100",
+        "YAGEO CC0603JRNPO9BN100",
+        "10 pF C0G feedback compensation capacitor CC0603JRNPO9BN100",
+        "audit C106245"
+      ],
+      "negative": [
+        "unrelated part ZZ-920138 outside this project"
+      ]
+    },
+    {
+      "route_id": "route-cc0603jrnpo9bn220",
+      "record_id": "rec-cc0603jrnpo9bn220",
+      "aliases": {
+        "mpn": [
+          "CC0603JRNPO9BN220"
+        ],
+        "lcsc": [
+          "C105620"
+        ],
+        "manufacturer": [
+          "YAGEO"
+        ],
+        "function": [
+          "22 pF C0G feedback compensation capacitor"
+        ]
+      },
+      "positive": [
+        "CC0603JRNPO9BN220",
+        "YAGEO CC0603JRNPO9BN220",
+        "22 pF C0G feedback compensation capacitor CC0603JRNPO9BN220",
+        "audit C105620"
+      ],
+      "negative": [
+        "unrelated part ZZ-920138 outside this project"
+      ]
+    }
+  ]
+}

@@ -58,6 +58,24 @@
       "identity_extract_sha256": "18552c57b8e1707fc33df90dfd8154a5b4cd0ea45024448b085e05bd5668894b",
       "refresh_note": "Stock and price on this server-rendered page are not deterministic across time; the hash identifies only the inspected bytes.",
       "retained_path": ".circuit-cache/sources/lcsc/C47546.html"
+    },
+    {
+      "source_id": "src-bat54s-215-sim",
+      "record_id": "rec-bat54s-215",
+      "document_title": "AO schematic-derived simulation suite: recorded results and diagnosis",
+      "document_number": "hardware/shared/sim/README.md",
+      "revision": "commit 028415bec65dbcfc4d2b275e59ef613a5ceff1f8 (recorded run of 3928f0e)",
+      "document_date": "2026-12-17",
+      "authoritative_url": "https://github.com/Takazudo/tzdm-ao/blob/973a0b8fabbdc6d5a6e6d29a91bba1ec5a74cfee/hardware/shared/sim/README.md",
+      "alternate_authoritative_url": "",
+      "retrieval_date": "2026-12-17",
+      "authority_class": "PROJECT_GENERATOR",
+      "sha256": "2bc2c199cb60f14ab3271b113e07ec369ec9e7e98d24c52c3218fd2ad02a3b80",
+      "availability": "AVAILABLE",
+      "physical_pdf_page_index": 0,
+      "printed_page_label": "not paginated",
+      "locator": "Section Recorded results, gate table row Input impedance DC / 1 kHz, Diagnosis and Candidate fix paragraphs; results/gates.csv rows Input impedance DC and |Z| at 1 kHz (sha256 184939ffaf1a060aa0997a0183638209d2906eb3f7c2fa8a444acde33365edef); results/zin.csv rows zin J1/J2 T50 (sha256 117e3f2c3d77df742655c5e3411b7f6b9b47913ea6ffe2a1359922dfe411eb16)",
+      "evidence_extract": "Input impedance DC (incremental +-1, +-5 V) limit 98-102 kOhm, result 94.106-100.275 kOhm, FAIL; |Z| at 1 kHz limit 95-105 kOhm, result 94.087-100.251 kOhm, FAIL. Worst rows zin J1/J2 T50: 94105.87 Ohm DC, 94086.57 Ohm at 1 kHz. Diagnosis: BAT54S reverse leakage (fitted curve at the 2 uA/25 V maximum at 25 C, about x5 by 50 C) through the clamp series resistor loads the 100 kOhm termination. With the candidate fix (1 kOhm series, C0G compensation) the impedance failure remained (94.1 kOhm); a clamp with at most about 0.36x the BAT54 maximum leakage at 50 C (about 0.23 uS on the input node) is required. Leakage model: models/fitted-diodes.lib D_BAT54_MAXVF, datasheet-fitted substitute."
     }
   ]
 }

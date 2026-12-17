@@ -4,7 +4,8 @@
   "records": [
     {
       "record_id": "rec-bat54s-215",
-      "line_id": "line-bat54s-215",
+      "line_id": null,
+      "candidate_id": "candidate-bat54s-215",
       "kind": "standalone",
       "parent_record_id": null,
       "mpn": "BAT54S,215",
@@ -14,7 +15,8 @@
       "source_ids": [
         "src-bat54s-215-ds",
         "src-bat54s-215-project",
-        "src-bat54s-215-lcsc"
+        "src-bat54s-215-lcsc",
+        "src-bat54s-215-sim"
       ],
       "fact_ids": [
         "fact-bat54s-215-lcsc-identity",
@@ -30,7 +32,9 @@
         "fact-bat54s-215-vr-margin",
         "fact-bat54s-215-land",
         "fact-bat54s-215-procurement-allocation",
-        "fact-bat54s-215-mechanical-fit"
+        "fact-bat54s-215-mechanical-fit",
+        "fact-bat54s-215-zin-gate",
+        "fact-bat54s-215-rejection"
       ],
       "interaction_ids": [
         "int-bat54s-215-clamp"
@@ -39,7 +43,8 @@
         "exact orderable identity",
         "procurement",
         "mechanical fit",
-        "project operating point"
+        "project operating point",
+        "selection"
       ]
     }
   ]

@@ -14,6 +14,7 @@
       "source_ids": [
         "src-ptv09a-4020f-b103-ds",
         "src-ptv09a-4020f-b103-project",
+        "src-ptv09a-4020f-b103-footprint",
         "src-ptv09a-4020f-b103-lcsc"
       ],
       "fact_ids": [
@@ -33,7 +34,6 @@
         "int-ptv09a-4020f-b103-dissipation"
       ],
       "open_domains": [
-        "package and land",
         "mechanical fit",
         "procurement"
       ]

@@ -6,7 +6,7 @@
     "manufacturer": "Nexperia",
     "mpn": "BAT54S,215",
     "package": "SOT23",
-    "variant_notes": "Box envelope only"
+    "variant_notes": "Box envelope only. Historical: the record is now a rejected candidate with no placements; the same SOT-23 assets serve BAV199-7-F (cad-sot-23-bav199-7-f)."
   },
   "acquisition": {
     "provider": "OSC library copy of KiCad IPC SOT-23",

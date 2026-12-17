@@ -58,6 +58,24 @@
       "identity_extract_sha256": "05b76b81b648b576cc5315a42aa80d0f17e6e33ed9814e06888998a6504f9978",
       "refresh_note": "Stock and price on this server-rendered page are not deterministic across time; the hash identifies only the inspected bytes.",
       "retained_path": ".circuit-cache/sources/lcsc/C5848782.html"
+    },
+    {
+      "source_id": "src-ptv09a-4020f-b103-footprint",
+      "record_id": "rec-ptv09a-4020f-b103",
+      "document_title": "AO derived PTV09A-4020F footprint",
+      "document_number": "hardware/shared/lib/tzdm-ao.pretty/PTV09A-4020F.kicad_mod",
+      "revision": "derived by hardware/shared/gen/library.py FOOTPRINT_EDITS",
+      "document_date": "2026-12-17",
+      "authoritative_url": "https://github.com/Takazudo/tzdm-ao/blob/moya/a3-continuation/hardware/shared/lib/tzdm-ao.pretty/PTV09A-4020F.kicad_mod",
+      "alternate_authoritative_url": "",
+      "retrieval_date": "2026-12-17",
+      "authority_class": "PROJECT_GENERATOR",
+      "sha256": "9324b29af3017666dadf5e30a4cedaf5b473bbdb20fc9f7bc956575b13713a90",
+      "availability": "AVAILABLE",
+      "physical_pdf_page_index": 0,
+      "printed_page_label": "not paginated",
+      "locator": "Section pads 4 and 5: thru_hole oval, size 2.4 x 2.8, drill oval 1.8 x 2.2 at x -5.3 and +5.3",
+      "evidence_extract": "Tab pads are 1.8 x 2.2 mm oval drills with the long axis normal to the pin row, matching the recommended rear-mount slot size."
     }
   ]
 }

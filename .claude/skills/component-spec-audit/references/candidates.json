@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "candidates": [
+    {
+      "candidate_id": "candidate-bat54s-215",
+      "owner_skill": "component-nexperia-bat54s-215",
+      "mpn": "BAT54S,215",
+      "manufacturer": "Nexperia",
+      "lcsc": "C47546",
+      "package": "SOT23",
+      "function": "series Schottky rail clamp (rejected; formerly D3/D4)",
+      "status": "REJECTED",
+      "rejection_reason": "Schematic-derived simulation (hardware/shared/sim, recorded run of 3928f0e, README Recorded results and Diagnosis; results/gates.csv and zin.csv) failed the 98-102 kOhm input impedance gate at 94.1 kOhm (50 C, BAT54S maximum leakage through the clamp series resistor); with the loop compensation and 1 kOhm series fix applied the impedance failure remained, needing at most about 0.36x the BAT54 maximum leakage at 50 C. Replaced by line-bav199-7-f (Diodes Incorporated BAV199-7-F) in commit 973a0b8."
+    }
+  ]
+}

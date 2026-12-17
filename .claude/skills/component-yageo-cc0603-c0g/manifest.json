@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "skill": "component-yageo-cc0603-c0g",
+  "records": [
+    {
+      "record_id": "rec-cc0603jrnpo9bn100",
+      "line_id": "line-cc0603jrnpo9bn100",
+      "kind": "standalone",
+      "parent_record_id": null,
+      "mpn": "CC0603JRNPO9BN100",
+      "manufacturer": "YAGEO",
+      "lcsc": "C106245",
+      "package": "C0603",
+      "source_ids": [
+        "src-cc0603jrnpo9bn100-ds",
+        "src-cc0603jrnpo9bn100-lcsc",
+        "src-cc0603jrnpo9bn100-project"
+      ],
+      "fact_ids": [
+        "fact-cc0603jrnpo9bn100-lcsc-identity",
+        "fact-cc0603jrnpo9bn100-manufacturer",
+        "fact-cc0603jrnpo9bn100-identity",
+        "fact-cc0603jrnpo9bn100-capacitance",
+        "fact-cc0603jrnpo9bn100-tolerance",
+        "fact-cc0603jrnpo9bn100-voltage",
+        "fact-cc0603jrnpo9bn100-dielectric",
+        "fact-cc0603jrnpo9bn100-dimensions"
+      ],
+      "interaction_ids": [],
+      "open_domains": []
+    },
+    {
+      "record_id": "rec-cc0603jrnpo9bn220",
+      "line_id": "line-cc0603jrnpo9bn220",
+      "kind": "standalone",
+      "parent_record_id": null,
+      "mpn": "CC0603JRNPO9BN220",
+      "manufacturer": "YAGEO",
+      "lcsc": "C105620",
+      "package": "C0603",
+      "source_ids": [
+        "src-cc0603jrnpo9bn220-ds",
+        "src-cc0603jrnpo9bn220-lcsc",
+        "src-cc0603jrnpo9bn220-project"
+      ],
+      "fact_ids": [
+        "fact-cc0603jrnpo9bn220-lcsc-identity",
+        "fact-cc0603jrnpo9bn220-manufacturer",
+        "fact-cc0603jrnpo9bn220-identity",
+        "fact-cc0603jrnpo9bn220-capacitance",
+        "fact-cc0603jrnpo9bn220-tolerance",
+        "fact-cc0603jrnpo9bn220-voltage",
+        "fact-cc0603jrnpo9bn220-dielectric",
+        "fact-cc0603jrnpo9bn220-dimensions"
+      ],
+      "interaction_ids": [],
+      "open_domains": []
+    }
+  ]
+}

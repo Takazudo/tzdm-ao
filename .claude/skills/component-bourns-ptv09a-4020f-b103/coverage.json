@@ -40,15 +40,13 @@
       "coverage_id": "cov-ptv09a-4020f-b103-package-and-land",
       "record_id": "rec-ptv09a-4020f-b103",
       "domain": "package and land",
-      "status": "OPEN",
-      "reason": "Tab holes deviate from the recommended slots.",
+      "status": "COVERED",
+      "reason": "Footprint tab slots match the recommended 1.8 x 2.2 mm layout; physical tab entry stays NEEDS BENCH.",
       "fact_ids": [
         "fact-ptv09a-4020f-b103-pcb-layout",
         "fact-ptv09a-4020f-b103-tab-hole-fit"
       ],
-      "blocking_fact_ids": [
-        "fact-ptv09a-4020f-b103-tab-hole-fit"
-      ]
+      "blocking_fact_ids": []
     },
     {
       "coverage_id": "cov-ptv09a-4020f-b103-mechanical-fit",
