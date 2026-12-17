@@ -1,0 +1,204 @@
+#!/usr/bin/env python3
+"""Build the project-local AO symbol/footprint/model library from pinned inputs.
+
+Inputs: a clean read-only checkout of Takazudo/zudo-osc-hole-field at the A2 pin
+and the KiCad 10.0.9 stock libraries. Output is committed so clean checkouts do
+not need either input; `--check` rebuilds in memory and rejects drift.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import re
+import sys
+from pathlib import Path
+
+sys.dont_write_bytecode = True
+HERE = Path(__file__).resolve().parent
+LIB = HERE.parent / 'lib'
+NAME = 'tzdm-ao'
+OSC_COMMIT = 'd999b9294e7f78d4cff384ba3511597bba7894d7'
+KICAD_VERSION = '10.0.9'
+OSC_SYM = 'symbols/zudo-osc-hole-field.kicad_sym'
+OSC_FP = 'footprints/kicad/zudo-osc-hole-field.pretty'
+OSC_3D = 'footprints/kicad/zudo-osc-hole-field.3dshapes'
+
+# (new symbol name, source, source symbol name, property overrides)
+SYMBOLS = [
+    ('WQP518MA', 'osc', 'WQP518MA', {'Footprint': f'{NAME}:Jack_3.5mm_QingPu_WQP518MA'}),
+    ('APHHS1005QWF-D', 'osc', 'Kingbright_White_0402', {'Footprint': f'{NAME}:LED0402-Kingbright-White', '_pin_type': 'passive'}),
+    ('APG1005SEC-E-T', 'osc', 'Kingbright_Red_0402', {'Footprint': f'{NAME}:LED0402-Kingbright-Red', '_pin_type': 'passive'}),
+    ('TMUX7412FRRPR', 'osc', 'TMUX7412FRRPR', {'Footprint': f'{NAME}:TI_RRP0016A', 'LCSC': ''}),
+    ('PTV09A-4020F-B103', 'osc', 'PTV09A-4020F-B103', {'Footprint': f'{NAME}:PTV09A-4020F', 'LCSC': ''}),
+    ('BAS16GW-QX', 'osc', 'BAS16GW_QX', {'Footprint': f'{NAME}:SOD-123'}),
+    # Diodes Inc. DS30232 shows the same series pair as BAV99: pin 1 A1, pin 2 K2, pin 3 K1/A2.
+    ('BAV199-7-F', 'stock', 'Diode:BAV99', {'Footprint': f'{NAME}:SOT-23', 'Value': 'BAV199-7-F',
+                                            'Description': 'Diodes Inc. BAV199-7-F low-leakage series diode pair, SOT23',
+                                            '_pin_names': {'1': 'A1', '2': 'K2', '3': 'K1A2'}}),
+    ('OPA4197IPWR', 'osc', 'OPA4197IPWR', {'Footprint': f'{NAME}:TSSOP-14_4.4x5mm_P0.65mm', 'LCSC': ''}),
+    # Same die and pin numbering as the D (SOIC-8) symbols; only the package changes.
+    ('REF5050AIDGKR', 'osc', 'REF5050AIDR', {'Footprint': f'{NAME}:MSOP-8_3x3mm_P0.65mm', 'MPN': 'REF5050AIDGKR', 'Value': 'REF5050AIDGKR', 'LCSC': ''}),
+    ('LM393BIPWR', 'osc', 'LM393BIDR', {'Footprint': f'{NAME}:TSSOP-8_4.4x3mm_P0.65mm', 'MPN': 'LM393BIPWR', 'Value': 'LM393BIPWR'}),
+    ('R', 'stock', 'Device:R', {}),
+    ('C', 'stock', 'Device:C', {}),
+    ('R_Pack02_Split', 'stock', 'Device:R_Pack02_Split', {}),
+    ('R_Pack04_Split', 'stock', 'Device:R_Pack04_Split', {}),
+    ('D_Schottky', 'stock', 'Device:D_Schottky', {}),
+    ('Conn_01x03', 'stock', 'Connector_Generic:Conn_01x03', {}),
+    ('TestPoint', 'stock', 'Connector:TestPoint', {}),
+    ('PWR_FLAG', 'stock', 'power:PWR_FLAG', {}),
+]
+
+# Derived footprint edits (old text, new text, reason); each must apply exactly once.
+FOOTPRINT_EDITS = {
+    'PTV09A-4020F': [
+        ('(pad "4" thru_hole circle (at -5.3 0) (size 2.4 2.4) (drill 1.8)',
+         '(pad "4" thru_hole oval (at -5.3 0) (size 2.4 2.8) (drill oval 1.8 2.2)',
+         'Bourns PTV09A-4 PCB layout: mounting-tab hole 1.8 x 2.2 slot, long axis along the pin row normal'),
+        ('(pad "5" thru_hole circle (at 5.3 0) (size 2.4 2.4) (drill 1.8)',
+         '(pad "5" thru_hole oval (at 5.3 0) (size 2.4 2.8) (drill oval 1.8 2.2)',
+         'Bourns PTV09A-4 PCB layout: mounting-tab hole 1.8 x 2.2 slot'),
+    ],
+}
+
+# (new footprint name, source, source path relative to its root)
+FOOTPRINTS = [
+    ('TI_RRP0016A', 'osc', 'TI_RRP0016A'),
+    ('PTV09A-4020F', 'osc', 'PTV09A-4020F'),
+    ('Jack_3.5mm_QingPu_WQP518MA', 'osc', 'Jack_3.5mm_QingPu_WQP518MA'),
+    ('LED0402-Kingbright-White', 'osc', 'LED0402-Kingbright-White'),
+    ('LED0402-Kingbright-Red', 'osc', 'LED0402-Kingbright-Red'),
+    ('TSSOP-14_4.4x5mm_P0.65mm', 'osc', 'TSSOP-14_4.4x5mm_P0.65mm'),
+    ('SOD-123', 'osc', 'SOD-123'),
+    ('SOT-23', 'osc', 'SOT-23'),
+    ('R_0603_1608Metric', 'stock', 'Resistor_SMD.pretty/R_0603_1608Metric'),
+    ('C_0603_1608Metric', 'stock', 'Capacitor_SMD.pretty/C_0603_1608Metric'),
+    ('TSSOP-8_4.4x3mm_P0.65mm', 'stock', 'Package_SO.pretty/TSSOP-8_4.4x3mm_P0.65mm'),
+    ('MSOP-8_3x3mm_P0.65mm', 'stock', 'Package_SO.pretty/MSOP-8_3x3mm_P0.65mm'),
+    ('D_SMA', 'stock', 'Diode_SMD.pretty/D_SMA'),
+    ('JST_PH_B3B-PH-K_1x03_P2.00mm_Vertical', 'stock', 'Connector_JST.pretty/JST_PH_B3B-PH-K_1x03_P2.00mm_Vertical'),
+    ('R_1206_3216Metric', 'stock', 'Resistor_SMD.pretty/R_1206_3216Metric'),
+    ('R_1210_3225Metric', 'stock', 'Resistor_SMD.pretty/R_1210_3225Metric'),
+    ('R_Array_Convex_2x0606', 'stock', 'Resistor_SMD.pretty/R_Array_Convex_2x0606'),
+    ('R_Array_Convex_4x0612', 'stock', 'Resistor_SMD.pretty/R_Array_Convex_4x0612'),
+    ('C_1206_3216Metric', 'stock', 'Capacitor_SMD.pretty/C_1206_3216Metric'),
+    ('TestPoint_Pad_D1.5mm', 'stock', 'TestPoint.pretty/TestPoint_Pad_D1.5mm'),
+]
+
+
+def block(text: str, head: str) -> str:
+    i = text.find(head)
+    if i < 0:
+        raise KeyError(head)
+    depth = 0
+    for j in range(i, len(text)):
+        if text[j] == '(':
+            depth += 1
+        elif text[j] == ')':
+            depth -= 1
+            if depth == 0:
+                return text[i:j + 1]
+    raise ValueError(f'unbalanced {head}')
+
+
+def set_prop(sym: str, name: str, value: str) -> str:
+    pat = re.compile(r'\(property "' + re.escape(name) + r'" "(?:\\.|[^"\\])*"')
+    if pat.search(sym):
+        return pat.sub(lambda _: f'(property "{name}" {json.dumps(value)}', sym, count=1)
+    # Insert a hidden property after the first property.
+    k = sym.find('(property ')
+    return sym[:k] + f'(property "{name}" {json.dumps(value)} (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))\n\t\t' + sym[k:]
+
+
+def rename_symbol(sym: str, old: str, new: str) -> str:
+    sym = sym.replace(f'(symbol "{old}"', f'(symbol "{new}"', 1)
+    return re.sub(r'\(symbol "' + re.escape(old) + r'_(\d+)_(\d+)"', lambda m: f'(symbol "{new}_{m[1]}_{m[2]}"', sym)
+
+
+def sha(p: Path) -> str:
+    return hashlib.sha256(p.read_bytes()).hexdigest()
+
+
+def build(osc: Path, stock: Path) -> dict[str, bytes]:
+    out: dict[str, bytes] = {}
+    receipts = {'osc_commit': OSC_COMMIT, 'kicad': KICAD_VERSION, 'symbols': [], 'footprints': [], 'models': []}
+    osc_sym = (osc / OSC_SYM).read_text()
+    syms = []
+    for new, src, old, props in SYMBOLS:
+        if src == 'osc':
+            text, path = osc_sym, osc / OSC_SYM
+            base = old
+        else:
+            lib, base = old.split(':')
+            path = stock / 'symbols' / f'{lib}.kicad_sym'
+            text = path.read_text()
+        body = block(text, f'(symbol "{base}"')
+        if '(extends' in body:
+            raise ValueError(f'{old}: inherited symbol')
+        body = rename_symbol(body, base, new)
+        for k, v in props.items():
+            if k == '_pin_names':
+                for num, name in v.items():
+                    body = re.sub(r'(\(pin \w+ \w+(?:(?!\(pin ).)*?\(name ")[^"]*("(?:(?!\(pin ).)*?\(number "' + num + r'")',
+                                  lambda m: m[1] + name + m[2], body, flags=re.S)
+            elif k == '_pin_type':
+                # Upstream LED pins are 'unspecified'; diodes are passive for ERC.
+                body = body.replace('(pin unspecified ', f'(pin {v} ')
+            else:
+                body = set_prop(body, k, v)
+        syms.append(body.replace('\t', '  '))
+        receipts['symbols'].append({'symbol': new, 'from': f'{src}:{old}', 'source_file_sha256': sha(path)})
+    out[f'{NAME}.kicad_sym'] = ('(kicad_symbol_lib\n  (version 20241209)\n  (generator "tzdm_ao_library")\n  (generator_version "10.0")\n  '
+                               + '\n  '.join(s.replace('\n', '\n  ') for s in syms) + '\n)\n').encode()
+    models = set()
+    for new, src, rel in FOOTPRINTS:
+        path = (osc / OSC_FP / f'{rel}.kicad_mod') if src == 'osc' else (stock / 'footprints' / f'{rel}.kicad_mod')
+        text = path.read_text()
+        old_name = re.search(r'\(footprint "([^"]+)"', text)[1]
+        text = text.replace(f'(footprint "{old_name}"', f'(footprint "{new}"', 1)
+        if src == 'osc':
+            def repl(m):
+                models.add(m[1])
+                return f'(model "${{KIPRJMOD}}/../../shared/lib/{NAME}.3dshapes/{m[1]}"'
+            text = re.sub(r'\(model "\$\{KIPRJMOD\}/\.\./\.\./footprints/kicad/zudo-osc-hole-field\.3dshapes/([^"]+)"', repl, text)
+        for old_text, new_text, _reason in FOOTPRINT_EDITS.get(new, []):
+            if text.count(old_text) != 1:
+                raise ValueError(f'{new}: derived edit does not apply once')
+            text = text.replace(old_text, new_text)
+        refs = re.findall(r'\(model "([^"]+)"', text)
+        out[f'{NAME}.pretty/{new}.kicad_mod'] = text.encode()
+        entry = {'footprint': new, 'from': f'{src}:{rel}', 'source_sha256': sha(path), 'models': refs}
+        if new in FOOTPRINT_EDITS:
+            entry['derived'] = [r for _, _, r in FOOTPRINT_EDITS[new]]
+        receipts['footprints'].append(entry)
+    for m in sorted(models):
+        p = osc / OSC_3D / m
+        out[f'{NAME}.3dshapes/{m}'] = p.read_bytes()
+        receipts['models'].append({'model': m, 'sha256': sha(p)})
+    out['library-receipts.json'] = (json.dumps(receipts, indent=2) + '\n').encode()
+    return out
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--osc', required=True, type=Path)
+    ap.add_argument('--stock', default=Path('/usr/share/kicad'), type=Path)
+    ap.add_argument('--check', action='store_true')
+    a = ap.parse_args()
+    files = build(a.osc, a.stock)
+    if a.check:
+        bad = [k for k, v in files.items() if not (LIB / k).exists() or (LIB / k).read_bytes() != v]
+        extra = [str(p.relative_to(LIB)) for p in LIB.rglob('*') if p.is_file() and str(p.relative_to(LIB)) not in files]
+        for k in bad + extra:
+            print('DRIFT', k)
+        return 1 if bad or extra else 0
+    for k, v in files.items():
+        (LIB / k).parent.mkdir(parents=True, exist_ok=True)
+        (LIB / k).write_bytes(v)
+    print(f'{len(files)} library files written')
+    return 0
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

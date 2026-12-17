@@ -1,0 +1,261 @@
+{
+  "schema_version": 1,
+  "facts": [
+    {
+      "fact_id": "fact-bat54s-215-lcsc-identity",
+      "record_id": "rec-bat54s-215",
+      "source_id": "src-bat54s-215-lcsc",
+      "class": "PROJECT_STATE",
+      "value": {
+        "lcsc": "C47546",
+        "manufacturer": "Nexperia",
+        "mpn": "BAT54S,215",
+        "variant": "LCSC product page C47546: brand string Nexperia, model BAT54S,215, package SOT-23; stock 451200 observed 2026-12-17 is a dated observation, not an allocation; JLCPCB parts search lists it in the extended library."
+      },
+      "unit": "NONE",
+      "conditions": "Distributor identity only; not stock allocation or assembly acceptance.",
+      "locator": "Identity section: src-bat54s-215-lcsc productModel/brandNameEn row",
+      "provenance": "DISTRIBUTOR-IDENTITY",
+      "verdict": "CONFIRMED - distributor identity only",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-bat54s-215-manufacturer",
+      "record_id": "rec-bat54s-215",
+      "source_id": "src-bat54s-215-ds",
+      "class": "PROJECT_STATE",
+      "value": "Nexperia",
+      "unit": "NONE",
+      "conditions": "Manufacturer.",
+      "locator": "src-bat54s-215-ds title block, physical PDF index 0, printed 1/9",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-bat54s-215-type-identity",
+      "record_id": "rec-bat54s-215",
+      "source_id": "src-bat54s-215-ds",
+      "class": "PROJECT_STATE",
+      "value": {
+        "type_number": "BAT54S",
+        "package": "SOT23",
+        "marking": "%V4"
+      },
+      "unit": "NONE",
+      "conditions": "The datasheet lists the type number only; the \",215\" packing suffix is not in this document.",
+      "locator": "Section 6 Ordering information Table 3 and Section 7 Table 4, physical PDF index 1, printed 2/9",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-bat54s-215-opn-suffix",
+      "record_id": "rec-bat54s-215",
+      "source_id": "src-bat54s-215-ds",
+      "class": "PROJECT_STATE",
+      "value": "BAT54S,215 (12NC packing variant) is not named in the retained datasheet; only the LCSC listing names it.",
+      "unit": "NONE",
+      "conditions": "Manufacturer packing page not retrievable (HTTP 403).",
+      "locator": "Section 6 Ordering information Table 3: no packing column",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-bat54s-215-pinout",
+      "record_id": "rec-bat54s-215",
+      "source_id": "src-bat54s-215-ds",
+      "class": "PROJECT_STATE",
+      "value": "pin 1 A1 (anode diode 1); pin 2 K2 (cathode diode 2); pin 3 K1/A2 (common)",
+      "unit": "NONE",
+      "conditions": "SOT23.",
+      "locator": "Section 5 Table 2 Pinning information, physical PDF index 0, printed 1/9",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-bat54s-215-limits",
+      "record_id": "rec-bat54s-215",
+      "source_id": "src-bat54s-215-ds",
+      "class": "ABSOLUTE_MAXIMUM",
+      "value": {
+        "VR_V": 30,
+        "IF_mA": 200,
+        "IFRM_mA": 300,
+        "IFSM_mA": 600,
+        "Ptot_mW": 250,
+        "Tj_C": 150
+      },
+      "unit": "V / mA / mW / C",
+      "conditions": "Tamb = 25 C; one diode loaded.",
+      "locator": "Section 8 Table 5 Limiting values, physical PDF index 1, printed 2/9",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-bat54s-215-vf",
+      "record_id": "rec-bat54s-215",
+      "source_id": "src-bat54s-215-ds",
+      "class": "GUARANTEED_ELECTRICAL",
+      "value": {
+        "0.1mA_mV": 240,
+        "1mA_mV": 320,
+        "10mA_mV": 400,
+        "30mA_mV": 500,
+        "100mA_mV": 800
+      },
+      "unit": "mV max",
+      "conditions": "Pulsed, Tamb = 25 C.",
+      "locator": "Section 10 Table 7 Characteristics VF rows, physical PDF index 2, printed 3/9",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-bat54s-215-ir-cd",
+      "record_id": "rec-bat54s-215",
+      "source_id": "src-bat54s-215-ds",
+      "class": "GUARANTEED_ELECTRICAL",
+      "value": {
+        "IR_max_uA_at_25V": 2,
+        "Cd_max_pF_at_1V": 10,
+        "trr_max_ns": 5
+      },
+      "unit": "uA / pF / ns",
+      "conditions": "Tamb = 25 C; Fig. 2 shows typical IR rising strongly at 85 and 125 C.",
+      "locator": "Section 10 Table 7 IR, Cd, trr rows and Fig. 2, physical PDF index 2, printed 3/9",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-bat54s-215-vr-num",
+      "record_id": "rec-bat54s-215",
+      "source_id": "src-bat54s-215-ds",
+      "class": "ABSOLUTE_MAXIMUM",
+      "value": 30,
+      "unit": "V",
+      "conditions": "VR maximum.",
+      "locator": "Section 8 Table 5 VR row, physical PDF index 1, printed 2/9",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-bat54s-215-rail-span",
+      "record_id": "rec-bat54s-215",
+      "source_id": "src-bat54s-215-project",
+      "class": "PROJECT_STATE",
+      "value": 25.2,
+      "unit": "V",
+      "conditions": "Each diode reverse voltage is at most VCC - VEE when the clamp node sits at one rail (worst-case +/-12.6 V).",
+      "locator": "Section/table audit: spec.py BAT54S-215 row pins 1 VEE, 2 VCC",
+      "provenance": "PROJECT-CHOICE",
+      "verdict": "NOT APPLICABLE",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-bat54s-215-vr-margin",
+      "record_id": "rec-bat54s-215",
+      "source_id": "src-bat54s-215-project",
+      "class": "PROJECT_STATE",
+      "value": 4.800000000000001,
+      "unit": "V",
+      "conditions": "Reverse-voltage margin at the worst-case span.",
+      "locator": "Calculated from Table 5 VR row and project span",
+      "provenance": "CALCULATED",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [
+        "fact-bat54s-215-vr-num",
+        "fact-bat54s-215-rail-span"
+      ],
+      "expression": "fact_bat54s_215_vr_num - fact_bat54s_215_rail_span"
+    },
+    {
+      "fact_id": "fact-bat54s-215-land",
+      "record_id": "rec-bat54s-215",
+      "source_id": "src-bat54s-215-ds",
+      "class": "PROJECT_STATE",
+      "value": {
+        "nexperia_reflow_land": "3 lands 0.6 x 0.7 mm, 1.9 mm pitch, 2.0 mm row offset",
+        "project": "SOT-23 (OSC copy of KiCad IPC land, pads 1.475 x 0.6 at x +/-0.9375, y +/-0.95)"
+      },
+      "unit": "mm",
+      "conditions": "Pad numbering 1/2 on one side, 3 opposite: matches.",
+      "locator": "Section 13 Fig. 6 Reflow soldering footprint for SOT23, physical PDF index 5, printed 6/9",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-bat54s-215-procurement-allocation",
+      "record_id": "rec-bat54s-215",
+      "source_id": "src-bat54s-215-project",
+      "class": "PROJECT_STATE",
+      "value": "LCSC C47546 stock 451200 and JLCPCB extended on 2026-12-17; no longer placed (formerly D3, D4).",
+      "unit": "NONE",
+      "conditions": "Dated 2026-12-17; stock is an observation, not an allocation, consignment acceptance or order.",
+      "locator": "Section/table audit: procurement row for this line; no allocation record exists",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-bat54s-215-mechanical-fit",
+      "record_id": "rec-bat54s-215",
+      "source_id": "src-bat54s-215-project",
+      "class": "PROJECT_STATE",
+      "value": "Land pattern, solder joint, placement and board fit not physically checked on either variant.",
+      "unit": "NONE",
+      "conditions": "Applies to tzdm-ao-1u and tzdm-ao-3u boards; layout is HOLD.",
+      "locator": "Section/table audit: no layout or assembled board exists at base",
+      "provenance": "PROJECT-CHOICE",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-bat54s-215-zin-gate",
+      "record_id": "rec-bat54s-215",
+      "source_id": "src-bat54s-215-sim",
+      "class": "PROJECT_STATE",
+      "value": 94.1,
+      "unit": "kOhm",
+      "conditions": "Simulated minimum input impedance at 50 C with the BAT54S maximum-leakage substitute model, against the 98-102 kOhm gate; result of a datasheet-fitted model, not a measurement.",
+      "locator": "Section Recorded results, Input impedance DC / 1 kHz row; results/zin.csv rows zin J1/J2 T50",
+      "provenance": "PROJECT-CHOICE",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-bat54s-215-rejection",
+      "record_id": "rec-bat54s-215",
+      "source_id": "src-bat54s-215-sim",
+      "class": "PROJECT_STATE",
+      "value": "Rejected for the AO input clamps; replaced by Diodes Incorporated BAV199-7-F (line-bav199-7-f) in commit 973a0b8. Kept as preserved failed evidence; no fitted placements.",
+      "unit": "NONE",
+      "conditions": "Project selection decision driven by fact-bat54s-215-zin-gate.",
+      "locator": "Section Candidate fix paragraph: clamp leakage requirement",
+      "provenance": "PROJECT-CHOICE",
+      "verdict": "NOT APPLICABLE",
+      "depends_on": [],
+      "expression": ""
+    }
+  ]
+}

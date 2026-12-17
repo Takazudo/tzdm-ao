@@ -1,0 +1,272 @@
+{
+  "schema_version": 1,
+  "routes": [
+    {
+      "route_id": "route-rc0603fr-07100kl",
+      "record_id": "rec-rc0603fr-07100kl",
+      "aliases": {
+        "mpn": [
+          "RC0603FR-07100KL"
+        ],
+        "lcsc": [
+          "C14675"
+        ],
+        "manufacturer": [
+          "YAGEO"
+        ],
+        "function": [
+          "100 kOhm 1% general resistor"
+        ]
+      },
+      "positive": [
+        "RC0603FR-07100KL",
+        "YAGEO RC0603FR-07100KL",
+        "100 kOhm 1% general resistor RC0603FR-07100KL",
+        "C14675"
+      ],
+      "negative": [
+        "unrelated part ZZ-233494 outside this project"
+      ]
+    },
+    {
+      "route_id": "route-rc0603fr-0710kl",
+      "record_id": "rec-rc0603fr-0710kl",
+      "aliases": {
+        "mpn": [
+          "RC0603FR-0710KL"
+        ],
+        "lcsc": [
+          "C98220"
+        ],
+        "manufacturer": [
+          "YAGEO"
+        ],
+        "function": [
+          "10 kOhm 1% general resistor"
+        ]
+      },
+      "positive": [
+        "RC0603FR-0710KL",
+        "YAGEO RC0603FR-0710KL",
+        "10 kOhm 1% general resistor RC0603FR-0710KL",
+        "C98220"
+      ],
+      "negative": [
+        "unrelated part ZZ-903548 outside this project"
+      ]
+    },
+    {
+      "route_id": "route-rc0603fr-071kl",
+      "record_id": "rec-rc0603fr-071kl",
+      "aliases": {
+        "mpn": [
+          "RC0603FR-071KL"
+        ],
+        "lcsc": [
+          "C22548"
+        ],
+        "manufacturer": [
+          "YAGEO"
+        ],
+        "function": [
+          "1 kOhm 1% general resistor"
+        ]
+      },
+      "positive": [
+        "RC0603FR-071KL",
+        "YAGEO RC0603FR-071KL",
+        "1 kOhm 1% general resistor RC0603FR-071KL",
+        "C22548"
+      ],
+      "negative": [
+        "unrelated part ZZ-965731 outside this project"
+      ]
+    },
+    {
+      "route_id": "route-rc0603fr-0710ml",
+      "record_id": "rec-rc0603fr-0710ml",
+      "aliases": {
+        "mpn": [
+          "RC0603FR-0710ML"
+        ],
+        "lcsc": [
+          "C114606"
+        ],
+        "manufacturer": [
+          "YAGEO"
+        ],
+        "function": [
+          "10 MOhm 1% wiper-loss bias resistor"
+        ]
+      },
+      "positive": [
+        "RC0603FR-0710ML",
+        "YAGEO RC0603FR-0710ML",
+        "10 MOhm 1% wiper-loss bias resistor RC0603FR-0710ML",
+        "C114606"
+      ],
+      "negative": [
+        "unrelated part ZZ-573598 outside this project"
+      ]
+    },
+    {
+      "route_id": "route-rc0603fr-071ml",
+      "record_id": "rec-rc0603fr-071ml",
+      "aliases": {
+        "mpn": [
+          "RC0603FR-071ML"
+        ],
+        "lcsc": [
+          "C105578"
+        ],
+        "manufacturer": [
+          "YAGEO"
+        ],
+        "function": [
+          "1 MOhm 1% local feedback on sense loss"
+        ]
+      },
+      "positive": [
+        "RC0603FR-071ML",
+        "YAGEO RC0603FR-071ML",
+        "1 MOhm 1% local feedback on sense loss RC0603FR-071ML",
+        "C105578"
+      ],
+      "negative": [
+        "unrelated part ZZ-459875 outside this project"
+      ]
+    },
+    {
+      "route_id": "route-rc0603fr-07100rl",
+      "record_id": "rec-rc0603fr-07100rl",
+      "aliases": {
+        "mpn": [
+          "RC0603FR-07100RL"
+        ],
+        "lcsc": [
+          "C105588"
+        ],
+        "manufacturer": [
+          "YAGEO"
+        ],
+        "function": [
+          "100 Ohm 1% output Kelvin sense series"
+        ]
+      },
+      "positive": [
+        "RC0603FR-07100RL",
+        "YAGEO RC0603FR-07100RL",
+        "100 Ohm 1% output Kelvin sense series RC0603FR-07100RL",
+        "C105588"
+      ],
+      "negative": [
+        "unrelated part ZZ-178737 outside this project"
+      ]
+    },
+    {
+      "route_id": "route-rc0603fr-074k7l",
+      "record_id": "rec-rc0603fr-074k7l",
+      "aliases": {
+        "mpn": [
+          "RC0603FR-074K7L"
+        ],
+        "lcsc": [
+          "C99782"
+        ],
+        "manufacturer": [
+          "YAGEO"
+        ],
+        "function": [
+          "4.7 kOhm 1% light current sense"
+        ]
+      },
+      "positive": [
+        "RC0603FR-074K7L",
+        "YAGEO RC0603FR-074K7L",
+        "4.7 kOhm 1% light current sense RC0603FR-074K7L",
+        "C99782"
+      ],
+      "negative": [
+        "unrelated part ZZ-241907 outside this project"
+      ]
+    },
+    {
+      "route_id": "route-rc0603fr-0722k1l",
+      "record_id": "rec-rc0603fr-0722k1l",
+      "aliases": {
+        "mpn": [
+          "RC0603FR-0722K1L"
+        ],
+        "lcsc": [
+          "C137768"
+        ],
+        "manufacturer": [
+          "YAGEO"
+        ],
+        "function": [
+          "22.1 kOhm 1% CLIP light feed"
+        ]
+      },
+      "positive": [
+        "RC0603FR-0722K1L",
+        "YAGEO RC0603FR-0722K1L",
+        "22.1 kOhm 1% CLIP light feed RC0603FR-0722K1L",
+        "C137768"
+      ],
+      "negative": [
+        "unrelated part ZZ-699391 outside this project"
+      ]
+    },
+    {
+      "route_id": "route-rc0603fr-071r2l",
+      "record_id": "rec-rc0603fr-071r2l",
+      "aliases": {
+        "mpn": [
+          "RC0603FR-071R2L"
+        ],
+        "lcsc": [],
+        "manufacturer": [
+          "YAGEO"
+        ],
+        "function": [
+          "1.2 Ohm 1% reference output damping"
+        ]
+      },
+      "positive": [
+        "RC0603FR-071R2L",
+        "YAGEO RC0603FR-071R2L",
+        "1.2 Ohm 1% reference output damping RC0603FR-071R2L"
+      ],
+      "negative": [
+        "unrelated part ZZ-159117 outside this project"
+      ]
+    },
+    {
+      "route_id": "route-rc1210fr-07499rl",
+      "record_id": "rec-rc1210fr-07499rl",
+      "aliases": {
+        "mpn": [
+          "RC1210FR-07499RL"
+        ],
+        "lcsc": [
+          "C728384"
+        ],
+        "manufacturer": [
+          "YAGEO"
+        ],
+        "function": [
+          "499 Ohm 1% 1210 output isolation"
+        ]
+      },
+      "positive": [
+        "RC1210FR-07499RL",
+        "YAGEO RC1210FR-07499RL",
+        "499 Ohm 1% 1210 output isolation RC1210FR-07499RL",
+        "C728384"
+      ],
+      "negative": [
+        "unrelated part ZZ-338241 outside this project"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "pin_maps": [
+    {
+      "pin_map_id": "pinmap-bav199-7-f",
+      "record_id": "rec-bav199-7-f",
+      "symbol": "tzdm-ao:BAV199-7-F",
+      "footprint": "tzdm-ao:SOT-23",
+      "pins": [
+        {
+          "symbol_pin": "1",
+          "name": "A1",
+          "footprint_pad": "1",
+          "function": "anode diode 1 (lower-left lead, numbering per generic SOT23 convention)",
+          "net": "D3: VEE; D4: VEE"
+        },
+        {
+          "symbol_pin": "2",
+          "name": "K2",
+          "footprint_pad": "2",
+          "function": "cathode diode 2 (lower-right lead, numbering per generic SOT23 convention)",
+          "net": "D3: VCC; D4: VCC"
+        },
+        {
+          "symbol_pin": "3",
+          "name": "K1/A2",
+          "footprint_pad": "3",
+          "function": "common node (upper lead)",
+          "net": "D3: IN_CLAMP; D4: CV_CLAMP"
+        }
+      ],
+      "reviewed_by": "self-review 2026-12-17 from DS30232 Rev. 12-2 and kicad-cli 10.0.9 kicadxml exports of both variants (identical). The stock-derived symbol (Diode:BAV99) carries hidden pin names K/A/K that disagree with its own drawing, which matches A1/K2/common; independent second review pending"
+    }
+  ]
+}

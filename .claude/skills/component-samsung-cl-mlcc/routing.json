@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "routes": [
+    {
+      "route_id": "route-cl31a106kbhnnne",
+      "record_id": "rec-cl31a106kbhnnne",
+      "aliases": {
+        "mpn": [
+          "CL31A106KBHNNNE"
+        ],
+        "lcsc": [
+          "C13585"
+        ],
+        "manufacturer": [
+          "Samsung Electro-Mechanics"
+        ],
+        "function": [
+          "10 uF rail bulk and reference output capacitor"
+        ]
+      },
+      "positive": [
+        "CL31A106KBHNNNE",
+        "Samsung Electro-Mechanics CL31A106KBHNNNE",
+        "10 uF rail bulk and reference output capacitor CL31A106KBHNNNE",
+        "C13585"
+      ],
+      "negative": [
+        "unrelated part ZZ-395555 outside this project"
+      ]
+    },
+    {
+      "route_id": "route-cl10a105kb8nnnc",
+      "record_id": "rec-cl10a105kb8nnnc",
+      "aliases": {
+        "mpn": [
+          "CL10A105KB8NNNC"
+        ],
+        "lcsc": [
+          "C15849"
+        ],
+        "manufacturer": [
+          "Samsung Electro-Mechanics"
+        ],
+        "function": [
+          "1 uF local rail and reference noise-reduction capacitor"
+        ]
+      },
+      "positive": [
+        "CL10A105KB8NNNC",
+        "Samsung Electro-Mechanics CL10A105KB8NNNC",
+        "1 uF local rail and reference noise-reduction capacitor CL10A105KB8NNNC",
+        "C15849"
+      ],
+      "negative": [
+        "unrelated part ZZ-383622 outside this project"
+      ]
+    },
+    {
+      "route_id": "route-cl31b475kbhnnne",
+      "record_id": "rec-cl31b475kbhnnne",
+      "aliases": {
+        "mpn": [
+          "CL31B475KBHNNNE"
+        ],
+        "lcsc": [
+          "C51205"
+        ],
+        "manufacturer": [
+          "Samsung Electro-Mechanics"
+        ],
+        "function": [
+          "4.7 uF reference input capacitor"
+        ]
+      },
+      "positive": [
+        "CL31B475KBHNNNE",
+        "Samsung Electro-Mechanics CL31B475KBHNNNE",
+        "4.7 uF reference input capacitor CL31B475KBHNNNE",
+        "C51205"
+      ],
+      "negative": [
+        "unrelated part ZZ-732244 outside this project"
+      ]
+    }
+  ]
+}

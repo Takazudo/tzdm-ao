@@ -1,12 +1,375 @@
 {
   "schema_version": 1,
-  "recordIds": [],
-  "sourceIds": [],
-  "linkableSourceIds": [],
-  "documentSelections": [],
+  "recordIds": [
+    "rec-acasa1003u1003p1at",
+    "rec-acasn1002u1002p1at",
+    "rec-c0603c102j5gactu",
+    "rec-cl10a105kb8nnnc",
+    "rec-cl31a106kbhnnne",
+    "rec-cl31b475kbhnnne",
+    "rec-frc32c2b2r2jtp",
+    "rec-grm188r71h104ka93d",
+    "rec-rc0603fr-07100kl",
+    "rec-rc0603fr-07100rl",
+    "rec-rc0603fr-0710kl",
+    "rec-rc0603fr-0710ml",
+    "rec-rc0603fr-071kl",
+    "rec-rc0603fr-071ml",
+    "rec-rc0603fr-071r2l",
+    "rec-rc0603fr-0722k1l",
+    "rec-rc0603fr-074k7l",
+    "rec-rc1210fr-07499rl",
+    "rec-opa4197ipwr",
+    "rec-lm393bipwr",
+    "rec-ref5050aidgkr",
+    "rec-tmux7412frrpr",
+    "rec-bas16gw-qx",
+    "rec-ss14-e3-61t",
+    "rec-aphhs1005qwf-d",
+    "rec-apg1005sec-e-t",
+    "rec-wqp518ma",
+    "rec-ptv09a-4020f-b103",
+    "rec-b3b-ph-k-s",
+    "rec-phr-3",
+    "rec-sph-002t-p0-5s",
+    "rec-bav199-7-f",
+    "rec-cc0603jrnpo9bn100",
+    "rec-cc0603jrnpo9bn220"
+  ],
+  "sourceIds": [
+    "src-acasa1003u1003p1at-a2-limits",
+    "src-acasa1003u1003p1at-ds",
+    "src-acasn1002u1002p1at-a2-limits",
+    "src-acasn1002u1002p1at-ds",
+    "src-acasn1002u1002p1at-jlcpcb",
+    "src-c0603c102j5gactu-ds",
+    "src-cl10a105kb8nnnc-dcbias",
+    "src-cl10a105kb8nnnc-jlcpcb",
+    "src-cl10a105kb8nnnc-spec",
+    "src-cl31a106kbhnnne-dcbias",
+    "src-cl31a106kbhnnne-jlcpcb",
+    "src-cl31a106kbhnnne-spec",
+    "src-cl31b475kbhnnne-dcbias",
+    "src-cl31b475kbhnnne-jlcpcb",
+    "src-cl31b475kbhnnne-spec",
+    "src-frc32c2b2r2jtp-a2-limits",
+    "src-frc32c2b2r2jtp-ds",
+    "src-grm188r71h104ka93d-catalog",
+    "src-grm188r71h104ka93d-jlcpcb",
+    "src-grm188r71h104ka93d-spec",
+    "src-rc0603fr-07100kl-ds",
+    "src-rc0603fr-07100kl-jlcpcb",
+    "src-rc0603fr-07100rl-ds",
+    "src-rc0603fr-07100rl-jlcpcb",
+    "src-rc0603fr-0710kl-ds",
+    "src-rc0603fr-0710kl-jlcpcb",
+    "src-rc0603fr-0710ml-ds",
+    "src-rc0603fr-0710ml-jlcpcb",
+    "src-rc0603fr-071kl-ds",
+    "src-rc0603fr-071kl-jlcpcb",
+    "src-rc0603fr-071ml-ds",
+    "src-rc0603fr-071ml-jlcpcb",
+    "src-rc0603fr-071r2l-ds",
+    "src-rc0603fr-0722k1l-ds",
+    "src-rc0603fr-0722k1l-jlcpcb",
+    "src-rc0603fr-074k7l-ds",
+    "src-rc0603fr-074k7l-jlcpcb",
+    "src-rc1210fr-07499rl-a2-limits",
+    "src-rc1210fr-07499rl-ds",
+    "src-rc1210fr-07499rl-jlcpcb",
+    "src-opa4197ipwr-ds",
+    "src-opa4197ipwr-project",
+    "src-opa4197ipwr-lcsc",
+    "src-lm393bipwr-ds",
+    "src-lm393bipwr-project",
+    "src-lm393bipwr-lcsc",
+    "src-ref5050aidgkr-ds",
+    "src-ref5050aidgkr-project",
+    "src-ref5050aidgkr-lcsc",
+    "src-tmux7412frrpr-ds",
+    "src-tmux7412frrpr-project",
+    "src-tmux7412frrpr-lcsc",
+    "src-bas16gw-qx-ds",
+    "src-bas16gw-qx-opn",
+    "src-bas16gw-qx-project",
+    "src-ss14-e3-61t-ds",
+    "src-ss14-e3-61t-project",
+    "src-ss14-e3-61t-lcsc",
+    "src-aphhs1005qwf-d-ds",
+    "src-aphhs1005qwf-d-project",
+    "src-apg1005sec-e-t-ds",
+    "src-apg1005sec-e-t-project",
+    "src-apg1005sec-e-t-lcsc",
+    "src-wqp518ma-drawing",
+    "src-wqp518ma-lcsc-listing",
+    "src-wqp518ma-primary-unavailable",
+    "src-wqp518ma-project",
+    "src-ptv09a-4020f-b103-ds",
+    "src-ptv09a-4020f-b103-project",
+    "src-ptv09a-4020f-b103-lcsc",
+    "src-b3b-ph-k-s-ds",
+    "src-b3b-ph-k-s-project",
+    "src-b3b-ph-k-s-lcsc",
+    "src-phr-3-ds",
+    "src-phr-3-project",
+    "src-sph-002t-p0-5s-ds",
+    "src-sph-002t-p0-5s-project",
+    "src-bav199-7-f-ds",
+    "src-bav199-7-f-lcsc",
+    "src-bav199-7-f-project",
+    "src-bav199-7-f-sim",
+    "src-cc0603jrnpo9bn100-ds",
+    "src-cc0603jrnpo9bn100-lcsc",
+    "src-cc0603jrnpo9bn100-project",
+    "src-cc0603jrnpo9bn220-ds",
+    "src-cc0603jrnpo9bn220-lcsc",
+    "src-cc0603jrnpo9bn220-project",
+    "src-ptv09a-4020f-b103-footprint"
+  ],
+  "linkableSourceIds": [
+    "src-acasa1003u1003p1at-ds",
+    "src-acasn1002u1002p1at-ds",
+    "src-c0603c102j5gactu-ds",
+    "src-cl10a105kb8nnnc-dcbias",
+    "src-cl10a105kb8nnnc-spec",
+    "src-cl31a106kbhnnne-dcbias",
+    "src-cl31a106kbhnnne-spec",
+    "src-cl31b475kbhnnne-dcbias",
+    "src-cl31b475kbhnnne-spec",
+    "src-frc32c2b2r2jtp-ds",
+    "src-rc0603fr-07100kl-ds",
+    "src-rc0603fr-07100rl-ds",
+    "src-rc0603fr-0710kl-ds",
+    "src-rc0603fr-0710ml-ds",
+    "src-rc0603fr-071kl-ds",
+    "src-rc0603fr-071ml-ds",
+    "src-rc0603fr-071r2l-ds",
+    "src-rc0603fr-0722k1l-ds",
+    "src-rc0603fr-074k7l-ds",
+    "src-rc1210fr-07499rl-ds",
+    "src-opa4197ipwr-ds",
+    "src-opa4197ipwr-project",
+    "src-opa4197ipwr-lcsc",
+    "src-lm393bipwr-ds",
+    "src-lm393bipwr-project",
+    "src-lm393bipwr-lcsc",
+    "src-ref5050aidgkr-ds",
+    "src-ref5050aidgkr-project",
+    "src-ref5050aidgkr-lcsc",
+    "src-tmux7412frrpr-ds",
+    "src-tmux7412frrpr-project",
+    "src-tmux7412frrpr-lcsc",
+    "src-bas16gw-qx-ds",
+    "src-bas16gw-qx-opn",
+    "src-bas16gw-qx-project",
+    "src-ss14-e3-61t-ds",
+    "src-ss14-e3-61t-project",
+    "src-ss14-e3-61t-lcsc",
+    "src-aphhs1005qwf-d-ds",
+    "src-aphhs1005qwf-d-project",
+    "src-apg1005sec-e-t-ds",
+    "src-apg1005sec-e-t-project",
+    "src-apg1005sec-e-t-lcsc",
+    "src-wqp518ma-drawing",
+    "src-wqp518ma-lcsc-listing",
+    "src-wqp518ma-project",
+    "src-ptv09a-4020f-b103-ds",
+    "src-ptv09a-4020f-b103-project",
+    "src-ptv09a-4020f-b103-lcsc",
+    "src-b3b-ph-k-s-ds",
+    "src-b3b-ph-k-s-project",
+    "src-b3b-ph-k-s-lcsc",
+    "src-phr-3-ds",
+    "src-phr-3-project",
+    "src-sph-002t-p0-5s-ds",
+    "src-sph-002t-p0-5s-project",
+    "src-bav199-7-f-ds",
+    "src-bav199-7-f-lcsc",
+    "src-bav199-7-f-project",
+    "src-bav199-7-f-sim",
+    "src-cc0603jrnpo9bn100-ds",
+    "src-cc0603jrnpo9bn100-lcsc",
+    "src-cc0603jrnpo9bn100-project",
+    "src-cc0603jrnpo9bn220-ds",
+    "src-cc0603jrnpo9bn220-lcsc",
+    "src-cc0603jrnpo9bn220-project"
+  ],
+  "documentSelections": [
+    {
+      "recordId": "rec-rc0603fr-07100kl",
+      "sourceId": "src-rc0603fr-07100kl-ds",
+      "documentKind": "datasheet"
+    },
+    {
+      "recordId": "rec-rc0603fr-0710kl",
+      "sourceId": "src-rc0603fr-0710kl-ds",
+      "documentKind": "datasheet"
+    },
+    {
+      "recordId": "rec-rc0603fr-071kl",
+      "sourceId": "src-rc0603fr-071kl-ds",
+      "documentKind": "datasheet"
+    },
+    {
+      "recordId": "rec-rc0603fr-0710ml",
+      "sourceId": "src-rc0603fr-0710ml-ds",
+      "documentKind": "datasheet"
+    },
+    {
+      "recordId": "rec-rc0603fr-071ml",
+      "sourceId": "src-rc0603fr-071ml-ds",
+      "documentKind": "datasheet"
+    },
+    {
+      "recordId": "rec-rc0603fr-07100rl",
+      "sourceId": "src-rc0603fr-07100rl-ds",
+      "documentKind": "datasheet"
+    },
+    {
+      "recordId": "rec-rc0603fr-074k7l",
+      "sourceId": "src-rc0603fr-074k7l-ds",
+      "documentKind": "datasheet"
+    },
+    {
+      "recordId": "rec-rc0603fr-0722k1l",
+      "sourceId": "src-rc0603fr-0722k1l-ds",
+      "documentKind": "datasheet"
+    },
+    {
+      "recordId": "rec-rc0603fr-071r2l",
+      "sourceId": "src-rc0603fr-071r2l-ds",
+      "documentKind": "datasheet"
+    },
+    {
+      "recordId": "rec-rc1210fr-07499rl",
+      "sourceId": "src-rc1210fr-07499rl-ds",
+      "documentKind": "datasheet"
+    },
+    {
+      "recordId": "rec-c0603c102j5gactu",
+      "sourceId": "src-c0603c102j5gactu-ds",
+      "documentKind": "datasheet"
+    },
+    {
+      "recordId": "rec-cl31a106kbhnnne",
+      "sourceId": "src-cl31a106kbhnnne-spec",
+      "documentKind": "specification"
+    },
+    {
+      "recordId": "rec-cl10a105kb8nnnc",
+      "sourceId": "src-cl10a105kb8nnnc-spec",
+      "documentKind": "specification"
+    },
+    {
+      "recordId": "rec-cl31b475kbhnnne",
+      "sourceId": "src-cl31b475kbhnnne-spec",
+      "documentKind": "specification"
+    },
+    {
+      "recordId": "rec-frc32c2b2r2jtp",
+      "sourceId": "src-frc32c2b2r2jtp-ds",
+      "documentKind": "datasheet"
+    },
+    {
+      "recordId": "rec-acasn1002u1002p1at",
+      "sourceId": "src-acasn1002u1002p1at-ds",
+      "documentKind": "datasheet"
+    },
+    {
+      "recordId": "rec-acasa1003u1003p1at",
+      "sourceId": "src-acasa1003u1003p1at-ds",
+      "documentKind": "datasheet"
+    },
+    {
+      "recordId": "rec-opa4197ipwr",
+      "sourceId": "src-opa4197ipwr-ds",
+      "documentKind": "datasheet"
+    },
+    {
+      "recordId": "rec-lm393bipwr",
+      "sourceId": "src-lm393bipwr-ds",
+      "documentKind": "datasheet"
+    },
+    {
+      "recordId": "rec-ref5050aidgkr",
+      "sourceId": "src-ref5050aidgkr-ds",
+      "documentKind": "datasheet"
+    },
+    {
+      "recordId": "rec-tmux7412frrpr",
+      "sourceId": "src-tmux7412frrpr-ds",
+      "documentKind": "datasheet"
+    },
+    {
+      "recordId": "rec-bas16gw-qx",
+      "sourceId": "src-bas16gw-qx-ds",
+      "documentKind": "datasheet"
+    },
+    {
+      "recordId": "rec-ss14-e3-61t",
+      "sourceId": "src-ss14-e3-61t-ds",
+      "documentKind": "datasheet"
+    },
+    {
+      "recordId": "rec-aphhs1005qwf-d",
+      "sourceId": "src-aphhs1005qwf-d-ds",
+      "documentKind": "datasheet"
+    },
+    {
+      "recordId": "rec-apg1005sec-e-t",
+      "sourceId": "src-apg1005sec-e-t-ds",
+      "documentKind": "datasheet"
+    },
+    {
+      "recordId": "rec-wqp518ma",
+      "sourceId": "src-wqp518ma-drawing",
+      "documentKind": "drawing"
+    },
+    {
+      "recordId": "rec-ptv09a-4020f-b103",
+      "sourceId": "src-ptv09a-4020f-b103-ds",
+      "documentKind": "datasheet"
+    },
+    {
+      "recordId": "rec-b3b-ph-k-s",
+      "sourceId": "src-b3b-ph-k-s-ds",
+      "documentKind": "datasheet"
+    },
+    {
+      "recordId": "rec-phr-3",
+      "sourceId": "src-phr-3-ds",
+      "documentKind": "datasheet"
+    },
+    {
+      "recordId": "rec-sph-002t-p0-5s",
+      "sourceId": "src-sph-002t-p0-5s-ds",
+      "documentKind": "datasheet"
+    },
+    {
+      "recordId": "rec-bav199-7-f",
+      "sourceId": "src-bav199-7-f-ds",
+      "documentKind": "datasheet"
+    },
+    {
+      "recordId": "rec-cc0603jrnpo9bn100",
+      "sourceId": "src-cc0603jrnpo9bn100-ds",
+      "documentKind": "specification"
+    },
+    {
+      "recordId": "rec-cc0603jrnpo9bn220",
+      "sourceId": "src-cc0603jrnpo9bn220-ds",
+      "documentKind": "specification"
+    }
+  ],
+  "documentExceptions": [
+    {
+      "recordId": "rec-grm188r71h104ka93d",
+      "reason": "Murata part-specific specification GRM188R71H104KA93-01 could not be retrieved on 2026-12-17 (404/403/HTML); the retained Murata C02E catalog is a distributor-hosted mirror that does not list this exact code, so no document is published for this record."
+    }
+  ],
   "expect": {
-    "records": 0,
-    "sources": 0,
+    "records": 34,
+    "sources": 88,
     "integrationRules": 0,
     "packages": 0
   }

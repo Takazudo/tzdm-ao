@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "routes": [
+    {
+      "route_id": "route-frc32c2b2r2jtp",
+      "record_id": "rec-frc32c2b2r2jtp",
+      "aliases": {
+        "mpn": [
+          "FRC32C2B2R2JTP"
+        ],
+        "lcsc": [],
+        "manufacturer": [
+          "Kamaya Electric"
+        ],
+        "function": [
+          "2.2 Ohm fusible rail series element"
+        ]
+      },
+      "positive": [
+        "FRC32C2B2R2JTP",
+        "Kamaya Electric FRC32C2B2R2JTP",
+        "2.2 Ohm fusible rail series element FRC32C2B2R2JTP"
+      ],
+      "negative": [
+        "unrelated part ZZ-694921 outside this project"
+      ]
+    }
+  ]
+}

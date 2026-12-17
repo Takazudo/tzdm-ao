@@ -2,10 +2,1559 @@
   "schema_version": 1,
   "generator_specs": [],
   "assertions": {
-    "orderable_lines": 0,
-    "fitted_lines": 0,
-    "dnp_or_hand_fit_lines": 0
+    "orderable_lines": 34,
+    "fitted_lines": 34,
+    "dnp_or_hand_fit_lines": 0,
+    "fitted_placements": 182,
+    "dnp_placements": 0
   },
   "exclusions": [],
-  "lines": []
+  "lines": [
+    {
+      "line_id": "line-rc0603fr-07100kl",
+      "mpn": "RC0603FR-07100KL",
+      "manufacturer": "YAGEO",
+      "lcsc": "C14675",
+      "package": "R0603",
+      "dnp": false,
+      "owner_skill": "component-yageo-rc-l-resistors",
+      "identity_state": "VERIFIED",
+      "source_state": "AVAILABLE",
+      "function": "100 kOhm 1% general resistor",
+      "placements": [
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "R4",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "R7",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "R9",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "R19",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "R20",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "R22",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "R23",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "R25",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "R26",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "R28",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "R29",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "R4",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "R7",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "R9",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "R19",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "R20",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "R22",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "R23",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "R25",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "R26",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "R28",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "R29",
+          "dnp": false
+        }
+      ],
+      "suppliers": [
+        {
+          "supplier": "LCSC",
+          "order_code": "C14675"
+        },
+        {
+          "supplier": "JLCPCB",
+          "order_code": "C14675"
+        }
+      ]
+    },
+    {
+      "line_id": "line-rc0603fr-0710kl",
+      "mpn": "RC0603FR-0710KL",
+      "manufacturer": "YAGEO",
+      "lcsc": "C98220",
+      "package": "R0603",
+      "dnp": false,
+      "owner_skill": "component-yageo-rc-l-resistors",
+      "identity_state": "VERIFIED",
+      "source_state": "AVAILABLE",
+      "function": "10 kOhm 1% general resistor",
+      "placements": [
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "R3",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "R3",
+          "dnp": false
+        }
+      ],
+      "suppliers": [
+        {
+          "supplier": "LCSC",
+          "order_code": "C98220"
+        },
+        {
+          "supplier": "JLCPCB",
+          "order_code": "C98220"
+        }
+      ]
+    },
+    {
+      "line_id": "line-rc0603fr-071kl",
+      "mpn": "RC0603FR-071KL",
+      "manufacturer": "YAGEO",
+      "lcsc": "C22548",
+      "package": "R0603",
+      "dnp": false,
+      "owner_skill": "component-yageo-rc-l-resistors",
+      "identity_state": "VERIFIED",
+      "source_state": "AVAILABLE",
+      "function": "1 kOhm 1% general resistor",
+      "placements": [
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "R5",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "R8",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "R10",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "R11",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "R13",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "R5",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "R8",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "R10",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "R11",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "R13",
+          "dnp": false
+        }
+      ],
+      "suppliers": [
+        {
+          "supplier": "LCSC",
+          "order_code": "C22548"
+        },
+        {
+          "supplier": "JLCPCB",
+          "order_code": "C22548"
+        }
+      ]
+    },
+    {
+      "line_id": "line-rc0603fr-0710ml",
+      "mpn": "RC0603FR-0710ML",
+      "manufacturer": "YAGEO",
+      "lcsc": "C114606",
+      "package": "R0603",
+      "dnp": false,
+      "owner_skill": "component-yageo-rc-l-resistors",
+      "identity_state": "VERIFIED",
+      "source_state": "AVAILABLE",
+      "function": "10 MOhm 1% wiper-loss bias resistor",
+      "placements": [
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "R12",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "R14",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "R12",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "R14",
+          "dnp": false
+        }
+      ],
+      "suppliers": [
+        {
+          "supplier": "LCSC",
+          "order_code": "C114606"
+        },
+        {
+          "supplier": "JLCPCB",
+          "order_code": "C114606"
+        }
+      ]
+    },
+    {
+      "line_id": "line-rc0603fr-071ml",
+      "mpn": "RC0603FR-071ML",
+      "manufacturer": "YAGEO",
+      "lcsc": "C105578",
+      "package": "R0603",
+      "dnp": false,
+      "owner_skill": "component-yageo-rc-l-resistors",
+      "identity_state": "VERIFIED",
+      "source_state": "AVAILABLE",
+      "function": "1 MOhm 1% local feedback on sense loss",
+      "placements": [
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "R18",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "R18",
+          "dnp": false
+        }
+      ],
+      "suppliers": [
+        {
+          "supplier": "LCSC",
+          "order_code": "C105578"
+        },
+        {
+          "supplier": "JLCPCB",
+          "order_code": "C105578"
+        }
+      ]
+    },
+    {
+      "line_id": "line-rc0603fr-07100rl",
+      "mpn": "RC0603FR-07100RL",
+      "manufacturer": "YAGEO",
+      "lcsc": "C105588",
+      "package": "R0603",
+      "dnp": false,
+      "owner_skill": "component-yageo-rc-l-resistors",
+      "identity_state": "VERIFIED",
+      "source_state": "AVAILABLE",
+      "function": "100 Ohm 1% output Kelvin sense series",
+      "placements": [
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "R17",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "R17",
+          "dnp": false
+        }
+      ],
+      "suppliers": [
+        {
+          "supplier": "LCSC",
+          "order_code": "C105588"
+        },
+        {
+          "supplier": "JLCPCB",
+          "order_code": "C105588"
+        }
+      ]
+    },
+    {
+      "line_id": "line-rc0603fr-074k7l",
+      "mpn": "RC0603FR-074K7L",
+      "manufacturer": "YAGEO",
+      "lcsc": "C99782",
+      "package": "R0603",
+      "dnp": false,
+      "owner_skill": "component-yageo-rc-l-resistors",
+      "identity_state": "VERIFIED",
+      "source_state": "AVAILABLE",
+      "function": "4.7 kOhm 1% light current sense",
+      "placements": [
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "R21",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "R24",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "R27",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "R21",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "R24",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "R27",
+          "dnp": false
+        }
+      ],
+      "suppliers": [
+        {
+          "supplier": "LCSC",
+          "order_code": "C99782"
+        },
+        {
+          "supplier": "JLCPCB",
+          "order_code": "C99782"
+        }
+      ]
+    },
+    {
+      "line_id": "line-rc0603fr-0722k1l",
+      "mpn": "RC0603FR-0722K1L",
+      "manufacturer": "YAGEO",
+      "lcsc": "C137768",
+      "package": "R0603",
+      "dnp": false,
+      "owner_skill": "component-yageo-rc-l-resistors",
+      "identity_state": "VERIFIED",
+      "source_state": "AVAILABLE",
+      "function": "22.1 kOhm 1% CLIP light feed",
+      "placements": [
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "R30",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "R30",
+          "dnp": false
+        }
+      ],
+      "suppliers": [
+        {
+          "supplier": "LCSC",
+          "order_code": "C137768"
+        },
+        {
+          "supplier": "JLCPCB",
+          "order_code": "C137768"
+        }
+      ]
+    },
+    {
+      "line_id": "line-rc0603fr-071r2l",
+      "mpn": "RC0603FR-071R2L",
+      "manufacturer": "YAGEO",
+      "lcsc": "",
+      "package": "R0603",
+      "dnp": false,
+      "owner_skill": "component-yageo-rc-l-resistors",
+      "identity_state": "VERIFIED",
+      "source_state": "AVAILABLE",
+      "function": "1.2 Ohm 1% reference output damping",
+      "placements": [
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "R6",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "R6",
+          "dnp": false
+        }
+      ]
+    },
+    {
+      "line_id": "line-rc1210fr-07499rl",
+      "mpn": "RC1210FR-07499RL",
+      "manufacturer": "YAGEO",
+      "lcsc": "C728384",
+      "package": "R1210",
+      "dnp": false,
+      "owner_skill": "component-yageo-rc-l-resistors",
+      "identity_state": "VERIFIED",
+      "source_state": "AVAILABLE",
+      "function": "499 Ohm 1% 1210 output isolation",
+      "placements": [
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "R15",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "R16",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "R15",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "R16",
+          "dnp": false
+        }
+      ],
+      "suppliers": [
+        {
+          "supplier": "LCSC",
+          "order_code": "C728384"
+        },
+        {
+          "supplier": "JLCPCB",
+          "order_code": "C728384"
+        }
+      ]
+    },
+    {
+      "line_id": "line-c0603c102j5gactu",
+      "mpn": "C0603C102J5GACTU",
+      "manufacturer": "KEMET",
+      "lcsc": "",
+      "package": "C0603",
+      "dnp": false,
+      "owner_skill": "component-kemet-c0603c102j5gactu",
+      "identity_state": "VERIFIED",
+      "source_state": "AVAILABLE",
+      "function": "1 nF C0G output loop compensation capacitor",
+      "placements": [
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "C6",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "C6",
+          "dnp": false
+        }
+      ]
+    },
+    {
+      "line_id": "line-cc0603jrnpo9bn100",
+      "mpn": "CC0603JRNPO9BN100",
+      "manufacturer": "YAGEO",
+      "lcsc": "C106245",
+      "package": "C0603",
+      "dnp": false,
+      "owner_skill": "component-yageo-cc0603-c0g",
+      "identity_state": "VERIFIED",
+      "source_state": "AVAILABLE",
+      "function": "10 pF 5% 50 V C0G feedback compensation capacitor",
+      "placements": [
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "C23",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "C24",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "C25",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "C23",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "C24",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "C25",
+          "dnp": false
+        }
+      ]
+    },
+    {
+      "line_id": "line-cc0603jrnpo9bn220",
+      "mpn": "CC0603JRNPO9BN220",
+      "manufacturer": "YAGEO",
+      "lcsc": "C105620",
+      "package": "C0603",
+      "dnp": false,
+      "owner_skill": "component-yageo-cc0603-c0g",
+      "identity_state": "VERIFIED",
+      "source_state": "AVAILABLE",
+      "function": "22 pF 5% 50 V C0G feedback compensation capacitor",
+      "placements": [
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "C26",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "C26",
+          "dnp": false
+        }
+      ]
+    },
+    {
+      "line_id": "line-grm188r71h104ka93d",
+      "mpn": "GRM188R71H104KA93D",
+      "manufacturer": "Murata",
+      "lcsc": "C77055",
+      "package": "C0603",
+      "dnp": false,
+      "owner_skill": "component-murata-grm188r71h104ka93d",
+      "identity_state": "UNRESOLVED",
+      "source_state": "SOURCE UNAVAILABLE",
+      "function": "100 nF X7R IC supply decoupling capacitor",
+      "placements": [
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "C7",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "C8",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "C11",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "C12",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "C15",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "C16",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "C19",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "C20",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "C21",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "C22",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "C7",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "C8",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "C11",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "C12",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "C15",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "C16",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "C19",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "C20",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "C21",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "C22",
+          "dnp": false
+        }
+      ],
+      "suppliers": [
+        {
+          "supplier": "LCSC",
+          "order_code": "C77055"
+        },
+        {
+          "supplier": "JLCPCB",
+          "order_code": "C77055"
+        }
+      ]
+    },
+    {
+      "line_id": "line-cl31a106kbhnnne",
+      "mpn": "CL31A106KBHNNNE",
+      "manufacturer": "Samsung Electro-Mechanics",
+      "lcsc": "C13585",
+      "package": "C1206",
+      "dnp": false,
+      "owner_skill": "component-samsung-cl-mlcc",
+      "identity_state": "VERIFIED",
+      "source_state": "AVAILABLE",
+      "function": "10 uF rail bulk and reference output capacitor",
+      "placements": [
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "C1",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "C2",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "C5",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "C1",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "C2",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "C5",
+          "dnp": false
+        }
+      ],
+      "suppliers": [
+        {
+          "supplier": "LCSC",
+          "order_code": "C13585"
+        },
+        {
+          "supplier": "JLCPCB",
+          "order_code": "C13585"
+        }
+      ]
+    },
+    {
+      "line_id": "line-cl10a105kb8nnnc",
+      "mpn": "CL10A105KB8NNNC",
+      "manufacturer": "Samsung Electro-Mechanics",
+      "lcsc": "C15849",
+      "package": "C0603",
+      "dnp": false,
+      "owner_skill": "component-samsung-cl-mlcc",
+      "identity_state": "VERIFIED",
+      "source_state": "AVAILABLE",
+      "function": "1 uF local rail and reference noise-reduction capacitor",
+      "placements": [
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "C4",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "C9",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "C10",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "C13",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "C14",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "C17",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "C18",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "C4",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "C9",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "C10",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "C13",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "C14",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "C17",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "C18",
+          "dnp": false
+        }
+      ],
+      "suppliers": [
+        {
+          "supplier": "LCSC",
+          "order_code": "C15849"
+        },
+        {
+          "supplier": "JLCPCB",
+          "order_code": "C15849"
+        }
+      ]
+    },
+    {
+      "line_id": "line-cl31b475kbhnnne",
+      "mpn": "CL31B475KBHNNNE",
+      "manufacturer": "Samsung Electro-Mechanics",
+      "lcsc": "C51205",
+      "package": "C1206",
+      "dnp": false,
+      "owner_skill": "component-samsung-cl-mlcc",
+      "identity_state": "VERIFIED",
+      "source_state": "AVAILABLE",
+      "function": "4.7 uF reference input capacitor",
+      "placements": [
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "C3",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "C3",
+          "dnp": false
+        }
+      ],
+      "suppliers": [
+        {
+          "supplier": "LCSC",
+          "order_code": "C51205"
+        },
+        {
+          "supplier": "JLCPCB",
+          "order_code": "C51205"
+        }
+      ]
+    },
+    {
+      "line_id": "line-frc32c2b2r2jtp",
+      "mpn": "FRC32C2B2R2JTP",
+      "manufacturer": "Kamaya Electric",
+      "lcsc": "",
+      "package": "R1206",
+      "dnp": false,
+      "owner_skill": "component-kamaya-frc32c2b2r2jtp",
+      "identity_state": "VERIFIED",
+      "source_state": "AVAILABLE",
+      "function": "2.2 Ohm fusible rail series element",
+      "placements": [
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "R1",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "R2",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "R1",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "R2",
+          "dnp": false
+        }
+      ]
+    },
+    {
+      "line_id": "line-acasn1002u1002p1at",
+      "mpn": "ACASN1002U1002P1AT",
+      "manufacturer": "Vishay Beyschlag",
+      "lcsc": "C1731904",
+      "package": "ACAS 0606",
+      "dnp": false,
+      "owner_skill": "component-vishay-acas-at-arrays",
+      "identity_state": "VERIFIED",
+      "source_state": "AVAILABLE",
+      "function": "matched 10 kOhm pair for the REFN5 inverter",
+      "placements": [
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "RN1",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "RN1",
+          "dnp": false
+        }
+      ],
+      "suppliers": [
+        {
+          "supplier": "LCSC",
+          "order_code": "C1731904"
+        },
+        {
+          "supplier": "JLCPCB",
+          "order_code": "C1731904"
+        }
+      ]
+    },
+    {
+      "line_id": "line-acasa1003u1003p1at",
+      "mpn": "ACASA1003U1003P1AT",
+      "manufacturer": "Vishay Beyschlag",
+      "lcsc": "",
+      "package": "ACAS 0612",
+      "dnp": false,
+      "owner_skill": "component-vishay-acas-at-arrays",
+      "identity_state": "VERIFIED",
+      "source_state": "AVAILABLE",
+      "function": "matched 100 kOhm quad for attenuverter, summer and sign restore",
+      "placements": [
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "RN2",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "RN3",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "RN2",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "RN3",
+          "dnp": false
+        }
+      ]
+    },
+    {
+      "line_id": "line-opa4197ipwr",
+      "mpn": "OPA4197IPWR",
+      "manufacturer": "Texas Instruments",
+      "lcsc": "C2057327",
+      "package": "TSSOP-14 (PW)",
+      "dnp": false,
+      "owner_skill": "component-ti-opa4197ipwr",
+      "identity_state": "VERIFIED",
+      "source_state": "AVAILABLE",
+      "function": "precision quad op amp",
+      "placements": [
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "U1",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "U2",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "U3",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "U1",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "U2",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "U3",
+          "dnp": false
+        }
+      ]
+    },
+    {
+      "line_id": "line-lm393bipwr",
+      "mpn": "LM393BIPWR",
+      "manufacturer": "Texas Instruments",
+      "lcsc": "C2869777",
+      "package": "TSSOP-8 (PW)",
+      "dnp": false,
+      "owner_skill": "component-ti-lm393bipwr",
+      "identity_state": "VERIFIED",
+      "source_state": "AVAILABLE",
+      "function": "CLIP window comparator",
+      "placements": [
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "U4",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "U4",
+          "dnp": false
+        }
+      ]
+    },
+    {
+      "line_id": "line-ref5050aidgkr",
+      "mpn": "REF5050AIDGKR",
+      "manufacturer": "Texas Instruments",
+      "lcsc": "C194571",
+      "package": "VSSOP-8 (DGK)",
+      "dnp": false,
+      "owner_skill": "component-ti-ref5050aidgkr",
+      "identity_state": "VERIFIED",
+      "source_state": "AVAILABLE",
+      "function": "5 V precision reference",
+      "placements": [
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "U6",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "U6",
+          "dnp": false
+        }
+      ]
+    },
+    {
+      "line_id": "line-tmux7412frrpr",
+      "mpn": "TMUX7412FRRPR",
+      "manufacturer": "Texas Instruments",
+      "lcsc": "C2982617",
+      "package": "WQFN-16 (RRP) with exposed pad",
+      "dnp": false,
+      "owner_skill": "component-ti-tmux7412frrpr",
+      "identity_state": "VERIFIED",
+      "source_state": "AVAILABLE",
+      "function": "jack fault protection switch",
+      "placements": [
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "U5",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "U5",
+          "dnp": false
+        }
+      ]
+    },
+    {
+      "line_id": "line-bav199-7-f",
+      "mpn": "BAV199-7-F",
+      "manufacturer": "Diodes Incorporated",
+      "lcsc": "C155248",
+      "package": "SOT23",
+      "dnp": false,
+      "owner_skill": "component-diodes-bav199-7-f",
+      "identity_state": "VERIFIED",
+      "source_state": "AVAILABLE",
+      "function": "low-leakage series diode pair, IN and OFFSET CV rail clamps",
+      "placements": [
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "D3",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "D4",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "D3",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "D4",
+          "dnp": false
+        }
+      ]
+    },
+    {
+      "line_id": "line-bas16gw-qx",
+      "mpn": "BAS16GW-QX",
+      "manufacturer": "Nexperia",
+      "lcsc": "",
+      "package": "SOD123",
+      "dnp": false,
+      "owner_skill": "component-nexperia-bas16gw-qx",
+      "identity_state": "VERIFIED",
+      "source_state": "AVAILABLE",
+      "function": "light bridge switching diode",
+      "placements": [
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "D5",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "D6",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "D7",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "D8",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "D10",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "D11",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "D12",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "D13",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "D15",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "D16",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "D17",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "D18",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "D5",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "D6",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "D7",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "D8",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "D10",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "D11",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "D12",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "D13",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "D15",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "D16",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "D17",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "D18",
+          "dnp": false
+        }
+      ]
+    },
+    {
+      "line_id": "line-ss14-e3-61t",
+      "mpn": "SS14-E3/61T",
+      "manufacturer": "Vishay",
+      "lcsc": "C47460",
+      "package": "SMA (DO-214AC)",
+      "dnp": false,
+      "owner_skill": "component-vishay-ss14-e3-61t",
+      "identity_state": "VERIFIED",
+      "source_state": "AVAILABLE",
+      "function": "rail reverse-polarity Schottky",
+      "placements": [
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "D1",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "D2",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "D1",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "D2",
+          "dnp": false
+        }
+      ]
+    },
+    {
+      "line_id": "line-aphhs1005qwf-d",
+      "mpn": "APHHS1005QWF/D",
+      "manufacturer": "Kingbright",
+      "lcsc": "",
+      "package": "0402 (1.0 x 0.5 mm) SMD LED",
+      "dnp": false,
+      "owner_skill": "component-kingbright-aphhs1005qwf-d",
+      "identity_state": "VERIFIED",
+      "source_state": "AVAILABLE",
+      "function": "white indicator LED",
+      "placements": [
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "D9",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "D14",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "D19",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "D9",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "D14",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "D19",
+          "dnp": false
+        }
+      ]
+    },
+    {
+      "line_id": "line-apg1005sec-e-t",
+      "mpn": "APG1005SEC/E-T",
+      "manufacturer": "Kingbright",
+      "lcsc": "C5360599",
+      "package": "0402 (1.0 x 0.5 mm) SMD LED",
+      "dnp": false,
+      "owner_skill": "component-kingbright-apg1005sec-e-t",
+      "identity_state": "VERIFIED",
+      "source_state": "AVAILABLE",
+      "function": "red indicator LED",
+      "placements": [
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "D20",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "D20",
+          "dnp": false
+        }
+      ]
+    },
+    {
+      "line_id": "line-wqp518ma",
+      "mpn": "WQP518MA",
+      "manufacturer": "Qingpu",
+      "lcsc": "",
+      "package": "3.5 mm mono panel jack, threaded bushing, 3 PCB terminals (THT)",
+      "dnp": false,
+      "owner_skill": "component-qingpu-wqp518ma",
+      "identity_state": "UNRESOLVED",
+      "source_state": "SOURCE UNAVAILABLE",
+      "function": "3.5 mm panel jack",
+      "placements": [
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "J1",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "J2",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "J3",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "J1",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "J2",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "J3",
+          "dnp": false
+        }
+      ]
+    },
+    {
+      "line_id": "line-ptv09a-4020f-b103",
+      "mpn": "PTV09A-4020F-B103",
+      "manufacturer": "Bourns",
+      "lcsc": "C5848782",
+      "package": "PTV09A-4 horizontal/rear mount, bushingless, 20 mm flat shaft",
+      "dnp": false,
+      "owner_skill": "component-bourns-ptv09a-4020f-b103",
+      "identity_state": "VERIFIED",
+      "source_state": "AVAILABLE",
+      "function": "10k linear panel pot",
+      "placements": [
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "RV1",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "RV2",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "RV1",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "RV2",
+          "dnp": false
+        }
+      ]
+    },
+    {
+      "line_id": "line-b3b-ph-k-s",
+      "mpn": "B3B-PH-K-S(LF)(SN)",
+      "manufacturer": "JST",
+      "lcsc": "C131339",
+      "package": "PH 3-circuit top-entry through-hole header",
+      "dnp": false,
+      "owner_skill": "component-jst-ph",
+      "identity_state": "VERIFIED",
+      "source_state": "AVAILABLE",
+      "function": "Eurorack power header",
+      "placements": [
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "J4",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "J4",
+          "dnp": false
+        }
+      ]
+    },
+    {
+      "line_id": "line-phr-3",
+      "mpn": "PHR-3",
+      "manufacturer": "JST",
+      "lcsc": "",
+      "package": "PH 3-circuit crimp housing (external harness)",
+      "dnp": false,
+      "owner_skill": "component-jst-ph",
+      "identity_state": "VERIFIED",
+      "source_state": "AVAILABLE",
+      "function": "power harness housing",
+      "placements": [],
+      "mounting": "external",
+      "supplier": "LCSC",
+      "order_code": "C265393",
+      "suppliers": [
+        {
+          "supplier": "LCSC",
+          "order_code": "C265393"
+        },
+        {
+          "supplier": "LCSC",
+          "order_code": "C157954"
+        }
+      ]
+    },
+    {
+      "line_id": "line-sph-002t-p0-5s",
+      "mpn": "SPH-002T-P0.5S",
+      "manufacturer": "JST",
+      "lcsc": "",
+      "package": "PH crimp contact, AWG 30-24 (external harness)",
+      "dnp": false,
+      "owner_skill": "component-jst-ph",
+      "identity_state": "VERIFIED",
+      "source_state": "AVAILABLE",
+      "function": "power harness crimp contact",
+      "placements": [],
+      "mounting": "external",
+      "supplier": "LCSC",
+      "order_code": "C111515",
+      "suppliers": [
+        {
+          "supplier": "LCSC",
+          "order_code": "C111515"
+        }
+      ]
+    }
+  ]
 }

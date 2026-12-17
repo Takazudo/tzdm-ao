@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "skill": "component-nexperia-bas16gw-qx",
+  "records": [
+    {
+      "record_id": "rec-bas16gw-qx",
+      "line_id": "line-bas16gw-qx",
+      "kind": "standalone",
+      "parent_record_id": null,
+      "mpn": "BAS16GW-QX",
+      "manufacturer": "Nexperia",
+      "lcsc": "",
+      "package": "SOD123",
+      "source_ids": [
+        "src-bas16gw-qx-ds",
+        "src-bas16gw-qx-opn",
+        "src-bas16gw-qx-project"
+      ],
+      "fact_ids": [
+        "fact-bas16gw-qx-manufacturer",
+        "fact-bas16gw-qx-orderable-identity",
+        "fact-bas16gw-qx-package",
+        "fact-bas16gw-qx-pinout",
+        "fact-bas16gw-qx-limits",
+        "fact-bas16gw-qx-vf",
+        "fact-bas16gw-qx-ir-cd",
+        "fact-bas16gw-qx-land",
+        "fact-bas16gw-qx-distributor-gap",
+        "fact-bas16gw-qx-procurement-allocation",
+        "fact-bas16gw-qx-mechanical-fit"
+      ],
+      "interaction_ids": [
+        "int-bas16gw-qx-bridge"
+      ],
+      "open_domains": [
+        "procurement",
+        "mechanical fit"
+      ]
+    }
+  ]
+}

@@ -5,7 +5,7 @@ settings:
   excludeLinksFromLockfile: false
 
 patchedDependencies:
-  '@takazudo/zudo-circuit-doc@0.5.0': 046e81d8ef1fc819bc6d877bcac2da0e2658fdf1c48a208e09eaf20635e4a753
+  '@takazudo/zudo-circuit-doc@0.5.0': a5c796fceac855c2c1bc78aada9f5d71ce106a978fd091dcb14b00bce0da9a24
 
 importers:
 
@@ -13,7 +13,7 @@ importers:
     devDependencies:
       '@takazudo/zudo-circuit-doc':
         specifier: 0.5.0
-        version: 0.5.0(patch_hash=046e81d8ef1fc819bc6d877bcac2da0e2658fdf1c48a208e09eaf20635e4a753)(@takazudo/zfb@8.1.2)(@takazudo/zudo-doc@15.0.1(@takazudo/zfb-md-wasm@8.1.2)(@takazudo/zfb-runtime@8.1.2(@takazudo/zfb@8.1.2))(@takazudo/zfb@8.1.2)(@takazudo/zudo-doc-history-server@15.0.1)(@types/node@22.20.8)(diff@9.0.0)(zod@4.6.7))
+        version: 0.5.0(patch_hash=a5c796fceac855c2c1bc78aada9f5d71ce106a978fd091dcb14b00bce0da9a24)(@takazudo/zfb@8.1.2)(@takazudo/zudo-doc@15.0.1(@takazudo/zfb-md-wasm@8.1.2)(@takazudo/zfb-runtime@8.1.2(@takazudo/zfb@8.1.2))(@takazudo/zfb@8.1.2)(@takazudo/zudo-doc-history-server@15.0.1)(@types/node@22.20.8)(diff@9.0.0)(zod@4.6.7))
       cf:
         specifier: 1.1.0
         version: 1.1.0(@types/node@22.20.8)
@@ -37,7 +37,7 @@ importers:
         version: 8.1.2(@takazudo/zfb@8.1.2)
       '@takazudo/zudo-circuit-doc':
         specifier: 0.5.0
-        version: 0.5.0(patch_hash=046e81d8ef1fc819bc6d877bcac2da0e2658fdf1c48a208e09eaf20635e4a753)(@takazudo/zfb@8.1.2)(@takazudo/zudo-doc@15.0.1(@takazudo/zfb-md-wasm@8.1.2)(@takazudo/zfb-runtime@8.1.2(@takazudo/zfb@8.1.2))(@takazudo/zfb@8.1.2)(@takazudo/zudo-doc-history-server@15.0.1)(@types/node@22.20.8)(diff@9.0.0)(zod@4.6.7))
+        version: 0.5.0(patch_hash=a5c796fceac855c2c1bc78aada9f5d71ce106a978fd091dcb14b00bce0da9a24)(@takazudo/zfb@8.1.2)(@takazudo/zudo-doc@15.0.1(@takazudo/zfb-md-wasm@8.1.2)(@takazudo/zfb-runtime@8.1.2(@takazudo/zfb@8.1.2))(@takazudo/zfb@8.1.2)(@takazudo/zudo-doc-history-server@15.0.1)(@types/node@22.20.8)(diff@9.0.0)(zod@4.6.7))
       '@takazudo/zudo-doc':
         specifier: 15.0.1
         version: 15.0.1(@takazudo/zfb-md-wasm@8.1.2)(@takazudo/zfb-runtime@8.1.2(@takazudo/zfb@8.1.2))(@takazudo/zfb@8.1.2)(@takazudo/zudo-doc-history-server@15.0.1)(@types/node@22.20.8)(diff@9.0.0)(zod@4.6.7)
@@ -1896,7 +1896,7 @@ snapshots:
       '@takazudo/zfb-linux-x64-gnu': 8.1.2
       '@takazudo/zfb-win32-x64-msvc': 8.1.2
 
-  '@takazudo/zudo-circuit-doc@0.5.0(patch_hash=046e81d8ef1fc819bc6d877bcac2da0e2658fdf1c48a208e09eaf20635e4a753)(@takazudo/zfb@8.1.2)(@takazudo/zudo-doc@15.0.1(@takazudo/zfb-md-wasm@8.1.2)(@takazudo/zfb-runtime@8.1.2(@takazudo/zfb@8.1.2))(@takazudo/zfb@8.1.2)(@takazudo/zudo-doc-history-server@15.0.1)(@types/node@22.20.8)(diff@9.0.0)(zod@4.6.7))':
+  '@takazudo/zudo-circuit-doc@0.5.0(patch_hash=a5c796fceac855c2c1bc78aada9f5d71ce106a978fd091dcb14b00bce0da9a24)(@takazudo/zfb@8.1.2)(@takazudo/zudo-doc@15.0.1(@takazudo/zfb-md-wasm@8.1.2)(@takazudo/zfb-runtime@8.1.2(@takazudo/zfb@8.1.2))(@takazudo/zfb@8.1.2)(@takazudo/zudo-doc-history-server@15.0.1)(@types/node@22.20.8)(diff@9.0.0)(zod@4.6.7))':
     dependencies:
       '@takazudo/zfb': 8.1.2
       '@takazudo/zudo-doc': 15.0.1(@takazudo/zfb-md-wasm@8.1.2)(@takazudo/zfb-runtime@8.1.2(@takazudo/zfb@8.1.2))(@takazudo/zfb@8.1.2)(@takazudo/zudo-doc-history-server@15.0.1)(@types/node@22.20.8)(diff@9.0.0)(zod@4.6.7)

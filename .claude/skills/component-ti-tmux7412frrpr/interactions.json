@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "interactions": [
+    {
+      "interaction_id": "int-tmux7412frrpr-ff-pullup",
+      "record_ids": [
+        "rec-tmux7412frrpr"
+      ],
+      "fact_ids": [
+        "fact-tmux7412frrpr-logic-ff",
+        "fact-tmux7412frrpr-ff-sink-current",
+        "fact-tmux7412frrpr-ff-overvoltage-risk"
+      ],
+      "conditions": "FF pin 10 -> 1 kOhm -> REF5 matches Table 6-1 (1.8..5.5 V, 1 kOhm); about 4.65 mA flows from U1C when FF asserts.",
+      "verdict": "NEEDS BENCH"
+    },
+    {
+      "interaction_id": "int-tmux7412frrpr-jack-sources",
+      "record_ids": [
+        "rec-tmux7412frrpr"
+      ],
+      "fact_ids": [
+        "fact-tmux7412frrpr-fault-mode",
+        "fact-tmux7412frrpr-recommended"
+      ],
+      "conditions": "Sources S1 (IN_TIP), S2 (OFFSET_TIP), S3/S4 (OUT_TIP) face the jacks; drains face the circuit; only Sx pins are overvoltage protected.",
+      "verdict": "NEEDS BENCH"
+    }
+  ]
+}

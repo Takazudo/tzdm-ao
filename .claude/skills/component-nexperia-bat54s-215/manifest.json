@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "skill": "component-nexperia-bat54s-215",
+  "records": [
+    {
+      "record_id": "rec-bat54s-215",
+      "line_id": null,
+      "candidate_id": "candidate-bat54s-215",
+      "kind": "standalone",
+      "parent_record_id": null,
+      "mpn": "BAT54S,215",
+      "manufacturer": "Nexperia",
+      "lcsc": "C47546",
+      "package": "SOT23",
+      "source_ids": [
+        "src-bat54s-215-ds",
+        "src-bat54s-215-project",
+        "src-bat54s-215-lcsc",
+        "src-bat54s-215-sim"
+      ],
+      "fact_ids": [
+        "fact-bat54s-215-lcsc-identity",
+        "fact-bat54s-215-manufacturer",
+        "fact-bat54s-215-type-identity",
+        "fact-bat54s-215-opn-suffix",
+        "fact-bat54s-215-pinout",
+        "fact-bat54s-215-limits",
+        "fact-bat54s-215-vf",
+        "fact-bat54s-215-ir-cd",
+        "fact-bat54s-215-vr-num",
+        "fact-bat54s-215-rail-span",
+        "fact-bat54s-215-vr-margin",
+        "fact-bat54s-215-land",
+        "fact-bat54s-215-procurement-allocation",
+        "fact-bat54s-215-mechanical-fit",
+        "fact-bat54s-215-zin-gate",
+        "fact-bat54s-215-rejection"
+      ],
+      "interaction_ids": [
+        "int-bat54s-215-clamp"
+      ],
+      "open_domains": [
+        "exact orderable identity",
+        "procurement",
+        "mechanical fit",
+        "project operating point",
+        "selection"
+      ]
+    }
+  ]
+}

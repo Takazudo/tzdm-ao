@@ -1,0 +1,215 @@
+{
+  "schema_version": 1,
+  "pin_maps": [
+    {
+      "pin_map_id": "pinmap-rc0603fr-07100kl",
+      "record_id": "rec-rc0603fr-07100kl",
+      "symbol": "tzdm-ao:R",
+      "footprint": "tzdm-ao:R_0603_1608Metric",
+      "pins": [
+        {
+          "symbol_pin": "1",
+          "name": "1",
+          "footprint_pad": "1",
+          "function": "resistor terminal 1; nets from regenerated schematic R4: SW_EN; R7: IN_PROT; R9: CV_PROT; R19: IN_BUFFER; R20: LIN_HALF; R22: OFFSET_BUFFER; R23: LCV_HALF; R25: OUT_INTERNAL; R26: LOUT_HALF; R28: OUT_INTERNAL; R29: CLIP_HALF"
+        },
+        {
+          "symbol_pin": "2",
+          "name": "2",
+          "footprint_pad": "2",
+          "function": "resistor terminal 2; nets from regenerated schematic R4: AGND; R7: AGND; R9: AGND; R19: LIN_HALF; R20: AGND; R22: LCV_HALF; R23: AGND; R25: LOUT_HALF; R26: AGND; R28: CLIP_HALF; R29: AGND"
+        }
+      ],
+      "reviewed_by": "self-review 2026-12-17: non-polar two-terminal part; symbol pins 1/2, footprint pads 1/2 and nets read from the regenerated KiCad netlist of both variants (identical); independent second review pending"
+    },
+    {
+      "pin_map_id": "pinmap-rc0603fr-0710kl",
+      "record_id": "rec-rc0603fr-0710kl",
+      "symbol": "tzdm-ao:R",
+      "footprint": "tzdm-ao:R_0603_1608Metric",
+      "pins": [
+        {
+          "symbol_pin": "1",
+          "name": "1",
+          "footprint_pad": "1",
+          "function": "resistor terminal 1; nets from regenerated schematic R3: VCC"
+        },
+        {
+          "symbol_pin": "2",
+          "name": "2",
+          "footprint_pad": "2",
+          "function": "resistor terminal 2; nets from regenerated schematic R3: SW_EN"
+        }
+      ],
+      "reviewed_by": "self-review 2026-12-17: non-polar two-terminal part; symbol pins 1/2, footprint pads 1/2 and nets read from the regenerated KiCad netlist of both variants (identical); independent second review pending"
+    },
+    {
+      "pin_map_id": "pinmap-rc0603fr-071kl",
+      "record_id": "rec-rc0603fr-071kl",
+      "symbol": "tzdm-ao:R",
+      "footprint": "tzdm-ao:R_0603_1608Metric",
+      "pins": [
+        {
+          "symbol_pin": "1",
+          "name": "1",
+          "footprint_pad": "1",
+          "function": "resistor terminal 1; nets from regenerated schematic R5: FAULT_N; R8: IN_PROT; R10: CV_PROT; R11: ATTEN_W; R13: MANUAL_W"
+        },
+        {
+          "symbol_pin": "2",
+          "name": "2",
+          "footprint_pad": "2",
+          "function": "resistor terminal 2; nets from regenerated schematic R5: REF5; R8: IN_CLAMP; R10: CV_CLAMP; R11: ATTEN_G; R13: MANUAL_G"
+        }
+      ],
+      "reviewed_by": "self-review 2026-12-17: non-polar two-terminal part; symbol pins 1/2, footprint pads 1/2 and nets read from the regenerated KiCad netlist of both variants (identical); independent second review pending"
+    },
+    {
+      "pin_map_id": "pinmap-rc0603fr-0710ml",
+      "record_id": "rec-rc0603fr-0710ml",
+      "symbol": "tzdm-ao:R",
+      "footprint": "tzdm-ao:R_0603_1608Metric",
+      "pins": [
+        {
+          "symbol_pin": "1",
+          "name": "1",
+          "footprint_pad": "1",
+          "function": "resistor terminal 1; nets from regenerated schematic R12: ATTEN_G; R14: MANUAL_G"
+        },
+        {
+          "symbol_pin": "2",
+          "name": "2",
+          "footprint_pad": "2",
+          "function": "resistor terminal 2; nets from regenerated schematic R12: AGND; R14: AGND"
+        }
+      ],
+      "reviewed_by": "self-review 2026-12-17: non-polar two-terminal part; symbol pins 1/2, footprint pads 1/2 and nets read from the regenerated KiCad netlist of both variants (identical); independent second review pending"
+    },
+    {
+      "pin_map_id": "pinmap-rc0603fr-071ml",
+      "record_id": "rec-rc0603fr-071ml",
+      "symbol": "tzdm-ao:R",
+      "footprint": "tzdm-ao:R_0603_1608Metric",
+      "pins": [
+        {
+          "symbol_pin": "1",
+          "name": "1",
+          "footprint_pad": "1",
+          "function": "resistor terminal 1; nets from regenerated schematic R18: OUT_AMP"
+        },
+        {
+          "symbol_pin": "2",
+          "name": "2",
+          "footprint_pad": "2",
+          "function": "resistor terminal 2; nets from regenerated schematic R18: OUT_FB"
+        }
+      ],
+      "reviewed_by": "self-review 2026-12-17: non-polar two-terminal part; symbol pins 1/2, footprint pads 1/2 and nets read from the regenerated KiCad netlist of both variants (identical); independent second review pending"
+    },
+    {
+      "pin_map_id": "pinmap-rc0603fr-07100rl",
+      "record_id": "rec-rc0603fr-07100rl",
+      "symbol": "tzdm-ao:R",
+      "footprint": "tzdm-ao:R_0603_1608Metric",
+      "pins": [
+        {
+          "symbol_pin": "1",
+          "name": "1",
+          "footprint_pad": "1",
+          "function": "resistor terminal 1; nets from regenerated schematic R17: OUT_SENSE"
+        },
+        {
+          "symbol_pin": "2",
+          "name": "2",
+          "footprint_pad": "2",
+          "function": "resistor terminal 2; nets from regenerated schematic R17: OUT_FB"
+        }
+      ],
+      "reviewed_by": "self-review 2026-12-17: non-polar two-terminal part; symbol pins 1/2, footprint pads 1/2 and nets read from the regenerated KiCad netlist of both variants (identical); independent second review pending"
+    },
+    {
+      "pin_map_id": "pinmap-rc0603fr-074k7l",
+      "record_id": "rec-rc0603fr-074k7l",
+      "symbol": "tzdm-ao:R",
+      "footprint": "tzdm-ao:R_0603_1608Metric",
+      "pins": [
+        {
+          "symbol_pin": "1",
+          "name": "1",
+          "footprint_pad": "1",
+          "function": "resistor terminal 1; nets from regenerated schematic R21: LIN_SNS; R24: LCV_SNS; R27: LOUT_SNS"
+        },
+        {
+          "symbol_pin": "2",
+          "name": "2",
+          "footprint_pad": "2",
+          "function": "resistor terminal 2; nets from regenerated schematic R21: AGND; R24: AGND; R27: AGND"
+        }
+      ],
+      "reviewed_by": "self-review 2026-12-17: non-polar two-terminal part; symbol pins 1/2, footprint pads 1/2 and nets read from the regenerated KiCad netlist of both variants (identical); independent second review pending"
+    },
+    {
+      "pin_map_id": "pinmap-rc0603fr-0722k1l",
+      "record_id": "rec-rc0603fr-0722k1l",
+      "symbol": "tzdm-ao:R",
+      "footprint": "tzdm-ao:R_0603_1608Metric",
+      "pins": [
+        {
+          "symbol_pin": "1",
+          "name": "1",
+          "footprint_pad": "1",
+          "function": "resistor terminal 1; nets from regenerated schematic R30: VCC"
+        },
+        {
+          "symbol_pin": "2",
+          "name": "2",
+          "footprint_pad": "2",
+          "function": "resistor terminal 2; nets from regenerated schematic R30: CLIP_A"
+        }
+      ],
+      "reviewed_by": "self-review 2026-12-17: non-polar two-terminal part; symbol pins 1/2, footprint pads 1/2 and nets read from the regenerated KiCad netlist of both variants (identical); independent second review pending"
+    },
+    {
+      "pin_map_id": "pinmap-rc0603fr-071r2l",
+      "record_id": "rec-rc0603fr-071r2l",
+      "symbol": "tzdm-ao:R",
+      "footprint": "tzdm-ao:R_0603_1608Metric",
+      "pins": [
+        {
+          "symbol_pin": "1",
+          "name": "1",
+          "footprint_pad": "1",
+          "function": "resistor terminal 1; nets from regenerated schematic R6: REF_RAW"
+        },
+        {
+          "symbol_pin": "2",
+          "name": "2",
+          "footprint_pad": "2",
+          "function": "resistor terminal 2; nets from regenerated schematic R6: REF_OUT"
+        }
+      ],
+      "reviewed_by": "self-review 2026-12-17: non-polar two-terminal part; symbol pins 1/2, footprint pads 1/2 and nets read from the regenerated KiCad netlist of both variants (identical); independent second review pending"
+    },
+    {
+      "pin_map_id": "pinmap-rc1210fr-07499rl",
+      "record_id": "rec-rc1210fr-07499rl",
+      "symbol": "tzdm-ao:R",
+      "footprint": "tzdm-ao:R_1210_3225Metric",
+      "pins": [
+        {
+          "symbol_pin": "1",
+          "name": "1",
+          "footprint_pad": "1",
+          "function": "resistor terminal 1; nets from regenerated schematic R15: OUT_AMP; R16: OUT_MID"
+        },
+        {
+          "symbol_pin": "2",
+          "name": "2",
+          "footprint_pad": "2",
+          "function": "resistor terminal 2; nets from regenerated schematic R15: OUT_MID; R16: OUT_DRV"
+        }
+      ],
+      "reviewed_by": "self-review 2026-12-17: non-polar two-terminal part; symbol pins 1/2, footprint pads 1/2 and nets read from the regenerated KiCad netlist of both variants (identical); independent second review pending"
+    }
+  ]
+}

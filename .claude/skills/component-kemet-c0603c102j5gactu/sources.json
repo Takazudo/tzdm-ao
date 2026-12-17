@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "source_id": "src-c0603c102j5gactu-ds",
+      "record_id": "rec-c0603c102j5gactu",
+      "document_title": "KEMET Surface Mount Multilayer Ceramic Chip Capacitors (SMD MLCCs), C0G Dielectric, 10-250 VDC (Commercial Grade)",
+      "document_number": "C1003_C0G",
+      "revision": "C1003_C0G 2/20/2025",
+      "document_date": "2025-02-20",
+      "authoritative_url": "https://www.yageogroup.com/content/datasheet/asset/file/KEM_C1003_C0G_SMD",
+      "alternate_authoritative_url": "",
+      "retrieval_date": "2026-12-17",
+      "authority_class": "MANUFACTURER_PRIMARY",
+      "sha256": "02d179914aeb9585eb2229ba8e18ef9d6b01c77c056de2af295d6950a2a5cc0d",
+      "availability": "AVAILABLE",
+      "physical_pdf_page_index": 0,
+      "printed_page_label": "1",
+      "locator": "Ordering Information table, page 1; Dimensions table page 3; Benefits page 2",
+      "evidence_extract": "Ordering code C 0603 C 102 J 5 G A C TU: ceramic, case 0603, C = standard, 102 = two significant digits and number of zeros (1000 pF), J = +/-5%, 5 = 50 VDC, G = C0G, A = N/A failure rate, C = 100% matte Sn, TU = 7 inch reel unmarked. C0G: +/-30 ppm/C from -55 to +125 C; no capacitance change with respect to applied rated DC voltage. 0603: L 1.60 +/-0.15 mm, W 0.80 +/-0.15 mm."
+    }
+  ]
+}

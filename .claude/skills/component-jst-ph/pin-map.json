@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "pin_maps": [
+    {
+      "pin_map_id": "pinmap-b3b-ph-k-s",
+      "record_id": "rec-b3b-ph-k-s",
+      "symbol": "Conn_01x03",
+      "footprint": "JST_PH_B3B-PH-K_1x03_P2.00mm_Vertical",
+      "pins": [
+        {
+          "symbol_pin": "1",
+          "name": "Pin_1",
+          "footprint_pad": "1",
+          "function": "circuit 1",
+          "net": "NEG_RAW"
+        },
+        {
+          "symbol_pin": "2",
+          "name": "Pin_2",
+          "footprint_pad": "2",
+          "function": "circuit 2",
+          "net": "AGND"
+        },
+        {
+          "symbol_pin": "3",
+          "name": "Pin_3",
+          "footprint_pad": "3",
+          "function": "circuit 3",
+          "net": "POS_RAW"
+        }
+      ],
+      "reviewed_by": "not independently reviewed; prepared by evidence worker E2 from datasheet and kicad-cli netlist export"
+    },
+    {
+      "pin_map_id": "pinmap-phr-3",
+      "record_id": "rec-phr-3",
+      "symbol": "PHR-3",
+      "footprint": "",
+      "pins": [
+        {
+          "symbol_pin": "1",
+          "name": "cavity 1",
+          "footprint_pad": "1",
+          "function": "mates header circuit 1",
+          "net": "NEG_RAW"
+        },
+        {
+          "symbol_pin": "2",
+          "name": "cavity 2",
+          "footprint_pad": "2",
+          "function": "mates header circuit 2",
+          "net": "AGND"
+        },
+        {
+          "symbol_pin": "3",
+          "name": "cavity 3",
+          "footprint_pad": "3",
+          "function": "mates header circuit 3",
+          "net": "POS_RAW"
+        }
+      ],
+      "reviewed_by": "not independently reviewed; prepared by evidence worker E2 from datasheet and kicad-cli netlist export",
+      "mounting": "external"
+    },
+    {
+      "pin_map_id": "pinmap-sph-002t-p0-5s",
+      "record_id": "rec-sph-002t-p0-5s",
+      "symbol": "SPH-002T-P0.5S",
+      "footprint": "",
+      "pins": [
+        {
+          "symbol_pin": "1",
+          "name": "contact",
+          "footprint_pad": "1",
+          "function": "crimp contact inserted in each PHR-3 cavity",
+          "net": "NEG_RAW / AGND / POS_RAW (one per cavity)"
+        }
+      ],
+      "reviewed_by": "not independently reviewed; prepared by evidence worker E2 from datasheet and kicad-cli netlist export",
+      "mounting": "external"
+    }
+  ]
+}

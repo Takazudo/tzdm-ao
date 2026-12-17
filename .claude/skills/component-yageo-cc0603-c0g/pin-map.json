@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "pin_maps": [
+    {
+      "pin_map_id": "pinmap-cc0603jrnpo9bn100",
+      "record_id": "rec-cc0603jrnpo9bn100",
+      "symbol": "tzdm-ao:C",
+      "footprint": "tzdm-ao:C_0603_1608Metric",
+      "pins": [
+        {
+          "symbol_pin": "1",
+          "name": "1",
+          "footprint_pad": "1",
+          "function": "capacitor terminal 1; nets from regenerated schematic C23: ATTEN_SJ; C24: SUM_SJ; C25: INV_SJ"
+        },
+        {
+          "symbol_pin": "2",
+          "name": "2",
+          "footprint_pad": "2",
+          "function": "capacitor terminal 2; nets from regenerated schematic C23: ATTEN_OUT; C24: SUM_NEG; C25: OUT_INTERNAL"
+        }
+      ],
+      "reviewed_by": "self-review 2026-12-17: non-polar two-terminal part; symbol pins 1/2, footprint pads 1/2 and nets read from the kicad-cli 10.0.9 kicadxml exports of both variants (identical); independent second review pending"
+    },
+    {
+      "pin_map_id": "pinmap-cc0603jrnpo9bn220",
+      "record_id": "rec-cc0603jrnpo9bn220",
+      "symbol": "tzdm-ao:C",
+      "footprint": "tzdm-ao:C_0603_1608Metric",
+      "pins": [
+        {
+          "symbol_pin": "1",
+          "name": "1",
+          "footprint_pad": "1",
+          "function": "capacitor terminal 1; nets from regenerated schematic C26: REF_INV"
+        },
+        {
+          "symbol_pin": "2",
+          "name": "2",
+          "footprint_pad": "2",
+          "function": "capacitor terminal 2; nets from regenerated schematic C26: REFN5"
+        }
+      ],
+      "reviewed_by": "self-review 2026-12-17: non-polar two-terminal part; symbol pins 1/2, footprint pads 1/2 and nets read from the kicad-cli 10.0.9 kicadxml exports of both variants (identical); independent second review pending"
+    }
+  ]
+}

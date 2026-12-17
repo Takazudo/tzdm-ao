@@ -1,0 +1,172 @@
+{
+  "schema_version": 1,
+  "facts": [
+    {
+      "fact_id": "fact-aphhs1005qwf-d-manufacturer",
+      "record_id": "rec-aphhs1005qwf-d",
+      "source_id": "src-aphhs1005qwf-d-ds",
+      "class": "PROJECT_STATE",
+      "value": "Kingbright",
+      "unit": "NONE",
+      "conditions": "Manufacturer.",
+      "locator": "src-aphhs1005qwf-d-ds title block, physical PDF index 0, printed Page 1 / 4",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-aphhs1005qwf-d-orderable-identity",
+      "record_id": "rec-aphhs1005qwf-d",
+      "source_id": "src-aphhs1005qwf-d-ds",
+      "class": "PROJECT_STATE",
+      "value": {
+        "mpn": "APHHS1005QWF/D",
+        "package": "1.0 x 0.5 mm",
+        "height_mm": 0.5
+      },
+      "unit": "NONE",
+      "conditions": "Selection guide part number row.",
+      "locator": "SELECTION GUIDE table row, physical PDF index 0, printed Page 1 / 4",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-aphhs1005qwf-d-pinout",
+      "record_id": "rec-aphhs1005qwf-d",
+      "source_id": "src-aphhs1005qwf-d-ds",
+      "class": "PROJECT_STATE",
+      "value": "pin 1 cathode; pin 2 anode",
+      "unit": "NONE",
+      "conditions": "From the package schematic symbol.",
+      "locator": "PACKAGE DIMENSIONS figure schematic symbol, physical PDF index 0, printed Page 1 / 4",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-aphhs1005qwf-d-absolute",
+      "record_id": "rec-aphhs1005qwf-d",
+      "source_id": "src-aphhs1005qwf-d-ds",
+      "class": "ABSOLUTE_MAXIMUM",
+      "value": {
+        "IF_mA": 30,
+        "VR_V": 5,
+        "PD_mW": 120,
+        "Tj_C": 115,
+        "Top_C": "-40..85"
+      },
+      "unit": "mA / V / mW / C",
+      "conditions": "TA = 25 C.",
+      "locator": "ABSOLUTE MAXIMUM RATINGS table, physical PDF index 1, printed Page 2 / 4",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-aphhs1005qwf-d-vf-20ma",
+      "record_id": "rec-aphhs1005qwf-d",
+      "source_id": "src-aphhs1005qwf-d-ds",
+      "class": "GUARANTEED_ELECTRICAL",
+      "value": {
+        "typ_V": 3.3,
+        "max_V": 4.0
+      },
+      "unit": "V",
+      "conditions": "IF = 20 mA, TA = 25 C, +/-0.1 V measurement tolerance.",
+      "locator": "ELECTRICAL / OPTICAL CHARACTERISTICS table, Forward Voltage row, physical PDF index 1, printed Page 2 / 4",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-aphhs1005qwf-d-low-current",
+      "record_id": "rec-aphhs1005qwf-d",
+      "source_id": "src-aphhs1005qwf-d-ds",
+      "class": "TYPICAL_CURVE",
+      "value": "VF and luminous intensity at about 0.5..1 mA are not tabulated; the typical IF-VF and Iv-IF curves start on linear 0..50 mA axes and cannot be read reliably at 0.5 mA.",
+      "unit": "NONE",
+      "conditions": "Project drive about 0.5..1 mA.",
+      "locator": "TECHNICAL DATA Forward Current vs. Forward Voltage and Luminous Intensity vs. Forward Current figures, physical PDF index 2, printed Page 3 / 4",
+      "provenance": "UNVERIFIED",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-aphhs1005qwf-d-land",
+      "record_id": "rec-aphhs1005qwf-d",
+      "source_id": "src-aphhs1005qwf-d-ds",
+      "class": "PROJECT_STATE",
+      "value": "Project LED0402-Kingbright-White pads 0.65 x 0.5 at +/-0.475 (gap 0.3, outer 1.6): deviates from the 0.7 x 0.5 / 0.2 gap pattern (pads 0.05 shorter, gap 0.1 wider); pad 1 = cathode. The red footprint uses the exact pattern.",
+      "unit": "NONE",
+      "conditions": "Recommended pattern 0.7 x 0.5 mm pads, 0.2 mm gap (tolerance +/-0.1).",
+      "locator": "RECOMMENDED SOLDERING PATTERN figure, physical PDF index 0, printed Page 1 / 4",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-aphhs1005qwf-d-distributor-gap",
+      "record_id": "rec-aphhs1005qwf-d",
+      "source_id": "src-aphhs1005qwf-d-project",
+      "class": "PROJECT_STATE",
+      "value": "JLCPCB parts search 2026-12-17 (keywords APHHS1005QWF/D, APHHS1005QWF, APHHS1005Q, QWF/D) returned no APHHS1005QWF/D row; LCSC code left blank.",
+      "unit": "NONE",
+      "conditions": "Search rows retained in .circuit-cache/sources/jlc/APHHS1005QWF_D.json.",
+      "locator": "Section/table audit: JLCPCB search responses for the listed keywords",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-aphhs1005qwf-d-drive-current",
+      "record_id": "rec-aphhs1005qwf-d",
+      "source_id": "src-aphhs1005qwf-d-project",
+      "class": "PROJECT_STATE",
+      "value": "I_LED = V_HALF / 4.7 kOhm = Vsignal / 9.4 kOhm: about 0.53 mA at 5 V, 1.06 mA at 10 V signal; far below 30 mA. The bridge keeps the LED forward-biased only.",
+      "unit": "NONE",
+      "conditions": "Nominal resistor values; E1 owns the 4.7 kOhm and 100 kOhm records.",
+      "locator": "Section/table audit: spec.py magnitude light rows (R100K_1 divider, R4K7_1 sense)",
+      "provenance": "PROJECT-CHOICE",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-aphhs1005qwf-d-procurement-allocation",
+      "record_id": "rec-aphhs1005qwf-d",
+      "source_id": "src-aphhs1005qwf-d-project",
+      "class": "PROJECT_STATE",
+      "value": "Not found on JLCPCB/LCSC on 2026-12-17; three per board (D9, D14, D19) need global sourcing or consignment.",
+      "unit": "NONE",
+      "conditions": "Dated 2026-12-17; stock is an observation, not an allocation, consignment acceptance or order.",
+      "locator": "Section/table audit: procurement row for this line; no allocation record exists",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-aphhs1005qwf-d-mechanical-fit",
+      "record_id": "rec-aphhs1005qwf-d",
+      "source_id": "src-aphhs1005qwf-d-project",
+      "class": "PROJECT_STATE",
+      "value": "Land pattern, solder joint, placement and board fit not physically checked on either variant.",
+      "unit": "NONE",
+      "conditions": "Applies to tzdm-ao-1u and tzdm-ao-3u boards; layout is HOLD.",
+      "locator": "Section/table audit: no layout or assembled board exists at base",
+      "provenance": "PROJECT-CHOICE",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    }
+  ]
+}

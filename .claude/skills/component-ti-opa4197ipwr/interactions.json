@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "interactions": [
+    {
+      "interaction_id": "int-opa4197ipwr-rails",
+      "record_ids": [
+        "rec-opa4197ipwr"
+      ],
+      "fact_ids": [
+        "fact-opa4197ipwr-supply-recommended",
+        "fact-opa4197ipwr-rail-span",
+        "fact-opa4197ipwr-quiescent-power"
+      ],
+      "conditions": "U1-U3 V+ pin 4 on VCC and V- pin 11 on VEE after the series Schottky and fusible resistors; span stays below the 36 V recommended maximum.",
+      "verdict": "NEEDS BENCH"
+    },
+    {
+      "interaction_id": "int-opa4197ipwr-ff-load",
+      "record_ids": [
+        "rec-opa4197ipwr"
+      ],
+      "fact_ids": [
+        "fact-opa4197ipwr-output-swing"
+      ],
+      "conditions": "U1C output REF5 also feeds the TMUX7412F FF 1 kOhm pull-up (about 4.65 mA when FF asserts) plus RV2 and the inverter network; output swing guarantees are at 10k/2k loads only.",
+      "verdict": "NEEDS BENCH"
+    }
+  ]
+}

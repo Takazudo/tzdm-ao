@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "routes": [
+    {
+      "route_id": "route-c0603c102j5gactu",
+      "record_id": "rec-c0603c102j5gactu",
+      "aliases": {
+        "mpn": [
+          "C0603C102J5GACTU"
+        ],
+        "lcsc": [],
+        "manufacturer": [
+          "KEMET"
+        ],
+        "function": [
+          "1 nF C0G output loop compensation capacitor"
+        ]
+      },
+      "positive": [
+        "C0603C102J5GACTU",
+        "KEMET C0603C102J5GACTU",
+        "1 nF C0G output loop compensation capacitor C0603C102J5GACTU"
+      ],
+      "negative": [
+        "unrelated part ZZ-920138 outside this project"
+      ]
+    }
+  ]
+}

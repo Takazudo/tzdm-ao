@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "interactions": [
+    {
+      "interaction_id": "int-ss14-e3-61t-polarity",
+      "record_ids": [
+        "rec-ss14-e3-61t"
+      ],
+      "fact_ids": [
+        "fact-ss14-e3-61t-limits",
+        "fact-ss14-e3-61t-electrical"
+      ],
+      "conditions": "D1 anode POS_RAW -> cathode POS_D; D2 anode NEG_D -> cathode NEG_RAW. A reversed 3-pin cable stresses each diode with roughly the rail span, inside VRRM 40 V; IR up to 0.2 mA at 25 C.",
+      "verdict": "NEEDS BENCH"
+    }
+  ]
+}

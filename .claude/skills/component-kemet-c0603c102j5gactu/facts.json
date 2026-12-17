@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "facts": [
+    {
+      "fact_id": "fact-c0603c102j5gactu-manufacturer",
+      "record_id": "rec-c0603c102j5gactu",
+      "source_id": "src-c0603c102j5gactu-ds",
+      "class": "PROJECT_STATE",
+      "value": "KEMET",
+      "unit": "NONE",
+      "conditions": "exact orderable C0603C102J5GACTU",
+      "locator": "Page 1 (index 0), Ordering Information table, title block",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-c0603c102j5gactu-code",
+      "record_id": "rec-c0603c102j5gactu",
+      "source_id": "src-c0603c102j5gactu-ds",
+      "class": "PROJECT_STATE",
+      "value": "C0603C102J5GACTU decodes as ceramic, case 0603, standard C, 1000 pF, J +/-5%, 5 = 50 VDC, G = C0G, A = N/A, C = 100% matte Sn, TU = 7 inch reel unmarked",
+      "unit": "NONE",
+      "conditions": "manufacturer ordering scheme",
+      "locator": "Page 1 (index 0), Ordering Information table; page 2 (index 1) Packaging C-Spec Ordering Options table row TU",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-c0603c102j5gactu-capacitance",
+      "record_id": "rec-c0603c102j5gactu",
+      "source_id": "src-c0603c102j5gactu-ds",
+      "class": "GUARANTEED_ELECTRICAL",
+      "value": 1,
+      "unit": "nF",
+      "conditions": "capacitance code 102",
+      "locator": "Page 1 (index 0), Ordering Information table, capacitance code column",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-c0603c102j5gactu-tolerance",
+      "record_id": "rec-c0603c102j5gactu",
+      "source_id": "src-c0603c102j5gactu-ds",
+      "class": "GUARANTEED_ELECTRICAL",
+      "value": 5,
+      "unit": "%",
+      "conditions": "tolerance code J",
+      "locator": "Page 1 (index 0), Ordering Information table, capacitance tolerance column row J",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-c0603c102j5gactu-voltage",
+      "record_id": "rec-c0603c102j5gactu",
+      "source_id": "src-c0603c102j5gactu-ds",
+      "class": "ABSOLUTE_MAXIMUM",
+      "value": 50,
+      "unit": "V",
+      "conditions": "rated voltage code 5",
+      "locator": "Page 1 (index 0), Ordering Information table, rated voltage column row 5",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-c0603c102j5gactu-dielectric",
+      "record_id": "rec-c0603c102j5gactu",
+      "source_id": "src-c0603c102j5gactu-ds",
+      "class": "GUARANTEED_ELECTRICAL",
+      "value": "C0G, +/-30 ppm/C from -55 C to +125 C, no capacitance change with applied rated DC voltage",
+      "unit": "NONE",
+      "conditions": "dielectric code G",
+      "locator": "Page 1 (index 0), Overview section; page 2 (index 1), Benefits section",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-c0603c102j5gactu-dimensions",
+      "record_id": "rec-c0603c102j5gactu",
+      "source_id": "src-c0603c102j5gactu-ds",
+      "class": "PROJECT_STATE",
+      "value": "EIA 0603 / metric 1608: L 1.60 +/-0.15 mm, W 0.80 +/-0.15 mm, bandwidth 0.35 +/-0.15 mm",
+      "unit": "NONE",
+      "conditions": "0603 case",
+      "locator": "Page 3 (index 2), Dimensions table, 0603 row",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    }
+  ]
+}

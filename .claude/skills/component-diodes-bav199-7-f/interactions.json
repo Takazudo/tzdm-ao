@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "interactions": [
+    {
+      "interaction_id": "int-bav199-7-f-clamp-leakage",
+      "record_ids": [
+        "rec-bav199-7-f"
+      ],
+      "fact_ids": [
+        "fact-bav199-7-f-ir-max-150c",
+        "fact-bav199-7-f-zin-requirement",
+        "fact-bav199-7-f-leakage-bound"
+      ],
+      "conditions": "Pin 3 on IN_CLAMP / CV_CLAMP behind R8/R10 (1 kOhm) loads the 100 kOhm input termination; the guaranteed-maximum screening bound (about 0.006 uS) is far below the about 0.23 uS the simulation allows at 50 C, but the suite has not been re-run with a BAV199 model and no 50 C maximum is published.",
+      "verdict": "NEEDS BENCH"
+    },
+    {
+      "interaction_id": "int-bav199-7-f-clamp-forward",
+      "record_ids": [
+        "rec-bav199-7-f"
+      ],
+      "fact_ids": [
+        "fact-bav199-7-f-vf",
+        "fact-bav199-7-f-clamp-forward"
+      ],
+      "conditions": "Pin 3 feeds OPA4197 U1 non-inverting inputs (pins 3 and 5); the higher silicon VF lets the clamp node exceed the op amp input common-mode absolute maximum by up to about 0.4 V during overdrive before this pair takes the current.",
+      "verdict": "NEEDS BENCH"
+    }
+  ]
+}

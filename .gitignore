@@ -27,3 +27,9 @@ pnpm-debug.log*
 .cloudflare/
 .wrangler/
 visual-results/
+
+# KiCad local state and generator caches
+*.kicad_prl
+~*.lck
+__pycache__/
+hardware/shared/gen/.symbol.tmp

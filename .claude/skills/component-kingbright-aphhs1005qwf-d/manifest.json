@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "skill": "component-kingbright-aphhs1005qwf-d",
+  "records": [
+    {
+      "record_id": "rec-aphhs1005qwf-d",
+      "line_id": "line-aphhs1005qwf-d",
+      "kind": "standalone",
+      "parent_record_id": null,
+      "mpn": "APHHS1005QWF/D",
+      "manufacturer": "Kingbright",
+      "lcsc": "",
+      "package": "0402 (1.0 x 0.5 mm) SMD LED",
+      "source_ids": [
+        "src-aphhs1005qwf-d-ds",
+        "src-aphhs1005qwf-d-project"
+      ],
+      "fact_ids": [
+        "fact-aphhs1005qwf-d-manufacturer",
+        "fact-aphhs1005qwf-d-orderable-identity",
+        "fact-aphhs1005qwf-d-pinout",
+        "fact-aphhs1005qwf-d-absolute",
+        "fact-aphhs1005qwf-d-vf-20ma",
+        "fact-aphhs1005qwf-d-low-current",
+        "fact-aphhs1005qwf-d-land",
+        "fact-aphhs1005qwf-d-distributor-gap",
+        "fact-aphhs1005qwf-d-drive-current",
+        "fact-aphhs1005qwf-d-procurement-allocation",
+        "fact-aphhs1005qwf-d-mechanical-fit"
+      ],
+      "interaction_ids": [
+        "int-aphhs1005qwf-d-magnitude-light"
+      ],
+      "open_domains": [
+        "package and land",
+        "procurement",
+        "project operating point"
+      ]
+    }
+  ]
+}

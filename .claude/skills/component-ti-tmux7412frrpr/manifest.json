@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "skill": "component-ti-tmux7412frrpr",
+  "records": [
+    {
+      "record_id": "rec-tmux7412frrpr",
+      "line_id": "line-tmux7412frrpr",
+      "kind": "standalone",
+      "parent_record_id": null,
+      "mpn": "TMUX7412FRRPR",
+      "manufacturer": "Texas Instruments",
+      "lcsc": "C2982617",
+      "package": "WQFN-16 (RRP) with exposed pad",
+      "source_ids": [
+        "src-tmux7412frrpr-ds",
+        "src-tmux7412frrpr-project",
+        "src-tmux7412frrpr-lcsc"
+      ],
+      "fact_ids": [
+        "fact-tmux7412frrpr-lcsc-identity",
+        "fact-tmux7412frrpr-manufacturer",
+        "fact-tmux7412frrpr-orderable-identity",
+        "fact-tmux7412frrpr-pinout",
+        "fact-tmux7412frrpr-supply-absolute",
+        "fact-tmux7412frrpr-recommended",
+        "fact-tmux7412frrpr-logic-ff",
+        "fact-tmux7412frrpr-ron-leakage-15v",
+        "fact-tmux7412frrpr-supply-current",
+        "fact-tmux7412frrpr-fault-mode",
+        "fact-tmux7412frrpr-thermal-pad",
+        "fact-tmux7412frrpr-package-land",
+        "fact-tmux7412frrpr-ff-pullup-v",
+        "fact-tmux7412frrpr-ff-vol-num",
+        "fact-tmux7412frrpr-ff-pullup-r",
+        "fact-tmux7412frrpr-ff-sink-current",
+        "fact-tmux7412frrpr-sel-level",
+        "fact-tmux7412frrpr-ff-overvoltage-risk",
+        "fact-tmux7412frrpr-procurement-allocation",
+        "fact-tmux7412frrpr-mechanical-fit"
+      ],
+      "interaction_ids": [
+        "int-tmux7412frrpr-ff-pullup",
+        "int-tmux7412frrpr-jack-sources"
+      ],
+      "open_domains": [
+        "procurement",
+        "mechanical fit",
+        "project operating point"
+      ]
+    }
+  ]
+}

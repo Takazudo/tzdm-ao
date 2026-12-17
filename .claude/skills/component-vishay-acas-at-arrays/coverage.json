@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "coverage": [
+    {
+      "coverage_id": "cov-acasn1002u1002p1at-refn5-budget",
+      "record_id": "rec-acasn1002u1002p1at",
+      "domain": "refn5-budget",
+      "status": "OPEN",
+      "reason": "The pair contributes at most about 6.25 mV of the 12 mV REFN5 limit; REF5050AIDGKR accuracy and drift (owned by the REF5050 record) and OPA4197 offset must close the remainder in simulation and on the bench.",
+      "fact_ids": [
+        "fact-acasn1002u1002p1at-rel-dev-25k",
+        "fact-acasn1002u1002p1at-refn5-ratio-error",
+        "fact-acasn1002u1002p1at-refn5-limit"
+      ],
+      "blocking_fact_ids": [
+        "fact-acasn1002u1002p1at-refn5-limit"
+      ]
+    },
+    {
+      "coverage_id": "cov-acasn1002u1002p1at-identity",
+      "record_id": "rec-acasn1002u1002p1at",
+      "domain": "identity",
+      "status": "COVERED",
+      "reason": "Manufacturer and ordering code decoded from the Vishay data sheet; LCSC order identity confirmed on the distributor listing.",
+      "fact_ids": [
+        "fact-acasn1002u1002p1at-manufacturer",
+        "fact-acasn1002u1002p1at-code",
+        "fact-acasn1002u1002p1at-elements",
+        "fact-acasn1002u1002p1at-lcsc-identity"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-acasn1002u1002p1at-electrical-limits",
+      "record_id": "rec-acasn1002u1002p1at",
+      "domain": "electrical-limits",
+      "status": "COVERED",
+      "reason": "Value, absolute and relative tolerance and TCR, range, power, voltage and relative drift are primary-source confirmed.",
+      "fact_ids": [
+        "fact-acasn1002u1002p1at-resistance",
+        "fact-acasn1002u1002p1at-abs-tol",
+        "fact-acasn1002u1002p1at-rel-tol",
+        "fact-acasn1002u1002p1at-abs-tcr",
+        "fact-acasn1002u1002p1at-rel-tcr",
+        "fact-acasn1002u1002p1at-range",
+        "fact-acasn1002u1002p1at-power",
+        "fact-acasn1002u1002p1at-voltage",
+        "fact-acasn1002u1002p1at-rel-drift"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-acasn1002u1002p1at-package",
+      "record_id": "rec-acasn1002u1002p1at",
+      "domain": "package",
+      "status": "COVERED",
+      "reason": "Body dimensions primary-source confirmed; KiCad stock R_Array_Convex footprint cites this Vishay document; land pattern not compared with Vishay doc 28950.",
+      "fact_ids": [
+        "fact-acasn1002u1002p1at-dimensions"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-acasa1003u1003p1at-a2-precision-budget",
+      "record_id": "rec-acasa1003u1003p1at",
+      "domain": "a2-precision-budget",
+      "status": "OPEN",
+      "reason": "Grade U worst relative deviation over 0-50 C is 0.0625% per element, giving an A2 opposing-ratio term of about 43.8 mV against the 35.04 mV A2 allocation (8.8 mV over; A2 reserve 6.96 mV). No 0.05% part can meet \"0.05% including drift\" with non-zero tracking; this needs an A2 budget review or tighter (0.025% / 2.5 ppm/K on request) parts, plus simulation and bench proof.",
+      "fact_ids": [
+        "fact-acasa1003u1003p1at-rel-dev-25k",
+        "fact-acasa1003u1003p1at-a2-ratio-term",
+        "fact-acasa1003u1003p1at-a2-allocation"
+      ],
+      "blocking_fact_ids": [
+        "fact-acasa1003u1003p1at-a2-allocation"
+      ]
+    },
+    {
+      "coverage_id": "cov-acasa1003u1003p1at-identity",
+      "record_id": "rec-acasa1003u1003p1at",
+      "domain": "identity",
+      "status": "COVERED",
+      "reason": "Manufacturer and ordering code decoded from the Vishay data sheet; no LCSC/JLCPCB listing for the grade-U 100 kOhm quad was found on 2026-12-17 (grade S ACASA1003S1003P1AT C1731595 exists), so lcsc is empty.",
+      "fact_ids": [
+        "fact-acasa1003u1003p1at-manufacturer",
+        "fact-acasa1003u1003p1at-code",
+        "fact-acasa1003u1003p1at-elements"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-acasa1003u1003p1at-electrical-limits",
+      "record_id": "rec-acasa1003u1003p1at",
+      "domain": "electrical-limits",
+      "status": "COVERED",
+      "reason": "Value, absolute and relative tolerance and TCR, range, power, voltage and relative drift are primary-source confirmed.",
+      "fact_ids": [
+        "fact-acasa1003u1003p1at-resistance",
+        "fact-acasa1003u1003p1at-abs-tol",
+        "fact-acasa1003u1003p1at-rel-tol",
+        "fact-acasa1003u1003p1at-abs-tcr",
+        "fact-acasa1003u1003p1at-rel-tcr",
+        "fact-acasa1003u1003p1at-range",
+        "fact-acasa1003u1003p1at-power",
+        "fact-acasa1003u1003p1at-voltage",
+        "fact-acasa1003u1003p1at-rel-drift"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-acasa1003u1003p1at-package",
+      "record_id": "rec-acasa1003u1003p1at",
+      "domain": "package",
+      "status": "COVERED",
+      "reason": "Body dimensions primary-source confirmed; KiCad stock R_Array_Convex footprint cites this Vishay document; land pattern not compared with Vishay doc 28950.",
+      "fact_ids": [
+        "fact-acasa1003u1003p1at-dimensions"
+      ],
+      "blocking_fact_ids": []
+    }
+  ]
+}

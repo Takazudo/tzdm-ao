@@ -1,0 +1,269 @@
+"""AO channel: the single maintained circuit source for tzdm-ao-1u and tzdm-ao-3u.
+
+Implements the A2 common core accepted for A3 (project/a2/CORE.md, #3). Every
+pin of every unit is listed; None is a deliberate no-connect.
+"""
+from __future__ import annotations
+
+from core import Family, Instance, Part
+
+LIB = 'tzdm-ao'
+FP = {
+    'R0603': f'{LIB}:R_0603_1608Metric', 'C0603': f'{LIB}:C_0603_1608Metric', 'C1206': f'{LIB}:C_1206_3216Metric',
+    'R1206': f'{LIB}:R_1206_3216Metric', 'R1210': f'{LIB}:R_1210_3225Metric', 'RA0606': f'{LIB}:R_Array_Convex_2x0606',
+    'RA0612': f'{LIB}:R_Array_Convex_4x0612', 'SMA': f'{LIB}:D_SMA', 'PH3': f'{LIB}:JST_PH_B3B-PH-K_1x03_P2.00mm_Vertical',
+    'TP': f'{LIB}:TestPoint_Pad_D1.5mm',
+}
+
+# Orderable identities (value, footprint, MPN, manufacturer, LCSC). Evidence, rejected
+# candidates and verdicts live in the owner bundles; an empty LCSC is "not verified on
+# the LCSC listing", never a wildcard.
+PARTS = {
+    'R100K_1': ('100k 1%', 'R0603', 'RC0603FR-07100KL', 'YAGEO', 'C14675'),
+    'R10K_1': ('10k 1%', 'R0603', 'RC0603FR-0710KL', 'YAGEO', 'C98220'),
+    'R1K_1': ('1k 1%', 'R0603', 'RC0603FR-071KL', 'YAGEO', 'C22548'),
+    'R10M_1': ('10M 1%', 'R0603', 'RC0603FR-0710ML', 'YAGEO', 'C114606'),
+    'R1M_1': ('1M 1%', 'R0603', 'RC0603FR-071ML', 'YAGEO', 'C105578'),
+    'R100_1': ('100 1%', 'R0603', 'RC0603FR-07100RL', 'YAGEO', 'C105588'),
+    'R4K7_1': ('4.7k 1%', 'R0603', 'RC0603FR-074K7L', 'YAGEO', 'C99782'),
+    'R22K1_1': ('22.1k 1%', 'R0603', 'RC0603FR-0722K1L', 'YAGEO', 'C137768'),
+    'R1R2_1': ('1.2 1%', 'R0603', 'RC0603FR-071R2L', 'YAGEO', ''),
+    'R2R2_FUSE': ('2.2 5% fusible', 'R1206', 'FRC32C2B2R2JTP', 'Kamaya Electric', ''),
+    'R499_1210': ('499 1% 1210', 'R1210', 'RC1210FR-07499RL', 'YAGEO', 'C728384'),
+    'C100N': ('100n 50V X7R', 'C0603', 'GRM188R71H104KA93D', 'Murata', 'C77055'),
+    'C1U': ('1u 50V X5R', 'C0603', 'CL10A105KB8NNNC', 'Samsung Electro-Mechanics', 'C15849'),
+    'C4U7': ('4.7u 50V X7R', 'C1206', 'CL31B475KBHNNNE', 'Samsung Electro-Mechanics', 'C51205'),
+    'C10U': ('10u 50V X5R', 'C1206', 'CL31A106KBHNNNE', 'Samsung Electro-Mechanics', 'C13585'),
+    'C1N_C0G': ('1n 50V C0G', 'C0603', 'C0603C102J5GACTU', 'KEMET', ''),
+    'C10P_C0G': ('10p 50V C0G', 'C0603', 'CC0603JRNPO9BN100', 'YAGEO', 'C106245'),
+    'C22P_C0G': ('22p 50V C0G', 'C0603', 'CC0603JRNPO9BN220', 'YAGEO', 'C105620'),
+    'SS14': ('SS14', 'SMA', 'SS14-E3/61T', 'Vishay', 'C47460'),
+}
+
+# Matched thin-film arrays: one package per critical ratio group (A2 0.05% opposing elements).
+NETWORKS = {
+    'RN10K_P': ('10k 0.05% x2', 'RA0606', 'ACASN1002U1002P1AT', 'Vishay Beyschlag', 'C1731904', 'R_Pack02_Split',
+                ((1, '1', '4'), (2, '2', '3'))),
+    'RN100K_P': ('100k 0.05% x4', 'RA0612', 'ACASA1003U1003P1AT', 'Vishay Beyschlag', '', 'R_Pack04_Split',
+                 ((1, '1', '8'), (2, '2', '7'), (3, '3', '6'), (4, '4', '5'))),
+}
+
+_ord: dict[str, int] = {}
+_parts: list[Part] = []
+_slot = [0]
+# Resistive elements in creation order (discrete R or one array unit); loaded.py maps its
+# fixed reduction onto this order instead of on reference numbers.
+SLOTS: list[tuple[str, str, str]] = []
+COLS, DX, DY, X0, Y0 = 16, 45.72, 33.02, 30.48, 30.48
+
+
+def _place():
+    n = _slot[0]
+    _slot[0] += 1
+    return X0 + (n % COLS) * DX, Y0 + (n // COLS) * DY
+
+
+def _next(prefix: str) -> int:
+    _ord[prefix] = _ord.get(prefix, 0) + 1
+    return _ord[prefix]
+
+
+# LCSC codes read from the supplier listing for the semiconductor and electromechanical
+# owner records; MPNs absent here have no verified listing yet.
+LCSC_BY_MPN = {
+    'OPA4197IPWR': 'C2057327', 'LM393BIPWR': 'C2869777', 'REF5050AIDGKR': 'C194571',
+    'TMUX7412FRRPR': 'C2982617', 'APG1005SEC/E-T': 'C5360599', 'PTV09A-4020F-B103': 'C5848782',
+    'B3B-PH-K-S(LF)(SN)': 'C131339', 'BAV199-7-F': 'C155248',
+}
+
+
+def _attrs(role, mpn='', mfr='', lcsc='', **extra):
+    lcsc = lcsc or LCSC_BY_MPN.get(mpn, '')
+    return {'MPN': mpn, 'Manufacturer': mfr, 'LCSC': lcsc, 'Role': role, **extra}
+
+
+def passive(kind: str, a: str, b: str, role: str) -> str:
+    value, fp, mpn, mfr, lcsc = PARTS[kind]
+    prefix = 'C' if kind.startswith('C') else 'R'
+    n = _next(prefix)
+    x, y = _place()
+    _parts.append(Part(f'{prefix}{n}', f'{LIB}:{"C" if prefix == "C" else "R"}', prefix, n, 1, x, y,
+                       {'1': a, '2': b}, value, FP[fp], attributes=_attrs(role, mpn, mfr, lcsc, Part=kind)))
+    if prefix == 'R':
+        SLOTS.append((f'R{n}', a, b))
+    return f'{prefix}{n}'
+
+
+def network(kind: str, elements: list[tuple[str, str]], role: str) -> str:
+    """One matched array; element i spans the i-th (a, b) pair on its datasheet pin pair."""
+    value, fp, mpn, mfr, lcsc, symbol, pins = NETWORKS[kind]
+    if len(elements) != len(pins):
+        raise ValueError(f'{kind}: every array element must be assigned')
+    n = _next('RN')
+    for (unit, pa, pb), (a, b) in zip(pins, elements):
+        x, y = _place()
+        _parts.append(Part(f'RN{n}.{unit}', f'{LIB}:{symbol}', 'RN', n, unit, x, y, {pa: a, pb: b}, value, FP[fp],
+                           attributes=_attrs(role, mpn, mfr, lcsc, Part=kind)))
+        SLOTS.append((f'RN{n}', a, b))
+    return f'RN{n}'
+
+
+def diode(sym: str, k: str, a: str, role: str, fp: str, mpn: str, mfr: str, value: str = '', lcsc: str = '') -> str:
+    n = _next('D')
+    x, y = _place()
+    pins = {'1': k, '2': a}
+    _parts.append(Part(f'D{n}', f'{LIB}:{sym}', 'D', n, 1, x, y, pins, value or mpn, fp, attributes=_attrs(role, mpn, mfr, lcsc)))
+    return f'D{n}'
+
+
+def ic(prefix, symbol, units: dict[int, dict[str, str | None]], role, mpn, mfr, fp):
+    n = _next(prefix)
+    keys = []
+    for unit, pins in units.items():
+        x, y = _place()
+        key = f'{prefix}{n}.{unit}' if len(units) > 1 else f'{prefix}{n}'
+        _parts.append(Part(key, f'{LIB}:{symbol}', prefix, n, unit, x, y, pins, mpn, fp, attributes=_attrs(role, mpn, mfr)))
+        keys.append(key)
+    return f'{prefix}{n}'
+
+
+def single(prefix, symbol, pins, role, value, fp, mpn='', mfr='', in_bom=True, on_board=True, **extra):
+    n = _next(prefix)
+    x, y = _place()
+    _parts.append(Part(f'{prefix}{n}', f'{LIB}:{symbol}', prefix, n, 1, x, y, pins, value, fp,
+                       attributes=_attrs(role, mpn, mfr, **extra), in_bom=in_bom, on_board=on_board))
+    return f'{prefix}{n}'
+
+
+def opamp(out, inv, non):
+    return (out, inv, non)
+
+
+def quad(a, b, c, d):
+    """OPA4197IPWR units 1-4 (A-D) and power unit 5; pins per TI SBOS737 TSSOP-14."""
+    pins = {1: (1, 2, 3), 2: (7, 6, 5), 3: (8, 9, 10), 4: (14, 13, 12)}
+    units = {}
+    for u, (o, i, p) in pins.items():
+        out, inv, non = (a, b, c, d)[u - 1]
+        units[u] = {str(o): out, str(i): inv, str(p): non}
+    units[5] = {'4': 'VCC', '11': 'VEE'}
+    return units
+
+
+def build() -> Family:
+    _ord.clear(); _parts.clear(); _slot[0] = 0; SLOTS.clear()
+    # Panel interface (A2 CORE.md port contract). Tip-normal contacts stay open: no normals.
+    for net, role in (('IN_TIP', 'J1 IN'), ('OFFSET_TIP', 'J2 OFFSET CV'), ('OUT_TIP', 'J3 OUT')):
+        single('J', 'WQP518MA', {'T': net, 'S': 'AGND', 'TN': None}, role, 'WQP518MA', f'{LIB}:Jack_3.5mm_QingPu_WQP518MA', 'WQP518MA', 'Qingpu')
+    single('J', 'Conn_01x03', {'1': 'NEG_RAW', '2': 'AGND', '3': 'POS_RAW'}, 'J4 POWER, PH pin 1 NEG_RAW / 2 AGND / 3 POS_RAW', 'B3B-PH-K-S', FP['PH3'], 'B3B-PH-K-S(LF)(SN)', 'JST')
+    # Pot mounting tabs 4/5 are mechanical only.
+    single('RV', 'PTV09A-4020F-B103', {'1': 'AGND', '2': 'ATTEN_W', '3': 'IN_BUFFER', '4': None, '5': None}, 'RV1 ATTEN +/-', 'B103', f'{LIB}:PTV09A-4020F', 'PTV09A-4020F-B103', 'Bourns')
+    single('RV', 'PTV09A-4020F-B103', {'1': 'REFN5', '2': 'MANUAL_W', '3': 'REF5', '4': None, '5': None}, 'RV2 OFFSET', 'B103', f'{LIB}:PTV09A-4020F', 'PTV09A-4020F-B103', 'Bourns')
+
+    # Supply entry: series Schottky per rail, then fusible element and bulk.
+    v, fp, mpn, mfr, lcsc = PARTS['SS14']
+    diode('D_Schottky', 'POS_D', 'POS_RAW', 'positive rail polarity', FP[fp], mpn, mfr, v, lcsc)
+    diode('D_Schottky', 'NEG_RAW', 'NEG_D', 'negative rail polarity', FP[fp], mpn, mfr, v, lcsc)
+    passive('R2R2_FUSE', 'POS_D', 'VCC', 'positive rail fusible series')
+    passive('R2R2_FUSE', 'NEG_D', 'VEE', 'negative rail fusible series')
+    passive('C10U', 'VCC', 'AGND', 'VCC bulk')
+    passive('C10U', 'AGND', 'VEE', 'VEE bulk')
+    for net in ('VCC', 'VEE', 'AGND'):
+        single('#FLG', 'PWR_FLAG', {'1': net}, f'{net} ERC power flag', 'PWR_FLAG', '', in_bom=False, on_board=False)
+
+    # Quads: U1 inputs and references, U2 transfer, U3 output and lights; U4 CLIP.
+    ic('U', 'OPA4197IPWR', quad(('IN_BUFFER', 'IN_BUFFER', 'IN_CLAMP'), ('OFFSET_BUFFER', 'OFFSET_BUFFER', 'CV_CLAMP'),
+                               ('REF5', 'REF5', 'REF_OUT'), ('REFN5', 'REF_INV', 'AGND')),
+       'input buffers and +/-5 V references', 'OPA4197IPWR', 'Texas Instruments', f'{LIB}:TSSOP-14_4.4x5mm_P0.65mm')
+    ic('U', 'OPA4197IPWR', quad(('ATTEN_OUT', 'ATTEN_SJ', 'ATTEN_G'), ('MANUAL_OFFSET', 'MANUAL_OFFSET', 'MANUAL_G'),
+                               ('SUM_NEG', 'SUM_SJ', 'AGND'), ('OUT_INTERNAL', 'INV_SJ', 'AGND')),
+       'attenuverter, manual buffer, summer, sign restore', 'OPA4197IPWR', 'Texas Instruments', f'{LIB}:TSSOP-14_4.4x5mm_P0.65mm')
+    ic('U', 'OPA4197IPWR', quad(('OUT_AMP', 'OUT_FB', 'OUT_INTERNAL'), ('LIN_DRV', 'LIN_SNS', 'LIN_HALF'),
+                               ('LCV_DRV', 'LCV_SNS', 'LCV_HALF'), ('LOUT_DRV', 'LOUT_SNS', 'LOUT_HALF')),
+       'output driver and magnitude lights', 'OPA4197IPWR', 'Texas Instruments', f'{LIB}:TSSOP-14_4.4x5mm_P0.65mm')
+    ic('U', 'LM393BIPWR', {1: {'1': 'CLIP_N', '2': 'CLIP_HALF', '3': 'REF5'}, 2: {'7': 'CLIP_N', '6': 'REFN5', '5': 'CLIP_HALF'},
+                           3: {'4': 'VEE', '8': 'VCC'}},
+       'CLIP window comparator', 'LM393BIPWR', 'Texas Instruments', f'{LIB}:TSSOP-8_4.4x3mm_P0.65mm')
+
+    # Input fault switch: S protected at the jacks, D toward the circuit.
+    ic('U', 'TMUX7412FRRPR', {1: {'1': 'IN_TIP', '15': 'SW_EN', '16': 'IN_PROT'},
+                              2: {'12': 'OFFSET_TIP', '14': 'SW_EN', '13': 'CV_PROT'},
+                              3: {'9': 'OUT_TIP', '7': 'SW_EN', '8': 'OUT_DRV'},
+                              4: {'4': 'OUT_TIP', '6': 'SW_EN', '5': 'OUT_SENSE'},
+                              5: {'11': 'VCC', '2': 'VEE', '3': 'AGND', '10': 'FAULT_N', '17': 'AGND'}},
+       'jack fault protection', 'TMUX7412FRRPR', 'Texas Instruments', f'{LIB}:TI_RRP0016A')
+    passive('R10K_1', 'VCC', 'SW_EN', 'switch enable feed')
+    passive('R100K_1', 'SW_EN', 'AGND', 'switch enable pull-down')
+    passive('R1K_1', 'FAULT_N', 'REF5', 'fault flag pull-up to 5 V')
+
+    # Standalone +5 V reference and buffered +/-5 V.
+    ic('U', 'REF5050AIDGKR', {1: {'1': None, '2': 'VCC', '3': None, '4': 'AGND', '5': 'REF_NR', '6': 'REF_RAW', '7': None, '8': None}},
+       'REF5 source', 'REF5050AIDGKR', 'Texas Instruments', f'{LIB}:MSOP-8_3x3mm_P0.65mm')
+    passive('C4U7', 'VCC', 'AGND', 'reference input')
+    passive('C1U', 'REF_NR', 'AGND', 'reference noise reduction')
+    passive('R1R2_1', 'REF_RAW', 'REF_OUT', 'reference output damping')
+    passive('C10U', 'REF_OUT', 'AGND', 'reference output')
+
+    network('RN10K_P', [('REF5', 'REF_INV'), ('REF_INV', 'REFN5')], 'REFN5 inverter input and feedback')
+
+    for prot, clamp, role in (('IN_PROT', 'IN_CLAMP', 'IN'), ('CV_PROT', 'CV_CLAMP', 'OFFSET CV')):
+        passive('R100K_1', prot, 'AGND', f'{role} input termination')
+        passive('R1K_1', prot, clamp, f'{role} clamp series')
+        single('D', 'BAV199-7-F', {'1': 'VEE', '2': 'VCC', '3': clamp}, f'{role} rail clamp', 'BAV199-7-F', f'{LIB}:SOT-23', 'BAV199-7-F', 'Diodes Incorporated')
+
+    passive('R1K_1', 'ATTEN_W', 'ATTEN_G', 'ATTEN wiper guard series')
+    passive('R10M_1', 'ATTEN_G', 'AGND', 'ATTEN wiper loss bias')
+    passive('R1K_1', 'MANUAL_W', 'MANUAL_G', 'OFFSET wiper guard series')
+    passive('R10M_1', 'MANUAL_G', 'AGND', 'OFFSET wiper loss bias')
+    # Each ratio pair shares one array: attenuverter and sign restore, then the summer.
+    network('RN100K_P', [('IN_BUFFER', 'ATTEN_SJ'), ('ATTEN_SJ', 'ATTEN_OUT'), ('SUM_NEG', 'INV_SJ'), ('INV_SJ', 'OUT_INTERNAL')],
+            'attenuverter input/feedback and sign restore input/feedback')
+    network('RN100K_P', [('ATTEN_OUT', 'SUM_SJ'), ('MANUAL_OFFSET', 'SUM_SJ'), ('OFFSET_BUFFER', 'SUM_SJ'), ('SUM_SJ', 'SUM_NEG')],
+            'summer ATTEN, manual and CV inputs and feedback')
+    transfer = [('IN_BUFFER', 'ATTEN_SJ'), ('ATTEN_SJ', 'ATTEN_OUT'), ('ATTEN_OUT', 'SUM_SJ'), ('MANUAL_OFFSET', 'SUM_SJ'),
+                ('OFFSET_BUFFER', 'SUM_SJ'), ('SUM_SJ', 'SUM_NEG'), ('SUM_NEG', 'INV_SJ'), ('INV_SJ', 'OUT_INTERNAL')]
+    SLOTS[-8:] = sorted(SLOTS[-8:], key=lambda e: transfer.index(e[1:]))
+
+    passive('R499_1210', 'OUT_AMP', 'OUT_MID', 'output isolation 1')
+    passive('R499_1210', 'OUT_MID', 'OUT_DRV', 'output isolation 2')
+    passive('R100_1', 'OUT_SENSE', 'OUT_FB', 'output Kelvin sense series')
+    passive('R1M_1', 'OUT_AMP', 'OUT_FB', 'local feedback on sense loss')
+    passive('C1N_C0G', 'OUT_AMP', 'OUT_FB', 'output loop compensation')
+
+    # Magnitude lights: halved signal, diode bridge in feedback, LED across the bridge.
+    for tag, src, role in (('LIN', 'IN_BUFFER', 'IN'), ('LCV', 'OFFSET_BUFFER', 'OFFSET CV'), ('LOUT', 'OUT_INTERNAL', 'OUT')):
+        passive('R100K_1', src, f'{tag}_HALF', f'{role} light divider top')
+        passive('R100K_1', f'{tag}_HALF', 'AGND', f'{role} light divider bottom')
+        passive('R4K7_1', f'{tag}_SNS', 'AGND', f'{role} light current sense')
+        for k, a in ((f'{tag}_P', f'{tag}_DRV'), (f'{tag}_P', f'{tag}_SNS'), (f'{tag}_DRV', f'{tag}_N'), (f'{tag}_SNS', f'{tag}_N')):
+            diode('BAS16GW-QX', k, a, f'{role} light bridge', f'{LIB}:SOD-123', 'BAS16GW-QX', 'Nexperia')
+        diode('APHHS1005QWF-D', f'{tag}_N', f'{tag}_P', f'{role} magnitude light', f'{LIB}:LED0402-Kingbright-White', 'APHHS1005QWF/D', 'Kingbright')
+
+    passive('R100K_1', 'OUT_INTERNAL', 'CLIP_HALF', 'clip divider top')
+    passive('R100K_1', 'CLIP_HALF', 'AGND', 'clip divider bottom')
+    passive('R22K1_1', 'VCC', 'CLIP_A', 'CLIP light feed')
+    diode('APG1005SEC-E-T', 'CLIP_N', 'CLIP_A', 'CLIP light', f'{LIB}:LED0402-Kingbright-Red', 'APG1005SEC/E-T', 'Kingbright')
+
+    # Local decoupling: 100 nF per IC supply pin, 1 uF per quad rail.
+    for u in ('U1', 'U2', 'U3'):
+        passive('C100N', 'VCC', 'AGND', f'{u} VCC decoupling')
+        passive('C100N', 'AGND', 'VEE', f'{u} VEE decoupling')
+        passive('C1U', 'VCC', 'AGND', f'{u} VCC local')
+        passive('C1U', 'AGND', 'VEE', f'{u} VEE local')
+    for u in ('U4', 'U5'):
+        passive('C100N', 'VCC', 'AGND', f'{u} VCC decoupling')
+        passive('C100N', 'AGND', 'VEE', f'{u} VEE decoupling')
+
+    # Feedback compensation from the schematic-derived loop analysis (hardware/shared/sim).
+    passive('C10P_C0G', 'ATTEN_SJ', 'ATTEN_OUT', 'attenuverter feedback compensation')
+    passive('C10P_C0G', 'SUM_SJ', 'SUM_NEG', 'summer feedback compensation')
+    passive('C10P_C0G', 'INV_SJ', 'OUT_INTERNAL', 'sign restore feedback compensation')
+    passive('C22P_C0G', 'REF_INV', 'REFN5', 'REFN5 inverter feedback compensation')
+
+    for net in ('VCC', 'VEE', 'AGND', 'REF5', 'REFN5', 'OUT_INTERNAL'):
+        single('TP', 'TestPoint', {'1': net}, f'{net} test pad', net, FP['TP'], in_bom=False)
+
+    return Family('ao', tuple(_parts), paper='A1')
+
+
+INSTANCE = Instance('ao', 'AO', 0)

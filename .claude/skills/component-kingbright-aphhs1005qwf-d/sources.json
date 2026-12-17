@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "source_id": "src-aphhs1005qwf-d-ds",
+      "record_id": "rec-aphhs1005qwf-d",
+      "document_title": "APHHS1005QWF/D 1.0 x 0.5 mm SMD Chip LED Lamp",
+      "document_number": "DSAK0125 / 1203009228",
+      "revision": "V.10B",
+      "document_date": "10/13/2025",
+      "authoritative_url": "https://www.kingbrightusa.com/images/catalog/SPEC/APHHS1005QWF-D.pdf",
+      "alternate_authoritative_url": "",
+      "retrieval_date": "2026-12-17",
+      "authority_class": "MANUFACTURER_PRIMARY",
+      "sha256": "025c18fdb1abd9cb727a24a04f44af8f609b492e7a55c62679ee665bbd09765c",
+      "availability": "AVAILABLE",
+      "physical_pdf_page_index": 0,
+      "printed_page_label": "Page 1 / 4",
+      "locator": "Page 1 PACKAGE DIMENSIONS figure, schematic symbol and RECOMMENDED SOLDERING PATTERN figure",
+      "evidence_extract": "Spec DSAK0125 / 1203009228 V.10B dated 10/13/2025. Pads 1 and 2; symbol shows pin 1 cathode, pin 2 anode. Recommended pattern 0.7 x 0.5 mm pads with 0.2 mm gap."
+    },
+    {
+      "source_id": "src-aphhs1005qwf-d-project",
+      "record_id": "rec-aphhs1005qwf-d",
+      "document_title": "AO generator specification (single maintained circuit source)",
+      "document_number": "hardware/shared/gen/spec.py",
+      "revision": "base cbb135ed30724d5efb6c7f69fd90828d214e0886",
+      "document_date": "2026-12-17",
+      "authoritative_url": "https://github.com/Takazudo/tzdm-ao/blob/cbb135ed30724d5efb6c7f69fd90828d214e0886/hardware/shared/gen/spec.py",
+      "alternate_authoritative_url": "",
+      "retrieval_date": "2026-12-17",
+      "authority_class": "PROJECT_GENERATOR",
+      "sha256": "150f2301f99cd3daa26e05654bdf5f07e4fdd2f088ee38dccc7d1287f68cdaa9",
+      "availability": "AVAILABLE",
+      "physical_pdf_page_index": 0,
+      "printed_page_label": "not paginated",
+      "locator": "Section build(): rows that place this identity; nets cross-checked against kicad-cli 10.0.9 kicadxml exports of tzdm-ao-1u and tzdm-ao-3u",
+      "evidence_extract": "The generator places this exact MPN/manufacturer string; both native netlist exports list identical references, footprints and pin nets for the two variants."
+    }
+  ]
+}

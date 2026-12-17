@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "coverage": [
+    {
+      "coverage_id": "cov-bav199-7-f-exact-orderable-identity",
+      "record_id": "rec-bav199-7-f",
+      "domain": "exact orderable identity",
+      "status": "COVERED",
+      "reason": "The manufacturer ordering table names BAV199-7-F in SOT23 on 3000-piece reels; LCSC C155248 confirms the distributor identity.",
+      "fact_ids": [
+        "fact-bav199-7-f-manufacturer",
+        "fact-bav199-7-f-orderable",
+        "fact-bav199-7-f-lcsc-identity"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-bav199-7-f-pinout",
+      "record_id": "rec-bav199-7-f",
+      "domain": "pinout",
+      "status": "OPEN",
+      "reason": "The internal schematic gives the series topology by lead position only; numeric pin 1/2/3 assignment is UNSOURCED in DS30232.",
+      "fact_ids": [
+        "fact-bav199-7-f-topology",
+        "fact-bav199-7-f-pin-numbers"
+      ],
+      "blocking_fact_ids": [
+        "fact-bav199-7-f-pin-numbers"
+      ]
+    },
+    {
+      "coverage_id": "cov-bav199-7-f-electrical-limits",
+      "record_id": "rec-bav199-7-f",
+      "domain": "electrical limits",
+      "status": "COVERED",
+      "reason": "Maximum ratings, forward voltage, leakage, capacitance and recovery are retained from the manufacturer data sheet.",
+      "fact_ids": [
+        "fact-bav199-7-f-vr",
+        "fact-bav199-7-f-limits",
+        "fact-bav199-7-f-vf",
+        "fact-bav199-7-f-ir-max-25c",
+        "fact-bav199-7-f-ir-max-150c",
+        "fact-bav199-7-f-ir-typical-curve",
+        "fact-bav199-7-f-ct-trr"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-bav199-7-f-package-and-land",
+      "record_id": "rec-bav199-7-f",
+      "domain": "package and land",
+      "status": "COVERED",
+      "reason": "Package outline and suggested pad layout retained; project uses the IPC-family SOT-23 land.",
+      "fact_ids": [
+        "fact-bav199-7-f-package"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-bav199-7-f-procurement",
+      "record_id": "rec-bav199-7-f",
+      "domain": "procurement",
+      "status": "OPEN",
+      "reason": "No allocation exists; stock is a dated observation (UNSOURCED).",
+      "fact_ids": [
+        "fact-bav199-7-f-procurement-allocation"
+      ],
+      "blocking_fact_ids": [
+        "fact-bav199-7-f-procurement-allocation"
+      ]
+    },
+    {
+      "coverage_id": "cov-bav199-7-f-mechanical-fit",
+      "record_id": "rec-bav199-7-f",
+      "domain": "mechanical fit",
+      "status": "OPEN",
+      "reason": "No board or assembly exists.",
+      "fact_ids": [
+        "fact-bav199-7-f-mechanical-fit"
+      ],
+      "blocking_fact_ids": [
+        "fact-bav199-7-f-mechanical-fit"
+      ]
+    },
+    {
+      "coverage_id": "cov-bav199-7-f-project-operating-point",
+      "record_id": "rec-bav199-7-f",
+      "domain": "project operating point",
+      "status": "OPEN",
+      "reason": "Reverse margin, leakage screening against the impedance requirement and forward clamp behaviour are calculations or judgements that need simulation with this part and bench.",
+      "fact_ids": [
+        "fact-bav199-7-f-rail-span",
+        "fact-bav199-7-f-vr-margin",
+        "fact-bav199-7-f-zin-requirement",
+        "fact-bav199-7-f-rail-half",
+        "fact-bav199-7-f-leakage-bound",
+        "fact-bav199-7-f-clamp-forward"
+      ],
+      "blocking_fact_ids": [
+        "fact-bav199-7-f-vr-margin",
+        "fact-bav199-7-f-leakage-bound",
+        "fact-bav199-7-f-clamp-forward"
+      ]
+    }
+  ]
+}

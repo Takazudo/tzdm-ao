@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "skill": "component-bourns-ptv09a-4020f-b103",
+  "records": [
+    {
+      "record_id": "rec-ptv09a-4020f-b103",
+      "line_id": "line-ptv09a-4020f-b103",
+      "kind": "standalone",
+      "parent_record_id": null,
+      "mpn": "PTV09A-4020F-B103",
+      "manufacturer": "Bourns",
+      "lcsc": "C5848782",
+      "package": "PTV09A-4 horizontal/rear mount, bushingless, 20 mm flat shaft",
+      "source_ids": [
+        "src-ptv09a-4020f-b103-ds",
+        "src-ptv09a-4020f-b103-project",
+        "src-ptv09a-4020f-b103-footprint",
+        "src-ptv09a-4020f-b103-lcsc"
+      ],
+      "fact_ids": [
+        "fact-ptv09a-4020f-b103-lcsc-identity",
+        "fact-ptv09a-4020f-b103-manufacturer",
+        "fact-ptv09a-4020f-b103-orderable-identity",
+        "fact-ptv09a-4020f-b103-ratings",
+        "fact-ptv09a-4020f-b103-pinout-rotation",
+        "fact-ptv09a-4020f-b103-drawing-4",
+        "fact-ptv09a-4020f-b103-pcb-layout",
+        "fact-ptv09a-4020f-b103-tab-hole-fit",
+        "fact-ptv09a-4020f-b103-stock-quantity",
+        "fact-ptv09a-4020f-b103-procurement-allocation",
+        "fact-ptv09a-4020f-b103-mechanical-fit"
+      ],
+      "interaction_ids": [
+        "int-ptv09a-4020f-b103-dissipation"
+      ],
+      "open_domains": [
+        "mechanical fit",
+        "procurement"
+      ]
+    }
+  ]
+}

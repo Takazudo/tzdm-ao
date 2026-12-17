@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "skill": "component-vishay-acas-at-arrays",
+  "records": [
+    {
+      "record_id": "rec-acasn1002u1002p1at",
+      "line_id": "line-acasn1002u1002p1at",
+      "kind": "standalone",
+      "parent_record_id": null,
+      "mpn": "ACASN1002U1002P1AT",
+      "manufacturer": "Vishay Beyschlag",
+      "lcsc": "C1731904",
+      "package": "ACAS 0606",
+      "source_ids": [
+        "src-acasn1002u1002p1at-ds",
+        "src-acasn1002u1002p1at-a2-limits",
+        "src-acasn1002u1002p1at-jlcpcb"
+      ],
+      "fact_ids": [
+        "fact-acasn1002u1002p1at-manufacturer",
+        "fact-acasn1002u1002p1at-code",
+        "fact-acasn1002u1002p1at-resistance",
+        "fact-acasn1002u1002p1at-elements",
+        "fact-acasn1002u1002p1at-abs-tol",
+        "fact-acasn1002u1002p1at-rel-tol",
+        "fact-acasn1002u1002p1at-abs-tcr",
+        "fact-acasn1002u1002p1at-rel-tcr",
+        "fact-acasn1002u1002p1at-range",
+        "fact-acasn1002u1002p1at-power",
+        "fact-acasn1002u1002p1at-voltage",
+        "fact-acasn1002u1002p1at-rel-drift",
+        "fact-acasn1002u1002p1at-dimensions",
+        "fact-acasn1002u1002p1at-rel-dev-25k",
+        "fact-acasn1002u1002p1at-refn5-ratio-error",
+        "fact-acasn1002u1002p1at-refn5-limit",
+        "fact-acasn1002u1002p1at-lcsc-identity"
+      ],
+      "interaction_ids": [],
+      "open_domains": [
+        "refn5-budget"
+      ]
+    },
+    {
+      "record_id": "rec-acasa1003u1003p1at",
+      "line_id": "line-acasa1003u1003p1at",
+      "kind": "standalone",
+      "parent_record_id": null,
+      "mpn": "ACASA1003U1003P1AT",
+      "manufacturer": "Vishay Beyschlag",
+      "lcsc": "",
+      "package": "ACAS 0612",
+      "source_ids": [
+        "src-acasa1003u1003p1at-ds",
+        "src-acasa1003u1003p1at-a2-limits"
+      ],
+      "fact_ids": [
+        "fact-acasa1003u1003p1at-manufacturer",
+        "fact-acasa1003u1003p1at-code",
+        "fact-acasa1003u1003p1at-resistance",
+        "fact-acasa1003u1003p1at-elements",
+        "fact-acasa1003u1003p1at-abs-tol",
+        "fact-acasa1003u1003p1at-rel-tol",
+        "fact-acasa1003u1003p1at-abs-tcr",
+        "fact-acasa1003u1003p1at-rel-tcr",
+        "fact-acasa1003u1003p1at-range",
+        "fact-acasa1003u1003p1at-power",
+        "fact-acasa1003u1003p1at-voltage",
+        "fact-acasa1003u1003p1at-rel-drift",
+        "fact-acasa1003u1003p1at-dimensions",
+        "fact-acasa1003u1003p1at-rel-dev-25k",
+        "fact-acasa1003u1003p1at-a2-ratio-term",
+        "fact-acasa1003u1003p1at-a2-allocation"
+      ],
+      "interaction_ids": [],
+      "open_domains": [
+        "a2-precision-budget"
+      ]
+    }
+  ]
+}

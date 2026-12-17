@@ -9,4 +9,902 @@ Generated from the component evidence records — edit the records, not this pag
 
 Every component record this project publishes, in the order the bill of materials lists them, with each subordinate record directly after the part it belongs to. The identity, placement and state columns are projected from stored evidence; the record pages behind them carry the facts, sources and coverage themselves.
 
-No component record is published yet. Add the first exact component with Workflow B in `circuit/WORKFLOW.md`, then select it in `circuit/publication/selection.json`.
+## How to read this catalog
+
+Four columns describe state. None of them is a grade, and there is deliberately no column combining them — a part is not summarised into a verdict here or anywhere else in this section.
+
+- **Fit** — Whether the part is fitted in the as-built design, or is marked do-not-populate or hand-fit.
+- **Identity** — Whether the exact orderable part has been confirmed. Unresolved does not mean the wrong part is fitted; it means the confirmation is not on record, so a same-name part from another vendor may not be substituted on the strength of it.
+- **Sources** — Whether any document backing this line could be retrieved. A line whose sources are unavailable still publishes, so the gap stays visible rather than absent.
+- **Open domains** — How many of the record's published coverage domains are unresolved, out of how many were published at all. The denominator is the point: no open domains out of none published means nothing was checked, not that everything passed.
+
+## Parts at a glance
+
+<EvidenceAnchor id="catalog-index" />
+
+<EvidenceTable label="parts-index">
+  | Part                                                                                                             | Record                   | Function                                                        | Fit    | Identity   | Sources            | Open domains |
+  | ---------------------------------------------------------------------------------------------------------------- | ------------------------ | --------------------------------------------------------------- | ------ | ---------- | ------------------ | ------------ |
+  | <EvidenceAnchor id="rec-rc0603fr-07100kl" />[RC0603FR-07100KL](/docs/components/records/rc0603fr-07100kl/)       | `rec-rc0603fr-07100kl`   | 100 kOhm 1% general resistor                                    | Fitted | VERIFIED   | AVAILABLE          | 0 of 3       |
+  | <EvidenceAnchor id="rec-rc0603fr-0710kl" />[RC0603FR-0710KL](/docs/components/records/rc0603fr-0710kl/)          | `rec-rc0603fr-0710kl`    | 10 kOhm 1% general resistor                                     | Fitted | VERIFIED   | AVAILABLE          | 0 of 3       |
+  | <EvidenceAnchor id="rec-rc0603fr-071kl" />[RC0603FR-071KL](/docs/components/records/rc0603fr-071kl/)             | `rec-rc0603fr-071kl`     | 1 kOhm 1% general resistor                                      | Fitted | VERIFIED   | AVAILABLE          | 0 of 3       |
+  | <EvidenceAnchor id="rec-rc0603fr-0710ml" />[RC0603FR-0710ML](/docs/components/records/rc0603fr-0710ml/)          | `rec-rc0603fr-0710ml`    | 10 MOhm 1% wiper-loss bias resistor                             | Fitted | VERIFIED   | AVAILABLE          | 0 of 3       |
+  | <EvidenceAnchor id="rec-rc0603fr-071ml" />[RC0603FR-071ML](/docs/components/records/rc0603fr-071ml/)             | `rec-rc0603fr-071ml`     | 1 MOhm 1% local feedback on sense loss                          | Fitted | VERIFIED   | AVAILABLE          | 0 of 3       |
+  | <EvidenceAnchor id="rec-rc0603fr-07100rl" />[RC0603FR-07100RL](/docs/components/records/rc0603fr-07100rl/)       | `rec-rc0603fr-07100rl`   | 100 Ohm 1% output Kelvin sense series                           | Fitted | VERIFIED   | AVAILABLE          | 0 of 3       |
+  | <EvidenceAnchor id="rec-rc0603fr-074k7l" />[RC0603FR-074K7L](/docs/components/records/rc0603fr-074k7l/)          | `rec-rc0603fr-074k7l`    | 4.7 kOhm 1% light current sense                                 | Fitted | VERIFIED   | AVAILABLE          | 0 of 3       |
+  | <EvidenceAnchor id="rec-rc0603fr-0722k1l" />[RC0603FR-0722K1L](/docs/components/records/rc0603fr-0722k1l/)       | `rec-rc0603fr-0722k1l`   | 22.1 kOhm 1% CLIP light feed                                    | Fitted | VERIFIED   | AVAILABLE          | 0 of 3       |
+  | <EvidenceAnchor id="rec-rc0603fr-071r2l" />[RC0603FR-071R2L](/docs/components/records/rc0603fr-071r2l/)          | `rec-rc0603fr-071r2l`    | 1.2 Ohm 1% reference output damping                             | Fitted | VERIFIED   | AVAILABLE          | 0 of 3       |
+  | <EvidenceAnchor id="rec-rc1210fr-07499rl" />[RC1210FR-07499RL](/docs/components/records/rc1210fr-07499rl/)       | `rec-rc1210fr-07499rl`   | 499 Ohm 1% 1210 output isolation                                | Fitted | VERIFIED   | AVAILABLE          | 1 of 4       |
+  | <EvidenceAnchor id="rec-c0603c102j5gactu" />[C0603C102J5GACTU](/docs/components/records/c0603c102j5gactu/)       | `rec-c0603c102j5gactu`   | 1 nF C0G output loop compensation capacitor                     | Fitted | VERIFIED   | AVAILABLE          | 0 of 3       |
+  | <EvidenceAnchor id="rec-cc0603jrnpo9bn100" />[CC0603JRNPO9BN100](/docs/components/records/cc0603jrnpo9bn100/)    | `rec-cc0603jrnpo9bn100`  | 10 pF 5% 50 V C0G feedback compensation capacitor               | Fitted | VERIFIED   | AVAILABLE          | 0 of 3       |
+  | <EvidenceAnchor id="rec-cc0603jrnpo9bn220" />[CC0603JRNPO9BN220](/docs/components/records/cc0603jrnpo9bn220/)    | `rec-cc0603jrnpo9bn220`  | 22 pF 5% 50 V C0G feedback compensation capacitor               | Fitted | VERIFIED   | AVAILABLE          | 0 of 3       |
+  | <EvidenceAnchor id="rec-grm188r71h104ka93d" />[GRM188R71H104KA93D](/docs/components/records/grm188r71h104ka93d/) | `rec-grm188r71h104ka93d` | 100 nF X7R IC supply decoupling capacitor                       | Fitted | UNRESOLVED | SOURCE UNAVAILABLE | 2 of 3       |
+  | <EvidenceAnchor id="rec-cl31a106kbhnnne" />[CL31A106KBHNNNE](/docs/components/records/cl31a106kbhnnne/)          | `rec-cl31a106kbhnnne`    | 10 uF rail bulk and reference output capacitor                  | Fitted | VERIFIED   | AVAILABLE          | 1 of 4       |
+  | <EvidenceAnchor id="rec-cl10a105kb8nnnc" />[CL10A105KB8NNNC](/docs/components/records/cl10a105kb8nnnc/)          | `rec-cl10a105kb8nnnc`    | 1 uF local rail and reference noise-reduction capacitor         | Fitted | VERIFIED   | AVAILABLE          | 1 of 4       |
+  | <EvidenceAnchor id="rec-cl31b475kbhnnne" />[CL31B475KBHNNNE](/docs/components/records/cl31b475kbhnnne/)          | `rec-cl31b475kbhnnne`    | 4.7 uF reference input capacitor                                | Fitted | VERIFIED   | AVAILABLE          | 1 of 4       |
+  | <EvidenceAnchor id="rec-frc32c2b2r2jtp" />[FRC32C2B2R2JTP](/docs/components/records/frc32c2b2r2jtp/)             | `rec-frc32c2b2r2jtp`     | 2.2 Ohm fusible rail series element                             | Fitted | VERIFIED   | AVAILABLE          | 3 of 5       |
+  | <EvidenceAnchor id="rec-acasn1002u1002p1at" />[ACASN1002U1002P1AT](/docs/components/records/acasn1002u1002p1at/) | `rec-acasn1002u1002p1at` | matched 10 kOhm pair for the REFN5 inverter                     | Fitted | VERIFIED   | AVAILABLE          | 1 of 4       |
+  | <EvidenceAnchor id="rec-acasa1003u1003p1at" />[ACASA1003U1003P1AT](/docs/components/records/acasa1003u1003p1at/) | `rec-acasa1003u1003p1at` | matched 100 kOhm quad for attenuverter, summer and sign restore | Fitted | VERIFIED   | AVAILABLE          | 1 of 4       |
+  | <EvidenceAnchor id="rec-opa4197ipwr" />[OPA4197IPWR](/docs/components/records/opa4197ipwr/)                      | `rec-opa4197ipwr`        | precision quad op amp                                           | Fitted | VERIFIED   | AVAILABLE          | 3 of 7       |
+  | <EvidenceAnchor id="rec-lm393bipwr" />[LM393BIPWR](/docs/components/records/lm393bipwr/)                         | `rec-lm393bipwr`         | CLIP window comparator                                          | Fitted | VERIFIED   | AVAILABLE          | 3 of 7       |
+  | <EvidenceAnchor id="rec-ref5050aidgkr" />[REF5050AIDGKR](/docs/components/records/ref5050aidgkr/)                | `rec-ref5050aidgkr`      | 5 V precision reference                                         | Fitted | VERIFIED   | AVAILABLE          | 3 of 7       |
+  | <EvidenceAnchor id="rec-tmux7412frrpr" />[TMUX7412FRRPR](/docs/components/records/tmux7412frrpr/)                | `rec-tmux7412frrpr`      | jack fault protection switch                                    | Fitted | VERIFIED   | AVAILABLE          | 3 of 7       |
+  | <EvidenceAnchor id="rec-bav199-7-f" />[BAV199-7-F](/docs/components/records/bav199-7-f/)                         | `rec-bav199-7-f`         | low-leakage series diode pair, IN and OFFSET CV rail clamps     | Fitted | VERIFIED   | AVAILABLE          | 4 of 7       |
+  | <EvidenceAnchor id="rec-bas16gw-qx" />[BAS16GW-QX](/docs/components/records/bas16gw-qx/)                         | `rec-bas16gw-qx`         | light bridge switching diode                                    | Fitted | VERIFIED   | AVAILABLE          | 2 of 6       |
+  | <EvidenceAnchor id="rec-ss14-e3-61t" />[SS14-E3/61T](/docs/components/records/ss14-e3-61t/)                      | `rec-ss14-e3-61t`        | rail reverse-polarity Schottky                                  | Fitted | VERIFIED   | AVAILABLE          | 2 of 6       |
+  | <EvidenceAnchor id="rec-aphhs1005qwf-d" />[APHHS1005QWF/D](/docs/components/records/aphhs1005qwf-d/)             | `rec-aphhs1005qwf-d`     | white indicator LED                                             | Fitted | VERIFIED   | AVAILABLE          | 3 of 6       |
+  | <EvidenceAnchor id="rec-apg1005sec-e-t" />[APG1005SEC/E-T](/docs/components/records/apg1005sec-e-t/)             | `rec-apg1005sec-e-t`     | red indicator LED                                               | Fitted | VERIFIED   | AVAILABLE          | 3 of 7       |
+  | <EvidenceAnchor id="rec-wqp518ma" />[WQP518MA](/docs/components/records/wqp518ma/)                               | `rec-wqp518ma`           | 3.5 mm panel jack                                               | Fitted | UNRESOLVED | SOURCE UNAVAILABLE | 5 of 5       |
+  | <EvidenceAnchor id="rec-ptv09a-4020f-b103" />[PTV09A-4020F-B103](/docs/components/records/ptv09a-4020f-b103/)    | `rec-ptv09a-4020f-b103`  | 10k linear panel pot                                            | Fitted | VERIFIED   | AVAILABLE          | 2 of 6       |
+  | <EvidenceAnchor id="rec-b3b-ph-k-s" />[B3B-PH-K-S(LF)(SN)](/docs/components/records/b3b-ph-k-s/)                 | `rec-b3b-ph-k-s`         | Eurorack power header                                           | Fitted | VERIFIED   | AVAILABLE          | 3 of 7       |
+  | <EvidenceAnchor id="rec-phr-3" />[PHR-3](/docs/components/records/phr-3/)                                        | `rec-phr-3`              | power harness housing                                           | Fitted | VERIFIED   | AVAILABLE          | 1 of 4       |
+  | <EvidenceAnchor id="rec-sph-002t-p0-5s" />[SPH-002T-P0.5S](/docs/components/records/sph-002t-p0-5s/)             | `rec-sph-002t-p0-5s`     | power harness crimp contact                                     | Fitted | VERIFIED   | AVAILABLE          | 1 of 4       |
+</EvidenceTable>
+
+## Part entries
+
+One entry per record, carrying the orderable identity and every board placement. Each entry links to its record page, where the evidence itself is published, and to the raw agent resource that evidence is stored in.
+
+### RC0603FR-07100KL
+
+| Field          | Recorded value                        |
+| -------------- | ------------------------------------- |
+| Record ID      | `rec-rc0603fr-07100kl`                |
+| Kind           | standalone — audited in its own right |
+| Manufacturer   | YAGEO                                 |
+| Function       | 100 kOhm 1% general resistor          |
+| Orderable ID   | `C14675`                              |
+| Package        | `R0603`                               |
+| Inventory line | `line-rc0603fr-07100kl`               |
+| Owner skill    | `component-yageo-rc-l-resistors`      |
+
+**Placements:** tzdm-ao-1u R4, R7, R9, R19, R20, R22, R23, R25, R26, R28, R29; tzdm-ao-3u R4, R7, R9, R19, R20, R22, R23, R25, R26, R28, R29
+
+**Fit:** Fitted
+
+**Identity state:** VERIFIED
+
+**Source state:** AVAILABLE
+
+**Open coverage domains:** 0 open of 3 published
+
+[RC0603FR-07100KL record details](/docs/components/records/rc0603fr-07100kl/) — Stored in the `component-yageo-rc-l-resistors` evidence bundle. Agent-resource links are disabled for this project.
+
+### RC0603FR-0710KL
+
+| Field          | Recorded value                        |
+| -------------- | ------------------------------------- |
+| Record ID      | `rec-rc0603fr-0710kl`                 |
+| Kind           | standalone — audited in its own right |
+| Manufacturer   | YAGEO                                 |
+| Function       | 10 kOhm 1% general resistor           |
+| Orderable ID   | `C98220`                              |
+| Package        | `R0603`                               |
+| Inventory line | `line-rc0603fr-0710kl`                |
+| Owner skill    | `component-yageo-rc-l-resistors`      |
+
+**Placements:** tzdm-ao-1u R3; tzdm-ao-3u R3
+
+**Fit:** Fitted
+
+**Identity state:** VERIFIED
+
+**Source state:** AVAILABLE
+
+**Open coverage domains:** 0 open of 3 published
+
+[RC0603FR-0710KL record details](/docs/components/records/rc0603fr-0710kl/) — Stored in the `component-yageo-rc-l-resistors` evidence bundle. Agent-resource links are disabled for this project.
+
+### RC0603FR-071KL
+
+| Field          | Recorded value                        |
+| -------------- | ------------------------------------- |
+| Record ID      | `rec-rc0603fr-071kl`                  |
+| Kind           | standalone — audited in its own right |
+| Manufacturer   | YAGEO                                 |
+| Function       | 1 kOhm 1% general resistor            |
+| Orderable ID   | `C22548`                              |
+| Package        | `R0603`                               |
+| Inventory line | `line-rc0603fr-071kl`                 |
+| Owner skill    | `component-yageo-rc-l-resistors`      |
+
+**Placements:** tzdm-ao-1u R5, R8, R10, R11, R13; tzdm-ao-3u R5, R8, R10, R11, R13
+
+**Fit:** Fitted
+
+**Identity state:** VERIFIED
+
+**Source state:** AVAILABLE
+
+**Open coverage domains:** 0 open of 3 published
+
+[RC0603FR-071KL record details](/docs/components/records/rc0603fr-071kl/) — Stored in the `component-yageo-rc-l-resistors` evidence bundle. Agent-resource links are disabled for this project.
+
+### RC0603FR-0710ML
+
+| Field          | Recorded value                        |
+| -------------- | ------------------------------------- |
+| Record ID      | `rec-rc0603fr-0710ml`                 |
+| Kind           | standalone — audited in its own right |
+| Manufacturer   | YAGEO                                 |
+| Function       | 10 MOhm 1% wiper-loss bias resistor   |
+| Orderable ID   | `C114606`                             |
+| Package        | `R0603`                               |
+| Inventory line | `line-rc0603fr-0710ml`                |
+| Owner skill    | `component-yageo-rc-l-resistors`      |
+
+**Placements:** tzdm-ao-1u R12, R14; tzdm-ao-3u R12, R14
+
+**Fit:** Fitted
+
+**Identity state:** VERIFIED
+
+**Source state:** AVAILABLE
+
+**Open coverage domains:** 0 open of 3 published
+
+[RC0603FR-0710ML record details](/docs/components/records/rc0603fr-0710ml/) — Stored in the `component-yageo-rc-l-resistors` evidence bundle. Agent-resource links are disabled for this project.
+
+### RC0603FR-071ML
+
+| Field          | Recorded value                         |
+| -------------- | -------------------------------------- |
+| Record ID      | `rec-rc0603fr-071ml`                   |
+| Kind           | standalone — audited in its own right  |
+| Manufacturer   | YAGEO                                  |
+| Function       | 1 MOhm 1% local feedback on sense loss |
+| Orderable ID   | `C105578`                              |
+| Package        | `R0603`                                |
+| Inventory line | `line-rc0603fr-071ml`                  |
+| Owner skill    | `component-yageo-rc-l-resistors`       |
+
+**Placements:** tzdm-ao-1u R18; tzdm-ao-3u R18
+
+**Fit:** Fitted
+
+**Identity state:** VERIFIED
+
+**Source state:** AVAILABLE
+
+**Open coverage domains:** 0 open of 3 published
+
+[RC0603FR-071ML record details](/docs/components/records/rc0603fr-071ml/) — Stored in the `component-yageo-rc-l-resistors` evidence bundle. Agent-resource links are disabled for this project.
+
+### RC0603FR-07100RL
+
+| Field          | Recorded value                        |
+| -------------- | ------------------------------------- |
+| Record ID      | `rec-rc0603fr-07100rl`                |
+| Kind           | standalone — audited in its own right |
+| Manufacturer   | YAGEO                                 |
+| Function       | 100 Ohm 1% output Kelvin sense series |
+| Orderable ID   | `C105588`                             |
+| Package        | `R0603`                               |
+| Inventory line | `line-rc0603fr-07100rl`               |
+| Owner skill    | `component-yageo-rc-l-resistors`      |
+
+**Placements:** tzdm-ao-1u R17; tzdm-ao-3u R17
+
+**Fit:** Fitted
+
+**Identity state:** VERIFIED
+
+**Source state:** AVAILABLE
+
+**Open coverage domains:** 0 open of 3 published
+
+[RC0603FR-07100RL record details](/docs/components/records/rc0603fr-07100rl/) — Stored in the `component-yageo-rc-l-resistors` evidence bundle. Agent-resource links are disabled for this project.
+
+### RC0603FR-074K7L
+
+| Field          | Recorded value                        |
+| -------------- | ------------------------------------- |
+| Record ID      | `rec-rc0603fr-074k7l`                 |
+| Kind           | standalone — audited in its own right |
+| Manufacturer   | YAGEO                                 |
+| Function       | 4.7 kOhm 1% light current sense       |
+| Orderable ID   | `C99782`                              |
+| Package        | `R0603`                               |
+| Inventory line | `line-rc0603fr-074k7l`                |
+| Owner skill    | `component-yageo-rc-l-resistors`      |
+
+**Placements:** tzdm-ao-1u R21, R24, R27; tzdm-ao-3u R21, R24, R27
+
+**Fit:** Fitted
+
+**Identity state:** VERIFIED
+
+**Source state:** AVAILABLE
+
+**Open coverage domains:** 0 open of 3 published
+
+[RC0603FR-074K7L record details](/docs/components/records/rc0603fr-074k7l/) — Stored in the `component-yageo-rc-l-resistors` evidence bundle. Agent-resource links are disabled for this project.
+
+### RC0603FR-0722K1L
+
+| Field          | Recorded value                        |
+| -------------- | ------------------------------------- |
+| Record ID      | `rec-rc0603fr-0722k1l`                |
+| Kind           | standalone — audited in its own right |
+| Manufacturer   | YAGEO                                 |
+| Function       | 22.1 kOhm 1% CLIP light feed          |
+| Orderable ID   | `C137768`                             |
+| Package        | `R0603`                               |
+| Inventory line | `line-rc0603fr-0722k1l`               |
+| Owner skill    | `component-yageo-rc-l-resistors`      |
+
+**Placements:** tzdm-ao-1u R30; tzdm-ao-3u R30
+
+**Fit:** Fitted
+
+**Identity state:** VERIFIED
+
+**Source state:** AVAILABLE
+
+**Open coverage domains:** 0 open of 3 published
+
+[RC0603FR-0722K1L record details](/docs/components/records/rc0603fr-0722k1l/) — Stored in the `component-yageo-rc-l-resistors` evidence bundle. Agent-resource links are disabled for this project.
+
+### RC0603FR-071R2L
+
+| Field          | Recorded value                        |
+| -------------- | ------------------------------------- |
+| Record ID      | `rec-rc0603fr-071r2l`                 |
+| Kind           | standalone — audited in its own right |
+| Manufacturer   | YAGEO                                 |
+| Function       | 1.2 Ohm 1% reference output damping   |
+| Package        | `R0603`                               |
+| Inventory line | `line-rc0603fr-071r2l`                |
+| Owner skill    | `component-yageo-rc-l-resistors`      |
+
+**Placements:** tzdm-ao-1u R6; tzdm-ao-3u R6
+
+**Fit:** Fitted
+
+**Identity state:** VERIFIED
+
+**Source state:** AVAILABLE
+
+**Open coverage domains:** 0 open of 3 published
+
+[RC0603FR-071R2L record details](/docs/components/records/rc0603fr-071r2l/) — Stored in the `component-yageo-rc-l-resistors` evidence bundle. Agent-resource links are disabled for this project.
+
+### RC1210FR-07499RL
+
+| Field          | Recorded value                        |
+| -------------- | ------------------------------------- |
+| Record ID      | `rec-rc1210fr-07499rl`                |
+| Kind           | standalone — audited in its own right |
+| Manufacturer   | YAGEO                                 |
+| Function       | 499 Ohm 1% 1210 output isolation      |
+| Orderable ID   | `C728384`                             |
+| Package        | `R1210`                               |
+| Inventory line | `line-rc1210fr-07499rl`               |
+| Owner skill    | `component-yageo-rc-l-resistors`      |
+
+**Placements:** tzdm-ao-1u R15, R16; tzdm-ao-3u R15, R16
+
+**Fit:** Fitted
+
+**Identity state:** VERIFIED
+
+**Source state:** AVAILABLE
+
+**Open coverage domains:** 1 open of 4 published
+
+[RC1210FR-07499RL record details](/docs/components/records/rc1210fr-07499rl/) — Stored in the `component-yageo-rc-l-resistors` evidence bundle. Agent-resource links are disabled for this project.
+
+### C0603C102J5GACTU
+
+| Field          | Recorded value                              |
+| -------------- | ------------------------------------------- |
+| Record ID      | `rec-c0603c102j5gactu`                      |
+| Kind           | standalone — audited in its own right       |
+| Manufacturer   | KEMET                                       |
+| Function       | 1 nF C0G output loop compensation capacitor |
+| Package        | `C0603`                                     |
+| Inventory line | `line-c0603c102j5gactu`                     |
+| Owner skill    | `component-kemet-c0603c102j5gactu`          |
+
+**Placements:** tzdm-ao-1u C6; tzdm-ao-3u C6
+
+**Fit:** Fitted
+
+**Identity state:** VERIFIED
+
+**Source state:** AVAILABLE
+
+**Open coverage domains:** 0 open of 3 published
+
+[C0603C102J5GACTU record details](/docs/components/records/c0603c102j5gactu/) — Stored in the `component-kemet-c0603c102j5gactu` evidence bundle. Agent-resource links are disabled for this project.
+
+### CC0603JRNPO9BN100
+
+| Field          | Recorded value                                    |
+| -------------- | ------------------------------------------------- |
+| Record ID      | `rec-cc0603jrnpo9bn100`                           |
+| Kind           | standalone — audited in its own right             |
+| Manufacturer   | YAGEO                                             |
+| Function       | 10 pF 5% 50 V C0G feedback compensation capacitor |
+| Orderable ID   | `C106245`                                         |
+| Package        | `C0603`                                           |
+| Inventory line | `line-cc0603jrnpo9bn100`                          |
+| Also known as  | `10 pF C0G feedback compensation capacitor`       |
+| Owner skill    | `component-yageo-cc0603-c0g`                      |
+
+**Placements:** tzdm-ao-1u C23, C24, C25; tzdm-ao-3u C23, C24, C25
+
+**Fit:** Fitted
+
+**Identity state:** VERIFIED
+
+**Source state:** AVAILABLE
+
+**Open coverage domains:** 0 open of 3 published
+
+[CC0603JRNPO9BN100 record details](/docs/components/records/cc0603jrnpo9bn100/) — Stored in the `component-yageo-cc0603-c0g` evidence bundle. Agent-resource links are disabled for this project.
+
+### CC0603JRNPO9BN220
+
+| Field          | Recorded value                                    |
+| -------------- | ------------------------------------------------- |
+| Record ID      | `rec-cc0603jrnpo9bn220`                           |
+| Kind           | standalone — audited in its own right             |
+| Manufacturer   | YAGEO                                             |
+| Function       | 22 pF 5% 50 V C0G feedback compensation capacitor |
+| Orderable ID   | `C105620`                                         |
+| Package        | `C0603`                                           |
+| Inventory line | `line-cc0603jrnpo9bn220`                          |
+| Also known as  | `22 pF C0G feedback compensation capacitor`       |
+| Owner skill    | `component-yageo-cc0603-c0g`                      |
+
+**Placements:** tzdm-ao-1u C26; tzdm-ao-3u C26
+
+**Fit:** Fitted
+
+**Identity state:** VERIFIED
+
+**Source state:** AVAILABLE
+
+**Open coverage domains:** 0 open of 3 published
+
+[CC0603JRNPO9BN220 record details](/docs/components/records/cc0603jrnpo9bn220/) — Stored in the `component-yageo-cc0603-c0g` evidence bundle. Agent-resource links are disabled for this project.
+
+### GRM188R71H104KA93D
+
+| Field          | Recorded value                            |
+| -------------- | ----------------------------------------- |
+| Record ID      | `rec-grm188r71h104ka93d`                  |
+| Kind           | standalone — audited in its own right     |
+| Manufacturer   | Murata                                    |
+| Function       | 100 nF X7R IC supply decoupling capacitor |
+| Orderable ID   | `C77055`                                  |
+| Package        | `C0603`                                   |
+| Inventory line | `line-grm188r71h104ka93d`                 |
+| Owner skill    | `component-murata-grm188r71h104ka93d`     |
+
+**Placements:** tzdm-ao-1u C7, C8, C11, C12, C15, C16, C19, C20, C21, C22; tzdm-ao-3u C7, C8, C11, C12, C15, C16, C19, C20, C21, C22
+
+**Fit:** Fitted
+
+**Identity state:** UNRESOLVED
+
+**Source state:** SOURCE UNAVAILABLE
+
+**Open coverage domains:** 2 open of 3 published
+
+[GRM188R71H104KA93D record details](/docs/components/records/grm188r71h104ka93d/) — Stored in the `component-murata-grm188r71h104ka93d` evidence bundle. Agent-resource links are disabled for this project.
+
+### CL31A106KBHNNNE
+
+| Field          | Recorded value                                 |
+| -------------- | ---------------------------------------------- |
+| Record ID      | `rec-cl31a106kbhnnne`                          |
+| Kind           | standalone — audited in its own right          |
+| Manufacturer   | Samsung Electro-Mechanics                      |
+| Function       | 10 uF rail bulk and reference output capacitor |
+| Orderable ID   | `C13585`                                       |
+| Package        | `C1206`                                        |
+| Inventory line | `line-cl31a106kbhnnne`                         |
+| Owner skill    | `component-samsung-cl-mlcc`                    |
+
+**Placements:** tzdm-ao-1u C1, C2, C5; tzdm-ao-3u C1, C2, C5
+
+**Fit:** Fitted
+
+**Identity state:** VERIFIED
+
+**Source state:** AVAILABLE
+
+**Open coverage domains:** 1 open of 4 published
+
+[CL31A106KBHNNNE record details](/docs/components/records/cl31a106kbhnnne/) — Stored in the `component-samsung-cl-mlcc` evidence bundle. Agent-resource links are disabled for this project.
+
+### CL10A105KB8NNNC
+
+| Field          | Recorded value                                          |
+| -------------- | ------------------------------------------------------- |
+| Record ID      | `rec-cl10a105kb8nnnc`                                   |
+| Kind           | standalone — audited in its own right                   |
+| Manufacturer   | Samsung Electro-Mechanics                               |
+| Function       | 1 uF local rail and reference noise-reduction capacitor |
+| Orderable ID   | `C15849`                                                |
+| Package        | `C0603`                                                 |
+| Inventory line | `line-cl10a105kb8nnnc`                                  |
+| Owner skill    | `component-samsung-cl-mlcc`                             |
+
+**Placements:** tzdm-ao-1u C4, C9, C10, C13, C14, C17, C18; tzdm-ao-3u C4, C9, C10, C13, C14, C17, C18
+
+**Fit:** Fitted
+
+**Identity state:** VERIFIED
+
+**Source state:** AVAILABLE
+
+**Open coverage domains:** 1 open of 4 published
+
+[CL10A105KB8NNNC record details](/docs/components/records/cl10a105kb8nnnc/) — Stored in the `component-samsung-cl-mlcc` evidence bundle. Agent-resource links are disabled for this project.
+
+### CL31B475KBHNNNE
+
+| Field          | Recorded value                        |
+| -------------- | ------------------------------------- |
+| Record ID      | `rec-cl31b475kbhnnne`                 |
+| Kind           | standalone — audited in its own right |
+| Manufacturer   | Samsung Electro-Mechanics             |
+| Function       | 4.7 uF reference input capacitor      |
+| Orderable ID   | `C51205`                              |
+| Package        | `C1206`                               |
+| Inventory line | `line-cl31b475kbhnnne`                |
+| Owner skill    | `component-samsung-cl-mlcc`           |
+
+**Placements:** tzdm-ao-1u C3; tzdm-ao-3u C3
+
+**Fit:** Fitted
+
+**Identity state:** VERIFIED
+
+**Source state:** AVAILABLE
+
+**Open coverage domains:** 1 open of 4 published
+
+[CL31B475KBHNNNE record details](/docs/components/records/cl31b475kbhnnne/) — Stored in the `component-samsung-cl-mlcc` evidence bundle. Agent-resource links are disabled for this project.
+
+### FRC32C2B2R2JTP
+
+| Field          | Recorded value                        |
+| -------------- | ------------------------------------- |
+| Record ID      | `rec-frc32c2b2r2jtp`                  |
+| Kind           | standalone — audited in its own right |
+| Manufacturer   | Kamaya Electric                       |
+| Function       | 2.2 Ohm fusible rail series element   |
+| Package        | `R1206`                               |
+| Inventory line | `line-frc32c2b2r2jtp`                 |
+| Owner skill    | `component-kamaya-frc32c2b2r2jtp`     |
+
+**Placements:** tzdm-ao-1u R1, R2; tzdm-ao-3u R1, R2
+
+**Fit:** Fitted
+
+**Identity state:** VERIFIED
+
+**Source state:** AVAILABLE
+
+**Open coverage domains:** 3 open of 5 published
+
+[FRC32C2B2R2JTP record details](/docs/components/records/frc32c2b2r2jtp/) — Stored in the `component-kamaya-frc32c2b2r2jtp` evidence bundle. Agent-resource links are disabled for this project.
+
+### ACASN1002U1002P1AT
+
+| Field          | Recorded value                              |
+| -------------- | ------------------------------------------- |
+| Record ID      | `rec-acasn1002u1002p1at`                    |
+| Kind           | standalone — audited in its own right       |
+| Manufacturer   | Vishay Beyschlag                            |
+| Function       | matched 10 kOhm pair for the REFN5 inverter |
+| Orderable ID   | `C1731904`                                  |
+| Package        | `ACAS 0606`                                 |
+| Inventory line | `line-acasn1002u1002p1at`                   |
+| Owner skill    | `component-vishay-acas-at-arrays`           |
+
+**Placements:** tzdm-ao-1u RN1; tzdm-ao-3u RN1
+
+**Fit:** Fitted
+
+**Identity state:** VERIFIED
+
+**Source state:** AVAILABLE
+
+**Open coverage domains:** 1 open of 4 published
+
+[ACASN1002U1002P1AT record details](/docs/components/records/acasn1002u1002p1at/) — Stored in the `component-vishay-acas-at-arrays` evidence bundle. Agent-resource links are disabled for this project.
+
+### ACASA1003U1003P1AT
+
+| Field          | Recorded value                                                  |
+| -------------- | --------------------------------------------------------------- |
+| Record ID      | `rec-acasa1003u1003p1at`                                        |
+| Kind           | standalone — audited in its own right                           |
+| Manufacturer   | Vishay Beyschlag                                                |
+| Function       | matched 100 kOhm quad for attenuverter, summer and sign restore |
+| Package        | `ACAS 0612`                                                     |
+| Inventory line | `line-acasa1003u1003p1at`                                       |
+| Owner skill    | `component-vishay-acas-at-arrays`                               |
+
+**Placements:** tzdm-ao-1u RN2, RN3; tzdm-ao-3u RN2, RN3
+
+**Fit:** Fitted
+
+**Identity state:** VERIFIED
+
+**Source state:** AVAILABLE
+
+**Open coverage domains:** 1 open of 4 published
+
+[ACASA1003U1003P1AT record details](/docs/components/records/acasa1003u1003p1at/) — Stored in the `component-vishay-acas-at-arrays` evidence bundle. Agent-resource links are disabled for this project.
+
+### OPA4197IPWR
+
+| Field          | Recorded value                        |
+| -------------- | ------------------------------------- |
+| Record ID      | `rec-opa4197ipwr`                     |
+| Kind           | standalone — audited in its own right |
+| Manufacturer   | Texas Instruments                     |
+| Function       | precision quad op amp                 |
+| Orderable ID   | `C2057327`                            |
+| Package        | `TSSOP-14 (PW)`                       |
+| Inventory line | `line-opa4197ipwr`                    |
+| Owner skill    | `component-ti-opa4197ipwr`            |
+
+**Placements:** tzdm-ao-1u U1, U2, U3; tzdm-ao-3u U1, U2, U3
+
+**Fit:** Fitted
+
+**Identity state:** VERIFIED
+
+**Source state:** AVAILABLE
+
+**Open coverage domains:** 3 open of 7 published
+
+[OPA4197IPWR record details](/docs/components/records/opa4197ipwr/) — Stored in the `component-ti-opa4197ipwr` evidence bundle. Agent-resource links are disabled for this project.
+
+### LM393BIPWR
+
+| Field          | Recorded value                        |
+| -------------- | ------------------------------------- |
+| Record ID      | `rec-lm393bipwr`                      |
+| Kind           | standalone — audited in its own right |
+| Manufacturer   | Texas Instruments                     |
+| Function       | CLIP window comparator                |
+| Orderable ID   | `C2869777`                            |
+| Package        | `TSSOP-8 (PW)`                        |
+| Inventory line | `line-lm393bipwr`                     |
+| Owner skill    | `component-ti-lm393bipwr`             |
+
+**Placements:** tzdm-ao-1u U4; tzdm-ao-3u U4
+
+**Fit:** Fitted
+
+**Identity state:** VERIFIED
+
+**Source state:** AVAILABLE
+
+**Open coverage domains:** 3 open of 7 published
+
+[LM393BIPWR record details](/docs/components/records/lm393bipwr/) — Stored in the `component-ti-lm393bipwr` evidence bundle. Agent-resource links are disabled for this project.
+
+### REF5050AIDGKR
+
+| Field          | Recorded value                        |
+| -------------- | ------------------------------------- |
+| Record ID      | `rec-ref5050aidgkr`                   |
+| Kind           | standalone — audited in its own right |
+| Manufacturer   | Texas Instruments                     |
+| Function       | 5 V precision reference               |
+| Orderable ID   | `C194571`                             |
+| Package        | `VSSOP-8 (DGK)`                       |
+| Inventory line | `line-ref5050aidgkr`                  |
+| Owner skill    | `component-ti-ref5050aidgkr`          |
+
+**Placements:** tzdm-ao-1u U6; tzdm-ao-3u U6
+
+**Fit:** Fitted
+
+**Identity state:** VERIFIED
+
+**Source state:** AVAILABLE
+
+**Open coverage domains:** 3 open of 7 published
+
+[REF5050AIDGKR record details](/docs/components/records/ref5050aidgkr/) — Stored in the `component-ti-ref5050aidgkr` evidence bundle. Agent-resource links are disabled for this project.
+
+### TMUX7412FRRPR
+
+| Field          | Recorded value                        |
+| -------------- | ------------------------------------- |
+| Record ID      | `rec-tmux7412frrpr`                   |
+| Kind           | standalone — audited in its own right |
+| Manufacturer   | Texas Instruments                     |
+| Function       | jack fault protection switch          |
+| Orderable ID   | `C2982617`                            |
+| Package        | `WQFN-16 (RRP) with exposed pad`      |
+| Inventory line | `line-tmux7412frrpr`                  |
+| Owner skill    | `component-ti-tmux7412frrpr`          |
+
+**Placements:** tzdm-ao-1u U5; tzdm-ao-3u U5
+
+**Fit:** Fitted
+
+**Identity state:** VERIFIED
+
+**Source state:** AVAILABLE
+
+**Open coverage domains:** 3 open of 7 published
+
+[TMUX7412FRRPR record details](/docs/components/records/tmux7412frrpr/) — Stored in the `component-ti-tmux7412frrpr` evidence bundle. Agent-resource links are disabled for this project.
+
+### BAV199-7-F
+
+| Field          | Recorded value                                              |
+| -------------- | ----------------------------------------------------------- |
+| Record ID      | `rec-bav199-7-f`                                            |
+| Kind           | standalone — audited in its own right                       |
+| Manufacturer   | Diodes Incorporated                                         |
+| Function       | low-leakage series diode pair, IN and OFFSET CV rail clamps |
+| Orderable ID   | `C155248`                                                   |
+| Package        | `SOT23`                                                     |
+| Inventory line | `line-bav199-7-f`                                           |
+| Also known as  | `low-leakage series diode rail clamp`                       |
+| Owner skill    | `component-diodes-bav199-7-f`                               |
+
+**Placements:** tzdm-ao-1u D3, D4; tzdm-ao-3u D3, D4
+
+**Fit:** Fitted
+
+**Identity state:** VERIFIED
+
+**Source state:** AVAILABLE
+
+**Open coverage domains:** 4 open of 7 published
+
+[BAV199-7-F record details](/docs/components/records/bav199-7-f/) — Stored in the `component-diodes-bav199-7-f` evidence bundle. Agent-resource links are disabled for this project.
+
+### BAS16GW-QX
+
+| Field          | Recorded value                        |
+| -------------- | ------------------------------------- |
+| Record ID      | `rec-bas16gw-qx`                      |
+| Kind           | standalone — audited in its own right |
+| Manufacturer   | Nexperia                              |
+| Function       | light bridge switching diode          |
+| Package        | `SOD123`                              |
+| Inventory line | `line-bas16gw-qx`                     |
+| Owner skill    | `component-nexperia-bas16gw-qx`       |
+
+**Placements:** tzdm-ao-1u D5, D6, D7, D8, D10, D11, D12, D13, D15, D16, D17, D18; tzdm-ao-3u D5, D6, D7, D8, D10, D11, D12, D13, D15, D16, D17, D18
+
+**Fit:** Fitted
+
+**Identity state:** VERIFIED
+
+**Source state:** AVAILABLE
+
+**Open coverage domains:** 2 open of 6 published
+
+[BAS16GW-QX record details](/docs/components/records/bas16gw-qx/) — Stored in the `component-nexperia-bas16gw-qx` evidence bundle. Agent-resource links are disabled for this project.
+
+### SS14-E3/61T
+
+| Field          | Recorded value                        |
+| -------------- | ------------------------------------- |
+| Record ID      | `rec-ss14-e3-61t`                     |
+| Kind           | standalone — audited in its own right |
+| Manufacturer   | Vishay                                |
+| Function       | rail reverse-polarity Schottky        |
+| Orderable ID   | `C47460`                              |
+| Package        | `SMA (DO-214AC)`                      |
+| Inventory line | `line-ss14-e3-61t`                    |
+| Owner skill    | `component-vishay-ss14-e3-61t`        |
+
+**Placements:** tzdm-ao-1u D1, D2; tzdm-ao-3u D1, D2
+
+**Fit:** Fitted
+
+**Identity state:** VERIFIED
+
+**Source state:** AVAILABLE
+
+**Open coverage domains:** 2 open of 6 published
+
+[SS14-E3/61T record details](/docs/components/records/ss14-e3-61t/) — Stored in the `component-vishay-ss14-e3-61t` evidence bundle. Agent-resource links are disabled for this project.
+
+### APHHS1005QWF/D
+
+| Field          | Recorded value                        |
+| -------------- | ------------------------------------- |
+| Record ID      | `rec-aphhs1005qwf-d`                  |
+| Kind           | standalone — audited in its own right |
+| Manufacturer   | Kingbright                            |
+| Function       | white indicator LED                   |
+| Package        | `0402 (1.0 x 0.5 mm) SMD LED`         |
+| Inventory line | `line-aphhs1005qwf-d`                 |
+| Owner skill    | `component-kingbright-aphhs1005qwf-d` |
+
+**Placements:** tzdm-ao-1u D9, D14, D19; tzdm-ao-3u D9, D14, D19
+
+**Fit:** Fitted
+
+**Identity state:** VERIFIED
+
+**Source state:** AVAILABLE
+
+**Open coverage domains:** 3 open of 6 published
+
+[APHHS1005QWF/D record details](/docs/components/records/aphhs1005qwf-d/) — Stored in the `component-kingbright-aphhs1005qwf-d` evidence bundle. Agent-resource links are disabled for this project.
+
+### APG1005SEC/E-T
+
+| Field          | Recorded value                        |
+| -------------- | ------------------------------------- |
+| Record ID      | `rec-apg1005sec-e-t`                  |
+| Kind           | standalone — audited in its own right |
+| Manufacturer   | Kingbright                            |
+| Function       | red indicator LED                     |
+| Orderable ID   | `C5360599`                            |
+| Package        | `0402 (1.0 x 0.5 mm) SMD LED`         |
+| Inventory line | `line-apg1005sec-e-t`                 |
+| Owner skill    | `component-kingbright-apg1005sec-e-t` |
+
+**Placements:** tzdm-ao-1u D20; tzdm-ao-3u D20
+
+**Fit:** Fitted
+
+**Identity state:** VERIFIED
+
+**Source state:** AVAILABLE
+
+**Open coverage domains:** 3 open of 7 published
+
+[APG1005SEC/E-T record details](/docs/components/records/apg1005sec-e-t/) — Stored in the `component-kingbright-apg1005sec-e-t` evidence bundle. Agent-resource links are disabled for this project.
+
+### WQP518MA
+
+| Field          | Recorded value                                                    |
+| -------------- | ----------------------------------------------------------------- |
+| Record ID      | `rec-wqp518ma`                                                    |
+| Kind           | standalone — audited in its own right                             |
+| Manufacturer   | Qingpu                                                            |
+| Function       | 3.5 mm panel jack                                                 |
+| Package        | `3.5 mm mono panel jack, threaded bushing, 3 PCB terminals (THT)` |
+| Inventory line | `line-wqp518ma`                                                   |
+| Owner skill    | `component-qingpu-wqp518ma`                                       |
+
+**Placements:** tzdm-ao-1u J1, J2, J3; tzdm-ao-3u J1, J2, J3
+
+**Fit:** Fitted
+
+**Identity state:** UNRESOLVED
+
+**Source state:** SOURCE UNAVAILABLE
+
+**Open coverage domains:** 5 open of 5 published
+
+[WQP518MA record details](/docs/components/records/wqp518ma/) — Stored in the `component-qingpu-wqp518ma` evidence bundle. Agent-resource links are disabled for this project.
+
+### PTV09A-4020F-B103
+
+| Field          | Recorded value                                                  |
+| -------------- | --------------------------------------------------------------- |
+| Record ID      | `rec-ptv09a-4020f-b103`                                         |
+| Kind           | standalone — audited in its own right                           |
+| Manufacturer   | Bourns                                                          |
+| Function       | 10k linear panel pot                                            |
+| Orderable ID   | `C5848782`                                                      |
+| Package        | `PTV09A-4 horizontal/rear mount, bushingless, 20 mm flat shaft` |
+| Inventory line | `line-ptv09a-4020f-b103`                                        |
+| Owner skill    | `component-bourns-ptv09a-4020f-b103`                            |
+
+**Placements:** tzdm-ao-1u RV1, RV2; tzdm-ao-3u RV1, RV2
+
+**Fit:** Fitted
+
+**Identity state:** VERIFIED
+
+**Source state:** AVAILABLE
+
+**Open coverage domains:** 2 open of 6 published
+
+[PTV09A-4020F-B103 record details](/docs/components/records/ptv09a-4020f-b103/) — Stored in the `component-bourns-ptv09a-4020f-b103` evidence bundle. Agent-resource links are disabled for this project.
+
+### B3B-PH-K-S(LF)(SN)
+
+| Field          | Recorded value                               |
+| -------------- | -------------------------------------------- |
+| Record ID      | `rec-b3b-ph-k-s`                             |
+| Kind           | standalone — audited in its own right        |
+| Manufacturer   | JST                                          |
+| Function       | Eurorack power header                        |
+| Orderable ID   | `C131339`                                    |
+| Package        | `PH 3-circuit top-entry through-hole header` |
+| Inventory line | `line-b3b-ph-k-s`                            |
+| Owner skill    | `component-jst-ph`                           |
+
+**Placements:** tzdm-ao-1u J4; tzdm-ao-3u J4
+
+**Fit:** Fitted
+
+**Identity state:** VERIFIED
+
+**Source state:** AVAILABLE
+
+**Open coverage domains:** 3 open of 7 published
+
+[B3B-PH-K-S(LF)(SN) record details](/docs/components/records/b3b-ph-k-s/) — Stored in the `component-jst-ph` evidence bundle. Agent-resource links are disabled for this project.
+
+### PHR-3
+
+| Field          | Recorded value                                  |
+| -------------- | ----------------------------------------------- |
+| Record ID      | `rec-phr-3`                                     |
+| Kind           | standalone — audited in its own right           |
+| Manufacturer   | JST                                             |
+| Function       | power harness housing                           |
+| Package        | `PH 3-circuit crimp housing (external harness)` |
+| Inventory line | `line-phr-3`                                    |
+| Owner skill    | `component-jst-ph`                              |
+
+**Placements:** no placement published
+
+**Fit:** Fitted
+
+**Identity state:** VERIFIED
+
+**Source state:** AVAILABLE
+
+**Open coverage domains:** 1 open of 4 published
+
+[PHR-3 record details](/docs/components/records/phr-3/) — Stored in the `component-jst-ph` evidence bundle. Agent-resource links are disabled for this project.
+
+### SPH-002T-P0.5S
+
+| Field          | Recorded value                                   |
+| -------------- | ------------------------------------------------ |
+| Record ID      | `rec-sph-002t-p0-5s`                             |
+| Kind           | standalone — audited in its own right            |
+| Manufacturer   | JST                                              |
+| Function       | power harness crimp contact                      |
+| Package        | `PH crimp contact, AWG 30-24 (external harness)` |
+| Inventory line | `line-sph-002t-p0-5s`                            |
+| Owner skill    | `component-jst-ph`                               |
+
+**Placements:** no placement published
+
+**Fit:** Fitted
+
+**Identity state:** VERIFIED
+
+**Source state:** AVAILABLE
+
+**Open coverage domains:** 1 open of 4 published
+
+[SPH-002T-P0.5S record details](/docs/components/records/sph-002t-p0-5s/) — Stored in the `component-jst-ph` evidence bundle. Agent-resource links are disabled for this project.

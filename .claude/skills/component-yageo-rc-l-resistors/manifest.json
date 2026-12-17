@@ -1,0 +1,289 @@
+{
+  "schema_version": 1,
+  "skill": "component-yageo-rc-l-resistors",
+  "records": [
+    {
+      "record_id": "rec-rc0603fr-07100kl",
+      "line_id": "line-rc0603fr-07100kl",
+      "kind": "standalone",
+      "parent_record_id": null,
+      "mpn": "RC0603FR-07100KL",
+      "manufacturer": "YAGEO",
+      "lcsc": "C14675",
+      "package": "R0603",
+      "source_ids": [
+        "src-rc0603fr-07100kl-ds",
+        "src-rc0603fr-07100kl-jlcpcb"
+      ],
+      "fact_ids": [
+        "fact-rc0603fr-07100kl-manufacturer",
+        "fact-rc0603fr-07100kl-code",
+        "fact-rc0603fr-07100kl-resistance",
+        "fact-rc0603fr-07100kl-tolerance",
+        "fact-rc0603fr-07100kl-tcr",
+        "fact-rc0603fr-07100kl-power",
+        "fact-rc0603fr-07100kl-working-voltage",
+        "fact-rc0603fr-07100kl-dimensions",
+        "fact-rc0603fr-07100kl-rcwv-squared",
+        "fact-rc0603fr-07100kl-lcsc-identity"
+      ],
+      "interaction_ids": [],
+      "open_domains": []
+    },
+    {
+      "record_id": "rec-rc0603fr-0710kl",
+      "line_id": "line-rc0603fr-0710kl",
+      "kind": "standalone",
+      "parent_record_id": null,
+      "mpn": "RC0603FR-0710KL",
+      "manufacturer": "YAGEO",
+      "lcsc": "C98220",
+      "package": "R0603",
+      "source_ids": [
+        "src-rc0603fr-0710kl-ds",
+        "src-rc0603fr-0710kl-jlcpcb"
+      ],
+      "fact_ids": [
+        "fact-rc0603fr-0710kl-manufacturer",
+        "fact-rc0603fr-0710kl-code",
+        "fact-rc0603fr-0710kl-resistance",
+        "fact-rc0603fr-0710kl-tolerance",
+        "fact-rc0603fr-0710kl-tcr",
+        "fact-rc0603fr-0710kl-power",
+        "fact-rc0603fr-0710kl-working-voltage",
+        "fact-rc0603fr-0710kl-dimensions",
+        "fact-rc0603fr-0710kl-rcwv-squared",
+        "fact-rc0603fr-0710kl-lcsc-identity"
+      ],
+      "interaction_ids": [],
+      "open_domains": []
+    },
+    {
+      "record_id": "rec-rc0603fr-071kl",
+      "line_id": "line-rc0603fr-071kl",
+      "kind": "standalone",
+      "parent_record_id": null,
+      "mpn": "RC0603FR-071KL",
+      "manufacturer": "YAGEO",
+      "lcsc": "C22548",
+      "package": "R0603",
+      "source_ids": [
+        "src-rc0603fr-071kl-ds",
+        "src-rc0603fr-071kl-jlcpcb"
+      ],
+      "fact_ids": [
+        "fact-rc0603fr-071kl-manufacturer",
+        "fact-rc0603fr-071kl-code",
+        "fact-rc0603fr-071kl-resistance",
+        "fact-rc0603fr-071kl-tolerance",
+        "fact-rc0603fr-071kl-tcr",
+        "fact-rc0603fr-071kl-power",
+        "fact-rc0603fr-071kl-working-voltage",
+        "fact-rc0603fr-071kl-dimensions",
+        "fact-rc0603fr-071kl-rcwv-squared",
+        "fact-rc0603fr-071kl-lcsc-identity"
+      ],
+      "interaction_ids": [],
+      "open_domains": []
+    },
+    {
+      "record_id": "rec-rc0603fr-0710ml",
+      "line_id": "line-rc0603fr-0710ml",
+      "kind": "standalone",
+      "parent_record_id": null,
+      "mpn": "RC0603FR-0710ML",
+      "manufacturer": "YAGEO",
+      "lcsc": "C114606",
+      "package": "R0603",
+      "source_ids": [
+        "src-rc0603fr-0710ml-ds",
+        "src-rc0603fr-0710ml-jlcpcb"
+      ],
+      "fact_ids": [
+        "fact-rc0603fr-0710ml-manufacturer",
+        "fact-rc0603fr-0710ml-code",
+        "fact-rc0603fr-0710ml-resistance",
+        "fact-rc0603fr-0710ml-tolerance",
+        "fact-rc0603fr-0710ml-tcr",
+        "fact-rc0603fr-0710ml-power",
+        "fact-rc0603fr-0710ml-working-voltage",
+        "fact-rc0603fr-0710ml-dimensions",
+        "fact-rc0603fr-0710ml-rcwv-squared",
+        "fact-rc0603fr-0710ml-lcsc-identity"
+      ],
+      "interaction_ids": [],
+      "open_domains": []
+    },
+    {
+      "record_id": "rec-rc0603fr-071ml",
+      "line_id": "line-rc0603fr-071ml",
+      "kind": "standalone",
+      "parent_record_id": null,
+      "mpn": "RC0603FR-071ML",
+      "manufacturer": "YAGEO",
+      "lcsc": "C105578",
+      "package": "R0603",
+      "source_ids": [
+        "src-rc0603fr-071ml-ds",
+        "src-rc0603fr-071ml-jlcpcb"
+      ],
+      "fact_ids": [
+        "fact-rc0603fr-071ml-manufacturer",
+        "fact-rc0603fr-071ml-code",
+        "fact-rc0603fr-071ml-resistance",
+        "fact-rc0603fr-071ml-tolerance",
+        "fact-rc0603fr-071ml-tcr",
+        "fact-rc0603fr-071ml-power",
+        "fact-rc0603fr-071ml-working-voltage",
+        "fact-rc0603fr-071ml-dimensions",
+        "fact-rc0603fr-071ml-rcwv-squared",
+        "fact-rc0603fr-071ml-lcsc-identity"
+      ],
+      "interaction_ids": [],
+      "open_domains": []
+    },
+    {
+      "record_id": "rec-rc0603fr-07100rl",
+      "line_id": "line-rc0603fr-07100rl",
+      "kind": "standalone",
+      "parent_record_id": null,
+      "mpn": "RC0603FR-07100RL",
+      "manufacturer": "YAGEO",
+      "lcsc": "C105588",
+      "package": "R0603",
+      "source_ids": [
+        "src-rc0603fr-07100rl-ds",
+        "src-rc0603fr-07100rl-jlcpcb"
+      ],
+      "fact_ids": [
+        "fact-rc0603fr-07100rl-manufacturer",
+        "fact-rc0603fr-07100rl-code",
+        "fact-rc0603fr-07100rl-resistance",
+        "fact-rc0603fr-07100rl-tolerance",
+        "fact-rc0603fr-07100rl-tcr",
+        "fact-rc0603fr-07100rl-power",
+        "fact-rc0603fr-07100rl-working-voltage",
+        "fact-rc0603fr-07100rl-dimensions",
+        "fact-rc0603fr-07100rl-rcwv-squared",
+        "fact-rc0603fr-07100rl-lcsc-identity"
+      ],
+      "interaction_ids": [],
+      "open_domains": []
+    },
+    {
+      "record_id": "rec-rc0603fr-074k7l",
+      "line_id": "line-rc0603fr-074k7l",
+      "kind": "standalone",
+      "parent_record_id": null,
+      "mpn": "RC0603FR-074K7L",
+      "manufacturer": "YAGEO",
+      "lcsc": "C99782",
+      "package": "R0603",
+      "source_ids": [
+        "src-rc0603fr-074k7l-ds",
+        "src-rc0603fr-074k7l-jlcpcb"
+      ],
+      "fact_ids": [
+        "fact-rc0603fr-074k7l-manufacturer",
+        "fact-rc0603fr-074k7l-code",
+        "fact-rc0603fr-074k7l-resistance",
+        "fact-rc0603fr-074k7l-tolerance",
+        "fact-rc0603fr-074k7l-tcr",
+        "fact-rc0603fr-074k7l-power",
+        "fact-rc0603fr-074k7l-working-voltage",
+        "fact-rc0603fr-074k7l-dimensions",
+        "fact-rc0603fr-074k7l-rcwv-squared",
+        "fact-rc0603fr-074k7l-lcsc-identity"
+      ],
+      "interaction_ids": [],
+      "open_domains": []
+    },
+    {
+      "record_id": "rec-rc0603fr-0722k1l",
+      "line_id": "line-rc0603fr-0722k1l",
+      "kind": "standalone",
+      "parent_record_id": null,
+      "mpn": "RC0603FR-0722K1L",
+      "manufacturer": "YAGEO",
+      "lcsc": "C137768",
+      "package": "R0603",
+      "source_ids": [
+        "src-rc0603fr-0722k1l-ds",
+        "src-rc0603fr-0722k1l-jlcpcb"
+      ],
+      "fact_ids": [
+        "fact-rc0603fr-0722k1l-manufacturer",
+        "fact-rc0603fr-0722k1l-code",
+        "fact-rc0603fr-0722k1l-resistance",
+        "fact-rc0603fr-0722k1l-tolerance",
+        "fact-rc0603fr-0722k1l-tcr",
+        "fact-rc0603fr-0722k1l-power",
+        "fact-rc0603fr-0722k1l-working-voltage",
+        "fact-rc0603fr-0722k1l-dimensions",
+        "fact-rc0603fr-0722k1l-rcwv-squared",
+        "fact-rc0603fr-0722k1l-lcsc-identity"
+      ],
+      "interaction_ids": [],
+      "open_domains": []
+    },
+    {
+      "record_id": "rec-rc0603fr-071r2l",
+      "line_id": "line-rc0603fr-071r2l",
+      "kind": "standalone",
+      "parent_record_id": null,
+      "mpn": "RC0603FR-071R2L",
+      "manufacturer": "YAGEO",
+      "lcsc": "",
+      "package": "R0603",
+      "source_ids": [
+        "src-rc0603fr-071r2l-ds"
+      ],
+      "fact_ids": [
+        "fact-rc0603fr-071r2l-manufacturer",
+        "fact-rc0603fr-071r2l-code",
+        "fact-rc0603fr-071r2l-resistance",
+        "fact-rc0603fr-071r2l-tolerance",
+        "fact-rc0603fr-071r2l-tcr",
+        "fact-rc0603fr-071r2l-power",
+        "fact-rc0603fr-071r2l-working-voltage",
+        "fact-rc0603fr-071r2l-dimensions",
+        "fact-rc0603fr-071r2l-rcwv-squared"
+      ],
+      "interaction_ids": [],
+      "open_domains": []
+    },
+    {
+      "record_id": "rec-rc1210fr-07499rl",
+      "line_id": "line-rc1210fr-07499rl",
+      "kind": "standalone",
+      "parent_record_id": null,
+      "mpn": "RC1210FR-07499RL",
+      "manufacturer": "YAGEO",
+      "lcsc": "C728384",
+      "package": "R1210",
+      "source_ids": [
+        "src-rc1210fr-07499rl-ds",
+        "src-rc1210fr-07499rl-jlcpcb",
+        "src-rc1210fr-07499rl-a2-limits"
+      ],
+      "fact_ids": [
+        "fact-rc1210fr-07499rl-manufacturer",
+        "fact-rc1210fr-07499rl-code",
+        "fact-rc1210fr-07499rl-resistance",
+        "fact-rc1210fr-07499rl-tolerance",
+        "fact-rc1210fr-07499rl-tcr",
+        "fact-rc1210fr-07499rl-power",
+        "fact-rc1210fr-07499rl-working-voltage",
+        "fact-rc1210fr-07499rl-dimensions",
+        "fact-rc1210fr-07499rl-rcwv-squared",
+        "fact-rc1210fr-07499rl-lcsc-identity",
+        "fact-rc1210fr-07499rl-short-dissipation",
+        "fact-rc1210fr-07499rl-short-utilisation"
+      ],
+      "interaction_ids": [],
+      "open_domains": [
+        "short-fault"
+      ]
+    }
+  ]
+}

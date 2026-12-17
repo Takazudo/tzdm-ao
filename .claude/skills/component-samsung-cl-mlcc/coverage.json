@@ -1,0 +1,191 @@
+{
+  "schema_version": 1,
+  "coverage": [
+    {
+      "coverage_id": "cov-cl31a106kbhnnne-identity",
+      "record_id": "rec-cl31a106kbhnnne",
+      "domain": "identity",
+      "status": "COVERED",
+      "reason": "Manufacturer and exact orderable confirmed on the manufacturer reference sheet; LCSC order identity confirmed on the distributor listing.",
+      "fact_ids": [
+        "fact-cl31a106kbhnnne-manufacturer",
+        "fact-cl31a106kbhnnne-lcsc-identity"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-cl31a106kbhnnne-electrical-limits",
+      "record_id": "rec-cl31a106kbhnnne",
+      "domain": "electrical-limits",
+      "status": "COVERED",
+      "reason": "Capacitance, tolerance, rated voltage and temperature characteristic are primary-source confirmed.",
+      "fact_ids": [
+        "fact-cl31a106kbhnnne-capacitance",
+        "fact-cl31a106kbhnnne-tolerance",
+        "fact-cl31a106kbhnnne-voltage",
+        "fact-cl31a106kbhnnne-tcc"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-cl31a106kbhnnne-package",
+      "record_id": "rec-cl31a106kbhnnne",
+      "domain": "package",
+      "status": "COVERED",
+      "reason": "Body dimensions primary-source confirmed; land pattern is the KiCad stock footprint.",
+      "fact_ids": [
+        "fact-cl31a106kbhnnne-dimensions"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-cl31a106kbhnnne-effective-capacitance-under-installed-bias",
+      "record_id": "rec-cl31a106kbhnnne",
+      "domain": "effective-capacitance-under-installed-bias",
+      "status": "OPEN",
+      "reason": "A2 requires 10 uF effective/25 V per rail bulk (C1, C2) and 10 uF effective at the REF5050 output (C5). Manufacturer typical data gives about 3.55 uF at 11.5 V and 7.28 uF at 5 V, below the requirement even before tolerance and temperature. Typical data is not a guaranteed limit, so this stays NEEDS BENCH, but the selection does not meet A2 as written and needs an A2 decision or a different part.",
+      "fact_ids": [
+        "fact-cl31a106kbhnnne-typ-eff-rail",
+        "fact-cl31a106kbhnnne-typ-eff-rail-max",
+        "fact-cl31a106kbhnnne-typ-eff-ref-out",
+        "fact-cl31a106kbhnnne-min-eff-rail",
+        "fact-cl31a106kbhnnne-min-eff-rail-max",
+        "fact-cl31a106kbhnnne-min-eff-ref-out",
+        "fact-cl31a106kbhnnne-dc-bias-rail",
+        "fact-cl31a106kbhnnne-dc-bias-rail-max",
+        "fact-cl31a106kbhnnne-dc-bias-ref-out"
+      ],
+      "blocking_fact_ids": [
+        "fact-cl31a106kbhnnne-typ-eff-rail",
+        "fact-cl31a106kbhnnne-typ-eff-rail-max",
+        "fact-cl31a106kbhnnne-typ-eff-ref-out",
+        "fact-cl31a106kbhnnne-min-eff-rail",
+        "fact-cl31a106kbhnnne-min-eff-rail-max",
+        "fact-cl31a106kbhnnne-min-eff-ref-out",
+        "fact-cl31a106kbhnnne-dc-bias-rail",
+        "fact-cl31a106kbhnnne-dc-bias-rail-max",
+        "fact-cl31a106kbhnnne-dc-bias-ref-out"
+      ]
+    },
+    {
+      "coverage_id": "cov-cl10a105kb8nnnc-identity",
+      "record_id": "rec-cl10a105kb8nnnc",
+      "domain": "identity",
+      "status": "COVERED",
+      "reason": "Manufacturer and exact orderable confirmed on the manufacturer reference sheet; LCSC order identity confirmed on the distributor listing.",
+      "fact_ids": [
+        "fact-cl10a105kb8nnnc-manufacturer",
+        "fact-cl10a105kb8nnnc-lcsc-identity"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-cl10a105kb8nnnc-electrical-limits",
+      "record_id": "rec-cl10a105kb8nnnc",
+      "domain": "electrical-limits",
+      "status": "COVERED",
+      "reason": "Capacitance, tolerance, rated voltage and temperature characteristic are primary-source confirmed.",
+      "fact_ids": [
+        "fact-cl10a105kb8nnnc-capacitance",
+        "fact-cl10a105kb8nnnc-tolerance",
+        "fact-cl10a105kb8nnnc-voltage",
+        "fact-cl10a105kb8nnnc-tcc"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-cl10a105kb8nnnc-package",
+      "record_id": "rec-cl10a105kb8nnnc",
+      "domain": "package",
+      "status": "COVERED",
+      "reason": "Body dimensions primary-source confirmed; land pattern is the KiCad stock footprint.",
+      "fact_ids": [
+        "fact-cl10a105kb8nnnc-dimensions"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-cl10a105kb8nnnc-effective-capacitance-under-installed-bias",
+      "record_id": "rec-cl10a105kb8nnnc",
+      "domain": "effective-capacitance-under-installed-bias",
+      "status": "OPEN",
+      "reason": "A2 asks for 1 uF locally per quad rail without an effective-capacitance figure. Typical data gives about 0.30 uF at 11.5 V; whether that satisfies the local decoupling intent is an A2 or loop-stability question.",
+      "fact_ids": [
+        "fact-cl10a105kb8nnnc-typ-eff-rail",
+        "fact-cl10a105kb8nnnc-typ-eff-rail-max",
+        "fact-cl10a105kb8nnnc-min-eff-rail",
+        "fact-cl10a105kb8nnnc-min-eff-rail-max",
+        "fact-cl10a105kb8nnnc-dc-bias-rail",
+        "fact-cl10a105kb8nnnc-dc-bias-rail-max"
+      ],
+      "blocking_fact_ids": [
+        "fact-cl10a105kb8nnnc-typ-eff-rail",
+        "fact-cl10a105kb8nnnc-typ-eff-rail-max",
+        "fact-cl10a105kb8nnnc-min-eff-rail",
+        "fact-cl10a105kb8nnnc-min-eff-rail-max",
+        "fact-cl10a105kb8nnnc-dc-bias-rail",
+        "fact-cl10a105kb8nnnc-dc-bias-rail-max"
+      ]
+    },
+    {
+      "coverage_id": "cov-cl31b475kbhnnne-identity",
+      "record_id": "rec-cl31b475kbhnnne",
+      "domain": "identity",
+      "status": "COVERED",
+      "reason": "Manufacturer and exact orderable confirmed on the manufacturer reference sheet; LCSC order identity confirmed on the distributor listing.",
+      "fact_ids": [
+        "fact-cl31b475kbhnnne-manufacturer",
+        "fact-cl31b475kbhnnne-lcsc-identity"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-cl31b475kbhnnne-electrical-limits",
+      "record_id": "rec-cl31b475kbhnnne",
+      "domain": "electrical-limits",
+      "status": "COVERED",
+      "reason": "Capacitance, tolerance, rated voltage and temperature characteristic are primary-source confirmed.",
+      "fact_ids": [
+        "fact-cl31b475kbhnnne-capacitance",
+        "fact-cl31b475kbhnnne-tolerance",
+        "fact-cl31b475kbhnnne-voltage",
+        "fact-cl31b475kbhnnne-tcc"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-cl31b475kbhnnne-package",
+      "record_id": "rec-cl31b475kbhnnne",
+      "domain": "package",
+      "status": "COVERED",
+      "reason": "Body dimensions primary-source confirmed; land pattern is the KiCad stock footprint.",
+      "fact_ids": [
+        "fact-cl31b475kbhnnne-dimensions"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-cl31b475kbhnnne-effective-capacitance-under-installed-bias",
+      "record_id": "rec-cl31b475kbhnnne",
+      "domain": "effective-capacitance-under-installed-bias",
+      "status": "OPEN",
+      "reason": "A2 requires 2.2 uF effective at the REF5050 input. Typical effective capacitance is about 3.78 uF at 11.5 V; the screening lower estimate with -10% tolerance and -15% X7R temperature limit is 2.79 uF at 12.6 V, above 2.2 uF. Built on typical bias data, so it remains NEEDS BENCH.",
+      "fact_ids": [
+        "fact-cl31b475kbhnnne-typ-eff-rail",
+        "fact-cl31b475kbhnnne-typ-eff-rail-max",
+        "fact-cl31b475kbhnnne-min-eff-rail",
+        "fact-cl31b475kbhnnne-min-eff-rail-max",
+        "fact-cl31b475kbhnnne-dc-bias-rail",
+        "fact-cl31b475kbhnnne-dc-bias-rail-max"
+      ],
+      "blocking_fact_ids": [
+        "fact-cl31b475kbhnnne-typ-eff-rail",
+        "fact-cl31b475kbhnnne-typ-eff-rail-max",
+        "fact-cl31b475kbhnnne-min-eff-rail",
+        "fact-cl31b475kbhnnne-min-eff-rail-max",
+        "fact-cl31b475kbhnnne-dc-bias-rail",
+        "fact-cl31b475kbhnnne-dc-bias-rail-max"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "retrieved": "2026-12-17",
+  "cache": ".circuit-cache/models",
+  "vendor": [
+    {
+      "id": "SBOMA34",
+      "part": "OPA4197IPWR (model covers OPAx197)",
+      "url": "https://www.ti.com/lit/zip/SBOMA34",
+      "resolved_url": "https://www.ti.com/lit/mo/sboma34d/sboma34d.zip",
+      "title": "OPAx197 PSpice Model (Rev. D)",
+      "zip_sha256": "9e55fcaa23d54cee025dda3fa9872b11c41c531f82e0802c2b93d51e943666e5",
+      "file": "OPAx197.LIB",
+      "file_sha256": "fc5b020e63346e511bd808bf41c856b0150b000bcf8a41fe00eeececb1f422a5",
+      "subckt": "OPAx197",
+      "model_version": "Final 1.3, 23JUN2022, Green-Williams-Lis architecture, datasheet SBOS737C",
+      "licence": "(C) 2022 Texas Instruments, all rights reserved; provided as-is as a design aid; no redistribution grant. Model text is NOT stored in this repository.",
+      "fidelity": "vendor"
+    },
+    {
+      "id": "SLCJ016",
+      "part": "LM393BIPWR",
+      "url": "https://www.ti.com/lit/zip/SLCJ016",
+      "resolved_url": "https://www.ti.com/lit/mo/slcj016b/slcj016b.zip",
+      "title": "LM393 PSpice Model (Rev. B), listed on the LM393B product page",
+      "zip_sha256": "2b32be0bebb6a3c9bcc93e2a6d9ba1e359c2dcfc34dc43e396798e22bda980d8",
+      "file": "lm393.lib",
+      "file_sha256": "bb640f9b040d51a5ebaec7cb9a8a37bfcf2ae53a6c7e4a28405226b67ca43ff3",
+      "subckt": "LM2903B",
+      "model_version": "Version 1.0, 9/30/2021, datasheet SCLS005AE; the file defines subckt LM2903B. TI's separate LM393B TINA-TI model SLCM004 (Rev. E, zip sha256 07588472e316f9cf0bf49ce8eb30737274d4aa641be2c351d543ba5293cc42e6) embeds the same LM2903B source, and LM393B/LM2903B share datasheet SLCS005. Using the LM2903B subckt for LM393B is TI's own mapping, not an independent equivalence proof.",
+      "licence": "(C) 2019 Texas Instruments, all rights reserved; as-is; no redistribution grant. Not stored.",
+      "fidelity": "vendor (LM2903B subckt supplied for LM393B)"
+    },
+    {
+      "id": "SLIM175",
+      "part": "REF5050AIDGKR",
+      "url": "https://www.ti.com/lit/zip/SLIM175",
+      "resolved_url": "https://www.ti.com/lit/mo/slim175a/slim175a.zip",
+      "title": "REF5050 PSpice Model (Rev. A)",
+      "zip_sha256": "e4b5d2755f31e8e58e02dc873a62b4f8175c9f4d6255abbde88c29419d7c7746",
+      "file": "REF5050_PSPICE_AIO/REF5050.LIB",
+      "file_sha256": "ed2d2602cfee90ae26eb7bf3644a4bcb6ce71f3eba71a7d014c53b87cc20f3ab",
+      "subckt": "REF5050",
+      "model_version": "Version 1.0, 13MAY2011, datasheet SBOS410E; A-grade line group active as shipped",
+      "licence": "(C) 2011 Texas Instruments, all rights reserved; as-is; no redistribution grant. Not stored.",
+      "fidelity": "vendor"
+    }
+  ],
+  "unavailable": [
+    {
+      "part": "TMUX7412FRRPR",
+      "attempt": "https://www.ti.com/lit/zip/SCDM271 (TMUX7412F IBIS Model; zip sha256 2f324f294fd10f7d4604bdfa19777c3a4f92f9f6fb26f2d6a8a9461b89e501a8) is the only simulation model listed on ti.com/product/TMUX7412F on 2026-12-17",
+      "reason": "IBIS describes digital I/O buffers only; it has no analog switch path, fault detector or leakage.",
+      "substitute": "models/tmux7412f-behavioral.lib (project-written behavioural model from SCDS404B parameters)",
+      "fidelity": "behavioural substitute"
+    },
+    {
+      "part": "BAV199-7-F",
+      "attempt": "https://www.diodes.com/part/view/BAV199 (product page that lists the Diodes Inc. SPICE model) answered HTTP 403 on 2026-12-17; not circumvented.",
+      "reason": "No vendor SPICE model retrieved; the study scope asks for a data-sheet fit.",
+      "substitute": "models/fitted-diodes.lib D_BAV199_MAXVF (maximum-VF table) inside subckt BAV199_LEAK with a reverse-leakage element scaled to the IR maxima (5 nA at 75 V 25 C, 80 nA at 75 V 150 C) and shaped by the typical Fig. 3 curve, from https://www.diodes.com/assets/Datasheets/ds30232.pdf DS30232 Rev. 12-2 (sha256 9f9bf1807d06ef4c3fa850872613796971618ea841d48f8298f64ecf36848654, retrieved 2026-12-17).",
+      "fidelity": "datasheet-fitted substitute"
+    },
+    {
+      "part": "BAS16GW-QX (and historical BAT54S,215, no longer fitted)",
+      "attempt": "https://www.nexperia.com/product/BAT54S, https://assets.nexperia.com/documents/spice-model/BAT54S.prm and BAS16GW.prm",
+      "reason": "HTTP 403 Access Denied (CDN bot policy) on 2026-12-17; not circumvented.",
+      "substitute": "models/fitted-diodes.lib D_BAT54_MAXVF / D_BAS16GW_MAXVF fitted to the Nexperia maximum-VF tables, with leakage elements from the data-sheet IR values. Data sheets read from the pinned zudo-osc-hole-field d999b92 copies circuit/sources/ic-library/BAT54S.pdf (sha256 0baaac4f52b05b5d41932c445eb8dddc636e464b1f717d11ee41b27ba1202fe7) and BAS16GW-Q.pdf (sha256 36b9d598de374dbdcc666f0516477d958e02471b323842704249e0e447e2be6b).",
+      "fidelity": "datasheet-fitted substitute"
+    },
+    {
+      "part": "SS14-E3/61T",
+      "attempt": "https://www.vishay.com/en/product/88746/",
+      "reason": "Product page lists the data sheet only; no SPICE model offered on 2026-12-17.",
+      "substitute": "models/fitted-diodes.lib D_SS14_TYP fitted to approximate readings of Fig. 3 (typical) of https://www.vishay.com/docs/88746/ss12.pdf Rev 23-Apr-2020 (sha256 b32a2d93d2d2cf9f48d6cf678ab03713956b7501029c0424c6a554425df562da)",
+      "fidelity": "datasheet-fitted substitute"
+    },
+    {
+      "part": "APHHS1005QWF/D and APG1005SEC/E-T",
+      "attempt": "Kingbright publishes no SPICE model",
+      "reason": "LED requested as a fitted diode model.",
+      "substitute": "models/fitted-diodes.lib, fitted to the vector IF-VF curves of https://www.kingbrightusa.com/images/catalog/SPEC/APHHS1005QWF-D.pdf (Rev V.10B, sha256 025c18fdb1abd9cb727a24a04f44af8f609b492e7a55c62679ee665bbd09765c) and APG1005SEC-E-T.pdf (sha256 19570994f99319c3b602ab3d854b1cb9e6c15a34aa69879e84d9a10594b8c03e); same hashes as the zudo-osc-hole-field owner bundles. Curve below 0.5 mA is extrapolated.",
+      "fidelity": "datasheet-fitted substitute"
+    }
+  ]
+}

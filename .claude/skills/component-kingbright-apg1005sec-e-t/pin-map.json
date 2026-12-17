@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "pin_maps": [
+    {
+      "pin_map_id": "pinmap-apg1005sec-e-t",
+      "record_id": "rec-apg1005sec-e-t",
+      "symbol": "APG1005SEC-E-T",
+      "footprint": "LED0402-Kingbright-Red",
+      "pins": [
+        {
+          "symbol_pin": "1",
+          "name": "K",
+          "footprint_pad": "1",
+          "function": "cathode",
+          "net": "CLIP_N"
+        },
+        {
+          "symbol_pin": "2",
+          "name": "A",
+          "footprint_pad": "2",
+          "function": "anode",
+          "net": "CLIP_A"
+        }
+      ],
+      "reviewed_by": "not independently reviewed; prepared by evidence worker E2 from datasheet and kicad-cli netlist export"
+    }
+  ]
+}

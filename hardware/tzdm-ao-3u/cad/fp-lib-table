@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "tzdm-ao") (type "KiCad") (uri "${KIPRJMOD}/../../shared/lib/tzdm-ao.pretty") (options "") (descr "AO shared footprints"))
+)
