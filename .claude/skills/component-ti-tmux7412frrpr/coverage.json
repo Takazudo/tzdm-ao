@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "coverage": [
+    {
+      "coverage_id": "cov-tmux7412frrpr-exact-orderable-identity",
+      "record_id": "rec-tmux7412frrpr",
+      "domain": "exact orderable identity",
+      "status": "COVERED",
+      "reason": "Addendum row and LCSC page agree.",
+      "fact_ids": [
+        "fact-tmux7412frrpr-manufacturer",
+        "fact-tmux7412frrpr-orderable-identity",
+        "fact-tmux7412frrpr-lcsc-identity"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-tmux7412frrpr-pinout",
+      "record_id": "rec-tmux7412frrpr",
+      "domain": "pinout",
+      "status": "COVERED",
+      "reason": "WQFN table matches symbol units and pads 1-17.",
+      "fact_ids": [
+        "fact-tmux7412frrpr-pinout",
+        "fact-tmux7412frrpr-thermal-pad"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-tmux7412frrpr-electrical-limits",
+      "record_id": "rec-tmux7412frrpr",
+      "domain": "electrical limits",
+      "status": "COVERED",
+      "reason": "Retained rows; +/-12 V RON is not a guaranteed table.",
+      "fact_ids": [
+        "fact-tmux7412frrpr-supply-absolute",
+        "fact-tmux7412frrpr-recommended",
+        "fact-tmux7412frrpr-logic-ff",
+        "fact-tmux7412frrpr-ron-leakage-15v",
+        "fact-tmux7412frrpr-supply-current",
+        "fact-tmux7412frrpr-fault-mode",
+        "fact-tmux7412frrpr-ff-vol-num"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-tmux7412frrpr-package-and-land",
+      "record_id": "rec-tmux7412frrpr",
+      "domain": "package and land",
+      "status": "COVERED",
+      "reason": "Project land equals the TI example land and stencil.",
+      "fact_ids": [
+        "fact-tmux7412frrpr-package-land"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-tmux7412frrpr-procurement",
+      "record_id": "rec-tmux7412frrpr",
+      "domain": "procurement",
+      "status": "OPEN",
+      "reason": "No allocation (UNSOURCED).",
+      "fact_ids": [
+        "fact-tmux7412frrpr-procurement-allocation"
+      ],
+      "blocking_fact_ids": [
+        "fact-tmux7412frrpr-procurement-allocation"
+      ]
+    },
+    {
+      "coverage_id": "cov-tmux7412frrpr-mechanical-fit",
+      "record_id": "rec-tmux7412frrpr",
+      "domain": "mechanical fit",
+      "status": "OPEN",
+      "reason": "No board; exposed-pad voiding unchecked.",
+      "fact_ids": [
+        "fact-tmux7412frrpr-mechanical-fit"
+      ],
+      "blocking_fact_ids": [
+        "fact-tmux7412frrpr-mechanical-fit"
+      ]
+    },
+    {
+      "coverage_id": "cov-tmux7412frrpr-project-operating-point",
+      "record_id": "rec-tmux7412frrpr",
+      "domain": "project operating point",
+      "status": "OPEN",
+      "reason": "FF current and SEL level are nominal calculations; FF overvoltage under a REF5 fault and partial power need bench.",
+      "fact_ids": [
+        "fact-tmux7412frrpr-ff-pullup-v",
+        "fact-tmux7412frrpr-ff-pullup-r",
+        "fact-tmux7412frrpr-ff-sink-current",
+        "fact-tmux7412frrpr-sel-level",
+        "fact-tmux7412frrpr-ff-overvoltage-risk"
+      ],
+      "blocking_fact_ids": [
+        "fact-tmux7412frrpr-ff-sink-current",
+        "fact-tmux7412frrpr-sel-level",
+        "fact-tmux7412frrpr-ff-overvoltage-risk"
+      ]
+    }
+  ]
+}

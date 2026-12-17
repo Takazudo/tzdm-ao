@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "interactions": [
+    {
+      "interaction_id": "int-bat54s-215-clamp",
+      "record_ids": [
+        "rec-bat54s-215"
+      ],
+      "fact_ids": [
+        "fact-bat54s-215-ir-cd",
+        "fact-bat54s-215-vr-margin"
+      ],
+      "conditions": "COM pin 3 on IN_CLAMP / CV_CLAMP behind 10 kOhm; up to 2 uA (25 C) reverse leakage imbalance could shift the clamp node by up to about 20 mV before the buffer.",
+      "verdict": "NEEDS BENCH"
+    }
+  ]
+}

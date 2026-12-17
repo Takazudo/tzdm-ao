@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "source_id": "src-bas16gw-qx-ds",
+      "record_id": "rec-bas16gw-qx",
+      "document_title": "BAS16GW-Q High-speed switching diode",
+      "document_number": "BAS16GW-Q v.1",
+      "revision": "1",
+      "document_date": "17 January 2025",
+      "authoritative_url": "https://assets.nexperia.com/documents/data-sheet/BAS16GW-Q.pdf",
+      "alternate_authoritative_url": "",
+      "retrieval_date": "2026-12-17",
+      "authority_class": "MANUFACTURER_PRIMARY",
+      "sha256": "36b9d598de374dbdcc666f0516477d958e02471b323842704249e0e447e2be6b",
+      "availability": "AVAILABLE",
+      "physical_pdf_page_index": 0,
+      "printed_page_label": "1/10",
+      "locator": "Section 1 General description and Section 5 Table 2 Pinning information",
+      "evidence_extract": "Nexperia returned HTTP 403 on 2026-12-17; bytes from zudo-osc-hole-field d999b92 circuit/sources/ic-library/BAS16GW-Q.pdf, re-hashed (equal to the OSC record). \"encapsulated in an SOD123 small SMD plastic package\"; pin 1 K, pin 2 A."
+    },
+    {
+      "source_id": "src-bas16gw-qx-opn",
+      "record_id": "rec-bas16gw-qx",
+      "document_title": "Nexperia chemical content page BAS16GW-Q",
+      "document_number": "BAS16GW-QX OPN row",
+      "revision": "not stated in source",
+      "document_date": "not stated in source",
+      "authoritative_url": "https://www.nexperia.com/chemical-content/BAS16GW-Q.html?identifier=BAS16GW-Q",
+      "alternate_authoritative_url": "",
+      "retrieval_date": "2026-12-17",
+      "authority_class": "MANUFACTURER_PRIMARY",
+      "sha256": "8cd1f913a81488831185205df86676af7b46f8bc6ea90cb015b3be1660eda073",
+      "availability": "AVAILABLE",
+      "physical_pdf_page_index": 0,
+      "printed_page_label": "web page",
+      "locator": "Section Chemical Content table row 12NC 934669623115 / OPN BAS16GW-QX",
+      "evidence_extract": "OSC-retained HTML re-hashed here (Nexperia blocks direct fetch). Row: 12NC 934669623115, OPN BAS16GW-QX, type BAS16GW-Q, package SOD123 (SOD2), state RFS, MSL 1."
+    },
+    {
+      "source_id": "src-bas16gw-qx-project",
+      "record_id": "rec-bas16gw-qx",
+      "document_title": "AO generator specification (single maintained circuit source)",
+      "document_number": "hardware/shared/gen/spec.py",
+      "revision": "base cbb135ed30724d5efb6c7f69fd90828d214e0886",
+      "document_date": "2026-12-17",
+      "authoritative_url": "https://github.com/Takazudo/tzdm-ao/blob/cbb135ed30724d5efb6c7f69fd90828d214e0886/hardware/shared/gen/spec.py",
+      "alternate_authoritative_url": "",
+      "retrieval_date": "2026-12-17",
+      "authority_class": "PROJECT_GENERATOR",
+      "sha256": "150f2301f99cd3daa26e05654bdf5f07e4fdd2f088ee38dccc7d1287f68cdaa9",
+      "availability": "AVAILABLE",
+      "physical_pdf_page_index": 0,
+      "printed_page_label": "not paginated",
+      "locator": "Section build(): rows that place this identity; nets cross-checked against kicad-cli 10.0.9 kicadxml exports of tzdm-ao-1u and tzdm-ao-3u",
+      "evidence_extract": "The generator places this exact MPN/manufacturer string; both native netlist exports list identical references, footprints and pin nets for the two variants."
+    }
+  ]
+}

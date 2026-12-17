@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "coverage": [
+    {
+      "coverage_id": "cov-ref5050aidgkr-exact-orderable-identity",
+      "record_id": "rec-ref5050aidgkr",
+      "domain": "exact orderable identity",
+      "status": "COVERED",
+      "reason": "Addendum row, standard-grade designation and LCSC page agree.",
+      "fact_ids": [
+        "fact-ref5050aidgkr-manufacturer",
+        "fact-ref5050aidgkr-orderable-identity",
+        "fact-ref5050aidgkr-lcsc-identity"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-ref5050aidgkr-pinout",
+      "record_id": "rec-ref5050aidgkr",
+      "domain": "pinout",
+      "status": "COVERED",
+      "reason": "Figure 5-1 shows the same pin map for SOIC and VSSOP, so the SOIC-derived symbol is valid for DGK.",
+      "fact_ids": [
+        "fact-ref5050aidgkr-pinout"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-ref5050aidgkr-electrical-limits",
+      "record_id": "rec-ref5050aidgkr",
+      "domain": "electrical limits",
+      "status": "COVERED",
+      "reason": "Retained AI rows.",
+      "fact_ids": [
+        "fact-ref5050aidgkr-vin-absolute",
+        "fact-ref5050aidgkr-vin-recommended",
+        "fact-ref5050aidgkr-accuracy-drift",
+        "fact-ref5050aidgkr-regulation",
+        "fact-ref5050aidgkr-quiescent",
+        "fact-ref5050aidgkr-output-cap",
+        "fact-ref5050aidgkr-thermal-dgk"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-ref5050aidgkr-package-and-land",
+      "record_id": "rec-ref5050aidgkr",
+      "domain": "package and land",
+      "status": "COVERED",
+      "reason": "DGK outline retained; stock MSOP-8 IPC land, same pitch and numbering.",
+      "fact_ids": [
+        "fact-ref5050aidgkr-package-land"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-ref5050aidgkr-procurement",
+      "record_id": "rec-ref5050aidgkr",
+      "domain": "procurement",
+      "status": "OPEN",
+      "reason": "No allocation (UNSOURCED).",
+      "fact_ids": [
+        "fact-ref5050aidgkr-procurement-allocation"
+      ],
+      "blocking_fact_ids": [
+        "fact-ref5050aidgkr-procurement-allocation"
+      ]
+    },
+    {
+      "coverage_id": "cov-ref5050aidgkr-mechanical-fit",
+      "record_id": "rec-ref5050aidgkr",
+      "domain": "mechanical fit",
+      "status": "OPEN",
+      "reason": "No board exists.",
+      "fact_ids": [
+        "fact-ref5050aidgkr-mechanical-fit"
+      ],
+      "blocking_fact_ids": [
+        "fact-ref5050aidgkr-mechanical-fit"
+      ]
+    },
+    {
+      "coverage_id": "cov-ref5050aidgkr-project-operating-point",
+      "record_id": "rec-ref5050aidgkr",
+      "domain": "project operating point",
+      "status": "OPEN",
+      "reason": "Output stability depends on capacitor ESR and bias capacitance outside this record.",
+      "fact_ids": [
+        "fact-ref5050aidgkr-project-network",
+        "fact-ref5050aidgkr-output-esr-closure"
+      ],
+      "blocking_fact_ids": [
+        "fact-ref5050aidgkr-output-esr-closure"
+      ]
+    }
+  ]
+}

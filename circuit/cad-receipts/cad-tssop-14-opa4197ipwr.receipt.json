@@ -1,0 +1,93 @@
+{
+  "receipt_version": 1,
+  "identity": {
+    "asset_id": "cad-tssop-14-opa4197ipwr",
+    "record_id": "rec-opa4197ipwr",
+    "manufacturer": "Texas Instruments",
+    "mpn": "OPA4197IPWR",
+    "package": "TSSOP-14 PW",
+    "variant_notes": "Body 4.4 x 5.0, 1.2 max; leads not modelled"
+  },
+  "acquisition": {
+    "provider": "OSC library copy (KiCad IPC land + OSC box WRL)",
+    "library_release_tag": "zudo-osc-hole-field d999b9294e7f78d4cff384ba3511597bba7894d7",
+    "source_url": "footprints/kicad/zudo-osc-hole-field.pretty/TSSOP-14_4.4x5mm_P0.65mm.kicad_mod",
+    "acquired_on": "2026-12-17",
+    "original_filenames": [
+      "TSSOP-14_4.4x5mm_P0.65mm.kicad_mod",
+      "IC_TSSOP-14_4.4x5.0.wrl"
+    ],
+    "sha256": {
+      "hardware/shared/lib/tzdm-ao.pretty/TSSOP-14_4.4x5mm_P0.65mm.kicad_mod": "28bddaf7c222cdb555c65a39eb7fdb3f718be362db7ebea379dbd844aa71dc61",
+      "hardware/shared/lib/tzdm-ao.3dshapes/IC_TSSOP-14_4.4x5.0.wrl": "099f76e52198655010867ac38b604f41bcb2cff53ea5bd7e440b8b93b2b92d32"
+    }
+  },
+  "representation": {
+    "files": [
+      "hardware/shared/lib/tzdm-ao.pretty/TSSOP-14_4.4x5mm_P0.65mm.kicad_mod",
+      "hardware/shared/lib/tzdm-ao.3dshapes/IC_TSSOP-14_4.4x5.0.wrl"
+    ],
+    "formats": [
+      "kicad_mod",
+      "wrl"
+    ],
+    "units": "mm (footprint); WRL in KiCad 0.1 inch VRML units",
+    "original_paths": [
+      "TSSOP-14_4.4x5mm_P0.65mm.kicad_mod",
+      "IC_TSSOP-14_4.4x5.0.wrl"
+    ]
+  },
+  "fidelity": {
+    "class": "family",
+    "reason": "IPC TSSOP-14 land (pads 1.475 x 0.4 at +/-2.8625, pitch 0.65) matches PW0014A pitch and numbering; WRL is an 8-vertex box 4.5 x 5.1 x 1.2 mm (body envelope only, no leads).",
+    "evidence": [
+      "SBOS737C PW0014A outline/land, PDF index 52-53",
+      "WRL bbox parsed: x +/-2.25, y +/-2.55, z 0..1.2 mm"
+    ]
+  },
+  "derivation": {
+    "derived": false,
+    "input_sha256": {},
+    "tool": "hardware/shared/gen/library.py (byte copy with renamed footprint and model path)",
+    "tool_version": "base cbb135ed30724d5efb6c7f69fd90828d214e0886",
+    "parameters": {},
+    "output_sha256": {}
+  },
+  "cad_use": {
+    "symbol": null,
+    "footprint": "tzdm-ao:TSSOP-14_4.4x5mm_P0.65mm",
+    "model_path": "${KIPRJMOD}/../../shared/lib/tzdm-ao.3dshapes/IC_TSSOP-14_4.4x5.0.wrl",
+    "transform": {
+      "offset": [
+        "0",
+        "0",
+        "0"
+      ],
+      "rotation": [
+        "0",
+        "0",
+        "0"
+      ],
+      "scale": [
+        "1",
+        "1",
+        "1"
+      ]
+    },
+    "seating_plane": "z = 0 at board top; box base on board"
+  },
+  "checks": {
+    "performed": [
+      "pad numbering and pitch vs datasheet",
+      " WRL bbox vs body max"
+    ],
+    "remaining_physical_checks": [
+      "solder joint and placement on an assembled board"
+    ]
+  },
+  "publication": {
+    "preview_selected": false,
+    "download_published": false,
+    "permitted_scope": "project-internal; previews not selected (cad.enabled false)"
+  }
+}

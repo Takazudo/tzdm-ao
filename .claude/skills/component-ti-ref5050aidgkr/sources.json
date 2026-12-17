@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "source_id": "src-ref5050aidgkr-ds",
+      "record_id": "rec-ref5050aidgkr",
+      "document_title": "REF50xx Low-Noise, Very Low Drift, Wide VIN Precision Voltage Reference",
+      "document_number": "SBOS410O",
+      "revision": "O",
+      "document_date": "October 2025",
+      "authoritative_url": "https://www.ti.com/lit/ds/symlink/ref50.pdf",
+      "alternate_authoritative_url": "",
+      "retrieval_date": "2026-12-17",
+      "authority_class": "MANUFACTURER_PRIMARY",
+      "sha256": "33b13191ad54693f9a4f52e226b354757ad092d2cec6b2c31dba2fecb710d0c6",
+      "availability": "AVAILABLE",
+      "physical_pdf_page_index": 3,
+      "printed_page_label": "4",
+      "locator": "Section 5 Pin Configuration and Functions, Figure 5-1 REF50xxAI 8-Pin SOIC, VSSOP and Table 5-1",
+      "evidence_extract": "Revision O (October 2025), newer than the revision-O-era hash retained by zudo-osc-hole-field (different bytes), inspected here. Figure 5-1 covers both SOIC and VSSOP for REF50xxAI: DNC 1, VIN 2, TEMP 3, GND 4, TRIM/NR 5, VOUT 6, NC 7, DNC 8."
+    },
+    {
+      "source_id": "src-ref5050aidgkr-project",
+      "record_id": "rec-ref5050aidgkr",
+      "document_title": "AO generator specification (single maintained circuit source)",
+      "document_number": "hardware/shared/gen/spec.py",
+      "revision": "base cbb135ed30724d5efb6c7f69fd90828d214e0886",
+      "document_date": "2026-12-17",
+      "authoritative_url": "https://github.com/Takazudo/tzdm-ao/blob/cbb135ed30724d5efb6c7f69fd90828d214e0886/hardware/shared/gen/spec.py",
+      "alternate_authoritative_url": "",
+      "retrieval_date": "2026-12-17",
+      "authority_class": "PROJECT_GENERATOR",
+      "sha256": "150f2301f99cd3daa26e05654bdf5f07e4fdd2f088ee38dccc7d1287f68cdaa9",
+      "availability": "AVAILABLE",
+      "physical_pdf_page_index": 0,
+      "printed_page_label": "not paginated",
+      "locator": "Section build(): rows that place this identity; nets cross-checked against kicad-cli 10.0.9 kicadxml exports of tzdm-ao-1u and tzdm-ao-3u",
+      "evidence_extract": "The generator places this exact MPN/manufacturer string; both native netlist exports list identical references, footprints and pin nets for the two variants."
+    },
+    {
+      "source_id": "src-ref5050aidgkr-lcsc",
+      "record_id": "rec-ref5050aidgkr",
+      "document_title": "LCSC product page C194571",
+      "document_number": "C194571",
+      "revision": "not stated in source",
+      "document_date": "2026-12-17",
+      "authoritative_url": "https://www.lcsc.com/product-detail/C194571.html",
+      "alternate_authoritative_url": "",
+      "retrieval_date": "2026-12-17",
+      "authority_class": "DISTRIBUTOR_IDENTITY",
+      "sha256": "249ff1fcc9948fa6902a8aeae4ba92d2b700d4c5f1d211d2ba1b7302fed77fb4",
+      "availability": "AVAILABLE",
+      "physical_pdf_page_index": 0,
+      "printed_page_label": "web page",
+      "locator": "Identity section: page title row and __NEXT_DATA__ fields productModel/brandNameEn/encapStandard/stockNumber for C194571",
+      "evidence_extract": "Title row names REF5050AIDGKR with brand TI, package VSSOP-8-0.65mm; stockNumber 265 on 2026-12-17. Distributor identity only; no electrical authority.",
+      "refresh_policy": "VOLATILE-HTML",
+      "identity_extract_sha256": "618beb68b1e759eea9115eeda502f2aa88158a32b28f628daa8892e587865b34",
+      "refresh_note": "Stock and price on this server-rendered page are not deterministic across time; the hash identifies only the inspected bytes.",
+      "retained_path": ".circuit-cache/sources/lcsc/C194571.html"
+    }
+  ]
+}

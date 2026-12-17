@@ -2,9 +2,11 @@
   "schema_version": 1,
   "generator_specs": [],
   "assertions": {
-    "orderable_lines": 18,
-    "fitted_lines": 18,
-    "dnp_or_hand_fit_lines": 0
+    "orderable_lines": 32,
+    "fitted_lines": 32,
+    "dnp_or_hand_fit_lines": 0,
+    "fitted_placements": 174,
+    "dnp_placements": 0
   },
   "exclusions": [],
   "lines": [
@@ -947,6 +949,478 @@
           "board": "tzdm-ao-3u",
           "refdes": "RN3",
           "dnp": false
+        }
+      ]
+    },
+    {
+      "line_id": "line-opa4197ipwr",
+      "mpn": "OPA4197IPWR",
+      "manufacturer": "Texas Instruments",
+      "lcsc": "C2057327",
+      "package": "TSSOP-14 (PW)",
+      "dnp": false,
+      "owner_skill": "component-ti-opa4197ipwr",
+      "identity_state": "VERIFIED",
+      "source_state": "AVAILABLE",
+      "function": "precision quad op amp",
+      "placements": [
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "U1"
+        },
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "U2"
+        },
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "U3"
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "U1"
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "U2"
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "U3"
+        }
+      ]
+    },
+    {
+      "line_id": "line-lm393bipwr",
+      "mpn": "LM393BIPWR",
+      "manufacturer": "Texas Instruments",
+      "lcsc": "C2869777",
+      "package": "TSSOP-8 (PW)",
+      "dnp": false,
+      "owner_skill": "component-ti-lm393bipwr",
+      "identity_state": "VERIFIED",
+      "source_state": "AVAILABLE",
+      "function": "CLIP window comparator",
+      "placements": [
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "U4"
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "U4"
+        }
+      ]
+    },
+    {
+      "line_id": "line-ref5050aidgkr",
+      "mpn": "REF5050AIDGKR",
+      "manufacturer": "Texas Instruments",
+      "lcsc": "C194571",
+      "package": "VSSOP-8 (DGK)",
+      "dnp": false,
+      "owner_skill": "component-ti-ref5050aidgkr",
+      "identity_state": "VERIFIED",
+      "source_state": "AVAILABLE",
+      "function": "5 V precision reference",
+      "placements": [
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "U6"
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "U6"
+        }
+      ]
+    },
+    {
+      "line_id": "line-tmux7412frrpr",
+      "mpn": "TMUX7412FRRPR",
+      "manufacturer": "Texas Instruments",
+      "lcsc": "C2982617",
+      "package": "WQFN-16 (RRP) with exposed pad",
+      "dnp": false,
+      "owner_skill": "component-ti-tmux7412frrpr",
+      "identity_state": "VERIFIED",
+      "source_state": "AVAILABLE",
+      "function": "jack fault protection switch",
+      "placements": [
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "U5"
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "U5"
+        }
+      ]
+    },
+    {
+      "line_id": "line-bat54s-215",
+      "mpn": "BAT54S,215",
+      "manufacturer": "Nexperia",
+      "lcsc": "C47546",
+      "package": "SOT23",
+      "dnp": false,
+      "owner_skill": "component-nexperia-bat54s-215",
+      "identity_state": "VERIFIED",
+      "source_state": "AVAILABLE",
+      "function": "series Schottky rail clamp",
+      "placements": [
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "D3"
+        },
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "D4"
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "D3"
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "D4"
+        }
+      ]
+    },
+    {
+      "line_id": "line-bas16gw-qx",
+      "mpn": "BAS16GW-QX",
+      "manufacturer": "Nexperia",
+      "lcsc": "",
+      "package": "SOD123",
+      "dnp": false,
+      "owner_skill": "component-nexperia-bas16gw-qx",
+      "identity_state": "VERIFIED",
+      "source_state": "AVAILABLE",
+      "function": "light bridge switching diode",
+      "placements": [
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "D5"
+        },
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "D6"
+        },
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "D7"
+        },
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "D8"
+        },
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "D10"
+        },
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "D11"
+        },
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "D12"
+        },
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "D13"
+        },
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "D15"
+        },
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "D16"
+        },
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "D17"
+        },
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "D18"
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "D5"
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "D6"
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "D7"
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "D8"
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "D10"
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "D11"
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "D12"
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "D13"
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "D15"
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "D16"
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "D17"
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "D18"
+        }
+      ]
+    },
+    {
+      "line_id": "line-ss14-e3-61t",
+      "mpn": "SS14-E3/61T",
+      "manufacturer": "Vishay",
+      "lcsc": "C47460",
+      "package": "SMA (DO-214AC)",
+      "dnp": false,
+      "owner_skill": "component-vishay-ss14-e3-61t",
+      "identity_state": "VERIFIED",
+      "source_state": "AVAILABLE",
+      "function": "rail reverse-polarity Schottky",
+      "placements": [
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "D1"
+        },
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "D2"
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "D1"
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "D2"
+        }
+      ]
+    },
+    {
+      "line_id": "line-aphhs1005qwf-d",
+      "mpn": "APHHS1005QWF/D",
+      "manufacturer": "Kingbright",
+      "lcsc": "",
+      "package": "0402 (1.0 x 0.5 mm) SMD LED",
+      "dnp": false,
+      "owner_skill": "component-kingbright-aphhs1005qwf-d",
+      "identity_state": "VERIFIED",
+      "source_state": "AVAILABLE",
+      "function": "white indicator LED",
+      "placements": [
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "D9"
+        },
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "D14"
+        },
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "D19"
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "D9"
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "D14"
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "D19"
+        }
+      ]
+    },
+    {
+      "line_id": "line-apg1005sec-e-t",
+      "mpn": "APG1005SEC/E-T",
+      "manufacturer": "Kingbright",
+      "lcsc": "C5360599",
+      "package": "0402 (1.0 x 0.5 mm) SMD LED",
+      "dnp": false,
+      "owner_skill": "component-kingbright-apg1005sec-e-t",
+      "identity_state": "VERIFIED",
+      "source_state": "AVAILABLE",
+      "function": "red indicator LED",
+      "placements": [
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "D20"
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "D20"
+        }
+      ]
+    },
+    {
+      "line_id": "line-wqp518ma",
+      "mpn": "WQP518MA",
+      "manufacturer": "Qingpu",
+      "lcsc": "",
+      "package": "3.5 mm mono panel jack, threaded bushing, 3 PCB terminals (THT)",
+      "dnp": false,
+      "owner_skill": "component-qingpu-wqp518ma",
+      "identity_state": "UNRESOLVED",
+      "source_state": "SOURCE UNAVAILABLE",
+      "function": "3.5 mm panel jack",
+      "placements": [
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "J1"
+        },
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "J2"
+        },
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "J3"
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "J1"
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "J2"
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "J3"
+        }
+      ]
+    },
+    {
+      "line_id": "line-ptv09a-4020f-b103",
+      "mpn": "PTV09A-4020F-B103",
+      "manufacturer": "Bourns",
+      "lcsc": "C5848782",
+      "package": "PTV09A-4 horizontal/rear mount, bushingless, 20 mm flat shaft",
+      "dnp": false,
+      "owner_skill": "component-bourns-ptv09a-4020f-b103",
+      "identity_state": "VERIFIED",
+      "source_state": "AVAILABLE",
+      "function": "10k linear panel pot",
+      "placements": [
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "RV1"
+        },
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "RV2"
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "RV1"
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "RV2"
+        }
+      ]
+    },
+    {
+      "line_id": "line-b3b-ph-k-s",
+      "mpn": "B3B-PH-K-S(LF)(SN)",
+      "manufacturer": "JST",
+      "lcsc": "C131339",
+      "package": "PH 3-circuit top-entry through-hole header",
+      "dnp": false,
+      "owner_skill": "component-jst-ph",
+      "identity_state": "VERIFIED",
+      "source_state": "AVAILABLE",
+      "function": "Eurorack power header",
+      "placements": [
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "J4"
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "J4"
+        }
+      ]
+    },
+    {
+      "line_id": "line-phr-3",
+      "mpn": "PHR-3",
+      "manufacturer": "JST",
+      "lcsc": "",
+      "package": "PH 3-circuit crimp housing (external harness)",
+      "dnp": false,
+      "owner_skill": "component-jst-ph",
+      "identity_state": "VERIFIED",
+      "source_state": "AVAILABLE",
+      "function": "power harness housing",
+      "placements": [],
+      "mounting": "external",
+      "supplier": "LCSC",
+      "order_code": "C265393",
+      "suppliers": [
+        {
+          "supplier": "LCSC",
+          "order_code": "C265393"
+        },
+        {
+          "supplier": "LCSC",
+          "order_code": "C157954"
+        }
+      ]
+    },
+    {
+      "line_id": "line-sph-002t-p0-5s",
+      "mpn": "SPH-002T-P0.5S",
+      "manufacturer": "JST",
+      "lcsc": "",
+      "package": "PH crimp contact, AWG 30-24 (external harness)",
+      "dnp": false,
+      "owner_skill": "component-jst-ph",
+      "identity_state": "VERIFIED",
+      "source_state": "AVAILABLE",
+      "function": "power harness crimp contact",
+      "placements": [],
+      "mounting": "external",
+      "supplier": "LCSC",
+      "order_code": "C111515",
+      "suppliers": [
+        {
+          "supplier": "LCSC",
+          "order_code": "C111515"
         }
       ]
     }

@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "interactions": [
+    {
+      "interaction_id": "int-lm393bipwr-clip-window",
+      "record_ids": [
+        "rec-lm393bipwr"
+      ],
+      "fact_ids": [
+        "fact-lm393bipwr-common-mode-range",
+        "fact-lm393bipwr-vol"
+      ],
+      "conditions": "Inputs REF5 (+5 V), REFN5 (-5 V) and CLIP_HALF (half of OUT_INTERNAL) referred to GND pin = VEE; open-collector outputs sink the APG1005SEC/E-T current from 22.1 kOhm to VCC (about 1 mA).",
+      "verdict": "NEEDS BENCH"
+    }
+  ]
+}

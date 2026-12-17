@@ -1,0 +1,92 @@
+{
+  "receipt_version": 1,
+  "identity": {
+    "asset_id": "cad-msop-8-ref5050aidgkr",
+    "record_id": "rec-ref5050aidgkr",
+    "manufacturer": "Texas Instruments",
+    "mpn": "REF5050AIDGKR",
+    "package": "VSSOP-8 DGK",
+    "variant_notes": "No exposed pad on DGK; STEP external"
+  },
+  "acquisition": {
+    "provider": "KiCad stock library 10.0.9",
+    "library_release_tag": "KiCad 10.0.9",
+    "source_url": "https://gitlab.com/kicad/libraries/kicad-packages3D/-/raw/10.0.9/Package_SO.3dshapes/MSOP-8_3x3mm_P0.65mm.step",
+    "acquired_on": "2026-12-17",
+    "original_filenames": [
+      "MSOP-8_3x3mm_P0.65mm.kicad_mod",
+      "MSOP-8_3x3mm_P0.65mm.step"
+    ],
+    "sha256": {
+      "hardware/shared/lib/tzdm-ao.pretty/MSOP-8_3x3mm_P0.65mm.kicad_mod": "c85207be7edf4b5e1a128249fb05f91b67d622f536fc832d7a9f2a7f1e9a1223",
+      "KiCad 10.0.9 packages3D Package_SO.3dshapes/MSOP-8_3x3mm_P0.65mm.step": "847c4c5023fe1603fbd36900a5dcc4bd3901ba473f71d42c9a469f0236eaadf3"
+    }
+  },
+  "representation": {
+    "files": [
+      "hardware/shared/lib/tzdm-ao.pretty/MSOP-8_3x3mm_P0.65mm.kicad_mod"
+    ],
+    "formats": [
+      "kicad_mod",
+      "step (external, not committed)"
+    ],
+    "units": "mm",
+    "original_paths": [
+      "MSOP-8_3x3mm_P0.65mm.kicad_mod",
+      "MSOP-8_3x3mm_P0.65mm.step"
+    ]
+  },
+  "fidelity": {
+    "class": "family",
+    "reason": "KiCad MSOP-8 land (1.625 x 0.4 at +/-2.1125) versus TI DGK land 1.4 x 0.45 with (4.4) row dimension: same pitch and numbering, IPC alternate per TI note 6. STEP bbox 4.9 x 3.0 x 0.95 mm inside DGK0008A (span 4.75-5.05, body 2.9-3.1, 1.1 max).",
+    "evidence": [
+      "SBOS410O DGK0008A, PDF index 48-49",
+      "STEP bbox parsed"
+    ]
+  },
+  "derivation": {
+    "derived": false,
+    "input_sha256": {},
+    "tool": "hardware/shared/gen/library.py (byte copy with renamed footprint and model path)",
+    "tool_version": "base cbb135ed30724d5efb6c7f69fd90828d214e0886",
+    "parameters": {},
+    "output_sha256": {}
+  },
+  "cad_use": {
+    "symbol": null,
+    "footprint": "tzdm-ao:MSOP-8_3x3mm_P0.65mm",
+    "model_path": "${KICAD10_3DMODEL_DIR}/Package_SO.3dshapes/MSOP-8_3x3mm_P0.65mm.step",
+    "transform": {
+      "offset": [
+        "0",
+        "0",
+        "0"
+      ],
+      "rotation": [
+        "0",
+        "0",
+        "0"
+      ],
+      "scale": [
+        "1",
+        "1",
+        "1"
+      ]
+    },
+    "seating_plane": "z = 0 at board top"
+  },
+  "checks": {
+    "performed": [
+      "pitch/numbering vs datasheet",
+      "STEP bbox vs envelope"
+    ],
+    "remaining_physical_checks": [
+      "assembled-board check"
+    ]
+  },
+  "publication": {
+    "preview_selected": false,
+    "download_published": false,
+    "permitted_scope": "project-internal; previews not selected (cad.enabled false)"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "routes": [
+    {
+      "route_id": "route-tmux7412frrpr",
+      "record_id": "rec-tmux7412frrpr",
+      "aliases": {
+        "mpn": [
+          "TMUX7412FRRPR"
+        ],
+        "lcsc": [
+          "C2982617"
+        ],
+        "manufacturer": [
+          "Texas Instruments"
+        ],
+        "function": [
+          "jack fault protection switch"
+        ]
+      },
+      "positive": [
+        "check TMUX7412FRRPR pinout",
+        "jack fault protection switch TMUX7412FRRPR",
+        "audit C2982617"
+      ],
+      "negative": [
+        "check unrelated part ZZ9999 pinout"
+      ]
+    }
+  ]
+}

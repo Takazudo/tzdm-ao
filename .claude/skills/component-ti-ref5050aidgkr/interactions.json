@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "interactions": [
+    {
+      "interaction_id": "int-ref5050aidgkr-output-network",
+      "record_ids": [
+        "rec-ref5050aidgkr"
+      ],
+      "fact_ids": [
+        "fact-ref5050aidgkr-output-cap",
+        "fact-ref5050aidgkr-project-network",
+        "fact-ref5050aidgkr-output-esr-closure"
+      ],
+      "conditions": "REF_RAW -> 1.2 ohm -> REF_OUT 10 uF: the discrete resistor acts as CL ESR inside the 1..1.5 ohm low-noise window if the capacitor ESR is small.",
+      "verdict": "NEEDS BENCH"
+    },
+    {
+      "interaction_id": "int-ref5050aidgkr-vin",
+      "record_ids": [
+        "rec-ref5050aidgkr"
+      ],
+      "fact_ids": [
+        "fact-ref5050aidgkr-vin-absolute",
+        "fact-ref5050aidgkr-vin-recommended"
+      ],
+      "conditions": "VIN on VCC (about 11.4..12.6 V after D1/R1) is inside VOUT+0.2..18 V with 5.4 V margin to the 18 V absolute maximum.",
+      "verdict": "NEEDS BENCH"
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "coverage": [
+    {
+      "coverage_id": "cov-bas16gw-qx-exact-orderable-identity",
+      "record_id": "rec-bas16gw-qx",
+      "domain": "exact orderable identity",
+      "status": "COVERED",
+      "reason": "Nexperia OPN table names BAS16GW-QX in SOD123.",
+      "fact_ids": [
+        "fact-bas16gw-qx-manufacturer",
+        "fact-bas16gw-qx-orderable-identity",
+        "fact-bas16gw-qx-package"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-bas16gw-qx-pinout",
+      "record_id": "rec-bas16gw-qx",
+      "domain": "pinout",
+      "status": "COVERED",
+      "reason": "Pin 1 K / pin 2 A matches symbol and pads.",
+      "fact_ids": [
+        "fact-bas16gw-qx-pinout"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-bas16gw-qx-electrical-limits",
+      "record_id": "rec-bas16gw-qx",
+      "domain": "electrical limits",
+      "status": "COVERED",
+      "reason": "Retained rows; no VF guarantee below 1 mA.",
+      "fact_ids": [
+        "fact-bas16gw-qx-limits",
+        "fact-bas16gw-qx-vf",
+        "fact-bas16gw-qx-ir-cd"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-bas16gw-qx-package-and-land",
+      "record_id": "rec-bas16gw-qx",
+      "domain": "package and land",
+      "status": "COVERED",
+      "reason": "SOD123 confirmed; land matches the Nexperia reflow footprint.",
+      "fact_ids": [
+        "fact-bas16gw-qx-land"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-bas16gw-qx-procurement",
+      "record_id": "rec-bas16gw-qx",
+      "domain": "procurement",
+      "status": "OPEN",
+      "reason": "No LCSC row for the exact OPN (UNSOURCED); no allocation.",
+      "fact_ids": [
+        "fact-bas16gw-qx-distributor-gap",
+        "fact-bas16gw-qx-procurement-allocation"
+      ],
+      "blocking_fact_ids": [
+        "fact-bas16gw-qx-distributor-gap",
+        "fact-bas16gw-qx-procurement-allocation"
+      ]
+    },
+    {
+      "coverage_id": "cov-bas16gw-qx-mechanical-fit",
+      "record_id": "rec-bas16gw-qx",
+      "domain": "mechanical fit",
+      "status": "OPEN",
+      "reason": "No board exists.",
+      "fact_ids": [
+        "fact-bas16gw-qx-mechanical-fit"
+      ],
+      "blocking_fact_ids": [
+        "fact-bas16gw-qx-mechanical-fit"
+      ]
+    }
+  ]
+}

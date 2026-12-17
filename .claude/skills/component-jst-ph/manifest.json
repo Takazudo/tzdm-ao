@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "skill": "component-jst-ph",
+  "records": [
+    {
+      "record_id": "rec-b3b-ph-k-s",
+      "line_id": "line-b3b-ph-k-s",
+      "kind": "standalone",
+      "parent_record_id": null,
+      "mpn": "B3B-PH-K-S(LF)(SN)",
+      "manufacturer": "JST",
+      "lcsc": "C131339",
+      "package": "PH 3-circuit top-entry through-hole header",
+      "source_ids": [
+        "src-b3b-ph-k-s-ds",
+        "src-b3b-ph-k-s-project",
+        "src-b3b-ph-k-s-lcsc"
+      ],
+      "fact_ids": [
+        "fact-b3b-ph-k-s-manufacturer",
+        "fact-b3b-ph-k-s-series-ratings",
+        "fact-b3b-ph-k-s-lcsc-identity",
+        "fact-b3b-ph-k-s-orderable-identity",
+        "fact-b3b-ph-k-s-pinout",
+        "fact-b3b-ph-k-s-pcb-layout",
+        "fact-b3b-ph-k-s-cable-keying",
+        "fact-b3b-ph-k-s-procurement-allocation",
+        "fact-b3b-ph-k-s-mechanical-fit"
+      ],
+      "interaction_ids": [
+        "int-b3b-ph-k-s-power-entry"
+      ],
+      "open_domains": [
+        "harness",
+        "procurement",
+        "mechanical fit"
+      ]
+    },
+    {
+      "record_id": "rec-phr-3",
+      "line_id": "line-phr-3",
+      "kind": "standalone",
+      "parent_record_id": null,
+      "mpn": "PHR-3",
+      "manufacturer": "JST",
+      "lcsc": "",
+      "package": "PH 3-circuit crimp housing (external harness)",
+      "source_ids": [
+        "src-phr-3-ds",
+        "src-phr-3-project"
+      ],
+      "fact_ids": [
+        "fact-phr-3-manufacturer",
+        "fact-phr-3-series-ratings",
+        "fact-phr-3-orderable-identity",
+        "fact-phr-3-pinout",
+        "fact-phr-3-harness-definition"
+      ],
+      "interaction_ids": [
+        "int-phr-3-mate"
+      ],
+      "open_domains": [
+        "harness"
+      ]
+    },
+    {
+      "record_id": "rec-sph-002t-p0-5s",
+      "line_id": "line-sph-002t-p0-5s",
+      "kind": "standalone",
+      "parent_record_id": null,
+      "mpn": "SPH-002T-P0.5S",
+      "manufacturer": "JST",
+      "lcsc": "",
+      "package": "PH crimp contact, AWG 30-24 (external harness)",
+      "source_ids": [
+        "src-sph-002t-p0-5s-ds",
+        "src-sph-002t-p0-5s-project"
+      ],
+      "fact_ids": [
+        "fact-sph-002t-p0-5s-manufacturer",
+        "fact-sph-002t-p0-5s-series-ratings",
+        "fact-sph-002t-p0-5s-orderable-identity",
+        "fact-sph-002t-p0-5s-pinout",
+        "fact-sph-002t-p0-5s-harness-definition"
+      ],
+      "interaction_ids": [
+        "int-sph-002t-p0-5s-crimp"
+      ],
+      "open_domains": [
+        "harness"
+      ]
+    }
+  ]
+}

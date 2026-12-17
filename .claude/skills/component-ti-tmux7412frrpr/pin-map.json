@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "pin_maps": [
+    {
+      "pin_map_id": "pinmap-tmux7412frrpr",
+      "record_id": "rec-tmux7412frrpr",
+      "symbol": "TMUX7412FRRPR",
+      "footprint": "TI_RRP0016A",
+      "pins": [
+        {
+          "symbol_pin": "1",
+          "name": "S1",
+          "footprint_pad": "1",
+          "function": "overvoltage-protected source",
+          "net": "IN_TIP"
+        },
+        {
+          "symbol_pin": "2",
+          "name": "VSS",
+          "footprint_pad": "2",
+          "function": "supply",
+          "net": "VEE"
+        },
+        {
+          "symbol_pin": "3",
+          "name": "GND",
+          "footprint_pad": "3",
+          "function": "ground reference",
+          "net": "AGND"
+        },
+        {
+          "symbol_pin": "4",
+          "name": "S4",
+          "footprint_pad": "4",
+          "function": "overvoltage-protected source",
+          "net": "OUT_TIP"
+        },
+        {
+          "symbol_pin": "5",
+          "name": "D4",
+          "footprint_pad": "5",
+          "function": "drain (not protected)",
+          "net": "OUT_SENSE"
+        },
+        {
+          "symbol_pin": "6",
+          "name": "SEL4",
+          "footprint_pad": "6",
+          "function": "logic enable 4",
+          "net": "SW_EN"
+        },
+        {
+          "symbol_pin": "7",
+          "name": "SEL3",
+          "footprint_pad": "7",
+          "function": "logic enable 3",
+          "net": "SW_EN"
+        },
+        {
+          "symbol_pin": "8",
+          "name": "D3",
+          "footprint_pad": "8",
+          "function": "drain (not protected)",
+          "net": "OUT_DRV"
+        },
+        {
+          "symbol_pin": "9",
+          "name": "S3",
+          "footprint_pad": "9",
+          "function": "overvoltage-protected source",
+          "net": "OUT_TIP"
+        },
+        {
+          "symbol_pin": "10",
+          "name": "FF",
+          "footprint_pad": "10",
+          "function": "open-drain fault flag",
+          "net": "FAULT_N"
+        },
+        {
+          "symbol_pin": "11",
+          "name": "VDD",
+          "footprint_pad": "11",
+          "function": "supply",
+          "net": "VCC"
+        },
+        {
+          "symbol_pin": "12",
+          "name": "S2",
+          "footprint_pad": "12",
+          "function": "overvoltage-protected source",
+          "net": "OFFSET_TIP"
+        },
+        {
+          "symbol_pin": "13",
+          "name": "D2",
+          "footprint_pad": "13",
+          "function": "drain (not protected)",
+          "net": "CV_PROT"
+        },
+        {
+          "symbol_pin": "14",
+          "name": "SEL2",
+          "footprint_pad": "14",
+          "function": "logic enable 2",
+          "net": "SW_EN"
+        },
+        {
+          "symbol_pin": "15",
+          "name": "SEL1",
+          "footprint_pad": "15",
+          "function": "logic enable 1",
+          "net": "SW_EN"
+        },
+        {
+          "symbol_pin": "16",
+          "name": "D1",
+          "footprint_pad": "16",
+          "function": "drain (not protected)",
+          "net": "IN_PROT"
+        },
+        {
+          "symbol_pin": "17",
+          "name": "EP",
+          "footprint_pad": "17",
+          "function": "exposed thermal pad (no internal connection)",
+          "net": "AGND"
+        }
+      ],
+      "reviewed_by": "not independently reviewed; prepared by evidence worker E2 from datasheet and kicad-cli netlist export"
+    }
+  ]
+}

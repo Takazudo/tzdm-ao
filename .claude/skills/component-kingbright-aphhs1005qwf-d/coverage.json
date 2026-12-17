@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "coverage": [
+    {
+      "coverage_id": "cov-aphhs1005qwf-d-exact-orderable-identity",
+      "record_id": "rec-aphhs1005qwf-d",
+      "domain": "exact orderable identity",
+      "status": "COVERED",
+      "reason": "Manufacturer selection guide names the exact part number.",
+      "fact_ids": [
+        "fact-aphhs1005qwf-d-manufacturer",
+        "fact-aphhs1005qwf-d-orderable-identity"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-aphhs1005qwf-d-pinout",
+      "record_id": "rec-aphhs1005qwf-d",
+      "domain": "pinout",
+      "status": "COVERED",
+      "reason": "Pin 1 cathode / pin 2 anode matches symbol and pads.",
+      "fact_ids": [
+        "fact-aphhs1005qwf-d-pinout"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-aphhs1005qwf-d-electrical-limits",
+      "record_id": "rec-aphhs1005qwf-d",
+      "domain": "electrical limits",
+      "status": "COVERED",
+      "reason": "Absolute maxima and 20 mA VF retained.",
+      "fact_ids": [
+        "fact-aphhs1005qwf-d-absolute",
+        "fact-aphhs1005qwf-d-vf-20ma"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-aphhs1005qwf-d-package-and-land",
+      "record_id": "rec-aphhs1005qwf-d",
+      "domain": "package and land",
+      "status": "OPEN",
+      "reason": "Project land deviates slightly from the recommended pattern; solder joint and tombstoning need a board.",
+      "fact_ids": [
+        "fact-aphhs1005qwf-d-land",
+        "fact-aphhs1005qwf-d-mechanical-fit"
+      ],
+      "blocking_fact_ids": [
+        "fact-aphhs1005qwf-d-mechanical-fit"
+      ]
+    },
+    {
+      "coverage_id": "cov-aphhs1005qwf-d-procurement",
+      "record_id": "rec-aphhs1005qwf-d",
+      "domain": "procurement",
+      "status": "OPEN",
+      "reason": "No LCSC/JLCPCB row (UNSOURCED).",
+      "fact_ids": [
+        "fact-aphhs1005qwf-d-distributor-gap",
+        "fact-aphhs1005qwf-d-procurement-allocation"
+      ],
+      "blocking_fact_ids": [
+        "fact-aphhs1005qwf-d-distributor-gap",
+        "fact-aphhs1005qwf-d-procurement-allocation"
+      ]
+    },
+    {
+      "coverage_id": "cov-aphhs1005qwf-d-project-operating-point",
+      "record_id": "rec-aphhs1005qwf-d",
+      "domain": "project operating point",
+      "status": "OPEN",
+      "reason": "Brightness and VF at 0.5..1 mA are not tabulated.",
+      "fact_ids": [
+        "fact-aphhs1005qwf-d-low-current",
+        "fact-aphhs1005qwf-d-drive-current"
+      ],
+      "blocking_fact_ids": [
+        "fact-aphhs1005qwf-d-low-current",
+        "fact-aphhs1005qwf-d-drive-current"
+      ]
+    }
+  ]
+}

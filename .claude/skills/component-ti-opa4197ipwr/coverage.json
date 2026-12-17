@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "coverage": [
+    {
+      "coverage_id": "cov-opa4197ipwr-exact-orderable-identity",
+      "record_id": "rec-opa4197ipwr",
+      "domain": "exact orderable identity",
+      "status": "COVERED",
+      "reason": "Manufacturer addendum names OPA4197IPWR in PW; LCSC page confirms the order code.",
+      "fact_ids": [
+        "fact-opa4197ipwr-manufacturer",
+        "fact-opa4197ipwr-orderable-identity",
+        "fact-opa4197ipwr-lcsc-identity"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-opa4197ipwr-pinout",
+      "record_id": "rec-opa4197ipwr",
+      "domain": "pinout",
+      "status": "COVERED",
+      "reason": "PW pin table matches the symbol units and footprint pads 1-14.",
+      "fact_ids": [
+        "fact-opa4197ipwr-pinout"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-opa4197ipwr-electrical-limits",
+      "record_id": "rec-opa4197ipwr",
+      "domain": "electrical limits",
+      "status": "COVERED",
+      "reason": "Absolute, recommended and guaranteed rows retained with conditions.",
+      "fact_ids": [
+        "fact-opa4197ipwr-supply-absolute",
+        "fact-opa4197ipwr-input-absolute",
+        "fact-opa4197ipwr-supply-recommended",
+        "fact-opa4197ipwr-offset-voltage",
+        "fact-opa4197ipwr-bias-current",
+        "fact-opa4197ipwr-common-mode-range",
+        "fact-opa4197ipwr-output-swing",
+        "fact-opa4197ipwr-quiescent-current"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-opa4197ipwr-package-and-land",
+      "record_id": "rec-opa4197ipwr",
+      "domain": "package and land",
+      "status": "COVERED",
+      "reason": "PW0014A outline and example land retained; project land is the IPC family land with the same pitch and numbering.",
+      "fact_ids": [
+        "fact-opa4197ipwr-package-land",
+        "fact-opa4197ipwr-thermal-pw"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-opa4197ipwr-procurement",
+      "record_id": "rec-opa4197ipwr",
+      "domain": "procurement",
+      "status": "OPEN",
+      "reason": "Stock is a dated observation; no allocation (UNSOURCED).",
+      "fact_ids": [
+        "fact-opa4197ipwr-procurement-allocation"
+      ],
+      "blocking_fact_ids": [
+        "fact-opa4197ipwr-procurement-allocation"
+      ]
+    },
+    {
+      "coverage_id": "cov-opa4197ipwr-mechanical-fit",
+      "record_id": "rec-opa4197ipwr",
+      "domain": "mechanical fit",
+      "status": "OPEN",
+      "reason": "No board or assembly exists.",
+      "fact_ids": [
+        "fact-opa4197ipwr-mechanical-fit"
+      ],
+      "blocking_fact_ids": [
+        "fact-opa4197ipwr-mechanical-fit"
+      ]
+    },
+    {
+      "coverage_id": "cov-opa4197ipwr-project-operating-point",
+      "record_id": "rec-opa4197ipwr",
+      "domain": "project operating point",
+      "status": "OPEN",
+      "reason": "Dissipation estimate depends on a project rail assumption; loaded thermal and stability need bench.",
+      "fact_ids": [
+        "fact-opa4197ipwr-rail-span",
+        "fact-opa4197ipwr-quiescent-power"
+      ],
+      "blocking_fact_ids": [
+        "fact-opa4197ipwr-quiescent-power"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "receipt_version": 1,
+  "identity": {
+    "asset_id": "cad-sod-123-bas16gw-qx",
+    "record_id": "rec-bas16gw-qx",
+    "manufacturer": "Nexperia",
+    "mpn": "BAS16GW-QX",
+    "package": "SOD123",
+    "variant_notes": "SOD123 confirmed for the exact OPN (not SOT323)"
+  },
+  "acquisition": {
+    "provider": "OSC library copy of KiCad SOD-123",
+    "library_release_tag": "zudo-osc-hole-field d999b9294e7f78d4cff384ba3511597bba7894d7",
+    "source_url": "footprints/kicad/zudo-osc-hole-field.pretty/SOD-123.kicad_mod",
+    "acquired_on": "2026-12-17",
+    "original_filenames": [
+      "SOD-123.kicad_mod",
+      "D_SOD-123.wrl"
+    ],
+    "sha256": {
+      "hardware/shared/lib/tzdm-ao.pretty/SOD-123.kicad_mod": "254a5dca15ed7e4518e70c4e21e2337d096cc501922ba1c11f1241aeca46251f",
+      "hardware/shared/lib/tzdm-ao.3dshapes/D_SOD-123.wrl": "4838583ceb56c1d56b370bf6fa70697da444dd50e05da4ea9c1d50b94617ed92"
+    }
+  },
+  "representation": {
+    "files": [
+      "hardware/shared/lib/tzdm-ao.pretty/SOD-123.kicad_mod",
+      "hardware/shared/lib/tzdm-ao.3dshapes/D_SOD-123.wrl"
+    ],
+    "formats": [
+      "kicad_mod",
+      "wrl"
+    ],
+    "units": "mm (footprint); WRL in KiCad 0.1 inch VRML units",
+    "original_paths": [
+      "SOD-123.kicad_mod",
+      "D_SOD-123.wrl"
+    ]
+  },
+  "fidelity": {
+    "class": "family",
+    "reason": "Pads 0.9 x 1.2 at +/-1.65 equal the Nexperia SOD123 reflow land (0.91 x 1.22, inner 2.36, outer 4.18) within 0.04 mm; pad 1 cathode. WRL box 2.8 x 1.7 x 1.3 mm vs body 2.675 x 1.6 x 1.15.",
+    "evidence": [
+      "BAS16GW-Q v.1 Fig. 10, PDF index 6",
+      "WRL bbox"
+    ]
+  },
+  "derivation": {
+    "derived": false,
+    "input_sha256": {},
+    "tool": "hardware/shared/gen/library.py (byte copy with renamed footprint and model path)",
+    "tool_version": "base cbb135ed30724d5efb6c7f69fd90828d214e0886",
+    "parameters": {},
+    "output_sha256": {}
+  },
+  "cad_use": {
+    "symbol": null,
+    "footprint": "tzdm-ao:SOD-123",
+    "model_path": "${KIPRJMOD}/../../shared/lib/tzdm-ao.3dshapes/D_SOD-123.wrl",
+    "transform": {
+      "offset": [
+        "0",
+        "0",
+        "0"
+      ],
+      "rotation": [
+        "0",
+        "0",
+        "0"
+      ],
+      "scale": [
+        "1",
+        "1",
+        "1"
+      ]
+    },
+    "seating_plane": "z = 0 at board top"
+  },
+  "checks": {
+    "performed": [
+      "land vs Fig. 10",
+      "polarity"
+    ],
+    "remaining_physical_checks": [
+      "assembled-board check"
+    ]
+  },
+  "publication": {
+    "preview_selected": false,
+    "download_published": false,
+    "permitted_scope": "project-internal; previews not selected (cad.enabled false)"
+  }
+}
