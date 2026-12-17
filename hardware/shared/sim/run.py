@@ -134,6 +134,16 @@ def refs_for(c: Cond, vcc, vee, ff_ohm=1e9):
     return _REFS[key]
 
 
+def ref_corner_err(sign, vp, vn, temp):
+    """REF5050 correction that places its output at the data-sheet bound 5 V x (1 +- (0.05 % + 3 ppm/K x |T-25|)).
+
+    The bound is absolute, so the vendor model's own nominal deviation (+2.4 mV at 25 C) is removed rather than
+    stacked on top of the bound; the stacked value is reported separately by the reference gate."""
+    vcc, vee = rails_for(vp, vn, temp)
+    r5_model = refs_for(Cond(vp=vp, vn=vn, temp=temp), vcc, vee)[0]
+    return 5.0 * (1 + sign * (circuit.REF_ACC + circuit.REF_DRIFT * abs(temp - 25))) - r5_model
+
+
 def refs_analytic(c: Cond, vcc, vee, nominal=None):
     """MC reference values: the vendor REF bench at the nominal parts for this operating case, plus the exact
     ideal-amplifier propagation of the drawn REF error, U1C/U1D offsets and R7/R8 values (checked against the full
@@ -143,7 +153,8 @@ def refs_analytic(c: Cond, vcc, vee, nominal=None):
     rv = lambda cc, ref: circuit.r_value(('R', ref, '', '', 1e4, 'precision'), cc)
     ratio_n = rv(nom, 'R8') / rv(nom, 'R7')
     ratio = rv(c, 'R8') / rv(c, 'R7')
-    r5 = r5n + c.ref_err - c.vos.get('U1C', 0.0)
+    # MC ref_err is drawn as the deviation from 5.000 V (data-sheet bound), replacing the model's own deviation
+    r5 = 5.0 + c.ref_err - c.vos.get('U1C', 0.0)
     rn5 = rn5n * (r5 / r5n) * (ratio / ratio_n) - (1 + ratio) * c.vos.get('U1D', 0.0)
     return r5, rn5
 
@@ -263,7 +274,7 @@ def dc_jobs(all_vectors, quick):
     for s, t, (vp, vn), pot in itertools.product((1, -1), (0, 50), ((11.4, 11.4), (12.6, 12.6)), (8e3, 12e3)):
         jobs.append({'name': f'corner{"+" if s > 0 else "-"} vp{vp} vn{vn} T{t} Rs100/100 pot{pot:.0f} RL10k Ron25',
                      'cond': cond_dict(vp=vp, vn=vn, temp=t, rs_in=100, rs_cv=100, ron=25.0,
-                                       pot={'RV1': pot, 'RV2': pot}, ref_err=s * 5.0 * (circuit.REF_ACC + circuit.REF_DRIFT * abs(t - 25)),
+                                       pot={'RV1': pot, 'RV2': pot}, ref_err=ref_corner_err(s, vp, vn, t),
                                        **corner(s)), 'vectors': vectors})
     return jobs
 
@@ -319,13 +330,14 @@ def reference_gate(quick):
     for (vp, vn), t, s in itertools.product(rails, temps, signs):
         c = Cond(vp=vp, vn=vn, temp=t, dev={'R7': -s * 5e-4, 'R8': s * 5e-4}, tcr={'R7': -s * 1e-5, 'R8': s * 1e-5},
                  vos={'U1C': s * circuit.OPA_VOS_MAX, 'U1D': -s * circuit.OPA_VOS_MAX},
-                 ref_err=s * 5.0 * (circuit.REF_ACC + circuit.REF_DRIFT * abs(t - 25)), pot={'RV2': 8e3})
+                 ref_err=ref_corner_err(s, vp, vn, t), pot={'RV2': 8e3})
         vcc, vee = rails_for(vp, vn, t)
         for ff in (1e9, 70.0):
             r = benches.reference_dc(m, c, vcc, vee, ff)
             rows.append({'vp': vp, 'vn': vn, 'temp': t, 'corner': s, 'ff_ohm': ff, 'vcc': vcc, 'vee': vee,
                          'ref5': r['r5'], 'refn5': r['rn5'], 'err5_mV': (r['r5'] - 5) * 1e3,
-                         'errn5_mV': (r['rn5'] + 5) * 1e3, 'icc_A': -r['icc'], 'iee_A': -r['iee']})
+                         'errn5_mV': (r['rn5'] + 5) * 1e3, 'icc_A': -r['icc'], 'iee_A': -r['iee'],
+                         'model_offset_mV': (refs_for(Cond(vp=vp, vn=vn, temp=t), vcc, vee)[0] - 5) * 1e3})
     return rows
 
 
@@ -902,7 +914,8 @@ def main():
             for j in jobs[:2]:
                 c = cond_from(j['cond'])
                 vcc, vee = rails_for(c.vp, c.vn, c.temp)
-                full = refs_for(c, vcc, vee)
+                r5_model = refs_for(Cond(vp=c.vp, vn=c.vn, temp=c.temp), vcc, vee)[0]
+                full = refs_for(replace(c, ref_err=c.ref_err - (r5_model - 5.0)), vcc, vee)
                 chk.append({'draw': j['name'], 'ref5_bench': full[0], 'ref5_analytic': j['refs'][0],
                             'refn5_bench': full[1], 'refn5_analytic': j['refs'][1],
                             'max_diff_uV': max(abs(full[0] - j['refs'][0]), abs(full[1] - j['refs'][1])) * 1e6})
@@ -924,19 +937,25 @@ def main():
             ww = max(abs(w['err5_mV']), abs(w['errn5_mV']))
             gates.append(gate('REF5/REFN5 loaded accuracy incl. FF sink (~5 mA via R5)', 'within 12 mV', f'{ww:.2f} mV',
                               f"vp{w['vp']} vn{w['vn']} T{w['temp']} corner{w['corner']} FF {w['ff_ohm']} ohm",
-                              'PASS' if ww <= 12 else 'FAIL', FID_REF))
+                              'PASS' if ww <= 12 else 'FAIL', FID_REF,
+                          'REF5050 placed at the absolute data-sheet bound (0.05 % + 3 ppm/K); R7/R8 opposing 0.05 % '
+                          '+ 10 ppm/K; U1C/U1D +-100 uV.'))
+            stk = max(max(abs(r['err5_mV']), abs(r['errn5_mV'])) + abs(r['model_offset_mV']) for r in rows)
+            gates.append(gate('REF accuracy if the vendor model offset is stacked on the bound (report)', 'report',
+                          f'{stk:.2f} mV', 'same corners', 'REPORT', FID_REF,
+                          'Shows the sensitivity to treating the model nominal (+2.4 mV) as additional error.'))
             st = pmap(pool, startup_task, startup_jobs(a.quick))
             for r in st:
                 if r.get('_wave'):
                     worst_waves['ref-startup-pos-first-11v4'] = (['t', 'v(ref5)', 'v(refn5)', 'i(vccb)', 'i(veeb)'], r['_wave'])
                 r.pop('_wave', None)
             write_csv(out / 'reference-startup.csv', st)
-        failed = [r for r in st if r.get('error')]
-        st = [r for r in st if not r.get('error')]
-        if failed:
-            gates.append(gate('Reference start-up cases without a transient solution', 'as below', '-',
-                              '; '.join(f"vp{r['vp']} vn{r['vn']} T{r['temp']} {r['seq']} FF {r['ff_ohm']}" for r in failed),
-                              'NOT RUN', FID_REF, failed[0]['error']))
+            failed = [r for r in st if r.get('error')]
+            st = [r for r in st if not r.get('error')]
+            if failed:
+                gates.append(gate('Reference start-up cases without a transient solution', 'as below', '-',
+                                  '; '.join(f"vp{r['vp']} vn{r['vn']} T{r['temp']} {r['seq']} FF {r['ff_ohm']}" for r in failed),
+                                  'NOT RUN', FID_REF, failed[0]['error']))
             ts = [r['t_within_12mV_s'] for r in st]
             wt = max(st, key=lambda r: r['t_within_12mV_s'] if r['t_within_12mV_s'] is not None else 1e9)
             gates.append(gate('REF start within 12 mV band (from last rail ramp end)', '<=100 ms',
