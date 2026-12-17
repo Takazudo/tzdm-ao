@@ -29,6 +29,10 @@ RED_AXES = (56.16, 152.70, 1.4, 2.4, 385.38, 297.00, 50e-3)
 BAT54_MAX = [(1e-4, .240), (1e-3, .320), (1e-2, .400), (3e-2, .500), (1e-1, .800)]
 # Nexperia BAS16GW-Q data sheet, characteristics table maximum VF, Tj 25 C.
 BAS16_MAX = [(1e-3, .715), (1e-2, .855), (5e-2, 1.0), (1.5e-1, 1.25)]
+# Diodes Incorporated BAV199 DS30232 Rev. 12-2 (November 2026), page 2 Electrical Characteristics, maximum VF per
+# diode, TA 25 C (current A, voltage V). Source: https://www.diodes.com/assets/Datasheets/ds30232.pdf, sha256
+# 9f9bf1807d06ef4c3fa850872613796971618ea841d48f8298f64ecf36848654 (retrieved 2026-12-17).
+BAV199_MAX = [(1e-3, .90), (1e-2, 1.0), (5e-2, 1.1), (1.5e-1, 1.25)]
 # Vishay SS12..SS16 Doc 88746 Rev 23-Apr-2020, Fig. 3 typical, TJ 25 C, approximate visual readings of a log plot
 # (0.01 A, 0.1 A, 1 A); table maximum 0.50 V at 1.0 A.
 SS14_TYP = [(1e-2, .27), (1e-1, .33), (1.0, .45)]
@@ -76,6 +80,8 @@ def lib():
          'Nexperia BAT54 maximum VF table (high-VF corner); leakage added in subckt'),
         ('D_BAS16GW_MAXVF', BAS16_MAX, 'EG=1.11 XTI=3 CJO=1.5p M=0.3 TT=3n BV=100 IBV=0.5u',
          'Nexperia BAS16GW-Q maximum VF table (high-VF corner)'),
+        ('D_BAV199_MAXVF', BAV199_MAX, 'EG=1.11 XTI=3 CJO=1.6p M=0.3 TT=1u BV=85 IBV=100u',
+         'Diodes Inc. BAV199 DS30232 maximum VF table (high-VF corner); leakage added in subckt'),
         ('D_SS14_TYP', SS14_TYP, 'EG=0.69 XTI=2 CJO=200p M=0.5 TT=10n BV=40 IBV=0.2m',
          'Vishay SS14 typical Fig. 3 approximate readings'),
     ]
@@ -97,6 +103,16 @@ def lib():
         '* stalls the vendor op amp models when the bridges sit in their dead zone.',
         'D1 a k D_BAS16GW_MAXVF',
         'BLK k a I={lks*30n*exp(0.05526*(temper-25))*v(k,a)/25}',
+        '.ends',
+        '.subckt BAV199_LEAK a k params: lks=1',
+        '* Diodes Inc. BAV199 (DS30232) FITTED SUBSTITUTE, one diode of the series pair. Reverse current shape from the',
+        '* typical Fig. 3 TA 25 C curve read visually (about 0.2/0.5/0.57/0.62/0.68/0.73/0.78/0.83/0.88 nA at',
+        '* 1/5/10/20/30/40/50/60/75 V), shape = 0.55 tanh(V/2) + 0.0045 V (nA, odd so the forward side stays bounded),',
+        '* scaled so lks=1 meets the IR maximum 5 nA at 75 V, TA 25 C; temperature factor exp(k (T-25)) with',
+        '* k = ln(80/5)/125 from the 80 nA maximum at 75 V, TJ 150 C (log-linear interpolation between the two',
+        '* published maxima; the typical curves rise more slowly below 85 C, so this overstates leakage there).',
+        'D1 a k D_BAV199_MAXVF',
+        'BLK k a I={lks*5n/0.8875*(0.55*tanh(v(k,a)/2)+0.0045*v(k,a))*exp(0.022181*(temper-25))}',
         '.ends',
     ]
     return '\n'.join(lines) + '\n'

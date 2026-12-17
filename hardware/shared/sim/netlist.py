@@ -26,7 +26,7 @@ GROUND = 'AGND'
 NO_MODEL = {'PWR_FLAG', 'TestPoint'}
 
 # Pin functions from manufacturer pin tables (TI SBOS737C OPA4197 PW, SLCS005AH LM393B PW,
-# SBOS410O REF5050 DGK, SCDS404B TMUX7412F RRP; Nexperia BAT54S SOT23; BAS16GW SOD123; Kingbright 0402).
+# SBOS410O REF5050 DGK, SCDS404B TMUX7412F RRP; Diodes DS30232 BAV199 SOT23; BAS16GW SOD123; Kingbright 0402).
 OPA4_SECTIONS = {'A': ('1', '2', '3'), 'B': ('7', '6', '5'), 'C': ('8', '9', '10'), 'D': ('14', '13', '12')}
 OPA4_SUPPLY = ('4', '11')
 LM393_SECTIONS = {'A': ('1', '2', '3'), 'B': ('7', '6', '5')}
@@ -112,24 +112,49 @@ def number(value: str) -> float:
     return float(m.group(1)) * SCALE[m.group(2)]
 
 
+# Resistor and capacitor identities: (MPN pattern, value pattern) -> class. Anything else fails closed.
+# Yageo RC-L 1 % thick film (owner bundle component-yageo-rc-l-resistors); Kamaya FRC32C2B2R2JTP 2.2 ohm 5 %
+# fusible (component-kamaya-frc32c2b2r2jtp).
+R_CLASSES = (
+    (r'RC0603FR-07[0-9RKM]+L', r'[0-9.]+[kM]? 1%', 'general'),
+    (r'RC1210FR-07[0-9RKM]+L', r'[0-9.]+[kM]? 1% 1210', 'general'),
+    (r'FRC32C2B2R2JTP', r'2\.2 5% fusible', 'fusible'),
+)
+# Matched thin-film arrays (owner bundle component-vishay-acas-at-arrays, pin-map and facts
+# fact-*-elements): symbol, MPN, value, nominal ohms, element pin pairs (element 1 first).
+ARRAYS = {
+    ('R_Pack02_Split', 'ACASN1002U1002P1AT'): ('10k 0.05% x2', 10e3, (('1', '4'), ('2', '3'))),
+    ('R_Pack04_Split', 'ACASA1003U1003P1AT'): ('100k 0.05% x4', 100e3, (('1', '8'), ('2', '7'), ('3', '6'), ('4', '5'))),
+}
+# Capacitor MPN -> (value text, class, DC-bias points). DC-bias points are (V, C/C0) typical readings from the
+# Samsung owner bundle (component-samsung-cl-mlcc facts *-dc-bias-*); None = no retained curve (nominal used).
+C_PARTS = {
+    'CL31A106KBHNNNE': ('10u 50V X5R', 'mlcc', ((5.0, 1 - 0.2724), (11.5, 1 - 0.6449), (12.6, 1 - 0.6804))),
+    'CL10A105KB8NNNC': ('1u 50V X5R', 'mlcc', ((11.5, 1 - 0.6952), (12.6, 1 - 0.7264))),
+    'CL31B475KBHNNNE': ('4.7u 50V X7R', 'mlcc', ((11.5, 1 - 0.1948), (12.6, 1 - 0.2254))),
+    'GRM188R71H104KA93D': ('100n 50V X7R', 'mlcc', None),
+    'C0603C102J5GACTU': ('1n 50V C0G', 'c0g', None),
+    'CC0603JRNPO9BN100': ('10p 50V C0G', 'c0g', None),
+    'CC0603JRNPO9BN220': ('22p 50V C0G', 'c0g', None),
+}
+# Filled by classify(): capacitor reference -> DC-bias points (used by the inrush bench only).
+CAP_BIAS: dict = {}
+
+
 def r_class(c: Comp) -> str:
-    v = c.value
-    if 'fusible' in v:
-        return 'fusible'
-    if '0.05%' in v:
-        return 'precision'
-    if re.fullmatch(r'[0-9.]+[kM]? 1%( 1210)?', v):
-        return 'general'
-    raise ValueError(f'{c.ref}: unknown resistor class {v!r}')
+    for mpn, value, cls in R_CLASSES:
+        if re.fullmatch(mpn, c.mpn):
+            if not re.fullmatch(value, c.value):
+                raise ValueError(f'{c.ref}: value {c.value!r} does not match MPN {c.mpn}')
+            return cls
+    raise ValueError(f'{c.ref}: unknown resistor identity {c.mpn!r} {c.value!r}')
 
 
 def c_class(c: Comp) -> str:
-    v = c.value
-    if 'C0G' in v:
-        return 'c0g'
-    if re.search(r'X[57]R', v):
-        return 'mlcc'
-    raise ValueError(f'{c.ref}: unknown capacitor class {v!r}')
+    part = C_PARTS.get(c.mpn)
+    if not part or part[0] != c.value:
+        raise ValueError(f'{c.ref}: unknown capacitor identity {c.mpn!r} {c.value!r}')
+    return part[1]
 
 
 def node(net):
@@ -149,8 +174,22 @@ def classify(comps: dict[str, Comp]):
             continue
         if s == 'R':
             elems.append(('R', ref, n['1'], n['2'], number(c.value), r_class(c)))
+        elif (s, c.mpn) in ARRAYS:
+            value, nom, pairs = ARRAYS[(s, c.mpn)]
+            if c.value != value or set(c.pins) != {p for pr in pairs for p in pr}:
+                raise ValueError(f'{ref}: array value or pin set differs from {c.mpn}')
+            # One element per isolated array resistor, named <ref>_<element>; class 'array' carries the
+            # package-level absolute tolerance and the per-element matching (see circuit.ARRAY).
+            for i, (pa, pb) in enumerate(pairs, 1):
+                if not n[pa] or not n[pb]:
+                    raise ValueError(f'{ref}: array element {i} not connected')
+                elems.append(('R', f'{ref}_{i}', n[pa], n[pb], nom, 'array'))
+        elif s.startswith('R_Pack'):
+            raise ValueError(f'{ref}: no model mapping for array {s!r} MPN {c.mpn!r}')
         elif s == 'C':
             elems.append(('C', ref, n['1'], n['2'], number(c.value), c_class(c)))
+            if C_PARTS[c.mpn][2]:
+                CAP_BIAS[ref] = C_PARTS[c.mpn][2]
         elif s == 'PTV09A-4020F-B103' and c.value == 'B103':
             if n.get('4') or n.get('5'):
                 raise ValueError(f'{ref}: mechanical tab connected')
@@ -166,8 +205,9 @@ def classify(comps: dict[str, Comp]):
             elems.append(('POWER', ref, n['3'], n['2'], n['1']))
         elif s == 'D_Schottky' and c.mpn == 'SS14-E3/61T':
             elems.append(('D', ref, n['2'], n['1'], 'D_SS14_TYP'))
-        elif s == 'BAT54S-215' and c.mpn == 'BAT54S,215':
-            elems.append(('BAT54S', ref, n['1'], n['3'], n['2']))
+        elif s == 'BAV199-7-F' and c.mpn == 'BAV199-7-F':
+            # Diodes Inc. DS30232 internal schematic: pin 1 anode of D1, pin 3 D1 cathode / D2 anode, pin 2 D2 cathode.
+            elems.append(('CLAMP2', ref, n['1'], n['3'], n['2'], 'BAV199_LEAK'))
         elif s == 'BAS16GW-QX' and c.mpn == 'BAS16GW-QX':
             elems.append(('DL', ref, n['2'], n['1'], 'BAS16_LEAK'))
         elif s == 'APHHS1005QWF-D' and c.mpn == 'APHHS1005QWF/D':
@@ -199,7 +239,8 @@ def nets_of(elems):
     out = set()
     for e in elems:
         for x in e[2:]:
-            if isinstance(x, str) and not x.startswith('D_') and x not in ('source', 'load') and '_LEAK' not in x:
+            if isinstance(x, str) and not x.startswith('D_') and x not in ('source', 'load') and '_LEAK' not in x \
+                    and x not in ('array', 'general', 'fusible', 'c0g', 'mlcc'):
                 out.add(x)
     return out
 

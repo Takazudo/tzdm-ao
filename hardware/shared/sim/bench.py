@@ -35,7 +35,7 @@ def pins(e):
         return [(e[2], 'io'), (e[3], 'io'), (e[4], 'io')]
     if k == 'REF':
         return [(x, 'io') for x in e[2:6]]
-    if k == 'BAT54S':
+    if k == 'CLAMP2':
         return [(x, 'io') for x in e[2:5]]
     return [(e[2], 'io'), (e[3], 'io')]
 
