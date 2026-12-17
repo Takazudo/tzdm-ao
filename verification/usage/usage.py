@@ -112,18 +112,23 @@ def child(node, name):
     return [c for c in node if isinstance(c, list) and c and c[0] == name]
 
 
+TOLERANCE_UNITS = {'pct': '%', 'mm': 'mm', 'ppm': 'ppm'}
+
+
 def symbol_block(text, name):
     """Exact text of the top-level (symbol "name" ...) block of a .kicad_sym library."""
     m = re.search(r'\n(\s*)\(symbol "' + re.escape(name) + r'"\s', text)
     if not m:
         raise SystemExit(f'library symbol {name} missing')
     i, depth, in_str = m.start(1) + len(m.group(1)), 0, False
-    for j in range(i, len(text)):
+    j = i
+    while j < len(text):
         ch = text[j]
         if in_str:
             if ch == '\\':
+                j += 2
                 continue
-            if ch == '"' and text[j - 1] != '\\':
+            if ch == '"':
                 in_str = False
         elif ch == '"':
             in_str = True
@@ -133,6 +138,7 @@ def symbol_block(text, name):
             depth -= 1
             if depth == 0:
                 return text[i:j + 1]
+        j += 1
     raise SystemExit(f'unterminated symbol {name}')
 
 
@@ -186,8 +192,15 @@ def record_view(git, line, inventory_suppliers, commit_date):
                 return f'{cls}; ' + '; '.join(rows)
         return f'not stated in retained primary evidence ({line["owner_skill"]})'
 
-    tol = [f for f in passed if f['fact_id'].endswith(('-tolerance', '-tol'))]
-    tolerance = '; '.join(f'+/-{fmt_value(f["value"])} {f["unit"]} ({f["fact_id"]})' for f in tol) \
+    tol = [f'+/-{fmt_value(f["value"])} {f["unit"]} ({f["fact_id"]})'
+           for f in passed if f['fact_id'].endswith(('-tolerance', '-tol'))]
+    for f in passed:
+        if isinstance(f['value'], dict):
+            for key, val in f['value'].items():
+                if key.startswith('tolerance'):
+                    unit = TOLERANCE_UNITS.get(key.rsplit('_', 1)[-1], f['unit'])
+                    tol.append(f'+/-{fmt_value(val)} {unit} ({f["fact_id"]}.{key})')
+    tolerance = '; '.join(tol) \
         or f'not stated in retained primary evidence ({line["owner_skill"]})'
     primary = [s for s in src if s['authority_class'] == 'MANUFACTURER_PRIMARY' and s['availability'] == 'AVAILABLE']
     https = lambda u: u.startswith('https://') and ' ' not in u

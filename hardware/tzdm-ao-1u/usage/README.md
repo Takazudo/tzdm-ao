@@ -5,7 +5,7 @@
 | Item | Value |
 | --- | --- |
 | Export | `main/a4/default/usage-v1.json` |
-| Export SHA-256 | `921510b18e745a6b58cdb7893dbf6ef61b80815188f124b2a33bd6a97bce962b` |
+| Export SHA-256 | `edcc627f2473670c040c2bdd8c7d295a94b79f0d694fba83c812cef9e18c8d7e` |
 | BOM projection | `main/a4/default/bom.json`, SHA-256 `9f65296bb1592e3d66aa3eb75c18742e48734eb556b76e86b27b91123b7186fc` |
 | Source revision (`commit`) | `87fd1db394203742eb94a089134e1973b212f10a`, the merged board commit |
 | Pinned BOM URL | `https://github.com/Takazudo/tzdm-ao/blob/87fd1db394203742eb94a089134e1973b212f10a/hardware/tzdm-ao-1u/cad/fab/tzdm-ao-1u-bom.csv` |
@@ -51,11 +51,11 @@ In a clean tzdm-central checkout at 1daeb01 (Node 24, pnpm 11.5.2), after `pnpm 
 
 ```sh
 node catalog/import.mjs AO/hardware/tzdm-ao-1u/usage/main/a4/default/usage-v1.json \
-  AO/hardware/tzdm-ao-1u/usage/main/a4/default/bom.json 921510b18e745a6b58cdb7893dbf6ef61b80815188f124b2a33bd6a97bce962b
+  AO/hardware/tzdm-ao-1u/usage/main/a4/default/bom.json edcc627f2473670c040c2bdd8c7d295a94b79f0d694fba83c812cef9e18c8d7e
 node AO/verification/usage/importer-cases.mjs catalog \
   AO/hardware/tzdm-ao-1u/usage/main/a4/default/usage-v1.json \
   AO/hardware/tzdm-ao-1u/usage/main/a4/default/bom.json \
-  AO/hardware/tzdm-ao-3u/usage/tzdm-ao-3uPATH/usage-v1.json
+  AO/hardware/tzdm-ao-3u/usage/card/a5-r1/default/usage-v1.json
 ```
 
 Take the expected digest from this README or the reviewed AO commit, never from the file being checked. Observed output of the first command (2026-12-17, catalog copied to a scratch dir):

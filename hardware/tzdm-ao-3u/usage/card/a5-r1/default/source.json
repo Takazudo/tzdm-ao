@@ -1207,7 +1207,7 @@
       },
       "aliases": [],
       "ratings": "RECOMMENDED_OPERATION; fact-ptv09a-4020f-b103-ratings: power_W=0.05, max_V_DC=20, tolerance_pct=20, temp_C=-10..+50, residual_ohm=500 or 1 %, mech_angle_deg=280, life_cycles=10000, stop_kgcm=2 W / V / % / C",
-      "tolerance": "not stated in retained primary evidence (component-bourns-ptv09a-4020f-b103)",
+      "tolerance": "+/-20 % (fact-ptv09a-4020f-b103-ratings.tolerance_pct)",
       "evidence": [
         "https://www.bourns.com/docs/Product-Datasheets/ptv09.pdf",
         "https://github.com/Takazudo/tzdm-ao/blob/cbb135ed30724d5efb6c7f69fd90828d214e0886/hardware/shared/gen/spec.py",
