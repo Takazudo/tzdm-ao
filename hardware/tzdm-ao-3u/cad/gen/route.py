@@ -34,12 +34,19 @@ SENSE = ['SUM_SJ', 'ATTEN_SJ', 'INV_SJ', 'ATTEN_G', 'MANUAL_G', 'IN_CLAMP', 'CV_
 REFCORE = ['REF5', 'REFN5']  # with the summing junctions, kept 0.5 from lamp current loops
 REFS = ['REF_OUT', 'REF_RAW', 'REF_INV', 'OUT_SENSE', 'OUT_FB', 'OUT_TIP']
 LAMP = ['LIN_P', 'LIN_N', 'LCV_P', 'LCV_N', 'LOUT_P', 'LOUT_N']
+# The rest of each lamp current loop (U3 drive output, sense resistor) and the CLIP LED
+# loop (LM393 open collector, 22.1 k anode feed). Same 0.5 separation as the bridges, but
+# routed at signal width: they leave TSSOP pins next to other U3 outputs.
+LAMP_DRIVE = ['LIN_DRV', 'LCV_DRV', 'LOUT_DRV', 'LIN_SNS', 'LCV_SNS', 'LOUT_SNS', 'CLIP_N', 'CLIP_A']
+LAMP_SEPARATION = 0.5  # lamp and lamp-drive copper to SENSE summing junctions and REFCORE
 SIGNAL_LAYERS = 'F.Cu In1.Cu B.Cu'  # In2 is AGND only
 POURS = True
 SPLIT_X = L.AXIS_X          # In1 split between VCC (left, frame) and VEE (right)
 SPLIT_GAP = 0.5
 ZONE_CLEAR = 0.2
 EDGE_PULL = 0.35            # zone outline inside the card edge (edge rule 0.3)
+EDGE_RULE = 0.3             # kicad_dru "board edge copper"
+MIN_CLASS_CLEARANCE = 0.12  # signal class, the smallest clearance in dsn_classes
 
 
 def zone(board, net, layer, poly, priority=0, thermal=True):
@@ -80,15 +87,16 @@ def add_power_pours(board):
     zone(board, N + 'VEE', pcbnew.In1_Cu, card_poly(x0=SPLIT_X + SPLIT_GAP / 2))
 
 
-# Connections the router left open, completed by hand after the committed sessions are
-# imported (same format as PREROUTES; measured on the routed board, checked by DRC). They
-# belong to the sessions in cad/route/: re-running route.sh means re-measuring them.
+# Copper added by hand after the committed sessions are imported: connections the router
+# left open, and extra return vias (same format as PREROUTES; measured on the routed board,
+# checked by DRC). They belong to the sessions in cad/route/: re-running route.sh means
+# re-measuring them.
 FIXUPS = [
-    # OFFSET_BUFFER: freerouting reached a via at (18.43, 11.48) but not U1 pin 7. Short B
-    # hop from the pin to a via above it, then In1 along the top edge to that via.
-    ('OFFSET_BUFFER', 'B', 0.15, [('pad', 'U1', '7'), (7.6, 11.45)]),
-    ('OFFSET_BUFFER', 'In1', 0.15, [('via', 7.6, 11.45), (7.6, 11.45), (8.1, 10.95), (17.9, 10.95),
-                                    (18.4342, 11.477)]),
+    # The router left no connection open for this session. These add AGND return vias
+    # beside decoupler ground pads whose nearest AGND via was over 2.5 mm away (C8 3.02,
+    # C17 3.08 before; free spots found by a clearance search, then checked by DRC).
+    ('AGND', 'B', 0.25, [('pad', 'C8', '1'), (13.816, 14.609), ('via', 13.816, 14.609)]),
+    ('AGND', 'B', 0.25, [('pad', 'C17', '2'), (5.5, 110.715), ('via', 5.5, 110.715)]),
 ]
 
 
@@ -99,9 +107,14 @@ def add_preroutes(board, items=PREROUTES):
     def resolve(p):
         if p[0] == 'pad':
             pad = next(x for x in fps[p[1]].Pads() if x.GetNumber() == p[2])
-            return frame(pad.GetPosition())
+            x, y = frame(pad.GetPosition())
+            return (x + p[3], y + p[4]) if len(p) == 5 else (x, y)
         return p
     for net, layer, width, pts in items:
+        p = pts[0]  # a pad-relative first point is where the stub joins its pad
+        if p[0] == 'pad' and len(p) == 5:
+            pad = next(x for x in fps[p[1]].Pads() if x.GetNumber() == p[2])
+            assert pad.HitTest(pt(*resolve(p))), f'{net}: {p} is off the pad'
         pts = [resolve(p) for p in pts]
         ni = board.FindNet(N + net)
         for a, b in zip(pts, pts[1:]):
@@ -132,23 +145,27 @@ def dsn_classes(text):
     assert m, 'no class block in DSN'
 
     def cls(name, members, width, clear, layers=SIGNAL_LAYERS):
+        assert clear >= MIN_CLASS_CLEARANCE, 'dsn_structure boundary inset assumes MIN_CLASS_CLEARANCE'
         if not members:
             return ''
         q = ' '.join('"%s"' % n for n in members)
         return (f'\n    (class {name} {q}\n      (circuit (use_via "Via[0-3]_{um(VIA[0])}:{um(VIA[1])}_um") (use_layer {layers}))\n'
                 f'      (rule (width {um(width)}) (clearance {um(clear)}))\n    )')
-    groups = {'power': [], 'raw': [], 'ground': [], 'sense': [], 'refcore': [], 'refs': [], 'lamp': [], 'signal': []}
+    groups = {'power': [], 'raw': [], 'ground': [], 'sense': [], 'refcore': [], 'refs': [], 'lamp': [], 'lampdrv': [],
+              'signal': []}
     for n in nets:
         short = n[len(N):] if n.startswith(N) else n
-        g = 'ground' if short == 'AGND' else 'raw' if short in RAW else 'power' if short in POWER else 'sense' if short in SENSE else 'refcore' if short in REFCORE else 'refs' if short in REFS else 'lamp' if short in LAMP else 'signal'
+        g = 'ground' if short == 'AGND' else 'raw' if short in RAW else 'power' if short in POWER else 'sense' if short in SENSE else 'refcore' if short in REFCORE else 'refs' if short in REFS else 'lamp' if short in LAMP else 'lampdrv' if short in LAMP_DRIVE else 'signal'
         groups[g].append(n)
     block = (cls('signal', groups['signal'], 0.15, 0.12) + cls('power', groups['power'], 0.25, 0.15, 'F.Cu In1.Cu B.Cu') +
              cls('raw', groups['raw'], 0.3, 0.2) +
              cls('ground', groups['ground'], 0.25, 0.15, 'F.Cu In2.Cu B.Cu') +
              cls('sense', groups['sense'], 0.15, 0.2) + cls('refcore', groups['refcore'], 0.15, 0.15) +
-             cls('refs', groups['refs'], 0.15, 0.15) + cls('lamp', groups['lamp'], 0.2, 0.25))
-    block += ('\n    (class_class (classes lamp sense) (rule (clearance 500)))'
-              '\n    (class_class (classes lamp refcore) (rule (clearance 500)))')
+             cls('refs', groups['refs'], 0.15, 0.15) + cls('lamp', groups['lamp'], 0.2, 0.25) +
+             cls('lampdrv', groups['lampdrv'], 0.15, 0.15))
+    sep = um(LAMP_SEPARATION)
+    block += ''.join(f'\n    (class_class (classes {a} {b}) (rule (clearance {sep})))'
+                     for a in ('lamp', 'lampdrv') for b in ('sense', 'refcore'))
     return text[:m.start()] + block + '\n' + text[m.end():]
 
 
@@ -163,8 +180,8 @@ def via_padstack(text):
 
 def dsn_structure(text):
     """Pull the routing boundary in so tracks keep the 0.3 copper-to-edge rule (freerouting
-    holds class clearance to the boundary)."""
-    inset = 150  # um, plus >= 150 class clearance = 0.3
+    holds class clearance to the boundary, and the smallest class clearance is 0.12)."""
+    inset = round((EDGE_RULE - MIN_CLASS_CLEARANCE) * 1000)  # um
     x0, x1 = (L.ORIGIN[0] + L.CARD_X0) * 1000, (L.ORIGIN[0] + L.CARD_X0 + L.CARD_W) * 1000
     y0, y1 = -(L.ORIGIN[1] + L.CARD_Y0) * 1000, -(L.ORIGIN[1] + L.CARD_Y0 + L.CARD_H) * 1000
     a, b, c, d = x0 + inset, x1 - inset, y0 - inset, y1 + inset
@@ -225,9 +242,20 @@ def finish(pre, out, *sessions):
         Path(out).write_text(save.read_text())
 
 
+def open_count(pre, *sessions):
+    """KiCad's unconnected count after importing the sessions and filling In2, before FIXUPS."""
+    board = pcbnew.LoadBoard(pre)
+    import_sessions(board, sessions)
+    pcbnew.ZONE_FILLER(board).Fill(board.Zones())
+    board.BuildConnectivity()
+    return board.GetConnectivity().GetUnconnectedCount(False)
+
+
 if __name__ == '__main__':
     cmd = sys.argv[1]
-    if cmd == 'prep':
+    if cmd == 'open':
+        print(open_count(sys.argv[2], *sys.argv[3:]))
+    elif cmd == 'prep':
         prep(*sys.argv[2:5])
     elif cmd == 'finish':
         finish(sys.argv[2], sys.argv[3], *sys.argv[4:])

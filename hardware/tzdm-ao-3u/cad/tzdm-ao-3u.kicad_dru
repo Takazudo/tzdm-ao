@@ -66,7 +66,11 @@
   (condition "A.NetName == '/AO/REF5' || A.NetName == '/AO/REFN5' || A.NetName == '/AO/REF_OUT' || A.NetName == '/AO/REF_RAW' || A.NetName == '/AO/REF_INV' || A.NetName == '/AO/OUT_SENSE' || A.NetName == '/AO/OUT_FB' || A.NetName == '/AO/OUT_TIP'")
   (constraint clearance (min 0.15mm)))
 
-# Light current loops stay off the summing and reference nets.
+# Lamp and CLIP LED current loops stay 0.5 off the summing junctions and the references:
+# bridge nets (LIN/LCV/LOUT _P/_N), U3 drive outputs (*_DRV), sense resistors (*_SNS) and
+# the CLIP LED (CLIP_N, CLIP_A). Exception: U4's own pads. The LM393 pinout (LM393BIPWR,
+# PW-8) puts CLIP_N (pin 7) 0.25 from REFN5 (pin 6); the stubs that leave those pads are
+# pre-routed off centre so all copper outside the two pads keeps 0.5 (preroutes.py).
 (rule "lamp to sense"
-  (condition "(A.NetName == '/AO/LIN_P' || A.NetName == '/AO/LIN_N' || A.NetName == '/AO/LCV_P' || A.NetName == '/AO/LCV_N' || A.NetName == '/AO/LOUT_P' || A.NetName == '/AO/LOUT_N') && (B.NetName == '/AO/SUM_SJ' || B.NetName == '/AO/ATTEN_SJ' || B.NetName == '/AO/INV_SJ' || B.NetName == '/AO/REF5' || B.NetName == '/AO/REFN5')")
+  (condition "(A.NetName == '/AO/LIN_P' || A.NetName == '/AO/LIN_N' || A.NetName == '/AO/LCV_P' || A.NetName == '/AO/LCV_N' || A.NetName == '/AO/LOUT_P' || A.NetName == '/AO/LOUT_N' || A.NetName == '/AO/LIN_DRV' || A.NetName == '/AO/LCV_DRV' || A.NetName == '/AO/LOUT_DRV' || A.NetName == '/AO/LIN_SNS' || A.NetName == '/AO/LCV_SNS' || A.NetName == '/AO/LOUT_SNS' || A.NetName == '/AO/CLIP_N' || A.NetName == '/AO/CLIP_A') && (B.NetName == '/AO/SUM_SJ' || B.NetName == '/AO/ATTEN_SJ' || B.NetName == '/AO/INV_SJ' || B.NetName == '/AO/REF5' || B.NetName == '/AO/REFN5') && !(A.memberOfFootprint('U4') && B.memberOfFootprint('U4'))")
   (constraint clearance (min 0.5mm)))

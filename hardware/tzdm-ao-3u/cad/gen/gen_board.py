@@ -24,7 +24,7 @@ sys.dont_write_bytecode = True
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import layout as L  # noqa: E402
-from preroutes import keepouts  # noqa: E402
+from preroutes import keepouts, part_keepouts  # noqa: E402
 from kutil import mm, pt, frame, dim, npth_footprint, normalize, text  # noqa: E402
 
 CAD = HERE.parent
@@ -72,10 +72,13 @@ HINTS = {
     'D16': ((13.1, 112.7), (90, 270)),
     'D17': ((L.AXIS_X, 112.0), (90, 270)),
     'D18': ((L.AXIS_X, 116.5), (0, 180)),
+    # FAULT_N pull-up beside U5 pin 10, left of the OUT_TIP drive stub's keep-out.
+    'R5': ((4.9, 95.75), (0,)),
 }
 # U5 turned so its D4/D3 edge (pins 4-9: OUT_TIP, OUT_SENSE, OUT_DRV) faces J3 and U3,
 # and its D1/D2 edge (IN_PROT, CV_PROT) faces U1.
-FIXED_ROT = {'U5': 180}
+# U4 keeps pins 5-8 facing U5: its CLIP_N / REFN5 stubs in preroutes.py are written for that.
+FIXED_ROT = {'U5': 180, 'U4': 90}
 REVISION = 'A5-r1'
 STEP = 0.25
 GAP = 0.02
@@ -266,6 +269,11 @@ def build(netlist, mutate=None):
     xs = [lim[0] + i * STEP for i in range(int((lim[2] - lim[0]) / STEP) + 1)]
     ys = [lim[1] + i * STEP for i in range(int((lim[3] - lim[1]) / STEP) + 1)]
 
+    courts = {'B': [], 'F': []}  # courtyards packed so far, for pre-route stub checks
+
+    def pad_xy(ref, num):
+        return frame(next(p for p in fps[ref].Pads() if p.GetNumber() == num).GetPosition())
+
     def pack(ref, target, side='B', euclid=False):
         fp = fps[ref]
         back = side == 'B'
@@ -304,8 +312,14 @@ def build(netlist, mutate=None):
                 continue
             fp.SetOrientationDegrees(rot)
             fp.SetPosition(pt(x, y))
+            # Stubs pre-routed from this part's pads must also clear what is already placed.
+            stubs = part_keepouts(ref, side, box, pad_xy)
+            if any(overlaps(s, o, 0) for s in stubs for o in courts[side]):
+                continue
             placed.append(box)
+            courts[side].append(box)
             add(fp)
+            placed.extend(stubs)
             report['back' if back else 'front'][ref] = [round(x, 4), round(y, 4), rot]
             return (x, y)
         print(json.dumps(report))
