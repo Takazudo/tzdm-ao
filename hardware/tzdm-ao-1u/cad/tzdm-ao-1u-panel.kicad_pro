@@ -1,0 +1,24 @@
+{
+  "board": {
+    "design_settings": {
+      "meta": {
+        "version": 2
+      },
+      "rule_severities": {
+        "lib_footprint_issues": "ignore",
+        "lib_footprint_mismatch": "ignore"
+      },
+      "rules": {
+        "min_copper_edge_clearance": 0.3,
+        "min_hole_to_hole": 0.5,
+        "min_silk_clearance": 0.15,
+        "min_text_height": 1.0,
+        "min_text_thickness": 0.15
+      }
+    }
+  },
+  "meta": {
+    "filename": "tzdm-ao-1u-panel.kicad_pro",
+    "version": 3
+  }
+}

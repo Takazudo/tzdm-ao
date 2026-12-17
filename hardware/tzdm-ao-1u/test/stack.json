@@ -1,0 +1,125 @@
+{
+ "inputs": {
+  "panel_t": {
+   "nominal": 1.6,
+   "tol": 0.1,
+   "source": "JLCPCB: finished thickness tolerance for 1.6 mm FR-4 (\u00b110% applies at >=1.0 mm; \u00b10.16 worst)"
+  },
+  "jack_body": {
+   "nominal": 9.0,
+   "tol": 0.15,
+   "source": "WQP518MA owner fact body depth 9, tolerance 0.15 (NEEDS BENCH)"
+  },
+  "jack_bushing": {
+   "nominal": 5.5,
+   "tol": 0.15,
+   "source": "WQP518MA owner fact bushing 5.5 incl. 1.0 collar, thread M6 4.5 long"
+  },
+  "jack_collar": {
+   "nominal": 1.0,
+   "tol": 0.15,
+   "source": "WQP518MA owner fact"
+  },
+  "jack_tail": {
+   "nominal": 3.5,
+   "tol": 0.15,
+   "source": "WQP518MA owner fact terminal length 3.5 from the seating plane"
+  },
+  "washer": {
+   "nominal": 0.3,
+   "tol": 0.05,
+   "source": "trial; WQP518MA panel hardware UNSOURCED"
+  },
+  "nut": {
+   "nominal": 1.8,
+   "tol": 0.1,
+   "source": "trial (A2); WQP518MA nut UNSOURCED"
+  },
+  "pot_body": {
+   "nominal": 6.0,
+   "tol": 0.5,
+   "source": "Bourns PTV09A drawing 4: depth 6.0 \u00b10.5 from the seating plane"
+  },
+  "pot_shaft": {
+   "nominal": 20.0,
+   "tol": 0.5,
+   "source": "Bourns PTV09A-4020F: shaft L=20 from the seating plane (A2 reads \u00b10.5)"
+  },
+  "pot_flat": {
+   "nominal": 7.0,
+   "tol": 0.0,
+   "source": "Bourns PTV09A F-shaft flat length 7"
+  },
+  "board_t": {
+   "nominal": 0.8,
+   "tol": 0.1,
+   "source": "JLC04081H-3313 0.8 mm four-layer, \u00b10.1 finished"
+  },
+  "led_h": {
+   "nominal": 0.5,
+   "tol": 0.05,
+   "source": "LED0402 shared model height 0.5 (white); supplier drawing not checked here"
+  },
+  "rear_smt": {
+   "nominal": 2.5,
+   "tol": 0.0,
+   "source": "assumed envelope: SMA 2.3 class is the tallest rear SMT"
+  },
+  "ph_header": {
+   "nominal": 6.0,
+   "tol": 0.1,
+   "source": "JST B3B-PH-K-S owner fact height 6.0"
+  },
+  "ph_mated": {
+   "nominal": 8.0,
+   "tol": 0.5,
+   "source": "A2 trial mated PH height 8.0 (8.5 worst); not supplier-confirmed"
+  },
+  "bend": {
+   "nominal": 10.0,
+   "tol": 2.0,
+   "source": "A2 trial cable bend/strain volume 10 (12 worst)"
+  },
+  "knob_gap": {
+   "nominal": 0.5,
+   "tol": 0.0,
+   "source": "A2 requirement: knob skirt gap >= 0.5"
+  }
+ },
+ "z": {
+  "panel_front": -1.6,
+  "board_front": 9.0,
+  "board_back": 9.8,
+  "jack_bushing_tip": -5.5,
+  "nut_front": -3.7,
+  "pot_body_front": 3.0,
+  "pot_shaft_tip": -11.0,
+  "led_top": 8.5,
+  "jack_tail_end": 12.5,
+  "rear_smt": 12.3,
+  "ph_top": 15.8,
+  "ph_mated": 17.8,
+  "installed": 27.8
+ },
+ "results": {
+  "thread_past_nut": 1.8,
+  "thread_past_nut_worst": 1.4,
+  "nut_clear_of_collar": 0.9,
+  "nut_clear_of_collar_worst": 0.65,
+  "pot_body_to_panel": 3.0,
+  "pot_body_to_panel_worst": 2.35,
+  "shaft_free": 9.4,
+  "shaft_free_worst": 8.65,
+  "knob_engagement_max": 7.0,
+  "light_guide_len_flush": 10.1,
+  "bore_radial": 0.2,
+  "bore_radial_worst": 0.05,
+  "jack_bore_radial_worst": 0.075,
+  "pot_bore_radial_worst": 0.15,
+  "bare_depth": 15.8,
+  "bare_depth_worst": 16.15,
+  "installed_depth": 27.8,
+  "installed_depth_worst": 30.55,
+  "jack_tail_past_board": 2.7
+ }
+}

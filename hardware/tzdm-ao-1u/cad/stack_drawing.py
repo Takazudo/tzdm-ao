@@ -1,0 +1,174 @@
+"""Depth/tolerance stack for tzdm-ao-1u and its edge-view drawing (SVG).
+
+Usage: python3 stack_drawing.py OUT.svg [--json OUT.json]
+Z is depth from the panel's rear face (positive into the case). Values marked
+'trial' or 'assumed' are not supplier-confirmed; the source column says which.
+"""
+from pathlib import Path
+import argparse
+import json
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import layout as L  # noqa: E402
+
+# name: (nominal, tolerance, source)
+P = {
+    'panel_t': (L.PANEL_T, 0.10, 'JLCPCB: finished thickness tolerance for 1.6 mm FR-4 (±10% applies at >=1.0 mm; ±0.16 worst)'),
+    'jack_body': (9.0, 0.15, 'WQP518MA owner fact body depth 9, tolerance 0.15 (NEEDS BENCH)'),
+    'jack_bushing': (5.5, 0.15, 'WQP518MA owner fact bushing 5.5 incl. 1.0 collar, thread M6 4.5 long'),
+    'jack_collar': (1.0, 0.15, 'WQP518MA owner fact'),
+    'jack_tail': (3.5, 0.15, 'WQP518MA owner fact terminal length 3.5 from the seating plane'),
+    'washer': (0.3, 0.05, 'trial; WQP518MA panel hardware UNSOURCED'),
+    'nut': (1.8, 0.10, 'trial (A2); WQP518MA nut UNSOURCED'),
+    'pot_body': (6.0, 0.5, 'Bourns PTV09A drawing 4: depth 6.0 ±0.5 from the seating plane'),
+    'pot_shaft': (20.0, 0.5, 'Bourns PTV09A-4020F: shaft L=20 from the seating plane (A2 reads ±0.5)'),
+    'pot_flat': (7.0, 0.0, 'Bourns PTV09A F-shaft flat length 7'),
+    'board_t': (L.BOARD_T, 0.10, 'JLC04081H-3313 0.8 mm four-layer, ±0.1 finished'),
+    'led_h': (0.5, 0.05, 'LED0402 shared model height 0.5 (white); supplier drawing not checked here'),
+    'rear_smt': (2.5, 0.0, 'assumed envelope: SMA 2.3 class is the tallest rear SMT'),
+    'ph_header': (6.0, 0.1, 'JST B3B-PH-K-S owner fact height 6.0'),
+    'ph_mated': (8.0, 0.5, 'A2 trial mated PH height 8.0 (8.5 worst); not supplier-confirmed'),
+    'bend': (10.0, 2.0, 'A2 trial cable bend/strain volume 10 (12 worst)'),
+    'knob_gap': (0.5, 0.0, 'A2 requirement: knob skirt gap >= 0.5'),
+}
+
+
+def stack():
+    v = {k: x[0] for k, x in P.items()}
+    t = {k: x[1] for k, x in P.items()}
+    z = {}
+    z['panel_front'] = -v['panel_t']
+    z['board_front'] = v['jack_body']                 # jack front face seats on the panel rear
+    z['board_back'] = z['board_front'] + v['board_t']
+    z['jack_bushing_tip'] = -v['jack_bushing']
+    z['nut_front'] = -(v['panel_t'] + v['washer'] + v['nut'])
+    z['pot_body_front'] = z['board_front'] - v['pot_body']
+    z['pot_shaft_tip'] = z['board_front'] - v['pot_shaft']
+    z['led_top'] = z['board_front'] - v['led_h']
+    z['jack_tail_end'] = z['board_front'] + v['jack_tail']
+    z['rear_smt'] = z['board_back'] + v['rear_smt']
+    z['ph_top'] = z['board_back'] + v['ph_header']
+    z['ph_mated'] = z['board_back'] + v['ph_mated']
+    z['installed'] = z['ph_mated'] + v['bend']
+    r = {}
+    # jack: thread past the nut; nut fully on thread (not on the collar)
+    r['thread_past_nut'] = z['nut_front'] - z['jack_bushing_tip']
+    r['thread_past_nut_worst'] = r['thread_past_nut'] - t['panel_t'] - t['washer'] - t['nut'] - t['jack_bushing']
+    r['nut_clear_of_collar'] = (v['panel_t'] + v['washer']) - v['jack_collar']
+    r['nut_clear_of_collar_worst'] = r['nut_clear_of_collar'] - t['panel_t'] - t['jack_collar']
+    # pot: body clear of the panel rear, shaft free length in front of the panel
+    r['pot_body_to_panel'] = z['pot_body_front']
+    r['pot_body_to_panel_worst'] = z['pot_body_front'] - t['pot_body'] - t['jack_body']
+    r['shaft_free'] = -z['pot_shaft_tip'] - v['panel_t']
+    r['shaft_free_worst'] = r['shaft_free'] - t['pot_shaft'] - t['jack_body'] - t['panel_t']
+    r['knob_engagement_max'] = min(v['pot_flat'], r['shaft_free_worst'] - v['knob_gap'])
+    # light path
+    r['light_guide_len_flush'] = z['led_top'] + v['panel_t']
+    r['bore_radial'] = (L.LED_BORE_D - L.LIGHT_GUIDE_D) / 2
+    r['bore_radial_worst'] = r['bore_radial'] - 0.10 - 0.05
+    r['jack_bore_radial_worst'] = (L.JACK_BORE_D - 0.1 - (6.0 + 0.15)) / 2 - 0.10
+    r['pot_bore_radial_worst'] = (L.POT_BORE_D - 0.1 - 6.0) / 2 - 0.20
+    # depth
+    r['bare_depth'] = max(z['ph_top'], z['jack_tail_end'], z['rear_smt'])
+    r['bare_depth_worst'] = r['bare_depth'] + t['jack_body'] + t['board_t'] + t['ph_header']
+    r['installed_depth'] = z['installed']
+    r['installed_depth_worst'] = (z['board_back'] + t['jack_body'] + t['board_t'] + v['ph_mated'] + t['ph_mated']
+                                  + v['bend'] + t['bend'])
+    r['jack_tail_past_board'] = z['jack_tail_end'] - z['board_back']
+    return v, t, z, {k: round(x, 3) for k, x in r.items()}
+
+
+def svg(z, r, out):
+    S = 11.0
+    W, H = 1240, 1270
+    s = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" '
+         'font-family="DejaVu Sans,sans-serif" font-size="12">', f'<rect width="{W}" height="{H}" fill="white"/>']
+    ph = L.PANEL_H
+    by0, by1 = L.BOARD_Y
+    rail = (ph - L.RAIL_OPENING) / 2
+    s.append('<text x="20" y="30" font-size="18" fill="#163346">tzdm-ao-1u · depth stack · Z from the panel rear face (mm) · '
+             'nominal; worst cases below</text>')
+
+    def section(oy, title, parts):
+        ox = 40
+
+        def X(zv):
+            return ox + S * (zv + 23)
+
+        def Y(yv):
+            return oy + S * yv
+        s.append(f'<text x="20" y="{oy - 14}" font-size="15" fill="#163346">{title}</text>')
+        legend = []
+
+        def box(z0, z1, y0, y1, fill, label=None):
+            s.append(f'<rect x="{X(z0):.1f}" y="{Y(y0):.1f}" width="{S * (z1 - z0):.1f}" height="{S * (y1 - y0):.1f}" '
+                     f'fill="{fill}" stroke="#163346" stroke-width="0.8"/>')
+            if label:
+                legend.append((fill, label))
+        box(-P['panel_t'][0], 0, 0, ph, '#dfe7eb', 'panel 1.6 FR-4 (Z -1.6..0)')
+        box(0, 30, 0, rail, '#eeeeee', f'rail-lip zone, {rail:.3f} each edge (22.5 opening)')
+        box(0, 30, ph - rail, ph, '#eeeeee')
+        box(z['board_front'], z['board_back'], by0, by1, '#188273', 'board 0.8, front face Z 9.0')
+        for p in parts:
+            box(*p)
+        for zv in sorted({0, z['board_front'], z['board_back'], z['ph_top'], z['installed'], z['pot_shaft_tip'],
+                          z['nut_front'], z['jack_bushing_tip']}):
+            s.append(f'<line x1="{X(zv):.1f}" y1="{Y(ph) + 6:.1f}" x2="{X(zv):.1f}" y2="{Y(ph) + 18:.1f}" stroke="#163346"/>')
+        ticks = sorted({0, z['board_front'], z['ph_top'], z['installed'], z['pot_shaft_tip'], z['jack_bushing_tip']})
+        for zv in ticks:
+            s.append(f'<text x="{X(zv) - 10:.1f}" y="{Y(ph) + 32:.1f}">{zv:.1f}</text>')
+        for i, (fill, label) in enumerate(legend):
+            yy = oy + 18 * i
+            s.append(f'<rect x="{X(31):.1f}" y="{yy - 10}" width="14" height="12" fill="{fill}" stroke="#163346"/>')
+            s.append(f'<text x="{X(31) + 20:.1f}" y="{yy}">{label}</text>')
+    y = L.STATIONS['J3']['y']
+    yl = L.LEDS['D19']['y']
+    section(80, 'A · section through J3 (OUT) and the OUT/CLIP lights', [
+        (0, z['board_front'], y - 6.0, y + 4.5, '#334c61', 'WQP518MA body 9 (axis 6 below top)'),
+        (z['jack_bushing_tip'], 0, y - 3.0, y + 3.0, '#8297a3', 'bushing 5.5 incl. 1.0 collar, M6 thread'),
+        (z['nut_front'], -P['panel_t'][0], y - 4.0, y + 4.0, '#b7cad3', 'washer 0.3 + nut 1.8 (trial)'),
+        (-22, z['nut_front'], y - 4.0, y + 4.0, '#e9eef1', 'Ø8 plug barrel (trial)'),
+        (-P['panel_t'][0], z['led_top'], yl - 0.9, yl + 0.9, '#ffe758', 'Ø1.8 light guide in Ø2.2 bore'),
+        (z['board_front'], z['jack_tail_end'], y - 6.6, y - 6.2, '#334c61', None),
+        (z['board_back'], z['rear_smt'], 21.0, 29.0, '#9fc8bf', 'rear SMT envelope 2.5'),
+    ])
+    yp = L.STATIONS['RV2']['y']
+    section(620, 'B · section through RV2 (OFFSET) and J4 power', [
+        (z['pot_body_front'], z['board_front'], yp - 5.0, yp + 5.0, '#da9046', 'PTV09A body 6.0 ±0.5'),
+        (z['pot_shaft_tip'], z['pot_body_front'], yp - 3.0, yp + 3.0, '#f2c58f', 'Ø6 shaft L 20 from seating plane'),
+        (z['pot_shaft_tip'], z['pot_shaft_tip'] + 7.0, yp - 5.0, yp + 5.0, '#fbe3c4', 'Ø10 knob on 7 flat (trial)'),
+        (z['board_back'], z['ph_top'], 10.5, 15.3, '#b74459', 'JST B3B-PH-K header 6.0'),
+        (z['ph_top'], z['ph_mated'], 10.8, 15.0, '#e7a0ab', 'mated PHR-3 to 8.0 (trial)'),
+        (z['ph_mated'], z['installed'], 11.3, 14.5, '#f6d5da', 'cable bend / strain 10 (trial)'),
+    ])
+    lines = [f'bare electronics {r["bare_depth"]:.1f} (worst {r["bare_depth_worst"]:.1f}) · installed with mated PH + bend '
+             f'{r["installed_depth"]:.1f} (worst {r["installed_depth_worst"]:.1f})',
+             f'thread past nut {r["thread_past_nut"]:.2f} (worst {r["thread_past_nut_worst"]:.2f}) · nut start past collar '
+             f'{r["nut_clear_of_collar"]:.2f} (worst {r["nut_clear_of_collar_worst"]:.2f})',
+             f'shaft free {r["shaft_free"]:.2f} (worst {r["shaft_free_worst"]:.2f}) · pot body to panel {r["pot_body_to_panel"]:.2f} '
+             f'(worst {r["pot_body_to_panel_worst"]:.2f})',
+             f'light guide {r["light_guide_len_flush"]:.2f} for a flush face · Ø2.2 bore radial {r["bore_radial"]:.2f} '
+             f'(worst {r["bore_radial_worst"]:.2f}) · jack tail past board {r["jack_tail_past_board"]:.2f}']
+    for i, line in enumerate(lines):
+        s.append(f'<text x="20" y="{H - 90 + 20 * i}" font-size="13" fill="#163346">{line}</text>')
+    s.append('</svg>')
+    Path(out).write_text('\n'.join(s) + '\n')
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('svg')
+    ap.add_argument('--json')
+    a = ap.parse_args()
+    v, t, z, r = stack()
+    svg(z, r, a.svg)
+    if a.json:
+        Path(a.json).write_text(json.dumps(dict(inputs={k: dict(nominal=x[0], tol=x[1], source=x[2]) for k, x in P.items()},
+                                                z={k: round(x, 3) for k, x in z.items()}, results=r), indent=1) + '\n')
+    for k, x in r.items():
+        print(f'{k:28s} {x:8.3f}')
+
+
+if __name__ == '__main__':
+    main()
