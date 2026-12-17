@@ -1,0 +1,245 @@
+{
+ "pot_courtyard": [
+  -6.75,
+  -5.25,
+  6.75,
+  8.1
+ ],
+ "jack_courtyard": [
+  -4.75,
+  -7.65,
+  4.75,
+  6.25
+ ],
+ "led_courtyard": [
+  -1.05,
+  -0.75,
+  1.05,
+  0.5
+ ],
+ "allowances": {
+  "edge": 0.3,
+  "pair": 0.4,
+  "sweep": 0.6,
+  "finger": 6.0,
+  "knob": 10.0,
+  "plug": 8.0,
+  "nut": 8.0,
+  "screw_head": 5.5
+ },
+ "packing": {
+  "min_board_width": 51.9,
+  "rotations": [
+   90,
+   90,
+   0,
+   90,
+   90
+  ],
+  "stack": [
+   0,
+   0,
+   0,
+   0,
+   1
+  ],
+  "order": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "parts": [
+   "P",
+   "P",
+   "J",
+   "J",
+   "J"
+  ],
+  "available_height": 21.0
+ },
+ "packing_bare_courtyards": {
+  "min_board_width": 50.1,
+  "rotations": [
+   90,
+   90,
+   0,
+   90,
+   90
+  ],
+  "stack": [
+   0,
+   0,
+   0,
+   0,
+   1
+  ],
+  "order": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "parts": [
+   "P",
+   "P",
+   "J",
+   "J",
+   "J"
+  ],
+  "available_height": 21.6
+ },
+ "available_board_width": {
+  "10": 49.7,
+  "12": 59.8,
+  "14": 70.0
+ },
+ "packing_margin": {
+  "10": -2.2,
+  "12": 7.9,
+  "14": 18.1
+ },
+ "rows": [
+  {
+   "hp": 10,
+   "kind": "row",
+   "face_w": 50.5,
+   "board_w": 49.7,
+   "edge_x": 0.35,
+   "edge_y": 0.325,
+   "pair": -1.9,
+   "worst_pair": "J1/RV2",
+   "sweep": 0.579,
+   "worst_sweep": "J1/J2",
+   "knob_free": 3.241,
+   "screw": 4.852,
+   "led_bore": null,
+   "face_x": 1.5,
+   "rail_per_side": 0.45,
+   "edge_x_res": 0.05,
+   "edge_y_res": 0.025,
+   "pair_res": -2.3,
+   "finger_res": -2.759,
+   "worst_residual": -2.759,
+   "verdict": "fail"
+  },
+  {
+   "hp": 10,
+   "kind": "stack",
+   "face_w": 50.5,
+   "board_w": 49.7,
+   "edge_x": 0.136,
+   "edge_y": 0.833,
+   "pair": -0.455,
+   "worst_pair": "RV1/RV2",
+   "sweep": 1.642,
+   "worst_sweep": "J3/RV2",
+   "knob_free": 3.045,
+   "screw": 4.878,
+   "led_bore": 3.166,
+   "face_x": 1.286,
+   "rail_per_side": 0.45,
+   "edge_x_res": -0.164,
+   "edge_y_res": 0.533,
+   "pair_res": -0.855,
+   "finger_res": -2.955,
+   "worst_residual": -2.955,
+   "verdict": "fail"
+  },
+  {
+   "hp": 12,
+   "kind": "row",
+   "face_w": 60.6,
+   "board_w": 59.8,
+   "edge_x": 0.5,
+   "edge_y": 2.125,
+   "pair": 0.7,
+   "worst_pair": "RV1/RV2",
+   "sweep": 1.7,
+   "worst_sweep": "J1/J2",
+   "knob_free": 4.2,
+   "screw": 7.551,
+   "led_bore": null,
+   "face_x": 1.9,
+   "rail_per_side": 0.45,
+   "edge_x_res": 0.2,
+   "edge_y_res": 1.825,
+   "pair_res": 0.3,
+   "finger_res": -1.8,
+   "worst_residual": -1.8,
+   "verdict": "fail"
+  },
+  {
+   "hp": 12,
+   "kind": "stack",
+   "face_w": 60.6,
+   "board_w": 59.8,
+   "edge_x": 0.8,
+   "edge_y": 0.833,
+   "pair": 0.55,
+   "worst_pair": "D14/RV1",
+   "sweep": 1.834,
+   "worst_sweep": "J1/J2",
+   "knob_free": 6.5,
+   "screw": 4.936,
+   "led_bore": 3.353,
+   "face_x": 1.95,
+   "rail_per_side": 0.45,
+   "edge_x_res": 0.5,
+   "edge_y_res": 0.533,
+   "pair_res": 0.15,
+   "finger_res": 0.5,
+   "worst_residual": 0.15,
+   "verdict": "pass"
+  },
+  {
+   "hp": 14,
+   "kind": "row",
+   "face_w": 70.8,
+   "board_w": 70.0,
+   "edge_x": 1.65,
+   "edge_y": 2.125,
+   "pair": 2.5,
+   "worst_pair": "J1/J2",
+   "sweep": 3.4,
+   "worst_sweep": "J1/J2",
+   "knob_free": 6.0,
+   "screw": 7.623,
+   "led_bore": null,
+   "face_x": 2.8,
+   "rail_per_side": 0.45,
+   "edge_x_res": 1.35,
+   "edge_y_res": 1.825,
+   "pair_res": 2.1,
+   "finger_res": 0.0,
+   "worst_residual": 0.0,
+   "verdict": "pass"
+  },
+  {
+   "hp": 14,
+   "kind": "stack",
+   "face_w": 70.8,
+   "board_w": 70.0,
+   "edge_x": 1.471,
+   "edge_y": 0.833,
+   "pair": 0.6,
+   "worst_pair": "D14/J2",
+   "sweep": 1.834,
+   "worst_sweep": "J1/J2",
+   "knob_free": 9.989,
+   "screw": 5.033,
+   "led_bore": 3.353,
+   "face_x": 2.621,
+   "rail_per_side": 0.45,
+   "edge_x_res": 1.171,
+   "edge_y_res": 0.533,
+   "pair_res": 0.2,
+   "finger_res": 3.989,
+   "worst_residual": 0.2,
+   "verdict": "pass"
+  }
+ ],
+ "selected_hp": 12
+}

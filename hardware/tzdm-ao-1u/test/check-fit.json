@@ -1,0 +1,77 @@
+{
+ "design": {
+  "fails": [],
+  "info": {
+   "axis_offsets": {
+    "B_J1": 0.0,
+    "B_J2": 0.0,
+    "B_J3": 0.0,
+    "B_RV1": 0.0,
+    "B_RV2": 0.0,
+    "L_D14": 0.0,
+    "L_D19": 0.0,
+    "L_D20": 0.0,
+    "L_D9": 0.0
+   },
+   "board_outline": [
+    0.4,
+    9.025,
+    60.2,
+    30.625
+   ],
+   "drc_types": [],
+   "drc_violations": 0,
+   "face_margin": 0.4,
+   "footprints": 97,
+   "front": 29,
+   "panel": [
+    60.6,
+    39.65
+   ],
+   "panel_drc_violations": 0,
+   "parity": 0,
+   "rail_margin": 0.45,
+   "rear": 68,
+   "tht": [
+    "J1",
+    "J2",
+    "J3",
+    "J4",
+    "RV1",
+    "RV2"
+   ],
+   "tht_relief_min": 0.6,
+   "unconnected": 208
+  }
+ },
+ "negative": {
+  "missing part": {
+   "first": [
+    "placement: J2 placed 0 times"
+   ],
+   "rejected": true,
+   "total": 2
+  },
+  "overlapping courtyard": {
+   "first": [
+    "drc: courtyards_overlap ['Footprint C8', 'Footprint C7']"
+   ],
+   "rejected": true,
+   "total": 7
+  },
+  "shifted jack": {
+   "first": [
+    "axis: J3 is 0.300 mm from panel hole B_J3"
+   ],
+   "rejected": true,
+   "total": 4
+  },
+  "wrong footprint": {
+   "first": [
+    "footprint: C1 is tzdm-ao:C_0603_1608Metric, schematic tzdm-ao:C_1206_3216Metric"
+   ],
+   "rejected": true,
+   "total": 3
+  }
+ }
+}

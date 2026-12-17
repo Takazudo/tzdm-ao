@@ -1,0 +1,428 @@
+"""Generate cad/tzdm-ao-1u.kicad_pcb deterministically (placement only, no routing).
+
+Run with the KiCad python: /usr/bin/python3 gen_board.py [--netlist NET.xml]
+Without --netlist the KiCad XML netlist is exported from the project schematic with
+kicad-cli into a temporary directory. Every fitted symbol becomes exactly one
+footprint with its schematic UUID path, value, footprint ID and pad nets.
+"""
+from math import hypot
+from pathlib import Path
+import argparse
+import json
+import re
+import subprocess
+import sys
+import tempfile
+import uuid
+import xml.etree.ElementTree as ET
+
+import pcbnew
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import layout as L  # noqa: E402
+from kicad_helpers import stamp  # noqa: E402
+
+PROJECT = L.CAD / 'tzdm-ao-1u.kicad_pro'
+SCH = L.CAD / 'tzdm-ao-1u.kicad_sch'
+PCB = L.CAD / 'tzdm-ao-1u.kicad_pcb'
+PLACEMENT = L.CAD / 'placement.json'
+NS = uuid.UUID('6f4b8d0e-2c55-4c41-9a1f-0a0e1a401000')
+
+POWER = {'/AO/AGND', '/AO/VCC', '/AO/VEE', '/AO/POS_RAW', '/AO/NEG_RAW', '/AO/POS_D', '/AO/NEG_D'}
+SENSE_PATTERNS = ['/AO/OUT_SENSE', '/AO/OUT_FB', '/AO/OUT_TIP', '/AO/REF*', '/AO/*_SJ', '/AO/*_TIP',
+                  '/AO/*_PROT', '/AO/*_CLAMP', '/AO/ATTEN_G', '/AO/MANUAL_G', '/AO/ATTEN_W', '/AO/MANUAL_W']
+SMT_GAP = 0.10          # courtyard-to-courtyard on the rear
+THT_RELIEF = 0.60       # rear keepout radius beyond a front THT pad (lead tail, fillet, assembler access)
+GRID = 0.25
+DEBUG = None
+
+
+_IO = []
+_KEEP = []
+
+
+def load_fp(name):
+    """FootprintLoad through one retained plugin (pcbnew.FootprintLoad drops its plugin between calls)."""
+    if not _IO:
+        _IO.append(pcbnew.PCB_IO_KICAD_SEXPR())
+    return _IO[0].FootprintLoad(str(L.LIB), name)
+
+
+def mm(v):
+    return pcbnew.FromMM(float(v))
+
+
+def kpt(x, y):
+    return pcbnew.VECTOR2I(mm(L.ORIGIN[0] + x), mm(L.ORIGIN[1] + y))
+
+
+def export_netlist(out):
+    subprocess.run(['kicad-cli', 'sch', 'export', 'netlist', '--format', 'kicadxml', '-o', str(out), str(SCH)],
+                   check=True, capture_output=True)
+
+
+def read_netlist(path):
+    root = ET.parse(path).getroot()
+    comps = {}
+    for c in root.find('components'):
+        fields = {f.get('name'): (f.text or '') for f in c.iter('field')}
+        sheet = c.find('sheetpath').get('tstamps')
+        stamps = c.findtext('tstamps').split()
+        comps[c.get('ref')] = dict(value=c.findtext('value'), footprint=c.findtext('footprint'),
+                                   path=sheet + stamps[0], sheetname=c.find('sheetpath').get('names'),
+                                   sheetfile=fields.get('Sheetfile', ''), role=fields.get('Role', ''), fields=fields,
+                                   dnp=any(p.get('name') == 'dnp' for p in c.iter('property')),
+                                   excluded=any(p.get('name') == 'exclude_from_board' for p in c.iter('property')))
+    nets = {}
+    for n in root.find('nets'):
+        for node in n:
+            nets[(node.get('ref'), node.get('pin'))] = n.get('name')
+    return comps, nets
+
+
+def local_bbox(board, name, deg, back, cache={}):
+    """Courtyard bbox (mm) of a footprint placed at the origin, from KiCad's own geometry."""
+    key = (name, deg, back)
+    if key not in cache:
+        fp = load_fp(name)
+        if not _KEEP:
+            _KEEP.append(pcbnew.BOARD())
+        _KEEP[0].Add(fp)
+        fp.SetPosition(pcbnew.VECTOR2I(0, 0))
+        if back:
+            fp.Flip(fp.GetPosition(), pcbnew.FLIP_DIRECTION_LEFT_RIGHT)
+        fp.SetOrientationDegrees(deg)
+        fp.BuildCourtyardCaches()
+        bb = fp.GetCourtyard(pcbnew.B_CrtYd if back else pcbnew.F_CrtYd).BBox()
+        pads = [(p.GetNumber(), pcbnew.ToMM(p.GetPosition().x), pcbnew.ToMM(p.GetPosition().y),
+                 max(pcbnew.ToMM(p.GetSize(pcbnew.F_Cu).x), pcbnew.ToMM(p.GetSize(pcbnew.F_Cu).y)))
+                for p in fp.Pads()]
+        cache[key] = ((pcbnew.ToMM(bb.GetLeft()), pcbnew.ToMM(bb.GetTop()),
+                       pcbnew.ToMM(bb.GetRight()), pcbnew.ToMM(bb.GetBottom())), pads)
+    return cache[key]
+
+
+def plan(board, comps, nets):
+    """Deterministic placement plan: fixed panel parts, then greedy rear packing by connectivity."""
+    placed = {}
+    for ref, s in L.STATIONS.items():
+        placed[ref] = dict(x=s['x'], y=s['y'], rot=s['rot'], side='F')
+    for ref, s in L.LEDS.items():
+        placed[ref] = dict(x=s['x'], y=s['y'], rot=s['rot'], side='F')
+    placed['J4'] = dict(x=L.J4['x'], y=L.J4['y'], rot=L.J4['rot'], side='B')
+
+    def geom(ref):
+        p = placed[ref]
+        bbox, pads = local_bbox(board, L.footprint_name(comps[ref]['footprint']), p['rot'], p['side'] == 'B')
+        rect = (p['x'] + bbox[0], p['y'] + bbox[1], p['x'] + bbox[2], p['y'] + bbox[3])
+        return rect, [(n, p['x'] + x, p['y'] + y, d) for n, x, y, d in pads]
+
+    lo_x, hi_x = L.BOARD_X[0] + L.EDGE_ALLOW, L.BOARD_X[1] - L.EDGE_ALLOW
+    lo_y, hi_y = L.BOARD_Y[0] + L.EDGE_ALLOW, L.BOARD_Y[1] - L.EDGE_ALLOW
+    rear_rects = [geom('J4')[0]]
+    tht_keep = []
+    for ref in list(L.STATIONS):
+        for n, x, y, d in geom(ref)[1]:
+            tht_keep.append((x, y, d / 2 + THT_RELIEF))
+    front_rects = [geom(r)[0] for r in placed if placed[r]['side'] == 'F']
+    for n, x, y, d in geom('J4')[1]:
+        tht_keep.append((x, y, d / 2 + THT_RELIEF))
+
+    pad_pos = {}
+    for ref in placed:
+        for n, x, y, d in geom(ref)[1]:
+            pad_pos[(ref, n)] = (x, y)
+
+    smt = sorted(r for r in comps if r not in placed)
+    ic_order = ['U5', 'U1', 'U2', 'U3', 'U4', 'U6']
+    rest = [r for r in smt if r not in ic_order]
+
+    def target(ref):
+        role = comps[ref]['role']
+        m = re.match(r'(U\d) (VCC|VEE) (decoupling|local)', role)
+        if m and m.group(1) in placed:
+            u, rail = m.group(1), '/AO/' + m.group(2)
+            pins = [pad_pos[k] for k, net in nets.items() if k[0] == u and net == rail and k in pad_pos]
+            if pins:
+                return pins[0], 3.0
+        pts = []
+        for (r, pin), net in nets.items():
+            if r != ref or net in POWER or net.startswith('unconnected'):
+                continue
+            for (r2, p2), n2 in nets.items():
+                if n2 == net and r2 != ref and (r2, p2) in pad_pos:
+                    pts.append(pad_pos[(r2, p2)])
+        if not pts:
+            for (r, pin), net in nets.items():
+                if r == ref and net in ('/AO/POS_RAW', '/AO/NEG_RAW', '/AO/POS_D', '/AO/NEG_D'):
+                    pts.append(pad_pos[('J4', '2')])
+        if not pts:
+            return ((lo_x + hi_x) / 2, (lo_y + hi_y) / 2), 0.0
+        return (sum(p[0] for p in pts) / len(pts), sum(p[1] for p in pts) / len(pts)), 0.0
+
+    def links(ref):
+        mine = {net for (r, _), net in nets.items() if r == ref and net not in POWER}
+        return sum(1 for (r, _), net in nets.items() if r in placed and net in mine)
+
+    anchors = {'U5': (24.25, 16.0), 'U1': (20.5, 22.0), 'U2': (36.0, 22.0), 'U3': (48.0, 16.5),
+               'U4': (52.0, 25.0), 'U6': (44.0, 12.5)}
+
+    front_keep = [(x, y, d / 2 + THT_RELIEF) for n, x, y, d in geom('J4')[1]]
+    for ref in L.LEDS:
+        r = geom(ref)[0]
+        # light column above each LED stays clear of other front parts
+        front_rects.append((r[0] - 0.4, r[1] - 0.4, r[2] + 0.4, r[3] + 0.4))
+
+    def put(ref, tgt, rots, sides=('B', 'F')):
+        name = L.footprint_name(comps[ref]['footprint'])
+        tx, ty = tgt
+        nx = int((hi_x - lo_x) / GRID) + 1
+        ny = int((hi_y - lo_y) / GRID) + 1
+        cands = sorted((hypot(lo_x + i * GRID - tx, lo_y + j * GRID - ty), lo_x + i * GRID, lo_y + j * GRID)
+                       for i in range(nx) for j in range(ny))
+        for side in sides:
+            rects = rear_rects if side == 'B' else front_rects
+            keep = tht_keep if side == 'B' else front_keep
+            best = None
+            for dist, x, y in cands:
+                for rot in rots:
+                    bbox, pads = local_bbox(board, name, rot, side == 'B')
+                    rect = (x + bbox[0], y + bbox[1], x + bbox[2], y + bbox[3])
+                    if rect[0] < lo_x or rect[2] > hi_x or rect[1] < lo_y or rect[3] > hi_y:
+                        continue
+                    if any(L.rect_gap(rect, o) < SMT_GAP for o in rects):
+                        continue
+                    if any(hypot(max(rect[0] - cx, 0, cx - rect[2]), max(rect[1] - cy, 0, cy - rect[3])) < r
+                           for cx, cy, r in keep):
+                        continue
+                    best = (dist, x, y, rot, rect, pads)
+                    break
+                if best:
+                    break
+            if best:
+                _, x, y, rot, rect, pads = best
+                placed[ref] = dict(x=round(x, 3), y=round(y, 3), rot=rot, side=side)
+                rects.append(rect)
+                for n, px, py, d in pads:
+                    pad_pos[(ref, n)] = (x + px, y + py)
+                return
+        if DEBUG:
+            Path(DEBUG).write_text(json.dumps(dict(placed=placed, rear=rear_rects, front=front_rects, keep=tht_keep)))
+        raise SystemExit(f'no position for {ref}')
+
+    for ref in ic_order:
+        put(ref, anchors[ref], (0, 90, 180, 270))
+    # local decoupling next: 100 nF first, then 1 uF, each at its IC supply pin
+    decs = sorted((r for r in rest if re.match(r'U\d (VCC|VEE) (decoupling|local)', comps[r]['role'])),
+                  key=lambda r: ('local' in comps[r]['role'], int(r[1:])))
+    for ref in decs:
+        rest.remove(ref)
+        put(ref, target(ref)[0], (0, 90, 180, 270))
+    for ref in sorted((r for r in rest if r.startswith('TP')), key=lambda r: int(r[2:])):
+        rest.remove(ref)
+        put(ref, target(ref)[0], (0,), sides=('B',))
+    def area(ref):
+        b, _ = local_bbox(board, L.footprint_name(comps[ref]['footprint']), 0, True)
+        return round((b[2] - b[0]) * (b[3] - b[1]), 1)
+    while rest:
+        rest.sort(key=lambda r: (-area(r) if area(r) > 9 else 0, -links(r), r))
+        ref = rest.pop(0)
+        tgt, _ = target(ref)
+        put(ref, tgt, (0, 90, 180, 270))
+    if DEBUG:
+        Path(DEBUG).write_text(json.dumps(dict(placed=placed, rear=rear_rects, front=front_rects, keep=tht_keep)))
+    return placed, front_rects
+
+
+def build(netlist):
+    comps, nets = read_netlist(netlist)
+    fitted = {r: c for r, c in comps.items() if not c['dnp'] and not c['excluded']}
+    board = pcbnew.BOARD()
+    board.SetCopperLayerCount(4)
+    ds = board.GetDesignSettings()
+    ds.SetBoardThickness(mm(L.BOARD_T))
+    placed, _ = plan(board, fitted, nets)
+
+    netitems = {}
+    for name in sorted(set(nets.values())):
+        ni = pcbnew.NETINFO_ITEM(board, name)
+        board.Add(ni)
+        netitems[name] = ni
+
+    for ref in sorted(fitted, key=lambda r: (re.sub(r'\d', '', r), int(re.sub(r'\D', '', r)))):
+        c = fitted[ref]
+        name = L.footprint_name(c['footprint'])
+        fp = load_fp(name)
+        fp.SetFPID(pcbnew.LIB_ID('tzdm-ao', name))
+        fp.SetUuid(pcbnew.KIID(str(uuid.uuid5(NS, 'footprint-' + ref))))
+        fp.SetReference(ref)
+        fp.SetValue(c['value'])
+        fp.SetPath(pcbnew.KIID_PATH(c['path']))
+        fp.SetSheetname(c['sheetname'])
+        fp.SetSheetfile('ao.kicad_sch')
+        board.Add(fp)
+        p = placed[ref]
+        fp.SetPosition(kpt(p['x'], p['y']))
+        if p['side'] == 'B':
+            fp.Flip(fp.GetPosition(), pcbnew.FLIP_DIRECTION_LEFT_RIGHT)
+        fp.SetOrientationDegrees(p['rot'])
+        for pad in fp.Pads():
+            net = nets.get((ref, pad.GetNumber()))
+            if net:
+                pad.SetNet(netitems[net])
+        for fname, fval in sorted(c['fields'].items()):
+            if fname in ('Footprint', 'Datasheet', 'Description', 'Value', 'Reference'):
+                continue
+            fp.SetField(fname, fval)
+            fp.GetField(fname).SetVisible(False)
+        refv = fp.Reference()
+        refv.SetVisible(False)  # dense 1U card: designators live on the fab drawing and CPL
+        refv.SetTextSize(pcbnew.VECTOR2I(mm(1.0), mm(1.0)))
+        refv.SetTextThickness(mm(0.15))
+
+    # Board outline
+    x0, x1 = L.BOARD_X
+    y0, y1 = L.BOARD_Y
+    corners = [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
+    for a, b in zip(corners, corners[1:] + corners[:1]):
+        seg = pcbnew.PCB_SHAPE(board)
+        seg.SetShape(pcbnew.SHAPE_T_SEGMENT)
+        seg.SetLayer(pcbnew.Edge_Cuts)
+        seg.SetWidth(mm(0.05))
+        seg.SetStart(kpt(*a))
+        seg.SetEnd(kpt(*b))
+        stamp(seg)
+        board.Add(seg)
+
+    # User-layer mechanical references: panel outline, rail-lip opening, panel bores.
+    def rect(layer, xa, ya, xb, yb):
+        r = pcbnew.PCB_SHAPE(board)
+        r.SetShape(pcbnew.SHAPE_T_RECT)
+        r.SetLayer(layer)
+        r.SetWidth(mm(0.05))
+        r.SetStart(kpt(xa, ya))
+        r.SetEnd(kpt(xb, yb))
+        stamp(r)
+        board.Add(r)
+
+    rect(pcbnew.User_1, 0, 0, L.PANEL_W, L.PANEL_H)
+    ro = (L.PANEL_H - L.RAIL_OPENING) / 2
+    rect(pcbnew.User_1, 0, ro, L.PANEL_W, L.PANEL_H - ro)
+    # fabrication dimensions (Dwgs.User): outline, and every panel-facing axis from the board's left/top edge
+    from kicad_helpers import dim
+    dim(board, (x0, y1), (x1, y1), 4.0, 'x')
+    dim(board, (x1, y0), (x1, y1), 4.0, 'y')
+    axes = dict(L.STATIONS, **L.LEDS)
+    for i, xv in enumerate(sorted({round(s['x'], 3) for s in axes.values()})):
+        dim(board, (x0, y0), (xv, y0), -(2.0 + 1.5 * i), 'x', size=0.7)
+    for i, yv in enumerate(sorted({round(s['y'], 3) for s in axes.values()})):
+        dim(board, (x0, y0), (x0, yv), -(2.0 + 1.5 * i), 'y', size=0.7)
+    jx, jy = placed['J4']['x'], placed['J4']['y']
+    dim(board, (x0, y1), (jx, jy), 8.0, 'x', size=0.7)
+    pcbnew.SaveBoard(str(PCB), board)
+    postprocess()
+    PLACEMENT.write_text(json.dumps({r: placed[r] for r in sorted(placed)}, indent=1, sort_keys=True) + '\n')
+    return placed
+
+
+STACKUP = '''    (stackup
+      (layer "F.SilkS" (type "Top Silk Screen"))
+      (layer "F.Paste" (type "Top Solder Paste"))
+      (layer "F.Mask" (type "Top Solder Mask") (thickness 0.01))
+      (layer "F.Cu" (type "copper") (thickness 0.035))
+      (layer "dielectric 1" (type "prepreg") (thickness 0.0994) (material "FR4 3313") (epsilon_r 4.1) (loss_tangent 0.02))
+      (layer "In1.Cu" (type "copper") (thickness 0.0152))
+      (layer "dielectric 2" (type "core") (thickness 0.5) (material "FR4") (epsilon_r 4.6) (loss_tangent 0.02))
+      (layer "In2.Cu" (type "copper") (thickness 0.0152))
+      (layer "dielectric 3" (type "prepreg") (thickness 0.0994) (material "FR4 3313") (epsilon_r 4.1) (loss_tangent 0.02))
+      (layer "B.Cu" (type "copper") (thickness 0.035))
+      (layer "B.Mask" (type "Bottom Solder Mask") (thickness 0.01))
+      (layer "B.Paste" (type "Bottom Solder Paste"))
+      (layer "B.SilkS" (type "Bottom Silk Screen"))
+      (copper_finish "ENIG")
+      (dielectric_constraints no)
+    )
+'''
+
+
+def postprocess():
+    """Insert the JLC04081H-3313 stackup, name inner layers, make UUIDs and dates deterministic."""
+    text = PCB.read_text()
+    assert '(stackup' not in text
+    assert text.count('\t(setup\n') == 1
+    text = text.replace('\t(setup\n', '\t(setup\n' + STACKUP.replace('    ', '\t'), 1)
+    counter = [0]
+
+    def det(m):
+        counter[0] += 1
+        return f'(uuid "{uuid.uuid5(NS, "a4-1u-%d" % counter[0])}")'
+    text = re.sub(r'\(uuid "[0-9a-f-]{36}"\)', det, text)
+    PCB.write_text(text)
+
+
+# JLCPCB PCB capabilities page (fetched 2026-12-17): multilayer 1 oz track/space 0.09/0.09 (rounded up
+# to 0.10), via hole 0.15 min / 0.2 preferred with diameter >= hole + 0.1 (0.2-0.25 holes under 0.45 cost
+# more), PTH annular 0.15 min / 0.20 recommended, pad hole-to-hole 0.45, PTH-to-track 0.28, copper to
+# routed edge 0.2, silk text >= 1.0 high / 0.15 stroke, pad-to-silk 0.15. Values are project minima.
+RULES = dict(min_clearance=0.10, min_track_width=0.10, min_via_diameter=0.45, min_via_annular_width=0.125,
+             min_through_hole_diameter=0.20, min_hole_to_hole=0.45, min_hole_clearance=0.28,
+             min_copper_edge_clearance=0.30, min_silk_clearance=0.15, min_text_height=1.0,
+             min_text_thickness=0.15, min_microvia_diameter=0.2, min_microvia_drill=0.1,
+             solder_mask_to_copper_clearance=0.0, use_height_for_length_calcs=True, max_error=0.005,
+             min_resolved_spokes=2, min_groove_width=0.0)
+CLASSES = [
+    dict(name='Default', clearance=0.15, track_width=0.20, via_diameter=0.6, via_drill=0.3),
+    dict(name='Power', clearance=0.20, track_width=0.50, via_diameter=0.8, via_drill=0.4),
+    dict(name='Sense', clearance=0.25, track_width=0.20, via_diameter=0.6, via_drill=0.3),
+]
+
+
+def write_project():
+    pro = json.loads(PROJECT.read_text())
+    classes = []
+    for c in CLASSES:
+        d = dict(bus_width=12, diff_pair_gap=0.25, diff_pair_via_gap=0.25, diff_pair_width=0.2, line_style=0,
+                 microvia_diameter=0.3, microvia_drill=0.1, pcb_color='rgba(0, 0, 0, 0.000)',
+                 priority=2147483647 if c['name'] == 'Default' else len(classes),
+                 schematic_color='rgba(0, 0, 0, 0.000)', tuning_profile='', wire_width=6)
+        d.update(c)
+        classes.append(d)
+    patterns = [dict(netclass='Power', pattern=n) for n in sorted(POWER)]
+    patterns += [dict(netclass='Sense', pattern=n) for n in SENSE_PATTERNS]
+    pro['net_settings'] = dict(classes=classes, meta=dict(version=4), net_colors=None,
+                               netclass_assignments=None, netclass_patterns=patterns)
+    sev = dict(courtyards_overlap='error', missing_courtyard='error', unconnected_items='error',
+               lib_footprint_issues='warning', lib_footprint_mismatch='error', silk_overlap='warning',
+               silk_over_copper='warning', schematic_parity='error', footprint_type_mismatch='warning')
+    pro['board'] = dict(design_settings=dict(
+        defaults=dict(board_outline_line_width=0.05, copper_line_width=0.2, copper_text_size_h=1.0,
+                      copper_text_size_v=1.0, copper_text_thickness=0.15, silk_line_width=0.15,
+                      silk_text_size_h=1.0, silk_text_size_v=1.0, silk_text_thickness=0.15),
+        rule_severities=sev, rules=RULES, track_widths=[0.0, 0.15, 0.2, 0.3, 0.5],
+        via_dimensions=[dict(diameter=0.0, drill=0.0), dict(diameter=0.45, drill=0.2), dict(diameter=0.6, drill=0.3)],
+        meta=dict(version=2)))
+    pro['meta'] = dict(filename='tzdm-ao-1u.kicad_pro', version=3)
+    PROJECT.write_text(json.dumps(pro, indent=2, sort_keys=True) + '\n')
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--netlist')
+    ap.add_argument('--debug', help='write the packing state (JSON) here')
+    a = ap.parse_args()
+    global DEBUG
+    DEBUG = a.debug
+    if a.netlist:
+        placed = build(a.netlist)
+    else:
+        with tempfile.TemporaryDirectory() as d:
+            out = Path(d) / 'net.xml'
+            export_netlist(out)
+            placed = build(out)
+    write_project()
+    back = sum(1 for p in placed.values() if p['side'] == 'B')
+    print(f'placed {len(placed)} footprints: {len(placed) - back} front, {back} rear')
+
+
+if __name__ == '__main__':
+    main()
