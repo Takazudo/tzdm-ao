@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "source_id": "src-tmux7412frrpr-ds",
+      "record_id": "rec-tmux7412frrpr",
+      "document_title": "TMUX741xF +/-60 V Fault-Protected, 1:1 (SPST), 4-Channel Switches With Latch-Up Immunity and 1.8-V Logic",
+      "document_number": "SCDS404B",
+      "revision": "B",
+      "document_date": "November 2022",
+      "authoritative_url": "https://www.ti.com/lit/ds/symlink/tmux7412f.pdf",
+      "alternate_authoritative_url": "",
+      "retrieval_date": "2026-12-17",
+      "authority_class": "MANUFACTURER_PRIMARY",
+      "sha256": "7396d8a34f80b178a8b5c72272b5bb0eb7da7ad3182e7d3cd80d294fc32f26e5",
+      "availability": "AVAILABLE",
+      "physical_pdf_page_index": 2,
+      "printed_page_label": "3",
+      "locator": "Section 6 Pin Configuration and Functions, Figure 6-2 RRP Package and Table 6-1 Pin Functions (WQFN column)",
+      "evidence_extract": "Bytes re-downloaded 2026-12-17; identical to the OSC retained copy. FF (WQFN pin 10) is open drain, asserted low on any source overvoltage; connect to 1.8..5.5 V through a 1 kOhm pull-up. Thermal pad not connected internally; tie to GND or VSS."
+    },
+    {
+      "source_id": "src-tmux7412frrpr-project",
+      "record_id": "rec-tmux7412frrpr",
+      "document_title": "AO generator specification (single maintained circuit source)",
+      "document_number": "hardware/shared/gen/spec.py",
+      "revision": "base cbb135ed30724d5efb6c7f69fd90828d214e0886",
+      "document_date": "2026-12-17",
+      "authoritative_url": "https://github.com/Takazudo/tzdm-ao/blob/cbb135ed30724d5efb6c7f69fd90828d214e0886/hardware/shared/gen/spec.py",
+      "alternate_authoritative_url": "",
+      "retrieval_date": "2026-12-17",
+      "authority_class": "PROJECT_GENERATOR",
+      "sha256": "150f2301f99cd3daa26e05654bdf5f07e4fdd2f088ee38dccc7d1287f68cdaa9",
+      "availability": "AVAILABLE",
+      "physical_pdf_page_index": 0,
+      "printed_page_label": "not paginated",
+      "locator": "Section build(): rows that place this identity; nets cross-checked against kicad-cli 10.0.9 kicadxml exports of tzdm-ao-1u and tzdm-ao-3u",
+      "evidence_extract": "The generator places this exact MPN/manufacturer string; both native netlist exports list identical references, footprints and pin nets for the two variants."
+    },
+    {
+      "source_id": "src-tmux7412frrpr-lcsc",
+      "record_id": "rec-tmux7412frrpr",
+      "document_title": "LCSC product page C2982617",
+      "document_number": "C2982617",
+      "revision": "not stated in source",
+      "document_date": "2026-12-17",
+      "authoritative_url": "https://www.lcsc.com/product-detail/C2982617.html",
+      "alternate_authoritative_url": "",
+      "retrieval_date": "2026-12-17",
+      "authority_class": "DISTRIBUTOR_IDENTITY",
+      "sha256": "06745ddc2998f8efe8de4c97ac2e1e278dd98cd5d09df06e1fb29e9547739288",
+      "availability": "AVAILABLE",
+      "physical_pdf_page_index": 0,
+      "printed_page_label": "web page",
+      "locator": "Identity section: page title row and __NEXT_DATA__ fields productModel/brandNameEn/encapStandard/stockNumber for C2982617",
+      "evidence_extract": "Title row names TMUX7412FRRPR with brand TI, package WQFN-16(4x4); stockNumber 977 on 2026-12-17. Distributor identity only; no electrical authority.",
+      "refresh_policy": "VOLATILE-HTML",
+      "identity_extract_sha256": "4988950fc4cb65f5fedc017d9faedf152a2b3afe017b921369fd6f41af1826a8",
+      "refresh_note": "Stock and price on this server-rendered page are not deterministic across time; the hash identifies only the inspected bytes.",
+      "retained_path": ".circuit-cache/sources/lcsc/C2982617.html"
+    }
+  ]
+}

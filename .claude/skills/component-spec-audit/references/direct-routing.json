@@ -1,5 +1,62 @@
 {
   "schema_version": 1,
   "contract": "For each line, the validator constructs literal positive queries for exact MPN, exact LCSC, manufacturer plus MPN, and function plus MPN; every query must resolve directly and uniquely. The negative query must resolve no line.",
-  "cases": []
+  "cases": [
+    {
+      "line_id": "line-opa4197ipwr",
+      "negative": "unrelated supplier 999999 item 1"
+    },
+    {
+      "line_id": "line-lm393bipwr",
+      "negative": "unrelated supplier 999999 item 2"
+    },
+    {
+      "line_id": "line-ref5050aidgkr",
+      "negative": "unrelated supplier 999999 item 3"
+    },
+    {
+      "line_id": "line-tmux7412frrpr",
+      "negative": "unrelated supplier 999999 item 4"
+    },
+    {
+      "line_id": "line-bat54s-215",
+      "negative": "unrelated supplier 999999 item 5"
+    },
+    {
+      "line_id": "line-bas16gw-qx",
+      "negative": "unrelated supplier 999999 item 6"
+    },
+    {
+      "line_id": "line-ss14-e3-61t",
+      "negative": "unrelated supplier 999999 item 7"
+    },
+    {
+      "line_id": "line-aphhs1005qwf-d",
+      "negative": "unrelated supplier 999999 item 8"
+    },
+    {
+      "line_id": "line-apg1005sec-e-t",
+      "negative": "unrelated supplier 999999 item 9"
+    },
+    {
+      "line_id": "line-wqp518ma",
+      "negative": "unrelated supplier 999999 item 10"
+    },
+    {
+      "line_id": "line-ptv09a-4020f-b103",
+      "negative": "unrelated supplier 999999 item 11"
+    },
+    {
+      "line_id": "line-b3b-ph-k-s",
+      "negative": "unrelated supplier 999999 item 12"
+    },
+    {
+      "line_id": "line-phr-3",
+      "negative": "unrelated supplier 999999 item 13"
+    },
+    {
+      "line_id": "line-sph-002t-p0-5s",
+      "negative": "unrelated supplier 999999 item 14"
+    }
+  ]
 }

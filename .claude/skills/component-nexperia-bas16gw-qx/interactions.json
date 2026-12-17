@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "interactions": [
+    {
+      "interaction_id": "int-bas16gw-qx-bridge",
+      "record_ids": [
+        "rec-bas16gw-qx"
+      ],
+      "fact_ids": [
+        "fact-bas16gw-qx-vf",
+        "fact-bas16gw-qx-ir-cd"
+      ],
+      "conditions": "Four diodes per light form a bridge in the U3 feedback with the LED across it; the op amp output must exceed sense voltage + 2 VF + LED VF (about 2.5 + 1.4 + 2.7 V at 5 V input); VF at 0.5 mA is not guaranteed.",
+      "verdict": "NEEDS BENCH"
+    }
+  ]
+}

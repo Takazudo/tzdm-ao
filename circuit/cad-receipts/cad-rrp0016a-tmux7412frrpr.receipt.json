@@ -1,0 +1,94 @@
+{
+  "receipt_version": 1,
+  "identity": {
+    "asset_id": "cad-rrp0016a-tmux7412frrpr",
+    "record_id": "rec-tmux7412frrpr",
+    "manufacturer": "Texas Instruments",
+    "mpn": "TMUX7412FRRPR",
+    "package": "WQFN-16 RRP",
+    "variant_notes": "Exposed pad tied to AGND"
+  },
+  "acquisition": {
+    "provider": "OSC project-generated land from TI 4224816/A",
+    "library_release_tag": "zudo-osc-hole-field d999b9294e7f78d4cff384ba3511597bba7894d7",
+    "source_url": "footprints/kicad/zudo-osc-hole-field.pretty/TI_RRP0016A.kicad_mod",
+    "acquired_on": "2026-12-17",
+    "original_filenames": [
+      "TI_RRP0016A.kicad_mod",
+      "IC_TI_RRP0016A.wrl"
+    ],
+    "sha256": {
+      "hardware/shared/lib/tzdm-ao.pretty/TI_RRP0016A.kicad_mod": "2d61f90d51d425d73f0388c265fd7a288a1e6d6733b8298ca8ddb1ffce331852",
+      "hardware/shared/lib/tzdm-ao.3dshapes/IC_TI_RRP0016A.wrl": "0bccb5c641f7b253d78b12e1550ab6c24745b0a19cc8dc432da0435d1bfbd0b5"
+    }
+  },
+  "representation": {
+    "files": [
+      "hardware/shared/lib/tzdm-ao.pretty/TI_RRP0016A.kicad_mod",
+      "hardware/shared/lib/tzdm-ao.3dshapes/IC_TI_RRP0016A.wrl"
+    ],
+    "formats": [
+      "kicad_mod",
+      "wrl"
+    ],
+    "units": "mm (footprint); WRL in KiCad 0.1 inch VRML units",
+    "original_paths": [
+      "TI_RRP0016A.kicad_mod",
+      "IC_TI_RRP0016A.wrl"
+    ]
+  },
+  "fidelity": {
+    "class": "derived",
+    "reason": "Pads 0.6 x 0.3 at 3.8 mm row centres, 0.65 pitch, 2.6 mm exposed pad 17 and four 1.15 mm paste apertures at 0.675 mm equal TI example land/stencil (checked pad by pad). WRL is a 4.1 x 4.1 x 0.8 mm box.",
+    "evidence": [
+      "SCDS404B RRP0016A outline, land and stencil, PDF index 44-46",
+      "footprint pad dump",
+      "WRL bbox"
+    ]
+  },
+  "derivation": {
+    "derived": true,
+    "input_sha256": {},
+    "tool": "hardware/shared/gen/library.py (byte copy with renamed footprint and model path)",
+    "tool_version": "base cbb135ed30724d5efb6c7f69fd90828d214e0886",
+    "parameters": {},
+    "output_sha256": {}
+  },
+  "cad_use": {
+    "symbol": null,
+    "footprint": "tzdm-ao:TI_RRP0016A",
+    "model_path": "${KIPRJMOD}/../../shared/lib/tzdm-ao.3dshapes/IC_TI_RRP0016A.wrl",
+    "transform": {
+      "offset": [
+        "0",
+        "0",
+        "0"
+      ],
+      "rotation": [
+        "0",
+        "0",
+        "0"
+      ],
+      "scale": [
+        "1",
+        "1",
+        "1"
+      ]
+    },
+    "seating_plane": "z = 0 at board top"
+  },
+  "checks": {
+    "performed": [
+      "pad-by-pad land comparison",
+      "pin 1 at top of left column, counter-clockwise numbering as Figure 6-2"
+    ],
+    "remaining_physical_checks": [
+      "thermal-pad voiding and joint inspection"
+    ]
+  },
+  "publication": {
+    "preview_selected": false,
+    "download_published": false,
+    "permitted_scope": "project-internal; previews not selected (cad.enabled false)"
+  }
+}

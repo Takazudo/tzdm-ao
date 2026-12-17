@@ -1,0 +1,94 @@
+{
+  "receipt_version": 1,
+  "identity": {
+    "asset_id": "cad-ptv09a-4020f-b103",
+    "record_id": "rec-ptv09a-4020f-b103",
+    "manufacturer": "Bourns",
+    "mpn": "PTV09A-4020F-B103",
+    "package": "PTV09A-4 rear mount THT",
+    "variant_notes": "Unsuitable for wave-2 mechanical fit"
+  },
+  "acquisition": {
+    "provider": "OSC drawing-derived footprint and coarse WRL",
+    "library_release_tag": "zudo-osc-hole-field d999b9294e7f78d4cff384ba3511597bba7894d7",
+    "source_url": "footprints/kicad/zudo-osc-hole-field.pretty/PTV09A-4020F.kicad_mod",
+    "acquired_on": "2026-12-17",
+    "original_filenames": [
+      "PTV09A-4020F.kicad_mod",
+      "PTV09A-4020F.wrl"
+    ],
+    "sha256": {
+      "hardware/shared/lib/tzdm-ao.pretty/PTV09A-4020F.kicad_mod": "39a392de0daac8605a91e419eab36309e7a4e28b140bf210793bb87032db3e4e",
+      "hardware/shared/lib/tzdm-ao.3dshapes/PTV09A-4020F.wrl": "24a986336911e221acec40227a58a2df02e364e367cc5bcc049ae6542db447df"
+    }
+  },
+  "representation": {
+    "files": [
+      "hardware/shared/lib/tzdm-ao.pretty/PTV09A-4020F.kicad_mod",
+      "hardware/shared/lib/tzdm-ao.3dshapes/PTV09A-4020F.wrl"
+    ],
+    "formats": [
+      "kicad_mod",
+      "wrl"
+    ],
+    "units": "mm (footprint); WRL in KiCad 0.1 inch VRML units",
+    "original_paths": [
+      "PTV09A-4020F.kicad_mod",
+      "PTV09A-4020F.wrl"
+    ]
+  },
+  "fidelity": {
+    "class": "derived",
+    "reason": "Terminal holes dia 1.0 at 2.5 pitch, 7.0 behind the tab line and tabs 10.6 apart match the recommended rear-mount layout; tab holes are round 1.8 instead of 1.8 x 2.2 slots. WRL is a 10 x 10 x 6.8 mm box centred on the board plane (z -3.4..+3.4): wrong orientation and seating for a rear-mount pot (body should stand above the board with the 20 mm flat shaft parallel to it). No vendor 3D model acquired.",
+    "evidence": [
+      "Bourns PTV09 01/25 recommended layout (PDF index 0) and PTV09A-4 drawing (PDF index 1)",
+      "WRL bbox parsed"
+    ]
+  },
+  "derivation": {
+    "derived": true,
+    "input_sha256": {},
+    "tool": "hardware/shared/gen/library.py (byte copy with renamed footprint and model path)",
+    "tool_version": "base cbb135ed30724d5efb6c7f69fd90828d214e0886",
+    "parameters": {},
+    "output_sha256": {}
+  },
+  "cad_use": {
+    "symbol": null,
+    "footprint": "tzdm-ao:PTV09A-4020F",
+    "model_path": "${KIPRJMOD}/../../shared/lib/tzdm-ao.3dshapes/PTV09A-4020F.wrl",
+    "transform": {
+      "offset": [
+        "0",
+        "0",
+        "0"
+      ],
+      "rotation": [
+        "0",
+        "0",
+        "0"
+      ],
+      "scale": [
+        "1",
+        "1",
+        "1"
+      ]
+    },
+    "seating_plane": "not representative (box straddles the board plane)"
+  },
+  "checks": {
+    "performed": [
+      "hole positions vs layout"
+    ],
+    "remaining_physical_checks": [
+      "tab-slot fit",
+      "seating height and shaft axis height",
+      "vendor 3D model"
+    ]
+  },
+  "publication": {
+    "preview_selected": false,
+    "download_published": false,
+    "permitted_scope": "project-internal; previews not selected (cad.enabled false)"
+  }
+}

@@ -1,0 +1,187 @@
+{
+  "schema_version": 1,
+  "facts": [
+    {
+      "fact_id": "fact-bas16gw-qx-manufacturer",
+      "record_id": "rec-bas16gw-qx",
+      "source_id": "src-bas16gw-qx-ds",
+      "class": "PROJECT_STATE",
+      "value": "Nexperia",
+      "unit": "NONE",
+      "conditions": "Manufacturer.",
+      "locator": "src-bas16gw-qx-ds title block, physical PDF index 0, printed 1/10",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-bas16gw-qx-orderable-identity",
+      "record_id": "rec-bas16gw-qx",
+      "source_id": "src-bas16gw-qx-opn",
+      "class": "PROJECT_STATE",
+      "value": {
+        "opn": "BAS16GW-QX",
+        "12nc": "934669623115",
+        "type": "BAS16GW-Q",
+        "package": "SOD123 (SOD2)",
+        "state": "RFS"
+      },
+      "unit": "NONE",
+      "conditions": "Manufacturer OPN table.",
+      "locator": "Chemical content table row OPN BAS16GW-QX",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-bas16gw-qx-package",
+      "record_id": "rec-bas16gw-qx",
+      "source_id": "src-bas16gw-qx-ds",
+      "class": "PROJECT_STATE",
+      "value": {
+        "package": "SOD123",
+        "body_mm": "2.675 x 1.6 x 1.15",
+        "not": "SOT323"
+      },
+      "unit": "NONE",
+      "conditions": "The exact MPN is SOD123; the project footprint SOD-123 is the correct package (a suspected SOT323 package is refuted).",
+      "locator": "Section 1 General description and Section 6 Table 3 Ordering information, physical PDF index 0-1, printed 1/10-2/10",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-bas16gw-qx-pinout",
+      "record_id": "rec-bas16gw-qx",
+      "source_id": "src-bas16gw-qx-ds",
+      "class": "PROJECT_STATE",
+      "value": "pin 1 K (cathode); pin 2 A (anode)",
+      "unit": "NONE",
+      "conditions": "SOD123.",
+      "locator": "Section 5 Table 2 Pinning information, physical PDF index 0, printed 1/10",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-bas16gw-qx-limits",
+      "record_id": "rec-bas16gw-qx",
+      "source_id": "src-bas16gw-qx-ds",
+      "class": "ABSOLUTE_MAXIMUM",
+      "value": {
+        "VRRM_V": 100,
+        "IF_mA": 215,
+        "IFRM_mA": 500,
+        "Ptot_mW": 357,
+        "Tj_C": 150
+      },
+      "unit": "V / mA / mW / C",
+      "conditions": "IEC 60134; Ptot on standard footprint.",
+      "locator": "Section 8 Table 5 Limiting values, physical PDF index 1, printed 2/10",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-bas16gw-qx-vf",
+      "record_id": "rec-bas16gw-qx",
+      "source_id": "src-bas16gw-qx-ds",
+      "class": "GUARANTEED_ELECTRICAL",
+      "value": {
+        "1mA_mV": 715,
+        "10mA_mV": 855,
+        "50mA_V": 1.0
+      },
+      "unit": "mV max",
+      "conditions": "Pulsed, Tj = 25 C; no guaranteed VF below 1 mA (bridge runs at about 0.5..1 mA).",
+      "locator": "Section 10 Table 7 VF rows, physical PDF index 3, printed 4/10",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-bas16gw-qx-ir-cd",
+      "record_id": "rec-bas16gw-qx",
+      "source_id": "src-bas16gw-qx-ds",
+      "class": "GUARANTEED_ELECTRICAL",
+      "value": {
+        "IR_max_nA_25V_25C": 30,
+        "IR_max_uA_25V_150C": 30,
+        "Cd_max_pF": 1.5,
+        "trr_max_ns": 4
+      },
+      "unit": "nA / uA / pF / ns",
+      "conditions": "As stated per row.",
+      "locator": "Section 10 Table 7 IR, Cd, trr rows, physical PDF index 3, printed 4/10",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-bas16gw-qx-land",
+      "record_id": "rec-bas16gw-qx",
+      "source_id": "src-bas16gw-qx-ds",
+      "class": "PROJECT_STATE",
+      "value": {
+        "nexperia_reflow": "Cu pads 0.91 x 1.22, inner gap 2.36, outer 4.18",
+        "project": "SOD-123 pads 0.9 x 1.2 at +/-1.65 (gap 2.4, outer 4.2)"
+      },
+      "unit": "mm",
+      "conditions": "Project land equals the Nexperia reflow land within 0.04 mm; pad 1 = cathode.",
+      "locator": "Section 13 Fig. 10 Reflow soldering footprint for SOD123, physical PDF index 6, printed 7/10",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-bas16gw-qx-distributor-gap",
+      "record_id": "rec-bas16gw-qx",
+      "source_id": "src-bas16gw-qx-project",
+      "class": "PROJECT_STATE",
+      "value": "JLCPCB parts search 2026-12-17: no BAS16GW-QX row; BAS16GWX (Nexperia, SOD-123, LCSC C179340, stock 7370) is listed. LCSC code left blank.",
+      "unit": "NONE",
+      "conditions": "Search rows retained in .circuit-cache/sources/jlc/BAS16GW*.json; BAS16GWX is a different OPN (non-automotive) without a retained datasheet.",
+      "locator": "Section/table audit: JLCPCB search response rows for keyword BAS16GW",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-bas16gw-qx-procurement-allocation",
+      "record_id": "rec-bas16gw-qx",
+      "source_id": "src-bas16gw-qx-project",
+      "class": "PROJECT_STATE",
+      "value": "No JLCPCB/LCSC row for BAS16GW-QX on 2026-12-17; twelve per board (D5-D8, D10-D13, D15-D18).",
+      "unit": "NONE",
+      "conditions": "Dated 2026-12-17; stock is an observation, not an allocation, consignment acceptance or order.",
+      "locator": "Section/table audit: procurement row for this line; no allocation record exists",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-bas16gw-qx-mechanical-fit",
+      "record_id": "rec-bas16gw-qx",
+      "source_id": "src-bas16gw-qx-project",
+      "class": "PROJECT_STATE",
+      "value": "Land pattern, solder joint, placement and board fit not physically checked on either variant.",
+      "unit": "NONE",
+      "conditions": "Applies to tzdm-ao-1u and tzdm-ao-3u boards; layout is HOLD.",
+      "locator": "Section/table audit: no layout or assembled board exists at base",
+      "provenance": "PROJECT-CHOICE",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    }
+  ]
+}

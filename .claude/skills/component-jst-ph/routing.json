@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "routes": [
+    {
+      "route_id": "route-b3b-ph-k-s",
+      "record_id": "rec-b3b-ph-k-s",
+      "aliases": {
+        "mpn": [
+          "B3B-PH-K-S(LF)(SN)"
+        ],
+        "lcsc": [
+          "C131339"
+        ],
+        "manufacturer": [
+          "JST"
+        ],
+        "function": [
+          "Eurorack power header"
+        ]
+      },
+      "positive": [
+        "check B3B-PH-K-S(LF)(SN) pinout",
+        "Eurorack power header B3B-PH-K-S(LF)(SN)",
+        "audit C131339"
+      ],
+      "negative": [
+        "check unrelated part ZZ9999 pinout"
+      ]
+    },
+    {
+      "route_id": "route-phr-3",
+      "record_id": "rec-phr-3",
+      "aliases": {
+        "mpn": [
+          "PHR-3"
+        ],
+        "lcsc": [],
+        "manufacturer": [
+          "JST"
+        ],
+        "function": [
+          "power harness housing"
+        ]
+      },
+      "positive": [
+        "check PHR-3 pinout",
+        "power harness housing PHR-3"
+      ],
+      "negative": [
+        "check unrelated part ZZ9999 pinout"
+      ]
+    },
+    {
+      "route_id": "route-sph-002t-p0-5s",
+      "record_id": "rec-sph-002t-p0-5s",
+      "aliases": {
+        "mpn": [
+          "SPH-002T-P0.5S"
+        ],
+        "lcsc": [],
+        "manufacturer": [
+          "JST"
+        ],
+        "function": [
+          "power harness crimp contact"
+        ]
+      },
+      "positive": [
+        "check SPH-002T-P0.5S pinout",
+        "power harness crimp contact SPH-002T-P0.5S"
+      ],
+      "negative": [
+        "check unrelated part ZZ9999 pinout"
+      ]
+    }
+  ]
+}

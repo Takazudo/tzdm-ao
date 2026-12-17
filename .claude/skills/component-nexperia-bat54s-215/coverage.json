@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "coverage": [
+    {
+      "coverage_id": "cov-bat54s-215-exact-orderable-identity",
+      "record_id": "rec-bat54s-215",
+      "domain": "exact orderable identity",
+      "status": "OPEN",
+      "reason": "Datasheet confirms BAT54S type; the ,215 packing suffix rests on the distributor listing only (UNSOURCED primary).",
+      "fact_ids": [
+        "fact-bat54s-215-manufacturer",
+        "fact-bat54s-215-type-identity",
+        "fact-bat54s-215-opn-suffix",
+        "fact-bat54s-215-lcsc-identity"
+      ],
+      "blocking_fact_ids": [
+        "fact-bat54s-215-opn-suffix"
+      ]
+    },
+    {
+      "coverage_id": "cov-bat54s-215-pinout",
+      "record_id": "rec-bat54s-215",
+      "domain": "pinout",
+      "status": "COVERED",
+      "reason": "Pinning table matches symbol and pads.",
+      "fact_ids": [
+        "fact-bat54s-215-pinout"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-bat54s-215-electrical-limits",
+      "record_id": "rec-bat54s-215",
+      "domain": "electrical limits",
+      "status": "COVERED",
+      "reason": "Limiting values and characteristics retained.",
+      "fact_ids": [
+        "fact-bat54s-215-limits",
+        "fact-bat54s-215-vf",
+        "fact-bat54s-215-ir-cd",
+        "fact-bat54s-215-vr-num"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-bat54s-215-package-and-land",
+      "record_id": "rec-bat54s-215",
+      "domain": "package and land",
+      "status": "COVERED",
+      "reason": "IPC family land with matching numbering; larger than the Nexperia reflow land.",
+      "fact_ids": [
+        "fact-bat54s-215-land"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-bat54s-215-procurement",
+      "record_id": "rec-bat54s-215",
+      "domain": "procurement",
+      "status": "OPEN",
+      "reason": "No allocation (UNSOURCED).",
+      "fact_ids": [
+        "fact-bat54s-215-procurement-allocation"
+      ],
+      "blocking_fact_ids": [
+        "fact-bat54s-215-procurement-allocation"
+      ]
+    },
+    {
+      "coverage_id": "cov-bat54s-215-mechanical-fit",
+      "record_id": "rec-bat54s-215",
+      "domain": "mechanical fit",
+      "status": "OPEN",
+      "reason": "No board exists.",
+      "fact_ids": [
+        "fact-bat54s-215-mechanical-fit"
+      ],
+      "blocking_fact_ids": [
+        "fact-bat54s-215-mechanical-fit"
+      ]
+    },
+    {
+      "coverage_id": "cov-bat54s-215-project-operating-point",
+      "record_id": "rec-bat54s-215",
+      "domain": "project operating point",
+      "status": "OPEN",
+      "reason": "Reverse margin is about 4.8 V at the worst-case span; leakage into the 10 kOhm clamp node needs bench.",
+      "fact_ids": [
+        "fact-bat54s-215-rail-span",
+        "fact-bat54s-215-vr-margin"
+      ],
+      "blocking_fact_ids": [
+        "fact-bat54s-215-vr-margin"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "coverage": [
+    {
+      "coverage_id": "cov-lm393bipwr-exact-orderable-identity",
+      "record_id": "rec-lm393bipwr",
+      "domain": "exact orderable identity",
+      "status": "COVERED",
+      "reason": "Addendum row and LCSC page agree.",
+      "fact_ids": [
+        "fact-lm393bipwr-manufacturer",
+        "fact-lm393bipwr-orderable-identity",
+        "fact-lm393bipwr-lcsc-identity"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-lm393bipwr-pinout",
+      "record_id": "rec-lm393bipwr",
+      "domain": "pinout",
+      "status": "COVERED",
+      "reason": "PW pin table matches symbol units 1-3 and pads 1-8.",
+      "fact_ids": [
+        "fact-lm393bipwr-pinout"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-lm393bipwr-electrical-limits",
+      "record_id": "rec-lm393bipwr",
+      "domain": "electrical limits",
+      "status": "COVERED",
+      "reason": "Retained B-version rows.",
+      "fact_ids": [
+        "fact-lm393bipwr-supply-absolute",
+        "fact-lm393bipwr-supply-recommended",
+        "fact-lm393bipwr-common-mode-range",
+        "fact-lm393bipwr-vol",
+        "fact-lm393bipwr-offset-bias",
+        "fact-lm393bipwr-quiescent",
+        "fact-lm393bipwr-supply-max-num"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-lm393bipwr-package-and-land",
+      "record_id": "rec-lm393bipwr",
+      "domain": "package and land",
+      "status": "COVERED",
+      "reason": "Stock IPC land with matching pitch and numbering.",
+      "fact_ids": [
+        "fact-lm393bipwr-package-land"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-lm393bipwr-procurement",
+      "record_id": "rec-lm393bipwr",
+      "domain": "procurement",
+      "status": "OPEN",
+      "reason": "No allocation (UNSOURCED).",
+      "fact_ids": [
+        "fact-lm393bipwr-procurement-allocation"
+      ],
+      "blocking_fact_ids": [
+        "fact-lm393bipwr-procurement-allocation"
+      ]
+    },
+    {
+      "coverage_id": "cov-lm393bipwr-mechanical-fit",
+      "record_id": "rec-lm393bipwr",
+      "domain": "mechanical fit",
+      "status": "OPEN",
+      "reason": "No board exists.",
+      "fact_ids": [
+        "fact-lm393bipwr-mechanical-fit"
+      ],
+      "blocking_fact_ids": [
+        "fact-lm393bipwr-mechanical-fit"
+      ]
+    },
+    {
+      "coverage_id": "cov-lm393bipwr-project-operating-point",
+      "record_id": "rec-lm393bipwr",
+      "domain": "project operating point",
+      "status": "OPEN",
+      "reason": "Window thresholds +/-5 V on REF5/REFN5 with CLIP_HALF inputs are inside VEE..VCC-2 V; LED sink current and margin need bench.",
+      "fact_ids": [
+        "fact-lm393bipwr-rail-span",
+        "fact-lm393bipwr-supply-margin"
+      ],
+      "blocking_fact_ids": [
+        "fact-lm393bipwr-supply-margin"
+      ]
+    }
+  ]
+}

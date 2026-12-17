@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "pin_maps": [
+    {
+      "pin_map_id": "pinmap-opa4197ipwr",
+      "record_id": "rec-opa4197ipwr",
+      "symbol": "OPA4197IPWR",
+      "footprint": "TSSOP-14_4.4x5mm_P0.65mm",
+      "pins": [
+        {
+          "symbol_pin": "1",
+          "name": "OUT A",
+          "footprint_pad": "1",
+          "function": "OUT A (TI PW pin 1)",
+          "net": "U1: IN_BUFFER; U2: ATTEN_OUT; U3: OUT_AMP"
+        },
+        {
+          "symbol_pin": "2",
+          "name": "-IN A",
+          "footprint_pad": "2",
+          "function": "-IN A (TI PW pin 2)",
+          "net": "U1: IN_BUFFER; U2: ATTEN_SJ; U3: OUT_FB"
+        },
+        {
+          "symbol_pin": "3",
+          "name": "+IN A",
+          "footprint_pad": "3",
+          "function": "+IN A (TI PW pin 3)",
+          "net": "U1: IN_CLAMP; U2: ATTEN_G; U3: OUT_INTERNAL"
+        },
+        {
+          "symbol_pin": "4",
+          "name": "V+",
+          "footprint_pad": "4",
+          "function": "V+ (TI PW pin 4)",
+          "net": "U1: VCC; U2: VCC; U3: VCC"
+        },
+        {
+          "symbol_pin": "5",
+          "name": "+IN B",
+          "footprint_pad": "5",
+          "function": "+IN B (TI PW pin 5)",
+          "net": "U1: CV_CLAMP; U2: MANUAL_G; U3: LIN_HALF"
+        },
+        {
+          "symbol_pin": "6",
+          "name": "-IN B",
+          "footprint_pad": "6",
+          "function": "-IN B (TI PW pin 6)",
+          "net": "U1: OFFSET_BUFFER; U2: MANUAL_OFFSET; U3: LIN_SNS"
+        },
+        {
+          "symbol_pin": "7",
+          "name": "OUT B",
+          "footprint_pad": "7",
+          "function": "OUT B (TI PW pin 7)",
+          "net": "U1: OFFSET_BUFFER; U2: MANUAL_OFFSET; U3: LIN_DRV"
+        },
+        {
+          "symbol_pin": "8",
+          "name": "OUT C",
+          "footprint_pad": "8",
+          "function": "OUT C (TI PW pin 8)",
+          "net": "U1: REF5; U2: SUM_NEG; U3: LCV_DRV"
+        },
+        {
+          "symbol_pin": "9",
+          "name": "-IN C",
+          "footprint_pad": "9",
+          "function": "-IN C (TI PW pin 9)",
+          "net": "U1: REF5; U2: SUM_SJ; U3: LCV_SNS"
+        },
+        {
+          "symbol_pin": "10",
+          "name": "+IN C",
+          "footprint_pad": "10",
+          "function": "+IN C (TI PW pin 10)",
+          "net": "U1: REF_OUT; U2: AGND; U3: LCV_HALF"
+        },
+        {
+          "symbol_pin": "11",
+          "name": "V-",
+          "footprint_pad": "11",
+          "function": "V- (TI PW pin 11)",
+          "net": "U1: VEE; U2: VEE; U3: VEE"
+        },
+        {
+          "symbol_pin": "12",
+          "name": "+IN D",
+          "footprint_pad": "12",
+          "function": "+IN D (TI PW pin 12)",
+          "net": "U1: AGND; U2: AGND; U3: LOUT_HALF"
+        },
+        {
+          "symbol_pin": "13",
+          "name": "-IN D",
+          "footprint_pad": "13",
+          "function": "-IN D (TI PW pin 13)",
+          "net": "U1: REF_INV; U2: INV_SJ; U3: LOUT_SNS"
+        },
+        {
+          "symbol_pin": "14",
+          "name": "OUT D",
+          "footprint_pad": "14",
+          "function": "OUT D (TI PW pin 14)",
+          "net": "U1: REFN5; U2: OUT_INTERNAL; U3: LOUT_DRV"
+        }
+      ],
+      "reviewed_by": "not independently reviewed; prepared by evidence worker E2 from datasheet and kicad-cli netlist export"
+    }
+  ]
+}

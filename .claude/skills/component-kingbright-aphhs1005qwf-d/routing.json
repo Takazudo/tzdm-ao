@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "routes": [
+    {
+      "route_id": "route-aphhs1005qwf-d",
+      "record_id": "rec-aphhs1005qwf-d",
+      "aliases": {
+        "mpn": [
+          "APHHS1005QWF/D"
+        ],
+        "lcsc": [],
+        "manufacturer": [
+          "Kingbright"
+        ],
+        "function": [
+          "white indicator LED"
+        ]
+      },
+      "positive": [
+        "check APHHS1005QWF/D pinout",
+        "white indicator LED APHHS1005QWF/D"
+      ],
+      "negative": [
+        "check unrelated part ZZ9999 pinout"
+      ]
+    }
+  ]
+}

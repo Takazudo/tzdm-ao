@@ -1,0 +1,92 @@
+{
+  "receipt_version": 1,
+  "identity": {
+    "asset_id": "cad-sma-ss14-e3-61t",
+    "record_id": "rec-ss14-e3-61t",
+    "manufacturer": "Vishay",
+    "mpn": "SS14-E3/61T",
+    "package": "SMA (DO-214AC)",
+    "variant_notes": "STEP external"
+  },
+  "acquisition": {
+    "provider": "KiCad stock library 10.0.9",
+    "library_release_tag": "KiCad 10.0.9",
+    "source_url": "https://gitlab.com/kicad/libraries/kicad-packages3D/-/raw/10.0.9/Diode_SMD.3dshapes/D_SMA.step",
+    "acquired_on": "2026-12-17",
+    "original_filenames": [
+      "D_SMA.kicad_mod",
+      "D_SMA.step"
+    ],
+    "sha256": {
+      "hardware/shared/lib/tzdm-ao.pretty/D_SMA.kicad_mod": "f7cba3b52ed8b34dce89170722de58324eac04e9e61a095e0eab37b9ca93cb7f",
+      "KiCad 10.0.9 packages3D Diode_SMD.3dshapes/D_SMA.step": "1cfddd4e3b1bf22b8fc6ee3258c2aade882ed7b85b528e23b9db42437775a1db"
+    }
+  },
+  "representation": {
+    "files": [
+      "hardware/shared/lib/tzdm-ao.pretty/D_SMA.kicad_mod"
+    ],
+    "formats": [
+      "kicad_mod",
+      "step (external, not committed)"
+    ],
+    "units": "mm",
+    "original_paths": [
+      "D_SMA.kicad_mod",
+      "D_SMA.step"
+    ]
+  },
+  "fidelity": {
+    "class": "family",
+    "reason": "KiCad D_SMA pads 2.5 x 1.8 at +/-2.0 satisfy the Vishay mounting-pad minima; STEP bbox 5.0 x 2.7 x 2.22 mm inside the SMA envelope (4.93-5.28, 2.54-2.79, 1.98-2.29). No WRL bundled.",
+    "evidence": [
+      "Vishay 88746 package/pad figure, PDF index 3",
+      "STEP bbox parsed"
+    ]
+  },
+  "derivation": {
+    "derived": false,
+    "input_sha256": {},
+    "tool": "hardware/shared/gen/library.py (byte copy with renamed footprint and model path)",
+    "tool_version": "base cbb135ed30724d5efb6c7f69fd90828d214e0886",
+    "parameters": {},
+    "output_sha256": {}
+  },
+  "cad_use": {
+    "symbol": null,
+    "footprint": "tzdm-ao:D_SMA",
+    "model_path": "${KICAD10_3DMODEL_DIR}/Diode_SMD.3dshapes/D_SMA.step",
+    "transform": {
+      "offset": [
+        "0",
+        "0",
+        "0"
+      ],
+      "rotation": [
+        "0",
+        "0",
+        "0"
+      ],
+      "scale": [
+        "1",
+        "1",
+        "1"
+      ]
+    },
+    "seating_plane": "z = 0 at board top"
+  },
+  "checks": {
+    "performed": [
+      "pad vs minima",
+      "cathode = pad 1"
+    ],
+    "remaining_physical_checks": [
+      "assembled-board check"
+    ]
+  },
+  "publication": {
+    "preview_selected": false,
+    "download_published": false,
+    "permitted_scope": "project-internal; previews not selected (cad.enabled false)"
+  }
+}

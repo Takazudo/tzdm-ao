@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "coverage": [
+    {
+      "coverage_id": "cov-ptv09a-4020f-b103-exact-orderable-identity",
+      "record_id": "rec-ptv09a-4020f-b103",
+      "domain": "exact orderable identity",
+      "status": "COVERED",
+      "reason": "How To Order decoding and LCSC page agree.",
+      "fact_ids": [
+        "fact-ptv09a-4020f-b103-manufacturer",
+        "fact-ptv09a-4020f-b103-orderable-identity",
+        "fact-ptv09a-4020f-b103-lcsc-identity"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-ptv09a-4020f-b103-pinout",
+      "record_id": "rec-ptv09a-4020f-b103",
+      "domain": "pinout",
+      "status": "COVERED",
+      "reason": "Terminals 1-3 and CW sense from the schematic and taper chart.",
+      "fact_ids": [
+        "fact-ptv09a-4020f-b103-pinout-rotation"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-ptv09a-4020f-b103-electrical-limits",
+      "record_id": "rec-ptv09a-4020f-b103",
+      "domain": "electrical limits",
+      "status": "COVERED",
+      "reason": "Ratings retained (0.05 W, 20 VDC).",
+      "fact_ids": [
+        "fact-ptv09a-4020f-b103-ratings"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-ptv09a-4020f-b103-package-and-land",
+      "record_id": "rec-ptv09a-4020f-b103",
+      "domain": "package and land",
+      "status": "OPEN",
+      "reason": "Tab holes deviate from the recommended slots.",
+      "fact_ids": [
+        "fact-ptv09a-4020f-b103-pcb-layout",
+        "fact-ptv09a-4020f-b103-tab-hole-fit"
+      ],
+      "blocking_fact_ids": [
+        "fact-ptv09a-4020f-b103-tab-hole-fit"
+      ]
+    },
+    {
+      "coverage_id": "cov-ptv09a-4020f-b103-mechanical-fit",
+      "record_id": "rec-ptv09a-4020f-b103",
+      "domain": "mechanical fit",
+      "status": "OPEN",
+      "reason": "Panel alignment, seating height and knob fit need a sample; bushingless body has no panel nut.",
+      "fact_ids": [
+        "fact-ptv09a-4020f-b103-drawing-4",
+        "fact-ptv09a-4020f-b103-mechanical-fit"
+      ],
+      "blocking_fact_ids": [
+        "fact-ptv09a-4020f-b103-mechanical-fit"
+      ]
+    },
+    {
+      "coverage_id": "cov-ptv09a-4020f-b103-procurement",
+      "record_id": "rec-ptv09a-4020f-b103",
+      "domain": "procurement",
+      "status": "OPEN",
+      "reason": "Stock 8 is below a two-board build; no allocation (UNSOURCED).",
+      "fact_ids": [
+        "fact-ptv09a-4020f-b103-stock-quantity",
+        "fact-ptv09a-4020f-b103-procurement-allocation"
+      ],
+      "blocking_fact_ids": [
+        "fact-ptv09a-4020f-b103-stock-quantity",
+        "fact-ptv09a-4020f-b103-procurement-allocation"
+      ]
+    }
+  ]
+}

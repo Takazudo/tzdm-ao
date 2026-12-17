@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "interactions": [
+    {
+      "interaction_id": "int-aphhs1005qwf-d-magnitude-light",
+      "record_ids": [
+        "rec-aphhs1005qwf-d"
+      ],
+      "fact_ids": [
+        "fact-aphhs1005qwf-d-low-current",
+        "fact-aphhs1005qwf-d-drive-current"
+      ],
+      "conditions": "LED across the BAS16GW-QX bridge in U3 feedback; current set by 4.7 kOhm sense, about 0.53 mA per 5 V of signal.",
+      "verdict": "NEEDS BENCH"
+    }
+  ]
+}

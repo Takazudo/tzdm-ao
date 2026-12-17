@@ -1,0 +1,184 @@
+{
+  "schema_version": 1,
+  "coverage": [
+    {
+      "coverage_id": "cov-b3b-ph-k-s-exact-orderable-identity",
+      "record_id": "rec-b3b-ph-k-s",
+      "domain": "exact orderable identity",
+      "status": "COVERED",
+      "reason": "Catalog row and LCSC page agree.",
+      "fact_ids": [
+        "fact-b3b-ph-k-s-manufacturer",
+        "fact-b3b-ph-k-s-orderable-identity",
+        "fact-b3b-ph-k-s-lcsc-identity"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-b3b-ph-k-s-pinout",
+      "record_id": "rec-b3b-ph-k-s",
+      "domain": "pinout",
+      "status": "COVERED",
+      "reason": "Circuit numbering matches pads 1-3.",
+      "fact_ids": [
+        "fact-b3b-ph-k-s-pinout"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-b3b-ph-k-s-electrical-limits",
+      "record_id": "rec-b3b-ph-k-s",
+      "domain": "electrical limits",
+      "status": "COVERED",
+      "reason": "Series ratings retained.",
+      "fact_ids": [
+        "fact-b3b-ph-k-s-series-ratings"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-b3b-ph-k-s-package-and-land",
+      "record_id": "rec-b3b-ph-k-s",
+      "domain": "package and land",
+      "status": "COVERED",
+      "reason": "Drill and pitch inside the JST layout.",
+      "fact_ids": [
+        "fact-b3b-ph-k-s-pcb-layout"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-b3b-ph-k-s-harness",
+      "record_id": "rec-b3b-ph-k-s",
+      "domain": "harness",
+      "status": "OPEN",
+      "reason": "External cable pin assignment is not defined.",
+      "fact_ids": [
+        "fact-b3b-ph-k-s-cable-keying"
+      ],
+      "blocking_fact_ids": [
+        "fact-b3b-ph-k-s-cable-keying"
+      ]
+    },
+    {
+      "coverage_id": "cov-b3b-ph-k-s-procurement",
+      "record_id": "rec-b3b-ph-k-s",
+      "domain": "procurement",
+      "status": "OPEN",
+      "reason": "No allocation (UNSOURCED).",
+      "fact_ids": [
+        "fact-b3b-ph-k-s-procurement-allocation"
+      ],
+      "blocking_fact_ids": [
+        "fact-b3b-ph-k-s-procurement-allocation"
+      ]
+    },
+    {
+      "coverage_id": "cov-b3b-ph-k-s-mechanical-fit",
+      "record_id": "rec-b3b-ph-k-s",
+      "domain": "mechanical fit",
+      "status": "OPEN",
+      "reason": "No board exists.",
+      "fact_ids": [
+        "fact-b3b-ph-k-s-mechanical-fit"
+      ],
+      "blocking_fact_ids": [
+        "fact-b3b-ph-k-s-mechanical-fit"
+      ]
+    },
+    {
+      "coverage_id": "cov-phr-3-exact-orderable-identity",
+      "record_id": "rec-phr-3",
+      "domain": "exact orderable identity",
+      "status": "COVERED",
+      "reason": "Catalog row names PHR-3.",
+      "fact_ids": [
+        "fact-phr-3-manufacturer",
+        "fact-phr-3-orderable-identity"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-phr-3-pinout",
+      "record_id": "rec-phr-3",
+      "domain": "pinout",
+      "status": "COVERED",
+      "reason": "Cavity numbering follows the header.",
+      "fact_ids": [
+        "fact-phr-3-pinout"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-phr-3-electrical-limits",
+      "record_id": "rec-phr-3",
+      "domain": "electrical limits",
+      "status": "COVERED",
+      "reason": "Series ratings retained.",
+      "fact_ids": [
+        "fact-phr-3-series-ratings"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-phr-3-harness",
+      "record_id": "rec-phr-3",
+      "domain": "harness",
+      "status": "OPEN",
+      "reason": "Harness not defined.",
+      "fact_ids": [
+        "fact-phr-3-harness-definition"
+      ],
+      "blocking_fact_ids": [
+        "fact-phr-3-harness-definition"
+      ]
+    },
+    {
+      "coverage_id": "cov-sph-002t-p0-5s-exact-orderable-identity",
+      "record_id": "rec-sph-002t-p0-5s",
+      "domain": "exact orderable identity",
+      "status": "COVERED",
+      "reason": "Catalog row names the contact.",
+      "fact_ids": [
+        "fact-sph-002t-p0-5s-manufacturer",
+        "fact-sph-002t-p0-5s-orderable-identity"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-sph-002t-p0-5s-pinout",
+      "record_id": "rec-sph-002t-p0-5s",
+      "domain": "pinout",
+      "status": "COVERED",
+      "reason": "Single contact.",
+      "fact_ids": [
+        "fact-sph-002t-p0-5s-pinout"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-sph-002t-p0-5s-electrical-limits",
+      "record_id": "rec-sph-002t-p0-5s",
+      "domain": "electrical limits",
+      "status": "COVERED",
+      "reason": "Series ratings retained.",
+      "fact_ids": [
+        "fact-sph-002t-p0-5s-series-ratings"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-sph-002t-p0-5s-harness",
+      "record_id": "rec-sph-002t-p0-5s",
+      "domain": "harness",
+      "status": "OPEN",
+      "reason": "Harness not defined.",
+      "fact_ids": [
+        "fact-sph-002t-p0-5s-harness-definition"
+      ],
+      "blocking_fact_ids": [
+        "fact-sph-002t-p0-5s-harness-definition"
+      ]
+    }
+  ]
+}

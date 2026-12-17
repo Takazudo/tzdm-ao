@@ -1,0 +1,92 @@
+{
+  "receipt_version": 1,
+  "identity": {
+    "asset_id": "cad-sot-23-bat54s-215",
+    "record_id": "rec-bat54s-215",
+    "manufacturer": "Nexperia",
+    "mpn": "BAT54S,215",
+    "package": "SOT23",
+    "variant_notes": "Box envelope only"
+  },
+  "acquisition": {
+    "provider": "OSC library copy of KiCad IPC SOT-23",
+    "library_release_tag": "zudo-osc-hole-field d999b9294e7f78d4cff384ba3511597bba7894d7",
+    "source_url": "footprints/kicad/zudo-osc-hole-field.pretty/SOT-23.kicad_mod",
+    "acquired_on": "2026-12-17",
+    "original_filenames": [
+      "SOT-23.kicad_mod",
+      "IC_SOT-23.wrl"
+    ],
+    "sha256": {
+      "hardware/shared/lib/tzdm-ao.pretty/SOT-23.kicad_mod": "36a5a0bc9f0eb6e61e89727878b93f1be2762e13d73339e747c1982e1f32930e",
+      "hardware/shared/lib/tzdm-ao.3dshapes/IC_SOT-23.wrl": "e89e53b2806fb56bbfab3fa26b373a8549c58b6d48f63f6687dd83de90bf7fe4"
+    }
+  },
+  "representation": {
+    "files": [
+      "hardware/shared/lib/tzdm-ao.pretty/SOT-23.kicad_mod",
+      "hardware/shared/lib/tzdm-ao.3dshapes/IC_SOT-23.wrl"
+    ],
+    "formats": [
+      "kicad_mod",
+      "wrl"
+    ],
+    "units": "mm (footprint); WRL in KiCad 0.1 inch VRML units",
+    "original_paths": [
+      "SOT-23.kicad_mod",
+      "IC_SOT-23.wrl"
+    ]
+  },
+  "fidelity": {
+    "class": "family",
+    "reason": "IPC SOT-23 (pads 1.475 x 0.6, pins 1/2 at x -0.9375 y +/-0.95, pin 3 at x +0.9375) versus Nexperia reflow land 0.6 x 0.7 at 1.9 pitch: same numbering, larger pads. WRL box 1.4 x 3.0 x 1.1 mm vs body 2.9 x 1.3 x 1.0.",
+    "evidence": [
+      "BAT54S v.6 Fig. 6, PDF index 5",
+      "WRL bbox"
+    ]
+  },
+  "derivation": {
+    "derived": false,
+    "input_sha256": {},
+    "tool": "hardware/shared/gen/library.py (byte copy with renamed footprint and model path)",
+    "tool_version": "base cbb135ed30724d5efb6c7f69fd90828d214e0886",
+    "parameters": {},
+    "output_sha256": {}
+  },
+  "cad_use": {
+    "symbol": null,
+    "footprint": "tzdm-ao:SOT-23",
+    "model_path": "${KIPRJMOD}/../../shared/lib/tzdm-ao.3dshapes/IC_SOT-23.wrl",
+    "transform": {
+      "offset": [
+        "0",
+        "0",
+        "0"
+      ],
+      "rotation": [
+        "0",
+        "0",
+        "0"
+      ],
+      "scale": [
+        "1",
+        "1",
+        "1"
+      ]
+    },
+    "seating_plane": "z = 0 at board top"
+  },
+  "checks": {
+    "performed": [
+      "numbering vs Table 2"
+    ],
+    "remaining_physical_checks": [
+      "assembled-board check"
+    ]
+  },
+  "publication": {
+    "preview_selected": false,
+    "download_published": false,
+    "permitted_scope": "project-internal; previews not selected (cad.enabled false)"
+  }
+}

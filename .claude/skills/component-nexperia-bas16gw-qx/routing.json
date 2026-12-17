@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "routes": [
+    {
+      "route_id": "route-bas16gw-qx",
+      "record_id": "rec-bas16gw-qx",
+      "aliases": {
+        "mpn": [
+          "BAS16GW-QX"
+        ],
+        "lcsc": [],
+        "manufacturer": [
+          "Nexperia"
+        ],
+        "function": [
+          "light bridge switching diode"
+        ]
+      },
+      "positive": [
+        "check BAS16GW-QX pinout",
+        "light bridge switching diode BAS16GW-QX"
+      ],
+      "negative": [
+        "check unrelated part ZZ9999 pinout"
+      ]
+    }
+  ]
+}

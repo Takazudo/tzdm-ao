@@ -1,0 +1,93 @@
+{
+  "receipt_version": 1,
+  "identity": {
+    "asset_id": "cad-led0402-red-apg1005sec-e-t",
+    "record_id": "rec-apg1005sec-e-t",
+    "manufacturer": "Kingbright",
+    "mpn": "APG1005SEC/E-T",
+    "package": "0402 LED",
+    "variant_notes": ""
+  },
+  "acquisition": {
+    "provider": "OSC drawing-derived land and box WRL",
+    "library_release_tag": "zudo-osc-hole-field d999b9294e7f78d4cff384ba3511597bba7894d7",
+    "source_url": "footprints/kicad/zudo-osc-hole-field.pretty/LED0402-Kingbright-Red.kicad_mod",
+    "acquired_on": "2026-12-17",
+    "original_filenames": [
+      "LED0402-Kingbright-Red.kicad_mod",
+      "LED0402-Kingbright-Red.wrl"
+    ],
+    "sha256": {
+      "hardware/shared/lib/tzdm-ao.pretty/LED0402-Kingbright-Red.kicad_mod": "0ccfe01112e4c58e0ac7ee3611bccc42b9835ccc23fecb7fd2a5c7b557a48791",
+      "hardware/shared/lib/tzdm-ao.3dshapes/LED0402-Kingbright-Red.wrl": "6a109b4dfed83ee0ef076f88aae38c0d37a915cd56b9b31d53a7e830ae8fd18f"
+    }
+  },
+  "representation": {
+    "files": [
+      "hardware/shared/lib/tzdm-ao.pretty/LED0402-Kingbright-Red.kicad_mod",
+      "hardware/shared/lib/tzdm-ao.3dshapes/LED0402-Kingbright-Red.wrl"
+    ],
+    "formats": [
+      "kicad_mod",
+      "wrl"
+    ],
+    "units": "mm (footprint); WRL in KiCad 0.1 inch VRML units",
+    "original_paths": [
+      "LED0402-Kingbright-Red.kicad_mod",
+      "LED0402-Kingbright-Red.wrl"
+    ]
+  },
+  "fidelity": {
+    "class": "derived",
+    "reason": "Pads 0.7 x 0.5 at +/-0.45 equal the recommended pattern; pad 1 cathode. WRL box 1.0 x 0.5 x 0.2 mm equals body.",
+    "evidence": [
+      "DSAM9600 V.10A page 1 drawing",
+      "WRL bbox"
+    ]
+  },
+  "derivation": {
+    "derived": true,
+    "input_sha256": {},
+    "tool": "hardware/shared/gen/library.py (byte copy with renamed footprint and model path)",
+    "tool_version": "base cbb135ed30724d5efb6c7f69fd90828d214e0886",
+    "parameters": {},
+    "output_sha256": {}
+  },
+  "cad_use": {
+    "symbol": null,
+    "footprint": "tzdm-ao:LED0402-Kingbright-Red",
+    "model_path": "${KIPRJMOD}/../../shared/lib/tzdm-ao.3dshapes/LED0402-Kingbright-Red.wrl",
+    "transform": {
+      "offset": [
+        "0",
+        "0",
+        "0"
+      ],
+      "rotation": [
+        "0",
+        "0",
+        "0"
+      ],
+      "scale": [
+        "1",
+        "1",
+        "1"
+      ]
+    },
+    "seating_plane": "z = 0 at board top"
+  },
+  "checks": {
+    "performed": [
+      "polarity",
+      "land"
+    ],
+    "remaining_physical_checks": [
+      "assembled-board check"
+    ]
+  },
+  "publication": {
+    "preview_selected": false,
+    "download_published": false,
+    "permitted_scope": "project-internal; previews not selected (cad.enabled false)"
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "receipt_version": 1,
+  "identity": {
+    "asset_id": "cad-tssop-8-lm393bipwr",
+    "record_id": "rec-lm393bipwr",
+    "manufacturer": "Texas Instruments",
+    "mpn": "LM393BIPWR",
+    "package": "TSSOP-8 PW",
+    "variant_notes": "STEP external via ${KICAD10_3DMODEL_DIR}; not committed"
+  },
+  "acquisition": {
+    "provider": "KiCad stock library 10.0.9",
+    "library_release_tag": "KiCad 10.0.9",
+    "source_url": "https://gitlab.com/kicad/libraries/kicad-packages3D/-/raw/10.0.9/Package_SO.3dshapes/TSSOP-8_4.4x3mm_P0.65mm.step",
+    "acquired_on": "2026-12-17",
+    "original_filenames": [
+      "TSSOP-8_4.4x3mm_P0.65mm.kicad_mod",
+      "TSSOP-8_4.4x3mm_P0.65mm.step"
+    ],
+    "sha256": {
+      "hardware/shared/lib/tzdm-ao.pretty/TSSOP-8_4.4x3mm_P0.65mm.kicad_mod": "b3b1082ff89af06488785595322b89f9c3b28cf847da06658f13abd5d7888f4b",
+      "KiCad 10.0.9 packages3D Package_SO.3dshapes/TSSOP-8_4.4x3mm_P0.65mm.step": "2299fb3b85d686800712b24f5411cd4896ad7de29f3aab656d6dc1006211629b"
+    }
+  },
+  "representation": {
+    "files": [
+      "hardware/shared/lib/tzdm-ao.pretty/TSSOP-8_4.4x3mm_P0.65mm.kicad_mod"
+    ],
+    "formats": [
+      "kicad_mod",
+      "step (external, not committed)"
+    ],
+    "units": "mm",
+    "original_paths": [
+      "TSSOP-8_4.4x3mm_P0.65mm.kicad_mod",
+      "TSSOP-8_4.4x3mm_P0.65mm.step"
+    ]
+  },
+  "fidelity": {
+    "class": "family",
+    "reason": "KiCad IPC TSSOP-8 footprint and STEP (CC-BY-SA 4.0 with exception); STEP point bbox 6.4 x 3.0 x 1.1 mm matches PW0008A envelope. No WRL is bundled, so the web viewer has no model.",
+    "evidence": [
+      "SLCS005AH PW0008A, PDF index 49-51",
+      "STEP CARTESIAN_POINT bbox x +/-3.2, y +/-1.5, z 0..1.1"
+    ]
+  },
+  "derivation": {
+    "derived": false,
+    "input_sha256": {},
+    "tool": "hardware/shared/gen/library.py (byte copy with renamed footprint and model path)",
+    "tool_version": "base cbb135ed30724d5efb6c7f69fd90828d214e0886",
+    "parameters": {},
+    "output_sha256": {}
+  },
+  "cad_use": {
+    "symbol": null,
+    "footprint": "tzdm-ao:TSSOP-8_4.4x3mm_P0.65mm",
+    "model_path": "${KICAD10_3DMODEL_DIR}/Package_SO.3dshapes/TSSOP-8_4.4x3mm_P0.65mm.step",
+    "transform": {
+      "offset": [
+        "0",
+        "0",
+        "0"
+      ],
+      "rotation": [
+        "0",
+        "0",
+        "0"
+      ],
+      "scale": [
+        "1",
+        "1",
+        "1"
+      ]
+    },
+    "seating_plane": "z = 0 at board top"
+  },
+  "checks": {
+    "performed": [
+      "pitch/numbering vs datasheet",
+      "STEP bbox vs envelope"
+    ],
+    "remaining_physical_checks": [
+      "assembled-board check"
+    ]
+  },
+  "publication": {
+    "preview_selected": false,
+    "download_published": false,
+    "permitted_scope": "project-internal; previews not selected (cad.enabled false)"
+  }
+}

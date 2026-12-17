@@ -9,4 +9,383 @@ Generated from the component evidence records — edit the records, not this pag
 
 Every component record this project publishes, in the order the bill of materials lists them, with each subordinate record directly after the part it belongs to. The identity, placement and state columns are projected from stored evidence; the record pages behind them carry the facts, sources and coverage themselves.
 
-No component record is published yet. Add the first exact component with Workflow B in `circuit/WORKFLOW.md`, then select it in `circuit/publication/selection.json`.
+## How to read this catalog
+
+Four columns describe state. None of them is a grade, and there is deliberately no column combining them — a part is not summarised into a verdict here or anywhere else in this section.
+
+- **Fit** — Whether the part is fitted in the as-built design, or is marked do-not-populate or hand-fit.
+- **Identity** — Whether the exact orderable part has been confirmed. Unresolved does not mean the wrong part is fitted; it means the confirmation is not on record, so a same-name part from another vendor may not be substituted on the strength of it.
+- **Sources** — Whether any document backing this line could be retrieved. A line whose sources are unavailable still publishes, so the gap stays visible rather than absent.
+- **Open domains** — How many of the record's published coverage domains are unresolved, out of how many were published at all. The denominator is the point: no open domains out of none published means nothing was checked, not that everything passed.
+
+## Parts at a glance
+
+<EvidenceAnchor id="catalog-index" />
+
+<EvidenceTable label="parts-index">
+  | Part                                                                                                          | Record                  | Function                       | Fit    | Identity   | Sources            | Open domains |
+  | ------------------------------------------------------------------------------------------------------------- | ----------------------- | ------------------------------ | ------ | ---------- | ------------------ | ------------ |
+  | <EvidenceAnchor id="rec-opa4197ipwr" />[OPA4197IPWR](/docs/components/records/opa4197ipwr/)                   | `rec-opa4197ipwr`       | precision quad op amp          | Fitted | VERIFIED   | AVAILABLE          | 3 of 7       |
+  | <EvidenceAnchor id="rec-lm393bipwr" />[LM393BIPWR](/docs/components/records/lm393bipwr/)                      | `rec-lm393bipwr`        | CLIP window comparator         | Fitted | VERIFIED   | AVAILABLE          | 3 of 7       |
+  | <EvidenceAnchor id="rec-ref5050aidgkr" />[REF5050AIDGKR](/docs/components/records/ref5050aidgkr/)             | `rec-ref5050aidgkr`     | 5 V precision reference        | Fitted | VERIFIED   | AVAILABLE          | 3 of 7       |
+  | <EvidenceAnchor id="rec-tmux7412frrpr" />[TMUX7412FRRPR](/docs/components/records/tmux7412frrpr/)             | `rec-tmux7412frrpr`     | jack fault protection switch   | Fitted | VERIFIED   | AVAILABLE          | 3 of 7       |
+  | <EvidenceAnchor id="rec-bat54s-215" />[BAT54S,215](/docs/components/records/bat54s-215/)                      | `rec-bat54s-215`        | series Schottky rail clamp     | Fitted | VERIFIED   | AVAILABLE          | 4 of 7       |
+  | <EvidenceAnchor id="rec-bas16gw-qx" />[BAS16GW-QX](/docs/components/records/bas16gw-qx/)                      | `rec-bas16gw-qx`        | light bridge switching diode   | Fitted | VERIFIED   | AVAILABLE          | 2 of 6       |
+  | <EvidenceAnchor id="rec-ss14-e3-61t" />[SS14-E3/61T](/docs/components/records/ss14-e3-61t/)                   | `rec-ss14-e3-61t`       | rail reverse-polarity Schottky | Fitted | VERIFIED   | AVAILABLE          | 2 of 6       |
+  | <EvidenceAnchor id="rec-aphhs1005qwf-d" />[APHHS1005QWF/D](/docs/components/records/aphhs1005qwf-d/)          | `rec-aphhs1005qwf-d`    | white indicator LED            | Fitted | VERIFIED   | AVAILABLE          | 3 of 6       |
+  | <EvidenceAnchor id="rec-apg1005sec-e-t" />[APG1005SEC/E-T](/docs/components/records/apg1005sec-e-t/)          | `rec-apg1005sec-e-t`    | red indicator LED              | Fitted | VERIFIED   | AVAILABLE          | 3 of 7       |
+  | <EvidenceAnchor id="rec-wqp518ma" />[WQP518MA](/docs/components/records/wqp518ma/)                            | `rec-wqp518ma`          | 3.5 mm panel jack              | Fitted | UNRESOLVED | SOURCE UNAVAILABLE | 5 of 5       |
+  | <EvidenceAnchor id="rec-ptv09a-4020f-b103" />[PTV09A-4020F-B103](/docs/components/records/ptv09a-4020f-b103/) | `rec-ptv09a-4020f-b103` | 10k linear panel pot           | Fitted | VERIFIED   | AVAILABLE          | 3 of 6       |
+  | <EvidenceAnchor id="rec-b3b-ph-k-s" />[B3B-PH-K-S(LF)(SN)](/docs/components/records/b3b-ph-k-s/)              | `rec-b3b-ph-k-s`        | Eurorack power header          | Fitted | VERIFIED   | AVAILABLE          | 3 of 7       |
+  | <EvidenceAnchor id="rec-phr-3" />[PHR-3](/docs/components/records/phr-3/)                                     | `rec-phr-3`             | power harness housing          | Fitted | VERIFIED   | AVAILABLE          | 1 of 4       |
+  | <EvidenceAnchor id="rec-sph-002t-p0-5s" />[SPH-002T-P0.5S](/docs/components/records/sph-002t-p0-5s/)          | `rec-sph-002t-p0-5s`    | power harness crimp contact    | Fitted | VERIFIED   | AVAILABLE          | 1 of 4       |
+</EvidenceTable>
+
+## Part entries
+
+One entry per record, carrying the orderable identity and every board placement. Each entry links to its record page, where the evidence itself is published, and to the raw agent resource that evidence is stored in.
+
+### OPA4197IPWR
+
+| Field          | Recorded value                        |
+| -------------- | ------------------------------------- |
+| Record ID      | `rec-opa4197ipwr`                     |
+| Kind           | standalone — audited in its own right |
+| Manufacturer   | Texas Instruments                     |
+| Function       | precision quad op amp                 |
+| Orderable ID   | `C2057327`                            |
+| Package        | `TSSOP-14 (PW)`                       |
+| Inventory line | `line-opa4197ipwr`                    |
+| Owner skill    | `component-ti-opa4197ipwr`            |
+
+**Placements:** tzdm-ao-1u U1, U2, U3; tzdm-ao-3u U1, U2, U3
+
+**Fit:** Fitted
+
+**Identity state:** VERIFIED
+
+**Source state:** AVAILABLE
+
+**Open coverage domains:** 3 open of 7 published
+
+[OPA4197IPWR record details](/docs/components/records/opa4197ipwr/) — Stored in the `component-ti-opa4197ipwr` evidence bundle. Agent-resource links are disabled for this project.
+
+### LM393BIPWR
+
+| Field          | Recorded value                        |
+| -------------- | ------------------------------------- |
+| Record ID      | `rec-lm393bipwr`                      |
+| Kind           | standalone — audited in its own right |
+| Manufacturer   | Texas Instruments                     |
+| Function       | CLIP window comparator                |
+| Orderable ID   | `C2869777`                            |
+| Package        | `TSSOP-8 (PW)`                        |
+| Inventory line | `line-lm393bipwr`                     |
+| Owner skill    | `component-ti-lm393bipwr`             |
+
+**Placements:** tzdm-ao-1u U4; tzdm-ao-3u U4
+
+**Fit:** Fitted
+
+**Identity state:** VERIFIED
+
+**Source state:** AVAILABLE
+
+**Open coverage domains:** 3 open of 7 published
+
+[LM393BIPWR record details](/docs/components/records/lm393bipwr/) — Stored in the `component-ti-lm393bipwr` evidence bundle. Agent-resource links are disabled for this project.
+
+### REF5050AIDGKR
+
+| Field          | Recorded value                        |
+| -------------- | ------------------------------------- |
+| Record ID      | `rec-ref5050aidgkr`                   |
+| Kind           | standalone — audited in its own right |
+| Manufacturer   | Texas Instruments                     |
+| Function       | 5 V precision reference               |
+| Orderable ID   | `C194571`                             |
+| Package        | `VSSOP-8 (DGK)`                       |
+| Inventory line | `line-ref5050aidgkr`                  |
+| Owner skill    | `component-ti-ref5050aidgkr`          |
+
+**Placements:** tzdm-ao-1u U6; tzdm-ao-3u U6
+
+**Fit:** Fitted
+
+**Identity state:** VERIFIED
+
+**Source state:** AVAILABLE
+
+**Open coverage domains:** 3 open of 7 published
+
+[REF5050AIDGKR record details](/docs/components/records/ref5050aidgkr/) — Stored in the `component-ti-ref5050aidgkr` evidence bundle. Agent-resource links are disabled for this project.
+
+### TMUX7412FRRPR
+
+| Field          | Recorded value                        |
+| -------------- | ------------------------------------- |
+| Record ID      | `rec-tmux7412frrpr`                   |
+| Kind           | standalone — audited in its own right |
+| Manufacturer   | Texas Instruments                     |
+| Function       | jack fault protection switch          |
+| Orderable ID   | `C2982617`                            |
+| Package        | `WQFN-16 (RRP) with exposed pad`      |
+| Inventory line | `line-tmux7412frrpr`                  |
+| Owner skill    | `component-ti-tmux7412frrpr`          |
+
+**Placements:** tzdm-ao-1u U5; tzdm-ao-3u U5
+
+**Fit:** Fitted
+
+**Identity state:** VERIFIED
+
+**Source state:** AVAILABLE
+
+**Open coverage domains:** 3 open of 7 published
+
+[TMUX7412FRRPR record details](/docs/components/records/tmux7412frrpr/) — Stored in the `component-ti-tmux7412frrpr` evidence bundle. Agent-resource links are disabled for this project.
+
+### BAT54S,215
+
+| Field          | Recorded value                        |
+| -------------- | ------------------------------------- |
+| Record ID      | `rec-bat54s-215`                      |
+| Kind           | standalone — audited in its own right |
+| Manufacturer   | Nexperia                              |
+| Function       | series Schottky rail clamp            |
+| Orderable ID   | `C47546`                              |
+| Package        | `SOT23`                               |
+| Inventory line | `line-bat54s-215`                     |
+| Owner skill    | `component-nexperia-bat54s-215`       |
+
+**Placements:** tzdm-ao-1u D3, D4; tzdm-ao-3u D3, D4
+
+**Fit:** Fitted
+
+**Identity state:** VERIFIED
+
+**Source state:** AVAILABLE
+
+**Open coverage domains:** 4 open of 7 published
+
+[BAT54S,215 record details](/docs/components/records/bat54s-215/) — Stored in the `component-nexperia-bat54s-215` evidence bundle. Agent-resource links are disabled for this project.
+
+### BAS16GW-QX
+
+| Field          | Recorded value                        |
+| -------------- | ------------------------------------- |
+| Record ID      | `rec-bas16gw-qx`                      |
+| Kind           | standalone — audited in its own right |
+| Manufacturer   | Nexperia                              |
+| Function       | light bridge switching diode          |
+| Package        | `SOD123`                              |
+| Inventory line | `line-bas16gw-qx`                     |
+| Owner skill    | `component-nexperia-bas16gw-qx`       |
+
+**Placements:** tzdm-ao-1u D5, D6, D7, D8, D10, D11, D12, D13, D15, D16, D17, D18; tzdm-ao-3u D5, D6, D7, D8, D10, D11, D12, D13, D15, D16, D17, D18
+
+**Fit:** Fitted
+
+**Identity state:** VERIFIED
+
+**Source state:** AVAILABLE
+
+**Open coverage domains:** 2 open of 6 published
+
+[BAS16GW-QX record details](/docs/components/records/bas16gw-qx/) — Stored in the `component-nexperia-bas16gw-qx` evidence bundle. Agent-resource links are disabled for this project.
+
+### SS14-E3/61T
+
+| Field          | Recorded value                        |
+| -------------- | ------------------------------------- |
+| Record ID      | `rec-ss14-e3-61t`                     |
+| Kind           | standalone — audited in its own right |
+| Manufacturer   | Vishay                                |
+| Function       | rail reverse-polarity Schottky        |
+| Orderable ID   | `C47460`                              |
+| Package        | `SMA (DO-214AC)`                      |
+| Inventory line | `line-ss14-e3-61t`                    |
+| Owner skill    | `component-vishay-ss14-e3-61t`        |
+
+**Placements:** tzdm-ao-1u D1, D2; tzdm-ao-3u D1, D2
+
+**Fit:** Fitted
+
+**Identity state:** VERIFIED
+
+**Source state:** AVAILABLE
+
+**Open coverage domains:** 2 open of 6 published
+
+[SS14-E3/61T record details](/docs/components/records/ss14-e3-61t/) — Stored in the `component-vishay-ss14-e3-61t` evidence bundle. Agent-resource links are disabled for this project.
+
+### APHHS1005QWF/D
+
+| Field          | Recorded value                        |
+| -------------- | ------------------------------------- |
+| Record ID      | `rec-aphhs1005qwf-d`                  |
+| Kind           | standalone — audited in its own right |
+| Manufacturer   | Kingbright                            |
+| Function       | white indicator LED                   |
+| Package        | `0402 (1.0 x 0.5 mm) SMD LED`         |
+| Inventory line | `line-aphhs1005qwf-d`                 |
+| Owner skill    | `component-kingbright-aphhs1005qwf-d` |
+
+**Placements:** tzdm-ao-1u D9, D14, D19; tzdm-ao-3u D9, D14, D19
+
+**Fit:** Fitted
+
+**Identity state:** VERIFIED
+
+**Source state:** AVAILABLE
+
+**Open coverage domains:** 3 open of 6 published
+
+[APHHS1005QWF/D record details](/docs/components/records/aphhs1005qwf-d/) — Stored in the `component-kingbright-aphhs1005qwf-d` evidence bundle. Agent-resource links are disabled for this project.
+
+### APG1005SEC/E-T
+
+| Field          | Recorded value                        |
+| -------------- | ------------------------------------- |
+| Record ID      | `rec-apg1005sec-e-t`                  |
+| Kind           | standalone — audited in its own right |
+| Manufacturer   | Kingbright                            |
+| Function       | red indicator LED                     |
+| Orderable ID   | `C5360599`                            |
+| Package        | `0402 (1.0 x 0.5 mm) SMD LED`         |
+| Inventory line | `line-apg1005sec-e-t`                 |
+| Owner skill    | `component-kingbright-apg1005sec-e-t` |
+
+**Placements:** tzdm-ao-1u D20; tzdm-ao-3u D20
+
+**Fit:** Fitted
+
+**Identity state:** VERIFIED
+
+**Source state:** AVAILABLE
+
+**Open coverage domains:** 3 open of 7 published
+
+[APG1005SEC/E-T record details](/docs/components/records/apg1005sec-e-t/) — Stored in the `component-kingbright-apg1005sec-e-t` evidence bundle. Agent-resource links are disabled for this project.
+
+### WQP518MA
+
+| Field          | Recorded value                                                    |
+| -------------- | ----------------------------------------------------------------- |
+| Record ID      | `rec-wqp518ma`                                                    |
+| Kind           | standalone — audited in its own right                             |
+| Manufacturer   | Qingpu                                                            |
+| Function       | 3.5 mm panel jack                                                 |
+| Package        | `3.5 mm mono panel jack, threaded bushing, 3 PCB terminals (THT)` |
+| Inventory line | `line-wqp518ma`                                                   |
+| Owner skill    | `component-qingpu-wqp518ma`                                       |
+
+**Placements:** tzdm-ao-1u J1, J2, J3; tzdm-ao-3u J1, J2, J3
+
+**Fit:** Fitted
+
+**Identity state:** UNRESOLVED
+
+**Source state:** SOURCE UNAVAILABLE
+
+**Open coverage domains:** 5 open of 5 published
+
+[WQP518MA record details](/docs/components/records/wqp518ma/) — Stored in the `component-qingpu-wqp518ma` evidence bundle. Agent-resource links are disabled for this project.
+
+### PTV09A-4020F-B103
+
+| Field          | Recorded value                                                  |
+| -------------- | --------------------------------------------------------------- |
+| Record ID      | `rec-ptv09a-4020f-b103`                                         |
+| Kind           | standalone — audited in its own right                           |
+| Manufacturer   | Bourns                                                          |
+| Function       | 10k linear panel pot                                            |
+| Orderable ID   | `C5848782`                                                      |
+| Package        | `PTV09A-4 horizontal/rear mount, bushingless, 20 mm flat shaft` |
+| Inventory line | `line-ptv09a-4020f-b103`                                        |
+| Owner skill    | `component-bourns-ptv09a-4020f-b103`                            |
+
+**Placements:** tzdm-ao-1u RV1, RV2; tzdm-ao-3u RV1, RV2
+
+**Fit:** Fitted
+
+**Identity state:** VERIFIED
+
+**Source state:** AVAILABLE
+
+**Open coverage domains:** 3 open of 6 published
+
+[PTV09A-4020F-B103 record details](/docs/components/records/ptv09a-4020f-b103/) — Stored in the `component-bourns-ptv09a-4020f-b103` evidence bundle. Agent-resource links are disabled for this project.
+
+### B3B-PH-K-S(LF)(SN)
+
+| Field          | Recorded value                               |
+| -------------- | -------------------------------------------- |
+| Record ID      | `rec-b3b-ph-k-s`                             |
+| Kind           | standalone — audited in its own right        |
+| Manufacturer   | JST                                          |
+| Function       | Eurorack power header                        |
+| Orderable ID   | `C131339`                                    |
+| Package        | `PH 3-circuit top-entry through-hole header` |
+| Inventory line | `line-b3b-ph-k-s`                            |
+| Owner skill    | `component-jst-ph`                           |
+
+**Placements:** tzdm-ao-1u J4; tzdm-ao-3u J4
+
+**Fit:** Fitted
+
+**Identity state:** VERIFIED
+
+**Source state:** AVAILABLE
+
+**Open coverage domains:** 3 open of 7 published
+
+[B3B-PH-K-S(LF)(SN) record details](/docs/components/records/b3b-ph-k-s/) — Stored in the `component-jst-ph` evidence bundle. Agent-resource links are disabled for this project.
+
+### PHR-3
+
+| Field          | Recorded value                                  |
+| -------------- | ----------------------------------------------- |
+| Record ID      | `rec-phr-3`                                     |
+| Kind           | standalone — audited in its own right           |
+| Manufacturer   | JST                                             |
+| Function       | power harness housing                           |
+| Package        | `PH 3-circuit crimp housing (external harness)` |
+| Inventory line | `line-phr-3`                                    |
+| Owner skill    | `component-jst-ph`                              |
+
+**Placements:** no placement published
+
+**Fit:** Fitted
+
+**Identity state:** VERIFIED
+
+**Source state:** AVAILABLE
+
+**Open coverage domains:** 1 open of 4 published
+
+[PHR-3 record details](/docs/components/records/phr-3/) — Stored in the `component-jst-ph` evidence bundle. Agent-resource links are disabled for this project.
+
+### SPH-002T-P0.5S
+
+| Field          | Recorded value                                   |
+| -------------- | ------------------------------------------------ |
+| Record ID      | `rec-sph-002t-p0-5s`                             |
+| Kind           | standalone — audited in its own right            |
+| Manufacturer   | JST                                              |
+| Function       | power harness crimp contact                      |
+| Package        | `PH crimp contact, AWG 30-24 (external harness)` |
+| Inventory line | `line-sph-002t-p0-5s`                            |
+| Owner skill    | `component-jst-ph`                               |
+
+**Placements:** no placement published
+
+**Fit:** Fitted
+
+**Identity state:** VERIFIED
+
+**Source state:** AVAILABLE
+
+**Open coverage domains:** 1 open of 4 published
+
+[SPH-002T-P0.5S record details](/docs/components/records/sph-002t-p0-5s/) — Stored in the `component-jst-ph` evidence bundle. Agent-resource links are disabled for this project.

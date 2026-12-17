@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "interactions": [
+    {
+      "interaction_id": "int-b3b-ph-k-s-power-entry",
+      "record_ids": [
+        "rec-b3b-ph-k-s"
+      ],
+      "fact_ids": [
+        "fact-b3b-ph-k-s-series-ratings",
+        "fact-b3b-ph-k-s-cable-keying"
+      ],
+      "conditions": "J4 pin 1 NEG_RAW, 2 AGND, 3 POS_RAW feed D1/D2; a reversed harness is blocked by the series Schottkys.",
+      "verdict": "NEEDS BENCH"
+    },
+    {
+      "interaction_id": "int-phr-3-mate",
+      "record_ids": [
+        "rec-phr-3"
+      ],
+      "fact_ids": [
+        "fact-phr-3-pinout",
+        "fact-phr-3-harness-definition"
+      ],
+      "conditions": "Mates with J4 B3B-PH-K-S(LF)(SN); supplied as part of an external power harness.",
+      "verdict": "NEEDS BENCH"
+    },
+    {
+      "interaction_id": "int-sph-002t-p0-5s-crimp",
+      "record_ids": [
+        "rec-sph-002t-p0-5s"
+      ],
+      "fact_ids": [
+        "fact-sph-002t-p0-5s-orderable-identity",
+        "fact-sph-002t-p0-5s-harness-definition"
+      ],
+      "conditions": "Three contacts per PHR-3; wire must be AWG 30..24 for the 2 A series rating at AWG 24.",
+      "verdict": "NEEDS BENCH"
+    }
+  ]
+}
