@@ -1,0 +1,85 @@
+{
+ "z_mm_nominal_worst": {
+  "panel front Z": [
+   -1.6,
+   -1.76
+  ],
+  "card F face Z": [
+   9.0,
+   9.3
+  ],
+  "card B face Z": [
+   9.8,
+   10.2
+  ],
+  "THT lead tips Z": [
+   12.5,
+   12.9
+  ],
+  "rear SMD top Z (assumed 2.5)": [
+   12.3,
+   12.7
+  ],
+  "bare electronics incl. PH header Z": [
+   15.8,
+   16.7
+  ],
+  "installed incl. mated PHR-3 and bend Z": [
+   27.8,
+   30.7
+  ]
+ },
+ "front_mm_nominal_worst": {
+  "pot shaft beyond panel front": [
+   9.4,
+   8.44
+  ],
+  "pot D-flat length (F type)": [
+   7.0,
+   7.0
+  ],
+  "jack thread beyond panel front": [
+   2.9,
+   2.59
+  ],
+  "jack thread spare after washer and nut": [
+   0.8,
+   0.39
+  ],
+  "same spare on 2.0 mm Doepfer aluminium": [
+   0.4,
+   0.05
+  ],
+  "light guide length to white APHHS1005QWF/D top": [
+   10.1,
+   10.56
+  ],
+  "light guide length to red APG1005SEC/E-T top": [
+   10.4,
+   10.86
+  ]
+ },
+ "radial_clearance_mm_nominal_worst": {
+  "pot shaft 6.0+0/-0.1 in 6.80 bore": [
+   0.4,
+   0.15
+  ],
+  "jack thread 6.0+/-0.15 in 6.80 bore": [
+   0.4,
+   0.075
+  ],
+  "light guide 1.8 in 2.20 bore": [
+   0.2,
+   0.05
+  ],
+  "M3 screw 3.0 in 3.40 panel hole": [
+   0.2,
+   0.05
+  ]
+ },
+ "notes": [
+  "worst radial includes 0.1 bore undersize and card/part axis error (0.2 pot/jack, 0.1 guide/screw)",
+  "standoff M3 hex 9.0 mm must equal the jack seat; a longer standoff lifts the jacks off the panel",
+  "REAR_SMD, nut and washer are assumptions without a retained source"
+ ]
+}
