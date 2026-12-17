@@ -1,5 +1,5 @@
 #!/usr/bin/python3
-"""Generate cad/tzdm-ao-3u-panel.kicad_pcb: the 3HP front panel as a 1.6 mm FR-4 board.
+"""Generate cad/tzdm-ao-3u-panel.kicad_pcb: the front panel (width from layout.py) as a 1.6 mm FR-4 board.
 
 Run from the repository root with the KiCad 10 pcbnew interpreter:
     /usr/bin/python3 hardware/tzdm-ao-3u/cad/gen/gen_panel.py [--out PATH]
@@ -70,7 +70,7 @@ def build():
     tb = board.GetTitleBlock()
     tb.SetTitle('tzdm-ao-3u front panel')
     tb.SetRevision('A5')
-    tb.SetComment(0, '3HP 14.90 x 128.50, 1.6 mm FR-4, black mask, white silk, no copper. HOLD.')
+    tb.SetComment(0, f'{L.HP}HP {L.PANEL_W:.2f} x {L.PANEL_H:.2f}, 1.6 mm FR-4, black mask, white silk, no copper. HOLD.')
 
     rect(board, 0, 0, L.PANEL_W, L.PANEL_H, pcbnew.Edge_Cuts, 0.05)
 

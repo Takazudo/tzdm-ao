@@ -58,6 +58,10 @@ CANDIDATES = [
     ('4HP card 19.20', 4, 20.00, 19.20),
 ]
 
+# Routing outcome per HP with the shared schematic (cad/route/ROUTING.md). 3HP: best of ten
+# documented freerouting attempts left 5 connections open, so it is not a buildable width.
+ROUTED = {2: False, 3: False, 4: True}
+
 
 def margins(hp, w, card, tol):
     pitch = hp * L.HP_PITCH
@@ -99,9 +103,9 @@ def study():
                      'pass_precision': min(prec.values()) >= 0, 'pass_regular': min(reg.values()) >= 0,
                      'worst_precision': min(prec.items(), key=lambda kv: kv[1]),
                      'worst_regular': min(reg.items(), key=lambda kv: kv[1])})
-    # Smallest HP with a passing card at the precision outline; within it, the card with
+    # Smallest HP that passes at the precision outline and routes; within it, the card with
     # the largest worst-case margin.
-    hp = min(r['hp'] for r in rows if r['pass_precision'])
+    hp = min(r['hp'] for r in rows if r['pass_precision'] and ROUTED[r['hp']])
     selected = max((r for r in rows if r['hp'] == hp and r['pass_precision']),
                    key=lambda r: r['worst_precision'][1])
     assert selected['card'] == L.CARD_W and selected['face'] == L.PANEL_W, 'layout.py disagrees with study'
@@ -136,8 +140,9 @@ def markdown(r):
         f"{'PASS' if x['pass_precision'] else 'FAIL'} / {'PASS' if x['pass_regular'] else 'FAIL'}" for x in r['rows']) + ' |')
     out += ['', f"**Selected: {r['selected']}.** 2HP fails on the pot body and both courtyards with the shared parts. "
             '3HP passes every check only with the precision outline (±0.10); at the regular ±0.20 the best 3HP card '
-            'is −0.025 per side, so the fabrication order must specify precision routing. Within 3HP the 14.25 card '
-            'balances the pot-courtyard and card-in-face margins. 4HP passes at both tolerances and remains the fallback.', '',
+            'is −0.025 per side. 3HP 14.25 was the phase-A selection, but it did not route: ten documented '
+            'freerouting attempts left at best 5 open connections (cad/route/ROUTING.md). 4HP 19.20 passes every '
+            'check at both tolerances, so the regular ±0.20 outline is enough and no precision option is needed.', '',
             'Worst check per candidate (precision): ' + '; '.join(
                 f"{x['candidate']}: {x['worst_precision'][0]} {x['worst_precision'][1]:+.3f}" for x in r['rows']) + '.', '',
             '## Front sweep, all widths', '',

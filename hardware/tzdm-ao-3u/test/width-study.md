@@ -19,7 +19,7 @@ Footprint courtyards: pot 13.50 × 13.35, pot THT pad span 13.00, jack 9.50 × 1
 | screw head Ø5.5 to face edge | +2.050 / +2.050 | +2.050 / +2.050 | +4.550 / +4.550 | +4.550 / +4.550 | +4.550 / +4.550 | +4.650 / +4.650 |
 | **Result (precision / regular)** | FAIL / FAIL | FAIL / FAIL | PASS / FAIL | PASS / FAIL | PASS / FAIL | PASS / PASS |
 
-**Selected: 3HP card 14.25.** 2HP fails on the pot body and both courtyards with the shared parts. 3HP passes every check only with the precision outline (±0.10); at the regular ±0.20 the best 3HP card is −0.025 per side, so the fabrication order must specify precision routing. Within 3HP the 14.25 card balances the pot-courtyard and card-in-face margins. 4HP passes at both tolerances and remains the fallback.
+**Selected: 4HP card 19.20.** 2HP fails on the pot body and both courtyards with the shared parts. 3HP passes every check only with the precision outline (±0.10); at the regular ±0.20 the best 3HP card is −0.025 per side. 3HP 14.25 was the phase-A selection, but it did not route: ten documented freerouting attempts left at best 5 open connections (cad/route/ROUTING.md). 4HP 19.20 passes every check at both tolerances, so the regular ±0.20 outline is enough and no precision option is needed.
 
 Worst check per candidate (precision): 2HP current parts, card = face - 0.8: pot courtyard to card edge -2.550; 2HP current parts, card = face: pot courtyard to card edge -2.150; 3HP card 14.20 (A2 baseline): pot courtyard to card edge +0.050; 3HP card 14.25: pot courtyard to card edge +0.075; 3HP card 14.30: card inside face +0.050; 4HP card 19.20: card inside face +0.150.
 

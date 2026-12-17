@@ -8,15 +8,16 @@ The card's F side faces the panel; viewing KiCad from the top is the front view.
 ORIGIN = (100.0, 40.0)
 
 # Doepfer A-100 mechanical page: 128.5 mm panel height, 2 mm Al reference panel.
-# 3HP has no Doepfer row; 14.90 actual width per Elby Designs mechanical spec.
+# Doepfer A-100 Table 1: 4HP panel 20.00 actual width. 3HP (14.90, Elby Designs) fits
+# mechanically but did not route (cad/route/ROUTING.md), so the card steps to 4HP.
 HP_PITCH = 5.08
-HP = 3
-PANEL_W = 14.90
+HP = 4
+PANEL_W = 20.00
 PANEL_H = 128.5
 PANEL_T = 1.6  # JLCPCB FR-4 panel; Doepfer reference is 2.0 Al (see MECHANICAL.md)
 
 # Card: 108 tall centred (Elby: max PCB height 110), width chosen by test/width_study.py.
-CARD_W = 14.25
+CARD_W = 19.20
 CARD_H = 108.0
 CARD_X0 = (PANEL_W - CARD_W) / 2
 CARD_Y0 = (PANEL_H - CARD_H) / 2

@@ -182,7 +182,7 @@ def check(board_path, panel_path, netlist):
     # 4. envelopes
     e = edge_bbox(board)
     info['card_edge'] = [round(v, 3) + 0.0 for v in e]
-    budget = L.FACE_LOSS + L.OUTLINE_TOL_PRECISION + L.ALIGN_TOL
+    budget = L.FACE_LOSS + L.OUTLINE_TOL_REGULAR + L.ALIGN_TOL
     info['card_in_face_margin'] = round(min(e[0], L.PANEL_W - e[2]) - budget, 3)
     if info['card_in_face_margin'] < 0:
         fail.append('envelope: card exceeds face budget')
@@ -205,7 +205,7 @@ def check(board_path, panel_path, netlist):
         edge_m[ref] = min(edge_m.get(ref, 9e9), m)
         if m < -1e-6:
             fail.append(f'edge: {ref} courtyard outside card by {m:.3f}')
-    pot_budget = L.OUTLINE_TOL_PRECISION + L.PLACEMENT_TOL + L.BODY_RESERVE
+    pot_budget = L.OUTLINE_TOL_REGULAR + L.PLACEMENT_TOL + L.BODY_RESERVE
     info['pot_courtyard_edge_margin'] = round(min(edge_m['RV1'], edge_m['RV2']) - pot_budget, 3)
     if info['pot_courtyard_edge_margin'] < 0:
         fail.append('edge: pot courtyard budget')
