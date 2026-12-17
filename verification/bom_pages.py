@@ -13,6 +13,7 @@ import csv
 import hashlib
 import json
 import re
+import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -21,7 +22,8 @@ SELECTION = 'circuit/publication/selection.json'
 SKILLS = '.claude/skills'
 OUT = 'doc/src/content/docs/project/{variant}/bom.mdx'
 # Merge commit of the routed 3U board (#17); the CSVs linked below are the ones hashed on each page.
-REPO = 'https://github.com/Takazudo/tzdm-ao/blob/87fd1db394203742eb94a089134e1973b212f10a/'
+PINNED = '87fd1db394203742eb94a089134e1973b212f10a'
+REPO = f'https://github.com/Takazudo/tzdm-ao/blob/{PINNED}/'
 REPO_TREE = REPO.replace('/blob/', '/tree/')
 
 VARIANTS = {
@@ -82,6 +84,19 @@ def rel(path):
 
 def sha(path):
     return hashlib.sha256(rel(path).read_bytes()).hexdigest()
+
+
+def linked_sha(path):
+    """Hash of a file the page links at PINNED; the linked blob must hold the same bytes."""
+    digest = sha(path)
+    probe = subprocess.run(['git', '-C', str(ROOT), 'cat-file', '-e', f'{PINNED}^{{commit}}'], capture_output=True)
+    if probe.returncode != 0:
+        # Shallow checkouts (docs CI) lack the pinned commit; full clones enforce the match.
+        return digest
+    blob = subprocess.run(['git', '-C', str(ROOT), 'show', f'{PINNED}:{path}'], capture_output=True, check=True).stdout
+    if hashlib.sha256(blob).hexdigest() != digest:
+        fail(f'{path} differs from the linked copy at {PINNED[:7]}; update PINNED')
+    return digest
 
 
 def fail(message):
@@ -356,7 +371,7 @@ def render(variant, conf, lines, candidates, boards):
 
     out += ['## Generated from the committed fab CSVs', '',
             table(['Input', 'SHA-256'], [
-                [f'[{cell(Path(p).name)}]({REPO}{p})', f'`{sha(p)[:16]}`'] for p in (conf['bom'], conf['cpl'], INVENTORY)]), '',
+                [f'[{cell(Path(p).name)}]({REPO}{p})', f'`{linked_sha(p)[:16]}`'] for p in (conf['bom'], conf['cpl'], INVENTORY)]), '',
             '`python3 verification/bom_pages.py --check` fails when this page no longer matches its inputs.', '']
     return '\n'.join(out)
 
