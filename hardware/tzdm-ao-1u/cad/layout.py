@@ -106,17 +106,41 @@ def footprint_name(fp):
     return fp.split(':', 1)[1]
 
 
+def sexpr(text):
+    """Balanced s-expression tree of a KiCad file: nested lists of atoms (quoted strings unquoted)."""
+    stack = [[]]
+    for tok in re.findall(r'"(?:[^"\\]|\\.)*"|[()]|[^\s()"]+', text):
+        if tok == '(':
+            stack.append([])
+        elif tok == ')':
+            node = stack.pop()
+            stack[-1].append(node)
+        else:
+            stack[-1].append(tok[1:-1] if tok.startswith('"') else tok)
+    return stack[0][0]
+
+
 def parse_courtyard(name, layer='F.CrtYd'):
-    text = (LIB / f'{name}.kicad_mod').read_text()
+    """Bounding box of the courtyard graphics on `layer`, each graphic item read on its own."""
     xs, ys = [], []
-    for m in re.finditer(r'\((fp_line|fp_rect|fp_poly|fp_circle)(.*?)\(layer "?%s"?\)' % re.escape(layer), text, re.S):
-        kind, body = m.group(1), m.group(2)
-        pts = [(float(a), float(b)) for a, b in re.findall(r'\((?:start|end|xy|center) ([-\d.]+) ([-\d.]+)\)', body)]
-        if kind == 'fp_circle':
-            (cx, cy), (ex, ey) = pts[0], pts[1]
+    for g in sexpr((LIB / f'{name}.kicad_mod').read_text())[1:]:
+        if not isinstance(g, list) or g[0] not in ('fp_line', 'fp_rect', 'fp_poly', 'fp_circle', 'fp_arc'):
+            continue
+        if not any(isinstance(c, list) and c[0] == 'layer' and c[1] == layer for c in g):
+            continue
+        pts = {}
+        for c in g:
+            if isinstance(c, list) and c[0] in ('start', 'mid', 'end', 'center'):
+                pts[c[0]] = (float(c[1]), float(c[2]))
+            if isinstance(c, list) and c[0] == 'pts':
+                pts.update({('xy', i): (float(q[1]), float(q[2])) for i, q in enumerate(c[1:]) if q[0] == 'xy'})
+        if g[0] == 'fp_circle':
+            (cx, cy), (ex, ey) = pts['center'], pts['end']
             r = ((ex - cx) ** 2 + (ey - cy) ** 2) ** 0.5
-            pts = [(cx - r, cy - r), (cx + r, cy + r)]
-        for x, y in pts:
+            pts = {'a': (cx - r, cy - r), 'b': (cx + r, cy + r)}
+        elif g[0] == 'fp_arc':
+            raise ValueError(f'{name}: arc courtyard not supported')
+        for x, y in pts.values():
             xs.append(x)
             ys.append(y)
     if not xs:
