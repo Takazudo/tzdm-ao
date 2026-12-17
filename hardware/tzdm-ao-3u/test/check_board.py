@@ -6,7 +6,9 @@ cad/gen/build.sh and cad/gen/fab.py:
     /usr/bin/python3 hardware/tzdm-ao-3u/test/check_board.py [--write]
 
 1. kicad-cli DRC with schematic parity: 0 violations, 0 unconnected, 0 parity issues
-2. layer rules: In2 carries AGND only and its fill is one piece; In1 fill per net
+2. layer rules: In2 carries AGND only and its fill is one piece; In1 fill per net;
+   lamp and CLIP LED current copper at least 0.5 from the summing junctions and REF5/REFN5
+   (measured, except U4's own adjacent pads), with the smallest gaps reported
 3. BOM / CPL reconcile: every fitted netlist ref once in each, LCSC and MPN equal to the
    schematic fields and to the component inventory, CPL equal to the board placement
 4. panel holes on part axes (reuses check_fit), card and panel envelopes
@@ -38,6 +40,7 @@ sys.path.insert(0, str(HERE))
 import layout as L  # noqa: E402
 import gen_board  # noqa: E402
 import check_fit  # noqa: E402
+import route  # noqa: E402
 
 CAD = VAR / 'cad'
 BOARD = CAD / 'tzdm-ao-3u.kicad_pcb'
@@ -123,6 +126,76 @@ def layer_rules(board, stats):
     if in2 and in2[0]['filled_mm2'] < 0.8 * card:
         fail.append(f'layer: In2 AGND fill {in2[0]["filled_mm2"]} mm2 < 80 % of card')
     return fail
+
+
+LAMP_NETS = route.LAMP + route.LAMP_DRIVE
+QUIET = ['SUM_SJ', 'ATTEN_SJ', 'INV_SJ'] + route.REFCORE      # kicad_dru "lamp to sense"
+QUIET_ALL = route.SENSE + route.REFCORE                       # router class_class set
+
+
+def gap(a, b, layer, limit):
+    """Copper gap between two items on one layer in mm, or None when over limit."""
+    sa, sb = a.GetEffectiveShape(layer), b.GetEffectiveShape(layer)
+    hi = pcbnew.FromMM(limit)
+    if not sa.Collide(sb, hi):
+        return None
+    lo = 0
+    while hi - lo > 100:
+        m = (lo + hi) // 2
+        if sa.Collide(sb, m):
+            hi = m
+        else:
+            lo = m
+    return hi / 1e6
+
+
+def lamp_separation(board, limit=2.0):
+    """Smallest gap per (lamp-current net, quiet net) pair on any copper layer."""
+    def items(nets):
+        out = [t for t in board.GetTracks() if t.GetNetname()[4:] in nets]
+        return out + [p for f in board.GetFootprints() for p in f.Pads() if p.GetNetname()[4:] in nets]
+    lamp, quiet = items(LAMP_NETS), items(QUIET_ALL)
+    best = {}
+    for a in lamp:
+        for b in quiet:
+            u4 = all(isinstance(x, pcbnew.PAD) and x.GetParentFootprint().GetReference() == 'U4' for x in (a, b))
+            for layer in (pcbnew.F_Cu, pcbnew.In1_Cu, pcbnew.B_Cu):
+                if not (a.IsOnLayer(layer) and b.IsOnLayer(layer)):
+                    continue
+                g = gap(a, b, layer, limit)
+                if g is None:
+                    continue
+                key = (a.GetNetname()[4:], b.GetNetname()[4:], 'U4 pads' if u4 else 'copper')
+                best[key] = min(best.get(key, g), g)
+    fail = [f'lamp separation: {k[0]} to {k[1]} {v:.3f} mm < {route.LAMP_SEPARATION}'
+            for k, v in best.items() if k[2] == 'copper' and k[1] in QUIET and v < route.LAMP_SEPARATION - 1e-4]
+    rows = sorted(({'lamp': k[0], 'quiet': k[1], 'where': k[2], 'gap_mm': round(v, 3)} for k, v in best.items()),
+                  key=lambda r: r['gap_mm'])
+    return fail, {'limit_mm': route.LAMP_SEPARATION, 'quiet_rule_nets': QUIET, 'pairs_within_2mm': rows}
+
+
+def decoupling(board):
+    """Each REF@IC.PIN decoupler from gen_board.GROUPS: its supply pad centre to the IC pin
+    centre, and (for caps returned to AGND) the AGND pad centre to the nearest AGND via, in mm."""
+    fps = {f.GetReference(): f for f in board.GetFootprints()}
+    vias = [fr(v.GetPosition()) for v in board.GetTracks()
+            if v.GetClass() == 'PCB_VIA' and v.GetNetname() == '/AO/AGND']
+    out = {}
+    for _anchor, _target, sats, *_ in gen_board.GROUPS:
+        for s in sats:
+            if '@' not in s or not s.startswith('C'):
+                continue
+            ref, pin = s.split('@')
+            ic, num = pin.split('.')
+            ip = next(p for p in fps[ic].Pads() if p.GetNumber() == num)
+            cp = next(p for p in fps[ref].Pads() if p.GetNetname() == ip.GetNetname())
+            other = next(p for p in fps[ref].Pads() if p.GetNumber() != cp.GetNumber())
+            (ax, ay), (bx, by), (gx, gy) = fr(cp.GetPosition()), fr(ip.GetPosition()), fr(other.GetPosition())
+            out[s] = {'rail': ip.GetNetname()[4:], 'return': other.GetNetname()[4:],
+                      'pad_to_pin_mm': round(((ax - bx) ** 2 + (ay - by) ** 2) ** 0.5, 2)}
+            if other.GetNetname() == '/AO/AGND':
+                out[s]['agnd_pad_to_via_mm'] = round(min(((gx - x) ** 2 + (gy - y) ** 2) ** 0.5 for x, y in vias), 2)
+    return out
 
 
 def inventory_map():
@@ -233,6 +306,9 @@ def baseline(board_path, panel_path, net, bom=BOM, cpl=CPL, body_h=BODY_H):
     stats = board_stats(board)
     info['stats'] = stats
     fail += layer_rules(board, stats)
+    f, info['lamp_separation'] = lamp_separation(board)
+    info['decoupling'] = decoupling(board)
+    fail += f
     f, info['bom_cpl'] = reconcile(board, comps, bom, cpl)
     fail += f
     fit_fail, fit_info = check_fit.check(board_path, panel_path, net)
