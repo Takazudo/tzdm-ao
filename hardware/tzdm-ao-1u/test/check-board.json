@@ -1,0 +1,279 @@
+{
+ "design": {
+  "fails": [],
+  "info": {
+   "agnd_vias": 39,
+   "assembly3d": {
+    "bare_depth_from_panel_rear": 15.8,
+    "envelopes": 97,
+    "front_gap_min": 2.5,
+    "front_gap_worst_part": "RV1",
+    "light_column_intrusions": []
+   },
+   "axis_offsets": {
+    "B_J1": 0.0,
+    "B_J2": 0.0,
+    "B_J3": 0.0,
+    "B_RV1": 0.0,
+    "B_RV2": 0.0,
+    "L_D14": 0.0,
+    "L_D19": 0.0,
+    "L_D20": 0.0,
+    "L_D9": 0.0
+   },
+   "board_outline": [
+    0.4,
+    9.025,
+    70.4,
+    30.625
+   ],
+   "bom_lines": 32,
+   "bom_parts": 91,
+   "bom_without_lcsc": [
+    "1.2 1%",
+    "100k 0.05% x4",
+    "1n 50V C0G",
+    "2.2 5% fusible",
+    "APHHS1005QWF/D",
+    "BAS16GW-QX",
+    "WQP518MA"
+   ],
+   "cpl_rows": 91,
+   "critical_nets": {
+    "/AO/ATTEN_SJ": {
+     "length_mm": 14.77,
+     "vias": 0
+    },
+    "/AO/INV_SJ": {
+     "length_mm": 24.97,
+     "vias": 2
+    },
+    "/AO/OUT_DRV": {
+     "length_mm": 53.57,
+     "vias": 2
+    },
+    "/AO/OUT_FB": {
+     "length_mm": 13.92,
+     "vias": 0
+    },
+    "/AO/OUT_SENSE": {
+     "length_mm": 50.35,
+     "vias": 2
+    },
+    "/AO/OUT_TIP": {
+     "length_mm": 128.75,
+     "vias": 2
+    },
+    "/AO/REF5": {
+     "length_mm": 62.22,
+     "vias": 2
+    },
+    "/AO/REFN5": {
+     "length_mm": 69.47,
+     "vias": 3
+    },
+    "/AO/REF_OUT": {
+     "length_mm": 16.11,
+     "vias": 1
+    },
+    "/AO/SUM_SJ": {
+     "length_mm": 21.66,
+     "vias": 2
+    },
+    "/AO/VCC": {
+     "length_mm": 152.89,
+     "vias": 7
+    },
+    "/AO/VEE": {
+     "length_mm": 126.69,
+     "vias": 10
+    }
+   },
+   "decoupling": {
+    "C10": {
+     "gnd_pad_to_agnd_via_mm": 0.8,
+     "ic": "U1",
+     "kind": "local",
+     "pad_to_ic_pin_mm": 3.29,
+     "rail": "VEE"
+    },
+    "C11": {
+     "gnd_pad_to_agnd_via_mm": 0.8,
+     "ic": "U2",
+     "kind": "decoupling",
+     "pad_to_ic_pin_mm": 0.66,
+     "rail": "VCC"
+    },
+    "C12": {
+     "gnd_pad_to_agnd_via_mm": 0.8,
+     "ic": "U2",
+     "kind": "decoupling",
+     "pad_to_ic_pin_mm": 4.14,
+     "rail": "VEE"
+    },
+    "C13": {
+     "gnd_pad_to_agnd_via_mm": 0.8,
+     "ic": "U2",
+     "kind": "local",
+     "pad_to_ic_pin_mm": 2.01,
+     "rail": "VCC"
+    },
+    "C14": {
+     "gnd_pad_to_agnd_via_mm": 0.8,
+     "ic": "U2",
+     "kind": "local",
+     "pad_to_ic_pin_mm": 4.25,
+     "rail": "VEE"
+    },
+    "C15": {
+     "gnd_pad_to_agnd_via_mm": 0.8,
+     "ic": "U3",
+     "kind": "decoupling",
+     "pad_to_ic_pin_mm": 1.54,
+     "rail": "VCC"
+    },
+    "C16": {
+     "gnd_pad_to_agnd_via_mm": 0.8,
+     "ic": "U3",
+     "kind": "decoupling",
+     "pad_to_ic_pin_mm": 1.48,
+     "rail": "VEE"
+    },
+    "C17": {
+     "gnd_pad_to_agnd_via_mm": 0.8,
+     "ic": "U3",
+     "kind": "local",
+     "pad_to_ic_pin_mm": 2.46,
+     "rail": "VCC"
+    },
+    "C18": {
+     "gnd_pad_to_agnd_via_mm": 0.8,
+     "ic": "U3",
+     "kind": "local",
+     "pad_to_ic_pin_mm": 2.4,
+     "rail": "VEE"
+    },
+    "C19": {
+     "gnd_pad_to_agnd_via_mm": 0.8,
+     "ic": "U4",
+     "kind": "decoupling",
+     "pad_to_ic_pin_mm": 0.91,
+     "rail": "VCC"
+    },
+    "C20": {
+     "gnd_pad_to_agnd_via_mm": 0.8,
+     "ic": "U4",
+     "kind": "decoupling",
+     "pad_to_ic_pin_mm": 2.03,
+     "rail": "VEE"
+    },
+    "C21": {
+     "gnd_pad_to_agnd_via_mm": 0.8,
+     "ic": "U5",
+     "kind": "decoupling",
+     "pad_to_ic_pin_mm": 1.85,
+     "rail": "VCC"
+    },
+    "C22": {
+     "gnd_pad_to_agnd_via_mm": 0.8,
+     "ic": "U5",
+     "kind": "decoupling",
+     "pad_to_ic_pin_mm": 0.41,
+     "rail": "VEE"
+    },
+    "C7": {
+     "gnd_pad_to_agnd_via_mm": 0.8,
+     "ic": "U1",
+     "kind": "decoupling",
+     "pad_to_ic_pin_mm": 2.14,
+     "rail": "VCC"
+    },
+    "C8": {
+     "gnd_pad_to_agnd_via_mm": 0.8,
+     "ic": "U1",
+     "kind": "decoupling",
+     "pad_to_ic_pin_mm": 2.66,
+     "rail": "VEE"
+    },
+    "C9": {
+     "gnd_pad_to_agnd_via_mm": 0.8,
+     "ic": "U1",
+     "kind": "local",
+     "pad_to_ic_pin_mm": 3.46,
+     "rail": "VCC"
+    }
+   },
+   "drc_types": [],
+   "drc_violations": 0,
+   "face_margin": 0.4,
+   "footprints": 97,
+   "front": 36,
+   "in1_plane": {
+    "area_mm2": 1305.6,
+    "fraction": 0.861,
+    "net": "/AO/AGND",
+    "outlines": 1
+   },
+   "kelvin_legs_mm": {
+    "drive": 63.36,
+    "sense": 65.39
+   },
+   "panel": [
+    70.8,
+    39.65
+   ],
+   "panel_drc_violations": 0,
+   "parity": 0,
+   "rail_margin": 0.45,
+   "rear": 61,
+   "tht": [
+    "J1",
+    "J2",
+    "J3",
+    "J4",
+    "RV1",
+    "RV2"
+   ],
+   "tht_relief_min": 0.605,
+   "unconnected": 0
+  }
+ },
+ "negative": {
+  "missing part": {
+   "first": [
+    "placement: C24 placed 0 times",
+    "placement.json: C24 not on the board"
+   ],
+   "rejected": true,
+   "total": 5
+  },
+  "moved panel hole": {
+   "first": [
+    "axis: RV2 is 0.200 mm from panel hole B_RV2"
+   ],
+   "rejected": true,
+   "total": 1
+  },
+  "removed track": {
+   "first": [
+    "unrouted: 1 unconnected items"
+   ],
+   "rejected": true,
+   "total": 2
+  },
+  "shifted jack": {
+   "first": [
+    "axis: J3 is 0.300 mm from panel hole B_J3"
+   ],
+   "rejected": true,
+   "total": 25
+  },
+  "wrong cpl rotation": {
+   "first": [
+    "cpl: U5 rotation 90, board 0"
+   ],
+   "rejected": true,
+   "total": 1
+  }
+ }
+}

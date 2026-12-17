@@ -1,0 +1,79 @@
+{
+ "assembly": [
+  "tzdm-ao-1u-B_Cu.pdf",
+  "tzdm-ao-1u-F_Cu.pdf",
+  "tzdm-ao-1u-In1_Cu.pdf",
+  "tzdm-ao-1u-In2_Cu.pdf",
+  "tzdm-ao-1u-assembly-bottom.pdf",
+  "tzdm-ao-1u-assembly-bottom.svg",
+  "tzdm-ao-1u-assembly-top.pdf",
+  "tzdm-ao-1u-assembly-top.svg"
+ ],
+ "board": "tzdm-ao-1u.kicad_pcb",
+ "board_sha256": "ea30297037044596db62432300b68ae58a653411c4d8c3fc64ee501eb72d6a3c",
+ "bom_lines": 32,
+ "bom_parts": 91,
+ "cpl_rows": 91,
+ "gerbers": [
+  "tzdm-ao-1u-B_Cu.gbl",
+  "tzdm-ao-1u-B_Mask.gbs",
+  "tzdm-ao-1u-B_Paste.gbp",
+  "tzdm-ao-1u-B_Silkscreen.gbo",
+  "tzdm-ao-1u-Edge_Cuts.gm1",
+  "tzdm-ao-1u-F_Cu.gtl",
+  "tzdm-ao-1u-F_Mask.gts",
+  "tzdm-ao-1u-F_Paste.gtp",
+  "tzdm-ao-1u-F_Silkscreen.gto",
+  "tzdm-ao-1u-In1_Cu.g1",
+  "tzdm-ao-1u-In2_Cu.g2",
+  "tzdm-ao-1u-NPTH-drl_map.gbr",
+  "tzdm-ao-1u-NPTH.drl",
+  "tzdm-ao-1u-PTH-drl_map.gbr",
+  "tzdm-ao-1u-PTH.drl",
+  "tzdm-ao-1u-job.gbrjob"
+ ],
+ "models": {
+  "tzdm-ao-1u-assembly.glb": {
+   "board_sha256": "ea30297037044596db62432300b68ae58a653411c4d8c3fc64ee501eb72d6a3c",
+   "bytes": 2513080,
+   "panel_sha256": "34702c3f0fd727d43a600e96a12948dd4eca58277d4009756f5f0ee84380b328",
+   "sha256": "def87944243a460d1eed765a125bf5555bd647ec7df2cf8d7b0d5acf9f90b7ab",
+   "source": "assembly3d.py",
+   "source_sha256": "200603cdf89b0781f28ad1370b5e31b77b2131c6a78d68b50ec83defae92531f"
+  },
+  "tzdm-ao-1u-board.glb": {
+   "bytes": 3398400,
+   "sha256": "2d10d9613d1d766bad19650b4f755e4a58102ee19e9dcc3c765e472420fd7e06",
+   "source": "tzdm-ao-1u.kicad_pcb",
+   "source_sha256": "ea30297037044596db62432300b68ae58a653411c4d8c3fc64ee501eb72d6a3c"
+  },
+  "tzdm-ao-1u-panel.glb": {
+   "bytes": 263516,
+   "sha256": "18040cb046daa3ccd179dfbf7eb2e79535f941c3434ed651a0c80b2e5d4022e9",
+   "source": "tzdm-ao-1u-panel.kicad_pcb",
+   "source_sha256": "34702c3f0fd727d43a600e96a12948dd4eca58277d4009756f5f0ee84380b328"
+  }
+ },
+ "panel": "tzdm-ao-1u-panel.kicad_pcb",
+ "panel_gerbers": [
+  "tzdm-ao-1u-panel-B_Cu.gbl",
+  "tzdm-ao-1u-panel-B_Mask.gbs",
+  "tzdm-ao-1u-panel-B_Silkscreen.gbo",
+  "tzdm-ao-1u-panel-Edge_Cuts.gm1",
+  "tzdm-ao-1u-panel-F_Cu.gtl",
+  "tzdm-ao-1u-panel-F_Mask.gts",
+  "tzdm-ao-1u-panel-F_Silkscreen.gto",
+  "tzdm-ao-1u-panel-NPTH-drl_map.gbr",
+  "tzdm-ao-1u-panel-NPTH.drl",
+  "tzdm-ao-1u-panel-PTH-drl_map.gbr",
+  "tzdm-ao-1u-panel-PTH.drl",
+  "tzdm-ao-1u-panel-job.gbrjob"
+ ],
+ "panel_sha256": "34702c3f0fd727d43a600e96a12948dd4eca58277d4009756f5f0ee84380b328",
+ "renders": {
+  "board-front": "a04bcfb66a9e31ed8995c1a19661bb0529de873dac1f1d7b3d579ee1288ccc88",
+  "board-rear": "53da96b9ddf5d0c6d8880b6ce634f227a3d1d2fdb903db811afbe16afc008be6",
+  "panel-front": "c9bde39d9d8f0f03313b8a3b343c9554d376fae157c99f81e1241ce617f37302",
+  "panel-rear": "3b85edc2813b1c874f8809a421dca48c85d91c40225af8a31992cd42d8ad22cd"
+ }
+}

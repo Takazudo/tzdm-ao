@@ -6,6 +6,7 @@ The KiCad board and panel use the same axes, shifted by ORIGIN, and both are
 viewed from F (the panel-facing side of the board, the front of the panel).
 """
 from math import cos, radians, sin
+import os
 import re
 from pathlib import Path
 
@@ -38,32 +39,46 @@ SCREW_HEAD_D = 5.5           # trial rack screw head
 SWEEP_ALLOW = 0.6            # combined diameter/registration allowance on front sweeps
 FINGER_MIN = 6.0             # project trial: free gap between two knobs for a bare finger
 
-HP = 12
+HP = int(os.environ.get('AO1U_HP', '14'))   # override only to reproduce test/routing-attempts.md
 PANEL_W = HP_WIDTH[HP]
 FIX_X = (FIX_X0, FIX_X0 + HP_PITCH * (HP - 3))
 BOARD_X = (BOARD_INSET_X, PANEL_W - BOARD_INSET_X)
 BOARD_Y = ((PANEL_H - BOARD_H) / 2, (PANEL_H + BOARD_H) / 2)
 
-# Panel-facing stations (front-view panel coordinates, KiCad rotation in degrees).
-STATIONS = {
-    'J1': dict(role='IN', x=8.85, y=14.608, rot=90),
-    'J2': dict(role='CV', x=8.85, y=25.042, rot=90),
-    'RV1': dict(role='ATTEN', x=24.25, y=19.5, rot=0),
-    'RV2': dict(role='OFFSET', x=40.75, y=19.5, rot=0),
-    'J3': dict(role='OUT', x=54.65, y=19.5, rot=0),
+# Panel-facing stations per width (front-view panel coordinates, KiCad rotation in degrees).
+# 12HP is the phase-A placement that could not be routed over a continuous AGND plane (test/routing-attempts.md);
+# 14HP is the same stacked topology with the width_study spare split, rounded to 0.05.
+STATIONS_BY_HP = {
+    12: {'J1': dict(role='IN', x=8.85, y=14.608, rot=90),
+         'J2': dict(role='CV', x=8.85, y=25.042, rot=90),
+         'RV1': dict(role='ATTEN', x=24.25, y=19.5, rot=0),
+         'RV2': dict(role='OFFSET', x=40.75, y=19.5, rot=0),
+         'J3': dict(role='OUT', x=54.65, y=19.5, rot=0)},
+    14: {'J1': dict(role='IN', x=9.5, y=14.608, rot=90),
+         'J2': dict(role='CV', x=9.5, y=25.042, rot=90),
+         'RV1': dict(role='ATTEN', x=27.6, y=19.5, rot=0),
+         'RV2': dict(role='OFFSET', x=47.6, y=19.5, rot=0),
+         'J3': dict(role='OUT', x=64.2, y=19.5, rot=0)},
 }
 # Indicator LEDs on F, lit through panel bores (light guide trial Ø1.8 in Ø2.2 bores).
-LEDS = {
-    'D9': dict(role='IN', x=16.75, y=11.6, rot=0),
-    'D14': dict(role='CV', x=16.75, y=28.9, rot=0),
-    'D19': dict(role='OUT', x=52.65, y=28.6, rot=0),
-    'D20': dict(role='CLIP', x=56.65, y=28.6, rot=0),
+LEDS_BY_HP = {
+    12: {'D9': dict(role='IN', x=16.75, y=11.6, rot=0),
+         'D14': dict(role='CV', x=16.75, y=28.9, rot=0),
+         'D19': dict(role='OUT', x=52.65, y=28.6, rot=0),
+         'D20': dict(role='CLIP', x=56.65, y=28.6, rot=0)},
+    14: {'D9': dict(role='IN', x=17.4, y=11.6, rot=0),
+         'D14': dict(role='CV', x=17.4, y=28.9, rot=0),
+         'D19': dict(role='OUT', x=62.2, y=28.6, rot=0),
+         'D20': dict(role='CLIP', x=66.2, y=28.6, rot=0)},
 }
+J4_BY_HP = {12: dict(x=33.0, y=12.95, rot=0), 14: dict(x=37.6, y=12.95, rot=0)}  # rear, top-entry; pin 1 at origin
+STATIONS = STATIONS_BY_HP[HP]
+LEDS = LEDS_BY_HP[HP]
+J4 = J4_BY_HP[HP]
 LED_BORE_D = 2.2
 LIGHT_GUIDE_D = 1.8
 POT_BORE_D = 6.8              # Ø6 +0/-0.1 shaft, 0.4 radial
 JACK_BORE_D = 6.6             # Ø6±0.15 thread (WQP518MA body fact), A2 6.6±0.1 bore
-J4 = dict(x=33.0, y=12.95, rot=0)   # rear, top-entry; pin 1 at origin (pad row along X)
 
 # Depth stack (Z from panel rear face, mm). See test/mechanical.md.
 PANEL_T = 1.6

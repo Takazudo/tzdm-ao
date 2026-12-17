@@ -1,4 +1,4 @@
-"""Generate cad/tzdm-ao-1u-panel.kicad_pcb: the 12HP Intellijel 1U front panel as a 1.6 mm FR-4 board.
+"""Generate cad/tzdm-ao-1u-panel.kicad_pcb: the Intellijel 1U front panel (width from layout.HP) as a 1.6 mm FR-4 board.
 
 Run with the KiCad python: /usr/bin/python3 gen_panel.py
 Holes are NPTH footprints at the same coordinates as the board's panel-facing parts
@@ -64,7 +64,7 @@ def build():
         circle(board, F, (s['x'], s['y']), L.LED_BORE_D + 0.8, 0.15)
     text(board, 'LVL', L.LEDS['D19']['x'], L.LEDS['D19']['y'] + 2.3, F, 1.0, 0.15)
     text(board, 'CLIP', L.LEDS['D20']['x'], L.LEDS['D20']['y'] + 2.3, F, 1.0, 0.15)
-    text(board, '1u · 12hp', L.PANEL_W / 2, L.PANEL_H - 3.0, F, 1.0, 0.15)
+    text(board, f'1u · {L.HP}hp', L.PANEL_W / 2, L.PANEL_H - 3.0, F, 1.0, 0.15)
 
     # rear marking (mirrored, read from the back)
     text(board, 'tzdm-ao-1u panel A4 · 1.6 FR-4', L.PANEL_W / 2, 6.6, B, 1.0, 0.15, mirror=True)

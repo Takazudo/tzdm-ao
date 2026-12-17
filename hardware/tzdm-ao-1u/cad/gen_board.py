@@ -31,10 +31,28 @@ NS = uuid.UUID('6f4b8d0e-2c55-4c41-9a1f-0a0e1a401000')
 POWER = {'/AO/AGND', '/AO/VCC', '/AO/VEE', '/AO/POS_RAW', '/AO/NEG_RAW', '/AO/POS_D', '/AO/NEG_D'}
 SENSE_PATTERNS = ['/AO/OUT_SENSE', '/AO/OUT_FB', '/AO/OUT_TIP', '/AO/REF*', '/AO/*_SJ', '/AO/*_TIP',
                   '/AO/*_PROT', '/AO/*_CLAMP', '/AO/ATTEN_G', '/AO/MANUAL_G', '/AO/ATTEN_W', '/AO/MANUAL_W']
-SMT_GAP = 0.10          # courtyard-to-courtyard on the rear
+SMT_GAP = 0.30          # courtyard-to-courtyard (routing channels between parts)
 THT_RELIEF = 0.60       # rear keepout radius beyond a front THT pad (lead tail, fillet, assembler access)
 GRID = 0.25
 DEBUG = None
+REFINE_SWEEPS = 4
+WINDOW = 3.0            # refinement search radius around the current position (mm)
+FRONT_COST = 1.0        # mm of wirelength a part must save to sit on the front (panel side) instead of the rear
+# IC packing targets per width: input/reference op-amp behind the jacks, the switch between the jacks and
+# ATTEN, the summer between the pots, the output/light op-amp and the comparator next to OUT, the reference by J4.
+ANCHORS = {12: {'U5': (24.25, 16.0), 'U1': (20.5, 22.0), 'U2': (36.0, 22.0), 'U3': (48.0, 16.5),
+                'U4': (52.0, 25.0), 'U6': (44.0, 12.5)},
+           14: {'U5': (20.5, 16.0), 'U1': (11.5, 19.8), 'U2': (37.6, 23.0), 'U3': (57.0, 15.0),
+                'U4': (57.5, 25.5), 'U6': (29.5, 11.5)}}
+POWER_ENTRY = [('D2', ('J4', '/AO/NEG_RAW')), ('D1', ('J4', '/AO/POS_RAW')), ('R2', ('D2', '/AO/NEG_D')),
+               ('R1', ('D1', '/AO/POS_D')), ('C2', ('R2', '/AO/VEE')), ('C1', ('R1', '/AO/VCC'))]
+# Summing-junction networks, compensation caps and the Kelvin sense parts, each with the IC pins it serves.
+CRITICAL = [
+    ('RN2', [('U2', '2'), ('U2', '13')]), ('RN3', [('U2', '9')]),
+    ('C23', [('U2', '1'), ('U2', '2')]), ('C24', [('U2', '8'), ('U2', '9')]), ('C25', [('U2', '13'), ('U2', '14')]),
+    ('RN1', [('U1', '13'), ('U1', '14')]), ('C26', [('U1', '13'), ('U1', '14')]),
+    ('R17', [('U3', '2')]), ('C6', [('U3', '1'), ('U3', '2')]), ('R18', [('U3', '1'), ('U3', '2')]),
+]
 
 
 _IO = []
@@ -164,8 +182,7 @@ def plan(board, comps, nets):
         mine = {net for (r, _), net in nets.items() if r == ref and net not in POWER}
         return sum(1 for (r, _), net in nets.items() if r in placed and net in mine)
 
-    anchors = {'U5': (24.25, 16.0), 'U1': (20.5, 22.0), 'U2': (36.0, 22.0), 'U3': (48.0, 16.5),
-               'U4': (52.0, 25.0), 'U6': (44.0, 12.5)}
+    anchors = ANCHORS[L.HP]
 
     front_keep = [(x, y, d / 2 + THT_RELIEF) for n, x, y, d in geom('J4')[1]]
     for ref in L.LEDS:
@@ -203,6 +220,7 @@ def plan(board, comps, nets):
                 _, x, y, rot, rect, pads = best
                 placed[ref] = dict(x=round(x, 3), y=round(y, 3), rot=rot, side=side)
                 rects.append(rect)
+                rect_of[ref] = (side, rect)
                 for n, px, py, d in pads:
                     pad_pos[(ref, n)] = (x + px, y + py)
                 return
@@ -210,8 +228,20 @@ def plan(board, comps, nets):
             Path(DEBUG).write_text(json.dumps(dict(placed=placed, rear=rear_rects, front=front_rects, keep=tht_keep)))
         raise SystemExit(f'no position for {ref}')
 
+    rect_of = {}
+    base = {'B': list(rear_rects), 'F': list(front_rects)}
     for ref in ic_order:
         put(ref, anchors[ref], (0, 90, 180, 270))
+    # power entry chain beside J4: polarity diodes, fusible resistors, bulk capacitors, each on its upstream pad
+    for ref, (src, net) in POWER_ENTRY:
+        pin = sorted(k for k, n in nets.items() if k[0] == src and n == net)[0]
+        rest.remove(ref)
+        put(ref, pad_pos[pin], (0, 90, 180, 270), sides=('B',))
+    # precision parts hug the IC pins they load before anything else claims the space
+    for ref, pins in CRITICAL:
+        pts = [pad_pos[p] for p in pins]
+        rest.remove(ref)
+        put(ref, (sum(p[0] for p in pts) / len(pts), sum(p[1] for p in pts) / len(pts)), (0, 90, 180, 270))
     # local decoupling next: 100 nF first, then 1 uF, each at its IC supply pin
     decs = sorted((r for r in rest if re.match(r'U\d (VCC|VEE) (decoupling|local)', comps[r]['role'])),
                   key=lambda r: ('local' in comps[r]['role'], int(r[1:])))
@@ -221,6 +251,7 @@ def plan(board, comps, nets):
     for ref in sorted((r for r in rest if r.startswith('TP')), key=lambda r: int(r[2:])):
         rest.remove(ref)
         put(ref, target(ref)[0], (0,), sides=('B',))
+
     def area(ref):
         b, _ = local_bbox(board, L.footprint_name(comps[ref]['footprint']), 0, True)
         return round((b[2] - b[0]) * (b[3] - b[1]), 1)
@@ -229,9 +260,109 @@ def plan(board, comps, nets):
         ref = rest.pop(0)
         tgt, _ = target(ref)
         put(ref, tgt, (0, 90, 180, 270))
+    locked = set(ic_order) | {r for r, _ in CRITICAL} | {r for r, _ in POWER_ENTRY}
+    refine(placed, rect_of, base, pad_pos, comps, nets, locked,
+           lambda ref, side, rect: legal(rect, side, rect_of, base, ref, tht_keep, front_keep, lo_x, hi_x, lo_y, hi_y))
     if DEBUG:
         Path(DEBUG).write_text(json.dumps(dict(placed=placed, rear=rear_rects, front=front_rects, keep=tht_keep)))
+    front_rects = base['F'] + [r for s2, r in rect_of.values() if s2 == 'F']
     return placed, front_rects
+
+
+def legal(rect, side, rect_of, base, me, tht_keep, front_keep, lo_x, hi_x, lo_y, hi_y):
+    if rect[0] < lo_x or rect[2] > hi_x or rect[1] < lo_y or rect[3] > hi_y:
+        return False
+    if any(L.rect_gap(rect, o) < SMT_GAP for o in base[side]):
+        return False
+    if any(s2 == side and r2 != me and L.rect_gap(rect, o) < SMT_GAP for r2, (s2, o) in rect_of.items()):
+        return False
+    keep = tht_keep if side == 'B' else front_keep
+    return not any(hypot(max(rect[0] - cx, 0, cx - rect[2]), max(rect[1] - cy, 0, cy - rect[3])) < r
+                   for cx, cy, r in keep)
+
+
+def refine(placed, rect_of, base, pad_pos, comps, nets, ics, is_legal, sweeps=REFINE_SWEEPS):
+    """Greedy wirelength refinement: each passive moves to the legal spot (both sides, four rotations) within
+    WINDOW of its position or its neighbours' centroid that minimises the half-perimeter length of its signal
+    nets (supply decouplers: distance to their IC supply pin). Deterministic order and ties."""
+    net_pins = {}
+    for (r, pin), net in nets.items():
+        net_pins.setdefault(net, []).append((r, pin))
+    pins_of = {}
+    for (r, pin), net in nets.items():
+        pins_of.setdefault(r, []).append((pin, net))
+    board = pcbnew.BOARD()
+    movable = sorted((r for r in rect_of if r not in ics), key=lambda r: (re.sub(r'\d', '', r), int(re.sub(r'\D', '', r))))
+
+    def supply_pin(ref):
+        m = re.match(r'(U\d) (VCC|VEE) (decoupling|local)', comps[ref]['role'])
+        if not m:
+            return None
+        rail = '/AO/' + m.group(2)
+        pins = sorted(k for k, n in nets.items() if k[0] == m.group(1) and n == rail)
+        return rail, pad_pos[pins[0]]
+
+    def cost(ref, side, padxy):
+        c = 0.0
+        for pin, net in pins_of[ref]:
+            if net in POWER or net.startswith('unconnected') or pin not in padxy:
+                continue
+            pts = [pad_pos[k] for k in net_pins[net] if k[0] != ref and k in pad_pos] + [padxy[pin]]
+            xs, ys = [p[0] for p in pts], [p[1] for p in pts]
+            c += (max(xs) - min(xs)) + (max(ys) - min(ys))
+        sp = supply_pin(ref)
+        if sp:
+            rail, (ix, iy) = sp
+            c += 3.0 * min(hypot(x - ix, y - iy) for pin, (x, y) in padxy.items() if nets.get((ref, pin)) == rail)
+        return c + (FRONT_COST if side == 'F' else 0.0)
+
+    moved = 0
+    for _ in range(sweeps):
+        for ref in movable:
+            if ref.startswith('TP'):
+                continue
+            p = placed[ref]
+            name = L.footprint_name(comps[ref]['footprint'])
+            cands = []
+            nb = [pad_pos[k] for pin, net in pins_of[ref] if net not in POWER and not net.startswith('unconnected')
+                  for k in net_pins[net] if k[0] != ref and k in pad_pos]
+            sp = supply_pin(ref)
+            if sp:
+                nb = [sp[1]]
+            centres = [(p['x'], p['y'])]
+            if nb:
+                cx = round(sum(q[0] for q in nb) / len(nb) / GRID) * GRID
+                cy = round(sum(q[1] for q in nb) / len(nb) / GRID) * GRID
+                centres.append((cx, cy))
+            n = int(WINDOW / GRID)
+            for side in ('B', 'F'):
+                for rot in (0, 90, 180, 270):
+                    bbox, pads = local_bbox(board, name, rot, side == 'B')
+                    seen = set()
+                    for (ox, oy) in centres:
+                      for i in range(-n, n + 1):
+                        for j in range(-n, n + 1):
+                            x, y = round(ox + i * GRID, 3), round(oy + j * GRID, 3)
+                            if (x, y) in seen:
+                                continue
+                            seen.add((x, y))
+                            i2, j2 = round((x - p['x']) / GRID), round((y - p['y']) / GRID)
+                            padxy = {n: (x + px, y + py) for n, px, py, d in pads}
+                            cands.append((round(cost(ref, side, padxy), 4), side != p['side'], abs(i2) + abs(j2),
+                                          side, rot, x, y, bbox, padxy))
+            cands.sort(key=lambda c: c[:7])
+            for c in cands:
+                _, _, _, side, rot, x, y, bbox, padxy = c
+                rect = (x + bbox[0], y + bbox[1], x + bbox[2], y + bbox[3])
+                if is_legal(ref, side, rect):
+                    if (side, rot, x, y) != (p['side'], p['rot'], p['x'], p['y']):
+                        moved += 1
+                    placed[ref] = dict(x=x, y=y, rot=rot, side=side)
+                    rect_of[ref] = (side, rect)
+                    for n, xy in padxy.items():
+                        pad_pos[(ref, n)] = xy
+                    break
+    return moved
 
 
 def build(netlist):
@@ -319,9 +450,12 @@ def build(netlist):
         dim(board, (x0, y0), (x0, yv), -(2.0 + 1.5 * i), 'y', size=0.7)
     jx, jy = placed['J4']['x'], placed['J4']['y']
     dim(board, (x0, y1), (jx, jy), 8.0, 'x', size=0.7)
+    keep = PROJECT.read_bytes()     # SaveBoard rewrites the project file, which the shared generator owns
     pcbnew.SaveBoard(str(PCB), board)
+    PROJECT.write_bytes(keep)
     postprocess()
-    PLACEMENT.write_text(json.dumps({r: placed[r] for r in sorted(placed)}, indent=1, sort_keys=True) + '\n')
+    PLACEMENT.write_text(json.dumps({r: dict(placed[r], fp=L.footprint_name(fitted[r]['footprint'])) for r in sorted(placed)},
+                                    indent=1, sort_keys=True) + '\n')
     return placed
 
 
@@ -363,12 +497,12 @@ def postprocess():
 # JLCPCB PCB capabilities page (fetched 2026-12-17): multilayer 1 oz track/space 0.09/0.09 (rounded up
 # to 0.10), via hole 0.15 min / 0.2 preferred with diameter >= hole + 0.1 (0.2-0.25 holes under 0.45 cost
 # more), PTH annular 0.15 min / 0.20 recommended, pad hole-to-hole 0.45, PTH-to-track 0.28, copper to
-# routed edge 0.2, silk text >= 1.0 high / 0.15 stroke, pad-to-silk 0.15. Values are project minima.
+# routed edge 0.2, via hole to track 0.2, silk text >= 1.0 high / 0.15 stroke, pad-to-silk 0.15. Values are project minima.
 DRU = L.CAD / 'tzdm-ao-1u.kicad_dru'
 # Net classes (power, signal, sense) are expressed as net-name rules here because the shared generator
 # (hardware/shared/gen/generate.py) owns tzdm-ao-1u.kicad_pro byte-for-byte; see test/mechanical.md.
 CLASSES = dict(Power=dict(clearance=0.20, track_opt=0.50, track_min=0.25, nets=sorted(POWER)),
-               Sense=dict(clearance=0.25, track_opt=0.20, track_min=0.15, nets=SENSE_PATTERNS))
+               Sense=dict(clearance=0.20, track_opt=0.20, track_min=0.15, nets=SENSE_PATTERNS))
 
 
 def write_rules():
@@ -384,7 +518,8 @@ def write_rules():
          '(rule "jlc via annular" (condition "A.Type == \'Via\'") (constraint annular_width (min 0.125mm)))',
          '(rule "jlc pth annular" (condition "A.Type == \'Pad\' && A.Pad_Type == \'Through-hole\'") (constraint annular_width (min 0.15mm)))',
          '(rule "jlc hole to hole" (constraint hole_to_hole (min 0.45mm)))',
-         '(rule "jlc pth to copper" (constraint hole_clearance (min 0.28mm)))',
+         '(rule "jlc via hole to copper" (constraint hole_clearance (min 0.20mm)))',
+         '(rule "jlc pth to copper" (condition "A.Pad_Type == \'Through-hole\' || B.Pad_Type == \'Through-hole\'") (constraint hole_clearance (min 0.28mm)))',
          '(rule "jlc copper to edge" (constraint edge_clearance (min 0.30mm)))',
          '(rule "jlc silk clearance" (layer "?.Silkscreen") (constraint silk_clearance (min 0.15mm)))',
          '(rule "jlc silk text" (layer "?.Silkscreen") (constraint text_height (min 1.0mm)) (constraint text_thickness (min 0.15mm)))']

@@ -16,22 +16,22 @@
    "board_outline": [
     0.4,
     9.025,
-    60.2,
+    70.4,
     30.625
    ],
    "drc_types": [],
    "drc_violations": 0,
    "face_margin": 0.4,
    "footprints": 97,
-   "front": 29,
+   "front": 36,
    "panel": [
-    60.6,
+    70.8,
     39.65
    ],
    "panel_drc_violations": 0,
    "parity": 0,
    "rail_margin": 0.45,
-   "rear": 68,
+   "rear": 61,
    "tht": [
     "J1",
     "J2",
@@ -40,8 +40,8 @@
     "RV1",
     "RV2"
    ],
-   "tht_relief_min": 0.6,
-   "unconnected": 208
+   "tht_relief_min": 0.605,
+   "unconnected": 0
   }
  },
  "negative": {
@@ -50,21 +50,21 @@
     "placement: J2 placed 0 times"
    ],
    "rejected": true,
-   "total": 2
+   "total": 3
   },
   "overlapping courtyard": {
    "first": [
-    "drc: courtyards_overlap ['Footprint C8', 'Footprint C7']"
+    "drc: courtyards_overlap ['Footprint J2', 'Footprint C8']"
    ],
    "rejected": true,
-   "total": 7
+   "total": 3
   },
   "shifted jack": {
    "first": [
     "axis: J3 is 0.300 mm from panel hole B_J3"
    ],
    "rejected": true,
-   "total": 4
+   "total": 23
   },
   "wrong footprint": {
    "first": [

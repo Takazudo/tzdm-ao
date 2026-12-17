@@ -222,24 +222,28 @@
    "kind": "stack",
    "face_w": 70.8,
    "board_w": 70.0,
-   "edge_x": 1.471,
+   "edge_x": 1.45,
    "edge_y": 0.833,
    "pair": 0.6,
    "worst_pair": "D14/J2",
    "sweep": 1.834,
    "worst_sweep": "J1/J2",
-   "knob_free": 9.989,
-   "screw": 5.033,
+   "knob_free": 10.0,
+   "screw": 5.029,
    "led_bore": 3.353,
-   "face_x": 2.621,
+   "face_x": 2.6,
    "rail_per_side": 0.45,
-   "edge_x_res": 1.171,
+   "edge_x_res": 1.15,
    "edge_y_res": 0.533,
    "pair_res": 0.2,
-   "finger_res": 3.989,
+   "finger_res": 4.0,
    "worst_residual": 0.2,
    "verdict": "pass"
   }
  ],
- "selected_hp": 12
+ "mechanical_hp": 12,
+ "routing_failed": {
+  "12": "five freerouting runs over the In1 AGND plane stalled at 17-50 open connections; the final locality placer cannot fit all parts (D5/D17/D18 unplaced at 0.20-0.30 mm gaps); see test/routing-attempts.md"
+ },
+ "selected_hp": 14
 }

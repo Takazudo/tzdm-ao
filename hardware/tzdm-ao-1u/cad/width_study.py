@@ -23,6 +23,8 @@ POT = L.parse_courtyard('PTV09A-4020F')
 JACK = L.parse_courtyard('Jack_3.5mm_QingPu_WQP518MA')
 LED = L.parse_courtyard('LED0402-Kingbright-White')
 H_AVAIL = L.BOARD_H - 2 * L.EDGE_ALLOW
+# widths that pass mechanically but could not be routed (evidence: test/routing-attempts.md)
+ROUTING_FAILED = {12: 'five freerouting runs over the In1 AGND plane stalled at 17-50 open connections; the final locality placer cannot fit all parts (D5/D17/D18 unplaced at 0.20-0.30 mm gaps); see test/routing-attempts.md'}
 
 
 def extents(rect, deg):
@@ -64,9 +66,9 @@ def layout_for(hp, kind):
     bx0, bx1 = L.BOARD_INSET_X, w - L.BOARD_INSET_X
     by0, by1 = L.BOARD_Y
     if kind == 'stack':
-        if hp == L.HP:
-            st = {k: dict(v) for k, v in L.STATIONS.items()}
-            leds = {k: dict(v) for k, v in L.LEDS.items()}
+        if hp in L.STATIONS_BY_HP:
+            st = {k: dict(v) for k, v in L.STATIONS_BY_HP[hp].items()}
+            leds = {k: dict(v) for k, v in L.LEDS_BY_HP[hp].items()}
         else:
             # same topology; spare distributed in the same proportions as the 12HP board
             need = 2 * L.EDGE_ALLOW + 3 * L.PAIR_ALLOW + 13.9 + 13.5 + 13.5 + 9.5
@@ -78,10 +80,10 @@ def layout_for(hp, kind):
             xa = x1 + 6.25 + L.PAIR_ALLOW + s[1] + 6.75
             xo = xa + 13.5 + L.PAIR_ALLOW + s[2]
             xj = xo + 6.75 + L.PAIR_ALLOW + s[3] + 4.75
-            st = {k2: dict(v) for k2, v in L.STATIONS.items()}
+            st = {k2: dict(v) for k2, v in L.STATIONS_BY_HP[12].items()}
             for ref, x in (('J1', x1), ('J2', x1), ('RV1', xa), ('RV2', xo), ('J3', xj)):
                 st[ref]['x'] = x
-            leds = {k2: dict(v) for k2, v in L.LEDS.items()}
+            leds = {k2: dict(v) for k2, v in L.LEDS_BY_HP[12].items()}
             leds['D9']['x'] = leds['D14']['x'] = x1 + 7.9
             leds['D19']['x'], leds['D20']['x'] = xj - 2.0, xj + 2.0
         return w, st, leds
@@ -166,11 +168,14 @@ def main():
     avail = {hp: round(L.HP_WIDTH[hp] - 2 * L.BOARD_INSET_X, 3) for hp in (10, 12, 14)}
     bound = {hp: round(avail[hp] - pack['min_board_width'], 3) for hp in (10, 12, 14)}
     passing = sorted(r['hp'] for r in rows if r['verdict'] == 'pass' and bound[r['hp']] >= 0)
-    selected = passing[0] if passing else None
+    mechanical = passing[0] if passing else None
+    # routing gate (phase B): the mechanically smallest width must also route over a continuous AGND plane
+    selected = next((hp for hp in passing if hp not in ROUTING_FAILED), None)
     out = dict(pot_courtyard=POT, jack_courtyard=JACK, led_courtyard=LED,
                allowances=dict(edge=L.EDGE_ALLOW, pair=L.PAIR_ALLOW, sweep=L.SWEEP_ALLOW, finger=L.FINGER_MIN,
                                knob=L.KNOB_D, plug=L.PLUG_D, nut=L.NUT_D, screw_head=L.SCREW_HEAD_D),
-               packing=pack, packing_bare_courtyards=bare, available_board_width=avail, packing_margin=bound, rows=rows, selected_hp=selected)
+               packing=pack, packing_bare_courtyards=bare, available_board_width=avail, packing_margin=bound, rows=rows, mechanical_hp=mechanical,
+               routing_failed={str(k): v for k, v in ROUTING_FAILED.items()}, selected_hp=selected)
     if a.json:
         Path(a.json).write_text(json.dumps(out, indent=1) + '\n')
     hdr = ('| HP | layout | face | board | edge X | edge Y | pair (worst) | front sweep (worst) | knob gap | '
@@ -187,7 +192,7 @@ def main():
     for hp in (10, 12, 14):
         print(f'  {hp}HP board {avail[hp]} -> packing margin {bound[hp]:+.3f}')
     print(table)
-    print('selected', selected)
+    print('mechanically smallest', mechanical, '; routing failed', sorted(ROUTING_FAILED), '; selected', selected)
     if a.md:
         Path(a.md).write_text(table + '\n')
     return 0 if selected == L.HP else 1
