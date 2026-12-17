@@ -41,52 +41,52 @@
    "cpl_rows": 91,
    "critical_nets": {
     "/AO/ATTEN_SJ": {
-     "length_mm": 14.77,
+     "length_mm": 13.83,
      "vias": 0
     },
     "/AO/INV_SJ": {
-     "length_mm": 24.97,
+     "length_mm": 24.91,
      "vias": 2
     },
     "/AO/OUT_DRV": {
-     "length_mm": 53.57,
-     "vias": 2
+     "length_mm": 50.5,
+     "vias": 0
     },
     "/AO/OUT_FB": {
-     "length_mm": 13.92,
+     "length_mm": 17.58,
      "vias": 0
     },
     "/AO/OUT_SENSE": {
-     "length_mm": 50.35,
+     "length_mm": 50.08,
      "vias": 2
     },
     "/AO/OUT_TIP": {
-     "length_mm": 128.75,
+     "length_mm": 128.56,
      "vias": 2
     },
     "/AO/REF5": {
-     "length_mm": 62.22,
+     "length_mm": 62.0,
      "vias": 2
     },
     "/AO/REFN5": {
-     "length_mm": 69.47,
-     "vias": 3
-    },
-    "/AO/REF_OUT": {
-     "length_mm": 16.11,
-     "vias": 1
-    },
-    "/AO/SUM_SJ": {
-     "length_mm": 21.66,
+     "length_mm": 57.45,
      "vias": 2
     },
+    "/AO/REF_OUT": {
+     "length_mm": 16.98,
+     "vias": 2
+    },
+    "/AO/SUM_SJ": {
+     "length_mm": 21.29,
+     "vias": 0
+    },
     "/AO/VCC": {
-     "length_mm": 152.89,
-     "vias": 7
+     "length_mm": 182.55,
+     "vias": 5
     },
     "/AO/VEE": {
-     "length_mm": 126.69,
-     "vias": 10
+     "length_mm": 132.61,
+     "vias": 8
     }
    },
    "decoupling": {
@@ -101,63 +101,63 @@
      "gnd_pad_to_agnd_via_mm": 0.8,
      "ic": "U2",
      "kind": "decoupling",
-     "pad_to_ic_pin_mm": 0.66,
+     "pad_to_ic_pin_mm": 2.01,
      "rail": "VCC"
     },
     "C12": {
      "gnd_pad_to_agnd_via_mm": 0.8,
      "ic": "U2",
      "kind": "decoupling",
-     "pad_to_ic_pin_mm": 4.14,
+     "pad_to_ic_pin_mm": 3.39,
      "rail": "VEE"
     },
     "C13": {
      "gnd_pad_to_agnd_via_mm": 0.8,
      "ic": "U2",
      "kind": "local",
-     "pad_to_ic_pin_mm": 2.01,
+     "pad_to_ic_pin_mm": 4.12,
      "rail": "VCC"
     },
     "C14": {
-     "gnd_pad_to_agnd_via_mm": 0.8,
+     "gnd_pad_to_agnd_via_mm": 1.0,
      "ic": "U2",
      "kind": "local",
-     "pad_to_ic_pin_mm": 4.25,
+     "pad_to_ic_pin_mm": 4.13,
      "rail": "VEE"
     },
     "C15": {
      "gnd_pad_to_agnd_via_mm": 0.8,
      "ic": "U3",
      "kind": "decoupling",
-     "pad_to_ic_pin_mm": 1.54,
+     "pad_to_ic_pin_mm": 1.57,
      "rail": "VCC"
     },
     "C16": {
      "gnd_pad_to_agnd_via_mm": 0.8,
      "ic": "U3",
      "kind": "decoupling",
-     "pad_to_ic_pin_mm": 1.48,
+     "pad_to_ic_pin_mm": 1.55,
      "rail": "VEE"
     },
     "C17": {
      "gnd_pad_to_agnd_via_mm": 0.8,
      "ic": "U3",
      "kind": "local",
-     "pad_to_ic_pin_mm": 2.46,
+     "pad_to_ic_pin_mm": 2.78,
      "rail": "VCC"
     },
     "C18": {
      "gnd_pad_to_agnd_via_mm": 0.8,
      "ic": "U3",
      "kind": "local",
-     "pad_to_ic_pin_mm": 2.4,
+     "pad_to_ic_pin_mm": 2.6,
      "rail": "VEE"
     },
     "C19": {
      "gnd_pad_to_agnd_via_mm": 0.8,
      "ic": "U4",
      "kind": "decoupling",
-     "pad_to_ic_pin_mm": 0.91,
+     "pad_to_ic_pin_mm": 1.95,
      "rail": "VCC"
     },
     "C20": {
@@ -178,7 +178,7 @@
      "gnd_pad_to_agnd_via_mm": 0.8,
      "ic": "U5",
      "kind": "decoupling",
-     "pad_to_ic_pin_mm": 0.41,
+     "pad_to_ic_pin_mm": 0.1,
      "rail": "VEE"
     },
     "C7": {
@@ -192,7 +192,7 @@
      "gnd_pad_to_agnd_via_mm": 0.8,
      "ic": "U1",
      "kind": "decoupling",
-     "pad_to_ic_pin_mm": 2.66,
+     "pad_to_ic_pin_mm": 2.69,
      "rail": "VEE"
     },
     "C9": {
@@ -207,15 +207,23 @@
    "drc_violations": 0,
    "face_margin": 0.4,
    "footprints": 97,
-   "front": 36,
+   "front": 34,
    "in1_plane": {
-    "area_mm2": 1305.6,
-    "fraction": 0.861,
+    "area_mm2": 1308.6,
+    "fraction": 0.863,
     "net": "/AO/AGND",
     "outlines": 1
    },
+   "j4_pinout": {
+    "at": [
+     46.65,
+     12.325
+    ],
+    "gap_to_j4_courtyard_mm": 0.1,
+    "layer": "B.Silkscreen"
+   },
    "kelvin_legs_mm": {
-    "drive": 63.36,
+    "drive": 63.17,
     "sense": 65.39
    },
    "panel": [
@@ -225,7 +233,8 @@
    "panel_drc_violations": 0,
    "parity": 0,
    "rail_margin": 0.45,
-   "rear": 61,
+   "rear": 63,
+   "silk_texts_checked": 32,
    "tht": [
     "J1",
     "J2",
@@ -239,13 +248,27 @@
   }
  },
  "negative": {
+  "kelvin track bridge": {
+   "first": [
+    "kelvin: OUT_TIP sense (U5.4) and drive (U5.9) join away from the J3 tip pad"
+   ],
+   "rejected": true,
+   "total": 1
+  },
+  "kelvin via bridge": {
+   "first": [
+    "kelvin: OUT_TIP sense (U5.4) and drive (U5.9) join away from the J3 tip pad"
+   ],
+   "rejected": true,
+   "total": 7
+  },
   "missing part": {
    "first": [
     "placement: C24 placed 0 times",
     "placement.json: C24 not on the board"
    ],
    "rejected": true,
-   "total": 5
+   "total": 6
   },
   "moved panel hole": {
    "first": [
@@ -266,7 +289,15 @@
     "axis: J3 is 0.300 mm from panel hole B_J3"
    ],
    "rejected": true,
-   "total": 25
+   "total": 28
+  },
+  "silk under body": {
+   "first": [
+    "silk: '1 NEG\\n2 GND\\n3 POS' on F.Silkscreen under RV2",
+    "silk: J4 pinout on F.Silkscreen, J4 sits on B.Silkscreen"
+   ],
+   "rejected": true,
+   "total": 2
   },
   "wrong cpl rotation": {
    "first": [

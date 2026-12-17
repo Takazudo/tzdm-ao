@@ -66,8 +66,8 @@ The power, signal and sense classes are net-name rules in the same file. They ar
 
 The assembly page lists Economic as one side only. This board needs both sides:
 
-- The front carries 36 parts: the 5 panel THT parts, 4 indicator LEDs and 27 small SMT parts.
-- The rear carries 61 parts: 54 SMT parts, 6 test pads and the J4 header.
+- The front carries 34 parts: the 5 panel THT parts, 4 indicator LEDs and 25 small SMT parts.
+- The rear carries 63 parts: 56 SMT parts, 6 test pads and the J4 header.
 
 Standard PCBA requires edge rails and fiducials and has a 70 × 70 minimum. Fiducials therefore go on the array rails, not the 1U card. See `manufacturability.md`.
 
@@ -87,7 +87,7 @@ That is **22 THT joints**. All are soldered on the rear among SMT parts, except 
 - PTV09A has LCSC stock 8 against 2 per board.
 - Both feed the A2 "zero hand joints" target as unresolved.
 
-## Placement and routing: 97 parts, 36 front and 61 rear, fully routed
+## Placement and routing: 97 parts, 34 front and 63 rear, fully routed
 
 `gen_board.py` places every fitted reference from the KiCad XML netlist exactly once. Each part carries its reference, value, `tzdm-ao:` footprint ID, `/sheet-uuid/symbol-uuid` path (first unit for multi-unit parts), schematic fields and pad nets. The placement order and the routing pipeline are in `cad/README.md`; the attempt log is in `routing-attempts.md`.
 

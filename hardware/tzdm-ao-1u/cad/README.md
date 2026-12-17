@@ -5,19 +5,21 @@ A4 owns the design inputs. Version the panel and board together. The board is **
 - `layout.py` is the single geometry source: Intellijel 1U face (`AO1U_HP`, default 14), stations, lights, J4, allowances and depth constants. 12HP geometry is kept for the width study.
 - `gen_board.py` (KiCad python) writes `tzdm-ao-1u.kicad_pcb`, `placement.json` and `tzdm-ao-1u.kicad_dru` from the native netlist of `tzdm-ao-1u.kicad_sch`, which instantiates `../../shared/ao.kicad_sch`. The placer runs in this order:
   1. ICs at anchors.
-  2. The power-entry chain beside J4.
+  2. A rear silk window for the J4 pinout beside J4, within 3 mm of its courtyard, then the power-entry chain.
   3. Summing networks, compensation capacitors and Kelvin parts at their IC pins.
   4. Decouplers at their IC supply pins, then test pads, then everything else.
   5. A wirelength refinement, during which the parts from steps 1–3 stay locked.
   `tzdm-ao-1u.kicad_pro` stays byte for byte as `hardware/shared/gen/generate.py` writes it.
 - `route_board.py` (KiCad python) runs these steps:
   1. Fan the AGND SMD pads out to In1.
-  2. Pre-route the Kelvin output: separate drive (U5.9, 0.30) and sense (U5.4, 0.20) legs on In2, meeting only at the J3 tip pad.
+  2. Pre-route the Kelvin output: separate drive (U5.9, 0.30) and sense (U5.4, 0.20) legs on In2, meeting only at the J3 tip pad. The second leg's fanout and lane keep clear of every item of the first leg (pad, stub, via, tracks), not only of other nets.
   3. Export Specctra with In1 as a plane, then import the committed session `route/tzdm-ao-1u.ses`.
-  4. Remove dangling ends and close any leftovers with `maze.py`.
-  5. Pour AGND on F/In2/B, place the silk (`silk.py`) and fill the zones.
+  4. Move any router via that breaks the 0.45 hole-to-hole rule, remove dangling ends and close any leftovers with `maze.py`.
+  5. Pour AGND on F/In2/B, place the silk (`silk.py`) and fill the zones. Silk text never sits inside a courtyard on its side; refdes that do not fit stay hidden.
   `--reroute` re-runs freerouting through `route/FrDriver.java` (single thread). See `../test/routing-attempts.md`.
 - `gen_panel.py` (KiCad python) writes `tzdm-ao-1u-panel.kicad_pcb`/`.kicad_pro`: a 1.6 FR-4 panel with silk artwork and NPTH holes.
+- `layout.py` reads footprint courtyards by parsing each graphic s-expression on its own.
+- `tzdm-ao-1u.kicad_dru` also holds two rules for the secondary AGND pours on F/In2/B: THT pads do not connect to them, and SMD pads need one resolved spoke. Every AGND pad already reaches the In1 plane.
 - `width_study.py` runs the 10/12/14HP decision. `stack_drawing.py` computes and draws the depth stack.
 - `assembly3d.py` (python3 + trimesh) builds an envelope assembly, `fab/3d/tzdm-ao-1u-assembly.glb`, and checks front gaps, bores, light columns and depth.
 - `fab.py` writes `fab/`:
