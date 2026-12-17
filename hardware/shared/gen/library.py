@@ -33,7 +33,9 @@ SYMBOLS = [
     ('PTV09A-4020F-B103', 'osc', 'PTV09A-4020F-B103', {'Footprint': f'{NAME}:PTV09A-4020F', 'LCSC': ''}),
     ('BAS16GW-QX', 'osc', 'BAS16GW_QX', {'Footprint': f'{NAME}:SOD-123'}),
     # Diodes Inc. DS30232 shows the same series pair as BAV99: pin 1 A1, pin 2 K2, pin 3 K1/A2.
-    ('BAV199-7-F', 'stock', 'Diode:BAV99', {'Footprint': f'{NAME}:SOT-23', 'Value': 'BAV199-7-F'}),
+    ('BAV199-7-F', 'stock', 'Diode:BAV99', {'Footprint': f'{NAME}:SOT-23', 'Value': 'BAV199-7-F',
+                                            'Description': 'Diodes Inc. BAV199-7-F low-leakage series diode pair, SOT23',
+                                            '_pin_names': {'1': 'A1', '2': 'K2', '3': 'K1A2'}}),
     ('OPA4197IPWR', 'osc', 'OPA4197IPWR', {'Footprint': f'{NAME}:TSSOP-14_4.4x5mm_P0.65mm', 'LCSC': ''}),
     # Same die and pin numbering as the D (SOIC-8) symbols; only the package changes.
     ('REF5050AIDGKR', 'osc', 'REF5050AIDR', {'Footprint': f'{NAME}:MSOP-8_3x3mm_P0.65mm', 'MPN': 'REF5050AIDGKR', 'Value': 'REF5050AIDGKR', 'LCSC': ''}),
@@ -47,6 +49,18 @@ SYMBOLS = [
     ('TestPoint', 'stock', 'Connector:TestPoint', {}),
     ('PWR_FLAG', 'stock', 'power:PWR_FLAG', {}),
 ]
+
+# Derived footprint edits (old text, new text, reason); each must apply exactly once.
+FOOTPRINT_EDITS = {
+    'PTV09A-4020F': [
+        ('(pad "4" thru_hole circle (at -5.3 0) (size 2.4 2.4) (drill 1.8)',
+         '(pad "4" thru_hole oval (at -5.3 0) (size 2.4 2.8) (drill oval 1.8 2.2)',
+         'Bourns PTV09A-4 PCB layout: mounting-tab hole 1.8 x 2.2 slot, long axis along the pin row normal'),
+        ('(pad "5" thru_hole circle (at 5.3 0) (size 2.4 2.4) (drill 1.8)',
+         '(pad "5" thru_hole oval (at 5.3 0) (size 2.4 2.8) (drill oval 1.8 2.2)',
+         'Bourns PTV09A-4 PCB layout: mounting-tab hole 1.8 x 2.2 slot'),
+    ],
+}
 
 # (new footprint name, source, source path relative to its root)
 FOOTPRINTS = [
@@ -124,7 +138,11 @@ def build(osc: Path, stock: Path) -> dict[str, bytes]:
             raise ValueError(f'{old}: inherited symbol')
         body = rename_symbol(body, base, new)
         for k, v in props.items():
-            if k == '_pin_type':
+            if k == '_pin_names':
+                for num, name in v.items():
+                    body = re.sub(r'(\(pin \w+ \w+(?:(?!\(pin ).)*?\(name ")[^"]*("(?:(?!\(pin ).)*?\(number "' + num + r'")',
+                                  lambda m: m[1] + name + m[2], body, flags=re.S)
+            elif k == '_pin_type':
                 # Upstream LED pins are 'unspecified'; diodes are passive for ERC.
                 body = body.replace('(pin unspecified ', f'(pin {v} ')
             else:
@@ -144,9 +162,16 @@ def build(osc: Path, stock: Path) -> dict[str, bytes]:
                 models.add(m[1])
                 return f'(model "${{KIPRJMOD}}/../../shared/lib/{NAME}.3dshapes/{m[1]}"'
             text = re.sub(r'\(model "\$\{KIPRJMOD\}/\.\./\.\./footprints/kicad/zudo-osc-hole-field\.3dshapes/([^"]+)"', repl, text)
+        for old_text, new_text, _reason in FOOTPRINT_EDITS.get(new, []):
+            if text.count(old_text) != 1:
+                raise ValueError(f'{new}: derived edit does not apply once')
+            text = text.replace(old_text, new_text)
         refs = re.findall(r'\(model "([^"]+)"', text)
         out[f'{NAME}.pretty/{new}.kicad_mod'] = text.encode()
-        receipts['footprints'].append({'footprint': new, 'from': f'{src}:{rel}', 'source_sha256': sha(path), 'models': refs})
+        entry = {'footprint': new, 'from': f'{src}:{rel}', 'source_sha256': sha(path), 'models': refs}
+        if new in FOOTPRINT_EDITS:
+            entry['derived'] = [r for _, _, r in FOOTPRINT_EDITS[new]]
+        receipts['footprints'].append(entry)
     for m in sorted(models):
         p = osc / OSC_3D / m
         out[f'{NAME}.3dshapes/{m}'] = p.read_bytes()
