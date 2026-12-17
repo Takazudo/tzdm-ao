@@ -1,0 +1,12 @@
+{
+ "open_after_router": "completed by route.py FIXUPS",
+ "pass1_best_incomplete": 1,
+ "pass1_dsn_sha256": "25873130d616674cc860c780ff60f804bbef8b777ea5138be796b001c7f0caec",
+ "router": "freerouting 2.1.0 via frdriver/Ao3uRoute.java, 2 threads",
+ "session_sha256": {
+  "pass1.ses": "15d8430c8712d9a0bebb99361f2a9cf8cb910f2efab035a980d1a25df35caa24"
+ },
+ "sessions": [
+  "pass1.ses"
+ ]
+}

@@ -24,6 +24,7 @@ sys.dont_write_bytecode = True
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import layout as L  # noqa: E402
+from preroutes import keepouts  # noqa: E402
 from kutil import mm, pt, frame, dim, npth_footprint, normalize, text  # noqa: E402
 
 CAD = HERE.parent
@@ -36,22 +37,34 @@ FRONT = {**L.STATIONS, **L.LEDS}
 
 # B-side packing order: anchor, then satellites. Targets are frame coordinates.
 GROUPS = [
-    ('U1', (L.AXIS_X, 14.0), ['C7', 'C8', 'C9', 'C10', 'RN1', 'C26']),
-    ('U6', (L.AXIS_X, 16.0), ['C3', 'C4', 'C5', 'R6', 'TP4', 'TP5']),
-    ('U2', (L.AXIS_X, 41.5), ['C11', 'C12', 'C13', 'C14', 'RN2', 'RN3', 'C23', 'C24', 'C25',
-                             'R11', 'R12', 'R13', 'R14', 'TP6']),
-    (None, (L.AXIS_X, 53.6), ['D1', 'D2', 'R1', 'R2', 'C1', 'C2', 'TP1', 'TP2', 'TP3']),
-    ('U3', (L.AXIS_X, 114.0), ['C15', 'C16', 'C17', 'C18', 'C6', 'R15', 'R16', 'R17', 'R18']),
-    ('U5', (2.5, 86.0), ['C21', 'C22', 'R3', 'R4', 'R5', 'R7', 'R8', 'R9', 'R10', 'D3', 'D4']),
-    ('U4', (12.0, 104.0), ['C19', 'C20', 'R28', 'R29', 'R30']),
-    (None, (L.AXIS_X, 80.0), ['R19', 'R20', 'R21']),
-    (None, (L.AXIS_X, 95.0), ['R22', 'R23', 'R24']),
-    (None, (L.AXIS_X, 108.0), ['R25', 'R26', 'R27']),
+    # Decouplers are written REF@IC.PIN: their target is that supply pad, so the
+    # nearest free site wins. TSSOP-14 courtyards (6.0 x 7.7) do not fit the 5.9 axis
+    # bands between jack pads nor the 5.5 side strips, so U1 and U2 stay in the pot
+    # region. The clamp diodes and their 1k series resistors sit at U1, keeping the
+    # high-impedance clamp nodes short; the long runs from U5 are the source-driven
+    # IN_PROT/CV_PROT nodes, held by R7/R9 at the switch. U6 (MSOP-8) fits a side strip
+    # and drives the low-impedance 10 uF REF_OUT node up to U1.
+    ('U5', (L.AXIS_X, 93.3), ['C21@U5.11', 'C22@U5.2', 'R7', 'R9', 'R3', 'R4', 'R5']),
+    ('U1', (L.AXIS_X, 14.0), ['C7@U1.4', 'C8@U1.11', 'C9@U1.4', 'C10@U1.11',
+                             'D3@U1.3', 'R8@U1.3', 'D4@U1.5', 'R10@U1.5', 'RN1', 'C26']),
+    ('U2', (L.AXIS_X, 41.5), ['C11@U2.4', 'C12@U2.11', 'C13@U2.4', 'C14@U2.11', 'RN2', 'RN3',
+                             'C23', 'C24', 'C25', 'R11', 'R13', 'R12', 'R14']),
+    ('U3', (L.AXIS_X, 114.0), ['C15@U3.4', 'C16@U3.11', 'C17@U3.4', 'C18@U3.11', 'C6', 'R15',
+                               'R16', 'R17', 'R18']),
+    ('U4', (L.AXIS_X + 5.6, 97.0), ['C19@U4.8', 'C20@U4.4', 'R28', 'R29', 'R30']),
+    ('U6', (L.AXIS_X + 4.55, 73.0), ['C3@U6.2', 'C4', 'R6', 'C5']),
+    (None, (L.AXIS_X, 55.0), ['D1', 'D2', 'R1', 'R2', 'C1', 'C2', 'TP1', 'TP2', 'TP3']),
+    (None, (L.AXIS_X, 32.0), ['TP4', 'TP5', 'TP6']),
     # Lamp bridges sit beside their lamp on the panel side, keeping LED current loops
     # off the B side where the summing and Kelvin loops live.
     (None, L.LEDS['D9'], ['D5', 'D6', 'D7', 'D8'], 'F'),
     (None, L.LEDS['D14'], ['D10', 'D11', 'D12', 'D13'], 'F'),
     (None, (L.AXIS_X, 115.5), ['D15', 'D16', 'D17', 'D18'], 'F'),
+    # Lamp half-reference dividers and sense resistors join the bridges on the panel side;
+    # only the U3 drive/sense/half nets cross to B.
+    (None, L.LEDS['D9'], ['R21', 'R19', 'R20'], 'F'),
+    (None, L.LEDS['D14'], ['R24', 'R22', 'R23'], 'F'),
+    (None, (L.AXIS_X, 111.0), ['R27', 'R25', 'R26'], 'F'),
 ]
 # Tight panel-side fit for the OUT bridge around the OUT and CLIP lamps: (target, rotations).
 HINTS = {
@@ -60,6 +73,10 @@ HINTS = {
     'D17': ((L.AXIS_X, 112.0), (90, 270)),
     'D18': ((L.AXIS_X, 116.5), (0, 180)),
 }
+# U5 turned so its D4/D3 edge (pins 4-9: OUT_TIP, OUT_SENSE, OUT_DRV) faces J3 and U3,
+# and its D1/D2 edge (IN_PROT, CV_PROT) faces U1.
+FIXED_ROT = {'U5': 180}
+REVISION = 'A5-r1'
 STEP = 0.25
 GAP = 0.02
 EDGE = 0.25      # B courtyard to card edge
@@ -138,8 +155,8 @@ def build(netlist, mutate=None):
     ds.SetGridOrigin(pt(0, 0))
     tb = board.GetTitleBlock()
     tb.SetTitle('tzdm-ao-3u card')
-    tb.SetRevision('A5-placement')
-    tb.SetComment(0, 'Placement only, not routed. HOLD.')
+    tb.SetRevision(REVISION)
+    tb.SetComment(0, 'Routed card; prototype release candidate, not yet built.')
 
     nets = {}
     for name in sorted(set(padnets.values())):
@@ -231,6 +248,8 @@ def build(netlist, mutate=None):
 
     npth_footprint(board, 'MH1', 'M3 hex standoff 9.0 mm (board only)', L.STANDOFF,
                    L.STANDOFF_HOLE, keepout=L.STANDOFF_KEEPOUT)
+    placed_b.extend(keepouts('B'))
+    placed_f.extend(keepouts('F'))
     sx, sy = L.STANDOFF
     r = L.STANDOFF_KEEPOUT / 2
     placed_b.append([sx - r, sy - r, sx + r, sy + r])
@@ -247,7 +266,7 @@ def build(netlist, mutate=None):
     xs = [lim[0] + i * STEP for i in range(int((lim[2] - lim[0]) / STEP) + 1)]
     ys = [lim[1] + i * STEP for i in range(int((lim[3] - lim[1]) / STEP) + 1)]
 
-    def pack(ref, target, side='B'):
+    def pack(ref, target, side='B', euclid=False):
         fp = fps[ref]
         back = side == 'B'
         placed = placed_b if back else placed_f
@@ -258,6 +277,8 @@ def build(netlist, mutate=None):
         rots = (0, 90) if two else (0, 90, 180, 270)
         if ref in HINTS:
             target, rots = HINTS[ref]
+        if ref in FIXED_ROT:
+            rots = (FIXED_ROT[ref],)
         options = []
         for rot in rots:
             fp.SetOrientationDegrees(rot)
@@ -268,7 +289,12 @@ def build(netlist, mutate=None):
         if ref in HINTS:  # fine local grid for the tight lamp-row fit
             gx = [round(target[0] + 0.01 * i, 3) for i in range(-200, 201)]
             gy = [round(target[1] + 0.01 * i, 3) for i in range(-200, 201)]
-        cands = sorted(((abs(y - target[1]) + 0.35 * abs(x - target[0]) + 0.01 * i, x, y, rot, r)
+        def cost(x, y, r):
+            if euclid:  # distance from the target pad to the nearer courtyard edge centre
+                cx, cy = x + (r[0] + r[2]) / 2, y + (r[1] + r[3]) / 2
+                return ((cx - target[0]) ** 2 + (cy - target[1]) ** 2) ** 0.5
+            return abs(y - target[1]) + 0.35 * abs(x - target[0])
+        cands = sorted(((cost(x, y, r) + 0.01 * i, x, y, rot, r)
                         for x in gx for y in gy for i, (rot, r) in enumerate(options)))
         for _, x, y, rot, r in cands:
             box = [r[0] + x, r[1] + y, r[2] + x, r[3] + y]
@@ -290,7 +316,16 @@ def build(netlist, mutate=None):
         if anchor and anchor in fps:
             target = pack(anchor, target, side)
         for ref in sats:
-            if ref in fps:
+            pin = None
+            if '@' in ref:
+                ref, pin = ref.split('@')
+            if ref not in fps:
+                continue
+            if pin:
+                ic, num = pin.split('.')
+                pad = next(p for p in fps[ic].Pads() if p.GetNumber() == num)
+                pack(ref, frame(pad.GetPosition()), side, euclid=True)
+            else:
                 pack(ref, target, side)
 
     missing = [r for r in fps if r not in report['front'] and r not in report['back']]
@@ -301,8 +336,88 @@ def build(netlist, mutate=None):
         a, b = mutate['overlap']
         fps[b].SetPosition(fps[a].GetPosition())
 
+    silk(board)
     annotate(board)
     return board, report
+
+
+def _blockers(board, back):
+    """Exposed copper and existing silk on one side, as frame rectangles."""
+    side_cu = pcbnew.B_Cu if back else pcbnew.F_Cu
+    side_silk = pcbnew.B_SilkS if back else pcbnew.F_SilkS
+    pads, silks = [], []
+    for fp in board.GetFootprints():
+        for pad in fp.Pads():
+            if pad.IsOnLayer(side_cu) or pad.GetAttribute() == pcbnew.PAD_ATTRIB_NPTH:
+                pads.append(bbox_frame(pad.GetBoundingBox()))
+        for item in fp.GraphicalItems():
+            if item.GetLayer() == side_silk:
+                silks.append(bbox_frame(item.GetBoundingBox()))
+    for d in board.GetDrawings():
+        if d.GetLayer() == side_silk:
+            silks.append(bbox_frame(d.GetBoundingBox()))
+    return pads, silks
+
+
+def bbox_frame(bb):
+    a, b = frame(bb.GetOrigin()), frame(bb.GetEnd())
+    return [min(a[0], b[0]), min(a[1], b[1]), max(a[0], b[0]), max(a[1], b[1])]
+
+
+SILK_H = 0.8      # JLCPCB minimum legible height 0.8 at 0.15 stroke (recommended 1.0)
+SILK_PAD = 0.15   # silk to exposed copper
+SILK_EDGE = 0.25
+
+
+def _fits(box, pads, silks):
+    lim = [L.CARD_X0 + SILK_EDGE, L.CARD_Y0 + SILK_EDGE, L.CARD_X0 + L.CARD_W - SILK_EDGE,
+           L.CARD_Y0 + L.CARD_H - SILK_EDGE]
+    if box[0] < lim[0] or box[1] < lim[1] or box[2] > lim[2] or box[3] > lim[3]:
+        return False
+    return not any(overlaps(box, o, SILK_PAD) for o in pads) and not any(overlaps(box, o, 0.1) for o in silks)
+
+
+def place_text(board, value, back, target, angles=(0, 90), radius=3.0, size=SILK_H, thick=0.15):
+    """Put a silk text at the free site nearest to target that clears copper, silk and edge."""
+    pads, silks = _blockers(board, back)
+    layer = pcbnew.B_SilkS if back else pcbnew.F_SilkS
+    t = text(board, value, target, layer, size=size, thick=thick, mirrored=back)
+    n = int(radius / 0.25)
+    sites = sorted(((dx * dx + dy * dy, i, dx * 0.25, dy * 0.25, ang) for i, ang in enumerate(angles)
+                    for dx in range(-n, n + 1) for dy in range(-n, n + 1)))
+    for _, _, dx, dy, ang in sites:
+        t.SetTextAngleDegrees(ang)
+        t.SetPosition(pt(target[0] + dx, target[1] + dy))
+        if _fits(bbox_frame(t.GetBoundingBox()), pads, silks):
+            return t
+    board.Remove(t)
+    return None
+
+
+def silk(board):
+    """Board marking, J4 pinout and reference designators where they fit; every part is
+    also on the Fab-layer assembly drawing (cad/fab/assembly)."""
+    placed = {}
+    for value, target in (('tzdm ao-3u', (L.AXIS_X, 34.0)), (REVISION, (L.AXIS_X, 37.0))):
+        # B (rear, visible in the case) first, then F (visible on the bare card).
+        side = 'B' if place_text(board, value, True, target, angles=(90, 0), radius=25, size=1.0) else (
+            'F' if place_text(board, value, False, target, angles=(0, 90), radius=25, size=1.0) else None)
+        placed[value] = side
+    j4 = next((f for f in board.GetFootprints() if f.GetReference() == 'J4'), None)
+    if j4:
+        for num, label in (('1', '-12'), ('3', '+12')):
+            p = next(p for p in j4.Pads() if p.GetNumber() == num)
+            x, y = frame(p.GetPosition())
+            placed[f'J4.{num} {label}'] = place_text(board, label, True, (x, y + 2.6), angles=(90, 0),
+                                                     radius=7.0, size=0.8) is not None
+    refs = []
+    for fp in sorted(board.GetFootprints(), key=lambda f: f.GetReference()):
+        if fp.GetAttributes() & pcbnew.FP_BOARD_ONLY:
+            continue
+        x, y = frame(fp.GetPosition())
+        if place_text(board, fp.GetReference(), fp.IsFlipped(), (x, y), radius=2.5):
+            refs.append(fp.GetReference())
+    board.silk_report = {'marks': placed, 'refs_on_silk': refs}
 
 
 def annotate(board):
@@ -317,7 +432,7 @@ def annotate(board):
     for i, (x, y) in enumerate(stations):
         dim(board, (x1, y0), (x1, y), 3 + 2.2 * i, orthogonal='v')
     dim(board, (x0, y1), (L.AXIS_X, y1), 3, orthogonal='h')
-    text(board, f'tzdm-ao-3u card  {L.CARD_W:.2f} x {L.CARD_H:.2f}  0.8 mm 4L  placement only (HOLD)',
+    text(board, f'tzdm-ao-3u card  {L.CARD_W:.2f} x {L.CARD_H:.2f}  0.8 mm 4L  {REVISION}',
          (x1 + 22, L.PANEL_H / 2), pcbnew.Dwgs_User, size=1.0, thick=0.1, angle=90)
 
 
@@ -333,6 +448,7 @@ def main(argv=None):
         if not a.netlist:
             export_netlist(net)
         board, report = build(net, json.loads(a.mutate) if a.mutate else None)
+        report['silk'] = getattr(board, 'silk_report', {})
         save = Path(tmp) / 'board.kicad_pcb'
         pcbnew.SaveBoard(str(save), board)
         normalize(save, STACKUP)
