@@ -199,7 +199,7 @@ def mutated_tree(root):
     shutil.copy(L.ROOT / 'hardware/shared/ao.kicad_sch', dst / 'shared/ao.kicad_sch')
     (dst / 'tzdm-ao-1u/cad').mkdir(parents=True)
     for f in CAD.iterdir():
-        if f.suffix in ('.kicad_pcb', '.kicad_pro', '.kicad_sch') or f.name in ('fp-lib-table', 'sym-lib-table'):
+        if f.suffix in ('.kicad_pcb', '.kicad_pro', '.kicad_sch', '.kicad_dru') or f.name in ('fp-lib-table', 'sym-lib-table'):
             shutil.copy(f, dst / 'tzdm-ao-1u/cad' / f.name)
     return dst / 'tzdm-ao-1u/cad'
 

@@ -364,45 +364,35 @@ def postprocess():
 # to 0.10), via hole 0.15 min / 0.2 preferred with diameter >= hole + 0.1 (0.2-0.25 holes under 0.45 cost
 # more), PTH annular 0.15 min / 0.20 recommended, pad hole-to-hole 0.45, PTH-to-track 0.28, copper to
 # routed edge 0.2, silk text >= 1.0 high / 0.15 stroke, pad-to-silk 0.15. Values are project minima.
-RULES = dict(min_clearance=0.10, min_track_width=0.10, min_via_diameter=0.45, min_via_annular_width=0.125,
-             min_through_hole_diameter=0.20, min_hole_to_hole=0.45, min_hole_clearance=0.28,
-             min_copper_edge_clearance=0.30, min_silk_clearance=0.15, min_text_height=1.0,
-             min_text_thickness=0.15, min_microvia_diameter=0.2, min_microvia_drill=0.1,
-             solder_mask_to_copper_clearance=0.0, use_height_for_length_calcs=True, max_error=0.005,
-             min_resolved_spokes=2, min_groove_width=0.0)
-CLASSES = [
-    dict(name='Default', clearance=0.15, track_width=0.20, via_diameter=0.6, via_drill=0.3),
-    dict(name='Power', clearance=0.20, track_width=0.50, via_diameter=0.8, via_drill=0.4),
-    dict(name='Sense', clearance=0.25, track_width=0.20, via_diameter=0.6, via_drill=0.3),
-]
+DRU = L.CAD / 'tzdm-ao-1u.kicad_dru'
+# Net classes (power, signal, sense) are expressed as net-name rules here because the shared generator
+# (hardware/shared/gen/generate.py) owns tzdm-ao-1u.kicad_pro byte-for-byte; see test/mechanical.md.
+CLASSES = dict(Power=dict(clearance=0.20, track_opt=0.50, track_min=0.25, nets=sorted(POWER)),
+               Sense=dict(clearance=0.25, track_opt=0.20, track_min=0.15, nets=SENSE_PATTERNS))
 
 
-def write_project():
-    pro = json.loads(PROJECT.read_text())
-    classes = []
-    for c in CLASSES:
-        d = dict(bus_width=12, diff_pair_gap=0.25, diff_pair_via_gap=0.25, diff_pair_width=0.2, line_style=0,
-                 microvia_diameter=0.3, microvia_drill=0.1, pcb_color='rgba(0, 0, 0, 0.000)',
-                 priority=2147483647 if c['name'] == 'Default' else len(classes),
-                 schematic_color='rgba(0, 0, 0, 0.000)', tuning_profile='', wire_width=6)
-        d.update(c)
-        classes.append(d)
-    patterns = [dict(netclass='Power', pattern=n) for n in sorted(POWER)]
-    patterns += [dict(netclass='Sense', pattern=n) for n in SENSE_PATTERNS]
-    pro['net_settings'] = dict(classes=classes, meta=dict(version=4), net_colors=None,
-                               netclass_assignments=None, netclass_patterns=patterns)
-    sev = dict(courtyards_overlap='error', missing_courtyard='error', unconnected_items='error',
-               lib_footprint_issues='warning', lib_footprint_mismatch='error', silk_overlap='warning',
-               silk_over_copper='warning', schematic_parity='error', footprint_type_mismatch='warning')
-    pro['board'] = dict(design_settings=dict(
-        defaults=dict(board_outline_line_width=0.05, copper_line_width=0.2, copper_text_size_h=1.0,
-                      copper_text_size_v=1.0, copper_text_thickness=0.15, silk_line_width=0.15,
-                      silk_text_size_h=1.0, silk_text_size_v=1.0, silk_text_thickness=0.15),
-        rule_severities=sev, rules=RULES, track_widths=[0.0, 0.15, 0.2, 0.3, 0.5],
-        via_dimensions=[dict(diameter=0.0, drill=0.0), dict(diameter=0.45, drill=0.2), dict(diameter=0.6, drill=0.3)],
-        meta=dict(version=2)))
-    pro['meta'] = dict(filename='tzdm-ao-1u.kicad_pro', version=3)
-    PROJECT.write_text(json.dumps(pro, indent=2, sort_keys=True) + '\n')
+def write_rules():
+    def cond(nets):
+        return ' || '.join(f"A.NetName == '{n}'" for n in nets)
+    r = ['(version 1)',
+         '# JLCPCB capabilities, fetched 2026-12-17 (pcb-capabilities page); project minima at or above them',
+         '(rule "jlc track width" (constraint track_width (min 0.10mm)))',
+         '(rule "jlc clearance" (constraint clearance (min 0.10mm)))',
+         '(rule "signal default" (condition "A.Type == \'Track\'") (constraint track_width (min 0.10mm) (opt 0.20mm)))',
+         '(rule "jlc hole size" (constraint hole_size (min 0.20mm)))',
+         '(rule "jlc via diameter" (condition "A.Type == \'Via\'") (constraint via_diameter (min 0.45mm)))',
+         '(rule "jlc via annular" (condition "A.Type == \'Via\'") (constraint annular_width (min 0.125mm)))',
+         '(rule "jlc pth annular" (condition "A.Type == \'Pad\' && A.Pad_Type == \'Through-hole\'") (constraint annular_width (min 0.15mm)))',
+         '(rule "jlc hole to hole" (constraint hole_to_hole (min 0.45mm)))',
+         '(rule "jlc pth to copper" (constraint hole_clearance (min 0.28mm)))',
+         '(rule "jlc copper to edge" (constraint edge_clearance (min 0.30mm)))',
+         '(rule "jlc silk clearance" (layer "?.Silkscreen") (constraint silk_clearance (min 0.15mm)))',
+         '(rule "jlc silk text" (layer "?.Silkscreen") (constraint text_height (min 1.0mm)) (constraint text_thickness (min 0.15mm)))']
+    for name, c in CLASSES.items():
+        r.append(f'(rule "class {name.lower()}" (condition "{cond(c["nets"])}") '
+                 f'(constraint clearance (min {c["clearance"]:.2f}mm)) '
+                 f'(constraint track_width (min {c["track_min"]:.2f}mm) (opt {c["track_opt"]:.2f}mm)))')
+    DRU.write_text('\n'.join(r) + '\n')
 
 
 def main():
@@ -419,7 +409,7 @@ def main():
             out = Path(d) / 'net.xml'
             export_netlist(out)
             placed = build(out)
-    write_project()
+    write_rules()
     back = sum(1 for p in placed.values() if p['side'] == 'B')
     print(f'placed {len(placed)} footprints: {len(placed) - back} front, {back} rear')
 
