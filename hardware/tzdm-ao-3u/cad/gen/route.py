@@ -1,0 +1,261 @@
+#!/usr/bin/python3
+"""Routing stages for the tzdm-ao-3u card (KiCad 10 pcbnew interpreter).
+
+    route.py prep   PLACED PRE DSN   planes, pre-routes, DSN with net classes
+    route.py finish PRE OUT SES...   import the freerouting session(s), add FIXUPS, pours, fill, normalise
+
+Layer use: F signals (panel parts, lamp bridges, Kelvin pair), In1 signals and supply
+tracks with VCC (left of the jack axis) / VEE (right) pours filling the rest, In2
+continuous AGND (adjacent to B, which carries the summing and reference loops; AGND
+is the only net allowed on In2, so the plane stays whole), B signals. freerouting runs between the two stages
+(route.sh); its session file is committed so the build is reproducible without it.
+"""
+import re
+import sys
+import tempfile
+from pathlib import Path
+
+import pcbnew
+
+sys.dont_write_bytecode = True
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import layout as L  # noqa: E402
+from kutil import mm, pt, frame, normalize  # noqa: E402
+from gen_board import STACKUP  # noqa: E402
+from preroutes import PREROUTES, VIA  # noqa: E402
+
+N = '/AO/'
+POWER = ['VCC', 'VEE']
+RAW = ['POS_RAW', 'NEG_RAW', 'POS_D', 'NEG_D']
+# High-impedance nodes (summing junctions, 10 M wiper bias, clamp inputs, reference noise
+# filter) keep 0.2; low-impedance references and the output sense loop keep 0.15.
+SENSE = ['SUM_SJ', 'ATTEN_SJ', 'INV_SJ', 'ATTEN_G', 'MANUAL_G', 'IN_CLAMP', 'CV_CLAMP', 'REF_NR']
+REFCORE = ['REF5', 'REFN5']  # with the summing junctions, kept 0.5 from lamp current loops
+REFS = ['REF_OUT', 'REF_RAW', 'REF_INV', 'OUT_SENSE', 'OUT_FB', 'OUT_TIP']
+LAMP = ['LIN_P', 'LIN_N', 'LCV_P', 'LCV_N', 'LOUT_P', 'LOUT_N']
+# The rest of each lamp current loop (U3 drive output, sense resistor) and the CLIP LED
+# loop (LM393 open collector, 22.1 k anode feed). Same 0.5 separation as the bridges, but
+# routed at signal width: they leave TSSOP pins next to other U3 outputs.
+LAMP_DRIVE = ['LIN_DRV', 'LCV_DRV', 'LOUT_DRV', 'LIN_SNS', 'LCV_SNS', 'LOUT_SNS', 'CLIP_N', 'CLIP_A']
+LAMP_SEPARATION = 0.5  # lamp and lamp-drive copper to SENSE summing junctions and REFCORE
+SIGNAL_LAYERS = 'F.Cu In1.Cu B.Cu'  # In2 is AGND only
+POURS = True
+SPLIT_X = L.AXIS_X          # In1 split between VCC (left, frame) and VEE (right)
+SPLIT_GAP = 0.5
+ZONE_CLEAR = 0.2
+EDGE_PULL = 0.35            # zone outline inside the card edge (edge rule 0.3)
+EDGE_RULE = 0.3             # kicad_dru "board edge copper"
+MIN_CLASS_CLEARANCE = 0.12  # signal class, the smallest clearance in dsn_classes
+
+
+def zone(board, net, layer, poly, priority=0, thermal=True):
+    z = pcbnew.ZONE(board)
+    z.SetLayer(layer)
+    z.SetNet(board.FindNet(net))
+    z.SetAssignedPriority(priority)
+    z.SetLocalClearance(mm(ZONE_CLEAR))
+    z.SetMinThickness(mm(0.2))
+    z.SetThermalReliefGap(mm(0.25))
+    z.SetThermalReliefSpokeWidth(mm(0.3))
+    z.SetPadConnection(pcbnew.ZONE_CONNECTION_THERMAL if thermal else pcbnew.ZONE_CONNECTION_FULL)
+    z.SetIslandRemovalMode(pcbnew.ISLAND_REMOVAL_MODE_ALWAYS)
+    o = z.Outline()
+    o.NewOutline()
+    for x, y in poly:
+        o.Append(pt(x, y))
+    board.Add(z)
+    return z
+
+
+def card_poly(x0=None, x1=None):
+    a = L.CARD_X0 + EDGE_PULL if x0 is None else x0
+    b = L.CARD_X0 + L.CARD_W - EDGE_PULL if x1 is None else x1
+    y0, y1 = L.CARD_Y0 + EDGE_PULL, L.CARD_Y0 + L.CARD_H - EDGE_PULL
+    return [(a, y0), (b, y0), (b, y1), (a, y1)]
+
+
+def add_planes(board):
+    """In2 solid AGND, the only net allowed on In2."""
+    zone(board, N + 'AGND', pcbnew.In2_Cu, card_poly())
+
+
+def add_power_pours(board):
+    """After routing: In1 leftover area poured VCC left / VEE right of the jack axis. VCC
+    and VEE are fully connected by tracks; the pours only add copper and capacitance."""
+    zone(board, N + 'VCC', pcbnew.In1_Cu, card_poly(x1=SPLIT_X - SPLIT_GAP / 2))
+    zone(board, N + 'VEE', pcbnew.In1_Cu, card_poly(x0=SPLIT_X + SPLIT_GAP / 2))
+
+
+# Copper added by hand after the committed sessions are imported: connections the router
+# left open, and extra return vias (same format as PREROUTES; measured on the routed board,
+# checked by DRC). They belong to the sessions in cad/route/: re-running route.sh means
+# re-measuring them.
+FIXUPS = [
+    # The router left no connection open for this session. These add AGND return vias
+    # beside decoupler ground pads whose nearest AGND via was over 2.5 mm away (C8 3.02,
+    # C17 3.08 before; free spots found by a clearance search, then checked by DRC).
+    ('AGND', 'B', 0.25, [('pad', 'C8', '1'), (13.816, 14.609), ('via', 13.816, 14.609)]),
+    ('AGND', 'B', 0.25, [('pad', 'C17', '2'), (5.5, 110.715), ('via', 5.5, 110.715)]),
+]
+
+
+def add_preroutes(board, items=PREROUTES):
+    layers = {'F': pcbnew.F_Cu, 'B': pcbnew.B_Cu, 'In1': pcbnew.In1_Cu}
+    fps = {f.GetReference(): f for f in board.GetFootprints()}
+
+    def resolve(p):
+        if p[0] == 'pad':
+            pad = next(x for x in fps[p[1]].Pads() if x.GetNumber() == p[2])
+            x, y = frame(pad.GetPosition())
+            return (x + p[3], y + p[4]) if len(p) == 5 else (x, y)
+        return p
+    for net, layer, width, pts in items:
+        p = pts[0]  # a pad-relative first point is where the stub joins its pad
+        if p[0] == 'pad' and len(p) == 5:
+            pad = next(x for x in fps[p[1]].Pads() if x.GetNumber() == p[2])
+            assert pad.HitTest(pt(*resolve(p))), f'{net}: {p} is off the pad'
+        pts = [resolve(p) for p in pts]
+        ni = board.FindNet(N + net)
+        for a, b in zip(pts, pts[1:]):
+            if a[0] == 'via' or b[0] == 'via':
+                continue
+            t = pcbnew.PCB_TRACK(board)
+            t.SetStart(pt(*a)); t.SetEnd(pt(*b))
+            t.SetLayer(layers[layer]); t.SetWidth(mm(width)); t.SetNet(ni); t.SetLocked(True)
+            board.Add(t)
+        for p in pts:
+            if p[0] == 'via':
+                v = pcbnew.PCB_VIA(board)
+                v.SetPosition(pt(p[1], p[2])); v.SetWidth(mm(VIA[0])); v.SetDrill(mm(VIA[1]))
+                v.SetNet(ni); v.SetLocked(True)
+                board.Add(v)
+
+
+def um(v):
+    return str(round(v * 1000, 1)).rstrip('0').rstrip('.')
+
+
+def dsn_classes(text):
+    """Replace KiCad's single default class with power / sense / lamp / signal classes."""
+    nets = re.findall(r'\(net "?([^"\s()]+)"?\s*\n?\s*\(pins', text)
+    m = re.search(r'\n\s*\(class [^\n]*\n(?:.*\n)*?\s*\)\n(?=\s*\)\s*\(wiring)', text)
+    if not m:
+        m = re.search(r'\(class kicad_default.*?\(rule.*?\)\s*\)\s*\)', text, re.S)
+    assert m, 'no class block in DSN'
+
+    def cls(name, members, width, clear, layers=SIGNAL_LAYERS):
+        assert clear >= MIN_CLASS_CLEARANCE, 'dsn_structure boundary inset assumes MIN_CLASS_CLEARANCE'
+        if not members:
+            return ''
+        q = ' '.join('"%s"' % n for n in members)
+        return (f'\n    (class {name} {q}\n      (circuit (use_via "Via[0-3]_{um(VIA[0])}:{um(VIA[1])}_um") (use_layer {layers}))\n'
+                f'      (rule (width {um(width)}) (clearance {um(clear)}))\n    )')
+    groups = {'power': [], 'raw': [], 'ground': [], 'sense': [], 'refcore': [], 'refs': [], 'lamp': [], 'lampdrv': [],
+              'signal': []}
+    for n in nets:
+        short = n[len(N):] if n.startswith(N) else n
+        g = 'ground' if short == 'AGND' else 'raw' if short in RAW else 'power' if short in POWER else 'sense' if short in SENSE else 'refcore' if short in REFCORE else 'refs' if short in REFS else 'lamp' if short in LAMP else 'lampdrv' if short in LAMP_DRIVE else 'signal'
+        groups[g].append(n)
+    block = (cls('signal', groups['signal'], 0.15, 0.12) + cls('power', groups['power'], 0.25, 0.15, 'F.Cu In1.Cu B.Cu') +
+             cls('raw', groups['raw'], 0.3, 0.2) +
+             cls('ground', groups['ground'], 0.25, 0.15, 'F.Cu In2.Cu B.Cu') +
+             cls('sense', groups['sense'], 0.15, 0.2) + cls('refcore', groups['refcore'], 0.15, 0.15) +
+             cls('refs', groups['refs'], 0.15, 0.15) + cls('lamp', groups['lamp'], 0.2, 0.25) +
+             cls('lampdrv', groups['lampdrv'], 0.15, 0.15))
+    sep = um(LAMP_SEPARATION)
+    block += ''.join(f'\n    (class_class (classes {a} {b}) (rule (clearance {sep})))'
+                     for a in ('lamp', 'lampdrv') for b in ('sense', 'refcore'))
+    return text[:m.start()] + block + '\n' + text[m.end():]
+
+
+def via_padstack(text):
+    name = f'Via[0-3]_{um(VIA[0])}:{um(VIA[1])}_um'
+    ps = (f'    (padstack "{name}"\n' +
+          ''.join(f'      (shape (circle {ly} {um(VIA[0])}))\n' for ly in ('F.Cu', 'In1.Cu', 'In2.Cu', 'B.Cu')) +
+          '      (attach off)\n    )\n')
+    text = re.sub(r'\(via "[^"]*"\)', f'(via "{name}")', text, count=1)
+    return text.replace('  (library\n', '  (library\n' + ps, 1)
+
+
+def dsn_structure(text):
+    """Pull the routing boundary in so tracks keep the 0.3 copper-to-edge rule (freerouting
+    holds class clearance to the boundary, and the smallest class clearance is 0.12)."""
+    inset = round((EDGE_RULE - MIN_CLASS_CLEARANCE) * 1000)  # um
+    x0, x1 = (L.ORIGIN[0] + L.CARD_X0) * 1000, (L.ORIGIN[0] + L.CARD_X0 + L.CARD_W) * 1000
+    y0, y1 = -(L.ORIGIN[1] + L.CARD_Y0) * 1000, -(L.ORIGIN[1] + L.CARD_Y0 + L.CARD_H) * 1000
+    a, b, c, d = x0 + inset, x1 - inset, y0 - inset, y1 + inset
+    new = (f'(boundary\n      (path pcb 0  {b:.0f} {d:.0f}  {a:.0f} {d:.0f}  {a:.0f} {c:.0f}  {b:.0f} {c:.0f}\n'
+           f'            {b:.0f} {d:.0f})\n    )')
+    text, n = re.subn(r'\(boundary\s*\(path pcb 0[^)]*\)\s*\)', new, text, count=1)
+    assert n == 1, 'boundary not found'
+    return text
+
+
+def prep(placed, pre, dsn):
+    board = pcbnew.LoadBoard(placed)
+    ds = board.GetDesignSettings()
+    add_planes(board)
+    add_preroutes(board)
+    pcbnew.SaveBoard(pre, board)
+    pcbnew.ExportSpecctraDSN(board, dsn)
+    t = Path(dsn).read_text()
+    t = via_padstack(t)
+    t = dsn_structure(t)
+    t = dsn_classes(t)
+    Path(dsn).write_text(t)
+
+
+def track_key(t):
+    return (t.GetNetname(), t.GetLayer(), t.GetStart().x, t.GetStart().y, t.GetEnd().x, t.GetEnd().y)
+
+
+def import_sessions(board, sessions):
+    """Import the sessions in order (each adds its wiring). Scripted pre-routes stay locked."""
+    keep = {track_key(t) for t in board.GetTracks()}
+    for ses in sessions:
+        # The importer drops unlocked tracks, so lock each session's wiring before the next.
+        assert pcbnew.ImportSpecctraSES(board, ses), f'SES import failed: {ses}'
+        for t in board.GetTracks():
+            t.SetLocked(True)
+    for t in board.GetTracks():
+        if track_key(t) not in keep:
+            t.SetLocked(False)
+
+
+def finish(pre, out, *sessions):
+    """Import the sessions in order, fill zones, normalise."""
+    board = pcbnew.LoadBoard(pre)
+    import_sessions(board, sessions)
+    add_preroutes(board, FIXUPS)
+    if POURS:
+        add_power_pours(board)
+    for z in board.Zones():
+        z.UnFill()
+    pcbnew.ZONE_FILLER(board).Fill(board.Zones())
+    # SaveBoard also writes a .kicad_pro beside the board; save in a scratch dir so the
+    # generated project file next to the real board stays untouched.
+    with tempfile.TemporaryDirectory() as tmp:
+        save = Path(tmp) / Path(out).name  # normalize() seeds the UUIDs from the file stem
+        pcbnew.SaveBoard(str(save), board)
+        normalize(save, STACKUP)
+        Path(out).write_text(save.read_text())
+
+
+def open_count(pre, *sessions):
+    """KiCad's unconnected count after importing the sessions and filling In2, before FIXUPS."""
+    board = pcbnew.LoadBoard(pre)
+    import_sessions(board, sessions)
+    pcbnew.ZONE_FILLER(board).Fill(board.Zones())
+    board.BuildConnectivity()
+    return board.GetConnectivity().GetUnconnectedCount(False)
+
+
+if __name__ == '__main__':
+    cmd = sys.argv[1]
+    if cmd == 'open':
+        print(open_count(sys.argv[2], *sys.argv[3:]))
+    elif cmd == 'prep':
+        prep(*sys.argv[2:5])
+    elif cmd == 'finish':
+        finish(sys.argv[2], sys.argv[3], *sys.argv[4:])

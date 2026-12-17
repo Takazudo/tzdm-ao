@@ -1,0 +1,76 @@
+(version 1)
+# tzdm-ao-3u design rules. Values from jlcpcb.com/capabilities/pcb-capabilities read
+# 2026-12-17 (multilayer 1 oz): trace/space 0.09/0.09, via 0.15 hole / 0.25 pad
+# (0.2 hole preferred), PTH annular 0.15 min / 0.20 recommended, via-to-hole 0.2,
+# pad-to-hole 0.45, copper to routed edge >= 0.2, silk line 0.15, text 1.0 high.
+# Silk-to-silk spacing stays at the board default (overlap only); fab text is excluded.
+# Project rules keep margin above those minimums. Net classes live in the shared
+# generator's .kicad_pro (not owned here), so classes are expressed as net-name rules.
+
+(rule "board edge copper"
+  (constraint edge_clearance (min 0.3mm)))
+
+(rule "default clearance"
+  (constraint clearance (min 0.12mm)))
+
+(rule "default track"
+  (constraint track_width (min 0.12mm) (opt 0.15mm)))
+
+(rule "via size"
+  (constraint hole_size (min 0.2mm))
+  (constraint via_diameter (min 0.45mm)))
+
+(rule "annular ring"
+  (condition "A.Type != 'Via'")
+  (constraint annular_width (min 0.15mm)))
+
+# Vias 0.45 / 0.2: JLC multilayer via minimum is 0.15 hole / 0.25 pad, so 0.1 ring keeps margin.
+(rule "via annular ring"
+  (condition "A.Type == 'Via'")
+  (constraint annular_width (min 0.1mm)))
+
+# JLC via hole to track 0.2 (board default 0.25 is stricter than the fab needs).
+(rule "hole clearance"
+  (constraint hole_clearance (min 0.2mm)))
+
+# JLC (page re-read 2026-12-17 21:12 UTC): PTH to track 0.28 minimum (0.35 recommended),
+# inner-layer PTH hole to copper 0.3. Component holes only; vias keep the 0.2 above.
+(rule "pth hole to copper"
+  (condition "A.Type == 'Pad' && A.Pad_Type == 'Through-hole'")
+  (constraint hole_clearance (min 0.3mm)))
+
+(rule "hole to hole"
+  (constraint hole_to_hole (min 0.25mm)))
+
+# Power class: raw and protected entry rails 0.3; distributed VCC/VEE/AGND 0.25 (each rail
+# carries < 100 mA; 0.25 mm of 35 um copper is rated far above that) with planes beside them.
+(rule "entry power track"
+  (condition "A.NetName == '/AO/POS_RAW' || A.NetName == '/AO/NEG_RAW' || A.NetName == '/AO/POS_D' || A.NetName == '/AO/NEG_D'")
+  (constraint track_width (min 0.3mm) (opt 0.4mm)))
+
+(rule "rail track"
+  (condition "A.NetName == '/AO/VCC' || A.NetName == '/AO/VEE' || A.NetName == '/AO/AGND'")
+  (constraint track_width (min 0.25mm) (opt 0.3mm)))
+
+(rule "power clearance"
+  (condition "A.NetName == '/AO/POS_RAW' || A.NetName == '/AO/NEG_RAW' || A.NetName == '/AO/POS_D' || A.NetName == '/AO/NEG_D'")
+  (constraint clearance (min 0.2mm)))
+
+# Sense class: high-impedance nodes (summing junctions, 10 M wiper bias, clamp inputs,
+# reference noise filter) 0.2; low-impedance references and the output Kelvin loop 0.15.
+(rule "sense clearance"
+  (condition "A.NetName == '/AO/SUM_SJ' || A.NetName == '/AO/ATTEN_SJ' || A.NetName == '/AO/INV_SJ' || A.NetName == '/AO/ATTEN_G' || A.NetName == '/AO/MANUAL_G' || A.NetName == '/AO/IN_CLAMP' || A.NetName == '/AO/CV_CLAMP' || A.NetName == '/AO/REF_NR'")
+  (constraint clearance (min 0.2mm)))
+
+(rule "reference clearance"
+  (condition "A.NetName == '/AO/REF5' || A.NetName == '/AO/REFN5' || A.NetName == '/AO/REF_OUT' || A.NetName == '/AO/REF_RAW' || A.NetName == '/AO/REF_INV' || A.NetName == '/AO/OUT_SENSE' || A.NetName == '/AO/OUT_FB' || A.NetName == '/AO/OUT_TIP'")
+  (constraint clearance (min 0.15mm)))
+
+# Lamp and CLIP LED current loops stay 0.5 off the summing junctions and the references:
+# bridge nets (LIN/LCV/LOUT _P/_N), U3 drive outputs (*_DRV), sense resistors (*_SNS) and
+# the CLIP LED (CLIP_N, CLIP_A). Exception: U4's own pads. The LM393 pinout (LM393BIPWR,
+# PW-8) puts CLIP_N (pin 7) 0.25 from REFN5 (pin 6); the stubs that leave those pads are
+# pre-routed off centre so all copper outside the two pads keeps 0.5 (preroutes.py).
+(rule "lamp to sense"
+  (condition "(A.NetName == '/AO/LIN_P' || A.NetName == '/AO/LIN_N' || A.NetName == '/AO/LCV_P' || A.NetName == '/AO/LCV_N' || A.NetName == '/AO/LOUT_P' || A.NetName == '/AO/LOUT_N' || A.NetName == '/AO/LIN_DRV' || A.NetName == '/AO/LCV_DRV' || A.NetName == '/AO/LOUT_DRV' || A.NetName == '/AO/LIN_SNS' || A.NetName == '/AO/LCV_SNS' || A.NetName == '/AO/LOUT_SNS' || A.NetName == '/AO/CLIP_N' || A.NetName == '/AO/CLIP_A') && (B.NetName == '/AO/SUM_SJ' || B.NetName == '/AO/ATTEN_SJ' || B.NetName == '/AO/INV_SJ' || B.NetName == '/AO/REF5' || B.NetName == '/AO/REFN5') && !(A.memberOfFootprint('U4') && B.memberOfFootprint('U4'))")
+  (constraint clearance (min 0.5mm)))

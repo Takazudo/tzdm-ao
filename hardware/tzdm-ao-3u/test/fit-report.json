@@ -1,0 +1,114 @@
+{
+ "baseline_failures": [],
+ "baseline": {
+  "placement": {
+   "netlist_refs": 97,
+   "placed": 97,
+   "front": 30,
+   "back": 67,
+   "front_refs": [
+    "D10",
+    "D11",
+    "D12",
+    "D13",
+    "D14",
+    "D15",
+    "D16",
+    "D17",
+    "D18",
+    "D19",
+    "D20",
+    "D5",
+    "D6",
+    "D7",
+    "D8",
+    "D9",
+    "J1",
+    "J2",
+    "J3",
+    "R19",
+    "R20",
+    "R21",
+    "R22",
+    "R23",
+    "R24",
+    "R25",
+    "R26",
+    "R27",
+    "RV1",
+    "RV2"
+   ],
+   "tht": [
+    "J1",
+    "J2",
+    "J3",
+    "J4",
+    "RV1",
+    "RV2"
+   ],
+   "tht_joints": 22
+  },
+  "axis_error_mm": {
+   "RV1": 0.0,
+   "RV2": 0.0,
+   "J1": 0.0,
+   "J2": 0.0,
+   "J3": 0.0,
+   "D9": 0.0,
+   "D14": 0.0,
+   "D19": 0.0,
+   "D20": 0.0,
+   "MH1": 0.0
+  },
+  "drc": {
+   "violations": {},
+   "unconnected": 0,
+   "parity": 0
+  },
+  "card_edge": [
+   0.4,
+   10.25,
+   19.6,
+   118.25
+  ],
+  "card_in_face_margin": 0.05,
+  "rail_margin_per_end": 1.0,
+  "panel_edge": [
+   0.0,
+   0.0,
+   20.0,
+   128.5
+  ],
+  "panel_slot_spare": 0.12,
+  "pot_courtyard_edge_margin": 2.405,
+  "lamp_guide_clearance": {
+   "D9": 0.75,
+   "D14": 0.75,
+   "D19": 0.15,
+   "D20": 0.15
+  }
+ },
+ "mutations_rejected": {
+  "missing part R7": true,
+  "wrong footprint R7 (1206)": true,
+  "shifted jack J2 +0.20 mm X": true,
+  "overlapping courtyard C8 on C7": true
+ },
+ "mutation_findings": {
+  "missing part R7": [
+   "completeness: R7 placed 0 times",
+   "drc schematic parity issues: 1"
+  ],
+  "wrong footprint R7 (1206)": [
+   "completeness: R7 footprint tzdm-ao:R_1206_3216Metric != tzdm-ao:R_0603_1608Metric",
+   "drc schematic parity issues: 1"
+  ],
+  "shifted jack J2 +0.20 mm X": [
+   "axis: J2 0.200 mm from panel PJ2"
+  ],
+  "overlapping courtyard C8 on C7": [
+   "courtyard overlap: ['C8/C7 B']",
+   "drc violations: {'solder_mask_bridge': 2, 'courtyards_overlap': 1, 'shorting_items': 2, 'silk_overlap': 2}"
+  ]
+ }
+}
