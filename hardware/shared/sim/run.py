@@ -778,7 +778,9 @@ def ref_noise_job(job):
     c = replace(c, extra=c.extra + fix_lines(vcc, vee, ac_vcc=True) + ['RFFX fault_n 0 1e9'])
     an = ('.options gmin=1e-11\n.control\nop\necho BEGIN o\nprint v(ref5) v(refn5)\necho END\n'
           'noise v(manual_g) vccb dec 50 20 20k\nsetplot noise2\necho BEGIN n\nprint onoise_total\necho END\n.endc')
-    hint = circuit.tran_nodeset(circuit.deck(m.ref, c, an, noise=True), 'tran 100u 0.4 0 1m', skip=('vcc', 'vee'))
+    # The hint comes from the convergence-patched models (the noise copies' REF5050 has no transient initial point
+    # at 50 C); both copies share every node outside the noise generators.
+    hint = circuit.tran_nodeset(circuit.deck(m.ref, c, an), 'tran 100u 0.4 0 1m', skip=('vcc', 'vee'))
     out, _ = circuit.run(circuit.deck(m.ref, c, an, noise=True, nodeset=hint))
     pr = circuit.parse_prints(out)
     if abs(pr['o']['v(ref5)'] - 5) > 0.05:
@@ -1572,10 +1574,17 @@ def supply_eval(pool, quick):
         r5, rn5, rr = refs_for(c, vcc, vee)
         vecs = [{'id': f'ovl{s:+d}', 'v_in': 5 * s, 'v_cv': 5 * s, 'a': 1.0, 'b': 0.5 + 0.5 * s} for s in (1, -1)]
         vecs += [{'id': f'nine{s:+d}', 'v_in': 5 * s, 'v_cv': 4 * s, 'a': 1.0, 'b': 0.5} for s in (1, -1)]
-        res = benches.signal_sequence(m, c, vecs, ['i(vccb)', 'i(veeb)', 'i(vledd20)', 'i(vledd9)', 'i(vledd14)', 'i(vledd19)']
-                                      + [f'i(vio{s.lower()})' for s in SIG_OPAS] + [f'i(vip{s.lower()})' for s in SIG_OPAS]
-                                      + [f'i(vin{s.lower()})' for s in SIG_OPAS] + ['i(vipu4a)', 'i(vipu4b)', 'i(vinu4a)', 'i(vinu4b)', 'i(vipu5)'],
-                                      rails=(vcc, vee), refs=(r5, rn5), variant='full')
+        probes = (['i(vccb)', 'i(veeb)', 'i(vledd20)', 'i(vledd9)', 'i(vledd14)', 'i(vledd19)']
+                  + [f'i(vio{s.lower()})' for s in SIG_OPAS] + [f'i(vip{s.lower()})' for s in SIG_OPAS]
+                  + [f'i(vin{s.lower()})' for s in SIG_OPAS] + ['i(vipu4a)', 'i(vipu4b)', 'i(vinu4a)', 'i(vinu4b)', 'i(vipu5)'])
+        try:
+            res = benches.signal_sequence(m, c, vecs, probes, rails=(vcc, vee), refs=(r5, rn5), variant='full')
+        except RuntimeError:
+            # The four-vector deck can abort when the bridges pass through their dead zone between vectors; each
+            # vector then runs alone from zero stimulus (logged).
+            circuit.note_retry(f'supply vp{vp} T{t}: vectors run singly')
+            res = [benches.signal_sequence(m, c, [v], probes, rails=(vcc, vee), refs=(r5, rn5), variant='full')[0]
+                   for v in vecs]
         for v, r in zip(vecs, res):
             icc = -r['i(vccb)'] - rr['icc']
             iee = -r['i(veeb)'] - rr['iee']
