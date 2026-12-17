@@ -10,6 +10,7 @@ import subprocess
 import sys
 
 import verify
+import spec  # noqa: E402  (path set by verify)
 
 ROOT = verify.REPO
 R01 = ROOT / 'project/reference/ao/r01'
@@ -23,8 +24,12 @@ def resistors(out):
             raise ValueError(errors)
     _, comps = verify.netlist(out / (verify.VARIANTS[0]+'.xml'))
     values = {}
-    for i in range(1, 29):
-        value = comps[f'R{i}'][2].split()[0]
+    # Index i is the i-th resistive element in spec order (discrete R or array unit).
+    spec.build()
+    if len(spec.SLOTS) != 40:
+        raise ValueError('resistive element count changed, review the reduction')
+    for i, (ref, _, _) in enumerate(spec.SLOTS[:28], 1):
+        value = comps[ref][2].split()[0]
         number, unit = re.fullmatch(r'([0-9.]+)([kM]?)', value).groups()
         values[i] = float(number) * {'': 1, 'k': 1e3, 'M': 1e6}[unit]
     return values

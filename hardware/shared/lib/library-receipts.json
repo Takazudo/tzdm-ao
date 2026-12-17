@@ -63,6 +63,16 @@
       "source_file_sha256": "d8cd2847723eef0397104b8647872c80147795358312230604a502750f87023d"
     },
     {
+      "symbol": "R_Pack02_Split",
+      "from": "stock:Device:R_Pack02_Split",
+      "source_file_sha256": "d8cd2847723eef0397104b8647872c80147795358312230604a502750f87023d"
+    },
+    {
+      "symbol": "R_Pack04_Split",
+      "from": "stock:Device:R_Pack04_Split",
+      "source_file_sha256": "d8cd2847723eef0397104b8647872c80147795358312230604a502750f87023d"
+    },
+    {
       "symbol": "D_Schottky",
       "from": "stock:Device:D_Schottky",
       "source_file_sha256": "d8cd2847723eef0397104b8647872c80147795358312230604a502750f87023d"
@@ -197,11 +207,35 @@
       ]
     },
     {
+      "footprint": "R_1206_3216Metric",
+      "from": "stock:Resistor_SMD.pretty/R_1206_3216Metric",
+      "source_sha256": "c7320668dc81bbb954cb4f15e4e7a766c120059343d43551468c8f7ccc8fde37",
+      "models": [
+        "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_1206_3216Metric.step"
+      ]
+    },
+    {
       "footprint": "R_1210_3225Metric",
       "from": "stock:Resistor_SMD.pretty/R_1210_3225Metric",
       "source_sha256": "8816a8edfa0e619a86c5a65a59048b0fa2c3472d0df5a62244290224abacf7ff",
       "models": [
         "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_1210_3225Metric.step"
+      ]
+    },
+    {
+      "footprint": "R_Array_Convex_2x0606",
+      "from": "stock:Resistor_SMD.pretty/R_Array_Convex_2x0606",
+      "source_sha256": "f00a8251f9da563ca86f90d87234b1273ff678906afa598ecedc44262fb51cea",
+      "models": [
+        "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_Array_Convex_2x0606.step"
+      ]
+    },
+    {
+      "footprint": "R_Array_Convex_4x0612",
+      "from": "stock:Resistor_SMD.pretty/R_Array_Convex_4x0612",
+      "source_sha256": "6b3a017bd9b9879adfd17cc2692eabbfc10f0c83bf59cafd7caa5a9905823881",
+      "models": [
+        "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_Array_Convex_4x0612.step"
       ]
     },
     {

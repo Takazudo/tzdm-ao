@@ -10,37 +10,48 @@ from core import Family, Instance, Part
 LIB = 'tzdm-ao'
 FP = {
     'R0603': f'{LIB}:R_0603_1608Metric', 'C0603': f'{LIB}:C_0603_1608Metric', 'C1206': f'{LIB}:C_1206_3216Metric',
-    'R1210': f'{LIB}:R_1210_3225Metric', 'SMA': f'{LIB}:D_SMA', 'PH3': f'{LIB}:JST_PH_B3B-PH-K_1x03_P2.00mm_Vertical',
+    'R1206': f'{LIB}:R_1206_3216Metric', 'R1210': f'{LIB}:R_1210_3225Metric', 'RA0606': f'{LIB}:R_Array_Convex_2x0606',
+    'RA0612': f'{LIB}:R_Array_Convex_4x0612', 'SMA': f'{LIB}:D_SMA', 'PH3': f'{LIB}:JST_PH_B3B-PH-K_1x03_P2.00mm_Vertical',
     'TP': f'{LIB}:TestPoint_Pad_D1.5mm',
 }
 
-# Orderable identities. Candidate status and evidence live in the owner bundles;
-# an empty MPN is an explicit open item, never a wildcard.
+# Orderable identities (value, footprint, MPN, manufacturer, LCSC). Evidence, rejected
+# candidates and verdicts live in the owner bundles; an empty LCSC is "not verified on
+# the LCSC listing", never a wildcard.
 PARTS = {
-    'R100K_1': ('100k 1%', 'R0603', 'RC0603FR-07100KL', 'YAGEO'),
-    'R10K_1': ('10k 1%', 'R0603', 'RC0603FR-0710KL', 'YAGEO'),
-    'R1K_1': ('1k 1%', 'R0603', 'RC0603FR-071KL', 'YAGEO'),
-    'R10M_1': ('10M 1%', 'R0603', 'RC0603FR-0710ML', 'YAGEO'),
-    'R1M_1': ('1M 1%', 'R0603', 'RC0603FR-071ML', 'YAGEO'),
-    'R100_1': ('100 1%', 'R0603', 'RC0603FR-07100RL', 'YAGEO'),
-    'R4K7_1': ('4.7k 1%', 'R0603', 'RC0603FR-074K7L', 'YAGEO'),
-    'R22K1_1': ('22.1k 1%', 'R0603', 'RC0603FR-0722K1L', 'YAGEO'),
-    'R1R2_1': ('1.2 1%', 'R0603', 'RC0603FR-071R2L', 'YAGEO'),
-    'R2R2_FUSE': ('2.2 fusible', 'R1210', '', ''),
-    'R499_1210': ('499 1% 1210', 'R1210', 'RC1210FR-07499RL', 'YAGEO'),
-    'R100K_P': ('100k 0.05%', 'R0603', '', ''),
-    'R10K_P': ('10k 0.05%', 'R0603', '', ''),
-    'C100N': ('100n 50V X7R', 'C0603', 'GRM188R71H104KA93D', 'Murata'),
-    'C1U': ('1u 50V X5R', 'C0603', 'CL10A105KB8NNNC', 'Samsung Electro-Mechanics'),
-    'C2U2': ('2.2u 50V X5R', 'C1206', '', ''),
-    'C10U': ('10u 50V X5R', 'C1206', 'CL31A106KBHNNNE', 'Samsung Electro-Mechanics'),
-    'C1N_C0G': ('1n 50V C0G', 'C0603', 'C0603C102J5GACTU', 'KEMET'),
-    'SS14': ('SS14', 'SMA', 'SS14-E3/61T', 'Vishay'),
+    'R100K_1': ('100k 1%', 'R0603', 'RC0603FR-07100KL', 'YAGEO', 'C14675'),
+    'R10K_1': ('10k 1%', 'R0603', 'RC0603FR-0710KL', 'YAGEO', 'C98220'),
+    'R1K_1': ('1k 1%', 'R0603', 'RC0603FR-071KL', 'YAGEO', 'C22548'),
+    'R10M_1': ('10M 1%', 'R0603', 'RC0603FR-0710ML', 'YAGEO', 'C114606'),
+    'R1M_1': ('1M 1%', 'R0603', 'RC0603FR-071ML', 'YAGEO', 'C105578'),
+    'R100_1': ('100 1%', 'R0603', 'RC0603FR-07100RL', 'YAGEO', 'C105588'),
+    'R4K7_1': ('4.7k 1%', 'R0603', 'RC0603FR-074K7L', 'YAGEO', 'C99782'),
+    'R22K1_1': ('22.1k 1%', 'R0603', 'RC0603FR-0722K1L', 'YAGEO', 'C137768'),
+    'R1R2_1': ('1.2 1%', 'R0603', 'RC0603FR-071R2L', 'YAGEO', ''),
+    'R2R2_FUSE': ('2.2 5% fusible', 'R1206', 'FRC32C2B2R2JTP', 'Kamaya Electric', ''),
+    'R499_1210': ('499 1% 1210', 'R1210', 'RC1210FR-07499RL', 'YAGEO', 'C728384'),
+    'C100N': ('100n 50V X7R', 'C0603', 'GRM188R71H104KA93D', 'Murata', 'C77055'),
+    'C1U': ('1u 50V X5R', 'C0603', 'CL10A105KB8NNNC', 'Samsung Electro-Mechanics', 'C15849'),
+    'C4U7': ('4.7u 50V X7R', 'C1206', 'CL31B475KBHNNNE', 'Samsung Electro-Mechanics', 'C51205'),
+    'C10U': ('10u 50V X5R', 'C1206', 'CL31A106KBHNNNE', 'Samsung Electro-Mechanics', 'C13585'),
+    'C1N_C0G': ('1n 50V C0G', 'C0603', 'C0603C102J5GACTU', 'KEMET', ''),
+    'SS14': ('SS14', 'SMA', 'SS14-E3/61T', 'Vishay', ''),
+}
+
+# Matched thin-film arrays: one package per critical ratio group (A2 0.05% opposing elements).
+NETWORKS = {
+    'RN10K_P': ('10k 0.05% x2', 'RA0606', 'ACASN1002U1002P1AT', 'Vishay Beyschlag', 'C1731904', 'R_Pack02_Split',
+                ((1, '1', '4'), (2, '2', '3'))),
+    'RN100K_P': ('100k 0.05% x4', 'RA0612', 'ACASA1003U1003P1AT', 'Vishay Beyschlag', '', 'R_Pack04_Split',
+                 ((1, '1', '8'), (2, '2', '7'), (3, '3', '6'), (4, '4', '5'))),
 }
 
 _ord: dict[str, int] = {}
 _parts: list[Part] = []
 _slot = [0]
+# Resistive elements in creation order (discrete R or one array unit); loaded.py maps its
+# fixed reduction onto this order instead of on reference numbers.
+SLOTS: list[tuple[str, str, str]] = []
 COLS, DX, DY, X0, Y0 = 16, 45.72, 33.02, 30.48, 30.48
 
 
@@ -55,25 +66,41 @@ def _next(prefix: str) -> int:
     return _ord[prefix]
 
 
-def _attrs(role, mpn='', mfr='', **extra):
-    return {'MPN': mpn, 'Manufacturer': mfr, 'Role': role, **extra}
+def _attrs(role, mpn='', mfr='', lcsc='', **extra):
+    return {'MPN': mpn, 'Manufacturer': mfr, 'LCSC': lcsc, 'Role': role, **extra}
 
 
 def passive(kind: str, a: str, b: str, role: str) -> str:
-    value, fp, mpn, mfr = PARTS[kind]
+    value, fp, mpn, mfr, lcsc = PARTS[kind]
     prefix = 'C' if kind.startswith('C') else 'R'
     n = _next(prefix)
     x, y = _place()
     _parts.append(Part(f'{prefix}{n}', f'{LIB}:{"C" if prefix == "C" else "R"}', prefix, n, 1, x, y,
-                       {'1': a, '2': b}, value, FP[fp], attributes=_attrs(role, mpn, mfr, Part=kind)))
+                       {'1': a, '2': b}, value, FP[fp], attributes=_attrs(role, mpn, mfr, lcsc, Part=kind)))
+    if prefix == 'R':
+        SLOTS.append((f'R{n}', a, b))
     return f'{prefix}{n}'
 
 
-def diode(sym: str, k: str, a: str, role: str, fp: str, mpn: str, mfr: str, value: str = '') -> str:
+def network(kind: str, elements: list[tuple[str, str]], role: str) -> str:
+    """One matched array; element i spans the i-th (a, b) pair on its datasheet pin pair."""
+    value, fp, mpn, mfr, lcsc, symbol, pins = NETWORKS[kind]
+    if len(elements) != len(pins):
+        raise ValueError(f'{kind}: every array element must be assigned')
+    n = _next('RN')
+    for (unit, pa, pb), (a, b) in zip(pins, elements):
+        x, y = _place()
+        _parts.append(Part(f'RN{n}.{unit}', f'{LIB}:{symbol}', 'RN', n, unit, x, y, {pa: a, pb: b}, value, FP[fp],
+                           attributes=_attrs(role, mpn, mfr, lcsc, Part=kind)))
+        SLOTS.append((f'RN{n}', a, b))
+    return f'RN{n}'
+
+
+def diode(sym: str, k: str, a: str, role: str, fp: str, mpn: str, mfr: str, value: str = '', lcsc: str = '') -> str:
     n = _next('D')
     x, y = _place()
     pins = {'1': k, '2': a}
-    _parts.append(Part(f'D{n}', f'{LIB}:{sym}', 'D', n, 1, x, y, pins, value or mpn, fp, attributes=_attrs(role, mpn, mfr)))
+    _parts.append(Part(f'D{n}', f'{LIB}:{sym}', 'D', n, 1, x, y, pins, value or mpn, fp, attributes=_attrs(role, mpn, mfr, lcsc)))
     return f'D{n}'
 
 
@@ -112,7 +139,7 @@ def quad(a, b, c, d):
 
 
 def build() -> Family:
-    _ord.clear(); _parts.clear(); _slot[0] = 0
+    _ord.clear(); _parts.clear(); _slot[0] = 0; SLOTS.clear()
     # Panel interface (A2 CORE.md port contract). Tip-normal contacts stay open: no normals.
     for net, role in (('IN_TIP', 'J1 IN'), ('OFFSET_TIP', 'J2 OFFSET CV'), ('OUT_TIP', 'J3 OUT')):
         single('J', 'WQP518MA', {'T': net, 'S': 'AGND', 'TN': None}, role, 'WQP518MA', f'{LIB}:Jack_3.5mm_QingPu_WQP518MA', 'WQP518MA', 'Qingpu')
@@ -122,9 +149,9 @@ def build() -> Family:
     single('RV', 'PTV09A-4020F-B103', {'1': 'REFN5', '2': 'MANUAL_W', '3': 'REF5', '4': None, '5': None}, 'RV2 OFFSET', 'B103', f'{LIB}:PTV09A-4020F', 'PTV09A-4020F-B103', 'Bourns')
 
     # Supply entry: series Schottky per rail, then fusible element and bulk.
-    v, fp, mpn, mfr = PARTS['SS14']
-    diode('D_Schottky', 'POS_D', 'POS_RAW', 'positive rail polarity', FP[fp], mpn, mfr, v)
-    diode('D_Schottky', 'NEG_RAW', 'NEG_D', 'negative rail polarity', FP[fp], mpn, mfr, v)
+    v, fp, mpn, mfr, lcsc = PARTS['SS14']
+    diode('D_Schottky', 'POS_D', 'POS_RAW', 'positive rail polarity', FP[fp], mpn, mfr, v, lcsc)
+    diode('D_Schottky', 'NEG_RAW', 'NEG_D', 'negative rail polarity', FP[fp], mpn, mfr, v, lcsc)
     passive('R2R2_FUSE', 'POS_D', 'VCC', 'positive rail fusible series')
     passive('R2R2_FUSE', 'NEG_D', 'VEE', 'negative rail fusible series')
     passive('C10U', 'VCC', 'AGND', 'VCC bulk')
@@ -160,13 +187,12 @@ def build() -> Family:
     # Standalone +5 V reference and buffered +/-5 V.
     ic('U', 'REF5050AIDGKR', {1: {'1': None, '2': 'VCC', '3': None, '4': 'AGND', '5': 'REF_NR', '6': 'REF_RAW', '7': None, '8': None}},
        'REF5 source', 'REF5050AIDGKR', 'Texas Instruments', f'{LIB}:MSOP-8_3x3mm_P0.65mm')
-    passive('C2U2', 'VCC', 'AGND', 'reference input')
+    passive('C4U7', 'VCC', 'AGND', 'reference input')
     passive('C1U', 'REF_NR', 'AGND', 'reference noise reduction')
     passive('R1R2_1', 'REF_RAW', 'REF_OUT', 'reference output damping')
     passive('C10U', 'REF_OUT', 'AGND', 'reference output')
 
-    passive('R10K_P', 'REF5', 'REF_INV', 'REFN5 inverter input')
-    passive('R10K_P', 'REF_INV', 'REFN5', 'REFN5 inverter feedback')
+    network('RN10K_P', [('REF5', 'REF_INV'), ('REF_INV', 'REFN5')], 'REFN5 inverter input and feedback')
 
     for prot, clamp, role in (('IN_PROT', 'IN_CLAMP', 'IN'), ('CV_PROT', 'CV_CLAMP', 'OFFSET CV')):
         passive('R100K_1', prot, 'AGND', f'{role} input termination')
@@ -177,14 +203,14 @@ def build() -> Family:
     passive('R10M_1', 'ATTEN_G', 'AGND', 'ATTEN wiper loss bias')
     passive('R1K_1', 'MANUAL_W', 'MANUAL_G', 'OFFSET wiper guard series')
     passive('R10M_1', 'MANUAL_G', 'AGND', 'OFFSET wiper loss bias')
-    passive('R100K_P', 'IN_BUFFER', 'ATTEN_SJ', 'attenuverter input')
-    passive('R100K_P', 'ATTEN_SJ', 'ATTEN_OUT', 'attenuverter feedback')
-    passive('R100K_P', 'ATTEN_OUT', 'SUM_SJ', 'summer ATTEN input')
-    passive('R100K_P', 'MANUAL_OFFSET', 'SUM_SJ', 'summer manual input')
-    passive('R100K_P', 'OFFSET_BUFFER', 'SUM_SJ', 'summer CV input')
-    passive('R100K_P', 'SUM_SJ', 'SUM_NEG', 'summer feedback')
-    passive('R100K_P', 'SUM_NEG', 'INV_SJ', 'sign restore input')
-    passive('R100K_P', 'INV_SJ', 'OUT_INTERNAL', 'sign restore feedback')
+    # Each ratio pair shares one array: attenuverter and sign restore, then the summer.
+    network('RN100K_P', [('IN_BUFFER', 'ATTEN_SJ'), ('ATTEN_SJ', 'ATTEN_OUT'), ('SUM_NEG', 'INV_SJ'), ('INV_SJ', 'OUT_INTERNAL')],
+            'attenuverter input/feedback and sign restore input/feedback')
+    network('RN100K_P', [('ATTEN_OUT', 'SUM_SJ'), ('MANUAL_OFFSET', 'SUM_SJ'), ('OFFSET_BUFFER', 'SUM_SJ'), ('SUM_SJ', 'SUM_NEG')],
+            'summer ATTEN, manual and CV inputs and feedback')
+    transfer = [('IN_BUFFER', 'ATTEN_SJ'), ('ATTEN_SJ', 'ATTEN_OUT'), ('ATTEN_OUT', 'SUM_SJ'), ('MANUAL_OFFSET', 'SUM_SJ'),
+                ('OFFSET_BUFFER', 'SUM_SJ'), ('SUM_SJ', 'SUM_NEG'), ('SUM_NEG', 'INV_SJ'), ('INV_SJ', 'OUT_INTERNAL')]
+    SLOTS[-8:] = sorted(SLOTS[-8:], key=lambda e: transfer.index(e[1:]))
 
     passive('R499_1210', 'OUT_AMP', 'OUT_MID', 'output isolation 1')
     passive('R499_1210', 'OUT_MID', 'OUT_DRV', 'output isolation 2')
