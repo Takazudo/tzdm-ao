@@ -1,0 +1,25 @@
+{
+  "note": "Transformation proof: stage 1 reads the Git blobs listed in source.json at the commit; stage 2 reads only the retained files below. Rerun: python3 verification/usage/usage.py --check",
+  "script": {
+    "path": "verification/usage/usage.py",
+    "sha256": "991b54d1f8b8d5e3132b701e0b1f1c8c6f35916c8b73cbfad3d53c79a473b670"
+  },
+  "commit": "87fd1db394203742eb94a089134e1973b212f10a",
+  "retained": {
+    "native/tzdm-ao-3u-bom-jlcpcb.csv": "41ba25add0fb61359fdcf9a0ecee2d5c7063bb69b93aee5ce11d9a375a2244d4",
+    "native/tzdm-ao-3u-cpl-jlcpcb.csv": "4fc02ab2050fecee3ddad6379471361b96b07036954944c7503bbf93dfb02aba",
+    "source.json": "bb8b147d70e1d9140913662f7956e0093bcaa467a72a1d5cfa349bd40ba53bcf"
+  },
+  "outputs": {
+    "bom.json": "9f65296bb1592e3d66aa3eb75c18742e48734eb556b76e86b27b91123b7186fc",
+    "usage-v1.json": "6b7859fd46a57403945e591997a69326e78895f8df2e259b4384c71abba9c9c3"
+  },
+  "counts": {
+    "placements": 91,
+    "dnp": 0,
+    "parts": 30,
+    "unresolved": 2,
+    "unresolved_sites": 13
+  },
+  "projection": "rows in refdes order; refdes from native BOM Designator, identity (manufacturer, mpn, package) from the inventory line placing that refdes when identity_state is VERIFIED, else null; dnp from inventory placement, inventory line and sheet dnp flag"
+}

@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 python3 verification/check.py
+python3 verification/usage/usage.py --check
 pnpm circuit:doctor
 pnpm circuit:check
 pnpm circuit:generate

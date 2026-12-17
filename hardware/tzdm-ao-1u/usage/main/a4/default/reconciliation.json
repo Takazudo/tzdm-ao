@@ -1,0 +1,49 @@
+{
+  "variant": "tzdm-ao-1u",
+  "commit": "87fd1db394203742eb94a089134e1973b212f10a",
+  "tool": "kicad-cli 10.0.9",
+  "projection_sha256": "9f65296bb1592e3d66aa3eb75c18742e48734eb556b76e86b27b91123b7186fc",
+  "native": {
+    "bom_sha256": "085860ae036201d3a6eaf1769fac700de5a3ba87245178138084a61ed45cd6c3",
+    "cpl_sha256": "33e7c73552e4bcfc60611abe52bd829177f92309407140b328f3890434de7549"
+  },
+  "fitted_counts": {
+    "native_bom": 91,
+    "native_cpl": 91,
+    "schematic_xml": 91,
+    "board_pcbnew": 91,
+    "inventory": 91,
+    "projection": 91
+  },
+  "dnp_counts": {
+    "schematic_xml": 0,
+    "board_pcbnew": 0,
+    "inventory": 0,
+    "projection": 0
+  },
+  "excluded_from_bom": {
+    "schematic_xml": [
+      "TP1",
+      "TP2",
+      "TP3",
+      "TP4",
+      "TP5",
+      "TP6"
+    ],
+    "board_pcbnew": [
+      "TP1",
+      "TP2",
+      "TP3",
+      "TP4",
+      "TP5",
+      "TP6"
+    ]
+  },
+  "unresolved_identity_sites": 13,
+  "side_counts": {
+    "top": 34,
+    "bottom": 57
+  },
+  "findings": [],
+  "verdict": "MATCH"
+}
