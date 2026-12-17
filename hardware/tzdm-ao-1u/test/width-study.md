@@ -1,6 +1,6 @@
-# tzdm-ao-1u width study · A4 placement phase
+# tzdm-ao-1u width study · A4
 
-**12HP selected.** 10HP is impossible for these exact footprints in any rotation or stagger. 14HP stays the fallback if routing 12HP fails. Reproduce from `hardware/tzdm-ao-1u/cad`: `python3 width_study.py --json ../test/width-study.json --md ../test/width-study-table.md` (also run by `build.sh`). Every value below is in mm.
+**14HP selected.** 12HP is the mechanically smallest width that passes, but it did not route over a continuous inner AGND plane (`routing-attempts.md`). 10HP is impossible for these exact footprints in any rotation or stagger. Reproduce from `hardware/tzdm-ao-1u/cad`: `python3 width_study.py --json ../test/width-study.json --md ../test/width-study-table.md` (also run by `build.sh`). Every value below is in mm.
 
 ## Intellijel publishes the panel, fixing grid and typical board height, but not the rail lip
 
@@ -57,7 +57,7 @@ Residual = measured − allowance. A layout passes when every residual is ≥ 0:
 | 12 | row | 60.60 | 59.80 | +0.50 | +2.12 | +0.70 (RV1/RV2) | +1.70 (J1/J2) | 4.20 | +7.55 | n/a | -1.80 | fail |
 | 12 | stack | 60.60 | 59.80 | +0.80 | +0.83 | +0.55 (D14/RV1) | +1.83 (J1/J2) | 6.50 | +4.94 | +3.35 | +0.15 | pass |
 | 14 | row | 70.80 | 70.00 | +1.65 | +2.12 | +2.50 (J1/J2) | +3.40 (J1/J2) | 6.00 | +7.62 | n/a | +0.00 | pass |
-| 14 | stack | 70.80 | 70.00 | +1.47 | +0.83 | +0.60 (D14/J2) | +1.83 (J1/J2) | 9.99 | +5.03 | +3.35 | +0.20 | pass |
+| 14 | stack | 70.80 | 70.00 | +1.45 | +0.83 | +0.60 (D14/J2) | +1.83 (J1/J2) | 10.00 | +5.03 | +3.35 | +0.20 | pass |
 
 Failure margins of the rejected configurations:
 
@@ -67,21 +67,19 @@ Failure margins of the rejected configurations:
 
 The 12HP straight row reproduces A2's figures: X 0.50, pair +0.70, sweep 1.70 after allowance. The 10HP stagger matches too: X 0.35, Y 0.33, pair −1.90.
 
-## The committed 12HP board passes, at an assumed 6.0 finger gap
+## 12HP passes mechanically, at an assumed 6.0 finger gap
 
-The binding margins are:
+The 12HP stack layout's binding margins are:
 
 - LED-to-pot courtyard pair: +0.15 residual (D14 vs RV1).
 - Board Y edge: +0.53.
 - Front plug barrels, IN/CV: +1.83 after allowance.
 - Knob free gap: 6.50.
 
-The courtyard pass is proven by KiCad DRC on the native board (`test/check_fit.py`). The finger gap is a trial value and NEEDS BENCH with real knobs.
+The finger gap is a trial value and NEEDS BENCH with real knobs.
 
-## Board density is a routing risk at 12HP
+## 12HP failed routing; the committed board is 14HP
 
-- Rear SMT courtyards total 753.5 mm² on a 1291.7 mm² board. On top of that come six THT keepouts and the J4 header.
-- 20 small passives also sit on the front, between the panel parts.
-- The board is courtyard-clean with schematic parity 0, but routing is not proven.
-- A2's area screen needs about 858 mm² before routing.
-- If the four-layer route cannot close, or cannot keep the Kelvin and summing loops quiet, 14HP is the fallback with +210 mm² of board. 14HP passes the same checks: worst residual +0.20 stacked, +0.00 for the A2 row.
+- At 12HP the rear SMT courtyards total 753.5 mm² on a 1291.7 mm² board. On top of that come six THT keepouts and the J4 header, plus 20 small front passives between the panel parts.
+- Five freerouting runs over the In1 AGND plane stalled at 17–50 open connections. The final locality placer cannot fit all parts at 12HP. `width_study.py` records this in `routing_failed`, so `selected_hp` is 14.
+- 14HP passes the same mechanical checks: worst residual +0.20 stacked, +0.00 for the A2 row. The binding margin is the D14/J2 courtyard pair at +0.60, and the knob free gap is 10.00. The committed 14HP board routes with 0 DRC violations, 0 unconnected and 0 parity issues.

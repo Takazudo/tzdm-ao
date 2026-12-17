@@ -1,11 +1,33 @@
 # tzdm-ao-1u · cad
 
-A4 owns the design inputs. Version the panel and board together. This is the placement phase: the board is placed and has net assignments, but **no routing or zones yet** (HOLD).
+A4 owns the design inputs. Version the panel and board together. The board is **routed at 14HP**: four layers, 0.8 mm, In1 a continuous AGND plane. KiCad DRC with schematic parity gives 0 violations, 0 unconnected, 0 parity. Nothing is ordered or bench-proven (HOLD).
 
-- `layout.py` is the single geometry source: 12HP Intellijel 1U face, stations, lights, J4, allowances and the depth constants.
-- `gen_board.py` (KiCad python) writes `tzdm-ao-1u.kicad_pcb`, `placement.json` and `tzdm-ao-1u.kicad_dru` (JLC-derived rules plus power/signal/sense class rules), from the native netlist of `tzdm-ao-1u.kicad_sch`, which instantiates `../../shared/ao.kicad_sch`. `tzdm-ao-1u.kicad_pro` stays as `hardware/shared/gen/generate.py` writes it.
-- `gen_panel.py` (KiCad python) writes `tzdm-ao-1u-panel.kicad_pcb` and `tzdm-ao-1u-panel.kicad_pro`: a 1.6 FR-4 panel with silk artwork and NPTH holes.
-- `width_study.py` runs the 10/12/14HP decision. `stack_drawing.py` computes the depth stack and draws it.
-- `build.sh` regenerates every committed output, including `drawings/*.svg`. All generators are deterministic: two runs give identical bytes.
+- `layout.py` is the single geometry source: Intellijel 1U face (`AO1U_HP`, default 14), stations, lights, J4, allowances and depth constants. 12HP geometry is kept for the width study.
+- `gen_board.py` (KiCad python) writes `tzdm-ao-1u.kicad_pcb`, `placement.json` and `tzdm-ao-1u.kicad_dru` from the native netlist of `tzdm-ao-1u.kicad_sch`, which instantiates `../../shared/ao.kicad_sch`. The placer runs in this order:
+  1. ICs at anchors.
+  2. The power-entry chain beside J4.
+  3. Summing networks, compensation capacitors and Kelvin parts at their IC pins.
+  4. Decouplers at their IC supply pins, then test pads, then everything else.
+  5. A wirelength refinement, during which the parts from steps 1–3 stay locked.
+  `tzdm-ao-1u.kicad_pro` stays byte for byte as `hardware/shared/gen/generate.py` writes it.
+- `route_board.py` (KiCad python) runs these steps:
+  1. Fan the AGND SMD pads out to In1.
+  2. Pre-route the Kelvin output: separate drive (U5.9, 0.30) and sense (U5.4, 0.20) legs on In2, meeting only at the J3 tip pad.
+  3. Export Specctra with In1 as a plane, then import the committed session `route/tzdm-ao-1u.ses`.
+  4. Remove dangling ends and close any leftovers with `maze.py`.
+  5. Pour AGND on F/In2/B, place the silk (`silk.py`) and fill the zones.
+  `--reroute` re-runs freerouting through `route/FrDriver.java` (single thread). See `../test/routing-attempts.md`.
+- `gen_panel.py` (KiCad python) writes `tzdm-ao-1u-panel.kicad_pcb`/`.kicad_pro`: a 1.6 FR-4 panel with silk artwork and NPTH holes.
+- `width_study.py` runs the 10/12/14HP decision. `stack_drawing.py` computes and draws the depth stack.
+- `assembly3d.py` (python3 + trimesh) builds an envelope assembly, `fab/3d/tzdm-ao-1u-assembly.glb`, and checks front gaps, bores, light columns and depth.
+- `fab.py` writes `fab/`:
+  - `gerber/` and `panel-gerber/`: Gerbers plus PTH/NPTH drill and maps.
+  - `tzdm-ao-1u-bom.csv` and `tzdm-ao-1u-cpl.csv`: JLC format, LCSC codes taken only from the schematic.
+  - `assembly/`: assembly drawings (SVG/PDF) and per-layer copper PDFs.
+  - `renders/`: PNG renders.
+  - `3d/`: board, panel and assembly GLBs.
+  - `manifest.json`: the hashes.
+  STEP files are written only with `--step DIR` and are not committed.
+- `build.sh` regenerates every committed output. Two runs give identical bytes.
 
-Reports and checks are in `../test/`: `width-study.md`, `mechanical.md` and `check_fit.py`.
+Reports and checks are in `../test/`: `check_board.py`, `check_fit.py`, `board-review.md`, `manufacturability.md`, `routing-attempts.md`, `mechanical.md` and `width-study.md`.

@@ -1,13 +1,18 @@
 # tzdm-ao-1u · test
 
-A4 owns the design inputs. Store revision-specific ERC, DRC, fit and electrical reports here. There are no measured results yet.
+A4 owns the design inputs. These are design checks on the generated CAD; there are no measured bench results yet.
 
-- `check_fit.py` (run with `/usr/bin/python3` from the repo root) checks:
-  - netlist placement completeness, footprints, values, UUID paths and pad nets
-  - rail and face envelopes, and courtyard edge allowance
-  - rear SMT clearance from front THT pads
-  - panel outline and hole-to-axis coincidence
-  - KiCad DRC with schematic parity on the board, and DRC on the panel
+- `check_board.py` is the routed-board gate (run with `/usr/bin/python3` from the repo root). It covers everything `check_fit.py` checks and adds:
+  - zero unrouted connections
+  - no tracks on In1, one continuous filled In1 AGND plane (≥ 80 % of the board), every zone filled
+  - Kelvin topology: the OUT_TIP drive (U5.9) and sense (U5.4) legs meet only at the J3 tip pad
+  - `cad/fab` BOM/CPL against the netlist, the component inventory's LCSC codes and the board's positions, rotations and sides
+  - `placement.json` against the board, and the `cad/assembly3d.py` envelope checks
 
-  It then rejects four mutated copies: missing part, wrong footprint, shifted jack and overlapping courtyard. Unrouted connections are counted and reported, never hidden. The last result is in `check-fit.json`.
-- `width-study.md` / `.json` / `-table.md` hold the width decision. `mechanical.md` holds the tolerance and depth stack. `stack.json` holds the computed stack.
+  It then rejects five mutated copies: missing part, wrong CPL rotation, removed track, shifted jack and moved panel hole. The last result is in `check-board.json`.
+- `check_fit.py` is the placement gate. It checks netlist completeness, footprints, values, UUID paths and pad nets; the rail and face envelope; rear SMT clearance from front THT pads; panel holes against part axes; and KiCad DRC with parity. It rejects four mutated copies. The last result is in `check-fit.json`.
+- `board-review.md`: return paths, grounding, decoupling and sense loops, with measured numbers.
+- `manufacturability.md`: JLCPCB fabrication and assembly review.
+- `routing-attempts.md`: why 14HP.
+- `width-study.md` / `.json` / `-table.md`: the mechanical width study.
+- `mechanical.md`: the depth and tolerance stack. Its computed values are in `stack.json`, and the 3D envelope results are in `assembly3d.json`.
