@@ -20,6 +20,7 @@ import pcbnew
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import layout as L  # noqa: E402
+import silk  # noqa: E402
 from kicad_helpers import stamp  # noqa: E402
 
 PROJECT = L.CAD / 'tzdm-ao-1u.kicad_pro'
@@ -36,6 +37,7 @@ THT_RELIEF = 0.60       # rear keepout radius beyond a front THT pad (lead tail,
 GRID = 0.25
 DEBUG = None
 REFINE_SWEEPS = 4
+PINOUT_SLACK = 0.15     # J4 pinout silk window margin per side beyond the text box (silk grid is 0.25)
 WINDOW = 3.0            # refinement search radius around the current position (mm)
 FRONT_COST = 1.0        # mm of wirelength a part must save to sit on the front (panel side) instead of the rear
 # IC packing targets per width: input/reference op-amp behind the jacks, the switch between the jacks and
@@ -232,6 +234,11 @@ def plan(board, comps, nets):
     base = {'B': list(rear_rects), 'F': list(front_rects)}
     for ref in ic_order:
         put(ref, anchors[ref], (0, 90, 180, 270))
+    # a rear silk window for the J4 pinout, as close to J4 as the ICs leave room: no courtyard may cover it
+    win = pinout_window(board, rear_rects + [r for s2, r in rect_of.values() if s2 == 'B'], tht_keep,
+                        lo_x, hi_x, lo_y, hi_y)
+    rear_rects.append(win)
+    base['B'].append(win)
     # power entry chain beside J4: polarity diodes, fusible resistors, bulk capacitors, each on its upstream pad
     for ref, (src, net) in POWER_ENTRY:
         pin = sorted(k for k, n in nets.items() if k[0] == src and n == net)[0]
@@ -267,6 +274,34 @@ def plan(board, comps, nets):
         Path(DEBUG).write_text(json.dumps(dict(placed=placed, rear=rear_rects, front=front_rects, keep=tht_keep)))
     front_rects = base['F'] + [r for s2, r in rect_of.values() if s2 == 'F']
     return placed, front_rects
+
+
+def pinout_window(board, rects, keep, lo_x, hi_x, lo_y, hi_y):
+    """Nearest rear rectangle to J4 (rect_gap, then centre distance) that holds the J4 pinout silk text."""
+    w, h = silk.text_size(board, silk.J4_PINOUT)
+    j4 = rects[0]
+    jc = ((j4[0] + j4[2]) / 2, (j4[1] + j4[3]) / 2)
+    best = None
+    for rot in (0, 90):
+        ww, hh = (w, h) if rot == 0 else (h, w)
+        ww, hh = ww + 2 * PINOUT_SLACK, hh + 2 * PINOUT_SLACK
+        nx, ny = int((hi_x - lo_x - ww) / GRID) + 1, int((hi_y - lo_y - hh) / GRID) + 1
+        for i in range(nx):
+            for j in range(ny):
+                r = (lo_x + i * GRID, lo_y + j * GRID, lo_x + i * GRID + ww, lo_y + j * GRID + hh)
+                key = (round(max(L.rect_gap(r, j4), 0), 3),
+                       round(hypot((r[0] + r[2]) / 2 - jc[0], (r[1] + r[3]) / 2 - jc[1]), 3), rot, r)
+                if best is not None and key >= best:
+                    continue
+                if any(L.rect_gap(r, o) < SMT_GAP for o in rects):
+                    continue
+                if any(hypot(max(r[0] - cx, 0, cx - r[2]), max(r[1] - cy, 0, cy - r[3])) < rad for cx, cy, rad in keep):
+                    continue
+                best = key
+    if best is None or best[0] > silk.J4_PINOUT_REACH:
+        raise SystemExit(f'no J4 pinout window within {silk.J4_PINOUT_REACH} mm of J4')
+    print(f'J4 pinout window {[round(v, 3) for v in best[3]]}, {best[0]} mm from J4')
+    return best[3]
 
 
 def legal(rect, side, rect_of, base, me, tht_keep, front_keep, lo_x, hi_x, lo_y, hi_y):
@@ -522,7 +557,13 @@ def write_rules():
          '(rule "jlc pth to copper" (condition "A.Pad_Type == \'Through-hole\' || B.Pad_Type == \'Through-hole\'") (constraint hole_clearance (min 0.28mm)))',
          '(rule "jlc copper to edge" (constraint edge_clearance (min 0.30mm)))',
          '(rule "jlc silk clearance" (layer "?.Silkscreen") (constraint silk_clearance (min 0.15mm)))',
-         '(rule "jlc silk text" (layer "?.Silkscreen") (constraint text_height (min 1.0mm)) (constraint text_thickness (min 0.15mm)))']
+         '(rule "jlc silk text" (layer "?.Silkscreen") (constraint text_height (min 1.0mm)) (constraint text_thickness (min 0.15mm)))',
+         # F/In2/B AGND pours are secondary copper: every AGND pad already reaches the In1 plane (THT barrel, or
+         # the dedicated fanout via of each SMD pad), so THT pads skip them and SMD pads need only one spoke
+         '(rule "agnd secondary pours: tht pads" (condition "A.Pad_Type == \'Through-hole\' && B.Type == \'Zone\' '
+         '&& B.Layer != \'In1.Cu\'") (constraint zone_connection none))',
+         '(rule "agnd secondary pours: smd pads" (condition "A.Pad_Type == \'SMD\' && B.Type == \'Zone\' '
+         '&& B.Layer != \'In1.Cu\'") (constraint min_resolved_spokes 1))']
     for name, c in CLASSES.items():
         r.append(f'(rule "class {name.lower()}" (condition "{cond(c["nets"])}") '
                  f'(constraint clearance (min {c["clearance"]:.2f}mm)) '

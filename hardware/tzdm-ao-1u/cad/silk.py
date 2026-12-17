@@ -1,9 +1,11 @@
 """Silkscreen finishing for the tzdm-ao-1u board (KiCad python, called by route_board.py).
 
 Reference designators are shown on the silk of the side their part sits on wherever a 1.0 mm / 0.15 mm
-text (the JLCPCB minimum) fits clear of every pad, every other silk item and the board edge; parts whose
-designator does not fit keep it hidden and are covered by the assembly drawings in fab/. The footprints
-already carry the pin-1, cathode and polarity marks. Board branding, revision and the J4 pinout are added.
+text (the JLCPCB minimum) fits clear of every pad, every other silk item, every courtyard on that side
+(no text under a part body) and the board edge; parts whose designator does not fit keep it hidden and
+are covered by the assembly drawings in fab/. The footprints already carry the pin-1, cathode and
+polarity marks. Board branding, revision and the J4 pinout are added; the pinout goes on the rear (the
+side J4 and its cable sit on, visible with the module installed) within J4_PINOUT_REACH of J4's courtyard.
 """
 import pcbnew
 
@@ -14,6 +16,8 @@ PAD_GAP = 0.20      # silk to pad (JLC 0.15 + 0.05)
 SILK_GAP = 0.10
 EDGE_GAP = 0.30
 REVISION = 'A4'
+J4_PINOUT_REACH = 3.0   # mm from the J4 courtyard; check_board.py asserts the same bound
+J4_PINOUT = '1 NEG\n2 GND\n3 POS'   # stacked: a one-line legend (16 mm) has no room beside J4 between the pot tab keepouts
 
 
 def mm(v):
@@ -51,6 +55,13 @@ class Silk:
                 for side, ly in (('F', pcbnew.F_SilkS), ('B', pcbnew.B_SilkS)):
                     if g.GetLayer() == ly:
                         self.silk[side].append(_box(g))
+        self.limit = None
+        self.court = {'F': [], 'B': []}
+        for fp in board.GetFootprints():
+            for side, ly in (('F', pcbnew.F_CrtYd), ('B', pcbnew.B_CrtYd)):
+                cy = fp.GetCourtyard(ly)
+                if cy.OutlineCount():
+                    self.court[side].append(cy)
 
     def fits(self, box, side):
         e = self.edge
@@ -60,6 +71,8 @@ class Silk:
                                               pcbnew.VECTOR2L(box[2] - box[0], box[3] - box[1])))
         if any(s.Collide(rect, mm(PAD_GAP)) for s in self.pads[side]):
             return False
+        if any(cy.Collide(rect, 0) for cy in self.court[side]):
+            return False   # never under a part body
         return not any(_hit(box, o, SILK_GAP) for o in self.silk[side])
 
     def place(self, text, side, cands):
@@ -68,7 +81,7 @@ class Silk:
             text.SetTextAngleDegrees(ang)
             text.SetPosition(pcbnew.VECTOR2I(int(x), int(y)))
             box = _box(text)
-            if self.fits(box, side):
+            if self.fits(box, side) and (self.limit is None or self.limit(box)):
                 self.silk[side].append(box)
                 return True
         return False
@@ -120,6 +133,16 @@ class Silk:
         return False
 
 
+def text_size(board, text, size=TEXT_H):
+    """(width, height) in mm of the silk bounding box `label` would use for `text` at 0 degrees."""
+    t = pcbnew.PCB_TEXT(board)
+    t.SetText(text)
+    t.SetTextSize(pcbnew.VECTOR2I(mm(size), mm(size)))
+    t.SetTextThickness(mm(max(TEXT_W, size * 0.15)))
+    b = t.GetBoundingBox()
+    return pcbnew.ToMM(b.GetWidth()), pcbnew.ToMM(b.GetHeight())
+
+
 def grid(x0, x1, y0, y1, step=0.25):
     pts = []
     y = y0
@@ -136,13 +159,22 @@ def finish(board):
     s = Silk(board)
     labels = {}
     (bx0, bx1), (by0, by1) = L.BOARD_X, L.BOARD_Y
-    j4 = board.FindFootprintByReference('J4').GetPosition()
-    jx, jy = pcbnew.ToMM(j4.x) - L.ORIGIN[0], pcbnew.ToMM(j4.y) - L.ORIGIN[1]
-    # J4 pinout next to the header (rear), then branding and revision wherever they fit (rear first)
+    j4 = board.FindFootprintByReference('J4')
+    jside = 'B' if j4.IsFlipped() else 'F'
+    jc = j4.GetCourtyard(pcbnew.B_CrtYd if j4.IsFlipped() else pcbnew.F_CrtYd)
+    # J4 pinout on J4's own side, nearest first, never further than J4_PINOUT_REACH from its courtyard
+    jb = jc.BBox()
+    jx0, jy0 = pcbnew.ToMM(jb.GetLeft()) - L.ORIGIN[0], pcbnew.ToMM(jb.GetTop()) - L.ORIGIN[1]
+    jx1, jy1 = pcbnew.ToMM(jb.GetRight()) - L.ORIGIN[0], pcbnew.ToMM(jb.GetBottom()) - L.ORIGIN[1]
+    jx, jy = (jx0 + jx1) / 2, (jy0 + jy1) / 2
     pts = grid(bx0 + 1, bx1 - 1, by0 + 0.8, by1 - 0.8)
-    near = sorted(pts + [(x, y, 90) for x, y, _ in pts],
-                  key=lambda p: ((p[0] - jx - 2) ** 2 + (p[1] - jy) ** 2, p[2], p[0], p[1]))
-    labels['J4 pinout'] = s.label('1 NEG 2 GND 3 POS', 'B', near) or s.label('1 NEG 2 GND 3 POS', 'F', near)
+    near = sorted(pts + [(x, y, 90) for x, y, _ in pts], key=lambda p: ((p[0] - jx) ** 2 + (p[1] - jy) ** 2, p[2], p[0], p[1]))
+    reach = mm(J4_PINOUT_REACH)
+    s.limit = lambda box: jc.Collide(pcbnew.SHAPE_RECT(pcbnew.BOX2I(pcbnew.VECTOR2I(box[0], box[1]),
+                                                                     pcbnew.VECTOR2L(box[2] - box[0], box[3] - box[1]))), reach)
+    labels['J4 pinout'] = s.label(J4_PINOUT, jside, near) and jside
+    s.limit = None
+    assert labels['J4 pinout'], 'J4 pinout does not fit next to J4'
     for name, text, size in (('brand', 'tzdm ao-1u', 1.5), ('revision', f'rev {REVISION}', 1.0)):
         cands = sorted(grid(bx0 + 3, bx1 - 3, by0 + 1.2, by1 - 1.2),
                        key=lambda p: (abs(p[1] - (by0 + by1) / 2), abs(p[0] - (bx0 + bx1) / 2)))
