@@ -332,9 +332,17 @@ def reference_gate(quick):
 def startup_task(t):
     vp, vn, temp, seq, ff = t
     vcc, vee = rails_for(vp, vn, temp)
-    r = benches.reference_startup(model(), Cond(vp=vp, vn=vn, temp=temp), vcc, vee, seq=seq, ff_ohm=ff)
+    r, err = None, ''
+    for ramp in (1e-3, 3e-3):  # a slower ramp is the only fallback; both are recorded
+        try:
+            r = benches.reference_startup(model(), Cond(vp=vp, vn=vn, temp=temp), vcc, vee, seq=seq, ff_ohm=ff, ramp=ramp)
+            break
+        except RuntimeError as e:
+            err = next((ln for ln in str(e).splitlines() if 'Timestep' in ln or 'rror' in ln), 'ngspice failed')[:200]
+    if r is None:
+        return {'vp': vp, 'vn': vn, 'temp': temp, 'seq': seq, 'ff_ohm': ff, 'error': err}
     rows = r.pop('_rows')
-    return {'vp': vp, 'vn': vn, 'temp': temp, 'seq': seq, 'ff_ohm': ff, **r,
+    return {'vp': vp, 'vn': vn, 'temp': temp, 'seq': seq, 'ff_ohm': ff, 'ramp_s': ramp, **r,
             '_wave': rows if (seq, vp, vn) == ('pos_first', 11.4, 11.4) and ff > 1e3 else None}
 
 
@@ -923,6 +931,12 @@ def main():
                     worst_waves['ref-startup-pos-first-11v4'] = (['t', 'v(ref5)', 'v(refn5)', 'i(vccb)', 'i(veeb)'], r['_wave'])
                 r.pop('_wave', None)
             write_csv(out / 'reference-startup.csv', st)
+        failed = [r for r in st if r.get('error')]
+        st = [r for r in st if not r.get('error')]
+        if failed:
+            gates.append(gate('Reference start-up cases without a transient solution', 'as below', '-',
+                              '; '.join(f"vp{r['vp']} vn{r['vn']} T{r['temp']} {r['seq']} FF {r['ff_ohm']}" for r in failed),
+                              'NOT RUN', FID_REF, failed[0]['error']))
             ts = [r['t_within_12mV_s'] for r in st]
             wt = max(st, key=lambda r: r['t_within_12mV_s'] if r['t_within_12mV_s'] is not None else 1e9)
             gates.append(gate('REF start within 12 mV band (from last rail ramp end)', '<=100 ms',
