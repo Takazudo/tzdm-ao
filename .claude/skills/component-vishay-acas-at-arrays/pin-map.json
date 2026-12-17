@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "pin_maps": [
+    {
+      "pin_map_id": "pinmap-acasn1002u1002p1at",
+      "record_id": "rec-acasn1002u1002p1at",
+      "symbol": "tzdm-ao:R_Pack02_Split",
+      "footprint": "tzdm-ao:R_Array_Convex_2x0606",
+      "pins": [
+        {
+          "symbol_pin": "1",
+          "name": "R1a",
+          "footprint_pad": "1",
+          "function": "element R1 (symbol unit 1); nets RN1: REF5"
+        },
+        {
+          "symbol_pin": "2",
+          "name": "R2a",
+          "footprint_pad": "2",
+          "function": "element R2 (symbol unit 2); nets RN1: REF_INV"
+        },
+        {
+          "symbol_pin": "3",
+          "name": "R2b",
+          "footprint_pad": "3",
+          "function": "element R2 (symbol unit 2); nets RN1: REFN5"
+        },
+        {
+          "symbol_pin": "4",
+          "name": "R1b",
+          "footprint_pad": "4",
+          "function": "element R1 (symbol unit 1); nets RN1: REF_INV"
+        }
+      ],
+      "reviewed_by": "self-review 2026-12-17: Vishay 28770 Circuits figure pin pairs match the KiCad R_Pack Split units and R_Array_Convex pads; nets from the regenerated netlist of both variants; independent second review pending"
+    },
+    {
+      "pin_map_id": "pinmap-acasa1003u1003p1at",
+      "record_id": "rec-acasa1003u1003p1at",
+      "symbol": "tzdm-ao:R_Pack04_Split",
+      "footprint": "tzdm-ao:R_Array_Convex_4x0612",
+      "pins": [
+        {
+          "symbol_pin": "1",
+          "name": "R1a",
+          "footprint_pad": "1",
+          "function": "element R1 (symbol unit 1); nets RN2: IN_BUFFER; RN3: ATTEN_OUT"
+        },
+        {
+          "symbol_pin": "2",
+          "name": "R2a",
+          "footprint_pad": "2",
+          "function": "element R2 (symbol unit 2); nets RN2: ATTEN_SJ; RN3: MANUAL_OFFSET"
+        },
+        {
+          "symbol_pin": "3",
+          "name": "R3a",
+          "footprint_pad": "3",
+          "function": "element R3 (symbol unit 3); nets RN2: SUM_NEG; RN3: OFFSET_BUFFER"
+        },
+        {
+          "symbol_pin": "4",
+          "name": "R4a",
+          "footprint_pad": "4",
+          "function": "element R4 (symbol unit 4); nets RN2: INV_SJ; RN3: SUM_SJ"
+        },
+        {
+          "symbol_pin": "5",
+          "name": "R4b",
+          "footprint_pad": "5",
+          "function": "element R4 (symbol unit 4); nets RN2: OUT_INTERNAL; RN3: SUM_NEG"
+        },
+        {
+          "symbol_pin": "6",
+          "name": "R3b",
+          "footprint_pad": "6",
+          "function": "element R3 (symbol unit 3); nets RN2: INV_SJ; RN3: SUM_SJ"
+        },
+        {
+          "symbol_pin": "7",
+          "name": "R2b",
+          "footprint_pad": "7",
+          "function": "element R2 (symbol unit 2); nets RN2: ATTEN_OUT; RN3: SUM_SJ"
+        },
+        {
+          "symbol_pin": "8",
+          "name": "R1b",
+          "footprint_pad": "8",
+          "function": "element R1 (symbol unit 1); nets RN2: ATTEN_SJ; RN3: SUM_SJ"
+        }
+      ],
+      "reviewed_by": "self-review 2026-12-17: Vishay 28770 Circuits figure pin pairs match the KiCad R_Pack Split units and R_Array_Convex pads; nets from the regenerated netlist of both variants; independent second review pending"
+    }
+  ]
+}

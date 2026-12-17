@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "routes": [
+    {
+      "route_id": "route-grm188r71h104ka93d",
+      "record_id": "rec-grm188r71h104ka93d",
+      "aliases": {
+        "mpn": [
+          "GRM188R71H104KA93D"
+        ],
+        "lcsc": [
+          "C77055"
+        ],
+        "manufacturer": [
+          "Murata"
+        ],
+        "function": [
+          "100 nF X7R IC supply decoupling capacitor"
+        ]
+      },
+      "positive": [
+        "GRM188R71H104KA93D",
+        "Murata GRM188R71H104KA93D",
+        "100 nF X7R IC supply decoupling capacitor GRM188R71H104KA93D",
+        "C77055"
+      ],
+      "negative": [
+        "unrelated part ZZ-753364 outside this project"
+      ]
+    }
+  ]
+}

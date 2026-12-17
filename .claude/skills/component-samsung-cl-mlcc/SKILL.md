@@ -1,0 +1,26 @@
+---
+name: component-samsung-cl-mlcc
+description: Resolve the exact Samsung Electro-Mechanics MLCCs fitted on tzdm-ao (CL31A106KBHNNNE C13585, CL10A105KB8NNNC C15849, CL31B475KBHNNNE C51205) with their DC-bias effective-capacitance evidence. Use whenever one of these MPNs, a capacitor rating, bias derating or substitution is relevant.
+---
+
+# Samsung CL-series MLCCs
+
+Run the central validator, read every local JSON record, and cite fact and source IDs with
+conditions and locators. Route only by exact manufacturer plus complete MPN or LCSC code; never
+substitute a nearby value, a same-package part or a same-name listing from another vendor.
+Preserve `SOURCE UNAVAILABLE`, `UNSOURCED` and `NEEDS BENCH`; typical curves never become limits.
+Keep this owner aligned with its `manifest.json`, `sources.json`, `facts.json`, `coverage.json`,
+`routing.json`, `interactions.json` and `pin-map.json`, its inventory lines and direct-routing cases.
+
+Placements and pin-map nets come from the regenerated `hardware/shared/ao.kicad_sch` (both
+variants share it). Stock and library type are dated distributor observations, not verdicts.
+
+## Human component reference
+
+- [CL31A106KBHNNNE](/docs/components/records/cl31a106kbhnnne/)
+- [CL10A105KB8NNNC](/docs/components/records/cl10a105kb8nnnc/)
+- [CL31B475KBHNNNE](/docs/components/records/cl31b475kbhnnne/)
+
+See the [component catalog](/docs/components/catalog/) and
+[cross-component rules](/docs/components/integration/). These pages are generated from this
+bundle's JSON files and add nothing to them.

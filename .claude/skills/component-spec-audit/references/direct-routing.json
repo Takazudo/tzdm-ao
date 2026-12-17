@@ -1,5 +1,78 @@
 {
   "schema_version": 1,
   "contract": "For each line, the validator constructs literal positive queries for exact MPN, exact LCSC, manufacturer plus MPN, and function plus MPN; every query must resolve directly and uniquely. The negative query must resolve no line.",
-  "cases": []
+  "cases": [
+    {
+      "line_id": "line-rc0603fr-07100kl",
+      "negative": "unrelated supplier 999999 part 00"
+    },
+    {
+      "line_id": "line-rc0603fr-0710kl",
+      "negative": "unrelated supplier 999999 part 01"
+    },
+    {
+      "line_id": "line-rc0603fr-071kl",
+      "negative": "unrelated supplier 999999 part 02"
+    },
+    {
+      "line_id": "line-rc0603fr-0710ml",
+      "negative": "unrelated supplier 999999 part 03"
+    },
+    {
+      "line_id": "line-rc0603fr-071ml",
+      "negative": "unrelated supplier 999999 part 04"
+    },
+    {
+      "line_id": "line-rc0603fr-07100rl",
+      "negative": "unrelated supplier 999999 part 05"
+    },
+    {
+      "line_id": "line-rc0603fr-074k7l",
+      "negative": "unrelated supplier 999999 part 06"
+    },
+    {
+      "line_id": "line-rc0603fr-0722k1l",
+      "negative": "unrelated supplier 999999 part 07"
+    },
+    {
+      "line_id": "line-rc0603fr-071r2l",
+      "negative": "unrelated supplier 999999 part 08"
+    },
+    {
+      "line_id": "line-rc1210fr-07499rl",
+      "negative": "unrelated supplier 999999 part 09"
+    },
+    {
+      "line_id": "line-c0603c102j5gactu",
+      "negative": "unrelated supplier 999999 part 10"
+    },
+    {
+      "line_id": "line-grm188r71h104ka93d",
+      "negative": "unrelated supplier 999999 part 11"
+    },
+    {
+      "line_id": "line-cl31a106kbhnnne",
+      "negative": "unrelated supplier 999999 part 12"
+    },
+    {
+      "line_id": "line-cl10a105kb8nnnc",
+      "negative": "unrelated supplier 999999 part 13"
+    },
+    {
+      "line_id": "line-cl31b475kbhnnne",
+      "negative": "unrelated supplier 999999 part 14"
+    },
+    {
+      "line_id": "line-frc32c2b2r2jtp",
+      "negative": "unrelated supplier 999999 part 15"
+    },
+    {
+      "line_id": "line-acasn1002u1002p1at",
+      "negative": "unrelated supplier 999999 part 16"
+    },
+    {
+      "line_id": "line-acasa1003u1003p1at",
+      "negative": "unrelated supplier 999999 part 17"
+    }
+  ]
 }

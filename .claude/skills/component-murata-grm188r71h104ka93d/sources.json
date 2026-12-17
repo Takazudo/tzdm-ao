@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "source_id": "src-grm188r71h104ka93d-catalog",
+      "record_id": "rec-grm188r71h104ka93d",
+      "document_title": "Murata catalog C02E: Chip Multilayer Ceramic Capacitors for General",
+      "document_number": "C02E",
+      "revision": "C02E.pdf Nov.27,2017 (product specifications as of September 2017)",
+      "document_date": "2017-11-27",
+      "authoritative_url": "https://datasheet.lcsc.com/datasheet/pdf/a4d1e2744bd5d44ba57842651a3fd598.pdf?productCode=C77055",
+      "alternate_authoritative_url": "",
+      "retrieval_date": "2026-12-17",
+      "authority_class": "MANUFACTURER_MIRROR",
+      "sha256": "9a8a89cd730ba1b1b678b51bad5ab28083f45ed6a8d1ee61fcf7180834feebb5",
+      "availability": "AVAILABLE",
+      "physical_pdf_page_index": 6,
+      "printed_page_label": "p5 (Part Numbering)",
+      "locator": "Part Numbering section, pages p5-p7 (indices 6-8): chip dimension, temperature characteristic, rated voltage and tolerance code tables",
+      "evidence_extract": "Murata C02E catalog (bytes from the distributor-hosted mirror attached to the LCSC listing). Part numbering: 18 = 1.6x0.8 mm (EIA 0603), 8 = 0.8 mm height, R7 = X7R, 1H = DC50V, K = +/-10%, D = paper taping 180 mm reel. The exact code GRM188R71H104KA93D is not printed in this catalog capacitance table; the part-specific Murata specification was not retrievable on 2026-12-17."
+    },
+    {
+      "source_id": "src-grm188r71h104ka93d-spec",
+      "record_id": "rec-grm188r71h104ka93d",
+      "document_title": "Murata specification GRM188R71H104KA93-01 (part-specific)",
+      "document_number": "GRM188R71H104KA93-01",
+      "revision": "unknown",
+      "document_date": "2026-12-17",
+      "authoritative_url": "https://search.murata.co.jp/Ceramy/image/img/A01X/G101/ENG/GRM188R71H104KA93-01.pdf",
+      "alternate_authoritative_url": "",
+      "retrieval_date": "2026-12-17",
+      "authority_class": "MANUFACTURER_PRIMARY",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "availability": "SOURCE UNAVAILABLE",
+      "physical_pdf_page_index": 0,
+      "printed_page_label": "none",
+      "locator": "Murata part-specific specification sheet GRM188R71H104KA93-01, chip dimension and specification tables",
+      "evidence_extract": "Attempted 2026-12-17: search.murata.co.jp/Ceramy/image/img/A01X/G101/ENG/GRM188R71H104KA93-01.pdf returned 404; pim.murata.com GRM188R71H104KA93-0xx assets returned 403; murata.com pdfdownloadapi returned an HTML page. No bytes retained."
+    },
+    {
+      "source_id": "src-grm188r71h104ka93d-jlcpcb",
+      "record_id": "rec-grm188r71h104ka93d",
+      "document_title": "JLCPCB part detail C77055",
+      "document_number": "C77055",
+      "revision": "live page retrieved 2026-12-17",
+      "document_date": "2026-12-17",
+      "authoritative_url": "https://jlcpcb.com/partdetail/C77055",
+      "alternate_authoritative_url": "https://www.lcsc.com/product-detail/C77055.html",
+      "retrieval_date": "2026-12-17",
+      "authority_class": "DISTRIBUTOR_IDENTITY",
+      "sha256": "d69bb2963a30825f8bdf4bad67e4006728ee18c5f45f669d39db70224d0017ba",
+      "availability": "AVAILABLE",
+      "physical_pdf_page_index": 0,
+      "printed_page_label": "source",
+      "locator": "JLCPCB part detail page, embedded component record row (componentCode, componentModelEn, componentBrandEn, componentLibraryType, stock fields)",
+      "evidence_extract": "JLCPCB part detail for C77055: componentModelEn GRM188R71H104KA93D, componentBrandEn Murata Electronics, package 0603, componentLibraryType Extended; dated stock observation 2026-12-17: stockCount 0, overseasStockCount 2365224. Identity lane only; stock is an observation, not a verdict.",
+      "identity_extract_sha256": "61e809b33ade1fa2e98bfb67c124aa001340b229af0ca486cfb0a1197b5e8aca"
+    }
+  ]
+}

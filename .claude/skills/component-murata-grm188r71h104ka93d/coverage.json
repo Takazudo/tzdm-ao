@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "coverage": [
+    {
+      "coverage_id": "cov-grm188r71h104ka93d-identity",
+      "record_id": "rec-grm188r71h104ka93d",
+      "domain": "identity",
+      "status": "COVERED",
+      "reason": "LCSC/JLCPCB order identity confirmed for the exact code (distributor identity only).",
+      "fact_ids": [
+        "fact-grm188r71h104ka93d-lcsc-identity"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-grm188r71h104ka93d-electrical-limits",
+      "record_id": "rec-grm188r71h104ka93d",
+      "domain": "electrical-limits",
+      "status": "OPEN",
+      "reason": "Murata part-specific specification unavailable (403/404) and the mirrored catalog does not list the exact code, so the manufacturer attribution, code decode, capacitance and rated voltage are UNSOURCED.",
+      "fact_ids": [
+        "fact-grm188r71h104ka93d-manufacturer",
+        "fact-grm188r71h104ka93d-code",
+        "fact-grm188r71h104ka93d-capacitance",
+        "fact-grm188r71h104ka93d-voltage"
+      ],
+      "blocking_fact_ids": [
+        "fact-grm188r71h104ka93d-manufacturer",
+        "fact-grm188r71h104ka93d-code",
+        "fact-grm188r71h104ka93d-capacitance",
+        "fact-grm188r71h104ka93d-voltage"
+      ]
+    },
+    {
+      "coverage_id": "cov-grm188r71h104ka93d-dc-bias",
+      "record_id": "rec-grm188r71h104ka93d",
+      "domain": "dc-bias",
+      "status": "OPEN",
+      "reason": "No retained DC-bias data for the 12 V rail decoupling use.",
+      "fact_ids": [
+        "fact-grm188r71h104ka93d-dc-bias"
+      ],
+      "blocking_fact_ids": [
+        "fact-grm188r71h104ka93d-dc-bias"
+      ]
+    }
+  ]
+}

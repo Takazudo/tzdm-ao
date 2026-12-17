@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "skill": "component-kamaya-frc32c2b2r2jtp",
+  "records": [
+    {
+      "record_id": "rec-frc32c2b2r2jtp",
+      "line_id": "line-frc32c2b2r2jtp",
+      "kind": "standalone",
+      "parent_record_id": null,
+      "mpn": "FRC32C2B2R2JTP",
+      "manufacturer": "Kamaya Electric",
+      "lcsc": "",
+      "package": "R1206",
+      "source_ids": [
+        "src-frc32c2b2r2jtp-ds",
+        "src-frc32c2b2r2jtp-a2-limits"
+      ],
+      "fact_ids": [
+        "fact-frc32c2b2r2jtp-manufacturer",
+        "fact-frc32c2b2r2jtp-code",
+        "fact-frc32c2b2r2jtp-resistance",
+        "fact-frc32c2b2r2jtp-range",
+        "fact-frc32c2b2r2jtp-tolerance",
+        "fact-frc32c2b2r2jtp-tcr",
+        "fact-frc32c2b2r2jtp-power",
+        "fact-frc32c2b2r2jtp-limiting-voltage",
+        "fact-frc32c2b2r2jtp-fusing-power",
+        "fact-frc32c2b2r2jtp-fusing-time",
+        "fact-frc32c2b2r2jtp-overload",
+        "fact-frc32c2b2r2jtp-dimensions",
+        "fact-frc32c2b2r2jtp-steady-current",
+        "fact-frc32c2b2r2jtp-inrush-current",
+        "fact-frc32c2b2r2jtp-fault-current",
+        "fact-frc32c2b2r2jtp-fusing-current",
+        "fact-frc32c2b2r2jtp-steady-dissipation",
+        "fact-frc32c2b2r2jtp-inrush-dissipation",
+        "fact-frc32c2b2r2jtp-fault-dissipation",
+        "fact-frc32c2b2r2jtp-fault-margin",
+        "fact-frc32c2b2r2jtp-drop-worst"
+      ],
+      "interaction_ids": [],
+      "open_domains": [
+        "identity",
+        "fusing",
+        "rail-budget"
+      ]
+    }
+  ]
+}

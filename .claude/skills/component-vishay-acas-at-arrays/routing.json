@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "routes": [
+    {
+      "route_id": "route-acasn1002u1002p1at",
+      "record_id": "rec-acasn1002u1002p1at",
+      "aliases": {
+        "mpn": [
+          "ACASN1002U1002P1AT"
+        ],
+        "lcsc": [
+          "C1731904"
+        ],
+        "manufacturer": [
+          "Vishay Beyschlag"
+        ],
+        "function": [
+          "matched 10 kOhm pair for the REFN5 inverter"
+        ]
+      },
+      "positive": [
+        "ACASN1002U1002P1AT",
+        "Vishay Beyschlag ACASN1002U1002P1AT",
+        "matched 10 kOhm pair for the REFN5 inverter ACASN1002U1002P1AT",
+        "C1731904"
+      ],
+      "negative": [
+        "unrelated part ZZ-012465 outside this project"
+      ]
+    },
+    {
+      "route_id": "route-acasa1003u1003p1at",
+      "record_id": "rec-acasa1003u1003p1at",
+      "aliases": {
+        "mpn": [
+          "ACASA1003U1003P1AT"
+        ],
+        "lcsc": [],
+        "manufacturer": [
+          "Vishay Beyschlag"
+        ],
+        "function": [
+          "matched 100 kOhm quad for attenuverter, summer and sign restore"
+        ]
+      },
+      "positive": [
+        "ACASA1003U1003P1AT",
+        "Vishay Beyschlag ACASA1003U1003P1AT",
+        "matched 100 kOhm quad for attenuverter, summer and sign restore ACASA1003U1003P1AT"
+      ],
+      "negative": [
+        "unrelated part ZZ-599830 outside this project"
+      ]
+    }
+  ]
+}

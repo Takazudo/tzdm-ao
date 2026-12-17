@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "coverage": [
+    {
+      "coverage_id": "cov-frc32c2b2r2jtp-identity",
+      "record_id": "rec-frc32c2b2r2jtp",
+      "domain": "identity",
+      "status": "OPEN",
+      "reason": "Manufacturer and code fields decode from the Kamaya data sheet, but the 2R2 value notation is not spelled out in any retained source and no LCSC/JLCPCB listing exists (DigiKey page was 403 to retrieval), so identity stays UNRESOLVED and lcsc is empty.",
+      "fact_ids": [
+        "fact-frc32c2b2r2jtp-manufacturer",
+        "fact-frc32c2b2r2jtp-code",
+        "fact-frc32c2b2r2jtp-resistance"
+      ],
+      "blocking_fact_ids": [
+        "fact-frc32c2b2r2jtp-resistance"
+      ]
+    },
+    {
+      "coverage_id": "cov-frc32c2b2r2jtp-electrical-limits",
+      "record_id": "rec-frc32c2b2r2jtp",
+      "domain": "electrical-limits",
+      "status": "COVERED",
+      "reason": "Range, tolerance, TCR, rated power, limiting voltage and short-time overload are primary-source confirmed for FRC32.",
+      "fact_ids": [
+        "fact-frc32c2b2r2jtp-range",
+        "fact-frc32c2b2r2jtp-tolerance",
+        "fact-frc32c2b2r2jtp-tcr",
+        "fact-frc32c2b2r2jtp-power",
+        "fact-frc32c2b2r2jtp-limiting-voltage",
+        "fact-frc32c2b2r2jtp-overload"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-frc32c2b2r2jtp-fusing",
+      "record_id": "rec-frc32c2b2r2jtp",
+      "domain": "fusing",
+      "status": "OPEN",
+      "reason": "Fusing power 2.5 W within 30 s is documented by the manufacturer (characteristic C). The 2.2 Ohm current equivalent and the margin against the A2 60 mA 60 s fault depend on the UNSOURCED value decode and on board copper, so fusing behaviour in this layout needs bench proof.",
+      "fact_ids": [
+        "fact-frc32c2b2r2jtp-fusing-power",
+        "fact-frc32c2b2r2jtp-fusing-time",
+        "fact-frc32c2b2r2jtp-fusing-current",
+        "fact-frc32c2b2r2jtp-fault-dissipation",
+        "fact-frc32c2b2r2jtp-fault-margin"
+      ],
+      "blocking_fact_ids": [
+        "fact-frc32c2b2r2jtp-fusing-current",
+        "fact-frc32c2b2r2jtp-fault-dissipation",
+        "fact-frc32c2b2r2jtp-fault-margin"
+      ]
+    },
+    {
+      "coverage_id": "cov-frc32c2b2r2jtp-rail-budget",
+      "record_id": "rec-frc32c2b2r2jtp",
+      "domain": "rail-budget",
+      "status": "OPEN",
+      "reason": "Steady and inrush dissipation are a few percent of the rating; worst series drop including tolerance and TCR exceeds the nominal A2 0.088 V figure and must be carried into the A2 low-rail arithmetic.",
+      "fact_ids": [
+        "fact-frc32c2b2r2jtp-steady-current",
+        "fact-frc32c2b2r2jtp-inrush-current",
+        "fact-frc32c2b2r2jtp-fault-current",
+        "fact-frc32c2b2r2jtp-steady-dissipation",
+        "fact-frc32c2b2r2jtp-inrush-dissipation",
+        "fact-frc32c2b2r2jtp-drop-worst"
+      ],
+      "blocking_fact_ids": [
+        "fact-frc32c2b2r2jtp-steady-current",
+        "fact-frc32c2b2r2jtp-inrush-current",
+        "fact-frc32c2b2r2jtp-fault-current",
+        "fact-frc32c2b2r2jtp-steady-dissipation",
+        "fact-frc32c2b2r2jtp-inrush-dissipation",
+        "fact-frc32c2b2r2jtp-drop-worst"
+      ]
+    },
+    {
+      "coverage_id": "cov-frc32c2b2r2jtp-package",
+      "record_id": "rec-frc32c2b2r2jtp",
+      "domain": "package",
+      "status": "COVERED",
+      "reason": "FRC32 body dimensions primary-source confirmed; land pattern is the KiCad stock 1206 footprint, not the Kamaya test substrate.",
+      "fact_ids": [
+        "fact-frc32c2b2r2jtp-dimensions"
+      ],
+      "blocking_fact_ids": []
+    }
+  ]
+}

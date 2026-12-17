@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "coverage": [
+    {
+      "coverage_id": "cov-c0603c102j5gactu-identity",
+      "record_id": "rec-c0603c102j5gactu",
+      "domain": "identity",
+      "status": "COVERED",
+      "reason": "Manufacturer and complete ordering code decoded from the manufacturer data sheet; no LCSC listing for this exact code was found on 2026-12-17 (KEMET C0603C102J3GACTU C2168445 is a different 25 V code), so lcsc is empty.",
+      "fact_ids": [
+        "fact-c0603c102j5gactu-manufacturer",
+        "fact-c0603c102j5gactu-code"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-c0603c102j5gactu-electrical-limits",
+      "record_id": "rec-c0603c102j5gactu",
+      "domain": "electrical-limits",
+      "status": "COVERED",
+      "reason": "Capacitance, tolerance, rated voltage and C0G stability are primary-source confirmed.",
+      "fact_ids": [
+        "fact-c0603c102j5gactu-capacitance",
+        "fact-c0603c102j5gactu-tolerance",
+        "fact-c0603c102j5gactu-voltage",
+        "fact-c0603c102j5gactu-dielectric"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-c0603c102j5gactu-package",
+      "record_id": "rec-c0603c102j5gactu",
+      "domain": "package",
+      "status": "COVERED",
+      "reason": "Case dimensions primary-source confirmed; land pattern is the KiCad stock footprint.",
+      "fact_ids": [
+        "fact-c0603c102j5gactu-dimensions"
+      ],
+      "blocking_fact_ids": []
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "pin_maps": [
+    {
+      "pin_map_id": "pinmap-frc32c2b2r2jtp",
+      "record_id": "rec-frc32c2b2r2jtp",
+      "symbol": "tzdm-ao:R",
+      "footprint": "tzdm-ao:R_1206_3216Metric",
+      "pins": [
+        {
+          "symbol_pin": "1",
+          "name": "1",
+          "footprint_pad": "1",
+          "function": "fusible resistor terminal 1; nets from regenerated schematic R1: POS_D; R2: NEG_D"
+        },
+        {
+          "symbol_pin": "2",
+          "name": "2",
+          "footprint_pad": "2",
+          "function": "fusible resistor terminal 2; nets from regenerated schematic R1: VCC; R2: VEE"
+        }
+      ],
+      "reviewed_by": "self-review 2026-12-17: non-polar two-terminal part; symbol pins 1/2, footprint pads 1/2 and nets read from the regenerated KiCad netlist of both variants (identical); independent second review pending"
+    }
+  ]
+}

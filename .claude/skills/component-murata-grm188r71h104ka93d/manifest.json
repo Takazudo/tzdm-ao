@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "skill": "component-murata-grm188r71h104ka93d",
+  "records": [
+    {
+      "record_id": "rec-grm188r71h104ka93d",
+      "line_id": "line-grm188r71h104ka93d",
+      "kind": "standalone",
+      "parent_record_id": null,
+      "mpn": "GRM188R71H104KA93D",
+      "manufacturer": "Murata",
+      "lcsc": "C77055",
+      "package": "C0603",
+      "source_ids": [
+        "src-grm188r71h104ka93d-catalog",
+        "src-grm188r71h104ka93d-spec",
+        "src-grm188r71h104ka93d-jlcpcb"
+      ],
+      "fact_ids": [
+        "fact-grm188r71h104ka93d-manufacturer",
+        "fact-grm188r71h104ka93d-code",
+        "fact-grm188r71h104ka93d-capacitance",
+        "fact-grm188r71h104ka93d-voltage",
+        "fact-grm188r71h104ka93d-dc-bias",
+        "fact-grm188r71h104ka93d-lcsc-identity"
+      ],
+      "interaction_ids": [],
+      "open_domains": [
+        "electrical-limits",
+        "dc-bias"
+      ]
+    }
+  ]
+}
