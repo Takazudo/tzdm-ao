@@ -6,7 +6,9 @@
 Gerbers and drills for card and panel, JLCPCB-format BOM and CPL (top + bottom) for
 the card, assembly drawings (SVG + PDF), PNG renders, and STEP/GLB exports with a
 SHA-256 manifest. KiCad stamps dates into Gerber/drill/SVG/STEP headers; those lines
-are removed so a rebuild is byte-identical. The LCSC column is copied from the
+are removed so Gerbers, drills, BOM, CPL, SVGs, PDFs and the front/rear renders rebuild
+byte-identical. The edge/iso renders vary by a few anti-aliased pixels and the GLBs by
+bytes from run to run (KiCad), so the manifest ties GLBs to their board by source hash. The LCSC column is copied from the
 schematic LCSC field only: a blank means the schematic has no LCSC code (consigned or
 to be sourced), never a guess.
 """
@@ -34,6 +36,7 @@ CARD_LAYERS = 'F.Cu,In1.Cu,In2.Cu,B.Cu,F.Paste,B.Paste,F.SilkS,B.SilkS,F.Mask,B.
 PANEL_LAYERS = 'F.Cu,B.Cu,F.SilkS,B.SilkS,F.Mask,B.Mask,Edge.Cuts'
 # Parts that are not populated by the assembler: bare test pads and board-only holes.
 NOT_PARTS = re.compile(r'^(TP|MH)\d+$')
+GLB_LIMIT = 5_000_000  # committed GLB size limit
 
 
 def run(*args):
@@ -146,22 +149,30 @@ def drawings(out):
 def renders(out):
     d = out / 'render'
     d.mkdir(parents=True, exist_ok=True)
-    views = [('front', 'top', ''), ('rear', 'bottom', ''), ('edge', 'left', ''),
-             ('iso', 'top', '-50,0,35')]
+    # (name, side, rotation, width, height): tall views for the 108 / 128.5 mm outlines.
+    views = [('front', 'top', None, 600, 1600), ('rear', 'bottom', None, 600, 1600),
+             ('edge', 'left', None, 600, 1600), ('iso', 'top', '-50,0,35', 1200, 1200)]
     for src, tag in ((BOARD, 'card'), (PANEL, 'panel')):
-        for name, side, rot in views:
-            args = ['kicad-cli', 'pcb', 'render', '--side', side, '-w', '600', '-h', '1600',
+        for name, side, rot, w, h in views:
+            args = ['kicad-cli', 'pcb', 'render', '--side', side, '-w', w, '-h', h,
                     '--quality', 'basic', '--background', 'opaque', '-o', d / f'{tag}-{name}.png']
             if rot:
-                args += ['--rotate', rot, '-w', '1200', '-h', '1200']
+                args += ['--rotate', rot]
             run(*args, src)
 
 
-def export_3d(kind, dst, src):
+# Full copper (tracks, zones) for STEP and the full GLB, kept out of git. The committed
+# viewer GLB carries the board body, parts, outer pads, mask and silk: what the assembled
+# card shows from outside. Tracks and pours are what push the card GLB over 5 MB.
+FULL = ['--include-tracks', '--include-zones']
+VIEWER = ['--include-pads', '--include-soldermask', '--include-silkscreen']
+
+
+def export_3d(kind, dst, src, opts=FULL):
     """kicad-cli exits 2 when a footprint's 3D model file is absent (this machine has no
     KiCad 3D library). Accept that case only, and return the parts left without a model."""
-    p = subprocess.run(['kicad-cli', 'pcb', 'export', kind, '--force', '--subst-models', '--include-tracks',
-                        '--include-zones', '-o', str(dst), str(src)], capture_output=True, text=True)
+    p = subprocess.run(['kicad-cli', 'pcb', 'export', kind, '--force', '--subst-models', *opts,
+                        '-o', str(dst), str(src)], capture_output=True, text=True)
     text = p.stdout + p.stderr
     missing = sorted(set(re.findall(r'Could not add 3D model for (\S+?)\.', text)))
     if p.returncode != 0 and not (p.returncode == 2 and missing and dst.exists()):
@@ -172,14 +183,23 @@ def export_3d(kind, dst, src):
 def three_d(out, keep):
     d = keep
     d.mkdir(parents=True, exist_ok=True)
+    (out / '3d').mkdir(exist_ok=True)
     man = {}
     for src, tag in ((BOARD, 'card'), (PANEL, 'panel')):
         step = d / f'tzdm-ao-3u-{tag}.step'
         glb = d / f'tzdm-ao-3u-{tag}.glb'
+        view = out / '3d' / f'tzdm-ao-3u-{tag}-viewer.glb'
         missing = export_3d('step', step, src)
         strip_dates(step)
         export_3d('glb', glb, src)
+        export_3d('glb', view, src, VIEWER)
+        if view.stat().st_size >= GLB_LIMIT:
+            raise SystemExit(f'{view.name} is {view.stat().st_size} bytes, over the {GLB_LIMIT} commit limit')
         man[tag] = {
+            'viewer_glb': f'3d/{view.name}', 'viewer_glb_options': VIEWER,
+            'viewer_glb_sha256': hashlib.sha256(view.read_bytes()).hexdigest(),
+            'viewer_glb_bytes': view.stat().st_size,
+            'full_options': FULL,
             'parts_without_3d_model': missing,
             'source': src.name, 'source_sha256': hashlib.sha256(src.read_bytes()).hexdigest(),
             'step': step.name, 'step_sha256': hashlib.sha256(step.read_bytes()).hexdigest(),
@@ -196,28 +216,34 @@ def main(argv=None):
     ap.add_argument('--three-d', default='/tmp/tzdm-ao-3u-3d', help='STEP/GLB output (not committed)')
     ap.add_argument('--skip-render', action='store_true')
     a = ap.parse_args(argv)
-    out = Path(a.out)
-    if out.exists():
+    final = Path(a.out)
+    final.parent.mkdir(parents=True, exist_ok=True)
+    # Build beside the target and swap in only when every step succeeded, so a failed run
+    # leaves the previous fab/ untouched.
+    out = Path(tempfile.mkdtemp(prefix='.fab-new-', dir=final.parent))
+    out.chmod(0o755)
+    try:
+        with tempfile.TemporaryDirectory() as tmp:
+            comps = netlist(tmp)
+            gerbers(BOARD, CARD_LAYERS, out / 'card-gerber')
+            gerbers(PANEL, PANEL_LAYERS, out / 'panel-gerber')
+            bom_cpl(comps, tmp, out)
+        drawings(out)
+        if not a.skip_render:
+            renders(out)
+        # STEP and full-copper GLBs stay in --three-d; the viewer GLBs are committed. KiCad's
+        # 3D exports are not byte-reproducible, so a rebuild changes their hashes;
+        # source_sha256 is what ties them to the board.
+        man = three_d(out, Path(a.three_d))
+        (out / '3d-manifest.json').write_text(json.dumps(man, indent=1, sort_keys=True) + '\n')
+        if a.skip_render and (final / 'render').is_dir():
+            shutil.copytree(final / 'render', out / 'render')
+    except BaseException:
         shutil.rmtree(out)
-    out.mkdir(parents=True)
-    with tempfile.TemporaryDirectory() as tmp:
-        comps = netlist(tmp)
-        gerbers(BOARD, CARD_LAYERS, out / 'card-gerber')
-        gerbers(PANEL, PANEL_LAYERS, out / 'panel-gerber')
-        bom_cpl(comps, tmp, out)
-    drawings(out)
-    if not a.skip_render:
-        renders(out)
-    man = three_d(out, Path(a.three_d))
-    # GLBs under 5 MB are committed beside the manifest; larger ones and all STEP files stay
-    # in --three-d. KiCad's 3D exports are not byte-reproducible, so a rebuild changes their
-    # hashes; source_sha256 is what ties them to the board.
-    for tag, m in man.items():
-        m['glb_committed'] = m['glb_bytes'] < 5_000_000
-        if m['glb_committed']:
-            (out / '3d').mkdir(exist_ok=True)
-            shutil.copy(Path(a.three_d) / m['glb'], out / '3d' / m['glb'])
-    (out / '3d-manifest.json').write_text(json.dumps(man, indent=1, sort_keys=True) + '\n')
+        raise
+    if final.exists():
+        shutil.rmtree(final)
+    out.rename(final)
     print(json.dumps(man, indent=1))
 
 
