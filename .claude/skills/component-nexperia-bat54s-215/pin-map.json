@@ -12,21 +12,21 @@
           "name": "A1",
           "footprint_pad": "1",
           "function": "anode diode 1",
-          "net": "D3: VEE; D4: VEE"
+          "net": "not placed (rejected candidate); formerly D3: VEE; D4: VEE"
         },
         {
           "symbol_pin": "2",
           "name": "K2",
           "footprint_pad": "2",
           "function": "cathode diode 2",
-          "net": "D3: VCC; D4: VCC"
+          "net": "not placed (rejected candidate); formerly D3: VCC; D4: VCC"
         },
         {
           "symbol_pin": "3",
           "name": "K1/A2",
           "footprint_pad": "3",
           "function": "common node",
-          "net": "D3: IN_CLAMP; D4: CV_CLAMP"
+          "net": "not placed (rejected candidate); formerly D3: IN_CLAMP; D4: CV_CLAMP"
         }
       ],
       "reviewed_by": "not independently reviewed; prepared by evidence worker E2 from datasheet and kicad-cli netlist export"

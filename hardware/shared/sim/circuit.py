@@ -19,11 +19,17 @@ from models.fetch import RECEIPTS, patched, verify
 HERE = Path(__file__).resolve().parent
 LIBS = [HERE / 'models' / 'fitted-diodes.lib', HERE / 'models' / 'tmux7412f-behavioral.lib']
 
-# Tolerance classes (LIMITS.md "Reproducible conditions"). TCR values are study assumptions:
-# precision parts are open identities (owner E1), so their TCR is a parameter.
-TOL = {'precision': 0.0005, 'general': 0.01, 'fusible': 0.05}
-TCR = {'precision': 10e-6, 'general': 100e-6, 'fusible': 200e-6}
+# Tolerance classes. general: Yageo RC-L 1 % / 100 ppm/K; fusible: Kamaya FRC32C2B2R2JTP 5 %, +-1000 ppm/K
+# (owner bundle fact-frc32c2b2r2jtp-tcr; default applied with + sign, the larger drop when hot).
+# array: Vishay ACAS AT grade U (component-vishay-acas-at-arrays): absolute 0.1 % and 10 ppm/K for every element,
+# relative 0.05 % and 5 ppm/K tracking to the array medial axis. An element is modelled as
+# R0 (1 + m_pkg + d_i)(1 + (t_pkg + t_i)(T - 25)) with |d_i| <= ARRAY_REL, |t_i| <= ARRAY_REL_TCR and
+# |m_pkg + d_i| <= ARRAY_ABS, |t_pkg + t_i| <= ARRAY_ABS_TCR (see run.array_dev).
+TOL = {'array': 0.001, 'general': 0.01, 'fusible': 0.05}
+TCR = {'array': 10e-6, 'general': 100e-6, 'fusible': 1000e-6}
+ARRAY_ABS, ARRAY_REL, ARRAY_ABS_TCR, ARRAY_REL_TCR = 0.001, 0.0005, 10e-6, 5e-6
 CAPTOL = {'mlcc': 0.20, 'c0g': 0.25}
+CAPTOL_K = 0.10  # every fitted MLCC is tolerance code K (owner bundles); 'max' capacitor model, no DC-bias derating
 OPA_VOS_MAX = 100e-6     # SBOS737C 6.7, VS=+-18 V, 25 C max
 OPA_VOS_DRIFT = 2.5e-6   # SBOS737C 6.7, VCM=(V+)-3 V max, per K
 CMP_VOS_MAX = 2.5e-3     # SLCS005AH 5.5 LM393B 25 C max (4 mV over -40..85 C)
@@ -31,11 +37,11 @@ REF_ACC = 0.0005         # SBOS410O 6.5 high grade initial accuracy +-0.05 %
 REF_DRIFT = 3e-6         # SBOS410O 6.5 high grade max ppm/K
 
 
-def vendor_includes():
+def vendor_includes(noise=False):
     bad = verify()
     if bad:
         raise SystemExit('VENDOR MODELS MISSING: run python3 hardware/shared/sim/models/fetch.py\n' + '\n'.join(bad))
-    return [patched(e) for e in RECEIPTS["vendor"]]
+    return [patched(e, noise) for e in RECEIPTS["vendor"]]
 
 
 @dataclass
@@ -58,7 +64,7 @@ class Cond:
     cap: dict = field(default_factory=dict)      # ref -> factor
     vos: dict = field(default_factory=dict)      # amplifier section -> V
     ref_err: float = 0.0                         # added to REF5050 output (V)
-    lks: float = 1.0                             # diode leakage scale
+    lks: float = 1.0                             # diode leakage scale (1 = data-sheet maximum, see fit.py)
     ilk_sw: float = 0.0                          # TMUX leakage (A)
     src: dict = field(default_factory=dict)      # fixture overrides: name -> spice source spec
     fixture: dict = field(default_factory=dict)  # J3 -> ('source', rs) to force the output jack
@@ -67,6 +73,17 @@ class Cond:
     loop_break: str | None = None               # amplifier section whose IN- is broken for loop gain
     pot_ctl: dict = field(default_factory=dict)  # 'RV1'/'RV2' -> spice source spec of the fraction (0..1)
     extra: list = field(default_factory=list)    # bench fixture lines (cut-net sources, loads)
+    cap_model: str = 'nominal'                   # 'nominal', 'bias' (typical DC-bias curve) or 'max' (C0 x 1.1)
+
+
+def bias_fit(points):
+    """(n, V0) of f(V) = 1/(1+(V/V0)^n) by least squares on ln(1/f-1) = n ln V - n ln V0."""
+    import math
+    xs = [math.log(v) for v, _ in points]
+    ys = [math.log(1 / f - 1) for _, f in points]
+    mx, my = sum(xs) / len(xs), sum(ys) / len(ys)
+    n = sum((x - mx) * (y - my) for x, y in zip(xs, ys)) / sum((x - mx) ** 2 for x in xs)
+    return n, math.exp(mx - my / n)
 
 
 def r_value(e, c: Cond):
@@ -75,9 +92,10 @@ def r_value(e, c: Cond):
     return nom * (1 + c.dev.get(ref, 0.0)) * (1 + tcr * (c.temp - 25.0))
 
 
-def deck(elems, c: Cond, analysis: str, title='AO channel', ideal=False, nodeset: dict | None = None) -> str:
+def deck(elems, c: Cond, analysis: str, title='AO channel', ideal=False, nodeset: dict | None = None,
+         noise=False) -> str:
     L = [f'* {title} — generated from KiCad XML by hardware/shared/sim/circuit.py']
-    for inc in ([] if ideal else vendor_includes()) + LIBS:
+    for inc in ([] if ideal else vendor_includes(noise)) + LIBS:
         L.append(f'.include "{inc}"')
     # Gear integration: with TI's 1 F internal capacitors trapezoidal LTE control collapses the step and, with a
     # relaxed chgtol, settles to wrong values; gear reproduces the small-step reference result (see README).
@@ -89,7 +107,18 @@ def deck(elems, c: Cond, analysis: str, title='AO channel', ideal=False, nodeset
         if k == 'R':
             L.append(f'R{e[1]} {e[2]} {e[3]} {r_value(e, c):.9g}')
         elif k == 'C':
-            L.append(f'C{e[1]} {e[2]} {e[3]} {e[4] * c.cap.get(e[1], 1.0):.6g}')
+            c0 = e[4] * c.cap.get(e[1], 1.0)
+            bias = netlist.CAP_BIAS.get(e[1])
+            if c.cap_model == 'bias' and bias:
+                # Typical DC-bias curve (owner-bundle readings) as a differential capacitance C0/(1+(|V|/V0)^n),
+                # least-squares fitted through the recorded points (smooth, so the integrator never sees a kink).
+                n, v0 = bias_fit(bias)
+                L.append(f"C{e[1]} {e[2]} {e[3]} C='{c0:.6g}/(1+pow((v({e[2]},{e[3]})*v({e[2]},{e[3]})+1e-6)/{v0 * v0:.6g},"
+                         f"{n / 2:.6g}))'")
+            elif c.cap_model == 'max' and e[5] == 'mlcc':
+                L.append(f'C{e[1]} {e[2]} {e[3]} {c0 * (1 + CAPTOL_K):.6g}')
+            else:
+                L.append(f'C{e[1]} {e[2]} {e[3]} {c0:.6g}')
         elif k == 'POT':
             _, ref, ccw, w, cw, _ = e
             rt = c.pot.get(ref, 10e3)
@@ -134,10 +163,10 @@ def deck(elems, c: Cond, analysis: str, title='AO channel', ideal=False, nodeset
                 L.append(f'VNEG {gnd} {neg} {ns}')
         elif k == 'D':
             L.append(f'D{e[1]} {e[2]} {e[3]} {e[4]}')
-        elif k == 'BAT54S':
-            _, ref, a1, com, k2 = e
-            L.append(f'X{ref}A {a1} {com} BAT54_LEAK lks={c.lks}')
-            L.append(f'X{ref}B {com} {k2} BAT54_LEAK lks={c.lks}')
+        elif k == 'CLAMP2':
+            _, ref, a1, com, k2, m = e
+            L.append(f'X{ref}A {a1} {com} {m} lks={c.lks}')
+            L.append(f'X{ref}B {com} {k2} {m} lks={c.lks}')
         elif k == 'DL':
             L.append(f'X{e[1]} {e[2]} {e[3]} {e[4]} lks={c.lks}')
         elif k == 'LED':
@@ -249,6 +278,36 @@ def _run(text: str, keep: Path | None = None, timeout=3600):
     if r.returncode or re.search(r'(?m)^Error(?!: measure)|Timestep too small|simulation\(s\) aborted', out):
         raise RuntimeError('ngspice failed:\n' + out[-3000:])
     return out, files
+
+
+def raw_last(text: str) -> dict:
+    """Final-time values of every vector in an ngspice ASCII raw file."""
+    lines = text.splitlines()
+    n = int(next(ln for ln in lines if ln.startswith('No. Variables:')).split(':')[1])
+    i = lines.index('Variables:')
+    names = [lines[i + 1 + k].split('\t')[2] for k in range(n)]
+    body = [ln for ln in lines[lines.index('Values:') + 1:] if ln.strip()]
+    return dict(zip(names, (float(x.split()[-1]) for x in body[-n:])))
+
+
+def tran_nodeset(text: str, tran: str, skip=()) -> dict:
+    """Operating-point hint for every node, internal subcircuit nodes included: run the deck's circuit as a
+    transient (the caller supplies stimuli that ramp from a solvable state to the wanted bias) and return the final
+    node voltages for .nodeset. Used where ngspice's own op homotopy lands on a singular OPAx197 state."""
+    body = re.sub(r'(?s)\.control.*?\.endc\n', '', text)
+    body = re.sub(r'(?m)^\.nodeset.*\n', '', body)
+    body = body.replace('\n.end\n', f'\n.control\nset filetype=ascii\n{tran}\nwrite prime.raw\n.endc\n.end\n')
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp = Path(tmp)
+        (tmp / '.spiceinit').write_text(SPICEINIT)
+        (tmp / 'deck.cir').write_text(body)
+        r = subprocess.run(['ngspice', '-b', 'deck.cir'], cwd=tmp, capture_output=True, text=True, timeout=3600,
+                           env=dict(os.environ, HOME=str(tmp)))
+        raw = tmp / 'prime.raw'
+        if r.returncode or not raw.exists():
+            raise RuntimeError('ngspice failed (nodeset priming):\n' + (r.stdout + r.stderr)[-2000:])
+        vals = raw_last(raw.read_text())
+    return {k[2:-1]: v for k, v in vals.items() if k.startswith('v(') and k[2:-1] not in skip}
 
 
 NUM = re.compile(r'^\s*([\w#@\[\]().:,+-]+)\s*=\s*([-+0-9.eE]+)\s*$')

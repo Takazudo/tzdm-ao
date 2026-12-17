@@ -15,6 +15,6 @@ See the [component catalog](/docs/components/catalog/) and [cross-component rule
 
 ## Open review points
 
-- Mounting-tab holes are round 1.8 mm; Bourns recommends 1.8 x 2.2 mm slots.
+- Mounting-tab holes are 1.8 x 2.2 mm slots per the Bourns layout (derived footprint); physical tab entry is not measured.
 - The bundled WRL is a 10 x 10 x 6.8 mm box centred on the board plane, not the rear-mount orientation.
 - LCSC stock 8 on 2026-12-17.

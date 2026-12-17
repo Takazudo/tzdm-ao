@@ -108,6 +108,10 @@
       "source_sha256": "c0dafcafeba8f3570b1c395c12e844ab8d237bb54edfd65130cf98f25939c557",
       "models": [
         "${KIPRJMOD}/../../shared/lib/tzdm-ao.3dshapes/PTV09A-4020F.wrl"
+      ],
+      "derived": [
+        "Bourns PTV09A-4 PCB layout: mounting-tab hole 1.8 x 2.2 slot, long axis along the pin row normal",
+        "Bourns PTV09A-4 PCB layout: mounting-tab hole 1.8 x 2.2 slot"
       ]
     },
     {

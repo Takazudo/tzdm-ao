@@ -16,3 +16,13 @@
 :root {
   /* e.g. --color-accent: oklch(0.6 0.2 250); */
 }
+
+/* Generated evidence pages print long fact, coverage and expression IDs as inline
+   code. Keep each one inside its paragraph: wrap at any character and size the
+   padded box to the line, because Chromium does not count inline padding when it
+   breaks a line. */
+article :not(pre) > code {
+  display: inline-block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}

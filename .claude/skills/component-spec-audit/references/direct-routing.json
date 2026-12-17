@@ -91,10 +91,6 @@
       "negative": "unrelated supplier 999999 item 4"
     },
     {
-      "line_id": "line-bat54s-215",
-      "negative": "unrelated supplier 999999 item 5"
-    },
-    {
       "line_id": "line-bas16gw-qx",
       "negative": "unrelated supplier 999999 item 6"
     },
@@ -129,6 +125,18 @@
     {
       "line_id": "line-sph-002t-p0-5s",
       "negative": "unrelated supplier 999999 item 14"
+    },
+    {
+      "line_id": "line-bav199-7-f",
+      "negative": "unrelated supplier 999999 item 33"
+    },
+    {
+      "line_id": "line-cc0603jrnpo9bn100",
+      "negative": "unrelated supplier 999999 item 34"
+    },
+    {
+      "line_id": "line-cc0603jrnpo9bn220",
+      "negative": "unrelated supplier 999999 item 35"
     }
   ]
 }

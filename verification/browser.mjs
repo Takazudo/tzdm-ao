@@ -1,6 +1,9 @@
 import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+
+const records = JSON.parse(readFileSync('circuit/publication/selection.json','utf8')).expect.records;
+assert(records > 0);
 
 const origin = process.argv[2] || 'http://127.0.0.1:8881';
 const baseline = process.argv[3];
@@ -41,7 +44,18 @@ try {
       const before = baseline && await capture(baseline,route,'before-'+name);
       const after = await capture(origin,route,'after-'+name);
       if (before) for (const field of ['font','line','spacing']) assert.equal(after[field],before[field]);
-      if (name==='catalog') assert.match(await page.locator('article').innerText(),/No component record is published/);
+      if (name==='catalog') {
+        const text = await page.locator('article').innerText();
+        assert.doesNotMatch(text,/No component record is published/);
+        assert.match(text,new RegExp('Records\\s+'+records+'\\b'));
+      }
+    }
+    for (const [route,name,expect] of [['/docs/components/catalog/','catalog-list',/OPA4197IPWR/],
+        ['/docs/components/records/','records',/TMUX7412FRRPR/],
+        ['/docs/components/records/tmux7412frrpr/','record',/TMUX7412FRRPR/],
+        ['/docs/components/integration/','integration',/No cross-component integration rule is declared/]]) {
+      await capture(origin,route,name);
+      assert.match(await page.locator('article').innerText(),expect,name);
     }
     await capture(origin,'/','home');
     await capture(origin,'/docs/verification/','grid');

@@ -206,7 +206,7 @@
       "record_id": "rec-bat54s-215",
       "source_id": "src-bat54s-215-project",
       "class": "PROJECT_STATE",
-      "value": "LCSC C47546 stock 451200 and JLCPCB extended on 2026-12-17; two per board (D3, D4).",
+      "value": "LCSC C47546 stock 451200 and JLCPCB extended on 2026-12-17; no longer placed (formerly D3, D4).",
       "unit": "NONE",
       "conditions": "Dated 2026-12-17; stock is an observation, not an allocation, consignment acceptance or order.",
       "locator": "Section/table audit: procurement row for this line; no allocation record exists",
@@ -226,6 +226,34 @@
       "locator": "Section/table audit: no layout or assembled board exists at base",
       "provenance": "PROJECT-CHOICE",
       "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-bat54s-215-zin-gate",
+      "record_id": "rec-bat54s-215",
+      "source_id": "src-bat54s-215-sim",
+      "class": "PROJECT_STATE",
+      "value": 94.1,
+      "unit": "kOhm",
+      "conditions": "Simulated minimum input impedance at 50 C with the BAT54S maximum-leakage substitute model, against the 98-102 kOhm gate; result of a datasheet-fitted model, not a measurement.",
+      "locator": "Section Recorded results, Input impedance DC / 1 kHz row; results/zin.csv rows zin J1/J2 T50",
+      "provenance": "PROJECT-CHOICE",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-bat54s-215-rejection",
+      "record_id": "rec-bat54s-215",
+      "source_id": "src-bat54s-215-sim",
+      "class": "PROJECT_STATE",
+      "value": "Rejected for the AO input clamps; replaced by Diodes Incorporated BAV199-7-F (line-bav199-7-f) in commit 973a0b8. Kept as preserved failed evidence; no fitted placements.",
+      "unit": "NONE",
+      "conditions": "Project selection decision driven by fact-bat54s-215-zin-gate.",
+      "locator": "Section Candidate fix paragraph: clamp leakage requirement",
+      "provenance": "PROJECT-CHOICE",
+      "verdict": "NOT APPLICABLE",
       "depends_on": [],
       "expression": ""
     }

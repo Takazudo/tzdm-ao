@@ -37,6 +37,7 @@ sys.dont_write_bytecode = True
 import bench  # noqa: E402
 import benches  # noqa: E402
 import circuit  # noqa: E402
+import limiter  # noqa: E402
 import netlist  # noqa: E402
 from circuit import Cond  # noqa: E402
 from models import fetch  # noqa: E402
@@ -45,8 +46,16 @@ REPO = HERE.parents[2]
 R01 = REPO / 'project/reference/ao/r01'
 SEED = 2102
 
-PRECISION = ('R7', 'R8', 'R17', 'R18', 'R19', 'R20', 'R21', 'R22', 'R23', 'R24')
+# Matched-array elements by function (nets they join) and the sign that raises |OUT| for sign=+1: inputs low,
+# feedbacks high; REFN5 inverter input low and feedback high. Names are resolved from the derived netlist.
+RATIO_SIGNS = {('IN_BUFFER', 'ATTEN_SJ'): -1, ('ATTEN_SJ', 'ATTEN_OUT'): 1, ('ATTEN_OUT', 'SUM_SJ'): -1,
+               ('MANUAL_OFFSET', 'SUM_SJ'): -1, ('OFFSET_BUFFER', 'SUM_SJ'): -1, ('SUM_SJ', 'SUM_NEG'): 1,
+               ('SUM_NEG', 'INV_SJ'): -1, ('INV_SJ', 'OUT_INTERNAL'): 1, ('REF5', 'REF_INV'): -1, ('REF_INV', 'REFN5'): 1}
+REF_PAIR = (('REF5', 'REF_INV'), ('REF_INV', 'REFN5'))
 OPAS = [f'U{u}{s}' for u in (1, 2, 3) for s in 'ABCD']
+LKS_MAX = 1.0  # BAV199_LEAK and BAS16_LEAK: 1 = data-sheet maximum leakage (models/fit.py)
+# Fixed reference designators the gates probe; model() checks each against the derived netlist.
+LED_NETS = {'D9': ('lin_p', 'lin_n'), 'D14': ('lcv_p', 'lcv_n'), 'D19': ('lout_p', 'lout_n'), 'D20': ('clip_a', 'clip_n')}
 
 _MODEL = None
 
@@ -57,7 +66,26 @@ def model():
         comps, digest = netlist.load_verified()
         _MODEL = benches.Model(netlist.classify(comps))
         _MODEL.digest = digest
+        leds = {e[1]: (e[2], e[3]) for e in _MODEL.elems if e[0] == 'LED'}
+        if any(leds.get(k) != v for k, v in LED_NETS.items()):
+            raise SystemExit(f'LED probes moved: {leds}')
+        arrays = {e[1] for e in _MODEL.elems if e[0] == 'R' and e[5] == 'array'}
+        if arrays != {rname(*k) for k in RATIO_SIGNS}:
+            raise SystemExit('matched-array elements differ from RATIO_SIGNS; review the ratio corner')
     return _MODEL
+
+
+def rname(a, b):
+    """The single resistive element between nets a and b in the derived netlist (fail closed)."""
+    a, b = netlist.node(a), netlist.node(b)
+    hits = [e[1] for e in _MODEL.elems if e[0] == 'R' and {e[2], e[3]} == {a, b}]
+    if len(hits) != 1:
+        raise SystemExit(f'expected one resistor between {a} and {b}, found {hits}')
+    return hits[0]
+
+
+def package(name):
+    return name.rsplit('_', 1)[0]
 
 
 # ---------------------------------------------------------------- stimuli
@@ -91,27 +119,50 @@ def cond_from(d):
     return Cond(**{k: v for k, v in d.items() if k in keys})
 
 
+def array_dev(signs, s):
+    """Data-sheet corner for matched arrays: element i at s*sign*0.05 % (relative tolerance) and s*sign*5 ppm/K
+    (tracking); the package common part at s*0.05 % and s*5 ppm/K, the most the absolute 0.1 % / 10 ppm/K allow
+    with the element terms at their limits. signs: element name -> +-1."""
+    dev, tcr = {}, {}
+    for n, sg in signs.items():
+        dev[n] = s * sg * circuit.ARRAY_REL + s * (circuit.ARRAY_ABS - circuit.ARRAY_REL)
+        tcr[n] = s * sg * circuit.ARRAY_REL_TCR + s * (circuit.ARRAY_ABS_TCR - circuit.ARRAY_REL_TCR)
+    return dev, tcr
+
+
+def ratio_signs(pairs=None):
+    model()
+    return {rname(*k): v for k, v in RATIO_SIGNS.items() if pairs is None or k in pairs}
+
+
 def corner(sign):
-    """Opposing precision extrema that push |OUT| up (sign=+1) or down (sign=-1), TCR in the same sense,
-    all amplifier offsets at +-100 uV, maximum Schottky leakage. Study corner, not a guaranteed bound."""
-    s = sign
-    dev = {'R17': -s * 5e-4, 'R18': s * 5e-4, 'R19': -s * 5e-4, 'R20': -s * 5e-4, 'R21': -s * 5e-4,
-           'R22': s * 5e-4, 'R23': -s * 5e-4, 'R24': s * 5e-4, 'R7': -s * 5e-4, 'R8': s * 5e-4}
-    tcr = {k: (10e-6 if v > 0 else -10e-6) for k, v in dev.items()}
-    vos = {u: s * circuit.OPA_VOS_MAX for u in OPAS}
-    return {'dev': dev, 'tcr': tcr, 'vos': vos, 'lks': 1.29, 'ilk_sw': s * 2e-9}
+    """Opposing array-matching extrema that push |OUT| up (sign=+1) or down (sign=-1), tracking TCR in the same
+    sense, all amplifier offsets at +-100 uV, maximum clamp and bridge-diode leakage. Study corner, not a bound."""
+    dev, tcr = array_dev(ratio_signs(), sign)
+    vos = {u: sign * circuit.OPA_VOS_MAX for u in OPAS}
+    return {'dev': dev, 'tcr': tcr, 'vos': vos, 'lks': LKS_MAX, 'ilk_sw': sign * 2e-9}
 
 
 def mc_draw(rng):
+    """Uniform draws: per array package the element matching and tracking terms, then the package common terms
+    inside what the absolute tolerance and TCR leave; every general 1 % resistor; amplifier offsets; pots; switch
+    resistance and leakage; clamp leakage; REF5050 initial error."""
+    m = model()
     dev, tcr = {}, {}
-    for ref in PRECISION:
-        dev[ref] = rng.uniform(-5e-4, 5e-4)
-        tcr[ref] = rng.uniform(-10e-6, 10e-6)
-    for ref in ('R9', 'R10', 'R11', 'R12', 'R13', 'R14', 'R15', 'R16', 'R25', 'R26', 'R27', 'R28'):
-        dev[ref] = rng.uniform(-0.01, 0.01)
+    signs = ratio_signs()
+    for pkg in sorted({package(n) for n in signs}):
+        names = sorted(n for n in signs if package(n) == pkg)
+        d = {n: rng.uniform(-circuit.ARRAY_REL, circuit.ARRAY_REL) for n in names}
+        t = {n: rng.uniform(-circuit.ARRAY_REL_TCR, circuit.ARRAY_REL_TCR) for n in names}
+        mp = rng.uniform(-circuit.ARRAY_ABS - min(d.values()), circuit.ARRAY_ABS - max(d.values()))
+        tp = rng.uniform(-circuit.ARRAY_ABS_TCR - min(t.values()), circuit.ARRAY_ABS_TCR - max(t.values()))
+        for n in names:
+            dev[n], tcr[n] = d[n] + mp, t[n] + tp
+    for e in sorted((e for e in m.elems if e[0] == 'R' and e[5] == 'general'), key=lambda e: e[1]):
+        dev[e[1]] = rng.uniform(-0.01, 0.01)
     return {'dev': dev, 'tcr': tcr, 'vos': {u: rng.uniform(-1e-4, 1e-4) for u in OPAS},
             'pot': {'RV1': rng.uniform(8e3, 12e3), 'RV2': rng.uniform(8e3, 12e3)},
-            'ron': rng.uniform(8.3, 25.0), 'lks': rng.uniform(0.0, 1.29), 'ilk_sw': rng.uniform(-2e-9, 2e-9),
+            'ron': rng.uniform(8.3, 25.0), 'lks': rng.uniform(0.0, LKS_MAX), 'ilk_sw': rng.uniform(-2e-9, 2e-9),
             'ref_err': rng.uniform(-1, 1) * 5.0 * circuit.REF_ACC}
 
 
@@ -146,13 +197,14 @@ def ref_corner_err(sign, vp, vn, temp):
 
 def refs_analytic(c: Cond, vcc, vee, nominal=None):
     """MC reference values: the vendor REF bench at the nominal parts for this operating case, plus the exact
-    ideal-amplifier propagation of the drawn REF error, U1C/U1D offsets and R7/R8 values (checked against the full
+    ideal-amplifier propagation of the drawn REF error, U1C/U1D offsets and REFN5 array values (checked against the full
     bench for one draw in every run, see ref-analytic-check.csv)."""
     nom = replace(c, dev={}, tcr={}, vos={}, ref_err=0.0, pot={'RV2': 1e4})
     r5n, rn5n = nominal or refs_for(nom, vcc, vee)[:2]
-    rv = lambda cc, ref: circuit.r_value(('R', ref, '', '', 1e4, 'precision'), cc)
-    ratio_n = rv(nom, 'R8') / rv(nom, 'R7')
-    ratio = rv(c, 'R8') / rv(c, 'R7')
+    rin, rfb = (rname(*k) for k in REF_PAIR)
+    rv = lambda cc, ref: circuit.r_value(('R', ref, '', '', 1e4, 'array'), cc)
+    ratio_n = rv(nom, rfb) / rv(nom, rin)
+    ratio = rv(c, rfb) / rv(c, rin)
     # MC ref_err is drawn as the deviation from 5.000 V (data-sheet bound), replacing the model's own deviation
     r5 = 5.0 + c.ref_err - c.vos.get('U1C', 0.0)
     rn5 = rn5n * (r5 / r5n) * (ratio / ratio_n) - (1 + ratio) * c.vos.get('U1D', 0.0)
@@ -160,8 +212,9 @@ def refs_analytic(c: Cond, vcc, vee, nominal=None):
 
 
 def ref_key(c: Cond, vcc, vee, ff_ohm=1e9):
-    return (round(vcc, 4), round(vee, 4), c.temp, json.dumps([c.dev.get('R7', 0), c.dev.get('R8', 0),
-            c.tcr.get('R7'), c.tcr.get('R8'), c.vos.get('U1C', 0), c.vos.get('U1D', 0), c.ref_err,
+    rin, rfb = (rname(*k) for k in REF_PAIR)
+    return (round(vcc, 4), round(vee, 4), c.temp, json.dumps([c.dev.get(rin, 0), c.dev.get(rfb, 0),
+            c.tcr.get(rin), c.tcr.get(rfb), c.vos.get('U1C', 0), c.vos.get('U1D', 0), c.ref_err,
             c.pot.get('RV2', 1e4)]), ff_ohm)
 
 
@@ -328,7 +381,8 @@ def reference_gate(quick):
     if quick:
         rails, temps, signs = [(12.0, 12.0)], (25,), (1,)
     for (vp, vn), t, s in itertools.product(rails, temps, signs):
-        c = Cond(vp=vp, vn=vn, temp=t, dev={'R7': -s * 5e-4, 'R8': s * 5e-4}, tcr={'R7': -s * 1e-5, 'R8': s * 1e-5},
+        dev, tcr = array_dev(ratio_signs(REF_PAIR), s)
+        c = Cond(vp=vp, vn=vn, temp=t, dev=dev, tcr=tcr,
                  vos={'U1C': s * circuit.OPA_VOS_MAX, 'U1D': -s * circuit.OPA_VOS_MAX},
                  ref_err=ref_corner_err(s, vp, vn, t), pot={'RV2': 8e3})
         vcc, vee = rails_for(vp, vn, t)
@@ -522,12 +576,15 @@ def stability_job(job):
                  and (bench.nets(e) - {'0', 'vcc', 'vee'}) <= ns | {bridge_src}
                  and not (e[0] == 'OPA' and e[6] == bridge_src)]
         c = replace(c, extra=c.extra + [f"VDRV {bridge_src} 0 DC {job['bias']:.6g}"])
+    prime = (bridge_src, 'VDRV', job['bias']) if bridge_src else None
     if elems is m.ref:
-        # REF5050 replaced by an ideal source at REF_RAW (U6 and its NR capacitor removed). With that source at 5 V
-        # ngspice finds no operating point for the U1C/U1D pair (gmin and source stepping fail), so the buffers are
-        # measured at 0 V bias: the small-signal loop is the same apart from the output-stage quiescent point.
-        elems = [e for e in m.ref if e[1] not in ('U6', 'C4')]
-        c = replace(c, extra=c.extra + ['VREFFIX ref_raw 0 DC 0'])
+        # REF5050 replaced by an ideal source at REF_RAW (the REF5050 and its NR capacitor removed). At the real
+        # 5 V bias ngspice's op homotopy finds no solution for the U1C/U1D pair; the transient-primed hint below
+        # supplies one. 0 V bias rows are kept as the earlier (output-stage quiescent point) comparison.
+        elems = [e for e in m.ref if e[0] != 'REF' and not (e[0] == 'C' and 'ref_nr' in (e[2], e[3]))]
+        rb = job.get('ref_bias', 0.0)
+        c = replace(c, extra=c.extra + [f'VREFFIX ref_raw 0 DC {rb:.6g}'])
+        prime = ('ref_raw', 'VREFFIX', rb) if rb else None
     extra = [f'VCCB vcc 0 DC {vcc:.9g}', f'VEEB 0 vee DC {vee:.9g}']
     if sec not in ('U1C', 'U1D') and not bridge_src:
         extra += [f'VR5B ref5 0 DC {r5:.9g}', f'VRN5B refn5 0 DC {rn5:.9g}']
@@ -554,11 +611,41 @@ def stability_job(job):
         # plus two diode drops beyond the sense node.
         h = job['bias'] / 2
         nodeset = {f'{t}_half': h, f'{t}_sns': h, f'{t}_drv': h + math.copysign(3.9, h)}
-    out, files = circuit.run(circuit.deck(elems, c, an, nodeset=nodeset))
-    chk = circuit.parse_prints(out).get('opchk', {})
-    vals = [chk.get(f'v(vos_{s})'), chk.get(f'v({inn_net})'), chk.get(f'v({out_net})')]
-    # fail closed on a false DC solution: a linear closed loop has its inputs within millivolts
-    if None in vals or abs(vals[0] - vals[1]) > 5e-3 or abs(vals[2]) > max(vcc, vee):
+    rb = job.get('ref_bias', 0.0) if elems is not m.sig_dc and not bridge_src else 0.0
+
+    def plausible(out):
+        # Fail closed on a false DC solution: a linear closed loop has its inputs within a millivolt, and a biased
+        # REF pair must sit at +-REF_RAW.
+        chk = circuit.parse_prints(out).get('opchk', {})
+        vals = [chk.get(f'v(vos_{s})'), chk.get(f'v({inn_net})'), chk.get(f'v({out_net})')]
+        if None in vals or abs(vals[0] - vals[1]) > 1e-3 or abs(vals[2]) > max(vcc, vee):
+            return False, chk
+        if rb and (abs(chk.get('v(ref5)', 0) - rb) > 0.1 or abs(chk.get('v(refn5)', 0) + rb) > 0.1):
+            return False, chk
+        return True, chk
+
+    if rb:
+        an = an.replace(f'print v(vos_{s}) v({inn_net}) v({out_net})', f'print v(vos_{s}) v({inn_net}) v({out_net}) v(ref5) v(refn5)')
+    hint = 'nets'
+    try:
+        out, files = circuit.run(circuit.deck(elems, c, an, nodeset=nodeset))
+        ok, chk = plausible(out)
+    except RuntimeError:
+        if not prime:
+            raise
+        ok, chk = False, {}
+    if not ok and prime:
+        # ngspice's op homotopy lands on a singular or false OPAx197 state at some biases. Prime every node (internal
+        # model nodes included) from a transient that ramps the bias source (bridge divider input, or REF_RAW) from
+        # 0 V, then solve the same operating point from that hint; plausible() still rejects a false solution.
+        node, src, val = prime
+        ramp = replace(c, extra=[x for x in c.extra if not x.startswith(src + ' ')]
+                       + [f"{src} {node} 0 PWL(0 0 2m {val:.6g} 5m {val:.6g})"])
+        full = circuit.tran_nodeset(circuit.deck(elems, ramp, an), 'tran 1u 5m 0 2u', skip=(node, 'vcc', 'vee'))
+        out, files = circuit.run(circuit.deck(elems, c, an, nodeset=full))
+        ok, chk = plausible(out)
+        hint = 'transient'
+    if not ok:
         raise RuntimeError(f'implausible operating point {chk}')
     pts = []
     for line in files['lg.dat'].splitlines():
@@ -568,7 +655,7 @@ def stability_job(job):
         except (ValueError, IndexError):
             continue
         pts.append((f, complex(re_, im)))
-    return {'name': job['name'], 'sec': sec, **margins(pts)}
+    return {'name': job['name'], 'sec': sec, 'op_hint': hint, **margins(pts)}
 
 
 def margins(pts):
@@ -636,6 +723,9 @@ def zin_job(job):
     vcc, vee = rails_for(c.vp, c.vn, c.temp)
     r5, rn5, _ = refs_for(c, vcc, vee)
     port = job['port']
+    if job.get('off'):
+        # Off state: board powered, all TMUX channels commanded off by holding SW_EN at 0 V (fixture source).
+        c = replace(c, extra=c.extra + ['VSWOFF sw_en 0 DC 0'])
     key = 'v_in' if port == 'J1' else 'v_cv'
     vecs = [{'id': v, 'v_in': 0, 'v_cv': 0, 'a': 0.5, 'b': 0.5, key: v} for v in (-5, -1, 1, 5)]
     tip, cur = ('v(in_tip)', 'i(vsrcj1)') if port == 'J1' else ('v(offset_tip)', 'i(vsrcj2)')
@@ -650,8 +740,88 @@ def zin_job(job):
     v = complex(p[1], p[2])
     i = complex(p[4], p[5])
     z1k = abs(v / -i)
-    return {'name': job['name'], 'port': port, 'temp': c.temp, 'lks': c.lks, 'z_dc_1V_ohm': z1, 'z_dc_5V_ohm': z5,
-            'z_1kHz_ohm': z1k}
+    return {'name': job['name'], 'port': port, 'temp': c.temp, 'lks': c.lks, 'off': int(bool(job.get('off'))),
+            'z_dc_1V_ohm': z1, 'z_dc_5V_ohm': z5, 'z_1kHz_ohm': z1k}
+
+
+def fix_lines(vcc, vee, r5=None, rn5=None, ac_vcc=False):
+    out = [f'VCCB vcc 0 DC {vcc:.9g}' + (' AC 1' if ac_vcc else ''), f'VEEB 0 vee DC {vee:.9g}']
+    if r5 is not None:
+        out += [f'VR5B ref5 0 DC {r5:.9g}', f'VRN5B refn5 0 DC {rn5:.9g}']
+    return out
+
+
+def noise_job(job):
+    """Output noise 20 Hz-20 kHz at OUT_TIP, inputs grounded (0 ohm), manual at the electrical centre: signal bench
+    with every vendor noise generator active and ideal (noiseless) REF5/REFN5 fixtures."""
+    m = model()
+    c = cond_from(job['cond'])
+    vcc, vee = rails_for(c.vp, c.vn, c.temp)
+    r5, rn5, _ = refs_for(c, vcc, vee)
+    c = replace(c, src={**c.src, 'J1': 'DC 0 AC 1'}, extra=c.extra + fix_lines(vcc, vee, r5, rn5))
+    an = ('.control\nop\nnoise v(out_tip) vsrcj1 dec 50 20 20k\nsetplot noise2\necho BEGIN n\nprint onoise_total\n'
+          'echo END\nsetplot noise1\nwrdata ns.dat onoise_spectrum\n.endc')
+    out, files = circuit.run(circuit.deck(m.sig_dc, c, an, noise=True))
+    tot = circuit.parse_prints(out)['n']['onoise_total']
+    spec = [tuple(map(float, ln.split()[:2])) for ln in files['ns.dat'].splitlines() if ln.strip()]
+    dens = {f: next(v for ff, v in spec if ff >= f) for f in (20, 100, 1000, 10000)}
+    return {'name': job['name'], 'g': 2 * c.a - 1, 'signal_uVrms': tot * 1e6,
+            **{f'density_{f}Hz_nV': v * 1e9 for f, v in dens.items()}}
+
+
+def ref_noise_job(job):
+    """Reference-path noise 20 Hz-20 kHz at MANUAL_G (the manual buffer input) with the REF5050, U1C/U1D, RN1, RV2
+    and the wiper guard; vendor noise generators active. The bench starts from a transient-primed powered state."""
+    m = model()
+    c = cond_from(job['cond'])
+    vcc, vee = rails_for(c.vp, c.vn, c.temp)
+    c = replace(c, extra=c.extra + fix_lines(vcc, vee, ac_vcc=True) + ['RFFX fault_n 0 1e9'])
+    an = ('.options gmin=1e-11\n.control\nop\necho BEGIN o\nprint v(ref5) v(refn5)\necho END\n'
+          'noise v(manual_g) vccb dec 50 20 20k\nsetplot noise2\necho BEGIN n\nprint onoise_total\necho END\n.endc')
+    # The hint comes from the convergence-patched models (the noise copies' REF5050 has no transient initial point
+    # at 50 C); both copies share every node outside the noise generators.
+    hint = circuit.tran_nodeset(circuit.deck(m.ref, c, an), 'tran 100u 0.4 0 1m', skip=('vcc', 'vee'))
+    out, _ = circuit.run(circuit.deck(m.ref, c, an, noise=True, nodeset=hint))
+    pr = circuit.parse_prints(out)
+    if abs(pr['o']['v(ref5)'] - 5) > 0.05:
+        raise RuntimeError(f"reference noise bench not in its powered state: {pr['o']}")
+    return {'name': job['name'], 'b': c.b, 'ref_uVrms_at_manual_g': pr['n']['onoise_total'] * 1e6}
+
+
+def thd_job(job):
+    """1 kHz, 9 V peak at OUT_TIP (g=+1, IN 5 V and CV 4 V peak in phase, manual 0): THD+N from a least-squares
+    fundamental fit over five periods after 3 ms, both full-band and limited to 20 kHz; crest deviation for flat tops."""
+    import numpy as np
+    c = cond_from(job['cond'])
+    c = replace(c, a=1.0, b=0.5, src={'J1': 'SIN(0 5 1k)', 'J2': 'SIN(0 4 1k)'})
+    an = ('.options reltol=1e-4\n.control\ntran 0.2u 8m 0 0.5u\nlinearize v(out_tip) v(srcj1)\n'
+          'wrdata th.dat v(out_tip) v(srcj1)\n.endc')
+    variant = job.get('variant', 'full')
+    out, files, fx = tran_full(c, an, variant=variant)
+    rows = np.array(benches.parse_wrdata(files['th.dat'], None))
+    sel = rows[(rows[:, 0] >= 3e-3 - 1e-12) & (rows[:, 0] < 8e-3 - 1e-12)]
+    t = sel[:, 0]
+    res = {'name': job['name'], 'variant': variant, **{k: job['cond'][k] for k in ('rl', 'cl', 'vp', 'vn')}}
+    for label, col in (('out', 1), ('src', 2)):
+        y = sel[:, col]
+        A = np.column_stack([np.sin(2e3 * np.pi * t), np.cos(2e3 * np.pi * t), np.ones_like(t)])
+        coef, *_ = np.linalg.lstsq(A, y, rcond=None)
+        fit = A @ coef
+        r = y - fit
+        amp = math.hypot(coef[0], coef[1])
+        spec = np.fft.rfft(r)
+        f = np.fft.rfftfreq(len(r), t[1] - t[0])
+        band = spec[(f >= 20) & (f <= 20e3)]
+        res[f'{label}_amp_V'] = amp
+        res[f'{label}_thdn_full_pct'] = float(np.sqrt(np.mean(r ** 2)) / (amp / math.sqrt(2)) * 100)
+        res[f'{label}_thdn_20k_pct'] = float(np.sqrt(2 * np.sum(np.abs(band) ** 2)) / len(r) / (amp / math.sqrt(2)) * 100)
+        crest = np.abs(fit - coef[2]) >= 0.95 * amp
+        res[f'{label}_crest_dev_mV'] = float(np.max(np.abs(r[crest])) * 1e3)
+        if label == 'out':
+            mags = np.abs(np.fft.rfft(y)) * 2 / len(y)
+            for h in (2, 3, 5):
+                res[f'h{h}_dBc'] = float(20 * math.log10(mags[np.argmin(np.abs(f - h * 1e3))] / amp + 1e-30))
+    return res
 
 
 def fault_job(job):
@@ -702,25 +872,64 @@ def short_job(job):
              'r25_r26_W': (r['v(out_amp)'] - r['v(out_drv)']) ** 2 / 998} for v, r in zip(vecs, res)]
 
 
-def inrush_rows(quick, icc=0.026, iee=0.025):
-    """Supply bench: J4 rises 0 -> 12.6 V with stated rise times; downstream ICs as current sinks that scale with
-    rail voltage up to the measured steady draw. The REF5050/U1C/U1D start-up current is not included."""
+INRUSH_RISES = (1e-6, 1e-4, 1e-3, 2e-3, 5e-3, 1e-2)
+
+
+def inrush_case(rise, cap_model, icc, iee):
+    """Supply bench: J4 rises linearly 0 -> 12.6 V in `rise`; downstream ICs as current sinks that scale with rail
+    voltage up to the measured steady draw. The REF5050/U1C/U1D start-up current is not included."""
     m = model()
+    c = Cond(vp=12.6, vn=12.6, cap_model=cap_model,
+             rail_spec={'pos': benches.pwl([(0, 0), (rise, 12.6)]), 'neg': benches.pwl([(0, 0), (rise, 12.6)])},
+             extra=[f'BLP vcc 0 I={{{icc:.6g}*min(max(v(vcc)/11.6,0),1)}}',
+                    f'BLN 0 vee I={{{iee:.6g}*min(max(-v(vee)/11.6,0),1)}}'])
+    # abstol 1 uA: with the expression capacitors ('bias') ngspice's charge branches stall the step control at the
+    # default/1e-10 abstol once the rails settle; every gated current here is >= 1 mA.
+    an = (('.options abstol=1e-6\n' if cap_model == 'bias' else '')
+          + f'.control\ntran {rise / 100:.3g} {max(0.12, 3 * rise):.3g} 0 {max(rise / 50, 1e-7):.3g}\n'
+          'meas tran ipk max i(vpos)\nmeas tran ipmin min i(vpos)\nmeas tran ink max i(vneg)\nmeas tran inmin min i(vneg)\n'
+          'meas tran ip100 find i(vpos) at=0.1\nmeas tran in100 find i(vneg) at=0.1\n.endc')
+    out, _ = circuit.run(circuit.deck(m.sup, c, an))
+    r = benches.meas(out)
+    row = {'rise_s': rise, 'cap_model': cap_model, 'peak_pos_A': max(abs(r['ipk']), abs(r['ipmin'])),
+           'peak_neg_A': max(abs(r['ink']), abs(r['inmin'])),
+           'pos_at_100ms_A': abs(r['ip100']), 'neg_at_100ms_A': abs(r['in100'])}
+    row['pass'] = int(max(row['peak_pos_A'], row['peak_neg_A']) <= 0.150
+                      and max(row['pos_at_100ms_A'], row['neg_at_100ms_A']) < 0.040)
+    return row
+
+
+def inrush_task(t):
+    return inrush_case(*t)
+
+
+def min_passing_rise(cap_model, icc, iee, lo, hi, steps=8):
+    """Bisection on the J4 rise time between a failing `lo` and a passing `hi` (log scale)."""
     rows = []
-    for rise in ((1e-6, 1e-4, 1e-3, 2e-3, 5e-3, 1e-2) if not quick else (1e-3,)):
-        c = Cond(vp=12.6, vn=12.6, rail_spec={'pos': benches.pwl([(0, 0), (rise, 12.6)]),
-                                               'neg': benches.pwl([(0, 0), (rise, 12.6)])},
-                 extra=[f'BLP vcc 0 I={{{icc:.6g}*min(max(v(vcc)/11.6,0),1)}}',
-                        f'BLN 0 vee I={{{iee:.6g}*min(max(-v(vee)/11.6,0),1)}}'])
-        an = (f'.control\ntran {rise / 100:.3g} {max(0.12, 3 * rise):.3g} 0 {max(rise / 50, 1e-7):.3g}\n'
-              'meas tran ipk max i(vpos)\nmeas tran ipmin min i(vpos)\nmeas tran ink max i(vneg)\nmeas tran inmin min i(vneg)\n'
-              'meas tran ip100 find i(vpos) at=0.1\nmeas tran in100 find i(vneg) at=0.1\n.endc')
-        out, _ = circuit.run(circuit.deck(m.sup, c, an))
-        r = benches.meas(out)
-        rows.append({'rise_s': rise, 'peak_pos_A': max(abs(r['ipk']), abs(r['ipmin'])),
-                     'peak_neg_A': max(abs(r['ink']), abs(r['inmin'])),
-                     'pos_at_100ms_A': abs(r['ip100']), 'neg_at_100ms_A': abs(r['in100'])})
-    return rows
+    for _ in range(steps):
+        mid = math.sqrt(lo * hi)
+        r = inrush_case(mid, cap_model, icc, iee)
+        rows.append({**r, 'bisection': 1})
+        lo, hi = (lo, mid) if r['pass'] else (mid, hi)
+    return hi, rows
+
+
+def inrush_rows(pool, quick, icc=0.026, iee=0.025):
+    """Peak per rail for each listed J4 rise time with the typical DC-bias capacitance ('bias') and with every MLCC
+    at C0 x 1.1 and no bias derating ('max'), then the minimum passing rise time per model by bisection."""
+    rises = INRUSH_RISES if not quick else (1e-3, 1e-2)
+    tasks = [(r, cm, icc, iee) for cm in ('bias', 'max') for r in rises]
+    rows = pmap(pool, inrush_task, tasks)
+    mins = {}
+    for cm in ('bias', 'max'):
+        ok = sorted(r['rise_s'] for r in rows if r['cap_model'] == cm and r['pass'])
+        bad = sorted(r['rise_s'] for r in rows if r['cap_model'] == cm and not r['pass'])
+        if ok and bad and bad[-1] < ok[0] and not quick:
+            mins[cm], extra = min_passing_rise(cm, icc, iee, bad[-1], ok[0])
+            rows += extra
+        else:
+            mins[cm] = ok[0] if ok and (not bad or bad[-1] < ok[0]) else None
+    return rows, mins
 
 
 def reversal_rows():
@@ -783,7 +992,7 @@ def gate(name, limit, worst, vector, status, fidelity, note=''):
             'model_fidelity': fidelity, 'note': note}
 
 
-FID_SIG = ('OPAx197 TI vendor PSpice (noise generators neutralised); TMUX7412F behavioural substitute; BAT54S/BAS16GW '
+FID_SIG = ('OPAx197 TI vendor PSpice (noise generators neutralised); TMUX7412F behavioural substitute; BAV199/BAS16GW '
            'datasheet-fitted substitutes; ideal VCC/VEE/REF5/REFN5 fixture values from the supply and REF5050 benches')
 FID_REF = 'REF5050 TI vendor PSpice (noise neutralised, node-62 aid); OPAx197 vendor; ideal VCC/VEE fixture'
 FID_CMP = 'LM393B via TI LM2903B vendor PSpice; ' + FID_SIG
@@ -797,6 +1006,10 @@ def record(out: Path):
     """Copy one run's summaries into results/ (large per-vector CSVs gzipped with a fixed mtime)."""
     rec = HERE / 'results'
     rec.mkdir(exist_ok=True)
+    # Replace the previous recorded run (top-level files only; results/history/ keeps earlier baselines).
+    for p in rec.iterdir():
+        if p.is_file():
+            p.unlink()
     for p in sorted(out.iterdir()):
         if p.name in BIG:
             with p.open('rb') as src, gzip.GzipFile(rec / (p.name + '.gz'), 'wb', mtime=0) as dst:
@@ -953,8 +1166,8 @@ def main():
             gates.append(gate('REF5/REFN5 loaded accuracy incl. FF sink (~5 mA via R5)', 'within 12 mV', f'{ww:.2f} mV',
                               f"vp{w['vp']} vn{w['vn']} T{w['temp']} corner{w['corner']} FF {w['ff_ohm']} ohm",
                               'PASS' if ww <= 12 else 'FAIL', FID_REF,
-                          'REF5050 placed at the absolute data-sheet bound (0.05 % + 3 ppm/K); R7/R8 opposing 0.05 % '
-                          '+ 10 ppm/K; U1C/U1D +-100 uV.'))
+                          'REF5050 placed at the absolute data-sheet bound (0.05 % + 3 ppm/K); RN1 elements opposing '
+                          '0.05 % matching + 5 ppm/K tracking, package 0.05 %/5 ppm/K; U1C/U1D +-100 uV.'))
             stk = max(max(abs(r['err5_mV']), abs(r['errn5_mV'])) + abs(r['model_offset_mV']) for r in rows)
             gates.append(gate('REF accuracy if the vendor model offset is stacked on the bound (report)', 'report',
                           f'{stk:.2f} mV', 'same corners', 'REPORT', FID_REF,
@@ -1065,10 +1278,13 @@ def main():
             for sec in OPAS:
                 loads = [(1e4, 0.0), (1e4, 2.2e-9), (1e5, 0.0), (1e4, 10e-9)] if sec == 'U3A' else [(1e4, 2.2e-9)]
                 biases = [(0, 0)]
+                if sec in ('U1C', 'U1D'):
+                    biases = [(0, 0), (0, 5.0)]
                 if sec in ('U3B', 'U3C', 'U3D', 'U3A'):
                     biases = [(-5, 0), (-2.5, 0), (-1, 0), (1, 0), (2.5, 0), (5, 0)] if sec != 'U3A' else [(0, 0)]
-                for (rl, cl), (vin, _) in itertools.product(loads, biases):
-                    jobs.append({'name': f'{sec} RL{rl:.0f} CL{cl:g} bias{vin:+g}', 'sec': sec, 'fbnet': fb[sec], 'bias': vin,
+                for (rl, cl), (vin, rb) in itertools.product(loads, biases):
+                    jobs.append({'name': f'{sec} RL{rl:.0f} CL{cl:g} bias{vin:+g}' + (f' ref{rb:g}' if rb else ''),
+                                 'sec': sec, 'fbnet': fb[sec], 'bias': vin, 'ref_bias': rb,
                                  'cond': cond_dict(rl=rl, cl=cl, a=1.0), 'stress': cl >= 10e-9})
             rows = []
             for r in pmap(pool, safe_stability, jobs):
@@ -1085,7 +1301,8 @@ def main():
                               f"PM {pm} ({w['name']}); GM {wg['gm_db']:.1f} dB ({wg['name']})" if wg else f'PM {pm}',
                               w['name'], 'FAIL' if bad else 'PASS', FID_SIG,
                               f'{len(ran)} cases. Bridge drivers at +-1/+-2.5/+-5 V monitor input (dead zone at 0 V by design); '
-                              'REF buffers at 0 V bias (see README).'))
+                              'REF buffers at 0 V and at the 5 V REF_RAW bias (transient-primed operating point where '
+                              'ngspice op fails; op_hint column).'))
             if notrun:
                 gates.append(gate('Loop stability, cases without a DC operating point', 'PM>=50 deg, GM>=8 dB', '-',
                                   '; '.join(r['name'] for r in notrun), 'NOT RUN', FID_SIG,
@@ -1111,23 +1328,38 @@ def main():
     if on('zin'):
         with guard('zin', gates):
             jobs = []
-            for port, t, lks in itertools.product(('J1', 'J2'), ((0, 25, 50) if not a.quick else (25,)), (0.0, 1.29)):
+            for port, t, lks in itertools.product(('J1', 'J2'), ((0, 25, 50) if not a.quick else (25,)), (0.0, LKS_MAX)):
                 jobs.append({'name': f'zin {port} T{t} lks{lks}', 'port': port, 'cond': cond_dict(temp=t, lks=lks, rs_in=0, rs_cv=0, ron=25.0)})
+            for port in ('J1', 'J2'):
+                jobs.append({'name': f'zin-off {port} T25', 'port': port, 'off': True, 'cond': cond_dict(rs_in=0, rs_cv=0)})
             rows = pmap(pool, zin_job, jobs)
             write_csv(out / 'zin.csv', rows)
-            dc = [x for r in rows for x in (r['z_dc_1V_ohm'], r['z_dc_5V_ohm'])]
-            ac = [r['z_1kHz_ohm'] for r in rows]
-            gates.append(gate('Input impedance DC (incremental +-1, +-5 V)', '98-102 kOhm', f'{min(dc) / 1e3:.3f}-{max(dc) / 1e3:.3f} kOhm', '-',
-                              'PASS' if all(98e3 <= z <= 102e3 for z in dc) else 'FAIL', FID_SIG))
+            on_rows = [r for r in rows if not r['off']]
+            dc = [x for r in on_rows for x in (r['z_dc_1V_ohm'], r['z_dc_5V_ohm'])]
+            ac = [r['z_1kHz_ohm'] for r in on_rows]
+            wd = min(on_rows, key=lambda r: min(r['z_dc_1V_ohm'], r['z_dc_5V_ohm']))
+            gates.append(gate('Input impedance DC (incremental +-1, +-5 V)', '98-102 kOhm', f'{min(dc) / 1e3:.3f}-{max(dc) / 1e3:.3f} kOhm',
+                              wd['name'], 'PASS' if all(98e3 <= z <= 102e3 for z in dc) else 'FAIL', FID_SIG,
+                              'Clamp leakage at the fitted BAV199 maximum (lks 1) and at zero.'))
             gates.append(gate('Input impedance |Z| at 1 kHz', '95-105 kOhm', f'{min(ac) / 1e3:.3f}-{max(ac) / 1e3:.3f} kOhm', '-',
-                              'PASS' if all(95e3 <= z <= 105e3 for z in ac) else 'FAIL', FID_SIG, 'Off-state impedance NOT RUN.'))
+                              'PASS' if all(95e3 <= z <= 105e3 for z in ac) else 'FAIL', FID_SIG))
+            off = [r for r in rows if r['off']]
+            if off:
+                gates.append(gate('Off-state input impedance (powered, switches commanded off via SW_EN = 0 V)', 'record (no limit)',
+                                  f"DC {min(min(r['z_dc_1V_ohm'], r['z_dc_5V_ohm']) for r in off):.3g} ohm; 1 kHz "
+                                  f"{min(r['z_1kHz_ohm'] for r in off) / 1e6:.2f} MOhm", '-', 'REPORT',
+                                  'TMUX7412F behavioural substitute: off source = 10 pF + 1 pS + constant leakage; the DC '
+                                  'figure is the substitute, not a data-sheet value',
+                                  'Data sheet bounds instead: IS(OFF) +-2 nA max at +-10 V (-40..85 C, +-15 V table) gives '
+                                  '>=5 GOhm. Unpowered off-state impedance is not modelled (see the isolation row).'))
     if on('lamps'):
         with guard('lamps', gates):
             jobs = []
             for t, s in itertools.product(((0, 25, 50) if not a.quick else (25,)), (1, -1)):
-                dev = {r: s * 0.01 for r in ('R31', 'R34', 'R37')}
-                dev.update({r: -s * 0.01 for r in ('R29', 'R32', 'R35')})
-                jobs.append({'name': f'lamps T{t} corner{s:+d}', 'cond': cond_dict(temp=t, dev=dev, lks=1.29)})
+                dev = {rname(f'{x}_SNS', 'AGND'): s * 0.01 for x in ('LIN', 'LCV', 'LOUT')}
+                dev.update({rname(top, f'{x}_HALF'): -s * 0.01 for top, x in
+                            (('IN_BUFFER', 'LIN'), ('OFFSET_BUFFER', 'LCV'), ('OUT_INTERNAL', 'LOUT'))})
+                jobs.append({'name': f'lamps T{t} corner{s:+d}', 'cond': cond_dict(temp=t, dev=dev, lks=LKS_MAX)})
             rows = flatten(pmap(pool, lamp_job, jobs))
             write_csv(out / 'lamps.csv', rows)
             res = lamp_eval(rows)
@@ -1141,7 +1373,7 @@ def main():
             jobs = []
             for jack, force in itertools.product(('J1', 'J2', 'J3'), (-12.0, 0.0, 12.0)):
                 jobs.append({'name': f'fault {jack} {force:+g} V via 1k', 'jack': jack, 'force': force, 'healthy_in': 2.0,
-                             'cond': cond_dict(ron=25.0, lks=1.29)})
+                             'cond': cond_dict(ron=25.0, lks=LKS_MAX)})
             rows = pmap(pool, fault_job, jobs)
             write_csv(out / 'faults.csv', rows)
             shifts = [abs(r[k]) for r in rows for k in ('in_buffer_shift_mV', 'cv_buffer_shift_mV') if r.get(k) is not None]
@@ -1163,32 +1395,100 @@ def main():
                               'T50', 'REPORT', FID_SUP, 'Downstream IC reverse behaviour not modelled; leakage is the fitted SS14 model.'))
             gates.append(gate('Unpowered isolation (rails grounded/floating, jack forced 0/+-12 V), rail loss, missing wiper, open sense, latch',
                               '<=10 uA per tip, floating rails <0.3 V, no latch', '-', '-', 'NOT RUN',
-                              'requires unpowered vendor-model behaviour and a whole-board operating point',
-                              'Cut-net benches use ideal rail fixtures; the TMUX substitute only switches off.'))
+                              'no model represents the unpowered tip path: TI offers only an IBIS model for TMUX7412F and the '
+                              'project substitute has no powered-off source leakage',
+                              'Every tip meets the TMUX7412F source pin first (S1/S2 for IN/CV, S3/S4 for OUT), so the tip current '
+                              'is the powered-off source leakage. SCDS404B section 7.6 lists IS(FA) Grounded and IS(FA) Floating '
+                              'as +-125 uA typical at VS = +-60 V (-40..125 C), with no maximum and no curve versus VS. That '
+                              'figure alone neither meets nor rules out 10 uA at +-12 V (a resistive scaling would give about '
+                              '25 uA); bench measurement is required.'))
     if on('supply'):
         with guard('supply', gates):
             sup = supply_eval(pool, a.quick)
             write_csv(out / 'supply.csv', sup['rows'])
             gates.append(gate('Steady supply current per rail incl. lamps and CLIP LED', '<=40 mA', sup['worst'], sup['vector'],
                               sup['status'], FID_CMP + '; plus REF bench current'))
-            inr = inrush_rows(a.quick, max(r['icc_A'] for r in sup['rows']), max(r['iee_A'] for r in sup['rows']))
+            inr, mins = inrush_rows(pool, a.quick, max(r['icc_A'] for r in sup['rows']), max(r['iee_A'] for r in sup['rows']))
             write_csv(out / 'inrush.csv', inr)
-            bad = [r for r in inr if max(r['peak_pos_A'], r['peak_neg_A']) > 0.150 or max(r['pos_at_100ms_A'], r['neg_at_100ms_A']) > 0.040]
-            wi = max(inr, key=lambda r: max(r['peak_pos_A'], r['peak_neg_A']))
-            gates.append(gate('Inrush per rail', '<=150 mA, <40 mA within 100 ms',
-                              f"{max(wi['peak_pos_A'], wi['peak_neg_A']) * 1e3:.1f} mA at {wi['rise_s'] * 1e3:g} ms rise",
-                              'rise times ' + ', '.join(f"{r['rise_s'] * 1e3:g} ms" for r in inr),
-                              'FAIL' if bad else 'PASS', FID_SUP,
-                              'J4 source rise time is not specified in LIMITS.md; every listed rise time is required to pass. '
-                              'Cable inductance and PSU current limit are not modelled.'))
+            for cm, label in (('bias', 'typical DC-bias capacitance'), ('max', 'MLCC at C0 x 1.1, no bias derating')):
+                listed = [r for r in inr if r['cap_model'] == cm and not r.get('bisection')]
+                wi = max(listed, key=lambda r: max(r['peak_pos_A'], r['peak_neg_A']))
+                gates.append(gate(f'Inrush per rail vs J4 rise time ({label})', '<=150 mA, <40 mA within 100 ms',
+                                  '; '.join(f"{r['rise_s'] * 1e3:g} ms: {max(r['peak_pos_A'], r['peak_neg_A']) * 1e3:.0f} mA"
+                                            for r in listed),
+                                  f"worst {wi['rise_s'] * 1e3:g} ms rise", 'PASS' if all(r['pass'] for r in listed) else 'FAIL',
+                                  FID_SUP, 'J4 rise time is not specified in LIMITS.md: every listed rise time is gated. '
+                                  'Cable inductance and PSU current limit are not modelled.'))
+                mn = mins.get(cm)
+                gates.append(gate(f'Minimum J4 rise time that meets the inrush limit ({label}) - author decision',
+                                  'report', f'{mn * 1e3:.3g} ms' if mn else 'not found in the listed range', 'bisection, 8 steps',
+                                  'REPORT', FID_SUP, 'LIMITS.md states no J4 rise time; choosing one is a specification '
+                                  'decision, not a simulation result.'))
+            icc_s, iee_s = max(r['icc_A'] for r in sup['rows']), max(r['iee_A'] for r in sup['rows'])
+            lim = limiter.study(m.sup, (1e-3,) if a.quick else (1e-6, 1e-4, 1e-3, 2e-3), icc_s, iee_s, a.quick)
+            write_csv(out / 'limiter.csv', lim)
+            ser = [r for r in lim if r.get('kind') == 'series']
+            fet = [r for r in lim if r.get('kind') == 'softfet']
+            bjt = next(r for r in lim if r.get('kind', '').startswith('bjt'))
+            gates.append(gate('Inrush limiter feasibility within 40 mA steady and 0.45 V + 40 mA x 2.2 ohm entry drop', 'report',
+                              f"present drop {lim[0]['steady_drop_V']:.3f} V of {limiter.BUDGET_V:.3f} V; series R needs "
+                              + ', '.join(f"{r['r_series_ohm']:.3g} ohm ({r['steady_drop_V']:.2f} V) at {r['rise_s'] * 1e3:g} ms" for r in ser)
+                              + f"; soft-start FET peak {max(r['peak_A'] for r in fet) * 1e3:.0f} mA at every rise, drop "
+                              f"{fet[0]['steady_drop_V']:.3f} V; BJT limit drop {bjt['steady_drop_V']:.2f} V",
+                              'J4 rise ' + ', '.join(f"{r['rise_s'] * 1e3:g} ms" for r in fet), 'REPORT',
+                              FID_SUP + '; generic level-1 MOSFETs (see limiter.py)',
+                              'Trade-off in README. A larger series resistor only meets 150 mA at slow J4 rises and spends '
+                              'the drop budget; a gate-RC/Miller soft-start FET per rail holds the peak independent of the J4 '
+                              'rise for a few mV of drop, at the cost of about five parts per rail, a slower (~6 ms) rail '
+                              'ramp and a new evidence chain. No limiter part is chosen.'))
             th = thermal_rows(sup)
             write_csv(out / 'thermal.csv', th)
             wt = max(th, key=lambda r: r['tj_C'])
             gates.append(gate('Thermal estimate at 50 C ambient', 'Tj <=105 C (estimate)', f"{wt['tj_C']:.1f} C", wt['part'],
                               'PASS' if wt['tj_C'] <= 105 else 'FAIL', 'data-sheet RthJA x simulated supply power (upper bound, output power not subtracted)',
                               'Case rise after 30 min needs a thermal model of the board (NOT RUN).'))
-    gates.append(gate('Noise 20 Hz-20 kHz', '<=100 uVrms', '-', '-', 'NOT RUN', 'vendor noise generators neutralised for convergence'))
-    gates.append(gate('THD+N 1 kHz 9 V peak', '<=0.2 %, no flat tops', '-', '-', 'NOT RUN', 'not simulated'))
+    if on('noise'):
+        with guard('noise', gates):
+            gs = (0.0, 0.5, 1.0)
+            rls = (1e4,) if a.quick else (1e4, 1e5)
+            temps = (25,) if a.quick else (25, 50)
+            jobs = [{'name': f'noise g{2 * ga - 1:+g} RL{rl:.0f} T{t}', 'cond': cond_dict(rs_in=0, rs_cv=0, a=ga, b=0.5, rl=rl, temp=t)}
+                    for ga, rl, t in itertools.product(gs, rls, temps)]
+            rows = pmap(pool, noise_job, jobs)
+            rn = {t: ref_noise_job({'name': f'ref noise T{t}', 'cond': cond_dict(b=0.5, temp=t)}) for t in temps}
+            for r, j in zip(rows, jobs):
+                rr = rn[j['cond']['temp']]['ref_uVrms_at_manual_g']
+                r['ref_uVrms'] = rr
+                r['total_uVrms'] = math.hypot(r['signal_uVrms'], rr)
+            write_csv(out / 'noise.csv', rows)
+            w = max(rows, key=lambda r: r['total_uVrms'])
+            gates.append(gate('Noise 20 Hz-20 kHz unweighted, inputs grounded, centre manual, g=-1/0/+1', '<=100 uVrms',
+                              f"{w['total_uVrms']:.2f} uVrms (signal {w['signal_uVrms']:.2f}, reference {w['ref_uVrms']:.2f})",
+                              w['name'], 'PASS' if w['total_uVrms'] <= 100 else 'FAIL',
+                              'OPAx197 and REF5050 TI vendor PSpice with their noise generators active (noise-analysis copies, '
+                              'see fetch.NOISE_PATCHES); resistor thermal noise; TMUX7412F substitute noiseless apart from RON',
+                              'Signal bench with ideal REF5/REFN5 plus the reference bench noise at MANUAL_G added in power '
+                              '(unity, flat transfer to OUT_TIP per the frequency gate). Excludes pickup, lamp switching and '
+                              'supply noise.'))
+    if on('thd'):
+        with guard('thd', gates):
+            loads = [(1e4, 2.2e-9)] if a.quick else [(1e4, 0.0), (1e4, 2.2e-9), (1e5, 2.2e-9)]
+            rails = [(12.0, 12.0)] if a.quick else [(11.4, 11.4), (12.6, 12.6)]
+            jobs = [{'name': f'thd vp{vp} vn{vn} RL{rl:.0f} CL{cl:g}', 'cond': cond_dict(vp=vp, vn=vn, rl=rl, cl=cl)}
+                    for (vp, vn), (rl, cl) in itertools.product(rails, loads)]
+            rows = pmap(pool, thd_job, jobs)
+            write_csv(out / 'thd.csv', rows)
+            w = max(rows, key=lambda r: r['out_thdn_20k_pct'])
+            wc = max(rows, key=lambda r: r['out_crest_dev_mV'])
+            ok = all(r['out_thdn_20k_pct'] <= 0.2 and r['out_crest_dev_mV'] <= 18 for r in rows)
+            gates.append(gate('THD+N 1 kHz 9 V peak at OUT_TIP (g=+1, IN 5 V + CV 4 V peak)', '<=0.2 % (20 Hz-20 kHz), no flat tops '
+                              '(crest deviation <=18 mV = 0.2 % of 9 V)',
+                              f"{w['out_thdn_20k_pct']:.2g} % (numerical floor {w['src_thdn_20k_pct']:.1g} %); crest {wc['out_crest_dev_mV']:.3f} mV; "
+                              f"amplitude {min(r['out_amp_V'] for r in rows):.3f} V",
+                              w['name'], 'PASS' if ok else 'FAIL', FID_CMP,
+                              'Shows no clipping or flat tops at 9 V peak on the lowest rails. The macromodels are near-linear '
+                              'in this range and the TMUX substitute has constant RON, so the THD figure is not a distortion '
+                              'prediction; hardware analyser measurement remains required.'))
     if pool:
         pool.close()
         pool.join()
@@ -1274,10 +1574,17 @@ def supply_eval(pool, quick):
         r5, rn5, rr = refs_for(c, vcc, vee)
         vecs = [{'id': f'ovl{s:+d}', 'v_in': 5 * s, 'v_cv': 5 * s, 'a': 1.0, 'b': 0.5 + 0.5 * s} for s in (1, -1)]
         vecs += [{'id': f'nine{s:+d}', 'v_in': 5 * s, 'v_cv': 4 * s, 'a': 1.0, 'b': 0.5} for s in (1, -1)]
-        res = benches.signal_sequence(m, c, vecs, ['i(vccb)', 'i(veeb)', 'i(vledd20)', 'i(vledd9)', 'i(vledd14)', 'i(vledd19)']
-                                      + [f'i(vio{s.lower()})' for s in SIG_OPAS] + [f'i(vip{s.lower()})' for s in SIG_OPAS]
-                                      + [f'i(vin{s.lower()})' for s in SIG_OPAS] + ['i(vipu4a)', 'i(vipu4b)', 'i(vinu4a)', 'i(vinu4b)', 'i(vipu5)'],
-                                      rails=(vcc, vee), refs=(r5, rn5), variant='full')
+        probes = (['i(vccb)', 'i(veeb)', 'i(vledd20)', 'i(vledd9)', 'i(vledd14)', 'i(vledd19)']
+                  + [f'i(vio{s.lower()})' for s in SIG_OPAS] + [f'i(vip{s.lower()})' for s in SIG_OPAS]
+                  + [f'i(vin{s.lower()})' for s in SIG_OPAS] + ['i(vipu4a)', 'i(vipu4b)', 'i(vinu4a)', 'i(vinu4b)', 'i(vipu5)'])
+        try:
+            res = benches.signal_sequence(m, c, vecs, probes, rails=(vcc, vee), refs=(r5, rn5), variant='full')
+        except RuntimeError:
+            # The four-vector deck can abort when the bridges pass through their dead zone between vectors; each
+            # vector then runs alone from zero stimulus (logged).
+            circuit.note_retry(f'supply vp{vp} T{t}: vectors run singly')
+            res = [benches.signal_sequence(m, c, [v], probes, rails=(vcc, vee), refs=(r5, rn5), variant='full')[0]
+                   for v in vecs]
         for v, r in zip(vecs, res):
             icc = -r['i(vccb)'] - rr['icc']
             iee = -r['i(veeb)'] - rr['iee']
