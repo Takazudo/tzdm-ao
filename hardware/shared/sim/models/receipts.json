@@ -54,7 +54,14 @@
       "fidelity": "behavioural substitute"
     },
     {
-      "part": "BAT54S,215 and BAS16GW-QX",
+      "part": "BAV199-7-F",
+      "attempt": "https://www.diodes.com/part/view/BAV199 (product page that lists the Diodes Inc. SPICE model) answered HTTP 403 on 2026-12-17; not circumvented.",
+      "reason": "No vendor SPICE model retrieved; the study scope asks for a data-sheet fit.",
+      "substitute": "models/fitted-diodes.lib D_BAV199_MAXVF (maximum-VF table) inside subckt BAV199_LEAK with a reverse-leakage element scaled to the IR maxima (5 nA at 75 V 25 C, 80 nA at 75 V 150 C) and shaped by the typical Fig. 3 curve, from https://www.diodes.com/assets/Datasheets/ds30232.pdf DS30232 Rev. 12-2 (sha256 9f9bf1807d06ef4c3fa850872613796971618ea841d48f8298f64ecf36848654, retrieved 2026-12-17).",
+      "fidelity": "datasheet-fitted substitute"
+    },
+    {
+      "part": "BAS16GW-QX (and historical BAT54S,215, no longer fitted)",
       "attempt": "https://www.nexperia.com/product/BAT54S, https://assets.nexperia.com/documents/spice-model/BAT54S.prm and BAS16GW.prm",
       "reason": "HTTP 403 Access Denied (CDN bot policy) on 2026-12-17; not circumvented.",
       "substitute": "models/fitted-diodes.lib D_BAT54_MAXVF / D_BAS16GW_MAXVF fitted to the Nexperia maximum-VF tables, with leakage elements from the data-sheet IR values. Data sheets read from the pinned zudo-osc-hole-field d999b92 copies circuit/sources/ic-library/BAT54S.pdf (sha256 0baaac4f52b05b5d41932c445eb8dddc636e464b1f717d11ee41b27ba1202fe7) and BAS16GW-Q.pdf (sha256 36b9d598de374dbdcc666f0516477d958e02471b323842704249e0e447e2be6b).",

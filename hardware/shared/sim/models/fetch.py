@@ -42,20 +42,32 @@ PATCHES = {
     'SLCJ016': [(r'(?i)\bGND\b', 'VMINUS_PIN')],
 }
 PATCH_COUNTS = {'SBOMA34': [1], 'SLIM175': [4, 4, 1], 'SLCJ016': [13]}
+# Noise-analysis copies keep every vendor noise generator. PSpice reads T_ABS=-273.15 on the OPAx197
+# R_NOISELESS model as a noiseless resistor; ngspice ignores T_ABS (checked: a T_ABS divider shows full
+# 4kTR noise), so the noise copy states it with ngspice's own model flag noisy=0.
+NOISE_PATCHES = {
+    'SBOMA34': [(r'(?m)^\.MODEL R_NOISELESS RES \(T_ABS=-273\.15\)\s*$', '.MODEL R_NOISELESS R (noisy=0)')],
+    'SLIM175': [(r'(?m)^D16 62 51 DD\s*$', 'D16 62 51 DD\nCCONV62 62 51 1P')],
+    'SLCJ016': [(r'(?i)\bGND\b', 'VMINUS_PIN')],
+}
+NOISE_PATCH_COUNTS = {'SBOMA34': [1], 'SLIM175': [1], 'SLCJ016': [13]}
 
 
-def patched(entry):
-    """Write and return the convergence-patched copy of a verified vendor model (cache only)."""
+def patched(entry, noise=False):
+    """Write and return the convergence-patched (or, with noise=True, the noise-analysis) copy of a verified
+    vendor model (cache only)."""
     import re
     src = path_of(entry)
     text = src.read_text(encoding='latin-1')
-    for (pat, rep), want in zip(PATCHES[entry['id']], PATCH_COUNTS[entry['id']]):
+    patches, counts = (NOISE_PATCHES, NOISE_PATCH_COUNTS) if noise else (PATCHES, PATCH_COUNTS)
+    for (pat, rep), want in zip(patches[entry['id']], counts[entry['id']]):
         text, n = re.subn(pat, rep, text)
         if n != want:
             raise SystemExit(f"{entry['id']}: convergence patch matched {n} times, expected {want}; review the model")
-    out = src.with_suffix('.conv.lib')
-    header = (f"* Patched copy of {entry['file']} (sha256 {entry['file_sha256']}); see PATCHES in fetch.py "
-              "(noise generators neutralised, convergence aids, ngspice GND alias).\n")
+    out = src.with_suffix('.noise.lib' if noise else '.conv.lib')
+    header = (f"* Patched copy of {entry['file']} (sha256 {entry['file_sha256']}); see "
+              + ("NOISE_PATCHES in fetch.py (vendor noise kept, ngspice noiseless-resistor flag, node-62 aid, GND alias).\n"
+                 if noise else "PATCHES in fetch.py (noise generators neutralised, convergence aids, ngspice GND alias).\n"))
     if not out.exists() or out.read_text(encoding='latin-1') != header + text:
         out.write_text(header + text, encoding='latin-1')
     return out
