@@ -1,0 +1,35 @@
+---
+title: "tzdm-ao-3u"
+description: "Eurorack 3U at 4HP: routed four-layer card, FR-4 panel, depth stack and fab outputs. Physical hold."
+sidebar_position: 4
+---
+
+One [shared channel](/docs/architecture/overview/) on ±12 V. **Unverified · physical hold**. Routed and DRC-clean, with fab data for review. Nothing is ordered, fitted or bench-proven. [Parts list (BOM)](/docs/project/tzdm-ao-3u/bom/)
+
+## 4HP selected: 2HP is 2.55 mm short and 3HP did not route
+
+At 2HP the pot courtyard margin to the card edge is −2.55 mm per side. 3HP passed every mechanical check only with a precision outline, and ten routing attempts left at least five connections open. 4HP passes at the regular ±0.20 mm outline.
+
+## Card and panel
+
+| Item | Value |
+| --- | --- |
+| Card | 19.20 × 108.00 mm, 4 layers, 0.8 mm (JLC04081H-3313), In2 one AGND plane over 85 % of the card |
+| Parts | 91 fitted on 32 lines plus 6 test pads; 30 on the panel side, 67 rear |
+| Panel | 20.00 × 128.50 mm, 1.6 mm FR-4, black mask, all openings NPTH |
+| Support | Three jack nuts and one M3 × 9.0 mm hex standoff at MH1 |
+| Assembly | JLC Standard PCBA in a 5 × 1 array; 22 THT joints, selective or hand soldered |
+
+## Depth: 15.8 mm bare, 27.8 mm installed (nominal)
+
+Worst case is 16.7 mm bare and 30.7 mm with a mated PHR-3 plug and its bend volume. On a 2.0 mm aluminium panel the jack thread spare after nut and washer falls to 0.05 mm worst case.
+
+## KiCad DRC: 0 violations, 0 unconnected, 0 parity issues
+
+`check_board.py` also checks the In2 plane, lamp-current separation from the summing junctions and references, BOM and CPL against the schematic and inventory, and a panel-side height stack. It rejects six mutated copies.
+
+## Sources at the merged commit
+
+[CAD and fab outputs](https://github.com/Takazudo/tzdm-ao/tree/87fd1db394203742eb94a089134e1973b212f10a/hardware/tzdm-ao-3u/cad) · [Mechanical report](https://github.com/Takazudo/tzdm-ao/blob/87fd1db394203742eb94a089134e1973b212f10a/hardware/tzdm-ao-3u/cad/MECHANICAL.md) · [Board review](https://github.com/Takazudo/tzdm-ao/blob/87fd1db394203742eb94a089134e1973b212f10a/hardware/tzdm-ao-3u/cad/BOARD-REVIEW.md) · [Routing record](https://github.com/Takazudo/tzdm-ao/blob/87fd1db394203742eb94a089134e1973b212f10a/hardware/tzdm-ao-3u/cad/route/ROUTING.md) · [Test register](https://github.com/Takazudo/tzdm-ao/tree/87fd1db394203742eb94a089134e1973b212f10a/hardware/tzdm-ao-3u/test) · [Release hold](https://github.com/Takazudo/tzdm-ao/blob/87fd1db394203742eb94a089134e1973b212f10a/hardware/tzdm-ao-3u/release/README.md)
+
+[BOM](/docs/project/tzdm-ao-3u/bom/) · [Next actions](/docs/project/next-actions/) · [Compare variants](/docs/project/)

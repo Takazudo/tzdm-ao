@@ -1,9 +1,25 @@
 ---
 title: "Channel intent"
-description: "Ideal transfer and overload behavior."
+description: "Signal path, protection, reference and indicators of the shared channel."
 sidebar_position: 2
 ---
 
-ATTEN ± scales IN from −1 through +1. Add the manual OFFSET knob and OFFSET CV at unity. Buffer OUT. Provide signal lights at IN, OFFSET and OUT plus output clip indication.
+ATTEN ± scales IN from −1 through +1. Add the manual OFFSET knob and OFFSET CV at unity. Buffer OUT. Provide signal lights at IN, OFFSET and OUT plus output clip indication. Both variants instantiate one shared schematic with the same references; only board shape, placement and routing differ.
 
-Assume ±12 V rails. A ±5 V offset sweep and the ±10 V clip region are simulation probes. Loaded swing, thresholds, current and recovery are unknown. See [verification](/docs/verification/).
+## One schematic, five functional blocks
+
+| Block | Parts | Role |
+| --- | --- | --- |
+| Power entry | J4, D1–D2 SS14, R1–R2 fusible 2.2 Ω, bulk and local MLCCs | ±12 V from a 3-pin PH header, reverse-polarity blocking, per-rail fusing |
+| Reference | U6 REF5050, RN1 matched pair, op amp buffers | REF5 and REFN5 for the manual offset span |
+| Signal | U1–U3 OPA4197 quads, RN2–RN3 matched 100 kΩ quads, RV1–RV2 | Attenuverter, summer and sign restore, with 10 pF and 22 pF feedback compensation |
+| Jack protection and output | U5 TMUX7412F, D3–D4 BAV199 clamps, R15–R16 499 Ω, R17 Kelvin sense | Fault switches on IN, CV and OUT; Kelvin-sensed output at the J3 tip |
+| Indicators | D5–D20 bridges and LEDs, U4 LM393B | IN, OFFSET CV and OUT level lights; CLIP window comparator |
+
+Exact identities are in the [component catalog](/docs/components/) and the per-board [1U BOM](/docs/project/tzdm-ao-1u/bom/) and [3U BOM](/docs/project/tzdm-ao-3u/bom/).
+
+## Simulated behaviour meets the A2 limits except inrush
+
+On ±12 V the worst simulated loaded error is 38.57 mV against the 100 mV limit for sums within ±9 V. The run places clip onset at 10.01 V and draws 21.31 mA per rail. These are model results, not measurements. See [verification](/docs/verification/) for every gate and its fidelity.
+
+[Shared schematic and generator](https://github.com/Takazudo/tzdm-ao/tree/87fd1db394203742eb94a089134e1973b212f10a/hardware/shared)

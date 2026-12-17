@@ -1,24 +1,60 @@
 ---
 title: "Verification"
-description: "Ideal arithmetic only. Both hardware releases are blocked."
+description: "Schematic, simulation and board gates in place, their results, and the release hold."
 sidebar_position: 1
 ---
 
-Run `python3 verification/check.py` from the repository root. Seven frozen internal sums pass. The 135 combinations use five gains and three values each for input, manual offset and CV. Four positive and four negative overloads include ±15 V ideal sums. Never require that swing at a loaded jack.
+Every result below is a design check on committed files or a model run. There are no bench measurements yet, and `python3 verification/check.py --release` still fails closed.
+
+## Schematic gate passes: `verification/a3.sh`
+
+It checks pinned hashes, the R01 ideal grid (`verification/check.py`), that the shared generator reproduces both variant projects, and, with the pinned upstream checkout, the R01 screen and library rebuild. It then exports both variants, requires empty ERC and identical connectivity, rejects pin and BOM mutations, binds every fitted BOM row to one inventory line and runs the loaded engineering screen.
+
+## Simulation: 23 PASS, 9 REPORT, 2 FAIL, 1 NOT RUN
+
+The full ngspice run of the shared schematic uses TI vendor models for OPA4197, LM393B and REF5050 and datasheet-fitted or behavioural substitutes for the rest.
+
+| Gate | Limit | Worst | Status |
+| --- | --- | --- | --- |
+| Combined loaded error, sums within ±9 V | ≤ 100 mV | 38.57 mV | PASS |
+| Monte Carlo, 1000 draws | ≤ 100 mV | 27.56 mV | PASS |
+| REF5 and REFN5 loaded accuracy | within 12 mV | 8.89 mV | PASS |
+| Clip onset | 9.90–10.10 V | 10.0124 V | PASS |
+| Overload ±15 V recovery to 20 mV | ≤ 1 ms | 15.6 µs | PASS |
+| Loop stability, every amplifier | PM ≥ 50°, GM ≥ 8 dB | 61.1°, 13.4 dB | PASS |
+| Input impedance, DC | 98–102 kΩ | 99.775–100.275 kΩ | PASS |
+| Steady supply current per rail | ≤ 40 mA | 21.31 mA | PASS |
+| Noise 20 Hz–20 kHz | ≤ 100 µVrms | 17.65 µVrms | PASS |
+| Inrush per rail, typical MLCC bias | ≤ 150 mA | 5298 mA at a 1 µs rise | FAIL |
+| Inrush per rail, MLCC without derating | ≤ 150 mA | 5303 mA at a 1 µs rise | FAIL |
+| Unpowered isolation, rail loss, missing wiper, open sense, latch | ≤ 10 µA per tip, no latch | none | NOT RUN |
+
+REPORT rows record stress and author-decision values without a limit; they never count as PASS. The inrush hold is described on [next actions](/docs/project/next-actions/). [Full results and model receipts](https://github.com/Takazudo/tzdm-ao/blob/87fd1db394203742eb94a089134e1973b212f10a/hardware/shared/sim/README.md)
+
+## Board gates pass on both variants
+
+| Check | tzdm-ao-1u | tzdm-ao-3u |
+| --- | --- | --- |
+| KiCad DRC with schematic parity | 0 / 0 / 0 | 0 / 0 / 0 |
+| Fit and panel axis checks | Pass | Pass |
+| BOM and CPL against netlist and inventory | Pass | Pass |
+| Mutated copies rejected | 8 of 8 | 6 of 6 |
+
+Run each with `/usr/bin/python3 hardware/tzdm-ao-{1u,3u}/test/check_board.py`.
+
+## Docs gate checks the published BOM pages
+
+`bash verification/validate.sh` validates the evidence, regenerates the catalog, fails on stale BOM pages (`verification/bom_pages.py --check`), builds the site and checks the exact published routes. `verification/visual.sh` captures the main pages at 390 and 1440 px in both colour schemes.
 
 ## Release evidence
 
 | Check | 1U | 3U |
 | --- | --- | --- |
 | Ideal grid | Pass | Pass |
-| Original minimum-width orientation | Fail | Fail |
-| Panel tolerance | Unknown | Unknown |
-| Mated depth | Unknown | Unknown |
-| Schematic ERC | Unverified | Unverified |
-| Board DRC | Unverified | Unverified |
-| Pin mapping | Unverified | Unverified |
-| Loaded transfer | Unverified | Unverified |
-| Overload recovery | Unverified | Unverified |
+| Schematic ERC | Pass | Pass |
+| Board DRC | Pass | Pass |
+| Model-based simulation | Inrush FAIL, hold | Inrush FAIL, hold |
+| Mated depth | Calculated, not measured | Calculated, not measured |
 | Physical qualification | Hold | Hold |
 
-The [hardware gate](https://github.com/Takazudo/tzdm-ao/tree/main/verification) stays blocked. Manual inventory validation covers no boards.
+The [hardware gate](https://github.com/Takazudo/tzdm-ao/tree/87fd1db394203742eb94a089134e1973b212f10a/verification) stays blocked until Moya signs physical qualification for each height.

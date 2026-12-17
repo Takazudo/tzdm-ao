@@ -1,18 +1,26 @@
 ---
 title: "AO workspace"
-description: "One channel in two panel formats."
+description: "One attenuverter and offset channel, routed for Intellijel 1U and Eurorack 3U. Both on physical hold."
 sidebar_position: 1
 ---
 
-Takazudo Modular (tzdm) uses the same attenuverter and offset circuit in two heights. Both designs are **unverified** and on **physical hold**.
+Takazudo Modular (tzdm) builds the same attenuverter and offset channel in two heights from one [shared schematic](/docs/architecture/overview/). Both boards are routed and pass KiCad DRC. Nothing is ordered or bench-proven, and both stay on **physical hold**.
 
-## Choose a panel
+## Both boards are routed and DRC-clean; release is held
 
-| Variant | First fit study | Layout owner |
-| --- | --- | --- |
-| [tzdm-ao-1u](/docs/project/tzdm-ao-1u/) | Intellijel 1U from 10HP | A4 |
-| [tzdm-ao-3u](/docs/project/tzdm-ao-3u/) | Eurorack 3U from 2HP | A5 |
+| Variant | Width | Board | Bare / installed depth, nominal (worst) | Parts |
+| --- | --- | --- | --- | --- |
+| [tzdm-ao-1u](/docs/project/tzdm-ao-1u/) | Intellijel 1U, 14HP | 70.00 × 21.60 mm, 4 layers, 0.8 mm | 15.8 (16.15) / 27.8 (30.55) mm | [BOM](/docs/project/tzdm-ao-1u/bom/) |
+| [tzdm-ao-3u](/docs/project/tzdm-ao-3u/) | Eurorack 3U, 4HP | 19.20 × 108.00 mm, 4 layers, 0.8 mm | 15.8 (16.7) / 27.8 (30.7) mm | [BOM](/docs/project/tzdm-ao-3u/bom/) |
 
-[Start the fit study](/docs/project/next-actions/) or check the [R01 arithmetic](/docs/verification/). The [component catalog](/docs/components/) is empty pending exact part approval.
+Installed depth includes a mated PHR-3 power plug and its bend volume. Both boards carry the same 91 fitted parts on 32 lines plus six bare test pads.
 
-[tzdm hub](https://tzdm.zudolab.dev/) · [AO repository](https://github.com/Takazudo/tzdm-ao) · [Frozen inputs](https://github.com/Takazudo/tzdm-ao/tree/70f18d89c8bd2e1b9fca6851de9e5977821c001b/project/reference/ao/r01)
+## Simulation passes every gate except inrush at fast hot-plug
+
+The schematic-derived ngspice run records 23 PASS, 9 REPORT, 2 FAIL and 1 NOT RUN. Both FAIL rows are inrush, which the author keeps as an open hold. See [verification](/docs/verification/) and [next actions](/docs/project/next-actions/).
+
+## Evidence covers 34 inventory lines
+
+The [component catalog](/docs/components/) has one generated record per orderable line. Two lines have open identity or source gaps, and seven have no verified LCSC code. The BOM pages list them per board.
+
+[tzdm hub](https://tzdm.zudolab.dev/) · [AO repository at the merged commit](https://github.com/Takazudo/tzdm-ao/tree/87fd1db394203742eb94a089134e1973b212f10a) · [Decisions](/docs/decisions/)

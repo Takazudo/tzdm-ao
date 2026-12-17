@@ -3,6 +3,7 @@ set -euo pipefail
 python3 verification/check.py
 pnpm circuit:doctor
 pnpm circuit:check
+python3 verification/bom_pages.py --check
 pnpm circuit:generate
 pnpm check
 # Exercise source exclusion without overwriting any existing agent files.
