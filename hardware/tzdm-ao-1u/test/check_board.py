@@ -5,11 +5,14 @@
 On top of check_fit.check (placement, footprints, nets, rail/face envelope, panel holes vs part axes,
 KiCad DRC with schematic parity) this asserts the routed state: zero unrouted connections, no
 tracks on the In1 AGND plane, one continuous filled In1 plane, every zone filled, the Kelvin
-topology of OUT_TIP (drive and sense legs meet only at the J3 tip pad), the committed fab BOM/CPL
-against the netlist, the component-spec inventory and the board, placement.json against the board
+topology of OUT_TIP (drive and sense legs meet only at the J3 tip pad, by geometric copper contact),
+the committed fab BOM/CPL against the netlist, the component-spec inventory and the board, placement.json against the board
 (the 3D envelope model is built from it) and the 3D envelope checks of cad/assembly3d.py.
-It then rejects five mutated copies: missing part, wrong CPL rotation, removed track, shifted jack
-and moved panel hole. Exit 0 only when the design passes and every mutation is rejected.
+It also asserts that no silk text sits under a part body (inside any courtyard on its side) and that the
+J4 pinout is on J4's side within silk.J4_PINOUT_REACH of its courtyard. It then rejects eight mutated
+copies: missing part, wrong CPL rotation, removed track, shifted jack, moved panel hole, a via and a track
+joining the two Kelvin legs mid-segment, and the J4 pinout moved under the RV2 body. Exit 0 only when the
+design passes and every mutation is rejected.
 """
 from math import hypot
 from pathlib import Path
@@ -32,6 +35,7 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(CAD))
 import check_fit as F  # noqa: E402
 import layout as L  # noqa: E402
+import silk as S  # noqa: E402
 
 BOARD = 'tzdm-ao-1u'
 INVENTORY = ROOT / '.claude/skills/component-spec-audit/references/inventory.json'
@@ -88,14 +92,28 @@ def routed(board, fails, info):
             fails.append(f'plane: In1 {net} {outlines} outlines, {a / area:.2f} of the board')
 
 
+def _poly(item, layer):
+    ps = pcbnew.SHAPE_POLY_SET()
+    item.TransformShapeToPolygon(ps, layer, 0, pcbnew.FromMM(0.001), pcbnew.ERROR_INSIDE)
+    return ps
+
+
 def kelvin(board, fails, info):
-    """OUT_TIP copper split at the J3 tip pad: U5.4 (sense) and U5.9 (drive) must land in different islands."""
+    """OUT_TIP copper split at the J3 tip pad: U5.4 (sense) and U5.9 (drive) must land in different islands.
+
+    Islands are built from KiCad's geometric contact test on every shared copper layer, so T-junctions
+    and vias landing mid-segment join items. Two items touching each other only inside the J3 tip pad
+    copper do not join: the pad is the one permitted junction.
+    """
     net = '/AO/OUT_TIP'
+    tip = next(p for p in board.GetPads() if p.GetNetname() == net and
+               p.GetParentFootprint().GetReference() == 'J3' and p.GetNumber() == 'T')
     items = [t for t in board.GetTracks() if t.GetNetname() == net]
-    pads = {f'{p.GetParentFootprint().GetReference()}.{p.GetNumber()}': p
-            for fp in board.GetFootprints() for p in fp.Pads() if p.GetNetname() == net}
-    nodes = [('t', i) for i in range(len(items))] + [('p', k) for k in pads if k != 'J3.T']
-    parent = {n: n for n in nodes}
+    items += [p for p in board.GetPads() if p.GetNetname() == net and p is not tip and
+              not (p.GetParentFootprint().GetReference() == 'J3' and p.GetNumber() == 'T')]
+    keys = [f'{x.GetParentFootprint().GetReference()}.{x.GetNumber()}' if x.GetClass() == 'PAD' else None for x in items]
+    cu = [pcbnew.F_Cu, pcbnew.In1_Cu, pcbnew.In2_Cu, pcbnew.B_Cu]
+    parent = list(range(len(items)))
 
     def find(n):
         while parent[n] != n:
@@ -103,34 +121,74 @@ def kelvin(board, fails, info):
             n = parent[n]
         return n
 
-    def pts(t):
-        return [t.GetStart(), t.GetEnd()] if t.GetClass() != 'PCB_VIA' else [t.GetPosition()]
+    def joined(a, b, ly):
+        sa, sb = a.GetEffectiveShape(ly), b.GetEffectiveShape(ly)
+        if not sa.Collide(sb, 0):
+            return False
+        if not (tip.IsOnLayer(ly) and tip.GetEffectiveShape(ly).Collide(sa, 0) and tip.GetEffectiveShape(ly).Collide(sb, 0)):
+            return True
+        pa, pb, pt = _poly(a, ly), _poly(b, ly), _poly(tip, ly)
+        pa.BooleanSubtract(pt)
+        pb.BooleanSubtract(pt)
+        pa.BooleanIntersection(pb)
+        return pa.Area() > 1e-6 * 1e12   # more than 1e-6 mm2 of shared copper outside the tip pad
 
-    def layers(t):
-        return set(t.GetLayerSet().Seq()) if t.GetClass() == 'PCB_VIA' else {t.GetLayer()}
-
-    tip = pads['J3.T']
     for i, a in enumerate(items):
         for j in range(i + 1, len(items)):
-            b = items[j]
-            if layers(a) & layers(b) and any(p == q and not tip.HitTest(p) for p in pts(a) for q in pts(b)):
-                parent[find(('t', i))] = find(('t', j))
-        for k, pad in pads.items():
-            if k == 'J3.T':
-                continue
-            if any(pad.HitTest(p) and pad.IsOnLayer(lay) for p in pts(a) for lay in layers(a)):
-                parent[find(('t', i))] = find(('p', k))
-    sense, drive = find(('p', 'U5.4')), find(('p', 'U5.9'))
+            if any(items[i].IsOnLayer(ly) and items[j].IsOnLayer(ly) and joined(a, items[j], ly) for ly in cu):
+                parent[find(i)] = find(j)
+    sense, drive = find(keys.index('U5.4')), find(keys.index('U5.9'))
     lengths = {}
     for leg, root in (('sense', sense), ('drive', drive)):
         lengths[leg] = round(sum(mm(t.GetLength()) for i, t in enumerate(items)
-                                 if t.GetClass() != 'PCB_VIA' and find(('t', i)) == root), 2)
+                                 if t.GetClass() == 'PCB_TRACK' and find(i) == root), 2)
     info['kelvin_legs_mm'] = lengths
     if sense == drive:
         fails.append('kelvin: OUT_TIP sense (U5.4) and drive (U5.9) join away from the J3 tip pad')
     for leg, root in (('sense', sense), ('drive', drive)):
-        if not any(find(('t', i)) == root and any(tip.HitTest(p) for p in pts(t)) for i, t in enumerate(items)):
+        if not any(find(i) == root and any(x.IsOnLayer(ly) and tip.IsOnLayer(ly) and
+                                           tip.GetEffectiveShape(ly).Collide(x.GetEffectiveShape(ly), 0) for ly in cu)
+                   for i, x in enumerate(items)):
             fails.append(f'kelvin: {leg} leg does not reach the J3 tip pad')
+
+
+def silkscreen(board, fails, info):
+    """No silk text under a part body (any courtyard on its side), and the J4 pinout beside J4 on J4's side."""
+    texts = [d for d in board.GetDrawings() if d.GetClass() == 'PCB_TEXT']
+    texts += [fp.Reference() for fp in board.GetFootprints() if fp.Reference().IsVisible()]
+    court = {ly: [(fp.GetReference(), fp.GetCourtyard(cy)) for fp in board.GetFootprints()]
+             for ly, cy in ((pcbnew.F_SilkS, pcbnew.F_CrtYd), (pcbnew.B_SilkS, pcbnew.B_CrtYd))}
+    under = []
+    for t in texts:
+        if t.GetLayer() not in court:
+            continue
+        rect = pcbnew.SHAPE_RECT(t.GetBoundingBox())
+        for ref, cy in court[t.GetLayer()]:
+            if cy.OutlineCount() and cy.Collide(rect, 0):
+                under.append(f'{t.GetText()!r} on {pcbnew.LayerName(t.GetLayer())} under {ref}')
+    for u in under:
+        fails.append(f'silk: {u}')
+    info['silk_texts_checked'] = len(texts)
+    j4 = board.FindFootprintByReference('J4')
+    side = pcbnew.B_SilkS if j4.IsFlipped() else pcbnew.F_SilkS
+    jc = j4.GetCourtyard(pcbnew.B_CrtYd if j4.IsFlipped() else pcbnew.F_CrtYd)
+    pin = [t for t in texts if t.GetText() == S.J4_PINOUT]
+    if len(pin) != 1:
+        fails.append(f'silk: {len(pin)} J4 pinout texts')
+        return
+    t = pin[0]
+    gap = None
+    if t.GetLayer() != side:
+        fails.append(f'silk: J4 pinout on {pcbnew.LayerName(t.GetLayer())}, J4 sits on {pcbnew.LayerName(side)}')
+    else:
+        rect = pcbnew.SHAPE_RECT(t.GetBoundingBox())
+        gap = 0.0 if jc.Collide(rect, 0) else next(
+            (k / 100 for k in range(1, 1001) if jc.Collide(rect, pcbnew.FromMM(k / 100))), None)
+        if gap is None or gap > S.J4_PINOUT_REACH:
+            fails.append(f'silk: J4 pinout {gap} mm from the J4 courtyard (limit {S.J4_PINOUT_REACH})')
+    p = t.GetPosition()
+    info['j4_pinout'] = dict(layer=pcbnew.LayerName(t.GetLayer()), gap_to_j4_courtyard_mm=gap,
+                             at=[round(mm(p.x) - L.ORIGIN[0], 3), round(mm(p.y) - L.ORIGIN[1], 3)])
 
 
 def measure(board, comps, nets, info):
@@ -243,6 +301,7 @@ def check(cad, panel, work, fab_dir):
     board = pcbnew.LoadBoard(str(pcb))
     routed(board, fails, info)
     kelvin(board, fails, info)
+    silkscreen(board, fails, info)
     measure(board, comps, nets, info)
     fab(board, comps, fab_dir, fails, info)
     placement(board, cad, fails)
@@ -290,6 +349,39 @@ def mutate(cad, kind):
     elif kind == 'removed track':
         t = next(t for t in b.GetTracks() if t.GetClass() != 'PCB_VIA' and t.GetNetname() == '/AO/OUT_FB')
         b.Remove(t)
+    elif kind in ('kelvin via bridge', 'kelvin track bridge'):
+        # join the sense and drive lanes in the middle of their longest parallel In2 runs (no shared endpoint)
+        lane = {}
+        for t in b.GetTracks():
+            if t.GetClass() == 'PCB_TRACK' and t.GetNetname() == '/AO/OUT_TIP' and t.GetLayer() == pcbnew.In2_Cu \
+                    and t.GetStart().y == t.GetEnd().y:
+                w = round(mm(t.GetWidth()), 2)
+                if t.GetLength() > lane.get(w, (0, None))[0]:
+                    lane[w] = (t.GetLength(), t)
+        s, d = lane[0.2][1], lane[0.3][1]
+        x = (max(min(s.GetStart().x, s.GetEnd().x), min(d.GetStart().x, d.GetEnd().x)) +
+             min(max(s.GetStart().x, s.GetEnd().x), max(d.GetStart().x, d.GetEnd().x))) // 2
+        if kind == 'kelvin via bridge':
+            v = pcbnew.PCB_VIA(b)
+            v.SetPosition(pcbnew.VECTOR2I(x, (s.GetStart().y + d.GetStart().y) // 2))
+            v.SetWidth(pcbnew.FromMM(0.45))
+            v.SetDrill(pcbnew.FromMM(0.20))
+            v.SetNet(s.GetNet())
+            b.Add(v)
+        else:
+            t = pcbnew.PCB_TRACK(b)
+            t.SetStart(pcbnew.VECTOR2I(x, s.GetStart().y))
+            t.SetEnd(pcbnew.VECTOR2I(x, d.GetStart().y))
+            t.SetWidth(pcbnew.FromMM(0.15))
+            t.SetLayer(pcbnew.In2_Cu)
+            t.SetNet(s.GetNet())
+            b.Add(t)
+    elif kind == 'silk under body':
+        # the J4 pinout dropped onto the front silk at RV2's centre, under the pot body
+        t = next(d for d in b.GetDrawings() if d.GetClass() == 'PCB_TEXT' and d.GetText() == S.J4_PINOUT)
+        t.SetLayer(pcbnew.F_SilkS)
+        t.SetMirrored(False)
+        t.SetPosition(fps['RV2'].GetPosition())
     elif kind == 'shifted jack':
         p = fps['J3'].GetPosition()
         fps['J3'].SetPosition(pcbnew.VECTOR2I(p.x + pcbnew.FromMM(0.3), p.y))
@@ -338,7 +430,8 @@ def main():
         if not a.no_negative:
             report['negative'] = {}
             expect = {'missing part': 'placement', 'wrong cpl rotation': 'cpl', 'removed track': 'unrouted',
-                      'shifted jack': 'axis', 'moved panel hole': 'axis'}
+                      'shifted jack': 'axis', 'moved panel hole': 'axis', 'kelvin via bridge': 'kelvin',
+                      'kelvin track bridge': 'kelvin', 'silk under body': 'silk'}
             for kind, tag in expect.items():
                 root = work / kind.replace(' ', '-')
                 cad = mutated_tree(root)
