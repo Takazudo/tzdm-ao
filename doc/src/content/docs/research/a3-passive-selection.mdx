@@ -1,0 +1,54 @@
+---
+title: "A3 passive selection"
+description: "Exact identities for the four unnamed passive groups and the candidates that were rejected."
+sidebar_position: 10
+---
+
+The owner bundles hold the exact identities, sources, facts and coverage. This page keeps the reasoning and the rejected candidates. Listing checks and stock figures were observed on 2026-12-17; they can change.
+
+## Research question
+
+| Field | Entry |
+|---|---|
+| Research ID | a3-passive-selection |
+| Function or problem being solved | Name an orderable part for the fusible rail resistors, the REFN5 pair, the eight precision 100 kΩ elements and the REF5050 input capacitor |
+| Relevant project requirements | A2 limits in `project/a2/LIMITS.md`: 40 mA steady, 150 mA inrush and 60 mA for 60 s per rail; REFN5 within 12 mV; 35.04 mV ratio allocation; 2.2 µF effective at the REF5050 input |
+| Intended use and operating conditions | ±12 V rails (11.4–12.6 V), 5 V reference, both variants share one schematic |
+| Research date and scope | 2026-12-17, manufacturer documents plus LCSC and JLCPCB listings |
+| Decision this research will inform | Fitted BOM for tzdm-ao-1u and tzdm-ao-3u |
+
+## Candidate register
+
+| Group | Candidate | Exact identity confirmed? | Current disposition |
+|---|---|---|---|
+| R1–2 | Kamaya Electric FRC32C2B2R2JTP | Manufacturer and series yes; the `2R2` value code is not spelled out in the retained data sheet | Selected. No LCSC listing found |
+| R1–2 | TT Electronics FCR series | Yes, series only | Rejected: the range starts at 5.6 Ω |
+| R1–2 | Ordinary 1206 thick-film 2.2 Ω | Yes | Rejected: no fusing characteristic is guaranteed |
+| R1–2 | Chip fuse plus resistor, or PTC | Not assessed | Rejected: adds parts and a separate trip analysis |
+| R7–8 | Vishay Beyschlag ACASN1002U1002P1AT (RN1) | Yes, LCSC C1731904 | Selected |
+| R17–24 | Vishay Beyschlag ACASA1003U1003P1AT (RN2, RN3) | Yes. No LCSC listing found | Selected |
+| R17–24 | Vishay ACASA1003S1003P1AT | Yes, LCSC C1731595 | Rejected: grade S has 15 ppm/K tracking, and no stock was listed |
+| R17–24 | Vishay ACASN1003E1003P1AT | Yes, LCSC C1732388 | Rejected: wrong grade for 0.05% matching |
+| R17–24 | YAGEO RT0603 0.05% discrete | Series only | Rejected: 10 ppm/K parts give about 52.5 mV ratio error |
+| R17–24 | Susumu RG1608N 0.05% discrete | LCSC C1722256 | Rejected: no stock was listed, and no better than the network |
+| C3 | Samsung CL31B475KBHNNNE | Yes, LCSC C51205 | Selected |
+| C3 | Samsung CL31B225KBHNNNE | Yes, LCSC C50254 | Rejected: about 1.93 µF typical at 11.5 V, below 2.2 µF |
+
+## What the evidence establishes
+
+| Research issue | Evidence reference | Interpretation for this use | Limitation |
+|---|---|---|---|
+| Fusing | rec-frc32c2b2r2jtp fusing-power, fusing-time | Fuses at 2.5 W within 30 s on the test board. That is about 1.07 A at 2.2 Ω, far above the 150 mA inrush | The fault current needed to open in a module is not bounded. Coverage stays OPEN |
+| Rail drop | rec-frc32c2b2r2jtp calculations | Worst case is about 0.095 V at 40 mA including +5% and TCR. The A2 nominal is 0.088 V | A2 headroom needs review |
+| REFN5 ratio | rec-acasn1002u1002p1at | Grade U, 0.05% relative, gives at most about 6.25 mV of the 12 mV limit | Calculated from limits, not measured |
+| Summing ratio | rec-acasa1003u1003p1at | The worst ratio term is about 43.8 mV. The allocation is 35.04 mV and the reserve is 6.96 mV | Exceeds the allocation. No 0.05% part is better. A2 budget decision needed |
+| C3 under bias | rec-cl31b475kbhnnne | About 3.78 µF typical at 11.5 V. The screening lower estimate is about 2.79 µF at 12.6 V | Typical bias curve only. NEEDS BENCH |
+| C1, C2, C5 under bias | rec-cl31a106kbhnnne | About 3.55 µF at 11.5 V and 7.28 µF at 5 V, below the A2 10 µF effective wording | No 1206 or 1210 part meets it. A2 decision needed |
+
+## Recommendation and alternatives
+
+Use the selected parts. The FRC32 and ACASA 100 kΩ networks have no LCSC listing, so they need global sourcing or consignment. The summing-ratio allocation and the bulk effective capacitance are A2 questions. A different part does not fix them.
+
+## Next action
+
+Decide the A2 ratio allocation and the bulk capacitance wording. Get a manufacturer confirmation of the FRC32 `2R2` value code. Bench-measure C3 under bias.
