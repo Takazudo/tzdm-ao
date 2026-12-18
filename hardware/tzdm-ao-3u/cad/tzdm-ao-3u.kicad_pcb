@@ -5330,7 +5330,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" ""
+		(property "LCSC" "C2181873"
 			(at 0 0 270)
 			(layer "B.Fab")
 			(hide yes)
@@ -13759,7 +13759,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" ""
+		(property "LCSC" "C137771"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -17832,7 +17832,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" ""
+		(property "LCSC" "C4148360"
 			(at 0 0 270)
 			(layer "B.Fab")
 			(hide yes)
@@ -18095,7 +18095,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" ""
+		(property "LCSC" "C4148360"
 			(at 0 0 270)
 			(layer "B.Fab")
 			(hide yes)
@@ -19199,7 +19199,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" ""
+		(property "LCSC" "C1731054"
 			(at 0 0 270)
 			(layer "B.Fab")
 			(hide yes)
@@ -19551,7 +19551,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" ""
+		(property "LCSC" "C1731054"
 			(at 0 0 270)
 			(layer "B.Fab")
 			(hide yes)

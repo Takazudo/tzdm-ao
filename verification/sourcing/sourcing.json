@@ -1,0 +1,1436 @@
+{
+ "schema_version": 1,
+ "generator": "verification/sourcing/sourcing.py",
+ "baseline_commit": "24bbe31df1308f19af5a840051d8331b9d4eb35c",
+ "observed_utc": "2026-12-18T06:25:26+00:00",
+ "classes": [
+  "basic",
+  "extended",
+  "global-sourcing",
+  "consignment",
+  "unavailable",
+  "manual"
+ ],
+ "note": "Counts derive from the committed fab BOM/CPL and the inventory. A verified LCSC placement has a BOM LCSC code equal to its inventory line, which carries distributor identity evidence in its owner bundle. Stock is a dated observation, not an allocation or order.",
+ "variants": {
+  "tzdm-ao-1u": {
+   "bom": "hardware/tzdm-ao-1u/cad/fab/tzdm-ao-1u-bom.csv",
+   "cpl": "hardware/tzdm-ao-1u/cad/fab/tzdm-ao-1u-cpl.csv",
+   "before": {
+    "placements": 91,
+    "smt_placements": 85,
+    "tht_placements": 6,
+    "tht_joints": 22,
+    "verified_lcsc": 67,
+    "verified_lcsc_smt": 64,
+    "verified_lcsc_tht": 3,
+    "unresolved": 24,
+    "unresolved_smt": 21,
+    "unresolved_tht": 3
+   },
+   "after": {
+    "placements": 91,
+    "smt_placements": 85,
+    "tht_placements": 6,
+    "tht_joints": 22,
+    "verified_lcsc": 73,
+    "verified_lcsc_smt": 70,
+    "verified_lcsc_tht": 3,
+    "unresolved": 18,
+    "unresolved_smt": 15,
+    "unresolved_tht": 3
+   },
+   "by_class": {
+    "basic": 10,
+    "extended": 56,
+    "global-sourcing": 15,
+    "consignment": 0,
+    "unavailable": 4,
+    "manual": 6
+   }
+  },
+  "tzdm-ao-3u": {
+   "bom": "hardware/tzdm-ao-3u/cad/fab/tzdm-ao-3u-bom-jlcpcb.csv",
+   "cpl": "hardware/tzdm-ao-3u/cad/fab/tzdm-ao-3u-cpl-jlcpcb.csv",
+   "before": {
+    "placements": 91,
+    "smt_placements": 85,
+    "tht_placements": 6,
+    "tht_joints": 22,
+    "verified_lcsc": 67,
+    "verified_lcsc_smt": 64,
+    "verified_lcsc_tht": 3,
+    "unresolved": 24,
+    "unresolved_smt": 21,
+    "unresolved_tht": 3
+   },
+   "after": {
+    "placements": 91,
+    "smt_placements": 85,
+    "tht_placements": 6,
+    "tht_joints": 22,
+    "verified_lcsc": 73,
+    "verified_lcsc_smt": 70,
+    "verified_lcsc_tht": 3,
+    "unresolved": 18,
+    "unresolved_smt": 15,
+    "unresolved_tht": 3
+   },
+   "by_class": {
+    "basic": 10,
+    "extended": 56,
+    "global-sourcing": 15,
+    "consignment": 0,
+    "unavailable": 4,
+    "manual": 6
+   }
+  }
+ },
+ "lines": [
+  {
+   "line_id": "line-aphhs1005qwf-d",
+   "mpn": "APHHS1005QWF/D",
+   "manufacturer": "Kingbright",
+   "owner_skill": "component-kingbright-aphhs1005qwf-d",
+   "lcsc": "",
+   "mount": "SMT",
+   "joints_per_placement": 0,
+   "refs": {
+    "tzdm-ao-1u": [
+     "D9",
+     "D14",
+     "D19"
+    ],
+    "tzdm-ao-3u": [
+     "D9",
+     "D14",
+     "D19"
+    ]
+   },
+   "qty_per_board": 3,
+   "assembly_class": "global-sourcing",
+   "stock_state": "no listing",
+   "route": "JLCPCB global sourcing or consignment",
+   "identity_state": "VERIFIED",
+   "source_state": "AVAILABLE",
+   "searches": [
+    {
+     "keyword": "APHHS1005QWF/D",
+     "sha256": "74565aa8b6a4d7983329e75e5a76efd360cacde5690d95047d0656df90a30670",
+     "rows": []
+    },
+    {
+     "keyword": "APHHS1005QWF",
+     "sha256": "313c6fa8b9408f64bf4ba00cbfd4084cc3e1ffdc9f975fabe404ba1f06f7681c",
+     "rows": []
+    },
+    {
+     "keyword": "APHHS1005QWF-D",
+     "sha256": "ea5da02d353e234c0c87dde5509d6a035784dc6ef9548a43ead1bfe38fd5ca8e",
+     "rows": []
+    }
+   ]
+  },
+  {
+   "line_id": "line-bas16gw-qx",
+   "mpn": "BAS16GW-QX",
+   "manufacturer": "Nexperia",
+   "owner_skill": "component-nexperia-bas16gw-qx",
+   "lcsc": "",
+   "mount": "SMT",
+   "joints_per_placement": 0,
+   "refs": {
+    "tzdm-ao-1u": [
+     "D5",
+     "D6",
+     "D7",
+     "D8",
+     "D10",
+     "D11",
+     "D12",
+     "D13",
+     "D15",
+     "D16",
+     "D17",
+     "D18"
+    ],
+    "tzdm-ao-3u": [
+     "D5",
+     "D6",
+     "D7",
+     "D8",
+     "D10",
+     "D11",
+     "D12",
+     "D13",
+     "D15",
+     "D16",
+     "D17",
+     "D18"
+    ]
+   },
+   "qty_per_board": 12,
+   "assembly_class": "global-sourcing",
+   "stock_state": "no listing",
+   "route": "JLCPCB global sourcing or consignment",
+   "identity_state": "VERIFIED",
+   "source_state": "AVAILABLE",
+   "searches": [
+    {
+     "keyword": "BAS16GW-QX",
+     "sha256": "6ca219d9b9366f820110738127bbfdaef5f26bed52e4e6684e3472db04233f11",
+     "rows": []
+    },
+    {
+     "keyword": "BAS16GW-Q",
+     "sha256": "951f9a3d11cbd2db2c942effd9594bf2f9e253200be43b37af7e5b385e589668",
+     "rows": []
+    },
+    {
+     "keyword": "BAS16GW",
+     "sha256": "49350ae928401311ddf90eb918b0ab4a47c3d3acc8d8b24854535e3d4a524054",
+     "rows": [
+      "C2840483 BAS16GW (Nexperia, stock 2)",
+      "C9900060001 BAS16GW (JLCPCB Assembly, stock 0)",
+      "C179340 BAS16GWX (Nexperia, stock 7371)",
+      "C503458 BAS16GWJ (Nexperia, stock 0)",
+      "C17338633 BAS16GW118 (NXP Semicon, stock 0)",
+      "C17559616 BAS16GW115 (Nexperia, stock 0)"
+     ]
+    }
+   ]
+  },
+  {
+   "line_id": "line-wqp518ma",
+   "mpn": "WQP518MA",
+   "manufacturer": "Qingpu",
+   "owner_skill": "component-qingpu-wqp518ma",
+   "lcsc": "",
+   "mount": "THT",
+   "joints_per_placement": 3,
+   "refs": {
+    "tzdm-ao-1u": [
+     "J1",
+     "J2",
+     "J3"
+    ],
+    "tzdm-ao-3u": [
+     "J1",
+     "J2",
+     "J3"
+    ]
+   },
+   "qty_per_board": 3,
+   "assembly_class": "manual",
+   "stock_state": "no listing",
+   "route": "consignment for hand or THT soldering",
+   "identity_state": "UNRESOLVED",
+   "source_state": "SOURCE UNAVAILABLE",
+   "searches": [
+    {
+     "keyword": "WQP518MA",
+     "sha256": "f1a418c06b1b69a07acb1309a47b2114c33a7cbc7738c61e742fa0f72359bd4f",
+     "rows": [
+      "C9900126111 WQP518MA (JLCPCB Assembly, stock 0)",
+      "C9900052034 WQP-WQP518MA (JLCPCB Assembly, stock 0)",
+      "C9900079089 WQP-WQP518MA (JLCPCB Assembly, stock 0)",
+      "C9900091464 WQP-WQP518MA (JLCPCB Assembly, stock 0)",
+      "C53058333 WQP-WQP518MA (QingPu, stock 0)",
+      "C9900325702 WQP-WQP518MA-BM (JLCPCB Assembly, stock 0)",
+      "C9900009788 WQP-WQP518MA / WQP-PJ398SM (JLCPCB Assembly, stock 0)"
+     ]
+    },
+    {
+     "keyword": "WQP-WQP518MA",
+     "sha256": "6180518759765e04b24f89f3135abbf82318e111e3be4698689b358f5202af21",
+     "rows": [
+      "C9900052034 WQP-WQP518MA (JLCPCB Assembly, stock 0)",
+      "C9900079089 WQP-WQP518MA (JLCPCB Assembly, stock 0)",
+      "C9900091464 WQP-WQP518MA (JLCPCB Assembly, stock 0)",
+      "C53058333 WQP-WQP518MA (QingPu, stock 0)",
+      "C9900325702 WQP-WQP518MA-BM (JLCPCB Assembly, stock 0)",
+      "C9900009788 WQP-WQP518MA / WQP-PJ398SM (JLCPCB Assembly, stock 0)"
+     ]
+    }
+   ]
+  },
+  {
+   "line_id": "line-acasa1003u1003p1at",
+   "mpn": "ACASA1003U1003P1AT",
+   "manufacturer": "Vishay Beyschlag",
+   "owner_skill": "component-vishay-acas-at-arrays",
+   "lcsc": "C1731054",
+   "mount": "SMT",
+   "joints_per_placement": 0,
+   "refs": {
+    "tzdm-ao-1u": [
+     "RN2",
+     "RN3"
+    ],
+    "tzdm-ao-3u": [
+     "RN2",
+     "RN3"
+    ]
+   },
+   "qty_per_board": 2,
+   "assembly_class": "unavailable",
+   "stock_state": "stock 0",
+   "route": "listed but not stocked on the snapshot date: pre-order, global sourcing or consignment",
+   "identity_state": "VERIFIED",
+   "source_state": "AVAILABLE",
+   "jlcpcb": {
+    "url": "https://jlcpcb.com/partdetail/C1731054",
+    "sha256": "affc7cf11c920e366b78de1f5cb0c9922b52d162cd479113cc50c94e74387d36",
+    "library": "expand",
+    "assembly_mode": "smtWeld",
+    "stock": 0
+   },
+   "lcsc_page": {
+    "url": "https://www.lcsc.com/product-detail/C1731054.html",
+    "sha256": "ffcdf6f221646e9be49a3674b97dc86ed86102126e2a377afed70cbffefc7dd7",
+    "stock": 0,
+    "pre_order": true
+   }
+  },
+  {
+   "line_id": "line-acasn1002u1002p1at",
+   "mpn": "ACASN1002U1002P1AT",
+   "manufacturer": "Vishay Beyschlag",
+   "owner_skill": "component-vishay-acas-at-arrays",
+   "lcsc": "C1731904",
+   "mount": "SMT",
+   "joints_per_placement": 0,
+   "refs": {
+    "tzdm-ao-1u": [
+     "RN1"
+    ],
+    "tzdm-ao-3u": [
+     "RN1"
+    ]
+   },
+   "qty_per_board": 1,
+   "assembly_class": "extended",
+   "stock_state": "in stock",
+   "route": "JLCPCB extended-library assembly",
+   "identity_state": "VERIFIED",
+   "source_state": "AVAILABLE",
+   "jlcpcb": {
+    "url": "https://jlcpcb.com/partdetail/C1731904",
+    "sha256": "77015899bc98e5e2b14073c0f24bfb5d9f0469e263ac1df7cb75deb3c875b146",
+    "library": "expand",
+    "assembly_mode": "smtWeld",
+    "stock": 695
+   },
+   "lcsc_page": {
+    "url": "https://www.lcsc.com/product-detail/C1731904.html",
+    "sha256": "da3944969b3e4824d79a91b436d5628666aa82430cd0748f89e1edd8b6eb4138",
+    "stock": 695,
+    "pre_order": false
+   }
+  },
+  {
+   "line_id": "line-apg1005sec-e-t",
+   "mpn": "APG1005SEC/E-T",
+   "manufacturer": "Kingbright",
+   "owner_skill": "component-kingbright-apg1005sec-e-t",
+   "lcsc": "C5360599",
+   "mount": "SMT",
+   "joints_per_placement": 0,
+   "refs": {
+    "tzdm-ao-1u": [
+     "D20"
+    ],
+    "tzdm-ao-3u": [
+     "D20"
+    ]
+   },
+   "qty_per_board": 1,
+   "assembly_class": "extended",
+   "stock_state": "in stock",
+   "route": "JLCPCB extended-library assembly",
+   "identity_state": "VERIFIED",
+   "source_state": "AVAILABLE",
+   "jlcpcb": {
+    "url": "https://jlcpcb.com/partdetail/C5360599",
+    "sha256": "05f167927d90f30d363951e89d48a852d8c63c158ff029c92e3dab09114eea5c",
+    "library": "expand",
+    "assembly_mode": "smtWeld",
+    "stock": 428
+   },
+   "lcsc_page": {
+    "url": "https://www.lcsc.com/product-detail/C5360599.html",
+    "sha256": "8d2d7224ce31df48bf502f0e34a97098e5263cc205583f231684119d71cf7269",
+    "stock": 295,
+    "pre_order": false
+   }
+  },
+  {
+   "line_id": "line-bav199-7-f",
+   "mpn": "BAV199-7-F",
+   "manufacturer": "Diodes Incorporated",
+   "owner_skill": "component-diodes-bav199-7-f",
+   "lcsc": "C155248",
+   "mount": "SMT",
+   "joints_per_placement": 0,
+   "refs": {
+    "tzdm-ao-1u": [
+     "D3",
+     "D4"
+    ],
+    "tzdm-ao-3u": [
+     "D3",
+     "D4"
+    ]
+   },
+   "qty_per_board": 2,
+   "assembly_class": "extended",
+   "stock_state": "in stock",
+   "route": "JLCPCB extended-library assembly",
+   "identity_state": "VERIFIED",
+   "source_state": "AVAILABLE",
+   "jlcpcb": {
+    "url": "https://jlcpcb.com/partdetail/C155248",
+    "sha256": "c28d329264dbba9011a8a06f1bc7e2deb2e1152ec4e009d0cbdf46b7402564ff",
+    "library": "expand",
+    "assembly_mode": "smtWeld",
+    "stock": 15557
+   },
+   "lcsc_page": {
+    "url": "https://www.lcsc.com/product-detail/C155248.html",
+    "sha256": "0545e923e649d2a32de03d91a3b52756b331c9ea4901c48179435730201bba02",
+    "stock": 15555,
+    "pre_order": false
+   }
+  },
+  {
+   "line_id": "line-c0603c102j5gactu",
+   "mpn": "C0603C102J5GACTU",
+   "manufacturer": "KEMET",
+   "owner_skill": "component-kemet-c0603c102j5gactu",
+   "lcsc": "C2181873",
+   "mount": "SMT",
+   "joints_per_placement": 0,
+   "refs": {
+    "tzdm-ao-1u": [
+     "C6"
+    ],
+    "tzdm-ao-3u": [
+     "C6"
+    ]
+   },
+   "qty_per_board": 1,
+   "assembly_class": "extended",
+   "stock_state": "in stock",
+   "route": "JLCPCB extended-library assembly",
+   "identity_state": "VERIFIED",
+   "source_state": "AVAILABLE",
+   "jlcpcb": {
+    "url": "https://jlcpcb.com/partdetail/C2181873",
+    "sha256": "ee57d573884608f851f41af83a1bcd8ef2699eaa0ba4f3c9b9064c9f396ad81b",
+    "library": "expand",
+    "assembly_mode": "smtWeld",
+    "stock": 682
+   },
+   "lcsc_page": {
+    "url": "https://www.lcsc.com/product-detail/C2181873.html",
+    "sha256": "f96cc8da90afcd7c3b2b184fdc58ade6d554defbb2873693c9590d228f9a8dec",
+    "stock": 0,
+    "pre_order": false
+   }
+  },
+  {
+   "line_id": "line-cc0603jrnpo9bn100",
+   "mpn": "CC0603JRNPO9BN100",
+   "manufacturer": "YAGEO",
+   "owner_skill": "component-yageo-cc0603-c0g",
+   "lcsc": "C106245",
+   "mount": "SMT",
+   "joints_per_placement": 0,
+   "refs": {
+    "tzdm-ao-1u": [
+     "C23",
+     "C24",
+     "C25"
+    ],
+    "tzdm-ao-3u": [
+     "C23",
+     "C24",
+     "C25"
+    ]
+   },
+   "qty_per_board": 3,
+   "assembly_class": "extended",
+   "stock_state": "in stock",
+   "route": "JLCPCB extended-library assembly",
+   "identity_state": "VERIFIED",
+   "source_state": "AVAILABLE",
+   "jlcpcb": {
+    "url": "https://jlcpcb.com/partdetail/C106245",
+    "sha256": "fb8fdbcf5e29fe0045efcf53ea61e522424294060410e371062c54780ee1a1ba",
+    "library": "expand",
+    "assembly_mode": "smtWeld",
+    "stock": 1497950
+   },
+   "lcsc_page": {
+    "url": "https://www.lcsc.com/product-detail/C106245.html",
+    "sha256": "1db80969b4a06d9ceb74c6c3d47102ab2d4aff2e7b8efbb54209f33706883c78",
+    "stock": 1426500,
+    "pre_order": false
+   }
+  },
+  {
+   "line_id": "line-cc0603jrnpo9bn220",
+   "mpn": "CC0603JRNPO9BN220",
+   "manufacturer": "YAGEO",
+   "owner_skill": "component-yageo-cc0603-c0g",
+   "lcsc": "C105620",
+   "mount": "SMT",
+   "joints_per_placement": 0,
+   "refs": {
+    "tzdm-ao-1u": [
+     "C26"
+    ],
+    "tzdm-ao-3u": [
+     "C26"
+    ]
+   },
+   "qty_per_board": 1,
+   "assembly_class": "extended",
+   "stock_state": "in stock",
+   "route": "JLCPCB extended-library assembly",
+   "identity_state": "VERIFIED",
+   "source_state": "AVAILABLE",
+   "jlcpcb": {
+    "url": "https://jlcpcb.com/partdetail/C105620",
+    "sha256": "151f80a12e6bbdd63867b66a0edcfb60d55b621552f0fdf06bb12cc9a82f42c0",
+    "library": "expand",
+    "assembly_mode": "smtWeld",
+    "stock": 4435882
+   },
+   "lcsc_page": {
+    "url": "https://www.lcsc.com/product-detail/C105620.html",
+    "sha256": "9dc2df583e153cbfe1ac7223eec60c7098c4313241ae3fc3ad477215c52c612b",
+    "stock": 4303700,
+    "pre_order": false
+   }
+  },
+  {
+   "line_id": "line-cl10a105kb8nnnc",
+   "mpn": "CL10A105KB8NNNC",
+   "manufacturer": "Samsung Electro-Mechanics",
+   "owner_skill": "component-samsung-cl-mlcc",
+   "lcsc": "C15849",
+   "mount": "SMT",
+   "joints_per_placement": 0,
+   "refs": {
+    "tzdm-ao-1u": [
+     "C4",
+     "C9",
+     "C10",
+     "C13",
+     "C14",
+     "C17",
+     "C18"
+    ],
+    "tzdm-ao-3u": [
+     "C4",
+     "C9",
+     "C10",
+     "C13",
+     "C14",
+     "C17",
+     "C18"
+    ]
+   },
+   "qty_per_board": 7,
+   "assembly_class": "basic",
+   "stock_state": "in stock",
+   "route": "JLCPCB standard assembly",
+   "identity_state": "VERIFIED",
+   "source_state": "AVAILABLE",
+   "jlcpcb": {
+    "url": "https://jlcpcb.com/partdetail/C15849",
+    "sha256": "382f07832477f5afde43e1b1037482ea2d8047efd5f71cf527d89e449ec36531",
+    "library": "base",
+    "assembly_mode": "smtWeld",
+    "stock": 13153889
+   },
+   "lcsc_page": {
+    "url": "https://www.lcsc.com/product-detail/C15849.html",
+    "sha256": "d4ef7419bb7b076cc0258fcc9272d032701c839de72839e7589a4eeb170a4740",
+    "stock": 747200,
+    "pre_order": false
+   }
+  },
+  {
+   "line_id": "line-cl31a106kbhnnne",
+   "mpn": "CL31A106KBHNNNE",
+   "manufacturer": "Samsung Electro-Mechanics",
+   "owner_skill": "component-samsung-cl-mlcc",
+   "lcsc": "C13585",
+   "mount": "SMT",
+   "joints_per_placement": 0,
+   "refs": {
+    "tzdm-ao-1u": [
+     "C1",
+     "C2",
+     "C5"
+    ],
+    "tzdm-ao-3u": [
+     "C1",
+     "C2",
+     "C5"
+    ]
+   },
+   "qty_per_board": 3,
+   "assembly_class": "basic",
+   "stock_state": "in stock",
+   "route": "JLCPCB standard assembly",
+   "identity_state": "VERIFIED",
+   "source_state": "AVAILABLE",
+   "jlcpcb": {
+    "url": "https://jlcpcb.com/partdetail/C13585",
+    "sha256": "b66a4e81da8bf1e4b360ec11af3e21c1c78004205c301cfe28752a9c0757ea16",
+    "library": "base",
+    "assembly_mode": "smtWeld",
+    "stock": 3422592
+   },
+   "lcsc_page": {
+    "url": "https://www.lcsc.com/product-detail/C13585.html",
+    "sha256": "7724d0d483c244d8197a5befe96205a3dfeb603e89cf8686356d6a11a5024f30",
+    "stock": 40,
+    "pre_order": false
+   }
+  },
+  {
+   "line_id": "line-cl31b475kbhnnne",
+   "mpn": "CL31B475KBHNNNE",
+   "manufacturer": "Samsung Electro-Mechanics",
+   "owner_skill": "component-samsung-cl-mlcc",
+   "lcsc": "C51205",
+   "mount": "SMT",
+   "joints_per_placement": 0,
+   "refs": {
+    "tzdm-ao-1u": [
+     "C3"
+    ],
+    "tzdm-ao-3u": [
+     "C3"
+    ]
+   },
+   "qty_per_board": 1,
+   "assembly_class": "extended",
+   "stock_state": "in stock",
+   "route": "JLCPCB extended-library assembly",
+   "identity_state": "VERIFIED",
+   "source_state": "AVAILABLE",
+   "jlcpcb": {
+    "url": "https://jlcpcb.com/partdetail/C51205",
+    "sha256": "c192fb82f9e1bef7376d0cc59ab33bb6e35ac8cbd2ae1c27b33f6c9602d88d9c",
+    "library": "expand",
+    "assembly_mode": "smtWeld",
+    "stock": 210734
+   },
+   "lcsc_page": {
+    "url": "https://www.lcsc.com/product-detail/C51205.html",
+    "sha256": "78a39586ac85f6d78c2039804888c988e72b726c4731a158067cb5abec362674",
+    "stock": 116310,
+    "pre_order": false
+   }
+  },
+  {
+   "line_id": "line-frc32c2b2r2jtp",
+   "mpn": "FRC32C2B2R2JTP",
+   "manufacturer": "Kamaya Electric",
+   "owner_skill": "component-kamaya-frc32c2b2r2jtp",
+   "lcsc": "C4148360",
+   "mount": "SMT",
+   "joints_per_placement": 0,
+   "refs": {
+    "tzdm-ao-1u": [
+     "R1",
+     "R2"
+    ],
+    "tzdm-ao-3u": [
+     "R1",
+     "R2"
+    ]
+   },
+   "qty_per_board": 2,
+   "assembly_class": "unavailable",
+   "stock_state": "stock 0",
+   "route": "listed but not stocked on the snapshot date: pre-order, global sourcing or consignment",
+   "identity_state": "VERIFIED",
+   "source_state": "AVAILABLE",
+   "jlcpcb": {
+    "url": "https://jlcpcb.com/partdetail/C4148360",
+    "sha256": "8905691aea3bf47ce539a98944b761089bc39c81fc347d630512842de3cd90fe",
+    "library": "expand",
+    "assembly_mode": "smtWeld",
+    "stock": 0
+   },
+   "lcsc_page": {
+    "url": "https://www.lcsc.com/product-detail/C4148360.html",
+    "sha256": "c804c44e95a5aed61d7c108b7449cb224d68acbfca94ea9fd388607e40c82258",
+    "stock": 0,
+    "pre_order": true
+   }
+  },
+  {
+   "line_id": "line-grm188r71h104ka93d",
+   "mpn": "GRM188R71H104KA93D",
+   "manufacturer": "Murata",
+   "owner_skill": "component-murata-grm188r71h104ka93d",
+   "lcsc": "C77055",
+   "mount": "SMT",
+   "joints_per_placement": 0,
+   "refs": {
+    "tzdm-ao-1u": [
+     "C7",
+     "C8",
+     "C11",
+     "C12",
+     "C15",
+     "C16",
+     "C19",
+     "C20",
+     "C21",
+     "C22"
+    ],
+    "tzdm-ao-3u": [
+     "C7",
+     "C8",
+     "C11",
+     "C12",
+     "C15",
+     "C16",
+     "C19",
+     "C20",
+     "C21",
+     "C22"
+    ]
+   },
+   "qty_per_board": 10,
+   "assembly_class": "extended",
+   "stock_state": "in stock",
+   "route": "JLCPCB extended-library assembly",
+   "identity_state": "VERIFIED",
+   "source_state": "SOURCE UNAVAILABLE",
+   "jlcpcb": {
+    "url": "https://jlcpcb.com/partdetail/C77055",
+    "sha256": "4a1bf39c065b0b5cb9eccd47e790fec7c22689f609a2efcea1fb16c7ea80ea21",
+    "library": "expand",
+    "assembly_mode": "smtWeld",
+    "stock": 2363641
+   },
+   "lcsc_page": {
+    "url": "https://www.lcsc.com/product-detail/C77055.html",
+    "sha256": "8272f3a4e5b4151b130960d2892e9e3051e7049bd4d38ccd48a2b9d078d28fc3",
+    "stock": 2071600,
+    "pre_order": false
+   }
+  },
+  {
+   "line_id": "line-lm393bipwr",
+   "mpn": "LM393BIPWR",
+   "manufacturer": "Texas Instruments",
+   "owner_skill": "component-ti-lm393bipwr",
+   "lcsc": "C2869777",
+   "mount": "SMT",
+   "joints_per_placement": 0,
+   "refs": {
+    "tzdm-ao-1u": [
+     "U4"
+    ],
+    "tzdm-ao-3u": [
+     "U4"
+    ]
+   },
+   "qty_per_board": 1,
+   "assembly_class": "extended",
+   "stock_state": "in stock",
+   "route": "JLCPCB extended-library assembly",
+   "identity_state": "VERIFIED",
+   "source_state": "AVAILABLE",
+   "jlcpcb": {
+    "url": "https://jlcpcb.com/partdetail/C2869777",
+    "sha256": "aea91db9649dbd8c61b2491381175c9c5c4c92f60559d5f183c5b14a85407016",
+    "library": "expand",
+    "assembly_mode": "smtWeld",
+    "stock": 2456
+   },
+   "lcsc_page": {
+    "url": "https://www.lcsc.com/product-detail/C2869777.html",
+    "sha256": "2a74f7e945e9a49f6a857c0726c172a19b0cc9c329eda153c0cbfe9120589648",
+    "stock": 2455,
+    "pre_order": false
+   }
+  },
+  {
+   "line_id": "line-opa4197ipwr",
+   "mpn": "OPA4197IPWR",
+   "manufacturer": "Texas Instruments",
+   "owner_skill": "component-ti-opa4197ipwr",
+   "lcsc": "C2057327",
+   "mount": "SMT",
+   "joints_per_placement": 0,
+   "refs": {
+    "tzdm-ao-1u": [
+     "U1",
+     "U2",
+     "U3"
+    ],
+    "tzdm-ao-3u": [
+     "U1",
+     "U2",
+     "U3"
+    ]
+   },
+   "qty_per_board": 3,
+   "assembly_class": "extended",
+   "stock_state": "in stock",
+   "route": "JLCPCB extended-library assembly",
+   "identity_state": "VERIFIED",
+   "source_state": "AVAILABLE",
+   "jlcpcb": {
+    "url": "https://jlcpcb.com/partdetail/C2057327",
+    "sha256": "91c697320d5ae4b04d9c8fc4570a0878ce4347b8c966942307d06f2b0008338a",
+    "library": "expand",
+    "assembly_mode": "smtWeld",
+    "stock": 333
+   },
+   "lcsc_page": {
+    "url": "https://www.lcsc.com/product-detail/C2057327.html",
+    "sha256": "dcfc1625ed1fef414a5094d53e740e702f598dfa1a4637c187a522cc0eff2f41",
+    "stock": 333,
+    "pre_order": false
+   }
+  },
+  {
+   "line_id": "line-rc0603fr-07100kl",
+   "mpn": "RC0603FR-07100KL",
+   "manufacturer": "YAGEO",
+   "owner_skill": "component-yageo-rc-l-resistors",
+   "lcsc": "C14675",
+   "mount": "SMT",
+   "joints_per_placement": 0,
+   "refs": {
+    "tzdm-ao-1u": [
+     "R4",
+     "R7",
+     "R9",
+     "R19",
+     "R20",
+     "R22",
+     "R23",
+     "R25",
+     "R26",
+     "R28",
+     "R29"
+    ],
+    "tzdm-ao-3u": [
+     "R4",
+     "R7",
+     "R9",
+     "R19",
+     "R20",
+     "R22",
+     "R23",
+     "R25",
+     "R26",
+     "R28",
+     "R29"
+    ]
+   },
+   "qty_per_board": 11,
+   "assembly_class": "extended",
+   "stock_state": "in stock",
+   "route": "JLCPCB extended-library assembly",
+   "identity_state": "VERIFIED",
+   "source_state": "AVAILABLE",
+   "jlcpcb": {
+    "url": "https://jlcpcb.com/partdetail/C14675",
+    "sha256": "8baab97f7a8e370849245990c735dbf3f0b8edfcb92f7e636347c693e80a64f4",
+    "library": "expand",
+    "assembly_mode": "smtWeld",
+    "stock": 10510180
+   },
+   "lcsc_page": {
+    "url": "https://www.lcsc.com/product-detail/C14675.html",
+    "sha256": "e9469a386eaa5cf786f2315b0d4fe7b1e1423380a907905116f07d4e25714c20",
+    "stock": 9597000,
+    "pre_order": false
+   }
+  },
+  {
+   "line_id": "line-rc0603fr-07100rl",
+   "mpn": "RC0603FR-07100RL",
+   "manufacturer": "YAGEO",
+   "owner_skill": "component-yageo-rc-l-resistors",
+   "lcsc": "C105588",
+   "mount": "SMT",
+   "joints_per_placement": 0,
+   "refs": {
+    "tzdm-ao-1u": [
+     "R17"
+    ],
+    "tzdm-ao-3u": [
+     "R17"
+    ]
+   },
+   "qty_per_board": 1,
+   "assembly_class": "extended",
+   "stock_state": "in stock",
+   "route": "JLCPCB extended-library assembly",
+   "identity_state": "VERIFIED",
+   "source_state": "AVAILABLE",
+   "jlcpcb": {
+    "url": "https://jlcpcb.com/partdetail/C105588",
+    "sha256": "ba2a292e95c276cb2bc3409ad162b6f2c22fd7b8462bdd9217a98d56aa74c442",
+    "library": "expand",
+    "assembly_mode": "smtWeld",
+    "stock": 6291441
+   },
+   "lcsc_page": {
+    "url": "https://www.lcsc.com/product-detail/C105588.html",
+    "sha256": "cd3f9adbbd44410c0146a1cd8e17dac3bf3d2af06a70f0011bf8ab24e2ca6d67",
+    "stock": 5586100,
+    "pre_order": false
+   }
+  },
+  {
+   "line_id": "line-rc0603fr-0710kl",
+   "mpn": "RC0603FR-0710KL",
+   "manufacturer": "YAGEO",
+   "owner_skill": "component-yageo-rc-l-resistors",
+   "lcsc": "C98220",
+   "mount": "SMT",
+   "joints_per_placement": 0,
+   "refs": {
+    "tzdm-ao-1u": [
+     "R3"
+    ],
+    "tzdm-ao-3u": [
+     "R3"
+    ]
+   },
+   "qty_per_board": 1,
+   "assembly_class": "extended",
+   "stock_state": "in stock",
+   "route": "JLCPCB extended-library assembly",
+   "identity_state": "VERIFIED",
+   "source_state": "AVAILABLE",
+   "jlcpcb": {
+    "url": "https://jlcpcb.com/partdetail/C98220",
+    "sha256": "072165fe64cd528a5ff98703fc574b3bd67479e0c5a9532470674b55534e0e61",
+    "library": "expand",
+    "assembly_mode": "smtWeld",
+    "stock": 13642714
+   },
+   "lcsc_page": {
+    "url": "https://www.lcsc.com/product-detail/C98220.html",
+    "sha256": "d923a11d9603655d8a04a5f616d0c0fd28b9186e70f8691936da092d22e9c299",
+    "stock": 9572300,
+    "pre_order": false
+   }
+  },
+  {
+   "line_id": "line-rc0603fr-0710ml",
+   "mpn": "RC0603FR-0710ML",
+   "manufacturer": "YAGEO",
+   "owner_skill": "component-yageo-rc-l-resistors",
+   "lcsc": "C114606",
+   "mount": "SMT",
+   "joints_per_placement": 0,
+   "refs": {
+    "tzdm-ao-1u": [
+     "R12",
+     "R14"
+    ],
+    "tzdm-ao-3u": [
+     "R12",
+     "R14"
+    ]
+   },
+   "qty_per_board": 2,
+   "assembly_class": "extended",
+   "stock_state": "in stock",
+   "route": "JLCPCB extended-library assembly",
+   "identity_state": "VERIFIED",
+   "source_state": "AVAILABLE",
+   "jlcpcb": {
+    "url": "https://jlcpcb.com/partdetail/C114606",
+    "sha256": "fb21af2b78c7ac87f42fba38e38c832675d364da761b2a964c35d1813c8e1e97",
+    "library": "expand",
+    "assembly_mode": "smtWeld",
+    "stock": 3307608
+   },
+   "lcsc_page": {
+    "url": "https://www.lcsc.com/product-detail/C114606.html",
+    "sha256": "e31790eadbf5152145f8a3df9faf9fb14b24b4c04c8108c07be89ce0ad66ff6b",
+    "stock": 3257500,
+    "pre_order": false
+   }
+  },
+  {
+   "line_id": "line-rc0603fr-071kl",
+   "mpn": "RC0603FR-071KL",
+   "manufacturer": "YAGEO",
+   "owner_skill": "component-yageo-rc-l-resistors",
+   "lcsc": "C22548",
+   "mount": "SMT",
+   "joints_per_placement": 0,
+   "refs": {
+    "tzdm-ao-1u": [
+     "R5",
+     "R8",
+     "R10",
+     "R11",
+     "R13"
+    ],
+    "tzdm-ao-3u": [
+     "R5",
+     "R8",
+     "R10",
+     "R11",
+     "R13"
+    ]
+   },
+   "qty_per_board": 5,
+   "assembly_class": "extended",
+   "stock_state": "in stock",
+   "route": "JLCPCB extended-library assembly",
+   "identity_state": "VERIFIED",
+   "source_state": "AVAILABLE",
+   "jlcpcb": {
+    "url": "https://jlcpcb.com/partdetail/C22548",
+    "sha256": "85cc6f4e2f2b0f6406f0bb9add713049ec9cfeed4336145b8704a2524d926239",
+    "library": "expand",
+    "assembly_mode": "smtWeld",
+    "stock": 10373996
+   },
+   "lcsc_page": {
+    "url": "https://www.lcsc.com/product-detail/C22548.html",
+    "sha256": "fed2148688d4857f5678605221b9b26b2074dc33525df861b82f4f38f61cf2ed",
+    "stock": 9258400,
+    "pre_order": false
+   }
+  },
+  {
+   "line_id": "line-rc0603fr-071ml",
+   "mpn": "RC0603FR-071ML",
+   "manufacturer": "YAGEO",
+   "owner_skill": "component-yageo-rc-l-resistors",
+   "lcsc": "C105578",
+   "mount": "SMT",
+   "joints_per_placement": 0,
+   "refs": {
+    "tzdm-ao-1u": [
+     "R18"
+    ],
+    "tzdm-ao-3u": [
+     "R18"
+    ]
+   },
+   "qty_per_board": 1,
+   "assembly_class": "extended",
+   "stock_state": "in stock",
+   "route": "JLCPCB extended-library assembly",
+   "identity_state": "VERIFIED",
+   "source_state": "AVAILABLE",
+   "jlcpcb": {
+    "url": "https://jlcpcb.com/partdetail/C105578",
+    "sha256": "97d4a82ef9c24b47b39d2885c38f66cd6ac00b8aa478d28e1e5c37e0621dce49",
+    "library": "expand",
+    "assembly_mode": "smtWeld",
+    "stock": 3232789
+   },
+   "lcsc_page": {
+    "url": "https://www.lcsc.com/product-detail/C105578.html",
+    "sha256": "0396884e8e35400380e2012fc3d381626d740607bc7743c31c3c2cbdebc9c0b9",
+    "stock": 3049200,
+    "pre_order": false
+   }
+  },
+  {
+   "line_id": "line-rc0603fr-071r2l",
+   "mpn": "RC0603FR-071R2L",
+   "manufacturer": "YAGEO",
+   "owner_skill": "component-yageo-rc-l-resistors",
+   "lcsc": "C137771",
+   "mount": "SMT",
+   "joints_per_placement": 0,
+   "refs": {
+    "tzdm-ao-1u": [
+     "R6"
+    ],
+    "tzdm-ao-3u": [
+     "R6"
+    ]
+   },
+   "qty_per_board": 1,
+   "assembly_class": "extended",
+   "stock_state": "in stock",
+   "route": "JLCPCB extended-library assembly",
+   "identity_state": "VERIFIED",
+   "source_state": "AVAILABLE",
+   "jlcpcb": {
+    "url": "https://jlcpcb.com/partdetail/C137771",
+    "sha256": "52ee27e0bdf5461280dc4a8af250fec50ef4cae7f4d31ecba6f49d01b7a37f85",
+    "library": "expand",
+    "assembly_mode": "smtWeld",
+    "stock": 9955
+   },
+   "lcsc_page": {
+    "url": "https://www.lcsc.com/product-detail/C137771.html",
+    "sha256": "486b007e2900716c7bb63ff81b05f75033b60570efd862f4bf2c9c8aa8200187",
+    "stock": 9900,
+    "pre_order": false
+   }
+  },
+  {
+   "line_id": "line-rc0603fr-0722k1l",
+   "mpn": "RC0603FR-0722K1L",
+   "manufacturer": "YAGEO",
+   "owner_skill": "component-yageo-rc-l-resistors",
+   "lcsc": "C137768",
+   "mount": "SMT",
+   "joints_per_placement": 0,
+   "refs": {
+    "tzdm-ao-1u": [
+     "R30"
+    ],
+    "tzdm-ao-3u": [
+     "R30"
+    ]
+   },
+   "qty_per_board": 1,
+   "assembly_class": "extended",
+   "stock_state": "in stock",
+   "route": "JLCPCB extended-library assembly",
+   "identity_state": "VERIFIED",
+   "source_state": "AVAILABLE",
+   "jlcpcb": {
+    "url": "https://jlcpcb.com/partdetail/C137768",
+    "sha256": "ce4931733989c268658e62eb98ce83572a25f09eab521abf75cd8137db10a91d",
+    "library": "expand",
+    "assembly_mode": "smtWeld",
+    "stock": 130982
+   },
+   "lcsc_page": {
+    "url": "https://www.lcsc.com/product-detail/C137768.html",
+    "sha256": "1287e0b67c9b32cc1ae5606c9c3cc0ebf54b0030e9afc40751a5460650aa6977",
+    "stock": 82300,
+    "pre_order": false
+   }
+  },
+  {
+   "line_id": "line-rc0603fr-074k7l",
+   "mpn": "RC0603FR-074K7L",
+   "manufacturer": "YAGEO",
+   "owner_skill": "component-yageo-rc-l-resistors",
+   "lcsc": "C99782",
+   "mount": "SMT",
+   "joints_per_placement": 0,
+   "refs": {
+    "tzdm-ao-1u": [
+     "R21",
+     "R24",
+     "R27"
+    ],
+    "tzdm-ao-3u": [
+     "R21",
+     "R24",
+     "R27"
+    ]
+   },
+   "qty_per_board": 3,
+   "assembly_class": "extended",
+   "stock_state": "in stock",
+   "route": "JLCPCB extended-library assembly",
+   "identity_state": "VERIFIED",
+   "source_state": "AVAILABLE",
+   "jlcpcb": {
+    "url": "https://jlcpcb.com/partdetail/C99782",
+    "sha256": "789f4fcc95b96db88aac1579fee70807537e21d7b9843853f100f56cbde6e151",
+    "library": "expand",
+    "assembly_mode": "smtWeld",
+    "stock": 8825735
+   },
+   "lcsc_page": {
+    "url": "https://www.lcsc.com/product-detail/C99782.html",
+    "sha256": "fd8e2d9963c2a52e7ebaea5b68574d9e016aebd1013597ac928bc83c51165968",
+    "stock": 7958500,
+    "pre_order": false
+   }
+  },
+  {
+   "line_id": "line-rc1210fr-07499rl",
+   "mpn": "RC1210FR-07499RL",
+   "manufacturer": "YAGEO",
+   "owner_skill": "component-yageo-rc-l-resistors",
+   "lcsc": "C728384",
+   "mount": "SMT",
+   "joints_per_placement": 0,
+   "refs": {
+    "tzdm-ao-1u": [
+     "R15",
+     "R16"
+    ],
+    "tzdm-ao-3u": [
+     "R15",
+     "R16"
+    ]
+   },
+   "qty_per_board": 2,
+   "assembly_class": "extended",
+   "stock_state": "in stock",
+   "route": "JLCPCB extended-library assembly",
+   "identity_state": "VERIFIED",
+   "source_state": "AVAILABLE",
+   "jlcpcb": {
+    "url": "https://jlcpcb.com/partdetail/C728384",
+    "sha256": "52a8b5418285d5826872ab1ab189cf07640af39fe55b2bd4d04d95466b423e88",
+    "library": "expand",
+    "assembly_mode": "smtWeld",
+    "stock": 45
+   },
+   "lcsc_page": {
+    "url": "https://www.lcsc.com/product-detail/C728384.html",
+    "sha256": "23d1a0834a4769c35a81de73065f7afef7c61cf336d5b770e97514cfa2bcf31d",
+    "stock": 0,
+    "pre_order": false
+   }
+  },
+  {
+   "line_id": "line-ref5050aidgkr",
+   "mpn": "REF5050AIDGKR",
+   "manufacturer": "Texas Instruments",
+   "owner_skill": "component-ti-ref5050aidgkr",
+   "lcsc": "C194571",
+   "mount": "SMT",
+   "joints_per_placement": 0,
+   "refs": {
+    "tzdm-ao-1u": [
+     "U6"
+    ],
+    "tzdm-ao-3u": [
+     "U6"
+    ]
+   },
+   "qty_per_board": 1,
+   "assembly_class": "extended",
+   "stock_state": "in stock",
+   "route": "JLCPCB extended-library assembly",
+   "identity_state": "VERIFIED",
+   "source_state": "AVAILABLE",
+   "jlcpcb": {
+    "url": "https://jlcpcb.com/partdetail/C194571",
+    "sha256": "f89be699ec76648e64cea8197afdbccb106caad0cea9dbb8b4a0caa774d94ae4",
+    "library": "expand",
+    "assembly_mode": "smtWeld",
+    "stock": 324
+   },
+   "lcsc_page": {
+    "url": "https://www.lcsc.com/product-detail/C194571.html",
+    "sha256": "40c7345fd55dbb7369027d341ff4250a452a3b5092150dcf931cc40870f71131",
+    "stock": 151,
+    "pre_order": false
+   }
+  },
+  {
+   "line_id": "line-ss14-e3-61t",
+   "mpn": "SS14-E3/61T",
+   "manufacturer": "Vishay",
+   "owner_skill": "component-vishay-ss14-e3-61t",
+   "lcsc": "C47460",
+   "mount": "SMT",
+   "joints_per_placement": 0,
+   "refs": {
+    "tzdm-ao-1u": [
+     "D1",
+     "D2"
+    ],
+    "tzdm-ao-3u": [
+     "D1",
+     "D2"
+    ]
+   },
+   "qty_per_board": 2,
+   "assembly_class": "extended",
+   "stock_state": "in stock",
+   "route": "JLCPCB extended-library assembly",
+   "identity_state": "VERIFIED",
+   "source_state": "AVAILABLE",
+   "jlcpcb": {
+    "url": "https://jlcpcb.com/partdetail/C47460",
+    "sha256": "a027544ab96dfdfa598884729980c34a7c83ff87ee1744fdbbe36f89b4581733",
+    "library": "expand",
+    "assembly_mode": "smtWeld",
+    "stock": 40844
+   },
+   "lcsc_page": {
+    "url": "https://www.lcsc.com/product-detail/C47460.html",
+    "sha256": "b93b2dbbc128758151225aa6b35a801b5f3d8b096dfc54e358666c5982f338a3",
+    "stock": 40842,
+    "pre_order": false
+   }
+  },
+  {
+   "line_id": "line-tmux7412frrpr",
+   "mpn": "TMUX7412FRRPR",
+   "manufacturer": "Texas Instruments",
+   "owner_skill": "component-ti-tmux7412frrpr",
+   "lcsc": "C2982617",
+   "mount": "SMT",
+   "joints_per_placement": 0,
+   "refs": {
+    "tzdm-ao-1u": [
+     "U5"
+    ],
+    "tzdm-ao-3u": [
+     "U5"
+    ]
+   },
+   "qty_per_board": 1,
+   "assembly_class": "extended",
+   "stock_state": "in stock",
+   "route": "JLCPCB extended-library assembly",
+   "identity_state": "VERIFIED",
+   "source_state": "AVAILABLE",
+   "jlcpcb": {
+    "url": "https://jlcpcb.com/partdetail/C2982617",
+    "sha256": "d4d020b0cba765d9f3c361f15e6d7b48da615c8b1e33c2edf2aa22729ae8a603",
+    "library": "expand",
+    "assembly_mode": "smtWeld",
+    "stock": 149
+   },
+   "lcsc_page": {
+    "url": "https://www.lcsc.com/product-detail/C2982617.html",
+    "sha256": "7ec1a93d6c83aa7092a49e0f0e5708994410495ccccda09b7481203f5382a9d9",
+    "stock": 115,
+    "pre_order": false
+   }
+  },
+  {
+   "line_id": "line-b3b-ph-k-s",
+   "mpn": "B3B-PH-K-S(LF)(SN)",
+   "manufacturer": "JST",
+   "owner_skill": "component-jst-ph",
+   "lcsc": "C131339",
+   "mount": "THT",
+   "joints_per_placement": 3,
+   "refs": {
+    "tzdm-ao-1u": [
+     "J4"
+    ],
+    "tzdm-ao-3u": [
+     "J4"
+    ]
+   },
+   "qty_per_board": 1,
+   "assembly_class": "manual",
+   "stock_state": "in stock",
+   "route": "JLCPCB THT/manual soldering from stock",
+   "identity_state": "VERIFIED",
+   "source_state": "AVAILABLE",
+   "jlcpcb": {
+    "url": "https://jlcpcb.com/partdetail/C131339",
+    "sha256": "5ec262b87b1262ca18a653e8995c4d35311c9e282bc9af6daca2525357a5280c",
+    "library": "expand",
+    "assembly_mode": "manualWeld",
+    "stock": 88557
+   },
+   "lcsc_page": {
+    "url": "https://www.lcsc.com/product-detail/C131339.html",
+    "sha256": "43ec86639fbcd4a7ac9ed374d9238281cc9c98a9fe706cbf93c81f313ad07b84",
+    "stock": 99690,
+    "pre_order": false
+   }
+  },
+  {
+   "line_id": "line-ptv09a-4020f-b103",
+   "mpn": "PTV09A-4020F-B103",
+   "manufacturer": "Bourns",
+   "owner_skill": "component-bourns-ptv09a-4020f-b103",
+   "lcsc": "C5848782",
+   "mount": "THT",
+   "joints_per_placement": 5,
+   "refs": {
+    "tzdm-ao-1u": [
+     "RV1",
+     "RV2"
+    ],
+    "tzdm-ao-3u": [
+     "RV1",
+     "RV2"
+    ]
+   },
+   "qty_per_board": 2,
+   "assembly_class": "manual",
+   "stock_state": "in stock",
+   "route": "JLCPCB THT/manual soldering from stock",
+   "identity_state": "VERIFIED",
+   "source_state": "AVAILABLE",
+   "jlcpcb": {
+    "url": "https://jlcpcb.com/partdetail/C5848782",
+    "sha256": "3f6c306a31ea2fb4be7496ece4a89939cba2c3e87a19a2230e14fd8884918363",
+    "library": "expand",
+    "assembly_mode": "manualWeld",
+    "stock": 8
+   },
+   "lcsc_page": {
+    "url": "https://www.lcsc.com/product-detail/C5848782.html",
+    "sha256": "e61d02171089c27516a387e14221339afc2db8efe45801f959d43e1f072d3c1a",
+    "stock": 8,
+    "pre_order": false
+   }
+  }
+ ],
+ "unowned_mechanical": [
+  {
+   "item": "Knob for PTV09A 20 mm flat shaft",
+   "per_board": {
+    "tzdm-ao-1u": 2,
+    "tzdm-ao-3u": 2
+   },
+   "basis": "one per RV1/RV2; hardware/tzdm-ao-1u/test/mechanical.md (Pot shaft row), width-study.md (Ø10 knob trial)"
+  },
+  {
+   "item": "WQP518MA panel nut",
+   "per_board": {
+    "tzdm-ao-1u": 3,
+    "tzdm-ao-3u": 3
+   },
+   "basis": "one per J1-J3; nut is the board support (hardware/tzdm-ao-1u/test/mechanical.md, hardware/tzdm-ao-3u/cad/MECHANICAL.md); whether the jack ships with it is UNSOURCED"
+  },
+  {
+   "item": "WQP518MA washer",
+   "per_board": {
+    "tzdm-ao-1u": 3,
+    "tzdm-ao-3u": 3
+   },
+   "basis": "0.3 mm washer is a trial value in both stack calculations; part UNSOURCED"
+  },
+  {
+   "item": "Light guide for 0402 lamp",
+   "per_board": {
+    "tzdm-ao-1u": 4,
+    "tzdm-ao-3u": 4
+   },
+   "basis": "one per D9/D14/D19/D20 bore; part, retention and colour open (hardware/tzdm-ao-1u/test/mechanical.md); guides are optional pending the visibility bench"
+  },
+  {
+   "item": "M3 x 9.0 mm hex standoff and screw (3U board support at MH1)",
+   "per_board": {
+    "tzdm-ao-3u": 1
+   },
+   "basis": "hardware/tzdm-ao-3u/cad/MECHANICAL.md, MH1 row and board-to-panel support paragraph"
+  },
+  {
+   "item": "Panel fixing screws",
+   "per_board": {},
+   "basis": "rack screws for each panel are named in the mechanical reports (Ø5.5 head trial) but no count or part is recorded"
+  }
+ ]
+}
