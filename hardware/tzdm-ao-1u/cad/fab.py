@@ -14,6 +14,7 @@ import csv
 import hashlib
 import io
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -27,6 +28,8 @@ PANEL = CAD / 'tzdm-ao-1u-panel.kicad_pcb'
 SCH = CAD / 'tzdm-ao-1u.kicad_sch'
 GERBER_LAYERS = 'F.Cu,In1.Cu,In2.Cu,B.Cu,F.Paste,B.Paste,F.Silkscreen,B.Silkscreen,F.Mask,B.Mask,Edge.Cuts'
 PANEL_LAYERS = 'F.Cu,B.Cu,F.Silkscreen,B.Silkscreen,F.Mask,B.Mask,Edge.Cuts'
+ASSEMBLY = CAD.parents[1] / 'shared' / 'gen' / 'assembly_drawing.py'
+KICAD_PYTHON = os.environ.get('KICAD_PYTHON', '/usr/bin/python3')
 
 
 def run(*cmd):
@@ -132,14 +135,8 @@ def gerbers(pcb, out, layers):
 def drawings():
     d = FAB / 'assembly'
     d.mkdir(exist_ok=True)
-    common = ['--mode-single', '--black-and-white']
-    fmt_args = {'svg': ['--page-size-mode', '2', '--exclude-drawing-sheet'], 'pdf': []}
-    for side, layers, extra in (('top', 'Edge.Cuts,F.Fab,F.Silkscreen,F.Courtyard', []),
-                                ('bottom', 'Edge.Cuts,B.Fab,B.Silkscreen,B.Courtyard', ['--mirror'])):
-        for fmt in ('svg', 'pdf'):
-            out = d / f'tzdm-ao-1u-assembly-{side}.{fmt}'
-            run('kicad-cli', 'pcb', 'export', fmt, *common, *fmt_args[fmt], '-l', layers, *extra, '-o', out, PCB)
-            strip_dates(out) if fmt == 'svg' else strip_pdf_dates(out)
+    # tzdm-ao-1u-assembly-{top,bottom}.{svg,pdf}: drawing-only boards from the shared generator (KiCad python).
+    run(KICAD_PYTHON, ASSEMBLY, 'tzdm-ao-1u', '--out', d)
     copper = d / 'tzdm-ao-1u-copper-layers.pdf'
     run('kicad-cli', 'pcb', 'export', 'pdf', '--mode-separate', '-l', 'F.Cu,In1.Cu,In2.Cu,B.Cu', '--cl', 'Edge.Cuts', '-o', d / 'copper', PCB)
     if copper.exists():
