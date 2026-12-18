@@ -29899,9 +29899,9 @@ stroke-linecap:round; stroke-linejoin:round;">
 <text x="-22.0230" y="54.5000"
 transform="scale(-1 1) translate(44.046000 0)"
 textLength="43.2905" font-size="1.3333" lengthAdjust="spacingAndGlyphs"
-text-anchor="middle" opacity="0" stroke-opacity="0">tzdm-ao-3u card  19.20 x 108.00  0.8 mm 4L  A5-r1</text>
+text-anchor="middle" opacity="0" stroke-opacity="0">tzdm-ao-3u card  19.20 x 108.00  0.8 mm 4L  A5-r2</text>
 </g>
-<g class="stroked-text"><desc>tzdm-ao-3u card  19.20 x 108.00  0.8 mm 4L  A5-r1</desc>
+<g class="stroked-text"><desc>tzdm-ao-3u card  19.20 x 108.00  0.8 mm 4L  A5-r2</desc>
 <path d="M-21.8138 75.5000
 L-21.8138 75.1190
 " />
@@ -31108,20 +31108,35 @@ L-21.8138 33.5476
 <path d="M-21.8138 33.5476
 L-21.8138 33.4524
 " />
-<path d="M-22.4804 32.5952
-L-22.4804 33.1667
+<path d="M-21.5757 33.1667
+L-21.5280 33.1190
 " />
-<path d="M-22.4804 32.8809
-L-21.4804 32.8809
+<path d="M-21.5280 33.1190
+L-21.4804 33.0238
 " />
-<path d="M-21.4804 32.8809
-L-21.6233 32.9762
+<path d="M-21.4804 33.0238
+L-21.4804 32.7857
 " />
-<path d="M-21.6233 32.9762
-L-21.7185 33.0714
+<path d="M-21.4804 32.7857
+L-21.5280 32.6905
 " />
-<path d="M-21.7185 33.0714
-L-21.7661 33.1667
+<path d="M-21.5280 32.6905
+L-21.5757 32.6429
+" />
+<path d="M-21.5757 32.6429
+L-21.6709 32.5952
+" />
+<path d="M-21.6709 32.5952
+L-21.7661 32.5952
+" />
+<path d="M-21.7661 32.5952
+L-21.9090 32.6429
+" />
+<path d="M-21.9090 32.6429
+L-22.4804 33.2143
+" />
+<path d="M-22.4804 33.2143
+L-22.4804 32.5952
 " />
 </g><text x="19.3770" y="-18.7500"
 transform="scale(-1 1) translate(-38.754000 0)"

@@ -27846,10 +27846,10 @@
 			)
 		)
 	)
-	(gr_text "rev A4"
-		(at 128.65 128.475 0)
+	(gr_text "rev A10"
+		(at 128.15 128.475 0)
 		(layer "B.SilkS")
-		(uuid "8c8c7dec-c58b-56b2-87c2-49bf7ead8152")
+		(uuid "b338d5f4-66b7-5f24-966d-2d68c5041dd1")
 		(effects
 			(font
 				(size 1 1)

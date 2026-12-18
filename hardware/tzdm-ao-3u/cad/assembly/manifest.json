@@ -1,6 +1,6 @@
 {
  "assembly": {
-  "board_sha256": "630d323002872b1ee0d9044375090dcac60d814cb4ddfe83ec6e1952eca581b1",
+  "board_sha256": "d1c7c9ae0e1d1b2cb220923bf68885575a3269e700902f5de9cde1f7d5568b18",
   "bytes": 2652536,
   "geometry": "model_geometry.py",
   "geometry_sha256": "f735d262931cc34fa7a6bdd71145807f3b614725a844e134f428f423313b7b02",

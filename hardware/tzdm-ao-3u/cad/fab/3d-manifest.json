@@ -6,7 +6,7 @@
   ],
   "glb": "tzdm-ao-3u-card.glb",
   "glb_bytes": 5089968,
-  "glb_sha256": "7e0008cc2c1fad4124d955b1a7e9d696ef9f7caa274aa90df55ddf8fcbb814c3",
+  "glb_sha256": "6e4e5f652eaa347e8c49bab27db83fd2e638779258aa476f27e7f2c9c64cd27f",
   "parts_without_3d_model": [
    "C1",
    "C10",
@@ -74,18 +74,18 @@
    "U6"
   ],
   "source": "tzdm-ao-3u.kicad_pcb",
-  "source_sha256": "630d323002872b1ee0d9044375090dcac60d814cb4ddfe83ec6e1952eca581b1",
+  "source_sha256": "d1c7c9ae0e1d1b2cb220923bf68885575a3269e700902f5de9cde1f7d5568b18",
   "step": "tzdm-ao-3u-card.step",
   "step_bytes": 5960416,
-  "step_sha256": "5b69f3188ae5e93bffab57ba7ebce1eb2c71a4bfe5af228197a5d1bd24ddd455",
+  "step_sha256": "76f8b4df45af1e5846ff9bcbb95176d7926a359fb3654838e9c9bed2c3c159dc",
   "viewer_glb": "3d/tzdm-ao-3u-card-viewer.glb",
-  "viewer_glb_bytes": 3437040,
+  "viewer_glb_bytes": 3437032,
   "viewer_glb_options": [
    "--include-pads",
    "--include-soldermask",
    "--include-silkscreen"
   ],
-  "viewer_glb_sha256": "63762a2ba68f539f3a08743c81a22a03fe0b87d58bfe72898dd9615e3a1cfe79"
+  "viewer_glb_sha256": "5ec1b769de0b29cadd318057b25f55d4205fd88df16b1615152ababfeeeda422"
  },
  "panel": {
   "full_options": [

@@ -15,7 +15,9 @@ TEXT_H, TEXT_W = 1.0, 0.15
 PAD_GAP = 0.20      # silk to pad (JLC 0.15 + 0.05)
 SILK_GAP = 0.10
 EDGE_GAP = 0.30
-REVISION = 'A4'
+# board revision silk: the adopted a10 routing is released as A10; 'a4' and 'a10-plane' keep the A4 label so they
+# reproduce their committed boards byte for byte
+REVISION = 'A10' if L.ROUTING == 'a10' else 'A4'
 J4_PINOUT_REACH = 3.0   # mm from the J4 courtyard; check_board.py asserts the same bound
 J4_PINOUT = '1 NEG\n2 GND\n3 POS'   # stacked: a one-line legend (16 mm) has no room beside J4 between the pot tab keepouts
 
