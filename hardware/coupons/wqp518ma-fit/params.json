@@ -1,0 +1,693 @@
+{
+ "generator": "hardware/coupons/wqp518ma-fit/gen_coupon.py",
+ "library_footprint_sha256": "5c38448a4f0caa6498a1adb3438111489013654aa436b8e20156e97e3933f2c3",
+ "board_thickness_mm": 0.8,
+ "assumptions": {
+  "finished_hole_tolerance_mm": [
+   -0.08,
+   0.13
+  ],
+  "hole_position_tolerance_mm": 0.075,
+  "fab_source": "jlcpcb.com/capabilities/pcb-capabilities read 2026-12-18 (Drilling: hole size, slot, position tolerance; PTH annular ring)",
+  "callout_blade_hypothesis": "callouts treated as blade cross-section (short x long, long tangential); unproven, see README",
+  "drawing_general_tolerance_mm": 0.15
+ },
+ "sites": [
+  {
+   "site": "C0",
+   "purpose": "current library footprint",
+   "spec": null
+  },
+  {
+   "site": "R0",
+   "purpose": "tight round: discriminates blade vs opening",
+   "spec": {
+    "S": [
+     "round",
+     1.1
+    ],
+    "TN": [
+     "round",
+     1.3
+    ],
+    "T": [
+     "round",
+     1.3
+    ]
+   }
+  },
+  {
+   "site": "R1",
+   "purpose": "round >= nominal callout diagonal",
+   "spec": {
+    "S": [
+     "round",
+     1.45
+    ],
+    "TN": [
+     "round",
+     1.65
+    ],
+    "T": [
+     "round",
+     1.6
+    ]
+   }
+  },
+  {
+   "site": "R2",
+   "purpose": "round R1 + 0.10",
+   "spec": {
+    "S": [
+     "round",
+     1.55
+    ],
+    "TN": [
+     "round",
+     1.75
+    ],
+    "T": [
+     "round",
+     1.7
+    ]
+   }
+  },
+  {
+   "site": "R3",
+   "purpose": "round >= callout+0.15 diagonal",
+   "spec": {
+    "S": [
+     "round",
+     1.65
+    ],
+    "TN": [
+     "round",
+     1.85
+    ],
+    "T": [
+     "round",
+     1.8
+    ]
+   }
+  },
+  {
+   "site": "ST1",
+   "purpose": "slot, tangential (as drawn), nominal fit",
+   "spec": {
+    "S": [
+     "slot-tan",
+     0.9,
+     1.8
+    ],
+    "TN": [
+     "slot-tan",
+     0.95,
+     1.9
+    ],
+    "T": [
+     "slot-tan",
+     0.8,
+     1.8
+    ]
+   }
+  },
+  {
+   "site": "ST2",
+   "purpose": "slot, tangential (as drawn), +0.15 fit",
+   "spec": {
+    "S": [
+     "slot-tan",
+     1.05,
+     2.1
+    ],
+    "TN": [
+     "slot-tan",
+     1.05,
+     2.1
+    ],
+    "T": [
+     "slot-tan",
+     0.95,
+     2.1
+    ]
+   }
+  },
+  {
+   "site": "SR1",
+   "purpose": "slot, radial (ST1 rotated 90)",
+   "spec": {
+    "S": [
+     "slot-rad",
+     0.9,
+     1.8
+    ],
+    "TN": [
+     "slot-rad",
+     0.95,
+     1.9
+    ],
+    "T": [
+     "slot-rad",
+     0.8,
+     1.8
+    ]
+   }
+  },
+  {
+   "site": "SR2",
+   "purpose": "slot, radial (ST2 rotated 90)",
+   "spec": {
+    "S": [
+     "slot-rad",
+     1.05,
+     2.1
+    ],
+    "TN": [
+     "slot-rad",
+     1.05,
+     2.1
+    ],
+    "T": [
+     "slot-rad",
+     0.95,
+     2.1
+    ]
+   }
+  }
+ ],
+ "rows": [
+  {
+   "site": "C0",
+   "pin": "S",
+   "hole": "round",
+   "drill": "1.22",
+   "pad": "rect 1.93 x 1.83",
+   "fin_min": "1.14",
+   "diag_nom": 1.432,
+   "diag_tol": 1.632,
+   "c_nom_nom": -0.106,
+   "c_min_nom": -0.146,
+   "c_min_tol": -0.246,
+   "ring_nom": 0.305,
+   "ring_worst": 0.165
+  },
+  {
+   "site": "C0",
+   "pin": "TN",
+   "hole": "round",
+   "drill": "1.42",
+   "pad": "circle 2.13 x 2.13",
+   "fin_min": "1.34",
+   "diag_nom": 1.616,
+   "diag_tol": 1.812,
+   "c_nom_nom": -0.098,
+   "c_min_nom": -0.138,
+   "c_min_tol": -0.236,
+   "ring_nom": 0.355,
+   "ring_worst": 0.215
+  },
+  {
+   "site": "C0",
+   "pin": "T",
+   "hole": "round",
+   "drill": "1.43",
+   "pad": "circle 2.13 x 2.13",
+   "fin_min": "1.35",
+   "diag_nom": 1.581,
+   "diag_tol": 1.773,
+   "c_nom_nom": -0.076,
+   "c_min_nom": -0.116,
+   "c_min_tol": -0.212,
+   "ring_nom": 0.35,
+   "ring_worst": 0.21
+  },
+  {
+   "site": "C0",
+   "pair": "S-TN",
+   "copper_gap": 1.12,
+   "hole_gap": 1.78
+  },
+  {
+   "site": "C0",
+   "pair": "TN-T",
+   "copper_gap": 6.17,
+   "hole_gap": 6.875
+  },
+  {
+   "site": "R0",
+   "pin": "S",
+   "hole": "round",
+   "drill": "1.10",
+   "pad": "rect 1.80 x 1.80",
+   "fin_min": "1.02",
+   "diag_nom": 1.432,
+   "diag_tol": 1.632,
+   "c_nom_nom": -0.166,
+   "c_min_nom": -0.206,
+   "c_min_tol": -0.306,
+   "ring_nom": 0.35,
+   "ring_worst": 0.21
+  },
+  {
+   "site": "R0",
+   "pin": "TN",
+   "hole": "round",
+   "drill": "1.30",
+   "pad": "circle 2.00 x 2.00",
+   "fin_min": "1.22",
+   "diag_nom": 1.616,
+   "diag_tol": 1.812,
+   "c_nom_nom": -0.158,
+   "c_min_nom": -0.198,
+   "c_min_tol": -0.296,
+   "ring_nom": 0.35,
+   "ring_worst": 0.21
+  },
+  {
+   "site": "R0",
+   "pin": "T",
+   "hole": "round",
+   "drill": "1.30",
+   "pad": "circle 2.00 x 2.00",
+   "fin_min": "1.22",
+   "diag_nom": 1.581,
+   "diag_tol": 1.773,
+   "c_nom_nom": -0.141,
+   "c_min_nom": -0.181,
+   "c_min_tol": -0.277,
+   "ring_nom": 0.35,
+   "ring_worst": 0.21
+  },
+  {
+   "site": "R0",
+   "pair": "S-TN",
+   "copper_gap": 1.2,
+   "hole_gap": 1.9
+  },
+  {
+   "site": "R0",
+   "pair": "TN-T",
+   "copper_gap": 6.3,
+   "hole_gap": 7.0
+  },
+  {
+   "site": "R1",
+   "pin": "S",
+   "hole": "round",
+   "drill": "1.45",
+   "pad": "rect 2.15 x 2.15",
+   "fin_min": "1.37",
+   "diag_nom": 1.432,
+   "diag_tol": 1.632,
+   "c_nom_nom": 0.009,
+   "c_min_nom": -0.031,
+   "c_min_tol": -0.131,
+   "ring_nom": 0.35,
+   "ring_worst": 0.21
+  },
+  {
+   "site": "R1",
+   "pin": "TN",
+   "hole": "round",
+   "drill": "1.65",
+   "pad": "circle 2.35 x 2.35",
+   "fin_min": "1.57",
+   "diag_nom": 1.616,
+   "diag_tol": 1.812,
+   "c_nom_nom": 0.017,
+   "c_min_nom": -0.023,
+   "c_min_tol": -0.121,
+   "ring_nom": 0.35,
+   "ring_worst": 0.21
+  },
+  {
+   "site": "R1",
+   "pin": "T",
+   "hole": "round",
+   "drill": "1.60",
+   "pad": "circle 2.30 x 2.30",
+   "fin_min": "1.52",
+   "diag_nom": 1.581,
+   "diag_tol": 1.773,
+   "c_nom_nom": 0.009,
+   "c_min_nom": -0.031,
+   "c_min_tol": -0.127,
+   "ring_nom": 0.35,
+   "ring_worst": 0.21
+  },
+  {
+   "site": "R1",
+   "pair": "S-TN",
+   "copper_gap": 0.85,
+   "hole_gap": 1.55
+  },
+  {
+   "site": "R1",
+   "pair": "TN-T",
+   "copper_gap": 5.975,
+   "hole_gap": 6.675
+  },
+  {
+   "site": "R2",
+   "pin": "S",
+   "hole": "round",
+   "drill": "1.55",
+   "pad": "rect 2.25 x 2.25",
+   "fin_min": "1.47",
+   "diag_nom": 1.432,
+   "diag_tol": 1.632,
+   "c_nom_nom": 0.059,
+   "c_min_nom": 0.019,
+   "c_min_tol": -0.081,
+   "ring_nom": 0.35,
+   "ring_worst": 0.21
+  },
+  {
+   "site": "R2",
+   "pin": "TN",
+   "hole": "round",
+   "drill": "1.75",
+   "pad": "circle 2.45 x 2.45",
+   "fin_min": "1.67",
+   "diag_nom": 1.616,
+   "diag_tol": 1.812,
+   "c_nom_nom": 0.067,
+   "c_min_nom": 0.027,
+   "c_min_tol": -0.071,
+   "ring_nom": 0.35,
+   "ring_worst": 0.21
+  },
+  {
+   "site": "R2",
+   "pin": "T",
+   "hole": "round",
+   "drill": "1.70",
+   "pad": "circle 2.40 x 2.40",
+   "fin_min": "1.62",
+   "diag_nom": 1.581,
+   "diag_tol": 1.773,
+   "c_nom_nom": 0.059,
+   "c_min_nom": 0.019,
+   "c_min_tol": -0.077,
+   "ring_nom": 0.35,
+   "ring_worst": 0.21
+  },
+  {
+   "site": "R2",
+   "pair": "S-TN",
+   "copper_gap": 0.75,
+   "hole_gap": 1.45
+  },
+  {
+   "site": "R2",
+   "pair": "TN-T",
+   "copper_gap": 5.875,
+   "hole_gap": 6.575
+  },
+  {
+   "site": "R3",
+   "pin": "S",
+   "hole": "round",
+   "drill": "1.65",
+   "pad": "rect 2.35 x 2.35",
+   "fin_min": "1.57",
+   "diag_nom": 1.432,
+   "diag_tol": 1.632,
+   "c_nom_nom": 0.109,
+   "c_min_nom": 0.069,
+   "c_min_tol": -0.031,
+   "ring_nom": 0.35,
+   "ring_worst": 0.21
+  },
+  {
+   "site": "R3",
+   "pin": "TN",
+   "hole": "round",
+   "drill": "1.85",
+   "pad": "circle 2.55 x 2.55",
+   "fin_min": "1.77",
+   "diag_nom": 1.616,
+   "diag_tol": 1.812,
+   "c_nom_nom": 0.117,
+   "c_min_nom": 0.077,
+   "c_min_tol": -0.021,
+   "ring_nom": 0.35,
+   "ring_worst": 0.21
+  },
+  {
+   "site": "R3",
+   "pin": "T",
+   "hole": "round",
+   "drill": "1.80",
+   "pad": "circle 2.50 x 2.50",
+   "fin_min": "1.72",
+   "diag_nom": 1.581,
+   "diag_tol": 1.773,
+   "c_nom_nom": 0.109,
+   "c_min_nom": 0.069,
+   "c_min_tol": -0.027,
+   "ring_nom": 0.35,
+   "ring_worst": 0.21
+  },
+  {
+   "site": "R3",
+   "pair": "S-TN",
+   "copper_gap": 0.65,
+   "hole_gap": 1.35
+  },
+  {
+   "site": "R3",
+   "pair": "TN-T",
+   "copper_gap": 5.775,
+   "hole_gap": 6.475
+  },
+  {
+   "site": "ST1",
+   "pin": "S",
+   "hole": "slot-tan",
+   "drill": "0.90 x 1.80",
+   "pad": "rect 2.50 x 1.60",
+   "fin_min": "0.82 x 1.72",
+   "diag_nom": 1.432,
+   "diag_tol": 1.632,
+   "c_nom_nom": 0.089,
+   "c_min_nom": 0.049,
+   "c_min_tol": -0.055,
+   "ring_nom": 0.35,
+   "ring_worst": 0.21
+  },
+  {
+   "site": "ST1",
+   "pin": "TN",
+   "hole": "slot-tan",
+   "drill": "0.95 x 1.90",
+   "pad": "oval 2.60 x 1.65",
+   "fin_min": "0.87 x 1.82",
+   "diag_nom": 1.616,
+   "diag_tol": 1.812,
+   "c_nom_nom": 0.068,
+   "c_min_nom": 0.028,
+   "c_min_tol": -0.078,
+   "ring_nom": 0.35,
+   "ring_worst": 0.21
+  },
+  {
+   "site": "ST1",
+   "pin": "T",
+   "hole": "slot-tan",
+   "drill": "0.80 x 1.80",
+   "pad": "oval 2.50 x 1.50",
+   "fin_min": "0.72 x 1.72",
+   "diag_nom": 1.581,
+   "diag_tol": 1.773,
+   "c_nom_nom": 0.046,
+   "c_min_nom": 0.006,
+   "c_min_tol": -0.1,
+   "ring_nom": 0.35,
+   "ring_worst": 0.21
+  },
+  {
+   "site": "ST1",
+   "pair": "S-TN",
+   "copper_gap": 1.475,
+   "hole_gap": 2.175
+  },
+  {
+   "site": "ST1",
+   "pair": "TN-T",
+   "copper_gap": 6.725,
+   "hole_gap": 7.425
+  },
+  {
+   "site": "ST2",
+   "pin": "S",
+   "hole": "slot-tan",
+   "drill": "1.05 x 2.10",
+   "pad": "rect 2.80 x 1.75",
+   "fin_min": "0.97 x 2.02",
+   "diag_nom": 1.432,
+   "diag_tol": 1.632,
+   "c_nom_nom": 0.2,
+   "c_min_nom": 0.16,
+   "c_min_tol": 0.06,
+   "ring_nom": 0.35,
+   "ring_worst": 0.21
+  },
+  {
+   "site": "ST2",
+   "pin": "TN",
+   "hole": "slot-tan",
+   "drill": "1.05 x 2.10",
+   "pad": "oval 2.80 x 1.75",
+   "fin_min": "0.97 x 2.02",
+   "diag_nom": 1.616,
+   "diag_tol": 1.812,
+   "c_nom_nom": 0.15,
+   "c_min_nom": 0.11,
+   "c_min_tol": 0.005,
+   "ring_nom": 0.35,
+   "ring_worst": 0.21
+  },
+  {
+   "site": "ST2",
+   "pin": "T",
+   "hole": "slot-tan",
+   "drill": "0.95 x 2.10",
+   "pad": "oval 2.80 x 1.65",
+   "fin_min": "0.87 x 2.02",
+   "diag_nom": 1.581,
+   "diag_tol": 1.773,
+   "c_nom_nom": 0.17,
+   "c_min_nom": 0.13,
+   "c_min_tol": 0.025,
+   "ring_nom": 0.35,
+   "ring_worst": 0.21
+  },
+  {
+   "site": "ST2",
+   "pair": "S-TN",
+   "copper_gap": 1.35,
+   "hole_gap": 2.05
+  },
+  {
+   "site": "ST2",
+   "pair": "TN-T",
+   "copper_gap": 6.6,
+   "hole_gap": 7.3
+  },
+  {
+   "site": "SR1",
+   "pin": "S",
+   "hole": "slot-rad",
+   "drill": "0.90 x 1.80",
+   "pad": "rect 1.60 x 2.50",
+   "fin_min": "0.82 x 1.72",
+   "diag_nom": 1.432,
+   "diag_tol": 1.632,
+   "c_nom_nom": -0.2,
+   "c_min_nom": -0.24,
+   "c_min_tol": -0.315,
+   "ring_nom": 0.35,
+   "ring_worst": 0.21
+  },
+  {
+   "site": "SR1",
+   "pin": "TN",
+   "hole": "slot-rad",
+   "drill": "0.95 x 1.90",
+   "pad": "oval 1.65 x 2.60",
+   "fin_min": "0.87 x 1.82",
+   "diag_nom": 1.616,
+   "diag_tol": 1.812,
+   "c_nom_nom": -0.275,
+   "c_min_nom": -0.315,
+   "c_min_tol": -0.39,
+   "ring_nom": 0.35,
+   "ring_worst": 0.21
+  },
+  {
+   "site": "SR1",
+   "pin": "T",
+   "hole": "slot-rad",
+   "drill": "0.80 x 1.80",
+   "pad": "oval 1.50 x 2.50",
+   "fin_min": "0.72 x 1.72",
+   "diag_nom": 1.581,
+   "diag_tol": 1.773,
+   "c_nom_nom": -0.35,
+   "c_min_nom": -0.39,
+   "c_min_tol": -0.465,
+   "ring_nom": 0.35,
+   "ring_worst": 0.21
+  },
+  {
+   "site": "SR1",
+   "pair": "S-TN",
+   "copper_gap": 0.55,
+   "hole_gap": 1.25
+  },
+  {
+   "site": "SR1",
+   "pair": "TN-T",
+   "copper_gap": 5.75,
+   "hole_gap": 6.45
+  },
+  {
+   "site": "SR2",
+   "pin": "S",
+   "hole": "slot-rad",
+   "drill": "1.05 x 2.10",
+   "pad": "rect 1.75 x 2.80",
+   "fin_min": "0.97 x 2.02",
+   "diag_nom": 1.432,
+   "diag_tol": 1.632,
+   "c_nom_nom": -0.125,
+   "c_min_nom": -0.165,
+   "c_min_tol": -0.24,
+   "ring_nom": 0.35,
+   "ring_worst": 0.21
+  },
+  {
+   "site": "SR2",
+   "pin": "TN",
+   "hole": "slot-rad",
+   "drill": "1.05 x 2.10",
+   "pad": "oval 1.75 x 2.80",
+   "fin_min": "0.97 x 2.02",
+   "diag_nom": 1.616,
+   "diag_tol": 1.812,
+   "c_nom_nom": -0.225,
+   "c_min_nom": -0.265,
+   "c_min_tol": -0.34,
+   "ring_nom": 0.35,
+   "ring_worst": 0.21
+  },
+  {
+   "site": "SR2",
+   "pin": "T",
+   "hole": "slot-rad",
+   "drill": "0.95 x 2.10",
+   "pad": "oval 1.65 x 2.80",
+   "fin_min": "0.87 x 2.02",
+   "diag_nom": 1.581,
+   "diag_tol": 1.773,
+   "c_nom_nom": -0.275,
+   "c_min_nom": -0.315,
+   "c_min_tol": -0.39,
+   "ring_nom": 0.35,
+   "ring_worst": 0.21
+  },
+  {
+   "site": "SR2",
+   "pair": "S-TN",
+   "copper_gap": 0.3,
+   "hole_gap": 1.0
+  },
+  {
+   "site": "SR2",
+   "pair": "TN-T",
+   "copper_gap": 5.5,
+   "hole_gap": 6.2
+  }
+ ]
+}

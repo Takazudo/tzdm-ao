@@ -1,0 +1,65 @@
+{
+ "proposal_for": "component-qingpu-wqp518ma (owner bundle; routed by the manager to worker A8, not applied here)",
+ "prepared_by": "A7 (issue #21), 2026-12-18, base 24bbe31df1308f19af5a840051d8331b9d4eb35c",
+ "status": "PROPOSAL - not applied; no owner-bundle or inventory file was edited",
+ "sources": [
+  {
+   "action": "update existing src-wqp518ma-drawing",
+   "source_id": "src-wqp518ma-drawing",
+   "changes": {
+    "retrieval_date": "2026-12-18 (re-fetched; bytes unchanged)",
+    "sha256": "579fcc1a49665b088530ecf4569badcfba5dd953afc1cc4f673ae54ff53f4eef",
+    "retained_path": ".circuit-cache/sources/src-wqp518ma-drawing-lcsc/document.pdf",
+    "locator_append": "Front view (left figure): sleeve terminal (1) leaves the body bottom, dimensioned 0.8 wide and 1.5 below the body. PCB LAYOUT (TOP VIEW) (right figure): callout rectangles drawn with the long side perpendicular to the pin row; no 'hole', 'slot' or 'terminal' wording.",
+    "evidence_extract_append": "HTTP 200 application/pdf, 63304 bytes, Last-Modified 2025-11-26. PDF producer 'Any DWG to PDF Converter', created 2019-08-02, modified 2023-11-06; vector, no extractable text. Title block TOLERANCE +/-0.15, ANGLES +/-1.5 deg, SCALE 3:1, VER 1; DESIGNER/CHECK/APPROVED blank. Front view: sleeve tab 0.8 wide, 1.5 below body bottom."
+   }
+  },
+  {
+   "action": "add",
+   "source_id": "src-wqp518ma-drawing-tayda",
+   "record_id": "rec-wqp518ma",
+   "document_title": "w-qp-518ma_drawings.pdf (Tayda Electronics recomposition of the Qingpu WQP518MA drawing)",
+   "document_number": "not stated in source",
+   "revision": "not stated in source",
+   "document_date": "2021-08-12 (PDF creation date)",
+   "authoritative_url": "https://www.taydaelectronics.com/datasheets/files/w-qp-518ma_drawings.pdf",
+   "alternate_authoritative_url": "",
+   "retrieval_date": "2026-12-18",
+   "authority_class": "MANUFACTURER_MIRROR",
+   "authority_note": "Weaker than a mirror: a raster recomposition (Creator Serif Affinity Photo 1.9.2) with the title block removed; the page names neither the manufacturer nor the model. Corroborates the LCSC copy's numbers only. A8 may prefer to record it as corroboration in the existing source's extract instead of a separate source.",
+   "sha256": "e268002a622e9818141dc0177840efea94fb2e2a6ab6d57e5646d2efe549afe7",
+   "availability": "AVAILABLE",
+   "physical_pdf_page_index": 0,
+   "printed_page_label": "none printed",
+   "locator": "Single page: front view (top left), side view (bottom left), SCHEMATIC and PCB LAYOUT (TOP VIEW) (right)",
+   "evidence_extract": "HTTP 200 application/pdf, 123826 bytes, Last-Modified 2025-04-23. Same dimensions as the LCSC copy: 9/8/6 width, 6 + 4.5 axis, 5.5 bushing, 9 body, 3.5 terminals, 8.3, 3.1000, 4.92/3.38/6.48, callouts 0.5X1.5 (3), 0.6X1.5 (2), 0.6X1.3 (1), sleeve tab 0.8 / 1.5. No title block, no tolerance block.",
+   "retained_path": ".circuit-cache/sources/src-wqp518ma-drawing-tayda/document.pdf"
+  }
+ ],
+ "facts": [
+  {
+   "action": "update conditions",
+   "fact_id": "fact-wqp518ma-terminals",
+   "verdict": "NEEDS BENCH (unchanged)",
+   "conditions_replace": "PCB LAYOUT (TOP VIEW) callouts, src-wqp518ma-drawing PDF index 0. The drawing does not say whether they are terminal sections or board openings. The front view dimensions the sleeve tab as 0.8 wide where the pin-1 callout is 1.3, and the side view draws terminals 2/3 about 0.25 thick (scaled, undimensioned) where the callouts are 0.6/0.5, so the callouts are not usable as guaranteed maximum blade sizes. Long side drawn tangential (perpendicular to the pin row). Fit decided by the hardware/coupons/wqp518ma-fit bench measurement."
+  },
+  {
+   "action": "add",
+   "fact_id": "fact-wqp518ma-sleeve-tab",
+   "fact_class": "PROJECT_STATE",
+   "provenance": "UNVERIFIED",
+   "value": {"tab_width_mm": 0.8, "tab_below_body_mm": 1.5},
+   "unit": "mm",
+   "conditions": "Front view of src-wqp518ma-drawing (manufacturer mirror), PDF index 0: the sleeve terminal (1) at the body bottom face before its bend. The section at the PCB plane is not dimensioned.",
+   "verdict": "NEEDS BENCH",
+   "source_ids": ["src-wqp518ma-drawing"]
+  },
+  {
+   "action": "update conditions",
+   "fact_id": "fact-wqp518ma-mechanical-fit",
+   "verdict": "NEEDS BENCH (unchanged)",
+   "conditions_append": "Footprint frame and all six placements checked by hardware/shared/test/check_jack_footprint.py (geometry and mapping only). Deciding measurement: per-terminal max diagonal at 0.3/0.8 mm below the seating face on >= 5 jacks from the fitted lot; keep the held drills only if it is <= 1.04 (S) / 1.24 (TN) / 1.25 (T) mm and coupon site C0 seats flat by finger pressure."
+  }
+ ],
+ "skill_md_open_point": "Replace 'Footprint drills (1.22..1.43 mm round) versus 0.5..0.6 x 1.3..1.5 mm terminals need a sample fit check' with: 'The callouts are not proven blade sections; the held drills stay on HOLD until the hardware/coupons/wqp518ma-fit measurement (see hardware/shared/test/wqp518ma-geometry.md).'"
+}
