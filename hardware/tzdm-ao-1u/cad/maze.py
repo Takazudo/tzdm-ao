@@ -1,7 +1,7 @@
 """Grid maze finisher for the connections freerouting leaves open (KiCad python; numpy + PIL).
 
 For each net whose copper still falls into more than one island, an A* search on a 0.05 mm grid over the
-routing layers F.Cu, In2.Cu and B.Cu (L2 In1.Cu is the AGND plane and never carries tracks) joins the
+routing layers (F.Cu, B.Cu and the inner layer that is not layout.PLANE_LAYER; the plane never carries tracks) joins the
 smallest island to the rest. Obstacles are every other-net item rasterised through KiCad's own
 TransformShapeToPolygon, inflated by the pair clearance + half the new track width + a grid margin, so the
 result passes DRC by construction; vias also keep the hole-to-hole and pad rules and never land in a pad.
@@ -18,7 +18,7 @@ import layout as L
 
 RES = 0.05                      # mm per cell
 MARGIN = 0.06                   # grid quantisation allowance added to every clearance (mm)
-LAYERS = [pcbnew.F_Cu, pcbnew.In2_Cu, pcbnew.B_Cu]
+LAYERS = [pcbnew.F_Cu, {'In1.Cu': pcbnew.In1_Cu, 'In2.Cu': pcbnew.In2_Cu}[L.INNER_SIGNAL_LAYER], pcbnew.B_Cu]
 VIA_D, VIA_HOLE = 0.45, 0.20
 VIA_COST = 40.0                 # in cells (2 mm)
 POWER = {'/AO/AGND', '/AO/VCC', '/AO/VEE', '/AO/POS_RAW', '/AO/NEG_RAW', '/AO/POS_D', '/AO/NEG_D'}
@@ -108,6 +108,20 @@ class Grid:
                 d.ellipse([cx - rr, cy - rr, cx + rr, cy + rr], fill=1)
         return m | np.array(img, dtype=bool)
 
+    def soft_cost(self, net, layer, extra, soft, penalty):
+        """Per-cell crossing cost of the rip-up candidates `soft` (uuid -> item) for a track of `net`."""
+        out = np.zeros((self.h, self.w), dtype=np.float32)
+        for it in soft.values():
+            if it.GetNetname() == net or not it.IsOnLayer(layer):
+                continue
+            img = Image.new('1', (self.w, self.h), 0)
+            poly = pcbnew.SHAPE_POLY_SET()
+            inflate = self.clearance(net, it.GetNetname()) + extra + MARGIN
+            it.TransformShapeToPolygon(poly, layer, mm(inflate), mm(0.005), pcbnew.ERROR_OUTSIDE)
+            self.draw_poly(ImageDraw.Draw(img), poly)
+            np.maximum(out, np.array(img, dtype=np.float32) * penalty(it.GetNetname()), out=out)
+        return out
+
     def copper(self, items, layer):
         img = Image.new('1', (self.w, self.h), 0)
         d = ImageDraw.Draw(img)
@@ -119,10 +133,11 @@ class Grid:
         return np.array(img, dtype=bool)
 
 
-def islands(board, net):
-    """Connected copper islands of a net (pads, tracks, vias), by KiCad's own geometric contact test."""
+def islands(board, net, skip=()):
+    """Connected copper islands of a net (pads, tracks, vias), by KiCad's own geometric contact test.
+    skip: uuids of tracks/vias to leave out (what-if removal)."""
     items = [p for p in board.GetPads() if p.GetNetname() == net]
-    items += [t for t in board.GetTracks() if t.GetNetname() == net]
+    items += [t for t in board.GetTracks() if t.GetNetname() == net and t.m_Uuid.AsString() not in skip]
     parent = list(range(len(items)))
 
     def find(a):
@@ -145,8 +160,9 @@ def islands(board, net):
     return sorted(groups.values(), key=lambda g: (len(g), min(pcbnew.ToMM(x.GetPosition().x) for x in g)))
 
 
-def astar(grid, blocked, via_blocked, src, dst):
-    """src/dst: per-layer boolean arrays. Returns a list of (layer_index, i, j) or None."""
+def astar(grid, blocked, via_blocked, src, dst, soft=None, via_soft=None):
+    """src/dst: per-layer boolean arrays; soft/via_soft: optional per-cell extra cost (rip-up candidates).
+    Returns a list of (layer_index, i, j) or None."""
     h, w = grid.h, grid.w
     tj, ti = np.nonzero(np.any(np.stack(dst), axis=0))
     if len(ti) == 0:
@@ -185,7 +201,7 @@ def astar(grid, blocked, via_blocked, src, dst):
         for di, dj, c in steps:
             ni, nj = i + di, j + dj
             if 0 <= ni < w and 0 <= nj < h and not blocked[li][nj, ni]:
-                ng = g + c
+                ng = g + c + (float(soft[li][nj, ni]) if soft is not None else 0.0)
                 if ng < cost[li, nj, ni]:
                     cost[li, nj, ni] = ng
                     prev[(li, ni, nj)] = (li, i, j)
@@ -193,7 +209,7 @@ def astar(grid, blocked, via_blocked, src, dst):
         if not via_blocked[j, i]:
             for nl in range(len(LAYERS)):
                 if nl != li and not blocked[nl][j, i]:
-                    ng = g + VIA_COST
+                    ng = g + VIA_COST + (float(via_soft[j, i]) if via_soft is not None else 0.0)
                     if ng < cost[nl, j, i]:
                         cost[nl, j, i] = ng
                         prev[(nl, i, j)] = (li, i, j)
@@ -244,8 +260,11 @@ def commit(grid, board, net, path, width):
     return added
 
 
-def join(board, grid, net, exclude=()):
-    """Join the smallest island of `net` to the others. Returns added items or None."""
+def join(board, grid, net, exclude=(), soft=None, penalty=None):
+    """Join the smallest island of `net` to the others. Returns added items or None.
+
+    exclude: uuids ignored as obstacles. soft (uuid -> item, a subset of exclude): items the path may cross at
+    a per-cell cost penalty(net), so the cheapest path crosses as little rip-up copper as it can."""
     groups = islands(board, net)
     if len(groups) < 2:
         return []
@@ -255,7 +274,11 @@ def join(board, grid, net, exclude=()):
     vb = grid.via_mask(net, exclude)
     src = [grid.copper(src_items, ly) for ly in LAYERS]
     dst = [grid.copper(dst_items, ly) for ly in LAYERS]
-    path = astar(grid, blocked, vb, src, dst)
+    sc = vsc = None
+    if soft:
+        sc = [grid.soft_cost(net, ly, width / 2, soft, penalty) for ly in LAYERS]
+        vsc = np.maximum.reduce([grid.soft_cost(net, ly, VIA_D / 2, soft, penalty) for ly in LAYERS])
+    path = astar(grid, blocked, vb, src, dst, sc, vsc)
     if path is None:
         return None
     return commit(grid, board, net, path, width)
@@ -267,11 +290,28 @@ def open_nets(board):
     return [n for n in names if len(islands(board, n)) > 1]
 
 
-def finish(board, net_class, max_rounds=40):
-    """Join every open net; when a net is walled in, rip up the other nets along a free path and retry."""
+def prune(board, net):
+    """Remove unlocked track/via islands of `net` that reach no pad (left behind by a partial rip-up)."""
+    gone = 0
+    for g in islands(board, net):
+        if not any(x.GetClass() == 'PAD' for x in g) and all(not x.IsLocked() for x in g):
+            for x in g:
+                board.Remove(x)
+                gone += 1
+    return gone
+
+
+def finish(board, net_class, max_rounds=40, negotiated=False):
+    """Join every open net; when a net is walled in, rip up the other nets along a free path and retry.
+
+    negotiated=False (the 'a4' routing): the stuck net is routed ignoring other signal nets and every net its
+    path crosses is removed whole. negotiated=True: the path may cross unlocked other-net signal copper at a
+    per-cell cost that grows each time a net is ripped (PathFinder-style history), and only the segments and
+    vias it actually hits are removed; the victims are re-joined locally on the next round."""
     grid = Grid(board, net_class)
     log = []
-    for _ in range(max_rounds):
+    history = {}
+    for _ in range(max_rounds * (4 if negotiated else 1)):
         nets = open_nets(board)
         if not nets:
             break
@@ -285,15 +325,19 @@ def finish(board, net_class, max_rounds=40):
                 progress = True
         if progress:
             continue
-        # rip-up: route the first stuck net ignoring other signal nets, remove what that path crosses
         net = nets[0]
         others = [t for t in board.GetTracks() if t.GetNetname() not in (net,) and not t.IsLocked()
                   and t.GetNetname() not in POWER]
-        added = join(board, grid, net, exclude={t.m_Uuid.AsString() for t in others})
+        if negotiated:
+            soft = {t.m_Uuid.AsString(): t for t in others}
+            added = join(board, grid, net, exclude=set(soft), soft=soft,
+                         penalty=lambda n: 4.0 * 2 ** min(history.get(n, 0), 8))
+        else:
+            added = join(board, grid, net, exclude={t.m_Uuid.AsString() for t in others})
         if added is None:
             log.append(('stuck', net, 0))
             break
-        victims = set()
+        victims, hit = set(), []
         for it in added:
             for ly in LAYERS:
                 if not it.IsOnLayer(ly):
@@ -302,8 +346,25 @@ def finish(board, net_class, max_rounds=40):
                     if t.IsOnLayer(ly) and t.GetEffectiveShape(ly).Collide(
                             it.GetEffectiveShape(ly), mm(grid.clearance(net, t.GetNetname()) + 0.01)):
                         victims.add(t.GetNetname())
-        for t in list(board.GetTracks()):
-            if t.GetNetname() in victims and not t.IsLocked():
-                board.Remove(t)
+                        hit.append(t)
+            if it.GetClass() == 'PCB_VIA':   # hole-to-hole with other-net vias
+                for t in others:
+                    if t.GetClass() == 'PCB_VIA' and pcbnew.ToMM((t.GetPosition() - it.GetPosition()).EuclideanNorm()) \
+                            < VIA_HOLE + 0.45 + 0.01:
+                        victims.add(t.GetNetname())
+                        hit.append(t)
+        if negotiated:
+            seen = set()
+            for t in hit:
+                if t.m_Uuid.AsString() not in seen:
+                    seen.add(t.m_Uuid.AsString())
+                    board.Remove(t)
+            for v in sorted(victims):
+                history[v] = history.get(v, 0) + 1
+                prune(board, v)
+        else:
+            for t in list(board.GetTracks()):
+                if t.GetNetname() in victims and not t.IsLocked():
+                    board.Remove(t)
         log.append(('ripped', net, sorted(victims)))
     return log, open_nets(board)

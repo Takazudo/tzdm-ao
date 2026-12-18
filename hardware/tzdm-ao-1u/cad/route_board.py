@@ -4,8 +4,9 @@ Run with the KiCad python after gen_board.py: /usr/bin/python3 route_board.py [-
 
 The bulk routing comes from the committed Specctra session route/tzdm-ao-1u.ses, so a normal
 build is deterministic. --reroute runs freerouting (single process, -mt 1) on a freshly exported
-DSN and replaces the committed session. The DSN is rewritten before routing: In1.Cu becomes a
-power layer (the continuous AGND plane, never used for tracks), the power/sense/signal classes
+DSN and replaces the committed session. The DSN is rewritten before routing: the plane layer
+(layout.PLANE_LAYER: In1.Cu for the 'a4' routing, In2.Cu for 'a10') becomes a power layer (the continuous
+AGND plane, never used for tracks), the power/sense/signal classes
 get their widths and clearances, the via becomes 0.45/0.20 and the boundary is pulled in so
 freerouting keeps the 0.30 copper-to-edge rule.
 """
@@ -27,7 +28,7 @@ import maze  # noqa: E402
 import silk  # noqa: E402
 
 PCB = L.CAD / 'tzdm-ao-1u.kicad_pcb'
-SES = L.CAD / 'route' / 'tzdm-ao-1u.ses'
+SES = L.CAD / 'route' / L.ROUTINGS[L.ROUTING]['ses']
 FREEROUTING = '/opt/tools/freerouting-2.1.0.jar'
 NS = uuid.UUID('6f4b8d0e-2c55-4c41-9a1f-0a0e1a401001')
 
@@ -38,6 +39,10 @@ SENSE = ['/AO/OUT_SENSE', '/AO/OUT_FB', '/AO/OUT_TIP', '/AO/REF*', '/AO/*_SJ', '
 CLASS_RULES = dict(Power=(250, 200), Sense=(150, 200), Signal=(150, 150))
 VIA = (450, 200)
 EDGE_INSET = 0.15
+CU = {'F.Cu': pcbnew.F_Cu, 'In1.Cu': pcbnew.In1_Cu, 'In2.Cu': pcbnew.In2_Cu, 'B.Cu': pcbnew.B_Cu}
+PLANE = CU[L.PLANE_LAYER]
+INNER = CU[L.INNER_SIGNAL_LAYER]
+ROUTE_LAYERS = [pcbnew.F_Cu, INNER, pcbnew.B_Cu]
 
 
 def mm(v):
@@ -81,13 +86,13 @@ def board_rect(inset=0.0):
 
 
 def add_planes(board):
-    # L2: continuous AGND reference under the whole card; no tracks are allowed on it.
-    add_zone(board, pcbnew.In1_Cu, '/AO/AGND', board_rect(0.0), prio=0)
+    # continuous AGND reference under the whole card; no tracks are allowed on it.
+    add_zone(board, PLANE, '/AO/AGND', board_rect(0.0), prio=0)
 
 
 def add_pours(board):
-    # Outer and L3 leftovers become AGND copper stitched to L2 by the router's AGND vias.
-    for layer in (pcbnew.F_Cu, pcbnew.In2_Cu, pcbnew.B_Cu):
+    # Leftovers on the routing layers become AGND copper stitched to the plane by the router's AGND vias.
+    for layer in ROUTE_LAYERS:
         add_zone(board, layer, '/AO/AGND', board_rect(0.0), prio=0, clearance=0.25)
 
 
@@ -193,7 +198,7 @@ class Fanout:
             for step in range(16):
                 d = r + 0.10 + step * 0.10 + (half if step else min(half, 0.6))
                 cands.append((d - 0.3 * (out > 0.05) - 0.05 * (k % 4 == 0) - 1.0 * pref, k, d, ux, uy))
-        all_cu = [pcbnew.F_Cu, pcbnew.In2_Cu, pcbnew.B_Cu]
+        all_cu = ROUTE_LAYERS
         for _, k, d, ux, uy in sorted(cands):
             pos = pcbnew.VECTOR2I(c.x + mm(d * ux), c.y + mm(d * uy))
             if pad.GetEffectiveShape(layer).Collide(pcbnew.SHAPE_CIRCLE(pos, mm(r)), 0):
@@ -225,7 +230,7 @@ def fanout_agnd(board):
 
 
 # Kelvin output: separate drive and sense legs from the J3 tip pad (the only junction of OUT_TIP) to the
-# two switch pins, run on L3 under the L2 AGND plane along the first clear lane from the bottom edge. (pin, width)
+# two switch pins, run on the inner routing layer (INNER, beside the AGND plane) along the first clear lane from the bottom edge. (pin, width)
 KELVIN = [('4', 0.20), ('9', 0.30)]  # sense leg (left pin) takes the lower lane, drive leg passes above it
 LANES = [round(L.BOARD_Y[1] - 0.6 - 0.05 * k, 2) for k in range(0, 360)]  # bottom edge first: least blocking
 
@@ -258,17 +263,17 @@ def kelvin_out_tip(board):
                 a, b = segs[-1]
                 k = 1.0 - mm(1.4) / max((b - a).EuclideanNorm(), 1)
                 segs[-1] = (a, pcbnew.VECTOR2I(int(a.x + (b.x - a.x) * k), int(a.y + (b.y - a.y) * k)))  # pad entry
-                if all(f.clear(net, [pcbnew.In2_Cu], seg=sg, width=width, avoid=avoid) for sg in segs):
+                if all(f.clear(net, [INNER], seg=sg, width=width, avoid=avoid) for sg in segs):
                     found = pts
                     break
             if found:
                 break
         if not found:
-            raise SystemExit(f'Kelvin leg U5.{pin}: no clear L3 path')
+            raise SystemExit(f'Kelvin leg U5.{pin}: no clear inner-layer path')
         first += [pad, got[1], got[2]]
         for a, b in zip(found, found[1:]):
             if a != b:
-                first.append(f.track(net, pcbnew.In2_Cu, a, b, width))
+                first.append(f.track(net, INNER, a, b, width))
         legs.append((pin, round(sum(pcbnew.ToMM((b - a).EuclideanNorm()) for a, b in zip(found, found[1:])), 2)))
     return legs
 
@@ -292,7 +297,9 @@ def rewrite_dsn(text):
     text = text.replace('  (library\n', f'  (library\n    (padstack "{via}"{shapes}\n      (attach off)\n    )\n', 1)
     text = re.sub(r'\(rule\s*\(width \d+\)\s*\(clearance \d+\)\s*\(clearance \d+ \(type smd_smd\)\)\s*\)',
                   '(rule (width 150) (clearance 150))', text, count=1)
-    text = re.sub(r'\(layer In1\.Cu\s*\(type signal\)', '(layer In1.Cu\n      (type power)', text, count=1)
+    ln = re.escape(L.PLANE_LAYER)
+    text = re.sub(rf'\(layer {ln}\s*\(type signal\)', f'(layer {L.PLANE_LAYER}\n      (type power)', text, count=1)
+    assert f'(layer {L.PLANE_LAYER}\n      (type power)' in text
     # boundary pulled in by EDGE_INSET so router copper keeps the 0.30 edge rule
     (x0, x1), (y0, y1) = L.BOARD_X, L.BOARD_Y
     um = lambda v: round(v * 1000)  # noqa: E731
@@ -314,7 +321,7 @@ FR_SETTINGS = ('{"profile": {"allow_telemetry": false, "allow_contact": false}, 
                ' "usage_and_diagnostic_data": {"disable_analytics": true}}')
 
 
-def freeroute(board, ses_out, seconds, pcb=PCB):
+def freeroute(board, ses_out, seconds, pcb=PCB, keep=None):
     """freerouting 2.1.0 through route/FrDriver.java: one router thread, no telemetry, private settings dir."""
     with tempfile.TemporaryDirectory() as d:
         d = Path(d)
@@ -339,6 +346,11 @@ def freeroute(board, ses_out, seconds, pcb=PCB):
                 r = subprocess.run([sys.executable, __file__, '--pcb', str(pcb), '--count-open', str(d / name)],
                                    capture_output=True, text=True, check=True)
                 opens[name] = int(r.stdout.split()[-1])
+        if keep:
+            Path(keep).mkdir(parents=True, exist_ok=True)
+            for name in ('in.dsn', 'fr.log', 'out.ses', 'best.ses'):
+                if (d / name).exists():
+                    (Path(keep) / name).write_bytes((d / name).read_bytes())
         pick = min(opens, key=lambda k: (opens[k], k))
         print('open nets after import', opens, '-> using', pick)
         text = (d / pick).read_text()
@@ -359,8 +371,31 @@ def stamp_all(board):
             d.SetUuid(pcbnew.KIID(str(uuid.uuid5(NS, f'text-{d.GetText()}-{d.GetLayer()}-{p.x}-{p.y}'))))
 
 
-def remove_dangling(board):
-    """Drop unlocked track ends that touch nothing (freerouting leftovers), repeatedly."""
+def _trim_overhang(t, items, step=0.02):
+    """Pull the free end of track t back to its first contact with other same-net copper, walking in from that
+    end; nothing touches the cut part, so connectivity is unchanged. Returns True when the track was cut."""
+    def touches(p):
+        cap = pcbnew.SHAPE_CIRCLE(p, max(1, t.GetWidth() // 2 - mm(0.01)))
+        return any(o.m_Uuid.AsString() != t.m_Uuid.AsString() and o.GetNetCode() == t.GetNetCode() and
+                   o.IsOnLayer(t.GetLayer()) and o.GetEffectiveShape(t.GetLayer()).Collide(cap, 0) for o in items)
+    for a, b, setter in ((t.GetStart(), t.GetEnd(), t.SetEnd), (t.GetEnd(), t.GetStart(), t.SetStart)):
+        if touches(b):
+            continue
+        n = int(pcbnew.ToMM((b - a).EuclideanNorm()) / step)
+        for k in range(1, n):
+            f = 1.0 - k / n
+            p = pcbnew.VECTOR2I(int(a.x + (b.x - a.x) * f), int(a.y + (b.y - a.y) * f))
+            if touches(p):
+                setter(p)
+                return True
+    return False
+
+
+def remove_dangling(board, overlap=False):
+    """Drop unlocked track ends that touch nothing (freerouting leftovers), repeatedly.
+
+    overlap: an end also counts as joined when its round cap (half the width, less 0.01) overlaps same-net
+    copper; the maze finisher's segments end on its 0.05 grid and join their target by copper overlap."""
     removed = 0
     seen = set()
     for t in list(board.GetTracks()):   # exact duplicates (a segment and its reverse) first
@@ -384,7 +419,8 @@ def remove_dangling(board):
                 for o in items:
                     if o.m_Uuid.AsString() == tid or o.GetNetCode() != t.GetNetCode() or not o.IsOnLayer(t.GetLayer()):
                         continue
-                    if o.GetEffectiveShape(t.GetLayer()).Collide(pcbnew.SHAPE_CIRCLE(end, 1), 0):
+                    r = max(1, t.GetWidth() // 2 - mm(0.01)) if overlap else 1
+                    if o.GetEffectiveShape(t.GetLayer()).Collide(pcbnew.SHAPE_CIRCLE(end, r), 0):
                         hit = True
                         break
                 if not hit:
@@ -394,9 +430,23 @@ def remove_dangling(board):
         for v in vias:
             touch = [o for o in items if o.m_Uuid.AsString() != v.m_Uuid.AsString() and o.GetNetCode() == v.GetNetCode() and o.GetClass() != 'PCB_VIA'
                      and any(o.IsOnLayer(ly) and o.GetEffectiveShape(ly).Collide(v.GetEffectiveShape(ly), 0)
-                             for ly in (pcbnew.F_Cu, pcbnew.In2_Cu, pcbnew.B_Cu))]
+                             for ly in ROUTE_LAYERS)]
             if len(touch) < 2 and v.GetNetname() != '/AO/AGND':
                 gone.append(v)
+        if overlap:   # keep any candidate whose removal would split its net
+            cut = 0
+            for t in gone:
+                before = len(maze.islands(board, t.GetNetname()))
+                if len(maze.islands(board, t.GetNetname(), skip={t.m_Uuid.AsString()})) > before:
+                    if t.GetClass() == 'PCB_TRACK':
+                        _trim_overhang(t, items)    # a bridge with an overhanging free end
+                    continue
+                board.Remove(t)
+                cut += 1
+            if not cut:
+                return removed
+            removed += cut
+            continue
         if not gone:
             return removed
         for t in gone:
@@ -422,7 +472,7 @@ def _legal_move(board, via, to):
     if any(pcbnew.ToMM((to - q).EuclideanNorm()) - r - rq < HOLE_TO_HOLE + 0.005 for q, rq, _ in _drills(board, via)):
         return False
     net = via.GetNetname()
-    shapes = [(ly, pcbnew.SHAPE_CIRCLE(to, mm(VIA[0] / 2000))) for ly in (pcbnew.F_Cu, pcbnew.In2_Cu, pcbnew.B_Cu)]
+    shapes = [(ly, pcbnew.SHAPE_CIRCLE(to, mm(VIA[0] / 2000))) for ly in ROUTE_LAYERS]
     for t in board.GetTracks():
         if t.GetClass() == 'PCB_TRACK' and t.GetNetname() == net and c in (t.GetStart(), t.GetEnd()):
             a, b = (to, t.GetEnd()) if t.GetStart() == c else (t.GetStart(), to)
@@ -473,6 +523,19 @@ def fix_hole_to_hole(board):
         moved.append((v.GetNetname(), round(best[0], 2)))
 
 
+def import_ses(board, ses):
+    """Import a Specctra session; a routing with ses_layers replays it with those wire layers renamed."""
+    remap = L.ROUTINGS[L.ROUTING].get('ses_layers')
+    if not remap:
+        return pcbnew.ImportSpecctraSES(board, str(ses))
+    text = Path(ses).read_text()
+    text = re.sub(r'\(path (\S+)', lambda m: f'(path {remap.get(m.group(1), m.group(1))}', text)
+    with tempfile.TemporaryDirectory() as d:
+        mapped = Path(d) / Path(ses).name
+        mapped.write_text(text)
+        return pcbnew.ImportSpecctraSES(board, str(mapped))
+
+
 def prepare(board):
     add_planes(board)
     kel = kelvin_out_tip(board)
@@ -484,7 +547,7 @@ def prepare(board):
 def count_open(pcb, ses):
     board = pcbnew.LoadBoard(pcb)
     prepare(board)
-    assert pcbnew.ImportSpecctraSES(board, ses)
+    assert import_ses(board, ses)
     fix_hole_to_hole(board)
     remove_dangling(board)
     return len(maze.open_nets(board))
@@ -498,6 +561,7 @@ def main():
     ap.add_argument('--seconds', type=int, default=1800, help='freerouting stop time when it has not finished')
     ap.add_argument('--count-open', help=argparse.SUPPRESS)
     ap.add_argument('--dsn', help='only write the rewritten DSN here (router experiments)')
+    ap.add_argument('--keep', help='with --reroute: keep the DSN, router log and both sessions in this directory')
     a = ap.parse_args()
     if a.count_open:
         print(count_open(a.pcb, a.count_open))
@@ -510,13 +574,17 @@ def main():
         export_dsn(board, Path(a.dsn))
         return
     if a.reroute:
-        freeroute(board, Path(a.ses), a.seconds, a.pcb)
-    assert pcbnew.ImportSpecctraSES(board, a.ses)
+        assert not L.ROUTINGS[L.ROUTING].get('ses_layers'), f'{L.ROUTING} replays another routing\'s session'
+        freeroute(board, Path(a.ses), a.seconds, a.pcb, a.keep)
+    assert import_ses(board, a.ses)
     print('hole-to-hole vias nudged', fix_hole_to_hole(board))
     print('dangling removed', remove_dangling(board))
-    log, left = maze.finish(board, net_class)
+    log, left = maze.finish(board, net_class, negotiated=L.ROUTINGS[L.ROUTING].get('negotiated', False))
     print('maze finisher', log)
     assert not left, f'still open: {left}'
+    if L.ROUTINGS[L.ROUTING].get('negotiated'):
+        print('dangling removed after the finisher', remove_dangling(board, overlap=True))   # stubs of partly ripped nets
+        assert not maze.open_nets(board), maze.open_nets(board)
     add_pours(board)
     print('silk', {k: v for k, v in silk.finish(board).items() if k != 'shown'})
     stamp_all(board)
