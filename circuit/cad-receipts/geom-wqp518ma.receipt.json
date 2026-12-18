@@ -1,0 +1,250 @@
+{
+  "receipt_version": 1,
+  "identity": {
+    "asset_id": "geom-wqp518ma",
+    "record_id": "rec-wqp518ma",
+    "manufacturer": null,
+    "mpn": "WQP-WQP518MA",
+    "package": "Jack_3.5mm_QingPu_WQP518MA",
+    "variant_notes": "Parametric assembly geometry for fit checks; not vendor CAD"
+  },
+  "acquisition": {
+    "provider": "project-generated (hardware/shared/gen/model_geometry.py)",
+    "library_release_tag": null,
+    "source_url": null,
+    "acquired_on": null,
+    "original_filenames": [],
+    "sha256": {}
+  },
+  "representation": {
+    "files": [],
+    "formats": [
+      "in-memory features, written into the variant assembly GLBs"
+    ],
+    "units": "mm (footprint frame: KiCad x right, y down, origin = footprint origin; h above the mounting face)",
+    "original_paths": []
+  },
+  "fidelity": {
+    "class": "derived",
+    "reason": "Parametric primitives built from the dimensions listed under derivation.parameters. Features marked envelope in the model are labelled bounding volumes, not part geometry. Parameters with status scaled, family or trial are not printed dimensions and are holds: hardware.washer, hardware.nut, hardware.nut_d.",
+    "evidence": [
+      "Qingpu drawing WQP-WQP518MA VER 1 (LCSC mirror): PDF index 0, PAGE 1 OF 1: front view (left), side view (middle), PCB LAYOUT (TOP VIEW); title block TOLERANCE +/-0.15",
+      "A2 trial values (hardware/tzdm-ao-1u/cad/stack_drawing.py P, hardware/tzdm-ao-3u/cad/gen/stack.py): not supplier-confirmed"
+    ]
+  },
+  "derivation": {
+    "derived": true,
+    "input_sha256": {
+      "src-wqp518ma-drawing": "579fcc1a49665b088530ecf4569badcfba5dd953afc1cc4f673ae54ff53f4eef",
+      "hardware/shared/lib/tzdm-ao.pretty/Jack_3.5mm_QingPu_WQP518MA.kicad_mod": "5c38448a4f0caa6498a1adb3438111489013654aa436b8e20156e97e3933f2c3"
+    },
+    "tool": "hardware/shared/gen/model_geometry.py model_features()",
+    "tool_version": "sha256 of the tool is recorded per assembly in the variant manifests",
+    "parameters": {
+      "front_w": {
+        "value": 9.0,
+        "source": "wqp",
+        "locator": "front view, 9",
+        "status": "dimensioned"
+      },
+      "axis_to_top": {
+        "value": 6.0,
+        "source": "wqp",
+        "locator": "front view, 6 from the axis to the top",
+        "status": "dimensioned"
+      },
+      "axis_to_bottom": {
+        "value": 4.5,
+        "source": "wqp",
+        "locator": "front view, 4.5 from the axis to the bottom (sleeve side)",
+        "status": "dimensioned"
+      },
+      "depth": {
+        "value": 9.0,
+        "source": "wqp",
+        "locator": "side view, body 9",
+        "status": "dimensioned"
+      },
+      "collar": {
+        "value": 1.0,
+        "source": "wqp",
+        "locator": "side view, 1.00 collar",
+        "status": "dimensioned"
+      },
+      "collar_d": {
+        "value": 6.0,
+        "source": "wqp",
+        "locator": "side view, 6.00 at the collar",
+        "status": "dimensioned"
+      },
+      "bushing": {
+        "value": 5.5,
+        "source": "wqp",
+        "locator": "side view, 5.5 bushing including the collar",
+        "status": "dimensioned"
+      },
+      "thread_d": {
+        "value": 6.0,
+        "source": "wqp",
+        "locator": "side view, thread dia 6",
+        "status": "dimensioned"
+      },
+      "tol": {
+        "value": 0.15,
+        "source": "wqp",
+        "locator": "title block TOLERANCE +/-0.15",
+        "status": "dimensioned"
+      },
+      "terminal_len": {
+        "value": 3.5,
+        "source": "wqp",
+        "locator": "side view, 3.5 terminals behind the body",
+        "status": "dimensioned"
+      },
+      "sleeve_tab_w": {
+        "value": 0.8,
+        "source": "wqp",
+        "locator": "front view, sleeve tab 0.8 wide",
+        "status": "dimensioned"
+      },
+      "sleeve_tab_drop": {
+        "value": 1.5,
+        "source": "wqp",
+        "locator": "front view, sleeve tab 1.5 below the body",
+        "status": "dimensioned"
+      },
+      "hardware.washer": {
+        "value": 0.3,
+        "source": "trial",
+        "locator": "WQP518MA washer UNSOURCED, A2 trial 0.3",
+        "status": "trial"
+      },
+      "hardware.nut": {
+        "value": 1.8,
+        "source": "trial",
+        "locator": "WQP518MA nut UNSOURCED, A2 trial 1.8",
+        "status": "trial"
+      },
+      "hardware.nut_d": {
+        "value": 8.0,
+        "source": "trial",
+        "locator": "layout NUT_D trial 8.0",
+        "status": "trial"
+      }
+    },
+    "output_sha256": {
+      "features (canonical JSON)": "9c3b101f1802d41f8327f34571e189300f4b3e80bd03b3e04cf515e5e263b732"
+    },
+    "features": [
+      {
+        "name": "body",
+        "fidelity": "derived",
+        "shape": "rect",
+        "h": [
+          0,
+          9.0
+        ],
+        "note": ""
+      },
+      {
+        "name": "collar",
+        "fidelity": "derived",
+        "shape": "circle",
+        "h": [
+          9.0,
+          10.0
+        ],
+        "note": ""
+      },
+      {
+        "name": "thread",
+        "fidelity": "derived",
+        "shape": "circle",
+        "h": [
+          10.0,
+          14.5
+        ],
+        "note": ""
+      },
+      {
+        "name": "sleeve-tab",
+        "fidelity": "derived",
+        "shape": "rect",
+        "h": [
+          0,
+          1.5
+        ],
+        "note": "tab leaving the body bottom; its bend to the board is not dimensioned"
+      },
+      {
+        "name": "terminal-S",
+        "fidelity": "envelope",
+        "shape": "rect",
+        "h": [
+          -3.5,
+          0
+        ],
+        "note": "pad copper x 3.5 terminal length envelope (section unproven, A7)"
+      },
+      {
+        "name": "terminal-T",
+        "fidelity": "envelope",
+        "shape": "rect",
+        "h": [
+          -3.5,
+          0
+        ],
+        "note": "pad copper x 3.5 terminal length envelope (section unproven, A7)"
+      },
+      {
+        "name": "terminal-TN",
+        "fidelity": "envelope",
+        "shape": "rect",
+        "h": [
+          -3.5,
+          0
+        ],
+        "note": "pad copper x 3.5 terminal length envelope (section unproven, A7)"
+      }
+    ]
+  },
+  "cad_use": {
+    "symbol": null,
+    "footprint": "tzdm-ao:Jack_3.5mm_QingPu_WQP518MA",
+    "model_path": null,
+    "transform": {
+      "offset": [
+        "0",
+        "0",
+        "0"
+      ],
+      "rotation": [
+        "0",
+        "0",
+        "0"
+      ],
+      "scale": [
+        "1",
+        "1",
+        "1"
+      ]
+    },
+    "seating_plane": "h = 0 is the footprint mounting face (board surface on the part side); placement = KiCad footprint transform (B side mirrors local y, then rotation), verified against every board pad position at build time"
+  },
+  "checks": {
+    "performed": [
+      "pad positions transformed from the library footprint equal the board pads (both variants)",
+      "assembly checks in hardware/tzdm-ao-{1u,3u}/test/assembly3d.json"
+    ],
+    "remaining_physical_checks": [
+      "sample measurement of every scaled/trial parameter",
+      "fit on the bench (no fit proof here)"
+    ]
+  },
+  "publication": {
+    "preview_selected": false,
+    "download_published": false,
+    "permitted_scope": "project-authored geometry; no vendor file copied. Shown only inside the variant assembly GLBs on the 3D viewer pages, labelled by fidelity"
+  },
+  "licence": "Project-authored parametric geometry (same terms as the repository). Dimensions read from the cited manufacturer drawings, which are not redistributed."
+}

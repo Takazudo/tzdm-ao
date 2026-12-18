@@ -11,7 +11,7 @@ Status: **HOLD**. The board is routed and DRC-clean, but nothing here is a physi
 | Front panel as an FR-4 board | `cad/tzdm-ao-1u-panel.kicad_pcb` from `cad/gen_panel.py` |
 | Dimensioned drawings | `cad/drawings/board-front.svg`, `board-rear.svg`, `panel-front.svg`, `panel-rear.svg`, `stack.svg` |
 | Fab outputs (Gerbers, drill, BOM/CPL, assembly drawings, renders, GLBs, hashes) | `cad/fab/`, from `cad/fab.py` |
-| 3D envelope assembly and checks | `cad/fab/3d/tzdm-ao-1u-assembly.glb` and `test/assembly3d.json`, from `cad/assembly3d.py` |
+| 3D assembly (drawing-derived parts and labelled envelopes) and its checks | `cad/fab/3d/tzdm-ao-1u-assembly.glb` and `test/assembly3d.json`, from `cad/assembly3d.py` |
 | Width decision | `test/width-study.md` (mechanical) and `test/routing-attempts.md` (routing) |
 | Checks with negative tests | `test/check_board.py` → `test/check-board.json`; `test/check_fit.py` → `test/check-fit.json` |
 
@@ -157,19 +157,45 @@ Rear power: J4 B3B-PH-K is top-entry on the rear at panel X 37.6, Y 12.95.
 - The cable leaves straight back: 8.0 mated, then a 10 bend volume.
 - Strain relief, harness and keying follow A2 FIT.md and remain open.
 
-## 3D: envelope assembly passes; KiCad model bodies unavailable
+## 3D: drawing-derived assembly passes every check, with holds
 
-`cad/assembly3d.py` builds the assembly from the board and panel GLBs (bare boards from `kicad-cli`) plus one analytic envelope per part. Each envelope is the part's courtyard extruded to its source height; the height table and sources are in the script. Results are in `test/assembly3d.json`:
+`cad/assembly3d.py` builds `fab/3d/tzdm-ao-1u-assembly.glb` and `test/assembly3d.json` from the board and panel files it is given (`--board`, `--panel`; defaults are the committed files), so a rerouted board is picked up by rerunning it. The part geometry, its sources and every check live in `hardware/shared/gen/model_geometry.py`, shared with 3U. `--check` rebuilds in a temp directory, requires byte equality with the committed GLB, report and manifest entry, re-runs the negative cases and checks the receipts. Run it with `/usr/bin/python3` (pcbnew and trimesh). `check_board.py` runs the same build.
+
+Fidelity per part (receipts in `circuit/cad-receipts/geom-*.receipt.json`; none is vendor CAD and none is fit proof):
+
+| Part | Fidelity | Dimensional source | What is modelled |
+| --- | --- | --- | --- |
+| RV1, RV2 PTV09A-4020F-B103 | derived | Bourns PTV09 01/25, PDF index 1, PTV09A-4 side and rear views, F-type table | Housing 10.0 wide, axis 5.5 below its top, 6.8 deep; 1.2 front plate/lugs; Ø6 shaft to L = 20 with a 7 mm flat to 4.5 |
+| J1–J3 WQP518MA | derived | Qingpu WQP-WQP518MA VER 1 (LCSC mirror), PDF index 0 | Body 9 × 10.5 (axis 6 from the top, 4.5 from the bottom), 9 deep; 1.0 collar; M6 bushing to 5.5; sleeve tab 0.8 × 1.5 |
+| J4 B3B-PH-K-S | derived | JST ePH header row (owner-bundle extract); body offset from the KiCad stock footprint (family) | Housing 7.9 × 4.5 × 6.0; posts 3.4 below the seating face |
+| D9, D14, D19 APHHS1005QWF/D; D20 APG1005SEC/E-T | derived | Kingbright DSAK0125 V.10B / DSAM9600 V.10A, package dimensions | 1.0 × 0.5 × 0.5 (white), × 0.2 (red) |
+| Mated PHR-3 and cable bend | envelope | PHR-3 B 7.8 (JST); depth, mated height 8.0 (8.5) and bend 10 (12) are A2 trials | Box over the header |
+| Jack nuts and washers | envelope | A2 trials 1.8 × Ø8 and 0.3; WQP hardware UNSOURCED | Rings in front of the panel |
+| Through-board leads (pots, jacks, J4) | envelope | Pad copper × the drawn lead length (3.8, 3.5, 3.4) | Boxes through the board |
+| All other parts | envelope | Courtyard × `ENVELOPE_HEIGHT` (sourced or class maximum) | Boxes |
+
+The footprint-to-board transform (B side mirrors local y, then the KiCad rotation) is checked against every board pad position at build time. Results (`test/assembly3d.json`):
 
 | Check | Result |
 | --- | --- |
-| Envelopes | 97 |
-| Panel rear above the board front face | 9.0 |
-| Smallest front gap to the panel rear (≥ 0.5 required) | 2.5 (RV1 body 6.5 worst) |
-| Tallest front SMT | 1.35 (D8, SOD-123) |
-| Tallest rear part / rear SMT | 6.0 (J4) / 2.44 (D2, SMA) |
-| Bare depth from the panel rear | 15.8 |
-| Bore radial clearance, nominal | jacks 0.225, pots 0.40 |
-| Front parts intruding into a light column | none |
+| Body collisions part vs part, vs board, vs panel | none; closest depth-overlapping pair D7 to RV1 housing 0.175 |
+| Panel axes (pots, jacks, LEDs to their bores) | 0.000 offset everywhere (limit 0.05) |
+| Bore radial clearance, nominal / worst | jacks 0.30 / 0.075, pots 0.40 / 0.15 |
+| LED to light bore | 0.000 offset; Ø1.8 guide column (8.5 long, 8.8 for the red LED) clear of every body by ≥ 0.77 |
+| J4 mated plug | no rear body within 1.0 of the PHR-3 outline at plug height; nearest rear body R2 at 0.895 (board level); plug inside the board outline; posts reach 2.6 in front of the board face, clear of every front body |
+| Pot shaft beyond the panel front, nominal / worst | 9.40 / 8.65; flat starts 2.40 / 1.65 in front of the panel; knob engagement 7.0 |
+| Jack bushing beyond the panel front | 3.9 (the 1.0 collar ends inside the 1.6 panel); thread past the trial nut 1.80 / 1.25; nut lands 0.90 / 0.50 past the collar |
+| Pot body front to the panel rear | **1.00 nominal, 0.35 worst** with an assumed ±0.5 (hold, below the 0.5 screen) |
+| Depth, bare / installed | 15.8 / 27.8 nominal, 16.15 / 30.55 worst (equal to the stack above) |
 
-`kicad-cli pcb export glb/step` cannot place component bodies on this host. There is no KiCad stock 3D library, and the shared WRL models make the exporter fail. So `fab/3d/tzdm-ao-1u-board.glb` and `-panel.glb` are bare boards (pads, mask, silk; no tracks, to stay under 5 MB), and STEP files are only written with `fab.py --step DIR`. The shared PTV09A and WQP518MA WRLs are also dimensionally wrong: the PTV09A has no shaft, and the WQP518MA has no bushing and is centred ±5.25. So the depth stack above is computed from the owner-bundle facts, not from the models.
+Negative cases, each rejected: jack shifted 0.3, pot shifted 0.5, LED shifted 0.3, panel moved 1.5 towards the board, a body in a light column, a rear body beside the J4 plug, an SMD under a pot, a pot shaft 6 mm shorter.
+
+Holds:
+
+- **PTV09A depth.** The drawing's side view dimensions 6.8 from the L datum (the seating face) to the housing front, plus 1.2 lugs. The "6.0 ± 0.5" on the same view is the vertical height of the rear step, not a depth. The stack above and `fact-ptv09a-4020f-b103-drawing-4` read it as the depth (pot front 3.0 behind the panel). The model uses 6.8 + 1.2, which leaves 1.0. That still clears the panel, but at the assumed ±0.5 it drops below the 0.5 screen. The owner fact and `stack_drawing.py` need review.
+- Scaled from line work, not dimensioned: the PTV09A body bottom (5.5 below the axis), its front plate/lug height and its terminal tip projection.
+- WQP518MA terminal sections (A7) and sleeve-tab bend are not dimensioned. The nut, washer and thread pitch are UNSOURCED.
+- PHR-3 depth and mated height, the bend volume and the B3B post section are trials. The JST catalogue answered HTTP 403 on 2026-12-18, so its values come from the owner-bundle extract.
+- Light guides, knobs and plug barrels are not modelled.
+
+`kicad-cli` still places no component bodies here (no KiCad stock 3D library, and the shared WRLs are not dimensionally faithful), so the board and panel in the GLB are bare exports: pads and mask, plus panel silkscreen.

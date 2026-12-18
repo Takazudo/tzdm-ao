@@ -1,28 +1,524 @@
 {
  "bare_depth_from_panel_rear": 15.8,
+ "board": "tzdm-ao-1u.kicad_pcb",
  "bore_radial_nominal": {
-  "J1": 0.225,
-  "J2": 0.225,
-  "J3": 0.225,
-  "RV1": 0.4,
-  "RV2": 0.4
+  "J1.collar": 0.3,
+  "J1.thread": 0.3,
+  "J2.collar": 0.3,
+  "J2.thread": 0.3,
+  "J3.collar": 0.3,
+  "J3.thread": 0.3,
+  "RV1.shaft": 0.4,
+  "RV2.shaft": 0.4
+ },
+ "bore_radial_worst": {
+  "J1": 0.075,
+  "J2": 0.075,
+  "J3": 0.075,
+  "RV1": 0.15,
+  "RV2": 0.15
+ },
+ "closest_depth_overlapping_pairs": [
+  [
+   "D7",
+   "RV1",
+   0.175
+  ],
+  [
+   "R25",
+   "RV2",
+   0.195
+  ],
+  [
+   "R26",
+   "RV2",
+   0.195
+  ],
+  [
+   "R7",
+   "RV1",
+   0.27
+  ],
+  [
+   "R20",
+   "RV2",
+   0.27
+  ],
+  [
+   "RV1",
+   "TP3",
+   0.375
+  ],
+  [
+   "C25",
+   "U2",
+   0.39
+  ],
+  [
+   "D16",
+   "D18",
+   0.39
+  ]
+ ],
+ "collisions_board": [],
+ "collisions_component": [],
+ "collisions_panel": [],
+ "depth": {
+  "bare": 15.8,
+  "bare_governed_by": "J4.housing",
+  "bare_worst": 16.15,
+  "bare_worst_governed_by": "J4.housing",
+  "front_tip": -11.0,
+  "installed": 27.8,
+  "installed_governed_by": "J4.cable-bend",
+  "installed_worst": 30.55,
+  "installed_worst_governed_by": "J4.cable-bend",
+  "rear_smt_top": 12.24
  },
  "envelopes": 97,
- "front_gap_min": 2.5,
+ "fails": [],
+ "front_gap_min": 1.0,
  "front_gap_worst_part": "RV1",
- "front_tallest_smt": [
-  1.35,
-  "D8"
+ "holds": [
+  "RV1: body front 1.00 nominal, 0.35 with the assumed +/-0.5 housing tolerance, below the 0.5 screen",
+  "RV2: body front 1.00 nominal, 0.35 with the assumed +/-0.5 housing tolerance, below the 0.5 screen",
+  "PTV09A housing depth: the drawing side view gives 6.8 from the L datum to the housing front plus 1.2 lugs; stack.json uses fact-ptv09a-4020f-b103-drawing-4 \"depth 6.0 +/-0.5\", which on the drawing is a vertical dimension. The model uses 6.8 + 1.2 (pot front 1.0 behind the panel rear instead of 3.0). Owner fact needs review.",
+  "PTV09A body bottom (5.5 below the axis), front plate/lug lateral extent and the terminal tip projection are scaled from line work, not dimensioned.",
+  "WQP518MA terminal sections (A7 hold) and the sleeve-tab bend are not dimensioned: rear terminals are pad-copper envelopes.",
+  "WQP518MA nut, washer and thread pitch are UNSOURCED: nuts and washers are A2 trial envelopes.",
+  "PHR-3 depth and mated height, cable bend volume, B3B-PH-K-S post section: A2 trials or envelopes. The JST catalogue answered HTTP 403 on 2026-12-18; values are from the owner-bundle extract.",
+  "B3B-PH-K-S body position relative to pin 1 comes from the KiCad stock footprint (family), not the JST drawing.",
+  "Passive, diode and IC bodies are courtyard envelopes with sourced or class heights (ENVELOPE_HEIGHT), not models.",
+  "Light guides, knobs and the plug barrels are not modelled; no fit is proven by this model."
  ],
+ "inputs": {
+  "board_sha256": "17dad7d375cc3c624d1566d9148acaabced0bc81c0be191afae7ebbbe3aa2a17",
+  "geometry_sha256": "f735d262931cc34fa7a6bdd71145807f3b614725a844e134f428f423313b7b02",
+  "panel_sha256": "34702c3f0fd727d43a600e96a12948dd4eca58277d4009756f5f0ee84380b328",
+  "source_sha256": "6b6c4098e1ed914aec75f56a4d9fe8b0596aaceb63957106705d670119ab9672"
+ },
+ "j4": {
+  "blockers": [],
+  "grip_margin": 1.0,
+  "grip_zone_z": [
+   15.8,
+   27.8
+  ],
+  "nearest_rear_body": [
+   "D2",
+   1.0
+  ],
+  "plug_outline": [
+   135.7,
+   110.15,
+   143.5,
+   114.65
+  ],
+  "plug_within_board_outline": true,
+  "plug_z": [
+   15.8,
+   17.8
+  ],
+  "post_front_projection": 2.6
+ },
+ "leds": {
+  "D14": {
+   "column_clearance_min": 1.0,
+   "column_length": 8.5,
+   "courtyard_envelope_overlaps": [],
+   "guide_d": 1.8,
+   "intrusions": [],
+   "offset_to_bore": 0.0
+  },
+  "D19": {
+   "column_clearance_min": 1.25,
+   "column_length": 8.5,
+   "courtyard_envelope_overlaps": [],
+   "guide_d": 1.8,
+   "intrusions": [],
+   "offset_to_bore": 0.0
+  },
+  "D20": {
+   "column_clearance_min": 1.12,
+   "column_length": 8.8,
+   "courtyard_envelope_overlaps": [],
+   "guide_d": 1.8,
+   "intrusions": [],
+   "offset_to_bore": 0.0
+  },
+  "D9": {
+   "column_clearance_min": 0.97,
+   "column_length": 8.5,
+   "courtyard_envelope_overlaps": [],
+   "guide_d": 1.8,
+   "intrusions": [],
+   "offset_to_bore": 0.0
+  }
+ },
  "light_column_intrusions": [],
- "panel_rear_above_board_front": 9.0,
+ "models": {
+  "envelope-C_0603_1608Metric": {
+   "fidelity": "envelope",
+   "refs": [
+    "C4",
+    "C6",
+    "C7",
+    "C8",
+    "C9",
+    "C10",
+    "C11",
+    "C12",
+    "C13",
+    "C14",
+    "C15",
+    "C16",
+    "C17",
+    "C18",
+    "C19",
+    "C20",
+    "C21",
+    "C22",
+    "C23",
+    "C24",
+    "C25",
+    "C26"
+   ]
+  },
+  "envelope-C_1206_3216Metric": {
+   "fidelity": "envelope",
+   "refs": [
+    "C1",
+    "C2",
+    "C3",
+    "C5"
+   ]
+  },
+  "envelope-D_SMA": {
+   "fidelity": "envelope",
+   "refs": [
+    "D1",
+    "D2"
+   ]
+  },
+  "envelope-MSOP-8_3x3mm_P0.65mm": {
+   "fidelity": "envelope",
+   "refs": [
+    "U6"
+   ]
+  },
+  "envelope-R_0603_1608Metric": {
+   "fidelity": "envelope",
+   "refs": [
+    "R3",
+    "R4",
+    "R5",
+    "R6",
+    "R7",
+    "R8",
+    "R9",
+    "R10",
+    "R11",
+    "R12",
+    "R13",
+    "R14",
+    "R17",
+    "R18",
+    "R19",
+    "R20",
+    "R21",
+    "R22",
+    "R23",
+    "R24",
+    "R25",
+    "R26",
+    "R27",
+    "R28",
+    "R29",
+    "R30"
+   ]
+  },
+  "envelope-R_1206_3216Metric": {
+   "fidelity": "envelope",
+   "refs": [
+    "R1",
+    "R2"
+   ]
+  },
+  "envelope-R_1210_3225Metric": {
+   "fidelity": "envelope",
+   "refs": [
+    "R15",
+    "R16"
+   ]
+  },
+  "envelope-R_Array_Convex_2x0606": {
+   "fidelity": "envelope",
+   "refs": [
+    "RN1"
+   ]
+  },
+  "envelope-R_Array_Convex_4x0612": {
+   "fidelity": "envelope",
+   "refs": [
+    "RN2",
+    "RN3"
+   ]
+  },
+  "envelope-SOD-123": {
+   "fidelity": "envelope",
+   "refs": [
+    "D5",
+    "D6",
+    "D7",
+    "D8",
+    "D10",
+    "D11",
+    "D12",
+    "D13",
+    "D15",
+    "D16",
+    "D17",
+    "D18"
+   ]
+  },
+  "envelope-SOT-23": {
+   "fidelity": "envelope",
+   "refs": [
+    "D3",
+    "D4"
+   ]
+  },
+  "envelope-TI_RRP0016A": {
+   "fidelity": "envelope",
+   "refs": [
+    "U5"
+   ]
+  },
+  "envelope-TSSOP-14_4.4x5mm_P0.65mm": {
+   "fidelity": "envelope",
+   "refs": [
+    "U1",
+    "U2",
+    "U3"
+   ]
+  },
+  "envelope-TSSOP-8_4.4x3mm_P0.65mm": {
+   "fidelity": "envelope",
+   "refs": [
+    "U4"
+   ]
+  },
+  "envelope-TestPoint_Pad_D1.5mm": {
+   "fidelity": "envelope",
+   "refs": [
+    "TP1",
+    "TP2",
+    "TP3",
+    "TP4",
+    "TP5",
+    "TP6"
+   ]
+  },
+  "geom-apg1005sec-e-t": {
+   "fidelity": "derived",
+   "refs": [
+    "D20"
+   ]
+  },
+  "geom-aphhs1005qwf-d": {
+   "fidelity": "derived",
+   "refs": [
+    "D9",
+    "D14",
+    "D19"
+   ]
+  },
+  "geom-b3b-ph-k-s-phr-3": {
+   "fidelity": "derived+envelope",
+   "refs": [
+    "J4"
+   ]
+  },
+  "geom-ptv09a-4020f-b103": {
+   "fidelity": "derived+envelope",
+   "refs": [
+    "RV1",
+    "RV2"
+   ]
+  },
+  "geom-wqp518ma": {
+   "fidelity": "derived+envelope",
+   "refs": [
+    "J1",
+    "J2",
+    "J3"
+   ]
+  }
+ },
+ "panel": "tzdm-ao-1u-panel.kicad_pcb",
+ "panel_axes": {
+  "D14": {
+   "bore": [
+    117.4,
+    128.9
+   ],
+   "bore_d": 2.2,
+   "offset": 0.0
+  },
+  "D19": {
+   "bore": [
+    162.2,
+    128.6
+   ],
+   "bore_d": 2.2,
+   "offset": 0.0
+  },
+  "D20": {
+   "bore": [
+    166.2,
+    128.6
+   ],
+   "bore_d": 2.2,
+   "offset": 0.0
+  },
+  "D9": {
+   "bore": [
+    117.4,
+    111.6
+   ],
+   "bore_d": 2.2,
+   "offset": 0.0
+  },
+  "J1": {
+   "bore": [
+    109.5,
+    114.608
+   ],
+   "bore_d": 6.6,
+   "offset": 0.0
+  },
+  "J2": {
+   "bore": [
+    109.5,
+    125.042
+   ],
+   "bore_d": 6.6,
+   "offset": 0.0
+  },
+  "J3": {
+   "bore": [
+    164.2,
+    119.5
+   ],
+   "bore_d": 6.6,
+   "offset": 0.0
+  },
+  "RV1": {
+   "bore": [
+    127.6,
+    119.5
+   ],
+   "bore_d": 6.8,
+   "offset": 0.0
+  },
+  "RV2": {
+   "bore": [
+    147.6,
+    119.5
+   ],
+   "bore_d": 6.8,
+   "offset": 0.0
+  }
+ },
  "pass": true,
- "rear_tallest": [
-  6.0,
-  "J4"
- ],
- "rear_tallest_smt": [
-  2.44,
-  "D2"
- ]
+ "projection": {
+  "J1": {
+   "body_front_to_panel_rear": 0.0,
+   "bushing_beyond_panel_front": 3.9,
+   "nut_rear_past_thread_start": 0.9,
+   "nut_rear_past_thread_start_worst": 0.5,
+   "thread_spare_past_nut": 1.8,
+   "thread_spare_past_nut_worst": 1.25,
+   "thread_start_z": -1.0
+  },
+  "J2": {
+   "body_front_to_panel_rear": 0.0,
+   "bushing_beyond_panel_front": 3.9,
+   "nut_rear_past_thread_start": 0.9,
+   "nut_rear_past_thread_start_worst": 0.5,
+   "thread_spare_past_nut": 1.8,
+   "thread_spare_past_nut_worst": 1.25,
+   "thread_start_z": -1.0
+  },
+  "J3": {
+   "body_front_to_panel_rear": 0.0,
+   "bushing_beyond_panel_front": 3.9,
+   "nut_rear_past_thread_start": 0.9,
+   "nut_rear_past_thread_start_worst": 0.5,
+   "thread_spare_past_nut": 1.8,
+   "thread_spare_past_nut_worst": 1.25,
+   "thread_start_z": -1.0
+  },
+  "RV1": {
+   "body_front_to_panel_rear": 1.0,
+   "body_front_to_panel_rear_worst": 0.35,
+   "flat_start_beyond_panel_front": 2.4,
+   "flat_start_beyond_panel_front_worst": 1.65,
+   "knob_engagement_max": 7.0,
+   "shaft_beyond_panel_front": 9.4,
+   "shaft_beyond_panel_front_worst": 8.65
+  },
+  "RV2": {
+   "body_front_to_panel_rear": 1.0,
+   "body_front_to_panel_rear_worst": 0.35,
+   "flat_start_beyond_panel_front": 2.4,
+   "flat_start_beyond_panel_front_worst": 1.65,
+   "knob_engagement_max": 7.0,
+   "shaft_beyond_panel_front": 9.4,
+   "shaft_beyond_panel_front_worst": 8.65
+  }
+ },
+ "self_test": {
+  "SMD under a pot body": {
+   "expected": "collision:",
+   "first": "collision: RV1.housing x X3.probe overlap 5.500",
+   "rejected": true
+  },
+  "panel lowered 1.5 toward the board": {
+   "expected": "panel:",
+   "first": "panel: J1.body (not round) in the panel slab Z -1.50..7.50",
+   "rejected": true
+  },
+  "part in a light column": {
+   "expected": "led:",
+   "first": "led: D9 light column entered by X1.probe (-0.300)",
+   "rejected": true
+  },
+  "pot shaft 6 mm shorter": {
+   "expected": "projection:",
+   "first": "projection: RV1 free shaft 2.650 leaves less than the flat for the knob",
+   "rejected": true
+  },
+  "rear part beside the J4 plug": {
+   "expected": "j4:",
+   "first": "j4: X2.probe within 1.0 of the plug outline at plug height (gap 0.200)",
+   "rejected": true
+  },
+  "shifted LED 0.3": {
+   "expected": "axis:",
+   "first": "axis: D9 is 0.300 from its panel bore centre (limit 0.05)",
+   "rejected": true
+  },
+  "shifted jack 0.3": {
+   "expected": "axis:",
+   "first": "axis: J1 is 0.300 from its panel bore centre (limit 0.05)",
+   "rejected": true
+  },
+  "shifted pot 0.5": {
+   "expected": "axis:",
+   "first": "axis: RV1 is 0.500 from its panel bore centre (limit 0.05)",
+   "rejected": true
+  }
+ },
+ "units": "mm; Z from the panel rear face, + into the case"
 }

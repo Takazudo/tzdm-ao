@@ -58,9 +58,9 @@ def viewer_files():
 def check_viewer_sources():
     """Published models must stay byte-identical to the merged GLBs and agree with their fab manifests."""
     for variant in VIEWERS['variants']:
-        manifest = json.loads(Path(variant['manifest']).read_text())
         for model in variant['models']:
             for item in model['files']:
+                manifest = json.loads(Path(item.get('manifest', variant['manifest'])).read_text())
                 data = Path(item['source']).read_bytes()
                 entry = manifest
                 for key in item['entry']:

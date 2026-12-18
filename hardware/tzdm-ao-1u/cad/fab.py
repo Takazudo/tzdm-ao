@@ -193,8 +193,10 @@ def glbs(step_dir=None):
                                   source_sha256=sha(pcb), committed=False)
     asm = d / 'tzdm-ao-1u-assembly.glb'
     if asm.exists():
+        geom = CAD.parents[1] / 'shared' / 'gen' / 'model_geometry.py'   # written the same way by assembly3d.py
         out[asm.name] = dict(sha256=sha(asm), bytes=asm.stat().st_size, source='assembly3d.py',
-                             source_sha256=sha(CAD / 'assembly3d.py'), board_sha256=sha(PCB), panel_sha256=sha(PANEL))
+                             source_sha256=sha(CAD / 'assembly3d.py'), geometry='model_geometry.py',
+                             geometry_sha256=sha(geom), board_sha256=sha(PCB), panel_sha256=sha(PANEL))
     return out
 
 

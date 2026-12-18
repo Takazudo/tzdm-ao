@@ -187,7 +187,7 @@ export function createViewer({ variant, host, ui, onError }) {
             if (groups[1] === 'silk') mesh.renderOrder = 2;
             next.meshes.push({ object: mesh, part: groups[0], layer: groups[1] });
           }
-          if (model.layout === 'assembly-1u' && groups[0] === 'panel') next.panel.push({ object, original: object.position.y });
+          if (model.layout === 'assembly' && (groups[0] === 'panel' || groups[0] === 'hardware')) next.panel.push({ object, original: object.position.y });
         });
         const expected = Object.keys(file.nodes).length;
         let total = 0;

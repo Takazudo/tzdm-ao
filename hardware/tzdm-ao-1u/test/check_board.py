@@ -316,9 +316,9 @@ def check(cad, panel, work, fab_dir):
 
 
 def assembly3d(work):
-    """cad/assembly3d.py needs trimesh (plain python3); run it without writing the GLB."""
+    """cad/assembly3d.py needs pcbnew and trimesh (KiCad python); run it without writing the GLB."""
     out = work / 'assembly3d.json'
-    r = subprocess.run(['python3', '-c', 'import sys, json; sys.path.insert(0, sys.argv[1]); import assembly3d as A; '
+    r = subprocess.run([sys.executable, '-c', 'import sys, json; sys.path.insert(0, sys.argv[1]); import assembly3d as A; '
                         'open(sys.argv[2], "w").write(json.dumps(A.build(None)))', str(CAD), str(out)],
                        capture_output=True, text=True)
     if r.returncode:
