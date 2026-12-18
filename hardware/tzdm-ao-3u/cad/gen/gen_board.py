@@ -241,10 +241,13 @@ def build(netlist, mutate=None):
     if j4:
         j4.Flip(j4.GetPosition(), pcbnew.FLIP_DIRECTION_TOP_BOTTOM)
         j4.SetOrientationDegrees(0)
-        j4.SetPosition(pt(*L.J4_PIN1))
-        # Flip mirrors pad offsets in X about the anchor; put the pad row centred on the axis.
-        xs = [frame(p.GetPosition())[0] for p in j4.Pads()]
-        j4.Move(pt(L.AXIS_X - (min(xs) + max(xs)) / 2, 0) - pt(0, 0))
+        j4.SetPosition(pt(0, 0))
+        # Put the pad grid's top-left centre on J4_PADS whatever the flip did to the offsets.
+        xy = [frame(p.GetPosition()) for p in j4.Pads()]
+        j4.Move(pt(L.J4_PADS[0] - min(x for x, _ in xy), L.J4_PADS[1] - min(y for _, y in xy)) - pt(0, 0))
+        p1 = next(frame(p.GetPosition()) for p in j4.Pads() if p.GetNumber() == '1')
+        if abs(p1[1] - L.J4_ROWS_Y[1]) > 1e-6:
+            raise SystemExit(f'J4 pin 1 at {p1}: the -12 V row must be the bottom row')
         add(j4)
         report['back']['J4'] = [round(frame(j4.GetPosition())[0], 4), round(frame(j4.GetPosition())[1], 4), 0]
         placed_b.append(rect_of(j4, pcbnew.B_CrtYd))
@@ -419,7 +422,7 @@ def silk(board):
         placed[value] = side
     j4 = next((f for f in board.GetFootprints() if f.GetReference() == 'J4'), None)
     if j4:
-        for num, label in (('1', '-12'), ('3', '+12')):
+        for num, label in (('1', '-12'), ('9', '+12')):
             p = next(p for p in j4.Pads() if p.GetNumber() == num)
             x, y = frame(p.GetPosition())
             placed[f'J4.{num} {label}'] = place_text(board, label, True, (x, y + 2.6), angles=(90, 0),

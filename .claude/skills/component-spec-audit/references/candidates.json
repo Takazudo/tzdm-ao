@@ -11,6 +11,39 @@
       "function": "series Schottky rail clamp (rejected; formerly D3/D4)",
       "status": "REJECTED",
       "rejection_reason": "Schematic-derived simulation (hardware/shared/sim, recorded run of 3928f0e, README Recorded results and Diagnosis; results/gates.csv and zin.csv) failed the 98-102 kOhm input impedance gate at 94.1 kOhm (50 C, BAT54S maximum leakage through the clamp series resistor); with the loop compensation and 1 kOhm series fix applied the impedance failure remained, needing at most about 0.36x the BAT54 maximum leakage at 50 C. Replaced by line-bav199-7-f (Diodes Incorporated BAV199-7-F) in commit 973a0b8."
+    },
+    {
+      "candidate_id": "candidate-b3b-ph-k-s",
+      "owner_skill": "component-jst-ph",
+      "mpn": "B3B-PH-K-S(LF)(SN)",
+      "manufacturer": "JST",
+      "lcsc": "C131339",
+      "package": "PH 3-circuit top-entry through-hole header",
+      "function": "Eurorack power header (superseded; formerly J4)",
+      "status": "REJECTED",
+      "rejection_reason": "Superseded on 2026-12-18 by line-pz254v-12-10p (XFCN PZ254V-12-10P, Eurorack 10-pin unboxed pin header): a JST PH 3-circuit header mates no standard Eurorack bus cable, so J4 moved to the Doepfer 10-pin bus pinout. A shrouded (boxed) 2x5 was rejected because neither card has a 20.4 mm run free of pot and jack pins for its body."
+    },
+    {
+      "candidate_id": "candidate-phr-3",
+      "owner_skill": "component-jst-ph",
+      "mpn": "PHR-3",
+      "manufacturer": "JST",
+      "lcsc": "",
+      "package": "PH 3-circuit crimp housing (external harness)",
+      "function": "power harness housing (superseded with the J4 PH header)",
+      "status": "REJECTED",
+      "rejection_reason": "Superseded on 2026-12-18 by line-pz254v-12-10p (XFCN PZ254V-12-10P, Eurorack 10-pin unboxed pin header): a JST PH 3-circuit header mates no standard Eurorack bus cable, so J4 moved to the Doepfer 10-pin bus pinout. A shrouded (boxed) 2x5 was rejected because neither card has a 20.4 mm run free of pot and jack pins for its body."
+    },
+    {
+      "candidate_id": "candidate-sph-002t-p0-5s",
+      "owner_skill": "component-jst-ph",
+      "mpn": "SPH-002T-P0.5S",
+      "manufacturer": "JST",
+      "lcsc": "",
+      "package": "PH crimp contact, AWG 30-24 (external harness)",
+      "function": "power harness crimp contact (superseded with the J4 PH header)",
+      "status": "REJECTED",
+      "rejection_reason": "Superseded on 2026-12-18 by line-pz254v-12-10p (XFCN PZ254V-12-10P, Eurorack 10-pin unboxed pin header): a JST PH 3-circuit header mates no standard Eurorack bus cable, so J4 moved to the Doepfer 10-pin bus pinout. A shrouded (boxed) 2x5 was rejected because neither card has a 20.4 mm run free of pot and jack pins for its body."
     }
   ]
 }

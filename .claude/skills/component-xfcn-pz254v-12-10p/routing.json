@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "routes": [
+    {
+      "route_id": "route-pz254v-12-10p",
+      "record_id": "rec-pz254v-12-10p",
+      "aliases": {
+        "mpn": [
+          "PZ254V-12-10P"
+        ],
+        "lcsc": [
+          "C492422"
+        ],
+        "manufacturer": [
+          "XFCN"
+        ],
+        "function": [
+          "Eurorack power header"
+        ]
+      },
+      "positive": [
+        "check PZ254V-12-10P pinout",
+        "Eurorack power header PZ254V-12-10P",
+        "audit C492422"
+      ],
+      "negative": [
+        "check unrelated part ZZ9999 pinout"
+      ]
+    }
+  ]
+}

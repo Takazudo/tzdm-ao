@@ -2,8 +2,8 @@
   "schema_version": 1,
   "generator_specs": [],
   "assertions": {
-    "orderable_lines": 34,
-    "fitted_lines": 34,
+    "orderable_lines": 32,
+    "fitted_lines": 32,
     "dnp_or_hand_fit_lines": 0,
     "fitted_placements": 182,
     "dnp_placements": 0
@@ -1525,15 +1525,15 @@
       ]
     },
     {
-      "line_id": "line-b3b-ph-k-s",
-      "mpn": "B3B-PH-K-S(LF)(SN)",
-      "manufacturer": "JST",
-      "lcsc": "C131339",
-      "package": "PH 3-circuit top-entry through-hole header",
+      "line_id": "line-pz254v-12-10p",
+      "mpn": "PZ254V-12-10P",
+      "manufacturer": "XFCN",
+      "lcsc": "C492422",
+      "package": "2x5 2.54 mm unboxed pin header, through hole, vertical",
       "dnp": false,
-      "owner_skill": "component-jst-ph",
-      "identity_state": "VERIFIED",
-      "source_state": "AVAILABLE",
+      "owner_skill": "component-xfcn-pz254v-12-10p",
+      "identity_state": "UNRESOLVED",
+      "source_state": "SOURCE UNAVAILABLE",
       "function": "Eurorack power header",
       "placements": [
         {
@@ -1546,53 +1546,15 @@
           "refdes": "J4",
           "dnp": false
         }
-      ]
-    },
-    {
-      "line_id": "line-phr-3",
-      "mpn": "PHR-3",
-      "manufacturer": "JST",
-      "lcsc": "",
-      "package": "PH 3-circuit crimp housing (external harness)",
-      "dnp": false,
-      "owner_skill": "component-jst-ph",
-      "identity_state": "VERIFIED",
-      "source_state": "AVAILABLE",
-      "function": "power harness housing",
-      "placements": [],
-      "mounting": "external",
-      "supplier": "LCSC",
-      "order_code": "C265393",
+      ],
       "suppliers": [
         {
           "supplier": "LCSC",
-          "order_code": "C265393"
+          "order_code": "C492422"
         },
         {
-          "supplier": "LCSC",
-          "order_code": "C157954"
-        }
-      ]
-    },
-    {
-      "line_id": "line-sph-002t-p0-5s",
-      "mpn": "SPH-002T-P0.5S",
-      "manufacturer": "JST",
-      "lcsc": "",
-      "package": "PH crimp contact, AWG 30-24 (external harness)",
-      "dnp": false,
-      "owner_skill": "component-jst-ph",
-      "identity_state": "VERIFIED",
-      "source_state": "AVAILABLE",
-      "function": "power harness crimp contact",
-      "placements": [],
-      "mounting": "external",
-      "supplier": "LCSC",
-      "order_code": "C111515",
-      "suppliers": [
-        {
-          "supplier": "LCSC",
-          "order_code": "C111515"
+          "supplier": "JLCPCB",
+          "order_code": "C492422"
         }
       ]
     }

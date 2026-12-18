@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "coverage": [
+    {
+      "coverage_id": "cov-pz254v-12-10p-exact-orderable-identity",
+      "record_id": "rec-pz254v-12-10p",
+      "domain": "exact orderable identity",
+      "status": "OPEN",
+      "reason": "LCSC identity confirmed; manufacturer and exact variant rest on a mirror drawing only.",
+      "fact_ids": [
+        "fact-pz254v-12-10p-manufacturer",
+        "fact-pz254v-12-10p-exact-identity",
+        "fact-pz254v-12-10p-lcsc-identity"
+      ],
+      "blocking_fact_ids": [
+        "fact-pz254v-12-10p-manufacturer",
+        "fact-pz254v-12-10p-exact-identity"
+      ]
+    },
+    {
+      "coverage_id": "cov-pz254v-12-10p-pinout",
+      "record_id": "rec-pz254v-12-10p",
+      "domain": "pinout",
+      "status": "OPEN",
+      "reason": "Bus pin assignment from the Doepfer figure; unkeyed header, stripe alignment by marking only.",
+      "fact_ids": [
+        "fact-pz254v-12-10p-pinout"
+      ],
+      "blocking_fact_ids": [
+        "fact-pz254v-12-10p-pinout"
+      ]
+    },
+    {
+      "coverage_id": "cov-pz254v-12-10p-electrical-limits",
+      "record_id": "rec-pz254v-12-10p",
+      "domain": "electrical limits",
+      "status": "OPEN",
+      "reason": "Ratings from the mirror drawing only.",
+      "fact_ids": [
+        "fact-pz254v-12-10p-ratings"
+      ],
+      "blocking_fact_ids": [
+        "fact-pz254v-12-10p-ratings"
+      ]
+    },
+    {
+      "coverage_id": "cov-pz254v-12-10p-package-and-land",
+      "record_id": "rec-pz254v-12-10p",
+      "domain": "package and land",
+      "status": "OPEN",
+      "reason": "Stock land inside the mirror-drawing hole; no assembled board.",
+      "fact_ids": [
+        "fact-pz254v-12-10p-body",
+        "fact-pz254v-12-10p-land"
+      ],
+      "blocking_fact_ids": [
+        "fact-pz254v-12-10p-body",
+        "fact-pz254v-12-10p-land"
+      ]
+    },
+    {
+      "coverage_id": "cov-pz254v-12-10p-harness",
+      "record_id": "rec-pz254v-12-10p",
+      "domain": "harness",
+      "status": "OPEN",
+      "reason": "External ribbon cable identity and mated height not recorded.",
+      "fact_ids": [
+        "fact-pz254v-12-10p-cable"
+      ],
+      "blocking_fact_ids": [
+        "fact-pz254v-12-10p-cable"
+      ]
+    },
+    {
+      "coverage_id": "cov-pz254v-12-10p-procurement",
+      "record_id": "rec-pz254v-12-10p",
+      "domain": "procurement",
+      "status": "OPEN",
+      "reason": "No allocation (UNSOURCED).",
+      "fact_ids": [
+        "fact-pz254v-12-10p-procurement-allocation"
+      ],
+      "blocking_fact_ids": [
+        "fact-pz254v-12-10p-procurement-allocation"
+      ]
+    },
+    {
+      "coverage_id": "cov-pz254v-12-10p-mechanical-fit",
+      "record_id": "rec-pz254v-12-10p",
+      "domain": "mechanical fit",
+      "status": "OPEN",
+      "reason": "No board exists.",
+      "fact_ids": [
+        "fact-pz254v-12-10p-mechanical-fit"
+      ],
+      "blocking_fact_ids": [
+        "fact-pz254v-12-10p-mechanical-fit"
+      ]
+    }
+  ]
+}

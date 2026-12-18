@@ -4,7 +4,8 @@
   "records": [
     {
       "record_id": "rec-b3b-ph-k-s",
-      "line_id": "line-b3b-ph-k-s",
+      "line_id": null,
+      "candidate_id": "candidate-b3b-ph-k-s",
       "kind": "standalone",
       "parent_record_id": null,
       "mpn": "B3B-PH-K-S(LF)(SN)",
@@ -38,7 +39,8 @@
     },
     {
       "record_id": "rec-phr-3",
-      "line_id": "line-phr-3",
+      "line_id": null,
+      "candidate_id": "candidate-phr-3",
       "kind": "standalone",
       "parent_record_id": null,
       "mpn": "PHR-3",
@@ -65,7 +67,8 @@
     },
     {
       "record_id": "rec-sph-002t-p0-5s",
-      "line_id": "line-sph-002t-p0-5s",
+      "line_id": null,
+      "candidate_id": "candidate-sph-002t-p0-5s",
       "kind": "standalone",
       "parent_record_id": null,
       "mpn": "SPH-002T-P0.5S",

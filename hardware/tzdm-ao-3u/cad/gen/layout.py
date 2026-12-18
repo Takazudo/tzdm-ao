@@ -48,8 +48,13 @@ STANDOFF_HOLE = 3.2
 PANEL_STANDOFF_HOLE = 3.4  # panel clearance for the front M3 screw
 STANDOFF_KEEPOUT = 6.6  # hex 5.5 AF = 6.35 across corners, plus 0.25
 
-# J4 power header on the B side, pins along X, pin row between RV2 pins and J1 sleeve pad.
-J4_PIN1 = (AXIS_X - 2.0, 53.6)
+# J4 Eurorack 2x5 power header on the B side, pin rows along Y in the left strip beside J1:
+# the only run that clears the pot/jack pins on the rear and the panel-side parts for its
+# 3.0 mm tails. Pin 1 (-12 V, ribbon stripe) at the bottom. J4_PADS = frame of the pad grid's
+# top-left pad centre.
+J4_PADS = (CARD_X0 + 1.45, CARD_Y0 + 44.85)
+J4_ROWS_Y = (J4_PADS[1], J4_PADS[1] + 4 * 2.54)   # pins 9-10 (+12 V) top, 1-2 (-12 V) bottom
+J4_PIN1 = (J4_PADS[0], J4_ROWS_Y[1])
 
 # Panel holes.
 POT_HOLE = 6.8    # Bourns 6.0 +0/-0.1 shaft
