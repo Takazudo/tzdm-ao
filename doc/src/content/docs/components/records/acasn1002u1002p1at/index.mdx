@@ -70,7 +70,7 @@ Coverage is stated one domain at a time and is never rolled up. A domain marked 
 
 **Coverage ID:** `cov-acasn1002u1002p1at-refn5-budget` · **Status:** OPEN
 
-**Reason:** The pair contributes at most about 6.25 mV of the 12 mV REFN5 limit; REF5050AIDGKR accuracy and drift (owned by the REF5050 record) and OPA4197 offset must close the remainder in simulation and on the bench.
+**Reason:** The pair contributes at most about 6.25 mV of the 12 mV REFN5 limit. The recorded schematic-derived simulation (hardware/shared/sim, run of 88af369 on 973a0b8, vendor REF5050/OPAx197 models with the array at its tracking corner) gives 8.89 mV worst REF5/REFN5 error including the FF sink, a model result; REF5050AIDGKR accuracy and drift (owned by the REF5050 record) and OPA4197 offset still need bench proof.
 
 **Facts in this domain:**
 
