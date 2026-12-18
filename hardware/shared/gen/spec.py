@@ -11,7 +11,7 @@ LIB = 'tzdm-ao'
 FP = {
     'R0603': f'{LIB}:R_0603_1608Metric', 'C0603': f'{LIB}:C_0603_1608Metric', 'C1206': f'{LIB}:C_1206_3216Metric',
     'R1206': f'{LIB}:R_1206_3216Metric', 'R1210': f'{LIB}:R_1210_3225Metric', 'RA0606': f'{LIB}:R_Array_Convex_2x0606',
-    'RA0612': f'{LIB}:R_Array_Convex_4x0612', 'SMA': f'{LIB}:D_SMA', 'IDC10': f'{LIB}:IDC-Header_2x05_P2.54mm_Vertical_SMD_XFCN_BH254VS-10P',
+    'RA0612': f'{LIB}:R_Array_Convex_4x0612', 'SMA': f'{LIB}:D_SMA', 'HDR2x5': f'{LIB}:PinHeader_2x05_P2.54mm_Vertical',
     'TP': f'{LIB}:TestPoint_Pad_D1.5mm',
 }
 
@@ -73,7 +73,7 @@ def _next(prefix: str) -> int:
 LCSC_BY_MPN = {
     'OPA4197IPWR': 'C2057327', 'LM393BIPWR': 'C2869777', 'REF5050AIDGKR': 'C194571',
     'TMUX7412FRRPR': 'C2982617', 'APG1005SEC/E-T': 'C5360599', 'PTV09A-4020F-B103': 'C5848782',
-    'BH254VS-10P': 'C492446', 'BAV199-7-F': 'C155248',
+    'PZ254V-12-10P': 'C492422', 'BAV199-7-F': 'C155248',
 }
 
 
@@ -157,7 +157,7 @@ def build() -> Family:
         single('J', 'WQP518MA', {'T': net, 'S': 'AGND', 'TN': None}, role, 'WQP518MA', f'{LIB}:Jack_3.5mm_QingPu_WQP518MA', 'WQP518MA', 'Qingpu')
     # Doepfer A-100 10-pin bus: pins 1-2 -12 V (red stripe), 3-8 GND, 9-10 +12 V.
     single('J', 'Conn_02x05_Odd_Even', {'1': 'NEG_RAW', '2': 'NEG_RAW', **{str(n): 'AGND' for n in range(3, 9)}, '9': 'POS_RAW', '10': 'POS_RAW'},
-           'J4 POWER, Eurorack 10-pin: 1-2 NEG_RAW / 3-8 AGND / 9-10 POS_RAW', 'BH254VS-10P', FP['IDC10'], 'BH254VS-10P', 'XFCN')
+           'J4 POWER, Eurorack 10-pin: 1-2 NEG_RAW / 3-8 AGND / 9-10 POS_RAW', 'PZ254V-12-10P', FP['HDR2x5'], 'PZ254V-12-10P', 'XFCN')
     # Pot mounting tabs 4/5 are mechanical only.
     single('RV', 'PTV09A-4020F-B103', {'1': 'AGND', '2': 'ATTEN_W', '3': 'IN_BUFFER', '4': None, '5': None}, 'RV1 ATTEN +/-', 'B103', f'{LIB}:PTV09A-4020F', 'PTV09A-4020F-B103', 'Bourns')
     single('RV', 'PTV09A-4020F-B103', {'1': 'REFN5', '2': 'MANUAL_W', '3': 'REF5', '4': None, '5': None}, 'RV2 OFFSET', 'B103', f'{LIB}:PTV09A-4020F', 'PTV09A-4020F-B103', 'Bourns')

@@ -40,14 +40,13 @@ SOURCES = {
                 sha256='579fcc1a49665b088530ecf4569badcfba5dd953afc1cc4f673ae54ff53f4eef',
                 locator='PDF index 0, PAGE 1 OF 1: front view (left), side view (middle), PCB LAYOUT (TOP VIEW); '
                         'title block TOLERANCE +/-0.15'),
-    'jst': dict(source_id='src-b3b-ph-k-s-ds', document='JST PH connector catalog ePH (as served 2026-12-17)',
-                sha256='447624f4f2f7d37c58c1eaa7ee314ad757fe7aff48f6186491ef6f69fbc00b96',
-                locator='PDF index 2, printed "- 3 -": header (through-hole type) table row B3B-PH-K-S '
-                        '(A 4.0, B 7.9, depth 4.5, height 6, post 3.4 below); housing table row PHR-3 (A 4.0, B 7.8). '
-                        'Values from the owner-bundle extract; the PDF answered HTTP 403 on 2026-12-18, bytes not re-inspected'),
-    'kicad-ph': dict(source_id='kicad-stock-footprint', document='KiCad stock JST_PH_B3B-PH-K_1x03_P2.00mm_Vertical '
-                     '(copied to hardware/shared/lib/tzdm-ao.pretty)', sha256=None,
-                     locator='F.Fab rectangle (-1.95,-1.7)-(5.95,2.8): body position relative to pin 1 (family geometry)'),
+    'xfcn': dict(source_id='src-bh254vs-10p-drawing', document='XFCN drawing BH254VS-xxP rev A1 (LCSC mirror)',
+                 sha256='cf4aa8dbfa2503fd0d3f6083424dbe6158d3943d310c444a6870c591e03a82bb',
+                 locator='PDF index 0, SHEET 1/1: top, side and end views; dimension table row 2x05 (B 20.35); '
+                         'P.C.B Hole Layout'),
+    'kicad-idc': dict(source_id='kicad-stock-footprint', document='KiCad stock IDC-Header_2x05_P2.54mm_Vertical_SMD '
+                      '(derived copy in hardware/shared/lib/tzdm-ao.pretty)', sha256=None,
+                      locator='footprint origin at the body centre, pads symmetric about it (family geometry)'),
     'apg': dict(source_id='src-apg1005sec-e-t-ds', document='Kingbright APG1005SEC/E-T DSAM9600 V.10A',
                 sha256='19570994f99319c3b602ab3d854b1cb9e6c15a34aa69879e84d9a10594b8c03e',
                 locator='PDF index 0, Page 1 / 4: PACKAGE DIMENSIONS (1.0 x 0.5, height 0.2)'),
@@ -92,21 +91,18 @@ PARAMS = {
         'sleeve_tab_w': (0.8, 'wqp', 'front view, sleeve tab 0.8 wide', 'dimensioned'),
         'sleeve_tab_drop': (1.5, 'wqp', 'front view, sleeve tab 1.5 below the body', 'dimensioned'),
     },
-    'b3b-ph-k-s': {
-        'length': (7.9, 'jst', 'B = 7.9', 'dimensioned'),
-        'depth': (4.5, 'jst', 'depth 4.5', 'dimensioned'),
-        'height': (6.0, 'jst', 'height 6', 'dimensioned'),
-        'post': (3.4, 'jst', 'post 3.4 below the seating face', 'dimensioned'),
-        'x0': (-1.95, 'kicad-ph', 'fab rectangle x', 'family'),
-        'y0': (-1.7, 'kicad-ph', 'fab rectangle y', 'family'),
-        'post_section': (1.0, 'trial', 'post plus fillet envelope (post section not in the retained extract)', 'trial'),
+    'bh254vs-10p': {
+        'length': (20.35, 'xfcn', 'table row 2x05, B = 20.35 +/-0.40', 'dimensioned'),
+        'width': (8.9, 'xfcn', 'top view, 8.9 +/-0.15', 'dimensioned'),
+        'height': (9.05, 'xfcn', 'side view, 9.05 +/-0.15', 'dimensioned'),
+        'tail_span': (9.5, 'xfcn', 'end view, SMD tails 9.5 +/-0.25 across', 'dimensioned'),
+        'tail_t': (0.3, 'trial', 'SMD tail thickness envelope (not dimensioned)', 'trial'),
     },
-    'phr-3': {
-        'length': (7.8, 'jst', 'PHR-3 B = 7.8', 'dimensioned'),
-        'depth': (4.5, 'trial', 'PHR-3 depth not retained; header depth 4.5 used as envelope', 'trial'),
-        'mated': (8.0, 'trial', 'A2 trial mated height 8.0 above the board rear (8.5 worst)', 'trial'),
-        'mated_tol': (0.5, 'trial', 'A2 trial', 'trial'),
-        'bend': (10.0, 'trial', 'A2 trial cable bend volume 10 (12 worst)', 'trial'),
+    'idc-socket': {
+        'mated': (13.0, 'trial', 'mated 2x5 IDC ribbon socket top 13.0 above the board rear (shroud 9.05 plus socket and '
+                  'strain relief; no socket drawing retained)', 'trial'),
+        'mated_tol': (1.0, 'trial', 'trial', 'trial'),
+        'bend': (10.0, 'trial', 'A2 trial cable bend volume 10 (12 worst), kept from the earlier harness envelope', 'trial'),
         'bend_tol': (2.0, 'trial', 'A2 trial', 'trial'),
     },
     'led-white': {'l': (1.0, 'aphhs', '1.0', 'dimensioned'), 'w': (0.5, 'aphhs', '0.5', 'dimensioned'),
@@ -146,9 +142,9 @@ MODELS = {
                          mpn='PTV09A-4020F-B103', params='ptv09a', fidelity='derived', sources=['ptv09']),
     'Jack_3.5mm_QingPu_WQP518MA': dict(model_id='geom-wqp518ma', record_id='rec-wqp518ma', mpn='WQP-WQP518MA',
                                        params='wqp518ma', fidelity='derived', sources=['wqp', 'trial']),
-    'JST_PH_B3B-PH-K_1x03_P2.00mm_Vertical': dict(model_id='geom-b3b-ph-k-s-phr-3', record_id='rec-b3b-ph-k-s',
-                                                   mpn='B3B-PH-K-S(LF)(SN) + PHR-3', params='b3b-ph-k-s',
-                                                   fidelity='derived', sources=['jst', 'kicad-ph', 'trial']),
+    'IDC-Header_2x05_P2.54mm_Vertical_SMD_XFCN_BH254VS-10P': dict(model_id='geom-bh254vs-10p-idc', record_id='rec-bh254vs-10p',
+                 mpn='BH254VS-10P + 2x5 IDC ribbon socket', params='bh254vs-10p',
+                 fidelity='derived', sources=['xfcn', 'kicad-idc', 'trial']),
     'LED0402-Kingbright-White': dict(model_id='geom-aphhs1005qwf-d', record_id='rec-aphhs1005qwf-d',
                                      mpn='APHHS1005QWF/D', params='led-white', fidelity='derived', sources=['aphhs']),
     'LED0402-Kingbright-Red': dict(model_id='geom-apg1005sec-e-t', record_id='rec-apg1005sec-e-t',
@@ -260,19 +256,17 @@ def model_features(fp, params=None):
         hw = 'hardware'
         z0 = d + c - 1.0  # panel rear plane in the part frame: the body front face seats on it
         return f, (z0, v(hw, 'washer'), v(hw, 'nut'), v(hw, 'nut_d'))
-    if fp == 'JST_PH_B3B-PH-K_1x03_P2.00mm_Vertical':
-        g, x0, y0 = 'b3b-ph-k-s', v('b3b-ph-k-s', 'x0'), v('b3b-ph-k-s', 'y0')
-        L, D, H = v(g, 'length'), v(g, 'depth'), v(g, 'height')
-        f = [feat('housing', ('rect', x0, y0, x0 + L, y0 + D), 0, H, 'derived', ztol=0.1)]
-        s = v(g, 'post_section') / 2
-        for n, (x, y, _, _) in sorted(pads_of(fp).items()):
-            f.append(feat(f'post-{n}', ('rect', x - s, y - s, x + s, y + s), -v(g, 'post'), 0, 'envelope', through=True,
-                          note='post 3.4 below the seating face; section is a trial envelope'))
-        h, cx, cy = 'phr-3', x0 + L / 2, y0 + D / 2
-        pl, pd = v(h, 'length') / 2, v(h, 'depth') / 2
-        f.append(feat('phr-3-mated', ('rect', cx - pl, cy - pd, cx + pl, cy + pd), H, v(h, 'mated'), 'envelope',
-                      group='harness', ztol=v(h, 'mated_tol'), note='PHR-3 B 7.8 sourced; depth and mated height trial'))
-        f.append(feat('cable-bend', ('rect', cx - pl, cy - pd, cx + pl, cy + pd), v(h, 'mated'), v(h, 'mated') + v(h, 'bend'),
+    if fp == 'IDC-Header_2x05_P2.54mm_Vertical_SMD_XFCN_BH254VS-10P':
+        # Pins run along footprint y (pin 1 at -x, -y); the body is centred on the footprint origin.
+        g = 'bh254vs-10p'
+        hw, hl, H = v(g, 'width') / 2, v(g, 'length') / 2, v(g, 'height')
+        f = [feat('housing', ('rect', -hw, -hl, hw, hl), 0, H, 'derived', ztol=0.15, note='shroud as a solid box; key gap not cut'),
+             feat('tails', ('rect', -v(g, 'tail_span') / 2, -hl + 2.0, v(g, 'tail_span') / 2, hl - 2.0), 0, v(g, 'tail_t'),
+                  'envelope', note='SMD tail row envelope; tails solder to the pads, nothing goes through the board')]
+        h = 'idc-socket'
+        f.append(feat('idc-mated', ('rect', -hw, -hl, hw, hl), H, v(h, 'mated'), 'envelope', group='harness',
+                      ztol=v(h, 'mated_tol'), note='mated 2x5 IDC socket at the shroud outline; height trial'))
+        f.append(feat('cable-bend', ('rect', -hw, -hl, hw, hl), v(h, 'mated'), v(h, 'mated') + v(h, 'bend'),
                       'envelope', group='harness', ztol=v(h, 'mated_tol') + v(h, 'bend_tol'), note='A2 trial bend volume'))
         return f
     if fp in ('LED0402-Kingbright-White', 'LED0402-Kingbright-Red'):
@@ -376,8 +370,8 @@ def assemble(cfg, board_path, panel_path):
             g = dict(f)
             g['shape'] = xform_shape(f['shape'], p['x'], p['y'], p['rot'], p['flipped'])
             g['group'] = f['group'] or ('front' if p['side'] == 'F' else 'rear')
-            if p['fp'].startswith('JST_PH') and f['name'] == 'housing' and 'ph_ztol' in cfg:
-                g['ztol'] = cfg['ph_ztol']
+            if p['fp'].startswith('IDC-Header') and f['name'] == 'housing' and 'header_ztol' in cfg:
+                g['ztol'] = cfg['header_ztol']
             feats.append(g)
         if hw:  # panel hardware stacked on the jack bushing, in front of the panel: trial envelopes
             z0, washer, nut, nut_d = hw
@@ -550,9 +544,9 @@ def check(asm):
                   for i in court]
     rep['leds'] = leds
     # 6. J4 access and mated plug clearance
-    j4 = next((p for p in asm['parts'] if p['fp'].startswith('JST_PH')), None)
+    j4 = next((p for p in asm['parts'] if p['fp'].startswith('IDC-Header')), None)
     if j4:
-        plug = next(f for f in j4['features'] if f['name'] == 'phr-3-mated')
+        plug = next(f for f in j4['features'] if f['name'] == 'idc-mated')
         zp = zrange(plug, j4, asm)
         grip = c['j4_grip']
         s = plug['shape']
@@ -576,9 +570,6 @@ def check(asm):
                          grip_margin=grip, grip_zone_z=[round(v, 3) for v in zone], blockers=blockers, plug_within_board_outline=inside,
                          nearest_rear_body=None if nearest is None else [nearest[1], round(nearest[0], 3)])
         fails += ['j4: ' + b for b in blockers]
-        posts = [f for f in j4['features'] if f['name'].startswith('post')]
-        rep['j4']['post_front_projection'] = round(pv('b3b-ph-k-s', 'post') - t, 3)
-        del posts
     # 7. projections through the panel (nominal and worst)
     tol = c['tol']
     proj = {}
@@ -693,8 +684,8 @@ def mutations(asm):
         feat('probe', ['rect', cx + 0.6, cy - 0.3, cx + 1.4, cy + 0.3], 0, 1.0, 'envelope') | {'group': 'front'}]))
     out['part in a light column'] = (m, 'led:')
     m = copy.deepcopy(asm)
-    j4 = first(m, 'JST_PH')
-    s = next(f for f in j4['features'] if f['name'] == 'phr-3-mated')['shape']
+    j4 = first(m, 'IDC-Header')
+    s = next(f for f in j4['features'] if f['name'] == 'idc-mated')['shape']
     m['parts'].append(dict(ref='X2', fp='probe', side='B', features=[
         feat('probe', ['rect', s[3] + 0.2, s[2], s[3] + 1.2, s[4]], 0, 7.0, 'envelope') | {'group': 'rear'}]))
     out['rear part beside the J4 plug'] = (m, 'j4:')
@@ -730,7 +721,7 @@ def self_test(asm):
 
 COLOURS = {
     ('derived', 'PTV'): [70, 92, 128, 255], ('derived', 'Jack'): [52, 52, 56, 255],
-    ('derived', 'JST'): [236, 232, 220, 255], ('derived', 'LED0402-Kingbright-White'): [250, 250, 236, 255],
+    ('derived', 'IDC-Header'): [40, 40, 44, 255], ('derived', 'LED0402-Kingbright-White'): [250, 250, 236, 255],
     ('derived', 'LED0402-Kingbright-Red'): [214, 40, 40, 255], ('derived', 'metal'): [188, 190, 194, 255],
     ('envelope', None): [214, 168, 96, 255], ('envelope', 'harness'): [230, 214, 170, 255],
     ('envelope', 'hardware'): [150, 152, 156, 255],
@@ -784,7 +775,7 @@ def colour(part, f):
         return COLOURS[('envelope', f['group'] if f['group'] in ('harness', 'hardware') else None)]
     if f['name'] in ('collar', 'thread', 'shaft', 'shaft-flat'):
         return COLOURS[('derived', 'metal')]
-    for key in ('LED0402-Kingbright-White', 'LED0402-Kingbright-Red', 'PTV', 'Jack', 'JST'):
+    for key in ('LED0402-Kingbright-White', 'LED0402-Kingbright-Red', 'PTV', 'Jack', 'IDC-Header'):
         if part['fp'].startswith(key):
             return COLOURS[('derived', key)]
     return COLOURS[('envelope', None)]
@@ -868,8 +859,8 @@ def receipt(fp):
     fl = fl[0] if isinstance(fl, tuple) else fl
     g = m['params']
     params = {k: dict(value=v[0], source=v[1], locator=v[2], status=v[3]) for k, v in PARAMS[g].items()}
-    if fp.startswith('JST'):
-        params |= {'phr-3.' + k: dict(value=v[0], source=v[1], locator=v[2], status=v[3]) for k, v in PARAMS['phr-3'].items()}
+    if fp.startswith('IDC-Header'):
+        params |= {'idc-socket.' + k: dict(value=v[0], source=v[1], locator=v[2], status=v[3]) for k, v in PARAMS['idc-socket'].items()}
     if fp.startswith('Jack'):
         params |= {'hardware.' + k: dict(value=v[0], source=v[1], locator=v[2], status=v[3])
                    for k, v in PARAMS['hardware'].items() if k != 'standoff_d'}

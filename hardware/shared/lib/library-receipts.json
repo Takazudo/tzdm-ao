@@ -203,23 +203,11 @@
       ]
     },
     {
-      "footprint": "IDC-Header_2x05_P2.54mm_Vertical_SMD_XFCN_BH254VS-10P",
-      "from": "stock:Connector_IDC.pretty/IDC-Header_2x05_P2.54mm_Vertical_SMD",
-      "source_sha256": "ddd9ad37fa3f783de1eda2de9764f4439c8fc841ddc09fafe6989a0e53894ca9",
+      "footprint": "PinHeader_2x05_P2.54mm_Vertical",
+      "from": "stock:Connector_PinHeader_2.54mm.pretty/PinHeader_2x05_P2.54mm_Vertical",
+      "source_sha256": "e92fcd01a2df9c567dbd6e2c8c05c4e021cb1b96ca035b85d568d1710f9d48b1",
       "models": [
-        "${KICAD10_3DMODEL_DIR}/Connector_IDC.3dshapes/IDC-Header_2x05_P2.54mm_Vertical_SMD.step"
-      ],
-      "derived": [
-        "XFCN BH254VS-xxP drawing A1 P.C.B Hole Layout: pad 1.1 x 4.0, 10.5 outer row span",
-        "XFCN BH254VS-xxP drawing A1 P.C.B Hole Layout: pad 1.1 x 4.0, 10.5 outer row span",
-        "XFCN BH254VS-xxP drawing A1 P.C.B Hole Layout: pad 1.1 x 4.0, 10.5 outer row span",
-        "XFCN BH254VS-xxP drawing A1 P.C.B Hole Layout: pad 1.1 x 4.0, 10.5 outer row span",
-        "XFCN BH254VS-xxP drawing A1 P.C.B Hole Layout: pad 1.1 x 4.0, 10.5 outer row span",
-        "XFCN BH254VS-xxP drawing A1 P.C.B Hole Layout: pad 1.1 x 4.0, 10.5 outer row span",
-        "XFCN BH254VS-xxP drawing A1 P.C.B Hole Layout: pad 1.1 x 4.0, 10.5 outer row span",
-        "XFCN BH254VS-xxP drawing A1 P.C.B Hole Layout: pad 1.1 x 4.0, 10.5 outer row span",
-        "XFCN BH254VS-xxP drawing A1 P.C.B Hole Layout: pad 1.1 x 4.0, 10.5 outer row span",
-        "XFCN BH254VS-xxP drawing A1 P.C.B Hole Layout: pad 1.1 x 4.0, 10.5 outer row span"
+        "${KICAD10_3DMODEL_DIR}/Connector_PinHeader_2.54mm.3dshapes/PinHeader_2x05_P2.54mm_Vertical.step"
       ]
     },
     {
