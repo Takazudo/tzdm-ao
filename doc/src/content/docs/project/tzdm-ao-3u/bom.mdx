@@ -80,7 +80,7 @@ The inventory marks none of this board's placements as do-not-populate.
 
 Order these by exact manufacturer part number, through global sourcing or consignment: [BAS16GW-QX](#bas16gw-qx), [APHHS1005QWF/D](#aphhs1005qwf-d), [WQP518MA](#wqp518ma).
 
-These have an LCSC code but were not stocked on the sourcing snapshot of 2026-12-18; plan pre-order, global sourcing or consignment (see the [sourcing report](https://github.com/Takazudo/tzdm-ao/blob/bf5ab5387e87f80efb1cd9c62c1345822eee1d04/verification/sourcing/sourcing.md)): [ACASA1003U1003P1AT](#acasa1003u1003p1at) (RN2, RN3, stock 0), [FRC32C2B2R2JTP](#frc32c2b2r2jtp) (R1, R2, stock 0).
+These have an LCSC code but were not stocked on the sourcing snapshot of 2026-12-18; plan pre-order, global sourcing or consignment (see the [sourcing report](https://github.com/Takazudo/tzdm-ao/blob/8f7ac59d96e021e764a4136b7a5143e1267ed2dd/verification/sourcing/sourcing.md)): [ACASA1003U1003P1AT](#acasa1003u1003p1at) (RN2, RN3, stock 0), [FRC32C2B2R2JTP](#frc32c2b2r2jtp) (R1, R2, stock 0).
 
 ## 8 items are not on the board; 6 have no owner record
 
@@ -95,13 +95,13 @@ These have an LCSC code but were not stocked on the sourcing snapshot of 2026-12
 | Panel mounting screw M3 × 6 oval head (Doepfer A-100) | 2 slots | Rack hardware | not verified | Unrecorded | unrecorded |
 | M3 hex standoff, 9.0 mm, with its screws, at MH1 | 1 | Hand-fit | not verified | Unrecorded: standoff and M3 head size unsourced | unrecorded |
 
-Quantities and dimensions are the ones the [mechanical report](https://github.com/Takazudo/tzdm-ao/blob/bf5ab5387e87f80efb1cd9c62c1345822eee1d04/hardware/tzdm-ao-3u/cad/MECHANICAL.md) uses. They are not orders.
+Quantities and dimensions are the ones the [mechanical report](https://github.com/Takazudo/tzdm-ao/blob/8f7ac59d96e021e764a4136b7a5143e1267ed2dd/hardware/tzdm-ao-3u/cad/MECHANICAL.md) uses. They are not orders.
 
 ## 1 rejected candidate keeps its evidence
 
 | MPN | Manufacturer | LCSC | Package | Disposition | Evidence |
 |---|---|---|---|---|---|
-| BAT54S,215 | Nexperia | C47546 | SOT23 | Rejected for the AO input clamps; replaced by Diodes Incorporated BAV199-7-F in commit 973a0b8 | [Owner bundle](https://github.com/Takazudo/tzdm-ao/tree/bf5ab5387e87f80efb1cd9c62c1345822eee1d04/.claude/skills/component-nexperia-bat54s-215) (not published as a record page) |
+| BAT54S,215 | Nexperia | C47546 | SOT23 | Rejected for the AO input clamps; replaced by Diodes Incorporated BAV199-7-F in commit 973a0b8 | [Owner bundle](https://github.com/Takazudo/tzdm-ao/tree/8f7ac59d96e021e764a4136b7a5143e1267ed2dd/.claude/skills/component-nexperia-bat54s-215) (not published as a record page) |
 
 Passive candidates rejected during selection are on [A3 passive selection](/docs/research/a3-passive-selection/).
 
@@ -109,8 +109,8 @@ Passive candidates rejected during selection are on [A3 passive selection](/docs
 
 | Input | SHA-256 |
 |---|---|
-| [tzdm-ao-3u-bom-jlcpcb.csv](https://github.com/Takazudo/tzdm-ao/blob/bf5ab5387e87f80efb1cd9c62c1345822eee1d04/hardware/tzdm-ao-3u/cad/fab/tzdm-ao-3u-bom-jlcpcb.csv) | `b7fd5e64523eb46d` |
-| [tzdm-ao-3u-cpl-jlcpcb.csv](https://github.com/Takazudo/tzdm-ao/blob/bf5ab5387e87f80efb1cd9c62c1345822eee1d04/hardware/tzdm-ao-3u/cad/fab/tzdm-ao-3u-cpl-jlcpcb.csv) | `4fc02ab2050fecee` |
-| [inventory.json](https://github.com/Takazudo/tzdm-ao/blob/bf5ab5387e87f80efb1cd9c62c1345822eee1d04/.claude/skills/component-spec-audit/references/inventory.json) | `48078d4a34944920` |
+| [tzdm-ao-3u-bom-jlcpcb.csv](https://github.com/Takazudo/tzdm-ao/blob/8f7ac59d96e021e764a4136b7a5143e1267ed2dd/hardware/tzdm-ao-3u/cad/fab/tzdm-ao-3u-bom-jlcpcb.csv) | `b7fd5e64523eb46d` |
+| [tzdm-ao-3u-cpl-jlcpcb.csv](https://github.com/Takazudo/tzdm-ao/blob/8f7ac59d96e021e764a4136b7a5143e1267ed2dd/hardware/tzdm-ao-3u/cad/fab/tzdm-ao-3u-cpl-jlcpcb.csv) | `4fc02ab2050fecee` |
+| [inventory.json](https://github.com/Takazudo/tzdm-ao/blob/8f7ac59d96e021e764a4136b7a5143e1267ed2dd/.claude/skills/component-spec-audit/references/inventory.json) | `48078d4a34944920` |
 
 `python3 verification/bom_pages.py --check` fails when this page no longer matches its inputs.
