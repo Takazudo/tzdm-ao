@@ -33,3 +33,6 @@ visual-results/
 ~*.lck
 __pycache__/
 hardware/shared/gen/.symbol.tmp
+
+# Interactive 3D viewer output, written by doc/viewer/build.mjs from the pinned sources
+doc/public/viewer/

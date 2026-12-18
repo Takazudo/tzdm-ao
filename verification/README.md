@@ -4,6 +4,8 @@ A6 owns shared checks. Run `python3 verification/check.py` for immutable inputs,
 
 Run `python3 verification/check.py --release` separately. It must exit nonzero at R01 even when kicad-cli is present. Before replacing the hold, require revision-matched ERC, DRC, pin and placement binding, loaded simulation including recovery, fit and physical sign-off for each height. Record reports under hardware/tzdm-ao-{1u,3u}/test and approved revisions under release. No 3D assets or release files are available.
 
+Fast count reconciliation: `python3 verification/reconcile.py` (and `--self-test`). The 3D viewers are published only from `circuit/publication/viewers.json`: `node doc/viewer/build.mjs` checks every model against that pin, its fab manifest and the current CAD sources before copying it to `doc/public/viewer/`, `verification/publication.py` re-checks the built site (`--self-test` for the negative cases) and the viewer re-hashes each download in the browser.
+
 The docs gate runs doctor, validation, regeneration, type and site checks, a private synthetic probe, route and binary allowlists, and a static dry run. Review visual-results/report.json and paired PNGs for the English Graphite fixture, project and catalog at 390×844 and 1440×900 in both modes. Compare to the untouched pinned scaffold on first install, then the previous integrated site. Inspect any breakpoint changes on both sides. No custom CSS or breakpoint changes at R01.
 
 ## Moya · deployment issue #8

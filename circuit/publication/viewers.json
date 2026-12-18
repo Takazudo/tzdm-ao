@@ -1,0 +1,197 @@
+{
+  "schema_version": 1,
+  "comment": "Reviewed allowlist for the interactive 3D viewers. doc/viewer/build.mjs copies exactly these files into doc/public/viewer/ after checking every byte hash against this file, the variant fab manifest and the current CAD sources; verification/publication.py re-checks the built site. Changing a hash here is a reviewed re-pin, never a silent refresh.",
+  "three": "0.180.0",
+  "site": "https://tzdm-ao.zudolab.dev",
+  "variants": [
+    {
+      "id": "tzdm-ao-1u",
+      "title": "tzdm-ao-1u",
+      "docs": "/docs/project/tzdm-ao-1u/",
+      "route": "viewer/tzdm-ao-1u/",
+      "info": [
+        ["Format", "Intellijel 1U, 14HP"],
+        ["Revision", "A4 routed board (14HP); the KiCad title blocks carry no revision field. Status: physical hold"],
+        ["Panel", "70.80 × 39.65 mm, 1.6 mm FR-4, 13 NPTH holes"],
+        ["Board", "70.00 × 21.60 mm, 4 layers, 0.8 mm"],
+        ["Board front face behind panel rear", "9.0 mm (jack body seat)"],
+        ["Depth behind panel rear, bare", "15.8 mm nominal, 16.15 mm worst"],
+        ["Depth installed, mated PHR-3 and bend", "27.8 mm nominal, 30.55 mm worst"]
+      ],
+      "infoSource": "hardware/tzdm-ao-1u/test/mechanical.md",
+      "notes": [
+        "Part bodies in the assembly are analytic envelopes, not manufacturer models: each part is its courtyard extruded to a sourced body height (assembly3d.py), and jacks and pots get bushing and shaft cylinders through the panel.",
+        "kicad-cli placed no component bodies on the build host. The shared PTV09A and WQP518MA WRL models are not dimensionally faithful (the pot has no shaft; the jack has no bushing and is centred ±5.25 mm), so they are not shown.",
+        "The board and panel exports show pads, solder mask and (board-only and panel-only models) silkscreen. Tracks are omitted to keep each file under 5 MB. The assembly board and panel carry pads and mask but no silkscreen.",
+        "Exploded view moves only the panel along the mounting axis for reading; it is not an assembly sequence. Depth figures come from the tolerance stack, not from model bounds."
+      ],
+      "manifest": "hardware/tzdm-ao-1u/cad/fab/manifest.json",
+      "placement": "hardware/tzdm-ao-1u/cad/placement.json",
+      "models": [
+        {
+          "id": "assembly",
+          "label": "Assembly: board, panel, part envelopes",
+          "layout": "assembly-1u",
+          "files": [
+            {
+              "role": "assembly",
+              "source": "hardware/tzdm-ao-1u/cad/fab/3d/tzdm-ao-1u-assembly.glb",
+              "publish": "viewer/tzdm-ao-1u/tzdm-ao-1u-assembly.glb",
+              "sha256": "c2fc25520c5eda374b305f0046351c878c50af22230a0cab34acd5a6e22fd6b8",
+              "bytes": 2510272,
+              "entry": ["models", "tzdm-ao-1u-assembly.glb"],
+              "fields": { "sha256": "sha256", "bytes": "bytes" },
+              "sources": {
+                "source_sha256": "hardware/tzdm-ao-1u/cad/assembly3d.py",
+                "board_sha256": "hardware/tzdm-ao-1u/cad/tzdm-ao-1u.kicad_pcb",
+                "panel_sha256": "hardware/tzdm-ao-1u/cad/tzdm-ao-1u-panel.kicad_pcb"
+              }
+            }
+          ]
+        },
+        {
+          "id": "board",
+          "label": "Board only: pads, mask, silkscreen",
+          "layout": "single",
+          "files": [
+            {
+              "role": "board",
+              "source": "hardware/tzdm-ao-1u/cad/fab/3d/tzdm-ao-1u-board.glb",
+              "publish": "viewer/tzdm-ao-1u/tzdm-ao-1u-board.glb",
+              "sha256": "31c3b274870a244d65b85acf7f162f87162215d41ca2d628d31fe0b8d6c615ed",
+              "bytes": 3211676,
+              "entry": ["models", "tzdm-ao-1u-board.glb"],
+              "fields": { "sha256": "sha256", "bytes": "bytes" },
+              "sources": { "source_sha256": "hardware/tzdm-ao-1u/cad/tzdm-ao-1u.kicad_pcb" }
+            }
+          ]
+        },
+        {
+          "id": "panel",
+          "label": "Panel only: mask, silkscreen",
+          "layout": "single",
+          "files": [
+            {
+              "role": "panel",
+              "source": "hardware/tzdm-ao-1u/cad/fab/3d/tzdm-ao-1u-panel.glb",
+              "publish": "viewer/tzdm-ao-1u/tzdm-ao-1u-panel.glb",
+              "sha256": "18040cb046daa3ccd179dfbf7eb2e79535f941c3434ed651a0c80b2e5d4022e9",
+              "bytes": 263516,
+              "entry": ["models", "tzdm-ao-1u-panel.glb"],
+              "fields": { "sha256": "sha256", "bytes": "bytes" },
+              "sources": { "source_sha256": "hardware/tzdm-ao-1u/cad/tzdm-ao-1u-panel.kicad_pcb" }
+            }
+          ]
+        }
+      ],
+      "renders": [
+        {
+          "source": "hardware/tzdm-ao-1u/cad/fab/renders/panel-front.png",
+          "publish": "viewer/tzdm-ao-1u/panel-front.png",
+          "sha256": "c9bde39d9d8f0f03313b8a3b343c9554d376fae157c99f81e1241ce617f37302",
+          "entry": ["renders", "panel-front"],
+          "width": 1568,
+          "height": 536,
+          "alt": "KiCad render of the 14HP panel front: IN and CV jacks, ATTEN and OFFSET pots, OUT jack, LVL and CLIP lamps."
+        },
+        {
+          "source": "hardware/tzdm-ao-1u/cad/fab/renders/board-front.png",
+          "publish": "viewer/tzdm-ao-1u/board-front.png",
+          "sha256": "eac495c0731ed4c3b8013946615c6e33369fe831f7b8a62509b66f91f012159c",
+          "entry": ["renders", "board-front"],
+          "width": 1568,
+          "height": 536,
+          "alt": "KiCad render of the board front (panel side)."
+        },
+        {
+          "source": "hardware/tzdm-ao-1u/cad/fab/renders/board-rear.png",
+          "publish": "viewer/tzdm-ao-1u/board-rear.png",
+          "sha256": "df40e9b527a59c543229fc61a4709360d3993ea2f4405a5e634b0451d44eea29",
+          "entry": ["renders", "board-rear"],
+          "width": 1568,
+          "height": 536,
+          "alt": "KiCad render of the board rear with the ICs and the J4 power header."
+        }
+      ]
+    },
+    {
+      "id": "tzdm-ao-3u",
+      "title": "tzdm-ao-3u",
+      "docs": "/docs/project/tzdm-ao-3u/",
+      "route": "viewer/tzdm-ao-3u/",
+      "info": [
+        ["Format", "Eurorack 3U, 4HP"],
+        ["Revision", "Card A5-r1, panel A5 (KiCad title blocks). Status: physical hold"],
+        ["Panel", "20.00 × 128.50 mm, 1.6 mm FR-4, black mask, all openings NPTH"],
+        ["Card", "19.20 × 108.00 mm, 4 layers, 0.8 mm"],
+        ["Card front face behind panel rear", "9.0 mm (jack body seat)"],
+        ["Depth behind panel rear, bare", "15.8 mm nominal, 16.7 mm worst"],
+        ["Depth installed, mated PHR-3 and bend", "27.8 mm nominal, 30.7 mm worst"]
+      ],
+      "infoSource": "hardware/tzdm-ao-3u/cad/MECHANICAL.md",
+      "notes": [
+        "The card export carries no component bodies: {missing} card parts have no stock 3D model in the fab 3D manifest, and the export's bounds end at the board surface. The card is shown with pads, solder mask and silkscreen only.",
+        "The shared pot and jack WRL models are not dimensionally faithful (the pot box is centred on the board plane, the jack box sits on the bushing axis), so they are not shown. The M3 standoff, nuts, knobs and cable are not modelled.",
+        "There is no exported 3U assembly. The viewer places the panel from the layout values: card front face 9.0 mm behind the panel rear (CARD_SEAT_Z) with a 0.8 mm card, in the shared panel coordinate frame of both exports.",
+        "Tracks and zones are omitted from the viewer exports. Exploded view moves only the panel along the mounting axis for reading; it is not an assembly sequence."
+      ],
+      "manifest": "hardware/tzdm-ao-3u/cad/fab/3d-manifest.json",
+      "seat": { "source": "hardware/tzdm-ao-3u/cad/gen/layout.py", "card_t": 0.8, "seat_z": 9.0 },
+      "models": [
+        {
+          "id": "assembly",
+          "label": "Card and panel",
+          "layout": "card-panel-3u",
+          "files": [
+            {
+              "role": "card",
+              "source": "hardware/tzdm-ao-3u/cad/fab/3d/tzdm-ao-3u-card-viewer.glb",
+              "publish": "viewer/tzdm-ao-3u/tzdm-ao-3u-card-viewer.glb",
+              "sha256": "e4feff441b25571c61ec8417dfcbee0d79425c6e825dc99b786d15a572e6c2da",
+              "bytes": 3437040,
+              "entry": ["card"],
+              "fields": { "sha256": "viewer_glb_sha256", "bytes": "viewer_glb_bytes", "name": "viewer_glb" },
+              "sources": { "source_sha256": "hardware/tzdm-ao-3u/cad/tzdm-ao-3u.kicad_pcb" }
+            },
+            {
+              "role": "panel",
+              "source": "hardware/tzdm-ao-3u/cad/fab/3d/tzdm-ao-3u-panel-viewer.glb",
+              "publish": "viewer/tzdm-ao-3u/tzdm-ao-3u-panel-viewer.glb",
+              "sha256": "ae134a6f5416608ed2b2b18fa2ff3b309f23810dd198923dc61c5c0c127bf4b0",
+              "bytes": 212108,
+              "entry": ["panel"],
+              "fields": { "sha256": "viewer_glb_sha256", "bytes": "viewer_glb_bytes", "name": "viewer_glb" },
+              "sources": { "source_sha256": "hardware/tzdm-ao-3u/cad/tzdm-ao-3u-panel.kicad_pcb" }
+            }
+          ]
+        }
+      ],
+      "renders": [
+        {
+          "source": "hardware/tzdm-ao-3u/cad/fab/render/card-iso.png",
+          "publish": "viewer/tzdm-ao-3u/card-iso.png",
+          "sha256": "73c6d3ba109a4857bc5527048cc1370828f89baad2aeb622afbee551482a1c05",
+          "width": 1176,
+          "height": 1176,
+          "alt": "KiCad isometric render of the 4HP card front, with the shared WRL boxes for the pots and jacks."
+        },
+        {
+          "source": "hardware/tzdm-ao-3u/cad/fab/render/panel-front.png",
+          "publish": "viewer/tzdm-ao-3u/panel-front.png",
+          "sha256": "595307381f076d7a709bc2943767169453d9d3ec4f76487cf3fbdcea0853f1b2",
+          "width": 592,
+          "height": 1568,
+          "alt": "KiCad render of the 4HP panel front: ATTEN and OFFSET pots, IN, CV and OUT jacks, lamp rings."
+        },
+        {
+          "source": "hardware/tzdm-ao-3u/cad/fab/render/card-rear.png",
+          "publish": "viewer/tzdm-ao-3u/card-rear.png",
+          "sha256": "2c51129341b22f527d1099c4678cda4ef0bc05841bb1260979a1f73011bfb82d",
+          "width": 592,
+          "height": 1568,
+          "alt": "KiCad render of the card rear with the ICs and the J4 power header."
+        }
+      ]
+    }
+  ]
+}

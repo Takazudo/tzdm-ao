@@ -20,6 +20,12 @@ At 2HP the pot courtyard margin to the card edge is −2.55 mm per side. 3HP pas
 | Support | Three jack nuts and one M3 × 9.0 mm hex standoff at MH1 |
 | Assembly | JLC Standard PCBA in a 5 × 1 array; 22 THT joints, selective or hand soldered |
 
+## 3D view: the merged card and panel, without part bodies
+
+<iframe src="/viewer/tzdm-ao-3u/" title="tzdm-ao-3u interactive 3D viewer" loading="lazy" width="100%" height="760" style={{ border: "0", display: "block" }} />
+
+The viewer shows the merged card and panel exports with pads, mask and silkscreen. The card export has no component bodies: 64 card parts have no stock 3D model, and the shared pot and jack models are not dimensionally faithful. The panel sits 9.0 mm in front of the card face, as in the layout; no 3U assembly was exported. Nothing is downloaded until you press **Load 3D model**. The viewer recomputes each file's SHA-256 and refuses one that differs from the hash pinned at build time. Without WebGL it shows the KiCad renders. [Open the larger viewer](/viewer/tzdm-ao-3u/)
+
 ## Depth: 15.8 mm bare, 27.8 mm installed (nominal)
 
 Worst case is 16.7 mm bare and 30.7 mm with a mated PHR-3 plug and its bend volume. On a 2.0 mm aluminium panel the jack thread spare after nut and washer falls to 0.05 mm worst case.
