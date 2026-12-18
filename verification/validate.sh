@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 python3 verification/check.py
+python3 verification/reconcile.py
+python3 verification/reconcile.py --self-test
 python3 verification/usage/usage.py --check
 pnpm circuit:doctor
 pnpm circuit:check
