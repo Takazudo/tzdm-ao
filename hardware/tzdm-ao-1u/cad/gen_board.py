@@ -234,21 +234,27 @@ def plan(board, comps, nets):
     base = {'B': list(rear_rects), 'F': list(front_rects)}
     for ref in ic_order:
         put(ref, anchors[ref], (0, 90, 180, 270))
+
+    def place_critical():
+        # precision parts hug the IC pins they load before anything else claims the space
+        for ref, pins in CRITICAL:
+            pts = [pad_pos[p] for p in pins]
+            rest.remove(ref)
+            put(ref, (sum(p[0] for p in pts) / len(pts), sum(p[1] for p in pts) / len(pts)), (0, 90, 180, 270))
     # a rear silk window for the J4 pinout, as close to J4 as the ICs leave room: no courtyard may cover it
     win = pinout_window(board, rear_rects + [r for s2, r in rect_of.values() if s2 == 'B'], tht_keep,
                         lo_x, hi_x, lo_y, hi_y)
     rear_rects.append(win)
     base['B'].append(win)
+    if L.ROUTINGS[L.ROUTING]['critical_first']:
+        place_critical()
     # power entry chain beside J4: polarity diodes, fusible resistors, bulk capacitors, each on its upstream pad
     for ref, (src, net) in POWER_ENTRY:
         pin = sorted(k for k, n in nets.items() if k[0] == src and n == net)[0]
         rest.remove(ref)
         put(ref, pad_pos[pin], (0, 90, 180, 270), sides=('B',))
-    # precision parts hug the IC pins they load before anything else claims the space
-    for ref, pins in CRITICAL:
-        pts = [pad_pos[p] for p in pins]
-        rest.remove(ref)
-        put(ref, (sum(p[0] for p in pts) / len(pts), sum(p[1] for p in pts) / len(pts)), (0, 90, 180, 270))
+    if not L.ROUTINGS[L.ROUTING]['critical_first']:
+        place_critical()
     # local decoupling next: 100 nF first, then 1 uF, each at its IC supply pin
     decs = sorted((r for r in rest if re.match(r'U\d (VCC|VEE) (decoupling|local)', comps[r]['role'])),
                   key=lambda r: ('local' in comps[r]['role'], int(r[1:])))
@@ -268,8 +274,11 @@ def plan(board, comps, nets):
         tgt, _ = target(ref)
         put(ref, tgt, (0, 90, 180, 270))
     locked = set(ic_order) | {r for r, _ in CRITICAL} | {r for r, _ in POWER_ENTRY}
-    refine(placed, rect_of, base, pad_pos, comps, nets, locked,
-           lambda ref, side, rect: legal(rect, side, rect_of, base, ref, tht_keep, front_keep, lo_x, hi_x, lo_y, hi_y))
+    is_legal = lambda ref, side, rect: legal(rect, side, rect_of, base, ref, tht_keep, front_keep,  # noqa: E731
+                                             lo_x, hi_x, lo_y, hi_y)
+    refine(placed, rect_of, base, pad_pos, comps, nets, locked, is_legal)
+    for window, sweeps in L.ROUTINGS[L.ROUTING].get('wide_refine', ()):
+        refine(placed, rect_of, base, pad_pos, comps, nets, locked, is_legal, sweeps=sweeps, window=window)
     if DEBUG:
         Path(DEBUG).write_text(json.dumps(dict(placed=placed, rear=rear_rects, front=front_rects, keep=tht_keep)))
     front_rects = base['F'] + [r for s2, r in rect_of.values() if s2 == 'F']
@@ -316,7 +325,7 @@ def legal(rect, side, rect_of, base, me, tht_keep, front_keep, lo_x, hi_x, lo_y,
                    for cx, cy, r in keep)
 
 
-def refine(placed, rect_of, base, pad_pos, comps, nets, ics, is_legal, sweeps=REFINE_SWEEPS):
+def refine(placed, rect_of, base, pad_pos, comps, nets, ics, is_legal, sweeps=REFINE_SWEEPS, window=WINDOW):
     """Greedy wirelength refinement: each passive moves to the legal spot (both sides, four rotations) within
     WINDOW of its position or its neighbours' centroid that minimises the half-perimeter length of its signal
     nets (supply decouplers: distance to their IC supply pin). Deterministic order and ties."""
@@ -369,7 +378,7 @@ def refine(placed, rect_of, base, pad_pos, comps, nets, ics, is_legal, sweeps=RE
                 cx = round(sum(q[0] for q in nb) / len(nb) / GRID) * GRID
                 cy = round(sum(q[1] for q in nb) / len(nb) / GRID) * GRID
                 centres.append((cx, cy))
-            n = int(WINDOW / GRID)
+            n = int(window / GRID)
             for side in ('B', 'F'):
                 for rot in (0, 90, 180, 270):
                     bbox, pads = local_bbox(board, name, rot, side == 'B')
@@ -558,12 +567,12 @@ def write_rules():
          '(rule "jlc copper to edge" (constraint edge_clearance (min 0.30mm)))',
          '(rule "jlc silk clearance" (layer "?.Silkscreen") (constraint silk_clearance (min 0.15mm)))',
          '(rule "jlc silk text" (layer "?.Silkscreen") (constraint text_height (min 1.0mm)) (constraint text_thickness (min 0.15mm)))',
-         # F/In2/B AGND pours are secondary copper: every AGND pad already reaches the In1 plane (THT barrel, or
-         # the dedicated fanout via of each SMD pad), so THT pads skip them and SMD pads need only one spoke
+         # AGND pours on the routing layers are secondary copper: every AGND pad already reaches the plane (THT
+         # barrel, or the dedicated fanout via of each SMD pad), so THT pads skip them and SMD pads need only one spoke
          '(rule "agnd secondary pours: tht pads" (condition "A.Pad_Type == \'Through-hole\' && B.Type == \'Zone\' '
-         '&& B.Layer != \'In1.Cu\'") (constraint zone_connection none))',
+         f'&& B.Layer != \'{L.PLANE_LAYER}\'") (constraint zone_connection none))',
          '(rule "agnd secondary pours: smd pads" (condition "A.Pad_Type == \'SMD\' && B.Type == \'Zone\' '
-         '&& B.Layer != \'In1.Cu\'") (constraint min_resolved_spokes 1))']
+         f'&& B.Layer != \'{L.PLANE_LAYER}\'") (constraint min_resolved_spokes 1))']
     for name, c in CLASSES.items():
         r.append(f'(rule "class {name.lower()}" (condition "{cond(c["nets"])}") '
                  f'(constraint clearance (min {c["clearance"]:.2f}mm)) '

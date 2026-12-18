@@ -7,11 +7,11 @@
     },
     {
       "path": "viewer/tzdm-ao-1u/tzdm-ao-1u-assembly.glb",
-      "reason": "Interactive 3D viewer model for tzdm-ao-1u: byte-identical copy of the merged hardware/tzdm-ao-1u/cad/fab/3d/tzdm-ao-1u-assembly.glb (SHA-256 9dd5dc723a91a4a0e6c245fb3e843ea6f9f8b51d6e5088e26be1004d2398caef), pinned in circuit/publication/viewers.json and re-checked by doc/viewer/build.mjs and verification/publication.py."
+      "reason": "Interactive 3D viewer model for tzdm-ao-1u: byte-identical copy of the merged hardware/tzdm-ao-1u/cad/fab/3d/tzdm-ao-1u-assembly.glb (SHA-256 ec74a1c7d5a225a978b543734b38fd2f7d4634db8b0b416ec5623c2649dc65aa), pinned in circuit/publication/viewers.json and re-checked by doc/viewer/build.mjs and verification/publication.py."
     },
     {
       "path": "viewer/tzdm-ao-1u/tzdm-ao-1u-board.glb",
-      "reason": "Interactive 3D viewer model for tzdm-ao-1u: byte-identical copy of the merged hardware/tzdm-ao-1u/cad/fab/3d/tzdm-ao-1u-board.glb (SHA-256 31c3b274870a244d65b85acf7f162f87162215d41ca2d628d31fe0b8d6c615ed), pinned in circuit/publication/viewers.json and re-checked by doc/viewer/build.mjs and verification/publication.py."
+      "reason": "Interactive 3D viewer model for tzdm-ao-1u: byte-identical copy of the merged hardware/tzdm-ao-1u/cad/fab/3d/tzdm-ao-1u-board.glb (SHA-256 b0e8a25f11cc53d0c5c39540396db37d0ebeecf873f2d517ea4bcadd95788723), pinned in circuit/publication/viewers.json and re-checked by doc/viewer/build.mjs and verification/publication.py."
     },
     {
       "path": "viewer/tzdm-ao-1u/tzdm-ao-1u-panel.glb",

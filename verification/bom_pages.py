@@ -22,8 +22,8 @@ SELECTION = 'circuit/publication/selection.json'
 SKILLS = '.claude/skills'
 SOURCING = 'verification/sourcing/sourcing.json'
 OUT = 'doc/src/content/docs/project/{variant}/bom.mdx'
-# Inputs commit of the A8 sourcing integration (#22, review fixes), merged with a regular merge so it stays reachable; the CSVs linked below are the ones hashed on each page.
-PINNED = 'f6f664b9bf6def7c8d9603dc6219a187ee74817f'
+# Inputs commit of the A10 1U reroute (#24): the CSVs and reports linked below are the ones hashed on each page.
+PINNED = 'bf5ab5387e87f80efb1cd9c62c1345822eee1d04'
 REPO = f'https://github.com/Takazudo/tzdm-ao/blob/{PINNED}/'
 REPO_TREE = REPO.replace('/blob/', '/tree/')
 

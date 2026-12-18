@@ -9,7 +9,7 @@ Capabilities source: the JLCPCB PCB capabilities and assembly capabilities pages
 | Item | JLC (2026-12-17) | Board | Margin |
 | --- | --- | --- | --- |
 | Track / space, multilayer 1 oz | 0.09 / 0.09 | 0.15 / 0.15 (signal), 0.20 (sense, power) | ≥ 0.06 |
-| Via hole / diameter | 0.15 min, 0.2 preferred; diameter ≥ hole + 0.1; 0.2–0.25 holes under 0.45 cost extra | 0.20 / 0.45 (118 vias) | at the no-surcharge limit |
+| Via hole / diameter | 0.15 min, 0.2 preferred; diameter ≥ hole + 0.1; 0.2–0.25 holes under 0.45 cost extra | 0.20 / 0.45 (120 vias) | at the no-surcharge limit |
 | Via annular ring | (0.45 − 0.20) / 2 = 0.125 | 0.125 | 0 |
 | PTH annular ring | 0.15 min, 0.20 recommended | 0.225 (J4), ≥ 0.30 elsewhere | +0.075 |
 | PTH drills | | 0.75, 1.0, 1.22, 1.42, 1.43; RV1/RV2 tab slots 1.8 × 2.2 | slots are plated, see below |

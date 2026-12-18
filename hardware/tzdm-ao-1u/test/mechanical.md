@@ -27,7 +27,7 @@ Why 0.8 four-layer:
 - Each 0.8 of board removes 0.8 of rear depth.
 - The jack tails (3.5 from the seating plane) still clear the rear face by 2.7, enough for a fillet.
 - The JST PH series is rated for 0.8–1.6 boards.
-- A continuous L2 (In1) AGND under the precision loops is the A2 plan, and the routed board keeps it: In1 carries no tracks and fills 86 % of the board as one polygon (`board-review.md`).
+- A continuous AGND plane under the precision loops is the A2 plan. A2 put it on L2 (In1); A10 moved it to L3 (In2), next to the rear ICs and summing nodes across the 0.0994 prepreg. In2 carries no tracks and fills 86 % of the board as one polygon (`board-review.md`).
 
 Alternatives:
 
