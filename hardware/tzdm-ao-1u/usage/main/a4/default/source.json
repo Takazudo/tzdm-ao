@@ -1,0 +1,2291 @@
+{
+  "note": "Extracted by verification/usage/usage.py from Git blobs of the pinned commit; input of the build stage.",
+  "repository": "Takazudo/tzdm-ao",
+  "commit": "87fd1db394203742eb94a089134e1973b212f10a",
+  "commit_date": "2026-12-18",
+  "variant": "tzdm-ao-1u",
+  "board": "main",
+  "revision": "a4",
+  "population": "default",
+  "native": {
+    "bom": {
+      "path": "hardware/tzdm-ao-1u/cad/fab/tzdm-ao-1u-bom.csv",
+      "sha256": "085860ae036201d3a6eaf1769fac700de5a3ba87245178138084a61ed45cd6c3"
+    },
+    "cpl": {
+      "path": "hardware/tzdm-ao-1u/cad/fab/tzdm-ao-1u-cpl.csv",
+      "sha256": "33e7c73552e4bcfc60611abe52bd829177f92309407140b328f3890434de7549"
+    }
+  },
+  "inputs": [
+    {
+      "path": ".claude/skills/component-bourns-ptv09a-4020f-b103/coverage.json",
+      "sha256": "3f6fe67da0428e2b3475c52cf6310293aa66908f47ed226d6e23ff580151236c"
+    },
+    {
+      "path": ".claude/skills/component-bourns-ptv09a-4020f-b103/facts.json",
+      "sha256": "f28af89964674ab57d2daa5845f37d5b1e166bbc9b5313f6e12c86a020b7e549"
+    },
+    {
+      "path": ".claude/skills/component-bourns-ptv09a-4020f-b103/manifest.json",
+      "sha256": "24d529a7f879c9cdfb59a7df07b0dcf32fd9a6a2b9e98710dcfbdc9565b7888c"
+    },
+    {
+      "path": ".claude/skills/component-bourns-ptv09a-4020f-b103/routing.json",
+      "sha256": "fc0fe8c800121ccabf40cb29ed21a0afdee9b829f88cba05c1f222647e351867"
+    },
+    {
+      "path": ".claude/skills/component-bourns-ptv09a-4020f-b103/sources.json",
+      "sha256": "ad15778570672a8d873298dd4f46903b1331dab498ddb225d62ec21593601a0c"
+    },
+    {
+      "path": ".claude/skills/component-diodes-bav199-7-f/coverage.json",
+      "sha256": "bcbfe0ec0537d427d0f84758d83a31f5a95a8852100722e4abcd68358b0e8e21"
+    },
+    {
+      "path": ".claude/skills/component-diodes-bav199-7-f/facts.json",
+      "sha256": "3ef8ac11073ed5ae7de3ded4437d784a02d540acdafbbfb88c68720e2318badb"
+    },
+    {
+      "path": ".claude/skills/component-diodes-bav199-7-f/manifest.json",
+      "sha256": "147f0363763ed591742779ecf4663cdaf8a169dca941a5d0563c839b6afb7781"
+    },
+    {
+      "path": ".claude/skills/component-diodes-bav199-7-f/routing.json",
+      "sha256": "56a615fd34cbb48199a851d0e512b624096acca91bebd19a6f4f2895f0e04ee4"
+    },
+    {
+      "path": ".claude/skills/component-diodes-bav199-7-f/sources.json",
+      "sha256": "8be17854cef1bd3cf39f277acfb7b757d42ab14c18a97dacb0d07ddc74098ca8"
+    },
+    {
+      "path": ".claude/skills/component-jst-ph/coverage.json",
+      "sha256": "fc282ec82b0bac479ea2192c831828236708e63d722834a04d229faf706aebc2"
+    },
+    {
+      "path": ".claude/skills/component-jst-ph/facts.json",
+      "sha256": "0d900c85c0f98f678aefed78b5150cbd3741b79ba4e23cf6ad14b9f98624ee5a"
+    },
+    {
+      "path": ".claude/skills/component-jst-ph/manifest.json",
+      "sha256": "86293ad58cccd1346e12c1e0425214f648e03c6a293de846d22c4866c12d05b1"
+    },
+    {
+      "path": ".claude/skills/component-jst-ph/routing.json",
+      "sha256": "3c971995475a785232a0492968f334c77065b4fe65bc53939c6cb8535f8ba13b"
+    },
+    {
+      "path": ".claude/skills/component-jst-ph/sources.json",
+      "sha256": "1d183535a40e169a3bcf590bc46e2d0a813e29713103d41c7bd46fb678a73858"
+    },
+    {
+      "path": ".claude/skills/component-kamaya-frc32c2b2r2jtp/coverage.json",
+      "sha256": "a9f0d9b243735e68bdeb96b3b7a4236f1c52bd1ab939b6b1a4607fbb8449dfd8"
+    },
+    {
+      "path": ".claude/skills/component-kamaya-frc32c2b2r2jtp/facts.json",
+      "sha256": "9cca3553301bb8938d333a768342da7bfb82bcd6eed167276e45ada7431be600"
+    },
+    {
+      "path": ".claude/skills/component-kamaya-frc32c2b2r2jtp/manifest.json",
+      "sha256": "3bfaf1d53f1b5c6c6570dafde5ac2e2144382364a40f65c1e7dd0ea7136b75a2"
+    },
+    {
+      "path": ".claude/skills/component-kamaya-frc32c2b2r2jtp/routing.json",
+      "sha256": "9dac63e40acc5c22186a1d7140983ee1f0498dc4e80b522d8623fd9eac452789"
+    },
+    {
+      "path": ".claude/skills/component-kamaya-frc32c2b2r2jtp/sources.json",
+      "sha256": "deea965dbc1eae98b41e8aca1c7d117f62296e58d866ee3ced4f30fef0dae0cb"
+    },
+    {
+      "path": ".claude/skills/component-kemet-c0603c102j5gactu/coverage.json",
+      "sha256": "d3d77655525a289b7a35329c353d109b0f35ab9044925817c62eeaff17b99552"
+    },
+    {
+      "path": ".claude/skills/component-kemet-c0603c102j5gactu/facts.json",
+      "sha256": "99227d91f284e714feb26bde16dad3e697114ce7d2682773d797fac5888f49c1"
+    },
+    {
+      "path": ".claude/skills/component-kemet-c0603c102j5gactu/manifest.json",
+      "sha256": "ba2d4812087005fb72ffba1f5115862fed2be658e651b3dbc10b927c0ac08723"
+    },
+    {
+      "path": ".claude/skills/component-kemet-c0603c102j5gactu/routing.json",
+      "sha256": "0285f19bfe289932d6e142b8b519772fdbe1f8dd91c268f7f2aac3efa44683a8"
+    },
+    {
+      "path": ".claude/skills/component-kemet-c0603c102j5gactu/sources.json",
+      "sha256": "a0205ed1d170680f8047105980c542dd5c3ad46c9b1d27a890b334d1f31887da"
+    },
+    {
+      "path": ".claude/skills/component-kingbright-apg1005sec-e-t/coverage.json",
+      "sha256": "5426fbce3b523b9ba5ba1a57334c201bf3654a3935500d1b4a1368df96c1039e"
+    },
+    {
+      "path": ".claude/skills/component-kingbright-apg1005sec-e-t/facts.json",
+      "sha256": "8af3daf8046ec6e0de4c0dd15c3326233bb5ea63a287976aa60a590c10b1f4cf"
+    },
+    {
+      "path": ".claude/skills/component-kingbright-apg1005sec-e-t/manifest.json",
+      "sha256": "227016358e74551a41f878a902f778979341a62154d90075df5b6896cfa8ab68"
+    },
+    {
+      "path": ".claude/skills/component-kingbright-apg1005sec-e-t/routing.json",
+      "sha256": "8f6d047ae8dbe1d19155359643742c5fbfacb9578f141e34cc739cfd2efbbabb"
+    },
+    {
+      "path": ".claude/skills/component-kingbright-apg1005sec-e-t/sources.json",
+      "sha256": "c42aa75c1fd337153f8901f3e7ce456e345162cdf50646cfc577b7b9610c7ab4"
+    },
+    {
+      "path": ".claude/skills/component-kingbright-aphhs1005qwf-d/coverage.json",
+      "sha256": "2f9a2c629fde6cf92430bada27b096e472ff4d565e1b34ff68e13c1662937f20"
+    },
+    {
+      "path": ".claude/skills/component-kingbright-aphhs1005qwf-d/facts.json",
+      "sha256": "aa5c66ee2220308e8fa96409a13c7d2747dab41d973c781fbcddd933d27551c1"
+    },
+    {
+      "path": ".claude/skills/component-kingbright-aphhs1005qwf-d/manifest.json",
+      "sha256": "2aa971d783216794d7a445ec9a1205c3d1fb3fdf67ce70f942619f98bb174067"
+    },
+    {
+      "path": ".claude/skills/component-kingbright-aphhs1005qwf-d/routing.json",
+      "sha256": "2436467c6a0749b56d38542fdaf8e473496dddd87edeced97a8c96ce8abd8887"
+    },
+    {
+      "path": ".claude/skills/component-kingbright-aphhs1005qwf-d/sources.json",
+      "sha256": "393da2c16af34a7c4e04651a0d03a4922f23d7161b521e616b45ae9f1a30b0e3"
+    },
+    {
+      "path": ".claude/skills/component-murata-grm188r71h104ka93d/coverage.json",
+      "sha256": "751f6fe03fb11238fcd8e15a697a84e18bc33370b95b92efecdcd987dc3098ee"
+    },
+    {
+      "path": ".claude/skills/component-murata-grm188r71h104ka93d/facts.json",
+      "sha256": "d8a0a2bc51b647e75a45f965891ab9cc0ea7160c0fa1e70968fb2340492ea1a2"
+    },
+    {
+      "path": ".claude/skills/component-murata-grm188r71h104ka93d/manifest.json",
+      "sha256": "e2028653e5e0337174255fc9d47449b4468832f6002c7b583a4d30458ab7f5bc"
+    },
+    {
+      "path": ".claude/skills/component-murata-grm188r71h104ka93d/routing.json",
+      "sha256": "7f2ca191974953d011a07fc65418f37c45c3c97f132e216eba4b66008c0bc737"
+    },
+    {
+      "path": ".claude/skills/component-murata-grm188r71h104ka93d/sources.json",
+      "sha256": "497feeda10c21d99642b8cb7949606944cfff3b30694db63c1cda6630f5ed069"
+    },
+    {
+      "path": ".claude/skills/component-nexperia-bas16gw-qx/coverage.json",
+      "sha256": "f82d7729aaea343c154f2a7daedcbaffc3b4193e309a1fcb26294e47e5b05a40"
+    },
+    {
+      "path": ".claude/skills/component-nexperia-bas16gw-qx/facts.json",
+      "sha256": "a0be6ef320d31aea6c682ff9f4796de5289c7ccd3cc99ddca0cdd899a526f8ea"
+    },
+    {
+      "path": ".claude/skills/component-nexperia-bas16gw-qx/manifest.json",
+      "sha256": "6c8204c23dd2422df1add1dc22d3f857e249f31ebc56161536c94159ff8ed84c"
+    },
+    {
+      "path": ".claude/skills/component-nexperia-bas16gw-qx/routing.json",
+      "sha256": "e158e82fc86dde847ce4f48f1029286a0dfeeb3921a9e2a09a99fc3ddaf2e9d0"
+    },
+    {
+      "path": ".claude/skills/component-nexperia-bas16gw-qx/sources.json",
+      "sha256": "b772570e8f9b8b55bf65dd83cba112a941e28948ae027c8ff343b6cc7a9f61ef"
+    },
+    {
+      "path": ".claude/skills/component-qingpu-wqp518ma/coverage.json",
+      "sha256": "f2302dd939eb578eaaa94952565a6da4ac3cfee15064db499f223f7ffe696791"
+    },
+    {
+      "path": ".claude/skills/component-qingpu-wqp518ma/facts.json",
+      "sha256": "3e4257e4be2bfbd55eb3e4d70b1ea65502a695dc3f09289d9edb8afd7567dcb7"
+    },
+    {
+      "path": ".claude/skills/component-qingpu-wqp518ma/manifest.json",
+      "sha256": "671a916ddc881f386b0043e49453ffcc0b35098100da4eae1f9c411d871f27c3"
+    },
+    {
+      "path": ".claude/skills/component-qingpu-wqp518ma/routing.json",
+      "sha256": "967827410f3c61de247eb93b7840a4a789308f3dff17e9e9a15a671618a1b535"
+    },
+    {
+      "path": ".claude/skills/component-qingpu-wqp518ma/sources.json",
+      "sha256": "1200dd126fe94bab483efe82322f4c23286b28ac5f9293b24af7fade7b094ebf"
+    },
+    {
+      "path": ".claude/skills/component-samsung-cl-mlcc/coverage.json",
+      "sha256": "4e5d7df5765b23800d263ea13cc5c4e3857c7a52ebbd7dfefc63392aa6a3b041"
+    },
+    {
+      "path": ".claude/skills/component-samsung-cl-mlcc/facts.json",
+      "sha256": "cecc3233cb31990bed560ff4f4ce649d1f0e57456680f1d7b7f416080bf2abda"
+    },
+    {
+      "path": ".claude/skills/component-samsung-cl-mlcc/manifest.json",
+      "sha256": "bac67e4b7c5c3d23e73900e962f319467fad5a82d90e8650d6b892df7604ba2a"
+    },
+    {
+      "path": ".claude/skills/component-samsung-cl-mlcc/routing.json",
+      "sha256": "d4704f4d2192a0d70a63c4410bdf59aaa13be27315cf7e95d394d928170874cb"
+    },
+    {
+      "path": ".claude/skills/component-samsung-cl-mlcc/sources.json",
+      "sha256": "026ee07a1f7253799c1f91c02b44953dee69ef1cec74f6ff93e0a0c49fdab7e2"
+    },
+    {
+      "path": ".claude/skills/component-spec-audit/references/inventory.json",
+      "sha256": "32c41a04abbb4978554732305da5c4259d2602a3a618c2a13e3a086fa1445798"
+    },
+    {
+      "path": ".claude/skills/component-ti-lm393bipwr/coverage.json",
+      "sha256": "0c42a8b9ebbbb54d2b6f1cb8fbb2542ce0a4f5bc80f27d48bf5f6a459a25ae9c"
+    },
+    {
+      "path": ".claude/skills/component-ti-lm393bipwr/facts.json",
+      "sha256": "974c072fda1a9328d04b589bb93d81794a68b9dd7518d0c38608464fee29c79c"
+    },
+    {
+      "path": ".claude/skills/component-ti-lm393bipwr/manifest.json",
+      "sha256": "226cb51ff33d2a062bfc783a8a147096f48744d8e83e8b16a6abfebe43ef7cb7"
+    },
+    {
+      "path": ".claude/skills/component-ti-lm393bipwr/routing.json",
+      "sha256": "4f7bedd09d07e780157fd1708ec18aa0df606d4f1da7c43ed01715e3ebf053cb"
+    },
+    {
+      "path": ".claude/skills/component-ti-lm393bipwr/sources.json",
+      "sha256": "e810d826b6d58b5bdb265c8631fd653f03a464db96b8a96ed1e99a3116491e96"
+    },
+    {
+      "path": ".claude/skills/component-ti-opa4197ipwr/coverage.json",
+      "sha256": "6d5bf3244d6b541dd70501e4fc1c950661d4fe7dd304630c14e46eeec210cbe9"
+    },
+    {
+      "path": ".claude/skills/component-ti-opa4197ipwr/facts.json",
+      "sha256": "474f1f37ec3ac41015e91823b195c3912dde8691627f1651f9d32b624e702be1"
+    },
+    {
+      "path": ".claude/skills/component-ti-opa4197ipwr/manifest.json",
+      "sha256": "de7c43c7d1f745302e9a892e6d7d47202987dcdb36081fc8b60a5e67705c1c2c"
+    },
+    {
+      "path": ".claude/skills/component-ti-opa4197ipwr/routing.json",
+      "sha256": "7eb04215cedfc7e5c74cb5a781c7ab3351c431216e0f828d91472e24d459e255"
+    },
+    {
+      "path": ".claude/skills/component-ti-opa4197ipwr/sources.json",
+      "sha256": "be65f63cf0a144caa23a43aecf9360ae6f715378200ead7144768c5bf9b6e579"
+    },
+    {
+      "path": ".claude/skills/component-ti-ref5050aidgkr/coverage.json",
+      "sha256": "0eda0fb56e28c98b8b6183b725ea0575f6d8bdb5aaf38b28e1fe96c4b4f55d51"
+    },
+    {
+      "path": ".claude/skills/component-ti-ref5050aidgkr/facts.json",
+      "sha256": "e9ae96f6b3f460aa8a3aaa806ea3c86bab597bd836b2fc89439ee3527639a69f"
+    },
+    {
+      "path": ".claude/skills/component-ti-ref5050aidgkr/manifest.json",
+      "sha256": "d60d2e2803ace654b031e6111a14be97f590336e05e3dae9a2f147749f2dc3e0"
+    },
+    {
+      "path": ".claude/skills/component-ti-ref5050aidgkr/routing.json",
+      "sha256": "0639ed080697f52b9e008ebef61503099b8d21de5c94f614455708897c7e9a32"
+    },
+    {
+      "path": ".claude/skills/component-ti-ref5050aidgkr/sources.json",
+      "sha256": "22f3be5547b4e7cd67d2ca75af22a5a4d47fafda7c983600ef5d5d9c9c8cb640"
+    },
+    {
+      "path": ".claude/skills/component-ti-tmux7412frrpr/coverage.json",
+      "sha256": "62de3200d2cbdd6b02803d992b44b5761bb18444d9e6416bae008b435192ad04"
+    },
+    {
+      "path": ".claude/skills/component-ti-tmux7412frrpr/facts.json",
+      "sha256": "49a9ea91602c01bcbf78d28fce6ccf0d993a884a4189a35a87946d51b8f10e6a"
+    },
+    {
+      "path": ".claude/skills/component-ti-tmux7412frrpr/manifest.json",
+      "sha256": "3cd2a151459fcdfc464a51333a47821a13d6f5edc6cef9c3a5a23ddc6dbd1fe2"
+    },
+    {
+      "path": ".claude/skills/component-ti-tmux7412frrpr/routing.json",
+      "sha256": "fa6273274e6e6c5599f88531355c5455dfa5a4b07f31fdc969bb3a96b3467106"
+    },
+    {
+      "path": ".claude/skills/component-ti-tmux7412frrpr/sources.json",
+      "sha256": "ba52b3b8854630739af73d576120e0f9e3c53391a0d600df6db936b50f604753"
+    },
+    {
+      "path": ".claude/skills/component-vishay-acas-at-arrays/coverage.json",
+      "sha256": "aa7c531ec0d5d439dabd717df50145def4bedefcca509c44a0e76df4238946a2"
+    },
+    {
+      "path": ".claude/skills/component-vishay-acas-at-arrays/facts.json",
+      "sha256": "70eda2ed065a21ddde0b6b79b58e2be93db1e87f8af52f352be26937f451c19d"
+    },
+    {
+      "path": ".claude/skills/component-vishay-acas-at-arrays/manifest.json",
+      "sha256": "1a691d1a66c67ae2db78f64cd907d994ad731212c7cf8996f78faad3bb25f020"
+    },
+    {
+      "path": ".claude/skills/component-vishay-acas-at-arrays/routing.json",
+      "sha256": "0a9310788f84af62e880cdad72c8d3663c43fe98f8f8bcbecf9d052b18f5a6e3"
+    },
+    {
+      "path": ".claude/skills/component-vishay-acas-at-arrays/sources.json",
+      "sha256": "f32d0ad07385ce4b155aa67a7508f20eaeb1f01adc24e1799815faed7f5d875d"
+    },
+    {
+      "path": ".claude/skills/component-vishay-ss14-e3-61t/coverage.json",
+      "sha256": "ac8a70bbb8e06bf55e63a4d65a36e1acae169be3d49c753fc93ee6a3c7945b2c"
+    },
+    {
+      "path": ".claude/skills/component-vishay-ss14-e3-61t/facts.json",
+      "sha256": "23743231ba229df73d56e7ecf38c505c9b990529ac7532b4e2b6c0658408a00a"
+    },
+    {
+      "path": ".claude/skills/component-vishay-ss14-e3-61t/manifest.json",
+      "sha256": "54a338a56b415cc7e8fe8248d5c1c9b9753979f63bde5e7fdd73a31443368c0e"
+    },
+    {
+      "path": ".claude/skills/component-vishay-ss14-e3-61t/routing.json",
+      "sha256": "dfe18252c441dd9a2b16e01d85dd9ea3e3d4586bf887cd4904b5ca6b0c7b973a"
+    },
+    {
+      "path": ".claude/skills/component-vishay-ss14-e3-61t/sources.json",
+      "sha256": "6578905f3fbb34ff3e6825350e9570a53f41ec042212dbb99abb025dd942a2ce"
+    },
+    {
+      "path": ".claude/skills/component-yageo-cc0603-c0g/coverage.json",
+      "sha256": "94518628d15fb79159004ab2a2e7da17998c0a1a3d0831474946221a15860208"
+    },
+    {
+      "path": ".claude/skills/component-yageo-cc0603-c0g/facts.json",
+      "sha256": "a6c96eac463017a0e0448a023388f179e163099b10e307b585274e0b380e41ee"
+    },
+    {
+      "path": ".claude/skills/component-yageo-cc0603-c0g/manifest.json",
+      "sha256": "e31ce7890fe75bf51e1a2ec9be6bd83af66cd016c188d38216eb189515ef6942"
+    },
+    {
+      "path": ".claude/skills/component-yageo-cc0603-c0g/routing.json",
+      "sha256": "9689d2ca4c5e5c366987f21237baf43a46b403f7ac940d2c96606e2e17a33acd"
+    },
+    {
+      "path": ".claude/skills/component-yageo-cc0603-c0g/sources.json",
+      "sha256": "c66d988c3f976f6e403d354dd866f00fd845f2398c9fcaf1ee738b5a18b1c1cc"
+    },
+    {
+      "path": ".claude/skills/component-yageo-rc-l-resistors/coverage.json",
+      "sha256": "3ad8d445e9de27baf0f966d353c06b52e226ccb94b04d317377ce7e8e3ad1f3f"
+    },
+    {
+      "path": ".claude/skills/component-yageo-rc-l-resistors/facts.json",
+      "sha256": "7545713f22f44421bc5488dc0b47b6441fec957d2c6b96be5370cbb4beec1ce2"
+    },
+    {
+      "path": ".claude/skills/component-yageo-rc-l-resistors/manifest.json",
+      "sha256": "14e82282d4460ca21c8ab1eee353befcb62bc1a126e92b82b12d144f3a4dd2fa"
+    },
+    {
+      "path": ".claude/skills/component-yageo-rc-l-resistors/routing.json",
+      "sha256": "b1b0864773a31dd8f5218ba710fb5df8b2d6cf88f950436960749e5a8ae363ff"
+    },
+    {
+      "path": ".claude/skills/component-yageo-rc-l-resistors/sources.json",
+      "sha256": "38d4fdc1bd6641f4d1bcab43614c66bdc37e4b083b67b07f92f80efc53955882"
+    },
+    {
+      "path": "hardware/shared/ao.kicad_sch",
+      "sha256": "7a09d9949c4023dbb174b6f1548394a458cbfb52c0ce592518e4862f09c28519"
+    },
+    {
+      "path": "hardware/shared/lib/tzdm-ao.kicad_sym",
+      "sha256": "4379a3973f3479ad331ba65a2fd3c5f98b709b39f1c3029e09635332d825e6dd"
+    },
+    {
+      "path": "hardware/shared/lib/tzdm-ao.pretty/C_0603_1608Metric.kicad_mod",
+      "sha256": "fe0dbfefbb181a0466f93a8de52d84ba7b00fcd9acdbb69575f4128a0af4e405"
+    },
+    {
+      "path": "hardware/shared/lib/tzdm-ao.pretty/C_1206_3216Metric.kicad_mod",
+      "sha256": "b2e4a08e3aaf40bc587090190c0e3969e962d7ae962c172cce0581ae8327651c"
+    },
+    {
+      "path": "hardware/shared/lib/tzdm-ao.pretty/D_SMA.kicad_mod",
+      "sha256": "f7cba3b52ed8b34dce89170722de58324eac04e9e61a095e0eab37b9ca93cb7f"
+    },
+    {
+      "path": "hardware/shared/lib/tzdm-ao.pretty/JST_PH_B3B-PH-K_1x03_P2.00mm_Vertical.kicad_mod",
+      "sha256": "dd50eb4b509c1f7584aff9b58968d46cfac74ce253d4d5cf31c0565c3bf53f4c"
+    },
+    {
+      "path": "hardware/shared/lib/tzdm-ao.pretty/Jack_3.5mm_QingPu_WQP518MA.kicad_mod",
+      "sha256": "5c38448a4f0caa6498a1adb3438111489013654aa436b8e20156e97e3933f2c3"
+    },
+    {
+      "path": "hardware/shared/lib/tzdm-ao.pretty/LED0402-Kingbright-Red.kicad_mod",
+      "sha256": "0ccfe01112e4c58e0ac7ee3611bccc42b9835ccc23fecb7fd2a5c7b557a48791"
+    },
+    {
+      "path": "hardware/shared/lib/tzdm-ao.pretty/LED0402-Kingbright-White.kicad_mod",
+      "sha256": "ef9b6c94deb3fc3373652149f57e2beeaedbff376fcca5051f2a66b62ad5c6c3"
+    },
+    {
+      "path": "hardware/shared/lib/tzdm-ao.pretty/MSOP-8_3x3mm_P0.65mm.kicad_mod",
+      "sha256": "c85207be7edf4b5e1a128249fb05f91b67d622f536fc832d7a9f2a7f1e9a1223"
+    },
+    {
+      "path": "hardware/shared/lib/tzdm-ao.pretty/PTV09A-4020F.kicad_mod",
+      "sha256": "9324b29af3017666dadf5e30a4cedaf5b473bbdb20fc9f7bc956575b13713a90"
+    },
+    {
+      "path": "hardware/shared/lib/tzdm-ao.pretty/R_0603_1608Metric.kicad_mod",
+      "sha256": "7190ac4a00125b807e54129ef0d87d87f2a658eeb74d025a7028203419b09f23"
+    },
+    {
+      "path": "hardware/shared/lib/tzdm-ao.pretty/R_1206_3216Metric.kicad_mod",
+      "sha256": "c7320668dc81bbb954cb4f15e4e7a766c120059343d43551468c8f7ccc8fde37"
+    },
+    {
+      "path": "hardware/shared/lib/tzdm-ao.pretty/R_1210_3225Metric.kicad_mod",
+      "sha256": "8816a8edfa0e619a86c5a65a59048b0fa2c3472d0df5a62244290224abacf7ff"
+    },
+    {
+      "path": "hardware/shared/lib/tzdm-ao.pretty/R_Array_Convex_2x0606.kicad_mod",
+      "sha256": "f00a8251f9da563ca86f90d87234b1273ff678906afa598ecedc44262fb51cea"
+    },
+    {
+      "path": "hardware/shared/lib/tzdm-ao.pretty/R_Array_Convex_4x0612.kicad_mod",
+      "sha256": "6b3a017bd9b9879adfd17cc2692eabbfc10f0c83bf59cafd7caa5a9905823881"
+    },
+    {
+      "path": "hardware/shared/lib/tzdm-ao.pretty/SOD-123.kicad_mod",
+      "sha256": "254a5dca15ed7e4518e70c4e21e2337d096cc501922ba1c11f1241aeca46251f"
+    },
+    {
+      "path": "hardware/shared/lib/tzdm-ao.pretty/SOT-23.kicad_mod",
+      "sha256": "36a5a0bc9f0eb6e61e89727878b93f1be2762e13d73339e747c1982e1f32930e"
+    },
+    {
+      "path": "hardware/shared/lib/tzdm-ao.pretty/TI_RRP0016A.kicad_mod",
+      "sha256": "2d61f90d51d425d73f0388c265fd7a288a1e6d6733b8298ca8ddb1ffce331852"
+    },
+    {
+      "path": "hardware/shared/lib/tzdm-ao.pretty/TSSOP-14_4.4x5mm_P0.65mm.kicad_mod",
+      "sha256": "28bddaf7c222cdb555c65a39eb7fdb3f718be362db7ebea379dbd844aa71dc61"
+    },
+    {
+      "path": "hardware/shared/lib/tzdm-ao.pretty/TSSOP-8_4.4x3mm_P0.65mm.kicad_mod",
+      "sha256": "b3b1082ff89af06488785595322b89f9c3b28cf847da06658f13abd5d7888f4b"
+    },
+    {
+      "path": "hardware/tzdm-ao-1u/cad/fab/tzdm-ao-1u-bom.csv",
+      "sha256": "085860ae036201d3a6eaf1769fac700de5a3ba87245178138084a61ed45cd6c3"
+    },
+    {
+      "path": "hardware/tzdm-ao-1u/cad/fab/tzdm-ao-1u-cpl.csv",
+      "sha256": "33e7c73552e4bcfc60611abe52bd829177f92309407140b328f3890434de7549"
+    }
+  ],
+  "symbols": [
+    {
+      "name": "tzdm-ao:APG1005SEC-E-T",
+      "sha256": "0ba981787d196eafcd8007d10835a4c5cd49d34eee5c754d3c468b158e929b68"
+    },
+    {
+      "name": "tzdm-ao:APHHS1005QWF-D",
+      "sha256": "fa624969e8265610e03749a15d4d00d58177772befc68200650e592c9733dfd8"
+    },
+    {
+      "name": "tzdm-ao:BAS16GW-QX",
+      "sha256": "cf1979072f854fdd4c1b0d88ca2699c0607e4d4045cbdc5e5b838ca6aa9dda36"
+    },
+    {
+      "name": "tzdm-ao:BAV199-7-F",
+      "sha256": "05f5b02fb5b985151d5437768376226bf2c763ad11794750dadf7ba7e6b77211"
+    },
+    {
+      "name": "tzdm-ao:C",
+      "sha256": "63d791a03683a84a575f213dcdae36ca70de69ffed65657739a78093a2be4413"
+    },
+    {
+      "name": "tzdm-ao:Conn_01x03",
+      "sha256": "1d4ac6464e95d53503e6a10c4500a2a660b44a9254174d1f8f04469d62582f64"
+    },
+    {
+      "name": "tzdm-ao:D_Schottky",
+      "sha256": "12afc3fa0e1ffb632a8f985bda37e3386f23c63d5f2d60ff18bd32630f09503d"
+    },
+    {
+      "name": "tzdm-ao:LM393BIPWR",
+      "sha256": "e90549bef667bb4b8e7ed8c02d648e7a7019c802308149aeb73bdd7171ad9cbd"
+    },
+    {
+      "name": "tzdm-ao:OPA4197IPWR",
+      "sha256": "20a20485fc73264c2e586f1afbe99d301fa7b4aa683cdc9a4f5822dfe866d981"
+    },
+    {
+      "name": "tzdm-ao:PTV09A-4020F-B103",
+      "sha256": "1a91dfc3dd16c7fb1ea55a1053f2ba4ae274c0c8112a3f1fad6226c34da63a93"
+    },
+    {
+      "name": "tzdm-ao:R",
+      "sha256": "35a19d44e26f71fc6a538cc9adf532fe4d42e93f1905dcb810d376688307cc04"
+    },
+    {
+      "name": "tzdm-ao:REF5050AIDGKR",
+      "sha256": "934a890f9f24eb29e206c4d3ba3266d65a1e7529cfc3ba8651e865fde2c89c01"
+    },
+    {
+      "name": "tzdm-ao:R_Pack02_Split",
+      "sha256": "4b37eac4762ab2ec18a3cb959207ed9b11ba63f48091d2b31de22f1a22d57f40"
+    },
+    {
+      "name": "tzdm-ao:R_Pack04_Split",
+      "sha256": "53d52e50c5ba749a97fe43b247661a5e77604756c4bb4e70b10b8cb5d1908eee"
+    },
+    {
+      "name": "tzdm-ao:TMUX7412FRRPR",
+      "sha256": "2c82a1e9c96c3e77382e6ad0eeaa46dc8d506f2131502f1c0ed88daf49b7074b"
+    },
+    {
+      "name": "tzdm-ao:WQP518MA",
+      "sha256": "7703c6b155cf01fb75b8ac9ccdeb1aa2a8310e039fb06e6c011b46b6e3e86384"
+    }
+  ],
+  "footprints": [
+    {
+      "name": "tzdm-ao:C_0603_1608Metric",
+      "sha256": "fe0dbfefbb181a0466f93a8de52d84ba7b00fcd9acdbb69575f4128a0af4e405",
+      "attr": "smd"
+    },
+    {
+      "name": "tzdm-ao:C_1206_3216Metric",
+      "sha256": "b2e4a08e3aaf40bc587090190c0e3969e962d7ae962c172cce0581ae8327651c",
+      "attr": "smd"
+    },
+    {
+      "name": "tzdm-ao:D_SMA",
+      "sha256": "f7cba3b52ed8b34dce89170722de58324eac04e9e61a095e0eab37b9ca93cb7f",
+      "attr": "smd"
+    },
+    {
+      "name": "tzdm-ao:JST_PH_B3B-PH-K_1x03_P2.00mm_Vertical",
+      "sha256": "dd50eb4b509c1f7584aff9b58968d46cfac74ce253d4d5cf31c0565c3bf53f4c",
+      "attr": "through_hole"
+    },
+    {
+      "name": "tzdm-ao:Jack_3.5mm_QingPu_WQP518MA",
+      "sha256": "5c38448a4f0caa6498a1adb3438111489013654aa436b8e20156e97e3933f2c3",
+      "attr": "through_hole"
+    },
+    {
+      "name": "tzdm-ao:LED0402-Kingbright-Red",
+      "sha256": "0ccfe01112e4c58e0ac7ee3611bccc42b9835ccc23fecb7fd2a5c7b557a48791",
+      "attr": "smd"
+    },
+    {
+      "name": "tzdm-ao:LED0402-Kingbright-White",
+      "sha256": "ef9b6c94deb3fc3373652149f57e2beeaedbff376fcca5051f2a66b62ad5c6c3",
+      "attr": "smd"
+    },
+    {
+      "name": "tzdm-ao:MSOP-8_3x3mm_P0.65mm",
+      "sha256": "c85207be7edf4b5e1a128249fb05f91b67d622f536fc832d7a9f2a7f1e9a1223",
+      "attr": "smd"
+    },
+    {
+      "name": "tzdm-ao:PTV09A-4020F",
+      "sha256": "9324b29af3017666dadf5e30a4cedaf5b473bbdb20fc9f7bc956575b13713a90",
+      "attr": "through_hole"
+    },
+    {
+      "name": "tzdm-ao:R_0603_1608Metric",
+      "sha256": "7190ac4a00125b807e54129ef0d87d87f2a658eeb74d025a7028203419b09f23",
+      "attr": "smd"
+    },
+    {
+      "name": "tzdm-ao:R_1206_3216Metric",
+      "sha256": "c7320668dc81bbb954cb4f15e4e7a766c120059343d43551468c8f7ccc8fde37",
+      "attr": "smd"
+    },
+    {
+      "name": "tzdm-ao:R_1210_3225Metric",
+      "sha256": "8816a8edfa0e619a86c5a65a59048b0fa2c3472d0df5a62244290224abacf7ff",
+      "attr": "smd"
+    },
+    {
+      "name": "tzdm-ao:R_Array_Convex_2x0606",
+      "sha256": "f00a8251f9da563ca86f90d87234b1273ff678906afa598ecedc44262fb51cea",
+      "attr": "smd"
+    },
+    {
+      "name": "tzdm-ao:R_Array_Convex_4x0612",
+      "sha256": "6b3a017bd9b9879adfd17cc2692eabbfc10f0c83bf59cafd7caa5a9905823881",
+      "attr": "smd"
+    },
+    {
+      "name": "tzdm-ao:SOD-123",
+      "sha256": "254a5dca15ed7e4518e70c4e21e2337d096cc501922ba1c11f1241aeca46251f",
+      "attr": "smd"
+    },
+    {
+      "name": "tzdm-ao:SOT-23",
+      "sha256": "36a5a0bc9f0eb6e61e89727878b93f1be2762e13d73339e747c1982e1f32930e",
+      "attr": "smd"
+    },
+    {
+      "name": "tzdm-ao:TI_RRP0016A",
+      "sha256": "2d61f90d51d425d73f0388c265fd7a288a1e6d6733b8298ca8ddb1ffce331852",
+      "attr": "smd"
+    },
+    {
+      "name": "tzdm-ao:TSSOP-14_4.4x5mm_P0.65mm",
+      "sha256": "28bddaf7c222cdb555c65a39eb7fdb3f718be362db7ebea379dbd844aa71dc61",
+      "attr": "smd"
+    },
+    {
+      "name": "tzdm-ao:TSSOP-8_4.4x3mm_P0.65mm",
+      "sha256": "b3b1082ff89af06488785595322b89f9c3b28cf847da06658f13abd5d7888f4b",
+      "attr": "smd"
+    }
+  ],
+  "lines": {
+    "line-acasa1003u1003p1at": {
+      "manufacturer": "Vishay Beyschlag",
+      "mpn": "ACASA1003U1003P1AT",
+      "package": "ACAS 0612",
+      "identity_state": "VERIFIED",
+      "function": "matched 100 kOhm quad for attenuverter, summer and sign restore",
+      "symbol": "tzdm-ao:R_Pack04_Split",
+      "footprint": "tzdm-ao:R_Array_Convex_4x0612",
+      "record_id": "rec-acasa1003u1003p1at",
+      "owner": "component-vishay-acas-at-arrays",
+      "supplier": {
+        "supplier": "none recorded",
+        "orderCode": "unassigned",
+        "sourcingDate": "2026-12-18",
+        "status": "unverified",
+        "basis": "no supplier in inventory line line-acasa1003u1003p1at; date of 87fd1db"
+      },
+      "aliases": [],
+      "ratings": "ABSOLUTE_MAXIMUM; fact-acasa1003u1003p1at-voltage: 100 V",
+      "tolerance": "+/-0.1 % (fact-acasa1003u1003p1at-abs-tol); +/-0.05 % (fact-acasa1003u1003p1at-rel-tol)",
+      "evidence": [
+        "https://www.vishay.com/docs/28770/acasat.pdf",
+        "https://github.com/Takazudo/tzdm-ao/blob/cbb135ed30724d5efb6c7f69fd90828d214e0886/project/a2/LIMITS.md"
+      ],
+      "datasheet": {
+        "url": "https://www.vishay.com/docs/28770/acasat.pdf",
+        "revision": "28770 Revision 15-Jun-2026",
+        "date": "2026-12-17",
+        "source_id": "src-acasa1003u1003p1at-ds"
+      }
+    },
+    "line-acasn1002u1002p1at": {
+      "manufacturer": "Vishay Beyschlag",
+      "mpn": "ACASN1002U1002P1AT",
+      "package": "ACAS 0606",
+      "identity_state": "VERIFIED",
+      "function": "matched 10 kOhm pair for the REFN5 inverter",
+      "symbol": "tzdm-ao:R_Pack02_Split",
+      "footprint": "tzdm-ao:R_Array_Convex_2x0606",
+      "record_id": "rec-acasn1002u1002p1at",
+      "owner": "component-vishay-acas-at-arrays",
+      "supplier": {
+        "supplier": "LCSC",
+        "orderCode": "C1731904",
+        "sourcingDate": "2026-12-17",
+        "status": "verified",
+        "basis": "src-acasn1002u1002p1at-jlcpcb"
+      },
+      "aliases": [],
+      "ratings": "ABSOLUTE_MAXIMUM; fact-acasn1002u1002p1at-voltage: 100 V",
+      "tolerance": "+/-0.1 % (fact-acasn1002u1002p1at-abs-tol); +/-0.05 % (fact-acasn1002u1002p1at-rel-tol)",
+      "evidence": [
+        "https://www.vishay.com/docs/28770/acasat.pdf",
+        "https://github.com/Takazudo/tzdm-ao/blob/cbb135ed30724d5efb6c7f69fd90828d214e0886/project/a2/LIMITS.md",
+        "https://jlcpcb.com/partdetail/C1731904"
+      ],
+      "datasheet": {
+        "url": "https://www.vishay.com/docs/28770/acasat.pdf",
+        "revision": "28770 Revision 15-Jun-2026",
+        "date": "2026-12-17",
+        "source_id": "src-acasn1002u1002p1at-ds"
+      }
+    },
+    "line-apg1005sec-e-t": {
+      "manufacturer": "Kingbright",
+      "mpn": "APG1005SEC/E-T",
+      "package": "0402 (1.0 x 0.5 mm) SMD LED",
+      "identity_state": "VERIFIED",
+      "function": "red indicator LED",
+      "symbol": "tzdm-ao:APG1005SEC-E-T",
+      "footprint": "tzdm-ao:LED0402-Kingbright-Red",
+      "record_id": "rec-apg1005sec-e-t",
+      "owner": "component-kingbright-apg1005sec-e-t",
+      "supplier": {
+        "supplier": "LCSC",
+        "orderCode": "C5360599",
+        "sourcingDate": "2026-12-17",
+        "status": "verified",
+        "basis": "src-apg1005sec-e-t-lcsc"
+      },
+      "aliases": [],
+      "ratings": "ABSOLUTE_MAXIMUM; fact-apg1005sec-e-t-absolute: IF_mA=25, VR_V=5, PD_mW=60, Tj_C=115, Top_C=-40..85 mA / V / mW / C",
+      "tolerance": "not stated in retained primary evidence (component-kingbright-apg1005sec-e-t)",
+      "evidence": [
+        "https://www.kingbrightusa.com/images/catalog/SPEC/APG1005SEC-E-T.pdf",
+        "https://github.com/Takazudo/tzdm-ao/blob/cbb135ed30724d5efb6c7f69fd90828d214e0886/hardware/shared/gen/spec.py",
+        "https://www.lcsc.com/product-detail/C5360599.html"
+      ],
+      "datasheet": {
+        "url": "https://www.kingbrightusa.com/images/catalog/SPEC/APG1005SEC-E-T.pdf",
+        "revision": "DSAM9600 / 1203013767 V.10A",
+        "date": "2026-12-17",
+        "source_id": "src-apg1005sec-e-t-ds"
+      }
+    },
+    "line-aphhs1005qwf-d": {
+      "manufacturer": "Kingbright",
+      "mpn": "APHHS1005QWF/D",
+      "package": "0402 (1.0 x 0.5 mm) SMD LED",
+      "identity_state": "VERIFIED",
+      "function": "white indicator LED",
+      "symbol": "tzdm-ao:APHHS1005QWF-D",
+      "footprint": "tzdm-ao:LED0402-Kingbright-White",
+      "record_id": "rec-aphhs1005qwf-d",
+      "owner": "component-kingbright-aphhs1005qwf-d",
+      "supplier": {
+        "supplier": "none recorded",
+        "orderCode": "unassigned",
+        "sourcingDate": "2026-12-18",
+        "status": "unverified",
+        "basis": "no supplier in inventory line line-aphhs1005qwf-d; date of 87fd1db"
+      },
+      "aliases": [],
+      "ratings": "ABSOLUTE_MAXIMUM; fact-aphhs1005qwf-d-absolute: IF_mA=30, VR_V=5, PD_mW=120, Tj_C=115, Top_C=-40..85 mA / V / mW / C",
+      "tolerance": "not stated in retained primary evidence (component-kingbright-aphhs1005qwf-d)",
+      "evidence": [
+        "https://www.kingbrightusa.com/images/catalog/SPEC/APHHS1005QWF-D.pdf",
+        "https://github.com/Takazudo/tzdm-ao/blob/cbb135ed30724d5efb6c7f69fd90828d214e0886/hardware/shared/gen/spec.py"
+      ],
+      "datasheet": {
+        "url": "https://www.kingbrightusa.com/images/catalog/SPEC/APHHS1005QWF-D.pdf",
+        "revision": "DSAK0125 / 1203009228 V.10B",
+        "date": "2026-12-17",
+        "source_id": "src-aphhs1005qwf-d-ds"
+      }
+    },
+    "line-b3b-ph-k-s": {
+      "manufacturer": "JST",
+      "mpn": "B3B-PH-K-S(LF)(SN)",
+      "package": "PH 3-circuit top-entry through-hole header",
+      "identity_state": "VERIFIED",
+      "function": "Eurorack power header",
+      "symbol": "tzdm-ao:Conn_01x03",
+      "footprint": "tzdm-ao:JST_PH_B3B-PH-K_1x03_P2.00mm_Vertical",
+      "record_id": "rec-b3b-ph-k-s",
+      "owner": "component-jst-ph",
+      "supplier": {
+        "supplier": "LCSC",
+        "orderCode": "C131339",
+        "sourcingDate": "2026-12-17",
+        "status": "verified",
+        "basis": "src-b3b-ph-k-s-lcsc"
+      },
+      "aliases": [],
+      "ratings": "RECOMMENDED_OPERATION; fact-b3b-ph-k-s-series-ratings: current_A=2, voltage_V=100, temp_C=-40..+105, wire_AWG=32..24, pcb_mm=0.8..1.6, contact_mohm_initial=10 A / V / C",
+      "tolerance": "not stated in retained primary evidence (component-jst-ph)",
+      "evidence": [
+        "https://www.jst-mfg.com/product/pdf/eng/ePH.pdf",
+        "https://github.com/Takazudo/tzdm-ao/blob/cbb135ed30724d5efb6c7f69fd90828d214e0886/hardware/shared/gen/spec.py",
+        "https://www.lcsc.com/product-detail/C131339.html"
+      ],
+      "datasheet": {
+        "url": "https://www.jst-mfg.com/product/pdf/eng/ePH.pdf",
+        "revision": "ePH catalog as served 2026-12-17 (Last-Modified 16 Mar 2026)",
+        "date": "2026-12-17",
+        "source_id": "src-b3b-ph-k-s-ds"
+      }
+    },
+    "line-bas16gw-qx": {
+      "manufacturer": "Nexperia",
+      "mpn": "BAS16GW-QX",
+      "package": "SOD123",
+      "identity_state": "VERIFIED",
+      "function": "light bridge switching diode",
+      "symbol": "tzdm-ao:BAS16GW-QX",
+      "footprint": "tzdm-ao:SOD-123",
+      "record_id": "rec-bas16gw-qx",
+      "owner": "component-nexperia-bas16gw-qx",
+      "supplier": {
+        "supplier": "none recorded",
+        "orderCode": "unassigned",
+        "sourcingDate": "2026-12-18",
+        "status": "unverified",
+        "basis": "no supplier in inventory line line-bas16gw-qx; date of 87fd1db"
+      },
+      "aliases": [],
+      "ratings": "ABSOLUTE_MAXIMUM; fact-bas16gw-qx-limits: VRRM_V=100, IF_mA=215, IFRM_mA=500, Ptot_mW=357, Tj_C=150 V / mA / mW / C",
+      "tolerance": "not stated in retained primary evidence (component-nexperia-bas16gw-qx)",
+      "evidence": [
+        "https://assets.nexperia.com/documents/data-sheet/BAS16GW-Q.pdf",
+        "https://www.nexperia.com/chemical-content/BAS16GW-Q.html?identifier=BAS16GW-Q",
+        "https://github.com/Takazudo/tzdm-ao/blob/cbb135ed30724d5efb6c7f69fd90828d214e0886/hardware/shared/gen/spec.py"
+      ],
+      "datasheet": {
+        "url": "https://assets.nexperia.com/documents/data-sheet/BAS16GW-Q.pdf",
+        "revision": "BAS16GW-Q v.1 1",
+        "date": "2026-12-17",
+        "source_id": "src-bas16gw-qx-ds"
+      }
+    },
+    "line-bav199-7-f": {
+      "manufacturer": "Diodes Incorporated",
+      "mpn": "BAV199-7-F",
+      "package": "SOT23",
+      "identity_state": "VERIFIED",
+      "function": "low-leakage series diode pair, IN and OFFSET CV rail clamps",
+      "symbol": "tzdm-ao:BAV199-7-F",
+      "footprint": "tzdm-ao:SOT-23",
+      "record_id": "rec-bav199-7-f",
+      "owner": "component-diodes-bav199-7-f",
+      "supplier": {
+        "supplier": "LCSC",
+        "orderCode": "C155248",
+        "sourcingDate": "2026-12-17",
+        "status": "verified",
+        "basis": "src-bav199-7-f-lcsc"
+      },
+      "aliases": [],
+      "ratings": "ABSOLUTE_MAXIMUM; fact-bav199-7-f-vr: 85 V; fact-bav199-7-f-limits: VR_RMS_V=60, IFM_single_mA=160, IFM_double_mA=140, IFRM_mA=500, IFSM_1us_A=4.0, IFSM_1ms_A=1.0, IFSM_1s_A=0.5, PD_mW=250, RthJA_C_per_W=500, TJ_C=-55 to +150 V / mA / A / mW / C/W / C",
+      "tolerance": "not stated in retained primary evidence (component-diodes-bav199-7-f)",
+      "evidence": [
+        "https://www.diodes.com/assets/Datasheets/BAV199.pdf",
+        "https://www.lcsc.com/product-detail/C155248.html",
+        "https://github.com/Takazudo/tzdm-ao/blob/973a0b8fabbdc6d5a6e6d29a91bba1ec5a74cfee/hardware/shared/gen/spec.py",
+        "https://github.com/Takazudo/tzdm-ao/blob/973a0b8fabbdc6d5a6e6d29a91bba1ec5a74cfee/hardware/shared/sim/README.md"
+      ],
+      "datasheet": {
+        "url": "https://www.diodes.com/assets/Datasheets/BAV199.pdf",
+        "revision": "DS30232 Rev. 12 - 2",
+        "date": "2026-12-17",
+        "source_id": "src-bav199-7-f-ds"
+      }
+    },
+    "line-c0603c102j5gactu": {
+      "manufacturer": "KEMET",
+      "mpn": "C0603C102J5GACTU",
+      "package": "C0603",
+      "identity_state": "VERIFIED",
+      "function": "1 nF C0G output loop compensation capacitor",
+      "symbol": "tzdm-ao:C",
+      "footprint": "tzdm-ao:C_0603_1608Metric",
+      "record_id": "rec-c0603c102j5gactu",
+      "owner": "component-kemet-c0603c102j5gactu",
+      "supplier": {
+        "supplier": "none recorded",
+        "orderCode": "unassigned",
+        "sourcingDate": "2026-12-18",
+        "status": "unverified",
+        "basis": "no supplier in inventory line line-c0603c102j5gactu; date of 87fd1db"
+      },
+      "aliases": [],
+      "ratings": "ABSOLUTE_MAXIMUM; fact-c0603c102j5gactu-voltage: 50 V",
+      "tolerance": "+/-5 % (fact-c0603c102j5gactu-tolerance)",
+      "evidence": [
+        "https://www.yageogroup.com/content/datasheet/asset/file/KEM_C1003_C0G_SMD"
+      ],
+      "datasheet": {
+        "url": "https://www.yageogroup.com/content/datasheet/asset/file/KEM_C1003_C0G_SMD",
+        "revision": "C1003_C0G C1003_C0G 2/20/2025",
+        "date": "2026-12-17",
+        "source_id": "src-c0603c102j5gactu-ds"
+      }
+    },
+    "line-cc0603jrnpo9bn100": {
+      "manufacturer": "YAGEO",
+      "mpn": "CC0603JRNPO9BN100",
+      "package": "C0603",
+      "identity_state": "VERIFIED",
+      "function": "10 pF 5% 50 V C0G feedback compensation capacitor",
+      "symbol": "tzdm-ao:C",
+      "footprint": "tzdm-ao:C_0603_1608Metric",
+      "record_id": "rec-cc0603jrnpo9bn100",
+      "owner": "component-yageo-cc0603-c0g",
+      "supplier": {
+        "supplier": "LCSC",
+        "orderCode": "C106245",
+        "sourcingDate": "2026-12-17",
+        "status": "verified",
+        "basis": "src-cc0603jrnpo9bn100-lcsc"
+      },
+      "aliases": [],
+      "ratings": "ABSOLUTE_MAXIMUM; fact-cc0603jrnpo9bn100-voltage: 50 V",
+      "tolerance": "+/-5 % (fact-cc0603jrnpo9bn100-tolerance)",
+      "evidence": [
+        "https://yageogroup.com/download/specsheet/CC0603JRNPO9BN100",
+        "https://www.lcsc.com/product-detail/C106245.html",
+        "https://github.com/Takazudo/tzdm-ao/blob/973a0b8fabbdc6d5a6e6d29a91bba1ec5a74cfee/hardware/shared/gen/spec.py"
+      ],
+      "datasheet": {
+        "url": "https://yageogroup.com/download/specsheet/CC0603JRNPO9BN100",
+        "revision": "CC0603JRNPO9BN100 generated 12/17/2026; no document revision stated",
+        "date": "2026-12-17",
+        "source_id": "src-cc0603jrnpo9bn100-ds"
+      }
+    },
+    "line-cc0603jrnpo9bn220": {
+      "manufacturer": "YAGEO",
+      "mpn": "CC0603JRNPO9BN220",
+      "package": "C0603",
+      "identity_state": "VERIFIED",
+      "function": "22 pF 5% 50 V C0G feedback compensation capacitor",
+      "symbol": "tzdm-ao:C",
+      "footprint": "tzdm-ao:C_0603_1608Metric",
+      "record_id": "rec-cc0603jrnpo9bn220",
+      "owner": "component-yageo-cc0603-c0g",
+      "supplier": {
+        "supplier": "LCSC",
+        "orderCode": "C105620",
+        "sourcingDate": "2026-12-17",
+        "status": "verified",
+        "basis": "src-cc0603jrnpo9bn220-lcsc"
+      },
+      "aliases": [],
+      "ratings": "ABSOLUTE_MAXIMUM; fact-cc0603jrnpo9bn220-voltage: 50 V",
+      "tolerance": "+/-5 % (fact-cc0603jrnpo9bn220-tolerance)",
+      "evidence": [
+        "https://yageogroup.com/download/specsheet/CC0603JRNPO9BN220",
+        "https://www.lcsc.com/product-detail/C105620.html",
+        "https://github.com/Takazudo/tzdm-ao/blob/973a0b8fabbdc6d5a6e6d29a91bba1ec5a74cfee/hardware/shared/gen/spec.py"
+      ],
+      "datasheet": {
+        "url": "https://yageogroup.com/download/specsheet/CC0603JRNPO9BN220",
+        "revision": "CC0603JRNPO9BN220 generated 12/17/2026; no document revision stated",
+        "date": "2026-12-17",
+        "source_id": "src-cc0603jrnpo9bn220-ds"
+      }
+    },
+    "line-cl10a105kb8nnnc": {
+      "manufacturer": "Samsung Electro-Mechanics",
+      "mpn": "CL10A105KB8NNNC",
+      "package": "C0603",
+      "identity_state": "VERIFIED",
+      "function": "1 uF local rail and reference noise-reduction capacitor",
+      "symbol": "tzdm-ao:C",
+      "footprint": "tzdm-ao:C_0603_1608Metric",
+      "record_id": "rec-cl10a105kb8nnnc",
+      "owner": "component-samsung-cl-mlcc",
+      "supplier": {
+        "supplier": "LCSC",
+        "orderCode": "C15849",
+        "sourcingDate": "2026-12-17",
+        "status": "verified",
+        "basis": "src-cl10a105kb8nnnc-jlcpcb"
+      },
+      "aliases": [],
+      "ratings": "ABSOLUTE_MAXIMUM; fact-cl10a105kb8nnnc-voltage: 50 V",
+      "tolerance": "+/-10 % (fact-cl10a105kb8nnnc-tolerance)",
+      "evidence": [
+        "https://product.samsungsem.com/part/download.do?masterKey=CL10A105KB8NNN&type=specsheet",
+        "https://product.samsungsem.com/mlcc/CL10A105KB8NNN.do",
+        "https://jlcpcb.com/partdetail/C15849"
+      ],
+      "datasheet": {
+        "url": "https://product.samsungsem.com/part/download.do?masterKey=CL10A105KB8NNN&type=specsheet",
+        "revision": "CL10A105KB8NNN Issued date DEC.04.2026",
+        "date": "2026-12-17",
+        "source_id": "src-cl10a105kb8nnnc-spec"
+      }
+    },
+    "line-cl31a106kbhnnne": {
+      "manufacturer": "Samsung Electro-Mechanics",
+      "mpn": "CL31A106KBHNNNE",
+      "package": "C1206",
+      "identity_state": "VERIFIED",
+      "function": "10 uF rail bulk and reference output capacitor",
+      "symbol": "tzdm-ao:C",
+      "footprint": "tzdm-ao:C_1206_3216Metric",
+      "record_id": "rec-cl31a106kbhnnne",
+      "owner": "component-samsung-cl-mlcc",
+      "supplier": {
+        "supplier": "LCSC",
+        "orderCode": "C13585",
+        "sourcingDate": "2026-12-17",
+        "status": "verified",
+        "basis": "src-cl31a106kbhnnne-jlcpcb"
+      },
+      "aliases": [],
+      "ratings": "ABSOLUTE_MAXIMUM; fact-cl31a106kbhnnne-voltage: 50 V",
+      "tolerance": "+/-10 % (fact-cl31a106kbhnnne-tolerance)",
+      "evidence": [
+        "https://product.samsungsem.com/part/download.do?masterKey=CL31A106KBHNNN&type=specsheet",
+        "https://product.samsungsem.com/mlcc/CL31A106KBHNNN.do",
+        "https://jlcpcb.com/partdetail/C13585"
+      ],
+      "datasheet": {
+        "url": "https://product.samsungsem.com/part/download.do?masterKey=CL31A106KBHNNN&type=specsheet",
+        "revision": "CL31A106KBHNNN Issued date DEC.03.2026",
+        "date": "2026-12-17",
+        "source_id": "src-cl31a106kbhnnne-spec"
+      }
+    },
+    "line-cl31b475kbhnnne": {
+      "manufacturer": "Samsung Electro-Mechanics",
+      "mpn": "CL31B475KBHNNNE",
+      "package": "C1206",
+      "identity_state": "VERIFIED",
+      "function": "4.7 uF reference input capacitor",
+      "symbol": "tzdm-ao:C",
+      "footprint": "tzdm-ao:C_1206_3216Metric",
+      "record_id": "rec-cl31b475kbhnnne",
+      "owner": "component-samsung-cl-mlcc",
+      "supplier": {
+        "supplier": "LCSC",
+        "orderCode": "C51205",
+        "sourcingDate": "2026-12-17",
+        "status": "verified",
+        "basis": "src-cl31b475kbhnnne-jlcpcb"
+      },
+      "aliases": [],
+      "ratings": "ABSOLUTE_MAXIMUM; fact-cl31b475kbhnnne-voltage: 50 V",
+      "tolerance": "+/-10 % (fact-cl31b475kbhnnne-tolerance)",
+      "evidence": [
+        "https://product.samsungsem.com/part/download.do?masterKey=CL31B475KBHNNN&type=specsheet",
+        "https://product.samsungsem.com/mlcc/CL31B475KBHNNN.do",
+        "https://jlcpcb.com/partdetail/C51205"
+      ],
+      "datasheet": {
+        "url": "https://product.samsungsem.com/part/download.do?masterKey=CL31B475KBHNNN&type=specsheet",
+        "revision": "CL31B475KBHNNN Issued date JUN.20.2025",
+        "date": "2026-12-17",
+        "source_id": "src-cl31b475kbhnnne-spec"
+      }
+    },
+    "line-frc32c2b2r2jtp": {
+      "manufacturer": "Kamaya Electric",
+      "mpn": "FRC32C2B2R2JTP",
+      "package": "R1206",
+      "identity_state": "VERIFIED",
+      "function": "2.2 Ohm fusible rail series element",
+      "symbol": "tzdm-ao:R",
+      "footprint": "tzdm-ao:R_1206_3216Metric",
+      "record_id": "rec-frc32c2b2r2jtp",
+      "owner": "component-kamaya-frc32c2b2r2jtp",
+      "supplier": {
+        "supplier": "none recorded",
+        "orderCode": "unassigned",
+        "sourcingDate": "2026-12-18",
+        "status": "unverified",
+        "basis": "no supplier in inventory line line-frc32c2b2r2jtp; date of 87fd1db"
+      },
+      "aliases": [],
+      "ratings": "ABSOLUTE_MAXIMUM; fact-frc32c2b2r2jtp-limiting-voltage: 3.53 V",
+      "tolerance": "+/-5 % (fact-frc32c2b2r2jtp-tolerance)",
+      "evidence": [
+        "https://www.kamaya.co.jp/wp-content/uploads/2025/07/frckhts0001_9_e_20230123.pdf",
+        "https://github.com/Takazudo/tzdm-ao/blob/cbb135ed30724d5efb6c7f69fd90828d214e0886/project/a2/LIMITS.md"
+      ],
+      "datasheet": {
+        "url": "https://www.kamaya.co.jp/wp-content/uploads/2025/07/frckhts0001_9_e_20230123.pdf",
+        "revision": "FRC-K-HTS-0001 /9 /9, last update 2023.1.23",
+        "date": "2026-12-17",
+        "source_id": "src-frc32c2b2r2jtp-ds"
+      }
+    },
+    "line-grm188r71h104ka93d": {
+      "manufacturer": "Murata",
+      "mpn": "GRM188R71H104KA93D",
+      "package": "C0603",
+      "identity_state": "UNRESOLVED",
+      "function": "100 nF X7R IC supply decoupling capacitor",
+      "symbol": "tzdm-ao:C",
+      "footprint": "tzdm-ao:C_0603_1608Metric",
+      "record_id": "rec-grm188r71h104ka93d",
+      "owner": "component-murata-grm188r71h104ka93d",
+      "supplier": {
+        "supplier": "LCSC",
+        "orderCode": "C77055",
+        "sourcingDate": "2026-12-17",
+        "status": "verified",
+        "basis": "src-grm188r71h104ka93d-jlcpcb"
+      },
+      "source": "https://search.murata.co.jp/Ceramy/image/img/A01X/G101/ENG/GRM188R71H104KA93-01.pdf",
+      "source_id": "src-grm188r71h104ka93d-spec",
+      "reason": "inventory identity_state UNRESOLVED (line-grm188r71h104ka93d, component-murata-grm188r71h104ka93d); OPEN electrical-limits: Murata part-specific specification unavailable (403/404) and the mirrored catalog does not list the exact code, so the manufacturer attribution, code decode, capacitance and rated voltage are UNSOURCED.; OPEN dc-bias: No retained DC-bias data for the 12 V rail decoupling use."
+    },
+    "line-lm393bipwr": {
+      "manufacturer": "Texas Instruments",
+      "mpn": "LM393BIPWR",
+      "package": "TSSOP-8 (PW)",
+      "identity_state": "VERIFIED",
+      "function": "CLIP window comparator",
+      "symbol": "tzdm-ao:LM393BIPWR",
+      "footprint": "tzdm-ao:TSSOP-8_4.4x3mm_P0.65mm",
+      "record_id": "rec-lm393bipwr",
+      "owner": "component-ti-lm393bipwr",
+      "supplier": {
+        "supplier": "LCSC",
+        "orderCode": "C2869777",
+        "sourcingDate": "2026-12-17",
+        "status": "verified",
+        "basis": "src-lm393bipwr-lcsc"
+      },
+      "aliases": [],
+      "ratings": "ABSOLUTE_MAXIMUM; fact-lm393bipwr-supply-absolute: 38 V",
+      "tolerance": "not stated in retained primary evidence (component-ti-lm393bipwr)",
+      "evidence": [
+        "https://www.ti.com/lit/ds/symlink/lm393b.pdf",
+        "https://github.com/Takazudo/tzdm-ao/blob/cbb135ed30724d5efb6c7f69fd90828d214e0886/hardware/shared/gen/spec.py",
+        "https://www.lcsc.com/product-detail/C2869777.html"
+      ],
+      "datasheet": {
+        "url": "https://www.ti.com/lit/ds/symlink/lm393b.pdf",
+        "revision": "SLCS005AH AH",
+        "date": "2026-12-17",
+        "source_id": "src-lm393bipwr-ds"
+      }
+    },
+    "line-opa4197ipwr": {
+      "manufacturer": "Texas Instruments",
+      "mpn": "OPA4197IPWR",
+      "package": "TSSOP-14 (PW)",
+      "identity_state": "VERIFIED",
+      "function": "precision quad op amp",
+      "symbol": "tzdm-ao:OPA4197IPWR",
+      "footprint": "tzdm-ao:TSSOP-14_4.4x5mm_P0.65mm",
+      "record_id": "rec-opa4197ipwr",
+      "owner": "component-ti-opa4197ipwr",
+      "supplier": {
+        "supplier": "LCSC",
+        "orderCode": "C2057327",
+        "sourcingDate": "2026-12-17",
+        "status": "verified",
+        "basis": "src-opa4197ipwr-lcsc"
+      },
+      "aliases": [],
+      "ratings": "ABSOLUTE_MAXIMUM; fact-opa4197ipwr-supply-absolute: dual_V=20, single_V=40 V; fact-opa4197ipwr-input-absolute: common_mode_min=(V-) - 0.5 V, common_mode_max=(V+) + 0.5 V, differential_max=(V+) - (V-) + 0.2 V, input_current_mA=10 V and mA",
+      "tolerance": "not stated in retained primary evidence (component-ti-opa4197ipwr)",
+      "evidence": [
+        "https://www.ti.com/lit/ds/symlink/opa4197.pdf",
+        "https://github.com/Takazudo/tzdm-ao/blob/cbb135ed30724d5efb6c7f69fd90828d214e0886/hardware/shared/gen/spec.py",
+        "https://www.lcsc.com/product-detail/C2057327.html"
+      ],
+      "datasheet": {
+        "url": "https://www.ti.com/lit/ds/symlink/opa4197.pdf",
+        "revision": "SBOS737C C",
+        "date": "2026-12-17",
+        "source_id": "src-opa4197ipwr-ds"
+      }
+    },
+    "line-ptv09a-4020f-b103": {
+      "manufacturer": "Bourns",
+      "mpn": "PTV09A-4020F-B103",
+      "package": "PTV09A-4 horizontal/rear mount, bushingless, 20 mm flat shaft",
+      "identity_state": "VERIFIED",
+      "function": "10k linear panel pot",
+      "symbol": "tzdm-ao:PTV09A-4020F-B103",
+      "footprint": "tzdm-ao:PTV09A-4020F",
+      "record_id": "rec-ptv09a-4020f-b103",
+      "owner": "component-bourns-ptv09a-4020f-b103",
+      "supplier": {
+        "supplier": "LCSC",
+        "orderCode": "C5848782",
+        "sourcingDate": "2026-12-17",
+        "status": "verified",
+        "basis": "src-ptv09a-4020f-b103-lcsc"
+      },
+      "aliases": [],
+      "ratings": "RECOMMENDED_OPERATION; fact-ptv09a-4020f-b103-ratings: power_W=0.05, max_V_DC=20, tolerance_pct=20, temp_C=-10..+50, residual_ohm=500 or 1 %, mech_angle_deg=280, life_cycles=10000, stop_kgcm=2 W / V / % / C",
+      "tolerance": "+/-20 % (fact-ptv09a-4020f-b103-ratings.tolerance_pct)",
+      "evidence": [
+        "https://www.bourns.com/docs/Product-Datasheets/ptv09.pdf",
+        "https://github.com/Takazudo/tzdm-ao/blob/cbb135ed30724d5efb6c7f69fd90828d214e0886/hardware/shared/gen/spec.py",
+        "https://github.com/Takazudo/tzdm-ao/blob/moya/a3-continuation/hardware/shared/lib/tzdm-ao.pretty/PTV09A-4020F.kicad_mod",
+        "https://www.lcsc.com/product-detail/C5848782.html"
+      ],
+      "datasheet": {
+        "url": "https://www.bourns.com/docs/Product-Datasheets/ptv09.pdf",
+        "revision": "PTV09 01/25",
+        "date": "2026-12-17",
+        "source_id": "src-ptv09a-4020f-b103-ds"
+      }
+    },
+    "line-rc0603fr-07100kl": {
+      "manufacturer": "YAGEO",
+      "mpn": "RC0603FR-07100KL",
+      "package": "R0603",
+      "identity_state": "VERIFIED",
+      "function": "100 kOhm 1% general resistor",
+      "symbol": "tzdm-ao:R",
+      "footprint": "tzdm-ao:R_0603_1608Metric",
+      "record_id": "rec-rc0603fr-07100kl",
+      "owner": "component-yageo-rc-l-resistors",
+      "supplier": {
+        "supplier": "LCSC",
+        "orderCode": "C14675",
+        "sourcingDate": "2026-12-17",
+        "status": "verified",
+        "basis": "src-rc0603fr-07100kl-jlcpcb"
+      },
+      "aliases": [],
+      "ratings": "ABSOLUTE_MAXIMUM; fact-rc0603fr-07100kl-working-voltage: 75 V",
+      "tolerance": "+/-1 % (fact-rc0603fr-07100kl-tolerance)",
+      "evidence": [
+        "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
+        "https://jlcpcb.com/partdetail/C14675"
+      ],
+      "datasheet": {
+        "url": "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
+        "revision": "PYu-RC_Group_51_RoHS_L Product specification V.14",
+        "date": "2026-12-17",
+        "source_id": "src-rc0603fr-07100kl-ds"
+      }
+    },
+    "line-rc0603fr-07100rl": {
+      "manufacturer": "YAGEO",
+      "mpn": "RC0603FR-07100RL",
+      "package": "R0603",
+      "identity_state": "VERIFIED",
+      "function": "100 Ohm 1% output Kelvin sense series",
+      "symbol": "tzdm-ao:R",
+      "footprint": "tzdm-ao:R_0603_1608Metric",
+      "record_id": "rec-rc0603fr-07100rl",
+      "owner": "component-yageo-rc-l-resistors",
+      "supplier": {
+        "supplier": "LCSC",
+        "orderCode": "C105588",
+        "sourcingDate": "2026-12-17",
+        "status": "verified",
+        "basis": "src-rc0603fr-07100rl-jlcpcb"
+      },
+      "aliases": [],
+      "ratings": "ABSOLUTE_MAXIMUM; fact-rc0603fr-07100rl-working-voltage: 75 V",
+      "tolerance": "+/-1 % (fact-rc0603fr-07100rl-tolerance)",
+      "evidence": [
+        "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
+        "https://jlcpcb.com/partdetail/C105588"
+      ],
+      "datasheet": {
+        "url": "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
+        "revision": "PYu-RC_Group_51_RoHS_L Product specification V.14",
+        "date": "2026-12-17",
+        "source_id": "src-rc0603fr-07100rl-ds"
+      }
+    },
+    "line-rc0603fr-0710kl": {
+      "manufacturer": "YAGEO",
+      "mpn": "RC0603FR-0710KL",
+      "package": "R0603",
+      "identity_state": "VERIFIED",
+      "function": "10 kOhm 1% general resistor",
+      "symbol": "tzdm-ao:R",
+      "footprint": "tzdm-ao:R_0603_1608Metric",
+      "record_id": "rec-rc0603fr-0710kl",
+      "owner": "component-yageo-rc-l-resistors",
+      "supplier": {
+        "supplier": "LCSC",
+        "orderCode": "C98220",
+        "sourcingDate": "2026-12-17",
+        "status": "verified",
+        "basis": "src-rc0603fr-0710kl-jlcpcb"
+      },
+      "aliases": [],
+      "ratings": "ABSOLUTE_MAXIMUM; fact-rc0603fr-0710kl-working-voltage: 75 V",
+      "tolerance": "+/-1 % (fact-rc0603fr-0710kl-tolerance)",
+      "evidence": [
+        "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
+        "https://jlcpcb.com/partdetail/C98220"
+      ],
+      "datasheet": {
+        "url": "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
+        "revision": "PYu-RC_Group_51_RoHS_L Product specification V.14",
+        "date": "2026-12-17",
+        "source_id": "src-rc0603fr-0710kl-ds"
+      }
+    },
+    "line-rc0603fr-0710ml": {
+      "manufacturer": "YAGEO",
+      "mpn": "RC0603FR-0710ML",
+      "package": "R0603",
+      "identity_state": "VERIFIED",
+      "function": "10 MOhm 1% wiper-loss bias resistor",
+      "symbol": "tzdm-ao:R",
+      "footprint": "tzdm-ao:R_0603_1608Metric",
+      "record_id": "rec-rc0603fr-0710ml",
+      "owner": "component-yageo-rc-l-resistors",
+      "supplier": {
+        "supplier": "LCSC",
+        "orderCode": "C114606",
+        "sourcingDate": "2026-12-17",
+        "status": "verified",
+        "basis": "src-rc0603fr-0710ml-jlcpcb"
+      },
+      "aliases": [],
+      "ratings": "ABSOLUTE_MAXIMUM; fact-rc0603fr-0710ml-working-voltage: 75 V",
+      "tolerance": "+/-1 % (fact-rc0603fr-0710ml-tolerance)",
+      "evidence": [
+        "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
+        "https://jlcpcb.com/partdetail/C114606"
+      ],
+      "datasheet": {
+        "url": "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
+        "revision": "PYu-RC_Group_51_RoHS_L Product specification V.14",
+        "date": "2026-12-17",
+        "source_id": "src-rc0603fr-0710ml-ds"
+      }
+    },
+    "line-rc0603fr-071kl": {
+      "manufacturer": "YAGEO",
+      "mpn": "RC0603FR-071KL",
+      "package": "R0603",
+      "identity_state": "VERIFIED",
+      "function": "1 kOhm 1% general resistor",
+      "symbol": "tzdm-ao:R",
+      "footprint": "tzdm-ao:R_0603_1608Metric",
+      "record_id": "rec-rc0603fr-071kl",
+      "owner": "component-yageo-rc-l-resistors",
+      "supplier": {
+        "supplier": "LCSC",
+        "orderCode": "C22548",
+        "sourcingDate": "2026-12-17",
+        "status": "verified",
+        "basis": "src-rc0603fr-071kl-jlcpcb"
+      },
+      "aliases": [],
+      "ratings": "ABSOLUTE_MAXIMUM; fact-rc0603fr-071kl-working-voltage: 75 V",
+      "tolerance": "+/-1 % (fact-rc0603fr-071kl-tolerance)",
+      "evidence": [
+        "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
+        "https://jlcpcb.com/partdetail/C22548"
+      ],
+      "datasheet": {
+        "url": "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
+        "revision": "PYu-RC_Group_51_RoHS_L Product specification V.14",
+        "date": "2026-12-17",
+        "source_id": "src-rc0603fr-071kl-ds"
+      }
+    },
+    "line-rc0603fr-071ml": {
+      "manufacturer": "YAGEO",
+      "mpn": "RC0603FR-071ML",
+      "package": "R0603",
+      "identity_state": "VERIFIED",
+      "function": "1 MOhm 1% local feedback on sense loss",
+      "symbol": "tzdm-ao:R",
+      "footprint": "tzdm-ao:R_0603_1608Metric",
+      "record_id": "rec-rc0603fr-071ml",
+      "owner": "component-yageo-rc-l-resistors",
+      "supplier": {
+        "supplier": "LCSC",
+        "orderCode": "C105578",
+        "sourcingDate": "2026-12-17",
+        "status": "verified",
+        "basis": "src-rc0603fr-071ml-jlcpcb"
+      },
+      "aliases": [],
+      "ratings": "ABSOLUTE_MAXIMUM; fact-rc0603fr-071ml-working-voltage: 75 V",
+      "tolerance": "+/-1 % (fact-rc0603fr-071ml-tolerance)",
+      "evidence": [
+        "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
+        "https://jlcpcb.com/partdetail/C105578"
+      ],
+      "datasheet": {
+        "url": "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
+        "revision": "PYu-RC_Group_51_RoHS_L Product specification V.14",
+        "date": "2026-12-17",
+        "source_id": "src-rc0603fr-071ml-ds"
+      }
+    },
+    "line-rc0603fr-071r2l": {
+      "manufacturer": "YAGEO",
+      "mpn": "RC0603FR-071R2L",
+      "package": "R0603",
+      "identity_state": "VERIFIED",
+      "function": "1.2 Ohm 1% reference output damping",
+      "symbol": "tzdm-ao:R",
+      "footprint": "tzdm-ao:R_0603_1608Metric",
+      "record_id": "rec-rc0603fr-071r2l",
+      "owner": "component-yageo-rc-l-resistors",
+      "supplier": {
+        "supplier": "none recorded",
+        "orderCode": "unassigned",
+        "sourcingDate": "2026-12-18",
+        "status": "unverified",
+        "basis": "no supplier in inventory line line-rc0603fr-071r2l; date of 87fd1db"
+      },
+      "aliases": [],
+      "ratings": "ABSOLUTE_MAXIMUM; fact-rc0603fr-071r2l-working-voltage: 75 V",
+      "tolerance": "+/-1 % (fact-rc0603fr-071r2l-tolerance)",
+      "evidence": [
+        "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l"
+      ],
+      "datasheet": {
+        "url": "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
+        "revision": "PYu-RC_Group_51_RoHS_L Product specification V.14",
+        "date": "2026-12-17",
+        "source_id": "src-rc0603fr-071r2l-ds"
+      }
+    },
+    "line-rc0603fr-0722k1l": {
+      "manufacturer": "YAGEO",
+      "mpn": "RC0603FR-0722K1L",
+      "package": "R0603",
+      "identity_state": "VERIFIED",
+      "function": "22.1 kOhm 1% CLIP light feed",
+      "symbol": "tzdm-ao:R",
+      "footprint": "tzdm-ao:R_0603_1608Metric",
+      "record_id": "rec-rc0603fr-0722k1l",
+      "owner": "component-yageo-rc-l-resistors",
+      "supplier": {
+        "supplier": "LCSC",
+        "orderCode": "C137768",
+        "sourcingDate": "2026-12-17",
+        "status": "verified",
+        "basis": "src-rc0603fr-0722k1l-jlcpcb"
+      },
+      "aliases": [],
+      "ratings": "ABSOLUTE_MAXIMUM; fact-rc0603fr-0722k1l-working-voltage: 75 V",
+      "tolerance": "+/-1 % (fact-rc0603fr-0722k1l-tolerance)",
+      "evidence": [
+        "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
+        "https://jlcpcb.com/partdetail/C137768"
+      ],
+      "datasheet": {
+        "url": "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
+        "revision": "PYu-RC_Group_51_RoHS_L Product specification V.14",
+        "date": "2026-12-17",
+        "source_id": "src-rc0603fr-0722k1l-ds"
+      }
+    },
+    "line-rc0603fr-074k7l": {
+      "manufacturer": "YAGEO",
+      "mpn": "RC0603FR-074K7L",
+      "package": "R0603",
+      "identity_state": "VERIFIED",
+      "function": "4.7 kOhm 1% light current sense",
+      "symbol": "tzdm-ao:R",
+      "footprint": "tzdm-ao:R_0603_1608Metric",
+      "record_id": "rec-rc0603fr-074k7l",
+      "owner": "component-yageo-rc-l-resistors",
+      "supplier": {
+        "supplier": "LCSC",
+        "orderCode": "C99782",
+        "sourcingDate": "2026-12-17",
+        "status": "verified",
+        "basis": "src-rc0603fr-074k7l-jlcpcb"
+      },
+      "aliases": [],
+      "ratings": "ABSOLUTE_MAXIMUM; fact-rc0603fr-074k7l-working-voltage: 75 V",
+      "tolerance": "+/-1 % (fact-rc0603fr-074k7l-tolerance)",
+      "evidence": [
+        "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
+        "https://jlcpcb.com/partdetail/C99782"
+      ],
+      "datasheet": {
+        "url": "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
+        "revision": "PYu-RC_Group_51_RoHS_L Product specification V.14",
+        "date": "2026-12-17",
+        "source_id": "src-rc0603fr-074k7l-ds"
+      }
+    },
+    "line-rc1210fr-07499rl": {
+      "manufacturer": "YAGEO",
+      "mpn": "RC1210FR-07499RL",
+      "package": "R1210",
+      "identity_state": "VERIFIED",
+      "function": "499 Ohm 1% 1210 output isolation",
+      "symbol": "tzdm-ao:R",
+      "footprint": "tzdm-ao:R_1210_3225Metric",
+      "record_id": "rec-rc1210fr-07499rl",
+      "owner": "component-yageo-rc-l-resistors",
+      "supplier": {
+        "supplier": "LCSC",
+        "orderCode": "C728384",
+        "sourcingDate": "2026-12-17",
+        "status": "verified",
+        "basis": "src-rc1210fr-07499rl-jlcpcb"
+      },
+      "aliases": [],
+      "ratings": "ABSOLUTE_MAXIMUM; fact-rc1210fr-07499rl-working-voltage: 200 V",
+      "tolerance": "+/-1 % (fact-rc1210fr-07499rl-tolerance)",
+      "evidence": [
+        "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
+        "https://jlcpcb.com/partdetail/C728384",
+        "https://github.com/Takazudo/tzdm-ao/blob/cbb135ed30724d5efb6c7f69fd90828d214e0886/project/a2/LIMITS.md"
+      ],
+      "datasheet": {
+        "url": "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
+        "revision": "PYu-RC_Group_51_RoHS_L Product specification V.14",
+        "date": "2026-12-17",
+        "source_id": "src-rc1210fr-07499rl-ds"
+      }
+    },
+    "line-ref5050aidgkr": {
+      "manufacturer": "Texas Instruments",
+      "mpn": "REF5050AIDGKR",
+      "package": "VSSOP-8 (DGK)",
+      "identity_state": "VERIFIED",
+      "function": "5 V precision reference",
+      "symbol": "tzdm-ao:REF5050AIDGKR",
+      "footprint": "tzdm-ao:MSOP-8_3x3mm_P0.65mm",
+      "record_id": "rec-ref5050aidgkr",
+      "owner": "component-ti-ref5050aidgkr",
+      "supplier": {
+        "supplier": "LCSC",
+        "orderCode": "C194571",
+        "sourcingDate": "2026-12-17",
+        "status": "verified",
+        "basis": "src-ref5050aidgkr-lcsc"
+      },
+      "aliases": [],
+      "ratings": "ABSOLUTE_MAXIMUM; fact-ref5050aidgkr-vin-absolute: 18 V",
+      "tolerance": "not stated in retained primary evidence (component-ti-ref5050aidgkr)",
+      "evidence": [
+        "https://www.ti.com/lit/ds/symlink/ref50.pdf",
+        "https://github.com/Takazudo/tzdm-ao/blob/cbb135ed30724d5efb6c7f69fd90828d214e0886/hardware/shared/gen/spec.py",
+        "https://www.lcsc.com/product-detail/C194571.html"
+      ],
+      "datasheet": {
+        "url": "https://www.ti.com/lit/ds/symlink/ref50.pdf",
+        "revision": "SBOS410O O",
+        "date": "2026-12-17",
+        "source_id": "src-ref5050aidgkr-ds"
+      }
+    },
+    "line-ss14-e3-61t": {
+      "manufacturer": "Vishay",
+      "mpn": "SS14-E3/61T",
+      "package": "SMA (DO-214AC)",
+      "identity_state": "VERIFIED",
+      "function": "rail reverse-polarity Schottky",
+      "symbol": "tzdm-ao:D_Schottky",
+      "footprint": "tzdm-ao:D_SMA",
+      "record_id": "rec-ss14-e3-61t",
+      "owner": "component-vishay-ss14-e3-61t",
+      "supplier": {
+        "supplier": "LCSC",
+        "orderCode": "C47460",
+        "sourcingDate": "2026-12-17",
+        "status": "verified",
+        "basis": "src-ss14-e3-61t-lcsc"
+      },
+      "aliases": [],
+      "ratings": "ABSOLUTE_MAXIMUM; fact-ss14-e3-61t-limits: VRRM_V=40, IFAV_A=1.0, IFSM_A=40, TJ_max_C=150 V / A / C",
+      "tolerance": "not stated in retained primary evidence (component-vishay-ss14-e3-61t)",
+      "evidence": [
+        "https://www.vishay.com/docs/88746/ss12.pdf",
+        "https://github.com/Takazudo/tzdm-ao/blob/cbb135ed30724d5efb6c7f69fd90828d214e0886/hardware/shared/gen/spec.py",
+        "https://www.lcsc.com/product-detail/C47460.html"
+      ],
+      "datasheet": {
+        "url": "https://www.vishay.com/docs/88746/ss12.pdf",
+        "revision": "88746 Revision 23-Apr-2020",
+        "date": "2026-12-17",
+        "source_id": "src-ss14-e3-61t-ds"
+      }
+    },
+    "line-tmux7412frrpr": {
+      "manufacturer": "Texas Instruments",
+      "mpn": "TMUX7412FRRPR",
+      "package": "WQFN-16 (RRP) with exposed pad",
+      "identity_state": "VERIFIED",
+      "function": "jack fault protection switch",
+      "symbol": "tzdm-ao:TMUX7412FRRPR",
+      "footprint": "tzdm-ao:TI_RRP0016A",
+      "record_id": "rec-tmux7412frrpr",
+      "owner": "component-ti-tmux7412frrpr",
+      "supplier": {
+        "supplier": "LCSC",
+        "orderCode": "C2982617",
+        "sourcingDate": "2026-12-17",
+        "status": "verified",
+        "basis": "src-tmux7412frrpr-lcsc"
+      },
+      "aliases": [],
+      "ratings": "ABSOLUTE_MAXIMUM; fact-tmux7412frrpr-supply-absolute: VDD_VSS_V=48, VS_GND_V=65, VFF_min=GND - 0.7 V, VFF_max_V=6, IFF_mA=10, VSEL_max_V=48, ISEL_mA=30 V and mA",
+      "tolerance": "not stated in retained primary evidence (component-ti-tmux7412frrpr)",
+      "evidence": [
+        "https://www.ti.com/lit/ds/symlink/tmux7412f.pdf",
+        "https://github.com/Takazudo/tzdm-ao/blob/cbb135ed30724d5efb6c7f69fd90828d214e0886/hardware/shared/gen/spec.py",
+        "https://www.lcsc.com/product-detail/C2982617.html"
+      ],
+      "datasheet": {
+        "url": "https://www.ti.com/lit/ds/symlink/tmux7412f.pdf",
+        "revision": "SCDS404B B",
+        "date": "2026-12-17",
+        "source_id": "src-tmux7412frrpr-ds"
+      }
+    },
+    "line-wqp518ma": {
+      "manufacturer": "Qingpu",
+      "mpn": "WQP518MA",
+      "package": "3.5 mm mono panel jack, threaded bushing, 3 PCB terminals (THT)",
+      "identity_state": "UNRESOLVED",
+      "function": "3.5 mm panel jack",
+      "symbol": "tzdm-ao:WQP518MA",
+      "footprint": "tzdm-ao:Jack_3.5mm_QingPu_WQP518MA",
+      "record_id": "rec-wqp518ma",
+      "owner": "component-qingpu-wqp518ma",
+      "supplier": {
+        "supplier": "none recorded",
+        "orderCode": "unassigned",
+        "sourcingDate": "2026-12-18",
+        "status": "unverified",
+        "basis": "no supplier in inventory line line-wqp518ma; date of 87fd1db"
+      },
+      "source": "https://datasheet.lcsc.com/datasheet/pdf/7a6a35ad61f85bdb7f245bd6401824f6.pdf?productCode=C53058333",
+      "source_id": "src-wqp518ma-drawing",
+      "reason": "inventory identity_state UNRESOLVED (line-wqp518ma, component-qingpu-wqp518ma); OPEN exact orderable identity: Mapping of the spec string to an orderable code is UNSOURCED at primary level; only a mirror drawing and listing exist.; OPEN pinout: Pin mapping rests on a lower-authority mirror drawing.; OPEN mechanical fit: Body and bushing dimensions come from the mirror drawing; panel hardware is unavailable; terminal-to-drill fit unproven.; OPEN electrical limits: Ratings from the mirror drawing only.; OPEN procurement: Stock 0 and no allocation (UNSOURCED)."
+    }
+  },
+  "sites": [
+    {
+      "refdes": "C1",
+      "line_id": "line-cl31a106kbhnnne",
+      "role": "VCC bulk",
+      "side": "bottom",
+      "dnp": false
+    },
+    {
+      "refdes": "C2",
+      "line_id": "line-cl31a106kbhnnne",
+      "role": "VEE bulk",
+      "side": "bottom",
+      "dnp": false
+    },
+    {
+      "refdes": "C3",
+      "line_id": "line-cl31b475kbhnnne",
+      "role": "reference input",
+      "side": "bottom",
+      "dnp": false
+    },
+    {
+      "refdes": "C4",
+      "line_id": "line-cl10a105kb8nnnc",
+      "role": "reference noise reduction",
+      "side": "bottom",
+      "dnp": false
+    },
+    {
+      "refdes": "C5",
+      "line_id": "line-cl31a106kbhnnne",
+      "role": "reference output",
+      "side": "bottom",
+      "dnp": false
+    },
+    {
+      "refdes": "C6",
+      "line_id": "line-c0603c102j5gactu",
+      "role": "output loop compensation",
+      "side": "bottom",
+      "dnp": false
+    },
+    {
+      "refdes": "C7",
+      "line_id": "line-grm188r71h104ka93d",
+      "role": "U1 VCC decoupling",
+      "side": "bottom",
+      "dnp": false
+    },
+    {
+      "refdes": "C8",
+      "line_id": "line-grm188r71h104ka93d",
+      "role": "U1 VEE decoupling",
+      "side": "top",
+      "dnp": false
+    },
+    {
+      "refdes": "C9",
+      "line_id": "line-cl10a105kb8nnnc",
+      "role": "U1 VCC local",
+      "side": "bottom",
+      "dnp": false
+    },
+    {
+      "refdes": "C10",
+      "line_id": "line-cl10a105kb8nnnc",
+      "role": "U1 VEE local",
+      "side": "top",
+      "dnp": false
+    },
+    {
+      "refdes": "C11",
+      "line_id": "line-grm188r71h104ka93d",
+      "role": "U2 VCC decoupling",
+      "side": "top",
+      "dnp": false
+    },
+    {
+      "refdes": "C12",
+      "line_id": "line-grm188r71h104ka93d",
+      "role": "U2 VEE decoupling",
+      "side": "top",
+      "dnp": false
+    },
+    {
+      "refdes": "C13",
+      "line_id": "line-cl10a105kb8nnnc",
+      "role": "U2 VCC local",
+      "side": "bottom",
+      "dnp": false
+    },
+    {
+      "refdes": "C14",
+      "line_id": "line-cl10a105kb8nnnc",
+      "role": "U2 VEE local",
+      "side": "bottom",
+      "dnp": false
+    },
+    {
+      "refdes": "C15",
+      "line_id": "line-grm188r71h104ka93d",
+      "role": "U3 VCC decoupling",
+      "side": "top",
+      "dnp": false
+    },
+    {
+      "refdes": "C16",
+      "line_id": "line-grm188r71h104ka93d",
+      "role": "U3 VEE decoupling",
+      "side": "top",
+      "dnp": false
+    },
+    {
+      "refdes": "C17",
+      "line_id": "line-cl10a105kb8nnnc",
+      "role": "U3 VCC local",
+      "side": "top",
+      "dnp": false
+    },
+    {
+      "refdes": "C18",
+      "line_id": "line-cl10a105kb8nnnc",
+      "role": "U3 VEE local",
+      "side": "top",
+      "dnp": false
+    },
+    {
+      "refdes": "C19",
+      "line_id": "line-grm188r71h104ka93d",
+      "role": "U4 VCC decoupling",
+      "side": "bottom",
+      "dnp": false
+    },
+    {
+      "refdes": "C20",
+      "line_id": "line-grm188r71h104ka93d",
+      "role": "U4 VEE decoupling",
+      "side": "bottom",
+      "dnp": false
+    },
+    {
+      "refdes": "C21",
+      "line_id": "line-grm188r71h104ka93d",
+      "role": "U5 VCC decoupling",
+      "side": "bottom",
+      "dnp": false
+    },
+    {
+      "refdes": "C22",
+      "line_id": "line-grm188r71h104ka93d",
+      "role": "U5 VEE decoupling",
+      "side": "top",
+      "dnp": false
+    },
+    {
+      "refdes": "C23",
+      "line_id": "line-cc0603jrnpo9bn100",
+      "role": "attenuverter feedback compensation",
+      "side": "bottom",
+      "dnp": false
+    },
+    {
+      "refdes": "C24",
+      "line_id": "line-cc0603jrnpo9bn100",
+      "role": "summer feedback compensation",
+      "side": "bottom",
+      "dnp": false
+    },
+    {
+      "refdes": "C25",
+      "line_id": "line-cc0603jrnpo9bn100",
+      "role": "sign restore feedback compensation",
+      "side": "bottom",
+      "dnp": false
+    },
+    {
+      "refdes": "C26",
+      "line_id": "line-cc0603jrnpo9bn220",
+      "role": "REFN5 inverter feedback compensation",
+      "side": "bottom",
+      "dnp": false
+    },
+    {
+      "refdes": "D1",
+      "line_id": "line-ss14-e3-61t",
+      "role": "positive rail polarity",
+      "side": "bottom",
+      "dnp": false
+    },
+    {
+      "refdes": "D2",
+      "line_id": "line-ss14-e3-61t",
+      "role": "negative rail polarity",
+      "side": "bottom",
+      "dnp": false
+    },
+    {
+      "refdes": "D3",
+      "line_id": "line-bav199-7-f",
+      "role": "IN rail clamp",
+      "side": "bottom",
+      "dnp": false
+    },
+    {
+      "refdes": "D4",
+      "line_id": "line-bav199-7-f",
+      "role": "OFFSET CV rail clamp",
+      "side": "bottom",
+      "dnp": false
+    },
+    {
+      "refdes": "D5",
+      "line_id": "line-bas16gw-qx",
+      "role": "IN light bridge",
+      "side": "top",
+      "dnp": false
+    },
+    {
+      "refdes": "D6",
+      "line_id": "line-bas16gw-qx",
+      "role": "IN light bridge",
+      "side": "top",
+      "dnp": false
+    },
+    {
+      "refdes": "D7",
+      "line_id": "line-bas16gw-qx",
+      "role": "IN light bridge",
+      "side": "top",
+      "dnp": false
+    },
+    {
+      "refdes": "D8",
+      "line_id": "line-bas16gw-qx",
+      "role": "IN light bridge",
+      "side": "top",
+      "dnp": false
+    },
+    {
+      "refdes": "D9",
+      "line_id": "line-aphhs1005qwf-d",
+      "role": "IN magnitude light",
+      "side": "top",
+      "dnp": false
+    },
+    {
+      "refdes": "D10",
+      "line_id": "line-bas16gw-qx",
+      "role": "OFFSET CV light bridge",
+      "side": "bottom",
+      "dnp": false
+    },
+    {
+      "refdes": "D11",
+      "line_id": "line-bas16gw-qx",
+      "role": "OFFSET CV light bridge",
+      "side": "bottom",
+      "dnp": false
+    },
+    {
+      "refdes": "D12",
+      "line_id": "line-bas16gw-qx",
+      "role": "OFFSET CV light bridge",
+      "side": "bottom",
+      "dnp": false
+    },
+    {
+      "refdes": "D13",
+      "line_id": "line-bas16gw-qx",
+      "role": "OFFSET CV light bridge",
+      "side": "bottom",
+      "dnp": false
+    },
+    {
+      "refdes": "D14",
+      "line_id": "line-aphhs1005qwf-d",
+      "role": "OFFSET CV magnitude light",
+      "side": "top",
+      "dnp": false
+    },
+    {
+      "refdes": "D15",
+      "line_id": "line-bas16gw-qx",
+      "role": "OUT light bridge",
+      "side": "bottom",
+      "dnp": false
+    },
+    {
+      "refdes": "D16",
+      "line_id": "line-bas16gw-qx",
+      "role": "OUT light bridge",
+      "side": "top",
+      "dnp": false
+    },
+    {
+      "refdes": "D17",
+      "line_id": "line-bas16gw-qx",
+      "role": "OUT light bridge",
+      "side": "top",
+      "dnp": false
+    },
+    {
+      "refdes": "D18",
+      "line_id": "line-bas16gw-qx",
+      "role": "OUT light bridge",
+      "side": "top",
+      "dnp": false
+    },
+    {
+      "refdes": "D19",
+      "line_id": "line-aphhs1005qwf-d",
+      "role": "OUT magnitude light",
+      "side": "top",
+      "dnp": false
+    },
+    {
+      "refdes": "D20",
+      "line_id": "line-apg1005sec-e-t",
+      "role": "CLIP light",
+      "side": "top",
+      "dnp": false
+    },
+    {
+      "refdes": "J1",
+      "line_id": "line-wqp518ma",
+      "role": "J1 IN",
+      "side": "top",
+      "dnp": false
+    },
+    {
+      "refdes": "J2",
+      "line_id": "line-wqp518ma",
+      "role": "J2 OFFSET CV",
+      "side": "top",
+      "dnp": false
+    },
+    {
+      "refdes": "J3",
+      "line_id": "line-wqp518ma",
+      "role": "J3 OUT",
+      "side": "top",
+      "dnp": false
+    },
+    {
+      "refdes": "J4",
+      "line_id": "line-b3b-ph-k-s",
+      "role": "J4 POWER, PH pin 1 NEG_RAW / 2 AGND / 3 POS_RAW",
+      "side": "bottom",
+      "dnp": false
+    },
+    {
+      "refdes": "R1",
+      "line_id": "line-frc32c2b2r2jtp",
+      "role": "positive rail fusible series",
+      "side": "bottom",
+      "dnp": false
+    },
+    {
+      "refdes": "R2",
+      "line_id": "line-frc32c2b2r2jtp",
+      "role": "negative rail fusible series",
+      "side": "bottom",
+      "dnp": false
+    },
+    {
+      "refdes": "R3",
+      "line_id": "line-rc0603fr-0710kl",
+      "role": "switch enable feed",
+      "side": "top",
+      "dnp": false
+    },
+    {
+      "refdes": "R4",
+      "line_id": "line-rc0603fr-07100kl",
+      "role": "switch enable pull-down",
+      "side": "top",
+      "dnp": false
+    },
+    {
+      "refdes": "R5",
+      "line_id": "line-rc0603fr-071kl",
+      "role": "fault flag pull-up to 5 V",
+      "side": "bottom",
+      "dnp": false
+    },
+    {
+      "refdes": "R6",
+      "line_id": "line-rc0603fr-071r2l",
+      "role": "reference output damping",
+      "side": "top",
+      "dnp": false
+    },
+    {
+      "refdes": "R7",
+      "line_id": "line-rc0603fr-07100kl",
+      "role": "IN input termination",
+      "side": "bottom",
+      "dnp": false
+    },
+    {
+      "refdes": "R8",
+      "line_id": "line-rc0603fr-071kl",
+      "role": "IN clamp series",
+      "side": "top",
+      "dnp": false
+    },
+    {
+      "refdes": "R9",
+      "line_id": "line-rc0603fr-07100kl",
+      "role": "OFFSET CV input termination",
+      "side": "bottom",
+      "dnp": false
+    },
+    {
+      "refdes": "R10",
+      "line_id": "line-rc0603fr-071kl",
+      "role": "OFFSET CV clamp series",
+      "side": "bottom",
+      "dnp": false
+    },
+    {
+      "refdes": "R11",
+      "line_id": "line-rc0603fr-071kl",
+      "role": "ATTEN wiper guard series",
+      "side": "bottom",
+      "dnp": false
+    },
+    {
+      "refdes": "R12",
+      "line_id": "line-rc0603fr-0710ml",
+      "role": "ATTEN wiper loss bias",
+      "side": "bottom",
+      "dnp": false
+    },
+    {
+      "refdes": "R13",
+      "line_id": "line-rc0603fr-071kl",
+      "role": "OFFSET wiper guard series",
+      "side": "top",
+      "dnp": false
+    },
+    {
+      "refdes": "R14",
+      "line_id": "line-rc0603fr-0710ml",
+      "role": "OFFSET wiper loss bias",
+      "side": "top",
+      "dnp": false
+    },
+    {
+      "refdes": "R15",
+      "line_id": "line-rc1210fr-07499rl",
+      "role": "output isolation 1",
+      "side": "bottom",
+      "dnp": false
+    },
+    {
+      "refdes": "R16",
+      "line_id": "line-rc1210fr-07499rl",
+      "role": "output isolation 2",
+      "side": "bottom",
+      "dnp": false
+    },
+    {
+      "refdes": "R17",
+      "line_id": "line-rc0603fr-07100rl",
+      "role": "output Kelvin sense series",
+      "side": "bottom",
+      "dnp": false
+    },
+    {
+      "refdes": "R18",
+      "line_id": "line-rc0603fr-071ml",
+      "role": "local feedback on sense loss",
+      "side": "bottom",
+      "dnp": false
+    },
+    {
+      "refdes": "R19",
+      "line_id": "line-rc0603fr-07100kl",
+      "role": "IN light divider top",
+      "side": "bottom",
+      "dnp": false
+    },
+    {
+      "refdes": "R20",
+      "line_id": "line-rc0603fr-07100kl",
+      "role": "IN light divider bottom",
+      "side": "bottom",
+      "dnp": false
+    },
+    {
+      "refdes": "R21",
+      "line_id": "line-rc0603fr-074k7l",
+      "role": "IN light current sense",
+      "side": "bottom",
+      "dnp": false
+    },
+    {
+      "refdes": "R22",
+      "line_id": "line-rc0603fr-07100kl",
+      "role": "OFFSET CV light divider top",
+      "side": "top",
+      "dnp": false
+    },
+    {
+      "refdes": "R23",
+      "line_id": "line-rc0603fr-07100kl",
+      "role": "OFFSET CV light divider bottom",
+      "side": "top",
+      "dnp": false
+    },
+    {
+      "refdes": "R24",
+      "line_id": "line-rc0603fr-074k7l",
+      "role": "OFFSET CV light current sense",
+      "side": "bottom",
+      "dnp": false
+    },
+    {
+      "refdes": "R25",
+      "line_id": "line-rc0603fr-07100kl",
+      "role": "OUT light divider top",
+      "side": "bottom",
+      "dnp": false
+    },
+    {
+      "refdes": "R26",
+      "line_id": "line-rc0603fr-07100kl",
+      "role": "OUT light divider bottom",
+      "side": "top",
+      "dnp": false
+    },
+    {
+      "refdes": "R27",
+      "line_id": "line-rc0603fr-074k7l",
+      "role": "OUT light current sense",
+      "side": "bottom",
+      "dnp": false
+    },
+    {
+      "refdes": "R28",
+      "line_id": "line-rc0603fr-07100kl",
+      "role": "clip divider top",
+      "side": "bottom",
+      "dnp": false
+    },
+    {
+      "refdes": "R29",
+      "line_id": "line-rc0603fr-07100kl",
+      "role": "clip divider bottom",
+      "side": "bottom",
+      "dnp": false
+    },
+    {
+      "refdes": "R30",
+      "line_id": "line-rc0603fr-0722k1l",
+      "role": "CLIP light feed",
+      "side": "bottom",
+      "dnp": false
+    },
+    {
+      "refdes": "RN1",
+      "line_id": "line-acasn1002u1002p1at",
+      "role": "REFN5 inverter input and feedback",
+      "side": "bottom",
+      "dnp": false
+    },
+    {
+      "refdes": "RN2",
+      "line_id": "line-acasa1003u1003p1at",
+      "role": "attenuverter input/feedback and sign restore input/feedback",
+      "side": "bottom",
+      "dnp": false
+    },
+    {
+      "refdes": "RN3",
+      "line_id": "line-acasa1003u1003p1at",
+      "role": "summer ATTEN, manual and CV inputs and feedback",
+      "side": "bottom",
+      "dnp": false
+    },
+    {
+      "refdes": "RV1",
+      "line_id": "line-ptv09a-4020f-b103",
+      "role": "RV1 ATTEN +/-",
+      "side": "top",
+      "dnp": false
+    },
+    {
+      "refdes": "RV2",
+      "line_id": "line-ptv09a-4020f-b103",
+      "role": "RV2 OFFSET",
+      "side": "top",
+      "dnp": false
+    },
+    {
+      "refdes": "U1",
+      "line_id": "line-opa4197ipwr",
+      "role": "input buffers and +/-5 V references",
+      "side": "bottom",
+      "dnp": false
+    },
+    {
+      "refdes": "U2",
+      "line_id": "line-opa4197ipwr",
+      "role": "attenuverter, manual buffer, summer, sign restore",
+      "side": "bottom",
+      "dnp": false
+    },
+    {
+      "refdes": "U3",
+      "line_id": "line-opa4197ipwr",
+      "role": "output driver and magnitude lights",
+      "side": "bottom",
+      "dnp": false
+    },
+    {
+      "refdes": "U4",
+      "line_id": "line-lm393bipwr",
+      "role": "CLIP window comparator",
+      "side": "bottom",
+      "dnp": false
+    },
+    {
+      "refdes": "U5",
+      "line_id": "line-tmux7412frrpr",
+      "role": "jack fault protection",
+      "side": "bottom",
+      "dnp": false
+    },
+    {
+      "refdes": "U6",
+      "line_id": "line-ref5050aidgkr",
+      "role": "REF5 source",
+      "side": "bottom",
+      "dnp": false
+    }
+  ]
+}
