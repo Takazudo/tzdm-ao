@@ -98,6 +98,25 @@
       "verdict": "PASS - primary-source confirmed",
       "depends_on": [],
       "expression": ""
+    },
+    {
+      "fact_id": "fact-c0603c102j5gactu-lcsc-identity",
+      "record_id": "rec-c0603c102j5gactu",
+      "source_id": "src-c0603c102j5gactu-jlcpcb",
+      "class": "PROJECT_STATE",
+      "value": {
+        "lcsc": "C2181873",
+        "manufacturer": "KEMET",
+        "mpn": "C0603C102J5GACTU",
+        "variant": "listed brand KEMET (LCSC brand KEMET), package 0603, JLCPCB library Extended, assembly mode smtWeld; stock observed 2026-12-18: JLCPCB overseasStockCount 682, LCSC stockNumber 0 (pre-order false)"
+      },
+      "unit": "NONE",
+      "conditions": "distributor order identity for the exact orderable; no electrical or thermal claim",
+      "locator": "JLCPCB part detail page, embedded componentInfo record row for C2181873",
+      "provenance": "DISTRIBUTOR-IDENTITY",
+      "verdict": "CONFIRMED - distributor identity only",
+      "depends_on": [],
+      "expression": ""
     }
   ]
 }

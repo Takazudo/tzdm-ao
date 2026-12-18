@@ -6,11 +6,12 @@
       "record_id": "rec-frc32c2b2r2jtp",
       "domain": "identity",
       "status": "OPEN",
-      "reason": "Manufacturer and code fields decode from the Kamaya data sheet, but the 2R2 value notation is not spelled out in any retained source and no LCSC/JLCPCB listing exists (DigiKey page was 403 to retrieval), so identity stays UNRESOLVED and lcsc is empty.",
+      "reason": "Manufacturer and code fields decode from the Kamaya data sheet and LCSC/JLCPCB list the exact code as C4148360 (distributor identity only, 2026-12-18); the 2R2 value notation is still not spelled out in any manufacturer source, so the resistance decode stays UNSOURCED and the domain stays open.",
       "fact_ids": [
         "fact-frc32c2b2r2jtp-manufacturer",
         "fact-frc32c2b2r2jtp-code",
-        "fact-frc32c2b2r2jtp-resistance"
+        "fact-frc32c2b2r2jtp-resistance",
+        "fact-frc32c2b2r2jtp-lcsc-identity"
       ],
       "blocking_fact_ids": [
         "fact-frc32c2b2r2jtp-resistance"
@@ -56,7 +57,7 @@
       "record_id": "rec-frc32c2b2r2jtp",
       "domain": "rail-budget",
       "status": "OPEN",
-      "reason": "Steady and inrush dissipation are a few percent of the rating; worst series drop including tolerance and TCR exceeds the nominal A2 0.088 V figure and must be carried into the A2 low-rail arithmetic.",
+      "reason": "Steady and inrush dissipation are a few percent of the rating; worst series drop including tolerance and TCR exceeds the nominal A2 0.088 V figure and must be carried into the A2 low-rail arithmetic. The recorded simulation (hardware/shared/sim, run of 88af369 on 973a0b8) fails the A2 150 mA inrush gate for a 1 us J4 edge: about 5.3 A peak per rail, set by the SS14 and this 2.2 Ohm element alone, passing only for J4 rise times of at least 1.52-1.96 ms; no pulse or surge rating for FRC32 is retained, so the element's survival of a hot-plug edge is unsupported and the rise-time assumption is an open author decision.",
       "fact_ids": [
         "fact-frc32c2b2r2jtp-steady-current",
         "fact-frc32c2b2r2jtp-inrush-current",

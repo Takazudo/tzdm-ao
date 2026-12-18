@@ -35,7 +35,9 @@
         "mpn": [
           "ACASA1003U1003P1AT"
         ],
-        "lcsc": [],
+        "lcsc": [
+          "C1731054"
+        ],
         "manufacturer": [
           "Vishay Beyschlag"
         ],
@@ -46,7 +48,8 @@
       "positive": [
         "ACASA1003U1003P1AT",
         "Vishay Beyschlag ACASA1003U1003P1AT",
-        "matched 100 kOhm quad for attenuverter, summer and sign restore ACASA1003U1003P1AT"
+        "matched 100 kOhm quad for attenuverter, summer and sign restore ACASA1003U1003P1AT",
+        "C1731054"
       ],
       "negative": [
         "unrelated part ZZ-599830 outside this project"

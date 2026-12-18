@@ -326,10 +326,11 @@
       "record_id": "rec-rc0603fr-071r2l",
       "domain": "identity",
       "status": "COVERED",
-      "reason": "Manufacturer and the complete ordering code are decoded from the manufacturer data sheet; no LCSC listing for this exact code was found on 2026-12-17, so lcsc is empty.",
+      "reason": "Manufacturer and the complete ordering code are decoded from the manufacturer data sheet; LCSC/JLCPCB order identity C137771 confirmed on the distributor listing on 2026-12-18 (distributor identity only).",
       "fact_ids": [
         "fact-rc0603fr-071r2l-manufacturer",
-        "fact-rc0603fr-071r2l-code"
+        "fact-rc0603fr-071r2l-code",
+        "fact-rc0603fr-071r2l-lcsc-identity"
       ],
       "blocking_fact_ids": []
     },

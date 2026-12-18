@@ -20,6 +20,25 @@
       "evidence_extract": "Murata C02E catalog (bytes from the distributor-hosted mirror attached to the LCSC listing). Part numbering: 18 = 1.6x0.8 mm (EIA 0603), 8 = 0.8 mm height, R7 = X7R, 1H = DC50V, K = +/-10%, D = paper taping 180 mm reel. The exact code GRM188R71H104KA93D is not printed in this catalog capacitance table; the part-specific Murata specification was not retrievable on 2026-12-17."
     },
     {
+      "source_id": "src-grm188r71h104ka93d-numbering",
+      "record_id": "rec-grm188r71h104ka93d",
+      "document_title": "Murata Manufacturing: Part Numbering, chip multilayer ceramic capacitors (SMD)",
+      "document_number": "SMD-EN_PDF_CERAMICCAPACITORSMD",
+      "revision": "no printed revision; PDF metadata CreationDate 2026-09-24",
+      "document_date": "2026-09-24",
+      "authoritative_url": "https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/SMD-EN_PDF_CERAMICCAPACITORSMD",
+      "alternate_authoritative_url": "",
+      "retrieval_date": "2026-12-18",
+      "authority_class": "MANUFACTURER_PRIMARY",
+      "sha256": "7bb33e2cb3583c4ea74aa00be2ce0caa0003b0b8e4289be14f4f3f8690c74c22",
+      "availability": "AVAILABLE",
+      "physical_pdf_page_index": 3,
+      "printed_page_label": "4",
+      "locator": "Part Numbering tables: page 1 (index 0) table 1 Series row GRM; page 2 (index 1) table 2 Chip Dimensions row 18 and table 3 Dimension (T) row 8; page 3 (index 2) table 4 Temperature Characteristics row R7; page 4 (index 3) table 5 Rated Voltage row 1H, table 6 Capacitance code rule, table 7 Capacitance Tolerance row K, table 8 Individual Specification Code, table 9 Packaging row D/E/W",
+      "evidence_extract": "Direct download 2026-12-18 from pim.murata.com, HTTP 200 application/pdf, 4 pages, each headed \"Part Numbering\" with the example GRM188B11H102KA01D. GRM = Chip Multilayer Ceramic Capacitors for Consumer Electronics & Industrial Equipment; 18 = 1.6x0.8 mm (EIA 0603); T code 8 = 0.8 mm; R7 = X7R (EIA), -55 to 125 C, +/-15%; 1H = 50 Vdc (standard product, not the voltage-derated column); capacitance is three-digit pF code (103 = 10000 pF, so 104 = 100000 pF = 100 nF); K = +/-10%; individual specification code expressed by three figures (A93 not decoded); packaging D/E/W = 180 mm paper taping. Every page ends \"Please contact us if you find any part number not provided in this table\": the guide decodes the code but does not list GRM188R71H104KA93D as an existing product.",
+      "retained_path": ".circuit-cache/sources/src-grm188r71h104ka93d-numbering/document.pdf"
+    },
+    {
       "source_id": "src-grm188r71h104ka93d-spec",
       "record_id": "rec-grm188r71h104ka93d",
       "document_title": "Murata specification GRM188R71H104KA93-01 (part-specific)",
@@ -35,7 +54,7 @@
       "physical_pdf_page_index": 0,
       "printed_page_label": "none",
       "locator": "Murata part-specific specification sheet GRM188R71H104KA93-01, chip dimension and specification tables",
-      "evidence_extract": "Attempted 2026-12-17: search.murata.co.jp/Ceramy/image/img/A01X/G101/ENG/GRM188R71H104KA93-01.pdf returned 404; pim.murata.com GRM188R71H104KA93-0xx assets returned 403; murata.com pdfdownloadapi returned an HTML page. No bytes retained."
+      "evidence_extract": "Attempted 2026-12-17: search.murata.co.jp/Ceramy/image/img/A01X/G101/ENG/GRM188R71H104KA93-01.pdf returned 404; pim.murata.com GRM188R71H104KA93-0xx assets returned 403; murata.com pdfdownloadapi returned an HTML page. No bytes retained. Re-attempted 2026-12-18: the same search.murata.co.jp URL and the -01A revision returned 404; pim.murata.com GRM188R71H104KA93-01A/-01B/-01C/-02A/-02B/-03A assets returned an HTTP 403 \"page could not be found\" HTML page; psearch.en.murata.com and murata.com productdetail pages are JavaScript applications with no specification bytes in the response. No bytes retained."
     },
     {
       "source_id": "src-grm188r71h104ka93d-jlcpcb",

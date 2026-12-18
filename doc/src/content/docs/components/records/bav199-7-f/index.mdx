@@ -87,7 +87,7 @@ Coverage is stated one domain at a time and is never rolled up. A domain marked 
 
 **Coverage ID:** `cov-bav199-7-f-pinout` · **Status:** OPEN
 
-**Reason:** The internal schematic gives the series topology by lead position only; numeric pin 1/2/3 assignment is UNSOURCED in DS30232.
+**Reason:** The internal schematic gives the series topology by lead position only; numeric pin 1/2/3 assignment is UNSOURCED in DS30232 and in the Diodes SOT23 Package Information (rechecked 2026-12-18).
 
 **Facts in this domain:**
 
@@ -166,7 +166,7 @@ Coverage is stated one domain at a time and is never rolled up. A domain marked 
 
 **Coverage ID:** `cov-bav199-7-f-project-operating-point` · **Status:** OPEN
 
-**Reason:** Reverse margin, leakage screening against the impedance requirement and forward clamp behaviour are calculations or judgements that need simulation with this part and bench.
+**Reason:** The recorded schematic-derived simulation with a datasheet-fitted maximum-leakage BAV199 model passes the input impedance gate (99.775 kOhm vs 98-102 kOhm), a model result that NEEDS BENCH; reverse margin and the leakage screen are calculations, and forward clamp behaviour in fault and unpowered cases was not simulated (NOT RUN) and needs bench.
 
 **Facts in this domain:**
 
@@ -176,12 +176,14 @@ Coverage is stated one domain at a time and is never rolled up. A domain marked 
 - [`fact-bav199-7-f-rail-half`](#fact-bav199-7-f-rail-half)
 - [`fact-bav199-7-f-leakage-bound`](#fact-bav199-7-f-leakage-bound)
 - [`fact-bav199-7-f-clamp-forward`](#fact-bav199-7-f-clamp-forward)
+- [`fact-bav199-7-f-sim-zin`](#fact-bav199-7-f-sim-zin)
 
 **Blocked by:** these facts must be resolved before the domain can close. Each is listed in full under Facts.
 
 - [`fact-bav199-7-f-vr-margin`](#fact-bav199-7-f-vr-margin)
 - [`fact-bav199-7-f-leakage-bound`](#fact-bav199-7-f-leakage-bound)
 - [`fact-bav199-7-f-clamp-forward`](#fact-bav199-7-f-clamp-forward)
+- [`fact-bav199-7-f-sim-zin`](#fact-bav199-7-f-sim-zin)
 
 ## Facts
 
@@ -362,13 +364,13 @@ A value this project recorded about how the part is used here — a chosen opera
 
   **Fact:** `fact-bav199-7-f-pin-numbers`
 
-  **Value:** Numeric mapping pin 1 = A1, pin 2 = K2, pin 3 = K1/A2 is not printed anywhere in DS30232 Rev. 12-2; it follows only from the generic SOT23 lead numbering, which this document does not state. · **Unit:** `NONE`
+  **Value:** Numeric mapping pin 1 = A1, pin 2 = K2, pin 3 = K1/A2 is not printed in DS30232 Rev. 12-2 nor in the Diodes SOT23 Package Information Rev. 2017-01-30; it follows only from the generic SOT23 lead numbering, which neither Diodes document states. · **Unit:** `NONE`
 
   **Conditions:** Project symbol/footprint use pin 1 VEE, 2 VCC, 3 clamp node; correct only if the generic SOT23 numbering applies.
 
   **Verdict:** UNSOURCED · **Provenance:** UNVERIFIED
 
-  **Evidence:** [`src-bav199-7-f-ds`](#src-bav199-7-f-ds) — Internal Schematic figure and Package Outline Dimensions, physical PDF index 0 and 3: no pin numbers
+  **Evidence:** [`src-bav199-7-f-sot23-package`](#src-bav199-7-f-sot23-package) — SOT23 Package Information pages 1-2 (indices 0-1): Package View, Package Outline Dimensions, Suggested Pad Layout and Device Tape Orientation figures, no pin numbers; DS30232 page 1 Internal Schematic, no pin numbers
 </EvidenceFact>
 
 <EvidenceFact>
@@ -420,7 +422,7 @@ A value this project recorded about how the part is used here — a chosen opera
 
   **Value:** 0.23 · **Unit:** `uS`
 
-  **Conditions:** Maximum clamp leakage conductance on each input node at 50 C that the simulation suite found compatible with the 98-102 kOhm input impedance gate (stated as about 0.36x the BAT54 maximum curve).
+  **Conditions:** Historical requirement from the cbb135e BAT54S run (src-bav199-7-f-sim): maximum clamp leakage conductance on each input node at 50 C compatible with the 98-102 kOhm input impedance gate (stated as about 0.36x the BAT54 maximum curve). Superseded as a screen by fact-bav199-7-f-sim-zin.
 
   **Verdict:** NOT APPLICABLE · **Provenance:** PROJECT-CHOICE
 
@@ -434,7 +436,7 @@ A value this project recorded about how the part is used here — a chosen opera
 
   **Value:** 0.00634920634920635 · **Unit:** `uS`
 
-  **Conditions:** Screening bound: the 150 C, 75 V guaranteed IR maximum spread over the 12.6 V rail as an equivalent conductance. Assumes IR is monotonic in temperature and voltage (supported only by typical Fig. 3); not re-simulated with a BAV199 model.
+  **Conditions:** Screening bound: the 150 C, 75 V guaranteed IR maximum spread over the 12.6 V rail as an equivalent conductance. Assumes IR is monotonic in temperature and voltage (supported only by typical Fig. 3). The recorded simulation (src-bav199-7-f-sim-rev) uses a fitted model scaled to the same maxima, so it inherits this assumption.
 
   **Verdict:** NEEDS BENCH · **Provenance:** CALCULATED
 
@@ -462,7 +464,7 @@ A value this project recorded about how the part is used here — a chosen opera
 
   **Value:** With the 0.90 V (1 mA) maximum VF the clamp node can sit up to about 0.9 V outside a rail before this pair conducts 1 mA, versus 0.32 V for the rejected BAT54S; the OPA4197 input absolute maximum is (V-) - 0.5 V to (V+) + 0.5 V or 10 mA, so the op amp input protection may share fault current. · **Unit:** `NONE`
 
-  **Conditions:** Fault and overload cases only; current is limited by the 1 kOhm series plus the source path. Needs fault simulation or bench with this part.
+  **Conditions:** Fault and overload cases only; current is limited by the 1 kOhm series plus the source path. The recorded simulation did not run the fault, rail-loss or unpowered rows (NOT RUN); needs fault simulation or bench with this part.
 
   **Verdict:** NEEDS BENCH · **Provenance:** PROJECT-CHOICE
 
@@ -495,6 +497,20 @@ A value this project recorded about how the part is used here — a chosen opera
   **Verdict:** NEEDS BENCH · **Provenance:** PROJECT-CHOICE
 
   **Evidence:** [`src-bav199-7-f-project`](#src-bav199-7-f-project) — Section/table audit: no layout or assembled board exists
+</EvidenceFact>
+
+<EvidenceFact>
+  <EvidenceAnchor id="fact-bav199-7-f-sim-zin" />
+
+  **Fact:** `fact-bav199-7-f-sim-zin`
+
+  **Value:** 99.775 · **Unit:** `kOhm`
+
+  **Conditions:** Simulated minimum incremental DC input impedance (J1/J2, +/-1 and +/-5 V, 0-50 C) with the datasheet-fitted BAV199\_LEAK model at its fitted maximum leakage (lks 1), against the 98-102 kOhm gate; result of a substitute model scaled to the DS30232 IR maxima, not a measurement and not a vendor model.
+
+  **Verdict:** NEEDS BENCH · **Provenance:** PROJECT-CHOICE
+
+  **Evidence:** [`src-bav199-7-f-sim-rev`](#src-bav199-7-f-sim-rev) — Section Recorded results, gate table row Input impedance DC / 1 kHz; results/gates.csv row 20 (zin J1 T0 lks1.0)
 </EvidenceFact>
 
 ## Calculation dependencies
@@ -550,7 +566,7 @@ Behaviour that is not a property of this part alone. Each interaction names the 
 <EvidenceAnchor id="int-bav199-7-f-clamp-leakage" />
 
 - **Records involved:** `rec-bav199-7-f` (this record)
-- **Conditions:** Pin 3 on IN\_CLAMP / CV\_CLAMP behind R8/R10 (1 kOhm) loads the 100 kOhm input termination; the guaranteed-maximum screening bound (about 0.006 uS) is far below the about 0.23 uS the simulation allows at 50 C, but the suite has not been re-run with a BAV199 model and no 50 C maximum is published.
+- **Conditions:** Pin 3 on IN\_CLAMP / CV\_CLAMP behind R8/R10 (1 kOhm) loads the 100 kOhm input termination; the guaranteed-maximum screening bound (about 0.006 uS) is far below the about 0.23 uS the earlier BAT54S run allowed at 50 C, and the recorded run with the fitted BAV199 maximum-leakage model gives 99.775 kOhm minimum DC input impedance (gate 98-102 kOhm). No 50 C maximum is published and the model is a substitute.
 - **Verdict:** NEEDS BENCH
 
 **Facts this rests on:**
@@ -558,6 +574,7 @@ Behaviour that is not a property of this part alone. Each interaction names the 
 - [`fact-bav199-7-f-ir-max-150c`](#fact-bav199-7-f-ir-max-150c)
 - [`fact-bav199-7-f-zin-requirement`](#fact-bav199-7-f-zin-requirement)
 - [`fact-bav199-7-f-leakage-bound`](#fact-bav199-7-f-leakage-bound)
+- [`fact-bav199-7-f-sim-zin`](#fact-bav199-7-f-sim-zin)
 
 ### int-bav199-7-f-clamp-forward
 
@@ -661,6 +678,46 @@ Every document cited above, with its identification, when it was retrieved, and 
 **Availability:** AVAILABLE
 
 **Document URL:** [https://github.com/Takazudo/tzdm-ao/blob/973a0b8fabbdc6d5a6e6d29a91bba1ec5a74cfee/hardware/shared/sim/README.md](https://github.com/Takazudo/tzdm-ao/blob/973a0b8fabbdc6d5a6e6d29a91bba1ec5a74cfee/hardware/shared/sim/README.md)
+
+### AO schematic-derived simulation suite: recorded results of the revised circuit (BAV199 clamps)
+
+<EvidenceAnchor id="src-bav199-7-f-sim-rev" />
+
+**Source ID:** `src-bav199-7-f-sim-rev` · **Authority:** PROJECT\_GENERATOR
+
+| Field           | Recorded value                                                                                                            |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| Document number | hardware/shared/sim/README.md                                                                                             |
+| Revision        | commit c7a1c959957626fc69af2db9574d6f3553939c15 (recorded full run of 88af369 on base 973a0b8); unchanged at main 24bbe31 |
+| Document date   | 2026-12-17                                                                                                                |
+| Retrieved       | 2026-12-18                                                                                                                |
+| Printed page    | not paginated                                                                                                             |
+
+**Locator:** Section Models, table row BAV199-7-F; section Recorded results, gate table row Input impedance DC / 1 kHz and row Unpowered isolation; section Baseline (cbb135e) versus revised (973a0b8), row Input impedance DC; results/gates.csv rows 20-21
+
+**Availability:** AVAILABLE
+
+**Document URL:** [https://github.com/Takazudo/tzdm-ao/blob/24bbe31df1308f19af5a840051d8331b9d4eb35c/hardware/shared/sim/README.md](https://github.com/Takazudo/tzdm-ao/blob/24bbe31df1308f19af5a840051d8331b9d4eb35c/hardware/shared/sim/README.md)
+
+### Diodes Incorporated SOT23 Package Information
+
+<EvidenceAnchor id="src-bav199-7-f-sot23-package" />
+
+**Source ID:** `src-bav199-7-f-sot23-package` · **Authority:** MANUFACTURER\_PRIMARY
+
+| Field           | Recorded value            |
+| --------------- | ------------------------- |
+| Document number | SOT23 Package Information |
+| Revision        | Rev. 2017-01-30           |
+| Document date   | 2017-01-30                |
+| Retrieved       | 2026-12-18                |
+| Printed page    | 1 of 5                    |
+
+**Locator:** Page 1 Package View figure (Top View), Package Outline Dimensions figure and table, Suggested Pad Layout figure; page 2 Device Tape Orientation figure
+
+**Availability:** AVAILABLE
+
+**Document URL:** [https://www.diodes.com/assets/Package-Files/SOT23.pdf](https://www.diodes.com/assets/Package-Files/SOT23.pdf)
 
 ## Legend
 

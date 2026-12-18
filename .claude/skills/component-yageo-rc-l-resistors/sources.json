@@ -369,6 +369,28 @@
       "printed_page_label": "source",
       "locator": "Section What the A2 arithmetic establishes, final paragraph (ground short)",
       "evidence_extract": "A ground short places up to 12.6^2/(998*0.99) = 0.161 W in the pair before foldback, about 81 mW each. No manufacturer maximum, thermal pass or tested protection is implied."
+    },
+    {
+      "source_id": "src-rc0603fr-071r2l-jlcpcb",
+      "record_id": "rec-rc0603fr-071r2l",
+      "document_title": "JLCPCB part detail C137771",
+      "document_number": "C137771",
+      "revision": "live page retrieved 2026-12-18",
+      "document_date": "2026-12-18",
+      "authoritative_url": "https://jlcpcb.com/partdetail/C137771",
+      "alternate_authoritative_url": "https://www.lcsc.com/product-detail/C137771.html",
+      "retrieval_date": "2026-12-18",
+      "authority_class": "DISTRIBUTOR_IDENTITY",
+      "sha256": "fd0d4e45a551a82e98e95b18cb946b8f7fd3a96c1ff7d6e8e9ce72511f4ed291",
+      "availability": "AVAILABLE",
+      "physical_pdf_page_index": 0,
+      "printed_page_label": "source",
+      "locator": "JLCPCB part detail page, embedded componentInfo record row (componentCode, componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, assemblyMode, overseasStockCount); LCSC product page webData row (productCode, productModel, brandNameEn, encapStandard, stockNumber, isPreSale)",
+      "evidence_extract": "JLCPCB part detail for C137771: componentModelEn RC0603FR-071R2L, componentBrandEn YAGEO, componentSpecificationEn 0603, componentLibraryType expand (Extended), assemblyMode smtWeld, overseasStockCount 9955 on 2026-12-18. LCSC page \"RC0603FR-071R2L | Chip Resistor - Surface Mount | YAGEO | LCSC\" (sha256 486b007e2900716c7bb63ff81b05f75033b60570efd862f4bf2c9c8aa8200187): productModel RC0603FR-071R2L, brandNameEn YAGEO, encapStandard 0603, stockNumber 9900, isPreSale false. Identity lane only; the listing description is not performance evidence and stock is an observation, not a verdict.",
+      "refresh_policy": "VOLATILE-HTML",
+      "refresh_note": "Stock and price on these server-rendered pages are not deterministic across time; the hash identifies only the inspected bytes.",
+      "identity_extract_sha256": "47ca4e006aa50fa824db9827a0c75d17b1eb6192bd3831ee30efef3a0f446fc5",
+      "retained_path": ".circuit-cache/sources/src-rc0603fr-071r2l-jlcpcb/document.html"
     }
   ]
 }

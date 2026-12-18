@@ -9,9 +9,10 @@
       "fact_ids": [
         "fact-bav199-7-f-ir-max-150c",
         "fact-bav199-7-f-zin-requirement",
-        "fact-bav199-7-f-leakage-bound"
+        "fact-bav199-7-f-leakage-bound",
+        "fact-bav199-7-f-sim-zin"
       ],
-      "conditions": "Pin 3 on IN_CLAMP / CV_CLAMP behind R8/R10 (1 kOhm) loads the 100 kOhm input termination; the guaranteed-maximum screening bound (about 0.006 uS) is far below the about 0.23 uS the simulation allows at 50 C, but the suite has not been re-run with a BAV199 model and no 50 C maximum is published.",
+      "conditions": "Pin 3 on IN_CLAMP / CV_CLAMP behind R8/R10 (1 kOhm) loads the 100 kOhm input termination; the guaranteed-maximum screening bound (about 0.006 uS) is far below the about 0.23 uS the earlier BAT54S run allowed at 50 C, and the recorded run with the fitted BAV199 maximum-leakage model gives 99.775 kOhm minimum DC input impedance (gate 98-102 kOhm). No 50 C maximum is published and the model is a substitute.",
       "verdict": "NEEDS BENCH"
     },
     {

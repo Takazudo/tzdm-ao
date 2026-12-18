@@ -25,6 +25,7 @@ bundle's JSON files and add nothing to them.
 
 ## Open review points
 
-- DS30232 prints no pin numbers; pin 1/2/3 rests on the generic SOT23 convention.
-- The simulation suite has not been re-run with a BAV199 model.
+- Neither DS30232 nor the Diodes SOT23 Package Information prints pin numbers; pin 1/2/3 rests on the generic SOT23 convention.
+- The recorded simulation run (88af369 on 973a0b8) uses a datasheet-fitted BAV199 maximum-leakage substitute and passes the
+  input impedance gate at 99.775 kOhm; fault, rail-loss and unpowered rows were not run.
 - Silicon VF (0.9 V at 1 mA) lets the clamp node pass the OPA4197 input range before this pair conducts.

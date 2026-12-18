@@ -17,7 +17,7 @@
       "record_id": "rec-grm188r71h104ka93d",
       "domain": "electrical-limits",
       "status": "OPEN",
-      "reason": "Murata part-specific specification unavailable (403/404) and the mirrored catalog does not list the exact code, so the manufacturer attribution, code decode, capacitance and rated voltage are UNSOURCED.",
+      "reason": "Murata part-specific specification unavailable (403/404) and the mirrored catalog does not list the exact code, so the manufacturer attribution, code decode, capacitance and rated voltage are UNSOURCED. The Murata part-numbering guide (src-grm188r71h104ka93d-numbering, retrieved 2026-12-18) decodes every field of the code consistently (0603, 0.8 mm, X7R, 50 Vdc, 100 nF, +/-10%, D = 180 mm paper taping) but does not list GRM188R71H104KA93D as an existing product, so it corroborates the decode without confirming the exact part; the facts stay UNSOURCED.",
       "fact_ids": [
         "fact-grm188r71h104ka93d-manufacturer",
         "fact-grm188r71h104ka93d-code",

@@ -1492,6 +1492,25 @@
         "fact-rc1210fr-07499rl-power"
       ],
       "expression": "fact_rc1210fr_07499rl_short_dissipation / fact_rc1210fr_07499rl_power"
+    },
+    {
+      "fact_id": "fact-rc0603fr-071r2l-lcsc-identity",
+      "record_id": "rec-rc0603fr-071r2l",
+      "source_id": "src-rc0603fr-071r2l-jlcpcb",
+      "class": "PROJECT_STATE",
+      "value": {
+        "lcsc": "C137771",
+        "manufacturer": "YAGEO",
+        "mpn": "RC0603FR-071R2L",
+        "variant": "listed brand YAGEO (LCSC brand YAGEO), package 0603, JLCPCB library Extended, assembly mode smtWeld; stock observed 2026-12-18: JLCPCB overseasStockCount 9955, LCSC stockNumber 9900 (pre-order false)"
+      },
+      "unit": "NONE",
+      "conditions": "distributor order identity for the exact orderable; no electrical or thermal claim",
+      "locator": "JLCPCB part detail page, embedded componentInfo record row for C137771",
+      "provenance": "DISTRIBUTOR-IDENTITY",
+      "verdict": "CONFIRMED - distributor identity only",
+      "depends_on": [],
+      "expression": ""
     }
   ]
 }

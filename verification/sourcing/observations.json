@@ -1,0 +1,946 @@
+{
+ "schema_version": 1,
+ "retrieved_utc": "2026-12-18T06:25:26+00:00",
+ "search_endpoint": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList",
+ "note": "Distributor identity and dated stock observations only; not performance evidence, allocation or an order.",
+ "lines": {
+  "line-rc0603fr-07100kl": {
+   "mpn": "RC0603FR-07100KL",
+   "lcsc": "C14675",
+   "jlcpcb": {
+    "url": "https://jlcpcb.com/partdetail/C14675",
+    "sha256": "8baab97f7a8e370849245990c735dbf3f0b8edfcb92f7e636347c693e80a64f4",
+    "model": "RC0603FR-07100KL",
+    "brand": "YAGEO",
+    "package": "0603",
+    "library": "expand",
+    "preferred": false,
+    "assembly_mode": "smtWeld",
+    "stock": 10510180
+   },
+   "lcsc_page": {
+    "url": "https://www.lcsc.com/product-detail/C14675.html",
+    "sha256": "e9469a386eaa5cf786f2315b0d4fe7b1e1423380a907905116f07d4e25714c20",
+    "title": "RC0603FR-07100KL | Chip Resistor - Surface Mount | YAGEO | LCSC",
+    "model": "RC0603FR-07100KL",
+    "brand": "YAGEO",
+    "package": "0603",
+    "stock": 9597000,
+    "pre_order": false
+   }
+  },
+  "line-rc0603fr-0710kl": {
+   "mpn": "RC0603FR-0710KL",
+   "lcsc": "C98220",
+   "jlcpcb": {
+    "url": "https://jlcpcb.com/partdetail/C98220",
+    "sha256": "072165fe64cd528a5ff98703fc574b3bd67479e0c5a9532470674b55534e0e61",
+    "model": "RC0603FR-0710KL",
+    "brand": "YAGEO",
+    "package": "0603",
+    "library": "expand",
+    "preferred": false,
+    "assembly_mode": "smtWeld",
+    "stock": 13642714
+   },
+   "lcsc_page": {
+    "url": "https://www.lcsc.com/product-detail/C98220.html",
+    "sha256": "d923a11d9603655d8a04a5f616d0c0fd28b9186e70f8691936da092d22e9c299",
+    "title": "RC0603FR-0710KL | Chip Resistor - Surface Mount | YAGEO | LCSC",
+    "model": "RC0603FR-0710KL",
+    "brand": "YAGEO",
+    "package": "0603",
+    "stock": 9572300,
+    "pre_order": false
+   }
+  },
+  "line-rc0603fr-071kl": {
+   "mpn": "RC0603FR-071KL",
+   "lcsc": "C22548",
+   "jlcpcb": {
+    "url": "https://jlcpcb.com/partdetail/C22548",
+    "sha256": "85cc6f4e2f2b0f6406f0bb9add713049ec9cfeed4336145b8704a2524d926239",
+    "model": "RC0603FR-071KL",
+    "brand": "YAGEO",
+    "package": "0603",
+    "library": "expand",
+    "preferred": false,
+    "assembly_mode": "smtWeld",
+    "stock": 10373996
+   },
+   "lcsc_page": {
+    "url": "https://www.lcsc.com/product-detail/C22548.html",
+    "sha256": "fed2148688d4857f5678605221b9b26b2074dc33525df861b82f4f38f61cf2ed",
+    "title": "RC0603FR-071KL | Chip Resistor - Surface Mount | YAGEO | LCSC",
+    "model": "RC0603FR-071KL",
+    "brand": "YAGEO",
+    "package": "0603",
+    "stock": 9258400,
+    "pre_order": false
+   }
+  },
+  "line-rc0603fr-0710ml": {
+   "mpn": "RC0603FR-0710ML",
+   "lcsc": "C114606",
+   "jlcpcb": {
+    "url": "https://jlcpcb.com/partdetail/C114606",
+    "sha256": "fb21af2b78c7ac87f42fba38e38c832675d364da761b2a964c35d1813c8e1e97",
+    "model": "RC0603FR-0710ML",
+    "brand": "YAGEO",
+    "package": "0603",
+    "library": "expand",
+    "preferred": false,
+    "assembly_mode": "smtWeld",
+    "stock": 3307608
+   },
+   "lcsc_page": {
+    "url": "https://www.lcsc.com/product-detail/C114606.html",
+    "sha256": "e31790eadbf5152145f8a3df9faf9fb14b24b4c04c8108c07be89ce0ad66ff6b",
+    "title": "RC0603FR-0710ML | Chip Resistor - Surface Mount | YAGEO | LCSC",
+    "model": "RC0603FR-0710ML",
+    "brand": "YAGEO",
+    "package": "0603",
+    "stock": 3257500,
+    "pre_order": false
+   }
+  },
+  "line-rc0603fr-071ml": {
+   "mpn": "RC0603FR-071ML",
+   "lcsc": "C105578",
+   "jlcpcb": {
+    "url": "https://jlcpcb.com/partdetail/C105578",
+    "sha256": "97d4a82ef9c24b47b39d2885c38f66cd6ac00b8aa478d28e1e5c37e0621dce49",
+    "model": "RC0603FR-071ML",
+    "brand": "YAGEO",
+    "package": "0603",
+    "library": "expand",
+    "preferred": false,
+    "assembly_mode": "smtWeld",
+    "stock": 3232789
+   },
+   "lcsc_page": {
+    "url": "https://www.lcsc.com/product-detail/C105578.html",
+    "sha256": "0396884e8e35400380e2012fc3d381626d740607bc7743c31c3c2cbdebc9c0b9",
+    "title": "RC0603FR-071ML | Chip Resistor - Surface Mount | YAGEO | LCSC",
+    "model": "RC0603FR-071ML",
+    "brand": "YAGEO",
+    "package": "0603",
+    "stock": 3049200,
+    "pre_order": false
+   }
+  },
+  "line-rc0603fr-07100rl": {
+   "mpn": "RC0603FR-07100RL",
+   "lcsc": "C105588",
+   "jlcpcb": {
+    "url": "https://jlcpcb.com/partdetail/C105588",
+    "sha256": "ba2a292e95c276cb2bc3409ad162b6f2c22fd7b8462bdd9217a98d56aa74c442",
+    "model": "RC0603FR-07100RL",
+    "brand": "YAGEO",
+    "package": "0603",
+    "library": "expand",
+    "preferred": false,
+    "assembly_mode": "smtWeld",
+    "stock": 6291441
+   },
+   "lcsc_page": {
+    "url": "https://www.lcsc.com/product-detail/C105588.html",
+    "sha256": "cd3f9adbbd44410c0146a1cd8e17dac3bf3d2af06a70f0011bf8ab24e2ca6d67",
+    "title": "RC0603FR-07100RL | Chip Resistor - Surface Mount | YAGEO | LCSC",
+    "model": "RC0603FR-07100RL",
+    "brand": "YAGEO",
+    "package": "0603",
+    "stock": 5586100,
+    "pre_order": false
+   }
+  },
+  "line-rc0603fr-074k7l": {
+   "mpn": "RC0603FR-074K7L",
+   "lcsc": "C99782",
+   "jlcpcb": {
+    "url": "https://jlcpcb.com/partdetail/C99782",
+    "sha256": "789f4fcc95b96db88aac1579fee70807537e21d7b9843853f100f56cbde6e151",
+    "model": "RC0603FR-074K7L",
+    "brand": "YAGEO",
+    "package": "0603",
+    "library": "expand",
+    "preferred": false,
+    "assembly_mode": "smtWeld",
+    "stock": 8825735
+   },
+   "lcsc_page": {
+    "url": "https://www.lcsc.com/product-detail/C99782.html",
+    "sha256": "fd8e2d9963c2a52e7ebaea5b68574d9e016aebd1013597ac928bc83c51165968",
+    "title": "RC0603FR-074K7L | Chip Resistor - Surface Mount | YAGEO | LCSC",
+    "model": "RC0603FR-074K7L",
+    "brand": "YAGEO",
+    "package": "0603",
+    "stock": 7958500,
+    "pre_order": false
+   }
+  },
+  "line-rc0603fr-0722k1l": {
+   "mpn": "RC0603FR-0722K1L",
+   "lcsc": "C137768",
+   "jlcpcb": {
+    "url": "https://jlcpcb.com/partdetail/C137768",
+    "sha256": "ce4931733989c268658e62eb98ce83572a25f09eab521abf75cd8137db10a91d",
+    "model": "RC0603FR-0722K1L",
+    "brand": "YAGEO",
+    "package": "0603",
+    "library": "expand",
+    "preferred": false,
+    "assembly_mode": "smtWeld",
+    "stock": 130982
+   },
+   "lcsc_page": {
+    "url": "https://www.lcsc.com/product-detail/C137768.html",
+    "sha256": "1287e0b67c9b32cc1ae5606c9c3cc0ebf54b0030e9afc40751a5460650aa6977",
+    "title": "RC0603FR-0722K1L | Chip Resistor - Surface Mount | YAGEO | LCSC",
+    "model": "RC0603FR-0722K1L",
+    "brand": "YAGEO",
+    "package": "0603",
+    "stock": 82300,
+    "pre_order": false
+   }
+  },
+  "line-rc0603fr-071r2l": {
+   "mpn": "RC0603FR-071R2L",
+   "lcsc": "C137771",
+   "jlcpcb": {
+    "url": "https://jlcpcb.com/partdetail/C137771",
+    "sha256": "52ee27e0bdf5461280dc4a8af250fec50ef4cae7f4d31ecba6f49d01b7a37f85",
+    "model": "RC0603FR-071R2L",
+    "brand": "YAGEO",
+    "package": "0603",
+    "library": "expand",
+    "preferred": false,
+    "assembly_mode": "smtWeld",
+    "stock": 9955
+   },
+   "lcsc_page": {
+    "url": "https://www.lcsc.com/product-detail/C137771.html",
+    "sha256": "486b007e2900716c7bb63ff81b05f75033b60570efd862f4bf2c9c8aa8200187",
+    "title": "RC0603FR-071R2L | Chip Resistor - Surface Mount | YAGEO | LCSC",
+    "model": "RC0603FR-071R2L",
+    "brand": "YAGEO",
+    "package": "0603",
+    "stock": 9900,
+    "pre_order": false
+   }
+  },
+  "line-rc1210fr-07499rl": {
+   "mpn": "RC1210FR-07499RL",
+   "lcsc": "C728384",
+   "jlcpcb": {
+    "url": "https://jlcpcb.com/partdetail/C728384",
+    "sha256": "52a8b5418285d5826872ab1ab189cf07640af39fe55b2bd4d04d95466b423e88",
+    "model": "RC1210FR-07499RL",
+    "brand": "YAGEO",
+    "package": "1210",
+    "library": "expand",
+    "preferred": false,
+    "assembly_mode": "smtWeld",
+    "stock": 45
+   },
+   "lcsc_page": {
+    "url": "https://www.lcsc.com/product-detail/C728384.html",
+    "sha256": "23d1a0834a4769c35a81de73065f7afef7c61cf336d5b770e97514cfa2bcf31d",
+    "title": "RC1210FR-07499RL | Chip Resistor - Surface Mount | YAGEO | LCSC",
+    "model": "RC1210FR-07499RL",
+    "brand": "YAGEO",
+    "package": "1210",
+    "stock": 0,
+    "pre_order": false
+   }
+  },
+  "line-c0603c102j5gactu": {
+   "mpn": "C0603C102J5GACTU",
+   "lcsc": "C2181873",
+   "jlcpcb": {
+    "url": "https://jlcpcb.com/partdetail/C2181873",
+    "sha256": "ee57d573884608f851f41af83a1bcd8ef2699eaa0ba4f3c9b9064c9f396ad81b",
+    "model": "C0603C102J5GACTU",
+    "brand": "KEMET",
+    "package": "0603",
+    "library": "expand",
+    "preferred": false,
+    "assembly_mode": "smtWeld",
+    "stock": 682
+   },
+   "lcsc_page": {
+    "url": "https://www.lcsc.com/product-detail/C2181873.html",
+    "sha256": "f96cc8da90afcd7c3b2b184fdc58ade6d554defbb2873693c9590d228f9a8dec",
+    "title": "C0603C102J5GACTU | Ceramic Capacitors | KEMET | LCSC",
+    "model": "C0603C102J5GACTU",
+    "brand": "KEMET",
+    "package": "0603",
+    "stock": 0,
+    "pre_order": false
+   }
+  },
+  "line-cc0603jrnpo9bn100": {
+   "mpn": "CC0603JRNPO9BN100",
+   "lcsc": "C106245",
+   "jlcpcb": {
+    "url": "https://jlcpcb.com/partdetail/C106245",
+    "sha256": "fb8fdbcf5e29fe0045efcf53ea61e522424294060410e371062c54780ee1a1ba",
+    "model": "CC0603JRNPO9BN100",
+    "brand": "YAGEO",
+    "package": "0603",
+    "library": "expand",
+    "preferred": false,
+    "assembly_mode": "smtWeld",
+    "stock": 1497950
+   },
+   "lcsc_page": {
+    "url": "https://www.lcsc.com/product-detail/C106245.html",
+    "sha256": "1db80969b4a06d9ceb74c6c3d47102ab2d4aff2e7b8efbb54209f33706883c78",
+    "title": "CC0603JRNPO9BN100 | Ceramic Capacitors | YAGEO | LCSC",
+    "model": "CC0603JRNPO9BN100",
+    "brand": "YAGEO",
+    "package": "0603",
+    "stock": 1426500,
+    "pre_order": false
+   }
+  },
+  "line-cc0603jrnpo9bn220": {
+   "mpn": "CC0603JRNPO9BN220",
+   "lcsc": "C105620",
+   "jlcpcb": {
+    "url": "https://jlcpcb.com/partdetail/C105620",
+    "sha256": "151f80a12e6bbdd63867b66a0edcfb60d55b621552f0fdf06bb12cc9a82f42c0",
+    "model": "CC0603JRNPO9BN220",
+    "brand": "YAGEO",
+    "package": "0603",
+    "library": "expand",
+    "preferred": false,
+    "assembly_mode": "smtWeld",
+    "stock": 4435882
+   },
+   "lcsc_page": {
+    "url": "https://www.lcsc.com/product-detail/C105620.html",
+    "sha256": "9dc2df583e153cbfe1ac7223eec60c7098c4313241ae3fc3ad477215c52c612b",
+    "title": "CC0603JRNPO9BN220 | Ceramic Capacitors | YAGEO | LCSC",
+    "model": "CC0603JRNPO9BN220",
+    "brand": "YAGEO",
+    "package": "0603",
+    "stock": 4303700,
+    "pre_order": false
+   }
+  },
+  "line-grm188r71h104ka93d": {
+   "mpn": "GRM188R71H104KA93D",
+   "lcsc": "C77055",
+   "jlcpcb": {
+    "url": "https://jlcpcb.com/partdetail/C77055",
+    "sha256": "4a1bf39c065b0b5cb9eccd47e790fec7c22689f609a2efcea1fb16c7ea80ea21",
+    "model": "GRM188R71H104KA93D",
+    "brand": "Murata Electronics",
+    "package": "0603",
+    "library": "expand",
+    "preferred": false,
+    "assembly_mode": "smtWeld",
+    "stock": 2363641
+   },
+   "lcsc_page": {
+    "url": "https://www.lcsc.com/product-detail/C77055.html",
+    "sha256": "8272f3a4e5b4151b130960d2892e9e3051e7049bd4d38ccd48a2b9d078d28fc3",
+    "title": "GRM188R71H104KA93D | Ceramic Capacitors | muRata | LCSC",
+    "model": "GRM188R71H104KA93D",
+    "brand": "muRata",
+    "package": "0603",
+    "stock": 2071600,
+    "pre_order": false
+   }
+  },
+  "line-cl31a106kbhnnne": {
+   "mpn": "CL31A106KBHNNNE",
+   "lcsc": "C13585",
+   "jlcpcb": {
+    "url": "https://jlcpcb.com/partdetail/C13585",
+    "sha256": "b66a4e81da8bf1e4b360ec11af3e21c1c78004205c301cfe28752a9c0757ea16",
+    "model": "CL31A106KBHNNNE",
+    "brand": "Samsung Electro-Mechanics",
+    "package": "1206",
+    "library": "base",
+    "preferred": false,
+    "assembly_mode": "smtWeld",
+    "stock": 3422592
+   },
+   "lcsc_page": {
+    "url": "https://www.lcsc.com/product-detail/C13585.html",
+    "sha256": "7724d0d483c244d8197a5befe96205a3dfeb603e89cf8686356d6a11a5024f30",
+    "title": "CL31A106KBHNNNE | Ceramic Capacitors | Samsung Electro-Mechanics | LCSC",
+    "model": "CL31A106KBHNNNE",
+    "brand": "Samsung Electro-Mechanics",
+    "package": "1206",
+    "stock": 40,
+    "pre_order": false
+   }
+  },
+  "line-cl10a105kb8nnnc": {
+   "mpn": "CL10A105KB8NNNC",
+   "lcsc": "C15849",
+   "jlcpcb": {
+    "url": "https://jlcpcb.com/partdetail/C15849",
+    "sha256": "382f07832477f5afde43e1b1037482ea2d8047efd5f71cf527d89e449ec36531",
+    "model": "CL10A105KB8NNNC",
+    "brand": "Samsung Electro-Mechanics",
+    "package": "0603",
+    "library": "base",
+    "preferred": false,
+    "assembly_mode": "smtWeld",
+    "stock": 13153889
+   },
+   "lcsc_page": {
+    "url": "https://www.lcsc.com/product-detail/C15849.html",
+    "sha256": "d4ef7419bb7b076cc0258fcc9272d032701c839de72839e7589a4eeb170a4740",
+    "title": "CL10A105KB8NNNC | Ceramic Capacitors | Samsung Electro-Mechanics | LCSC",
+    "model": "CL10A105KB8NNNC",
+    "brand": "Samsung Electro-Mechanics",
+    "package": "0603",
+    "stock": 747200,
+    "pre_order": false
+   }
+  },
+  "line-cl31b475kbhnnne": {
+   "mpn": "CL31B475KBHNNNE",
+   "lcsc": "C51205",
+   "jlcpcb": {
+    "url": "https://jlcpcb.com/partdetail/C51205",
+    "sha256": "c192fb82f9e1bef7376d0cc59ab33bb6e35ac8cbd2ae1c27b33f6c9602d88d9c",
+    "model": "CL31B475KBHNNNE",
+    "brand": "Samsung Electro-Mechanics",
+    "package": "1206",
+    "library": "expand",
+    "preferred": false,
+    "assembly_mode": "smtWeld",
+    "stock": 210734
+   },
+   "lcsc_page": {
+    "url": "https://www.lcsc.com/product-detail/C51205.html",
+    "sha256": "78a39586ac85f6d78c2039804888c988e72b726c4731a158067cb5abec362674",
+    "title": "CL31B475KBHNNNE | Ceramic Capacitors | Samsung Electro-Mechanics | LCSC",
+    "model": "CL31B475KBHNNNE",
+    "brand": "Samsung Electro-Mechanics",
+    "package": "1206",
+    "stock": 116310,
+    "pre_order": false
+   }
+  },
+  "line-frc32c2b2r2jtp": {
+   "mpn": "FRC32C2B2R2JTP",
+   "lcsc": "C4148360",
+   "jlcpcb": {
+    "url": "https://jlcpcb.com/partdetail/C4148360",
+    "sha256": "8905691aea3bf47ce539a98944b761089bc39c81fc347d630512842de3cd90fe",
+    "model": "FRC32C2B2R2JTP",
+    "brand": "KAMAYA",
+    "package": "1206",
+    "library": "expand",
+    "preferred": false,
+    "assembly_mode": "smtWeld",
+    "stock": 0
+   },
+   "lcsc_page": {
+    "url": "https://www.lcsc.com/product-detail/C4148360.html",
+    "sha256": "c804c44e95a5aed61d7c108b7449cb224d68acbfca94ea9fd388607e40c82258",
+    "title": "FRC32C2B2R2JTP | Chip Resistor - Surface Mount | KAMAYA | LCSC",
+    "model": "FRC32C2B2R2JTP",
+    "brand": "KAMAYA",
+    "package": "1206",
+    "stock": 0,
+    "pre_order": true
+   }
+  },
+  "line-acasn1002u1002p1at": {
+   "mpn": "ACASN1002U1002P1AT",
+   "lcsc": "C1731904",
+   "jlcpcb": {
+    "url": "https://jlcpcb.com/partdetail/C1731904",
+    "sha256": "77015899bc98e5e2b14073c0f24bfb5d9f0469e263ac1df7cb75deb3c875b146",
+    "model": "ACASN1002U1002P1AT",
+    "brand": "Vishay Intertech",
+    "package": "0603x2",
+    "library": "expand",
+    "preferred": false,
+    "assembly_mode": "smtWeld",
+    "stock": 695
+   },
+   "lcsc_page": {
+    "url": "https://www.lcsc.com/product-detail/C1731904.html",
+    "sha256": "da3944969b3e4824d79a91b436d5628666aa82430cd0748f89e1edd8b6eb4138",
+    "title": "ACASN1002U1002P1AT | Resistor Networks, Arrays | VISHAY | LCSC",
+    "model": "ACASN1002U1002P1AT",
+    "brand": "VISHAY",
+    "package": "0603x2",
+    "stock": 695,
+    "pre_order": false
+   }
+  },
+  "line-acasa1003u1003p1at": {
+   "mpn": "ACASA1003U1003P1AT",
+   "lcsc": "C1731054",
+   "jlcpcb": {
+    "url": "https://jlcpcb.com/partdetail/C1731054",
+    "sha256": "affc7cf11c920e366b78de1f5cb0c9922b52d162cd479113cc50c94e74387d36",
+    "model": "ACASA1003U1003P1AT",
+    "brand": "Vishay Intertech",
+    "package": "0603x4",
+    "library": "expand",
+    "preferred": false,
+    "assembly_mode": "smtWeld",
+    "stock": 0
+   },
+   "lcsc_page": {
+    "url": "https://www.lcsc.com/product-detail/C1731054.html",
+    "sha256": "ffcdf6f221646e9be49a3674b97dc86ed86102126e2a377afed70cbffefc7dd7",
+    "title": "ACASA1003U1003P1AT | Resistor Networks, Arrays | VISHAY | LCSC",
+    "model": "ACASA1003U1003P1AT",
+    "brand": "VISHAY",
+    "package": "0603x4",
+    "stock": 0,
+    "pre_order": true
+   }
+  },
+  "line-opa4197ipwr": {
+   "mpn": "OPA4197IPWR",
+   "lcsc": "C2057327",
+   "jlcpcb": {
+    "url": "https://jlcpcb.com/partdetail/C2057327",
+    "sha256": "91c697320d5ae4b04d9c8fc4570a0878ce4347b8c966942307d06f2b0008338a",
+    "model": "OPA4197IPWR",
+    "brand": "Texas Instruments",
+    "package": "TSSOP-14",
+    "library": "expand",
+    "preferred": false,
+    "assembly_mode": "smtWeld",
+    "stock": 333
+   },
+   "lcsc_page": {
+    "url": "https://www.lcsc.com/product-detail/C2057327.html",
+    "sha256": "dcfc1625ed1fef414a5094d53e740e702f598dfa1a4637c187a522cc0eff2f41",
+    "title": "OPA4197IPWR | Instrumentation, Op Amps, Buffer Amps | TI | LCSC",
+    "model": "OPA4197IPWR",
+    "brand": "TI",
+    "package": "TSSOP-14",
+    "stock": 333,
+    "pre_order": false
+   }
+  },
+  "line-lm393bipwr": {
+   "mpn": "LM393BIPWR",
+   "lcsc": "C2869777",
+   "jlcpcb": {
+    "url": "https://jlcpcb.com/partdetail/C2869777",
+    "sha256": "aea91db9649dbd8c61b2491381175c9c5c4c92f60559d5f183c5b14a85407016",
+    "model": "LM393BIPWR",
+    "brand": "Texas Instruments",
+    "package": "TSSOP-8",
+    "library": "expand",
+    "preferred": false,
+    "assembly_mode": "smtWeld",
+    "stock": 2456
+   },
+   "lcsc_page": {
+    "url": "https://www.lcsc.com/product-detail/C2869777.html",
+    "sha256": "2a74f7e945e9a49f6a857c0726c172a19b0cc9c329eda153c0cbfe9120589648",
+    "title": "LM393BIPWR | Comparators | TI | LCSC",
+    "model": "LM393BIPWR",
+    "brand": "TI",
+    "package": "TSSOP-8",
+    "stock": 2455,
+    "pre_order": false
+   }
+  },
+  "line-ref5050aidgkr": {
+   "mpn": "REF5050AIDGKR",
+   "lcsc": "C194571",
+   "jlcpcb": {
+    "url": "https://jlcpcb.com/partdetail/C194571",
+    "sha256": "f89be699ec76648e64cea8197afdbccb106caad0cea9dbb8b4a0caa774d94ae4",
+    "model": "REF5050AIDGKR",
+    "brand": "Texas Instruments",
+    "package": "VSSOP-8-0.65mm",
+    "library": "expand",
+    "preferred": false,
+    "assembly_mode": "smtWeld",
+    "stock": 324
+   },
+   "lcsc_page": {
+    "url": "https://www.lcsc.com/product-detail/C194571.html",
+    "sha256": "40c7345fd55dbb7369027d341ff4250a452a3b5092150dcf931cc40870f71131",
+    "title": "REF5050AIDGKR | Voltage Reference | TI | LCSC",
+    "model": "REF5050AIDGKR",
+    "brand": "TI",
+    "package": "VSSOP-8-0.65mm",
+    "stock": 151,
+    "pre_order": false
+   }
+  },
+  "line-tmux7412frrpr": {
+   "mpn": "TMUX7412FRRPR",
+   "lcsc": "C2982617",
+   "jlcpcb": {
+    "url": "https://jlcpcb.com/partdetail/C2982617",
+    "sha256": "d4d020b0cba765d9f3c361f15e6d7b48da615c8b1e33c2edf2aa22729ae8a603",
+    "model": "TMUX7412FRRPR",
+    "brand": "Texas Instruments",
+    "package": "WQFN-16(4x4)",
+    "library": "expand",
+    "preferred": false,
+    "assembly_mode": "smtWeld",
+    "stock": 149
+   },
+   "lcsc_page": {
+    "url": "https://www.lcsc.com/product-detail/C2982617.html",
+    "sha256": "7ec1a93d6c83aa7092a49e0f0e5708994410495ccccda09b7481203f5382a9d9",
+    "title": "TMUX7412FRRPR | Analog Switches, Multiplexers, Demultiplexers | TI | LCSC",
+    "model": "TMUX7412FRRPR",
+    "brand": "TI",
+    "package": "WQFN-16(4x4)",
+    "stock": 115,
+    "pre_order": false
+   }
+  },
+  "line-bav199-7-f": {
+   "mpn": "BAV199-7-F",
+   "lcsc": "C155248",
+   "jlcpcb": {
+    "url": "https://jlcpcb.com/partdetail/C155248",
+    "sha256": "c28d329264dbba9011a8a06f1bc7e2deb2e1152ec4e009d0cbdf46b7402564ff",
+    "model": "BAV199-7-F",
+    "brand": "Diodes Incorporated",
+    "package": "SOT-23",
+    "library": "expand",
+    "preferred": false,
+    "assembly_mode": "smtWeld",
+    "stock": 15557
+   },
+   "lcsc_page": {
+    "url": "https://www.lcsc.com/product-detail/C155248.html",
+    "sha256": "0545e923e649d2a32de03d91a3b52756b331c9ea4901c48179435730201bba02",
+    "title": "BAV199-7-F | Diode Arrays | DIODES | LCSC",
+    "model": "BAV199-7-F",
+    "brand": "DIODES",
+    "package": "SOT-23",
+    "stock": 15555,
+    "pre_order": false
+   }
+  },
+  "line-bas16gw-qx": {
+   "mpn": "BAS16GW-QX",
+   "lcsc": "",
+   "searches": [
+    {
+     "keyword": "BAS16GW-QX",
+     "sha256": "6ca219d9b9366f820110738127bbfdaef5f26bed52e4e6684e3472db04233f11",
+     "rows": []
+    },
+    {
+     "keyword": "BAS16GW-Q",
+     "sha256": "951f9a3d11cbd2db2c942effd9594bf2f9e253200be43b37af7e5b385e589668",
+     "rows": []
+    },
+    {
+     "keyword": "BAS16GW",
+     "sha256": "49350ae928401311ddf90eb918b0ab4a47c3d3acc8d8b24854535e3d4a524054",
+     "rows": [
+      {
+       "code": "C2840483",
+       "model": "BAS16GW",
+       "brand": "Nexperia",
+       "package": "SOD-123",
+       "library": "expand",
+       "stock": 2
+      },
+      {
+       "code": "C9900060001",
+       "model": "BAS16GW",
+       "brand": "JLCPCB Assembly",
+       "package": "SOT23-5",
+       "library": "expand",
+       "stock": 0
+      },
+      {
+       "code": "C179340",
+       "model": "BAS16GWX",
+       "brand": "Nexperia",
+       "package": "SOD-123",
+       "library": "expand",
+       "stock": 7371
+      },
+      {
+       "code": "C503458",
+       "model": "BAS16GWJ",
+       "brand": "Nexperia",
+       "package": "SOD123",
+       "library": "expand",
+       "stock": 0
+      },
+      {
+       "code": "C17338633",
+       "model": "BAS16GW118",
+       "brand": "NXP Semicon",
+       "package": "-",
+       "library": "expand",
+       "stock": 0
+      },
+      {
+       "code": "C17559616",
+       "model": "BAS16GW115",
+       "brand": "Nexperia",
+       "package": "-",
+       "library": "expand",
+       "stock": 0
+      }
+     ]
+    }
+   ]
+  },
+  "line-ss14-e3-61t": {
+   "mpn": "SS14-E3/61T",
+   "lcsc": "C47460",
+   "jlcpcb": {
+    "url": "https://jlcpcb.com/partdetail/C47460",
+    "sha256": "a027544ab96dfdfa598884729980c34a7c83ff87ee1744fdbbe36f89b4581733",
+    "model": "SS14-E3/61T",
+    "brand": "Vishay Intertech",
+    "package": "SMA(DO-214AC)",
+    "library": "expand",
+    "preferred": false,
+    "assembly_mode": "smtWeld",
+    "stock": 40844
+   },
+   "lcsc_page": {
+    "url": "https://www.lcsc.com/product-detail/C47460.html",
+    "sha256": "b93b2dbbc128758151225aa6b35a801b5f3d8b096dfc54e358666c5982f338a3",
+    "title": "SS14-E3/61T | Single Diodes | VISHAY | LCSC",
+    "model": "SS14-E3/61T",
+    "brand": "VISHAY",
+    "package": "SMA(DO-214AC)",
+    "stock": 40842,
+    "pre_order": false
+   }
+  },
+  "line-aphhs1005qwf-d": {
+   "mpn": "APHHS1005QWF/D",
+   "lcsc": "",
+   "searches": [
+    {
+     "keyword": "APHHS1005QWF/D",
+     "sha256": "74565aa8b6a4d7983329e75e5a76efd360cacde5690d95047d0656df90a30670",
+     "rows": []
+    },
+    {
+     "keyword": "APHHS1005QWF",
+     "sha256": "313c6fa8b9408f64bf4ba00cbfd4084cc3e1ffdc9f975fabe404ba1f06f7681c",
+     "rows": []
+    },
+    {
+     "keyword": "APHHS1005QWF-D",
+     "sha256": "ea5da02d353e234c0c87dde5509d6a035784dc6ef9548a43ead1bfe38fd5ca8e",
+     "rows": []
+    }
+   ]
+  },
+  "line-apg1005sec-e-t": {
+   "mpn": "APG1005SEC/E-T",
+   "lcsc": "C5360599",
+   "jlcpcb": {
+    "url": "https://jlcpcb.com/partdetail/C5360599",
+    "sha256": "05f167927d90f30d363951e89d48a852d8c63c158ff029c92e3dab09114eea5c",
+    "model": "APG1005SEC/E-T",
+    "brand": "Kingbright",
+    "package": "0402",
+    "library": "expand",
+    "preferred": false,
+    "assembly_mode": "smtWeld",
+    "stock": 428
+   },
+   "lcsc_page": {
+    "url": "https://www.lcsc.com/product-detail/C5360599.html",
+    "sha256": "8d2d7224ce31df48bf502f0e34a97098e5263cc205583f231684119d71cf7269",
+    "title": "APG1005SEC/E-T | LED Indication - Discrete | Kingbright | LCSC",
+    "model": "APG1005SEC/E-T",
+    "brand": "Kingbright",
+    "package": "0402",
+    "stock": 295,
+    "pre_order": false
+   }
+  },
+  "line-wqp518ma": {
+   "mpn": "WQP518MA",
+   "lcsc": "",
+   "searches": [
+    {
+     "keyword": "WQP518MA",
+     "sha256": "f1a418c06b1b69a07acb1309a47b2114c33a7cbc7738c61e742fa0f72359bd4f",
+     "rows": [
+      {
+       "code": "C9900126111",
+       "model": "WQP518MA",
+       "brand": "JLCPCB Assembly",
+       "package": "Plugin",
+       "library": "expand",
+       "stock": 0
+      },
+      {
+       "code": "C9900052034",
+       "model": "WQP-WQP518MA",
+       "brand": "JLCPCB Assembly",
+       "package": "THrough hole",
+       "library": "expand",
+       "stock": 0
+      },
+      {
+       "code": "C9900079089",
+       "model": "WQP-WQP518MA",
+       "brand": "JLCPCB Assembly",
+       "package": "Plugin",
+       "library": "expand",
+       "stock": 0
+      },
+      {
+       "code": "C9900091464",
+       "model": "WQP-WQP518MA",
+       "brand": "JLCPCB Assembly",
+       "package": "Thru hole",
+       "library": "expand",
+       "stock": 0
+      },
+      {
+       "code": "C53058333",
+       "model": "WQP-WQP518MA",
+       "brand": "QingPu",
+       "package": "-",
+       "library": "expand",
+       "stock": 0
+      },
+      {
+       "code": "C9900325702",
+       "model": "WQP-WQP518MA-BM",
+       "brand": "JLCPCB Assembly",
+       "package": "Through hole",
+       "library": "expand",
+       "stock": 0
+      },
+      {
+       "code": "C9900009788",
+       "model": "WQP-WQP518MA / WQP-PJ398SM",
+       "brand": "JLCPCB Assembly",
+       "package": "SW-TH",
+       "library": "expand",
+       "stock": 0
+      }
+     ]
+    },
+    {
+     "keyword": "WQP-WQP518MA",
+     "sha256": "6180518759765e04b24f89f3135abbf82318e111e3be4698689b358f5202af21",
+     "rows": [
+      {
+       "code": "C9900052034",
+       "model": "WQP-WQP518MA",
+       "brand": "JLCPCB Assembly",
+       "package": "THrough hole",
+       "library": "expand",
+       "stock": 0
+      },
+      {
+       "code": "C9900079089",
+       "model": "WQP-WQP518MA",
+       "brand": "JLCPCB Assembly",
+       "package": "Plugin",
+       "library": "expand",
+       "stock": 0
+      },
+      {
+       "code": "C9900091464",
+       "model": "WQP-WQP518MA",
+       "brand": "JLCPCB Assembly",
+       "package": "Thru hole",
+       "library": "expand",
+       "stock": 0
+      },
+      {
+       "code": "C53058333",
+       "model": "WQP-WQP518MA",
+       "brand": "QingPu",
+       "package": "-",
+       "library": "expand",
+       "stock": 0
+      },
+      {
+       "code": "C9900325702",
+       "model": "WQP-WQP518MA-BM",
+       "brand": "JLCPCB Assembly",
+       "package": "Through hole",
+       "library": "expand",
+       "stock": 0
+      },
+      {
+       "code": "C9900009788",
+       "model": "WQP-WQP518MA / WQP-PJ398SM",
+       "brand": "JLCPCB Assembly",
+       "package": "SW-TH",
+       "library": "expand",
+       "stock": 0
+      }
+     ]
+    }
+   ]
+  },
+  "line-ptv09a-4020f-b103": {
+   "mpn": "PTV09A-4020F-B103",
+   "lcsc": "C5848782",
+   "jlcpcb": {
+    "url": "https://jlcpcb.com/partdetail/C5848782",
+    "sha256": "3f6c306a31ea2fb4be7496ece4a89939cba2c3e87a19a2230e14fd8884918363",
+    "model": "PTV09A-4020F-B103",
+    "brand": "BOURNS",
+    "package": "Plugin-3P",
+    "library": "expand",
+    "preferred": false,
+    "assembly_mode": "manualWeld",
+    "stock": 8
+   },
+   "lcsc_page": {
+    "url": "https://www.lcsc.com/product-detail/C5848782.html",
+    "sha256": "e61d02171089c27516a387e14221339afc2db8efe45801f959d43e1f072d3c1a",
+    "title": "PTV09A-4020F-B103 | Rotary Potentiometers, Rheostats | BOURNS | LCSC",
+    "model": "PTV09A-4020F-B103",
+    "brand": "BOURNS",
+    "package": "Through Hole-3P",
+    "stock": 8,
+    "pre_order": false
+   }
+  },
+  "line-b3b-ph-k-s": {
+   "mpn": "B3B-PH-K-S(LF)(SN)",
+   "lcsc": "C131339",
+   "jlcpcb": {
+    "url": "https://jlcpcb.com/partdetail/C131339",
+    "sha256": "5ec262b87b1262ca18a653e8995c4d35311c9e282bc9af6daca2525357a5280c",
+    "model": "B3B-PH-K-S(LF)(SN)",
+    "brand": "JST",
+    "package": "Plugin,P=2mm",
+    "library": "expand",
+    "preferred": false,
+    "assembly_mode": "manualWeld",
+    "stock": 88557
+   },
+   "lcsc_page": {
+    "url": "https://www.lcsc.com/product-detail/C131339.html",
+    "sha256": "43ec86639fbcd4a7ac9ed374d9238281cc9c98a9fe706cbf93c81f313ad07b84",
+    "title": "B3B-PH-K-S(LF)(SN) | Headers, Male Pins | JST | LCSC",
+    "model": "B3B-PH-K-S(LF)(SN)",
+    "brand": "JST",
+    "package": "Through Hole,P=2mm",
+    "stock": 99690,
+    "pre_order": false
+   }
+  }
+ }
+}

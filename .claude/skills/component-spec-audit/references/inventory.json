@@ -456,13 +456,23 @@
       "line_id": "line-rc0603fr-071r2l",
       "mpn": "RC0603FR-071R2L",
       "manufacturer": "YAGEO",
-      "lcsc": "",
+      "lcsc": "C137771",
       "package": "R0603",
       "dnp": false,
       "owner_skill": "component-yageo-rc-l-resistors",
       "identity_state": "VERIFIED",
       "source_state": "AVAILABLE",
       "function": "1.2 Ohm 1% reference output damping",
+      "suppliers": [
+        {
+          "supplier": "LCSC",
+          "order_code": "C137771"
+        },
+        {
+          "supplier": "JLCPCB",
+          "order_code": "C137771"
+        }
+      ],
       "placements": [
         {
           "board": "tzdm-ao-1u",
@@ -524,13 +534,23 @@
       "line_id": "line-c0603c102j5gactu",
       "mpn": "C0603C102J5GACTU",
       "manufacturer": "KEMET",
-      "lcsc": "",
+      "lcsc": "C2181873",
       "package": "C0603",
       "dnp": false,
       "owner_skill": "component-kemet-c0603c102j5gactu",
       "identity_state": "VERIFIED",
       "source_state": "AVAILABLE",
       "function": "1 nF C0G output loop compensation capacitor",
+      "suppliers": [
+        {
+          "supplier": "LCSC",
+          "order_code": "C2181873"
+        },
+        {
+          "supplier": "JLCPCB",
+          "order_code": "C2181873"
+        }
+      ],
       "placements": [
         {
           "board": "tzdm-ao-1u",
@@ -922,13 +942,23 @@
       "line_id": "line-frc32c2b2r2jtp",
       "mpn": "FRC32C2B2R2JTP",
       "manufacturer": "Kamaya Electric",
-      "lcsc": "",
+      "lcsc": "C4148360",
       "package": "R1206",
       "dnp": false,
       "owner_skill": "component-kamaya-frc32c2b2r2jtp",
       "identity_state": "VERIFIED",
       "source_state": "AVAILABLE",
       "function": "2.2 Ohm fusible rail series element",
+      "suppliers": [
+        {
+          "supplier": "LCSC",
+          "order_code": "C4148360"
+        },
+        {
+          "supplier": "JLCPCB",
+          "order_code": "C4148360"
+        }
+      ],
       "placements": [
         {
           "board": "tzdm-ao-1u",
@@ -990,13 +1020,23 @@
       "line_id": "line-acasa1003u1003p1at",
       "mpn": "ACASA1003U1003P1AT",
       "manufacturer": "Vishay Beyschlag",
-      "lcsc": "",
+      "lcsc": "C1731054",
       "package": "ACAS 0612",
       "dnp": false,
       "owner_skill": "component-vishay-acas-at-arrays",
       "identity_state": "VERIFIED",
       "source_state": "AVAILABLE",
       "function": "matched 100 kOhm quad for attenuverter, summer and sign restore",
+      "suppliers": [
+        {
+          "supplier": "LCSC",
+          "order_code": "C1731054"
+        },
+        {
+          "supplier": "JLCPCB",
+          "order_code": "C1731054"
+        }
+      ],
       "placements": [
         {
           "board": "tzdm-ao-1u",

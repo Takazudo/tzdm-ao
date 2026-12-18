@@ -314,6 +314,25 @@
         "fact-frc32c2b2r2jtp-tcr"
       ],
       "expression": "fact_frc32c2b2r2jtp_steady_current * fact_frc32c2b2r2jtp_resistance * (1 + fact_frc32c2b2r2jtp_tolerance / 100) * (1 + fact_frc32c2b2r2jtp_tcr * 25 / 1000000)"
+    },
+    {
+      "fact_id": "fact-frc32c2b2r2jtp-lcsc-identity",
+      "record_id": "rec-frc32c2b2r2jtp",
+      "source_id": "src-frc32c2b2r2jtp-jlcpcb",
+      "class": "PROJECT_STATE",
+      "value": {
+        "lcsc": "C4148360",
+        "manufacturer": "Kamaya Electric",
+        "mpn": "FRC32C2B2R2JTP",
+        "variant": "listed brand KAMAYA (LCSC brand KAMAYA), package 1206, JLCPCB library Extended, assembly mode smtWeld; stock observed 2026-12-18: JLCPCB overseasStockCount 0, LCSC stockNumber 0 (pre-order true)"
+      },
+      "unit": "NONE",
+      "conditions": "distributor order identity for the exact orderable; no electrical or thermal claim",
+      "locator": "JLCPCB part detail page, embedded componentInfo record row for C4148360",
+      "provenance": "DISTRIBUTOR-IDENTITY",
+      "verdict": "CONFIRMED - distributor identity only",
+      "depends_on": [],
+      "expression": ""
     }
   ]
 }

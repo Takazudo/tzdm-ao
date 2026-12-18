@@ -27,14 +27,14 @@ PARTS = {
     'R100_1': ('100 1%', 'R0603', 'RC0603FR-07100RL', 'YAGEO', 'C105588'),
     'R4K7_1': ('4.7k 1%', 'R0603', 'RC0603FR-074K7L', 'YAGEO', 'C99782'),
     'R22K1_1': ('22.1k 1%', 'R0603', 'RC0603FR-0722K1L', 'YAGEO', 'C137768'),
-    'R1R2_1': ('1.2 1%', 'R0603', 'RC0603FR-071R2L', 'YAGEO', ''),
-    'R2R2_FUSE': ('2.2 5% fusible', 'R1206', 'FRC32C2B2R2JTP', 'Kamaya Electric', ''),
+    'R1R2_1': ('1.2 1%', 'R0603', 'RC0603FR-071R2L', 'YAGEO', 'C137771'),
+    'R2R2_FUSE': ('2.2 5% fusible', 'R1206', 'FRC32C2B2R2JTP', 'Kamaya Electric', 'C4148360'),
     'R499_1210': ('499 1% 1210', 'R1210', 'RC1210FR-07499RL', 'YAGEO', 'C728384'),
     'C100N': ('100n 50V X7R', 'C0603', 'GRM188R71H104KA93D', 'Murata', 'C77055'),
     'C1U': ('1u 50V X5R', 'C0603', 'CL10A105KB8NNNC', 'Samsung Electro-Mechanics', 'C15849'),
     'C4U7': ('4.7u 50V X7R', 'C1206', 'CL31B475KBHNNNE', 'Samsung Electro-Mechanics', 'C51205'),
     'C10U': ('10u 50V X5R', 'C1206', 'CL31A106KBHNNNE', 'Samsung Electro-Mechanics', 'C13585'),
-    'C1N_C0G': ('1n 50V C0G', 'C0603', 'C0603C102J5GACTU', 'KEMET', ''),
+    'C1N_C0G': ('1n 50V C0G', 'C0603', 'C0603C102J5GACTU', 'KEMET', 'C2181873'),
     'C10P_C0G': ('10p 50V C0G', 'C0603', 'CC0603JRNPO9BN100', 'YAGEO', 'C106245'),
     'C22P_C0G': ('22p 50V C0G', 'C0603', 'CC0603JRNPO9BN220', 'YAGEO', 'C105620'),
     'SS14': ('SS14', 'SMA', 'SS14-E3/61T', 'Vishay', 'C47460'),
@@ -44,7 +44,7 @@ PARTS = {
 NETWORKS = {
     'RN10K_P': ('10k 0.05% x2', 'RA0606', 'ACASN1002U1002P1AT', 'Vishay Beyschlag', 'C1731904', 'R_Pack02_Split',
                 ((1, '1', '4'), (2, '2', '3'))),
-    'RN100K_P': ('100k 0.05% x4', 'RA0612', 'ACASA1003U1003P1AT', 'Vishay Beyschlag', '', 'R_Pack04_Split',
+    'RN100K_P': ('100k 0.05% x4', 'RA0612', 'ACASA1003U1003P1AT', 'Vishay Beyschlag', 'C1731054', 'R_Pack04_Split',
                  ((1, '1', '8'), (2, '2', '7'), (3, '3', '6'), (4, '4', '5'))),
 }
 

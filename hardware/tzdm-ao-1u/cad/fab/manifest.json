@@ -10,7 +10,7 @@
   "tzdm-ao-1u-assembly-top.svg"
  ],
  "board": "tzdm-ao-1u.kicad_pcb",
- "board_sha256": "8e75c6f2ac6432237bd87dd8050a36686012bfecb4f54d949d03ecee9b3cbc2c",
+ "board_sha256": "db6fde6829c50ffd7f4aae5f4fa8fbc25fbdbcf0137edd8b15d39de88e8af266",
  "bom_lines": 32,
  "bom_parts": 91,
  "cpl_rows": 91,
@@ -34,7 +34,7 @@
  ],
  "models": {
   "tzdm-ao-1u-assembly.glb": {
-   "board_sha256": "8e75c6f2ac6432237bd87dd8050a36686012bfecb4f54d949d03ecee9b3cbc2c",
+   "board_sha256": "db6fde6829c50ffd7f4aae5f4fa8fbc25fbdbcf0137edd8b15d39de88e8af266",
    "bytes": 2510272,
    "panel_sha256": "34702c3f0fd727d43a600e96a12948dd4eca58277d4009756f5f0ee84380b328",
    "sha256": "c2fc25520c5eda374b305f0046351c878c50af22230a0cab34acd5a6e22fd6b8",
@@ -45,7 +45,7 @@
    "bytes": 3211676,
    "sha256": "31c3b274870a244d65b85acf7f162f87162215d41ca2d628d31fe0b8d6c615ed",
    "source": "tzdm-ao-1u.kicad_pcb",
-   "source_sha256": "8e75c6f2ac6432237bd87dd8050a36686012bfecb4f54d949d03ecee9b3cbc2c"
+   "source_sha256": "db6fde6829c50ffd7f4aae5f4fa8fbc25fbdbcf0137edd8b15d39de88e8af266"
   },
   "tzdm-ao-1u-panel.glb": {
    "bytes": 263516,

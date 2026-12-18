@@ -6,7 +6,7 @@
       "record_id": "rec-acasn1002u1002p1at",
       "domain": "refn5-budget",
       "status": "OPEN",
-      "reason": "The pair contributes at most about 6.25 mV of the 12 mV REFN5 limit; REF5050AIDGKR accuracy and drift (owned by the REF5050 record) and OPA4197 offset must close the remainder in simulation and on the bench.",
+      "reason": "The pair contributes at most about 6.25 mV of the 12 mV REFN5 limit. The recorded schematic-derived simulation (hardware/shared/sim, run of 88af369 on 973a0b8, vendor REF5050/OPAx197 models with the array at its tracking corner) gives 8.89 mV worst REF5/REFN5 error including the FF sink, a model result; REF5050AIDGKR accuracy and drift (owned by the REF5050 record) and OPA4197 offset still need bench proof.",
       "fact_ids": [
         "fact-acasn1002u1002p1at-rel-dev-25k",
         "fact-acasn1002u1002p1at-refn5-ratio-error",
@@ -65,7 +65,7 @@
       "record_id": "rec-acasa1003u1003p1at",
       "domain": "a2-precision-budget",
       "status": "OPEN",
-      "reason": "Grade U worst relative deviation over 0-50 C is 0.0625% per element, giving an A2 opposing-ratio term of about 43.8 mV against the 35.04 mV A2 allocation (8.8 mV over; A2 reserve 6.96 mV). No 0.05% part can meet \"0.05% including drift\" with non-zero tracking; this needs an A2 budget review or tighter (0.025% / 2.5 ppm/K on request) parts, plus simulation and bench proof.",
+      "reason": "Grade U worst relative deviation over 0-50 C is 0.0625% per element, giving an A2 opposing-ratio term of about 43.8 mV against the 35.04 mV A2 allocation (8.8 mV over; A2 reserve 6.96 mV). No 0.05% part can meet \"0.05% including drift\" with non-zero tracking. The recorded simulation (hardware/shared/sim, run of 88af369 on 973a0b8) passes the combined loaded error at 38.57 mV and Monte Carlo at 27.56 mV against 100 mV, but the gain/CV unity row sits at its 0.005 V/V limit (37 ppm inside) with the arrays at their matching extreme; this needs an A2 budget review or tighter (0.025% / 2.5 ppm/K on request) parts, and bench proof.",
       "fact_ids": [
         "fact-acasa1003u1003p1at-rel-dev-25k",
         "fact-acasa1003u1003p1at-a2-ratio-term",
@@ -80,11 +80,12 @@
       "record_id": "rec-acasa1003u1003p1at",
       "domain": "identity",
       "status": "COVERED",
-      "reason": "Manufacturer and ordering code decoded from the Vishay data sheet; no LCSC/JLCPCB listing for the grade-U 100 kOhm quad was found on 2026-12-17 (grade S ACASA1003S1003P1AT C1731595 exists), so lcsc is empty.",
+      "reason": "Manufacturer and ordering code decoded from the Vishay data sheet; LCSC/JLCPCB order identity C1731054 confirmed on the distributor listing on 2026-12-18 (distributor identity only).",
       "fact_ids": [
         "fact-acasa1003u1003p1at-manufacturer",
         "fact-acasa1003u1003p1at-code",
-        "fact-acasa1003u1003p1at-elements"
+        "fact-acasa1003u1003p1at-elements",
+        "fact-acasa1003u1003p1at-lcsc-identity"
       ],
       "blocking_fact_ids": []
     },

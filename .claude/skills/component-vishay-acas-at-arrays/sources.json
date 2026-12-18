@@ -91,6 +91,28 @@
       "printed_page_label": "source",
       "locator": "Section What the A2 arithmetic establishes, first paragraph (opposing ratio)",
       "evidence_extract": "An opposing ratio r = 1.0005/0.9995 contributes <= 5(r^3-1)+10(r^2-1) = 35.04 mV ... Total 93.04 mV, leaving 6.96 mV."
+    },
+    {
+      "source_id": "src-acasa1003u1003p1at-jlcpcb",
+      "record_id": "rec-acasa1003u1003p1at",
+      "document_title": "JLCPCB part detail C1731054",
+      "document_number": "C1731054",
+      "revision": "live page retrieved 2026-12-18",
+      "document_date": "2026-12-18",
+      "authoritative_url": "https://jlcpcb.com/partdetail/C1731054",
+      "alternate_authoritative_url": "https://www.lcsc.com/product-detail/C1731054.html",
+      "retrieval_date": "2026-12-18",
+      "authority_class": "DISTRIBUTOR_IDENTITY",
+      "sha256": "8d77f62612a8ff9df431578aa2426cc01b8ae8d77ec6c6b8d418211f3b9ca81f",
+      "availability": "AVAILABLE",
+      "physical_pdf_page_index": 0,
+      "printed_page_label": "source",
+      "locator": "JLCPCB part detail page, embedded componentInfo record row (componentCode, componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, assemblyMode, overseasStockCount); LCSC product page webData row (productCode, productModel, brandNameEn, encapStandard, stockNumber, isPreSale)",
+      "evidence_extract": "JLCPCB part detail for C1731054: componentModelEn ACASA1003U1003P1AT, componentBrandEn Vishay Intertech, componentSpecificationEn 0603x4, componentLibraryType expand (Extended), assemblyMode smtWeld, overseasStockCount 0 on 2026-12-18. LCSC page \"ACASA1003U1003P1AT | Resistor Networks, Arrays | VISHAY | LCSC\" (sha256 ffcdf6f221646e9be49a3674b97dc86ed86102126e2a377afed70cbffefc7dd7): productModel ACASA1003U1003P1AT, brandNameEn VISHAY, encapStandard 0603x4, stockNumber 0, isPreSale true. Identity lane only; the listing description is not performance evidence and stock is an observation, not a verdict.",
+      "refresh_policy": "VOLATILE-HTML",
+      "refresh_note": "Stock and price on these server-rendered pages are not deterministic across time; the hash identifies only the inspected bytes.",
+      "identity_extract_sha256": "363d3d6badaa5a7ec17bfd6b3f8b20741c7f4312517e618abc687c5bb0ae5c04",
+      "retained_path": ".circuit-cache/sources/src-acasa1003u1003p1at-jlcpcb/document.html"
     }
   ]
 }

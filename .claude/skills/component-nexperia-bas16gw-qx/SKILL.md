@@ -16,4 +16,4 @@ See the [component catalog](/docs/components/catalog/) and [cross-component rule
 ## Open review points
 
 - Package is SOD123 (not SOT323); the SOD-123 footprint is correct.
-- The exact OPN is not stocked by LCSC/JLCPCB; BAS16GWX (C179340) is a candidate that needs its own evidence.
+- The exact OPN is not stocked by LCSC/JLCPCB (searched 2026-12-17 and 2026-12-18). LCSC is held blank by project decision 2026-12-18: BAS16GWX (C179340) is not substituted; adopting it would need its own record and evidence.

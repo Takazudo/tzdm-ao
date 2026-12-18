@@ -233,10 +233,11 @@
       "parent_record_id": null,
       "mpn": "RC0603FR-071R2L",
       "manufacturer": "YAGEO",
-      "lcsc": "",
+      "lcsc": "C137771",
       "package": "R0603",
       "source_ids": [
-        "src-rc0603fr-071r2l-ds"
+        "src-rc0603fr-071r2l-ds",
+        "src-rc0603fr-071r2l-jlcpcb"
       ],
       "fact_ids": [
         "fact-rc0603fr-071r2l-manufacturer",
@@ -247,7 +248,8 @@
         "fact-rc0603fr-071r2l-power",
         "fact-rc0603fr-071r2l-working-voltage",
         "fact-rc0603fr-071r2l-dimensions",
-        "fact-rc0603fr-071r2l-rcwv-squared"
+        "fact-rc0603fr-071r2l-rcwv-squared",
+        "fact-rc0603fr-071r2l-lcsc-identity"
       ],
       "interaction_ids": [],
       "open_domains": []

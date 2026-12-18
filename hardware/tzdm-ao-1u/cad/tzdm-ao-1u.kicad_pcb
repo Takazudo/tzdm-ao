@@ -1646,7 +1646,7 @@
 				)
 			)
 		)
-		(property "LCSC" ""
+		(property "LCSC" "C137771"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -9815,7 +9815,7 @@
 				)
 			)
 		)
-		(property "LCSC" ""
+		(property "LCSC" "C2181873"
 			(at 0 0 0)
 			(layer "B.SilkS")
 			(hide yes)
@@ -13240,7 +13240,7 @@
 				)
 			)
 		)
-		(property "LCSC" ""
+		(property "LCSC" "C1731054"
 			(at 0 0 0)
 			(layer "B.SilkS")
 			(hide yes)
@@ -14353,7 +14353,7 @@
 				)
 			)
 		)
-		(property "LCSC" ""
+		(property "LCSC" "C1731054"
 			(at 0 0 0)
 			(layer "B.SilkS")
 			(hide yes)
@@ -18820,7 +18820,7 @@
 				)
 			)
 		)
-		(property "LCSC" ""
+		(property "LCSC" "C4148360"
 			(at 0 0 0)
 			(layer "B.SilkS")
 			(hide yes)
@@ -25309,7 +25309,7 @@
 				)
 			)
 		)
-		(property "LCSC" ""
+		(property "LCSC" "C4148360"
 			(at 0 0 0)
 			(layer "B.SilkS")
 			(hide yes)

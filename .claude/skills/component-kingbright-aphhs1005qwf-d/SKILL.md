@@ -15,5 +15,5 @@ See the [component catalog](/docs/components/catalog/) and [cross-component rule
 
 ## Open review points
 
-- Not on LCSC/JLCPCB: procurement blocker for JLCPCB assembly.
+- Not on LCSC/JLCPCB (searched 2026-12-17 and 2026-12-18): procurement blocker for JLCPCB assembly. LCSC is held blank by project decision (no substitution); global sourcing or consignment.
 - Footprint pads deviate slightly from the recommended 0.7 x 0.5 / 0.2 gap pattern.
