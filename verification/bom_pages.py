@@ -21,8 +21,8 @@ INVENTORY = '.claude/skills/component-spec-audit/references/inventory.json'
 SELECTION = 'circuit/publication/selection.json'
 SKILLS = '.claude/skills'
 OUT = 'doc/src/content/docs/project/{variant}/bom.mdx'
-# Merge commit of the routed 3U board (#17); the CSVs linked below are the ones hashed on each page.
-PINNED = '87fd1db394203742eb94a089134e1973b212f10a'
+# Source+output commit of the A8 sourcing integration (#22), merged with a regular merge so it stays reachable; the CSVs linked below are the ones hashed on each page.
+PINNED = 'f2cb708927e1bf49dcc67be60cd4064ece9ca2dd'
 REPO = f'https://github.com/Takazudo/tzdm-ao/blob/{PINNED}/'
 REPO_TREE = REPO.replace('/blob/', '/tree/')
 
