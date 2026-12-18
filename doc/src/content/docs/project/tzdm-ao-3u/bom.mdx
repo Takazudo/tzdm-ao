@@ -75,10 +75,12 @@ The inventory marks none of this board's placements as do-not-populate.
 
 | MPN | Ref | Identity | Source | Record |
 |---|---|---|---|---|
-| GRM188R71H104KA93D | C7, C8, C11, C12, C15, C16, C19–C22 | VERIFIED | SOURCE UNAVAILABLE | [grm188r71h104ka93d](/docs/components/records/grm188r71h104ka93d/) |
+| GRM188R71H104KA93D | C7, C8, C11, C12, C15, C16, C19–C22 | UNRESOLVED | SOURCE UNAVAILABLE | [grm188r71h104ka93d](/docs/components/records/grm188r71h104ka93d/) |
 | WQP518MA | J1–J3 | UNRESOLVED | SOURCE UNAVAILABLE | [wqp518ma](/docs/components/records/wqp518ma/) |
 
 Order these by exact manufacturer part number, through global sourcing or consignment: [BAS16GW-QX](#bas16gw-qx), [APHHS1005QWF/D](#aphhs1005qwf-d), [WQP518MA](#wqp518ma).
+
+These have an LCSC code but were not stocked on the sourcing snapshot of 2026-12-18; plan pre-order, global sourcing or consignment (see the [sourcing report](https://github.com/Takazudo/tzdm-ao/blob/f6f664b9bf6def7c8d9603dc6219a187ee74817f/verification/sourcing/sourcing.md)): [ACASA1003U1003P1AT](#acasa1003u1003p1at) (RN2, RN3, stock 0), [FRC32C2B2R2JTP](#frc32c2b2r2jtp) (R1, R2, stock 0).
 
 ## 8 items are not on the board; 6 have no owner record
 
@@ -93,13 +95,13 @@ Order these by exact manufacturer part number, through global sourcing or consig
 | Panel mounting screw M3 × 6 oval head (Doepfer A-100) | 2 slots | Rack hardware | not verified | Unrecorded | unrecorded |
 | M3 hex standoff, 9.0 mm, with its screws, at MH1 | 1 | Hand-fit | not verified | Unrecorded: standoff and M3 head size unsourced | unrecorded |
 
-Quantities and dimensions are the ones the [mechanical report](https://github.com/Takazudo/tzdm-ao/blob/f2cb708927e1bf49dcc67be60cd4064ece9ca2dd/hardware/tzdm-ao-3u/cad/MECHANICAL.md) uses. They are not orders.
+Quantities and dimensions are the ones the [mechanical report](https://github.com/Takazudo/tzdm-ao/blob/f6f664b9bf6def7c8d9603dc6219a187ee74817f/hardware/tzdm-ao-3u/cad/MECHANICAL.md) uses. They are not orders.
 
 ## 1 rejected candidate keeps its evidence
 
 | MPN | Manufacturer | LCSC | Package | Disposition | Evidence |
 |---|---|---|---|---|---|
-| BAT54S,215 | Nexperia | C47546 | SOT23 | Rejected for the AO input clamps; replaced by Diodes Incorporated BAV199-7-F in commit 973a0b8 | [Owner bundle](https://github.com/Takazudo/tzdm-ao/tree/f2cb708927e1bf49dcc67be60cd4064ece9ca2dd/.claude/skills/component-nexperia-bat54s-215) (not published as a record page) |
+| BAT54S,215 | Nexperia | C47546 | SOT23 | Rejected for the AO input clamps; replaced by Diodes Incorporated BAV199-7-F in commit 973a0b8 | [Owner bundle](https://github.com/Takazudo/tzdm-ao/tree/f6f664b9bf6def7c8d9603dc6219a187ee74817f/.claude/skills/component-nexperia-bat54s-215) (not published as a record page) |
 
 Passive candidates rejected during selection are on [A3 passive selection](/docs/research/a3-passive-selection/).
 
@@ -107,8 +109,8 @@ Passive candidates rejected during selection are on [A3 passive selection](/docs
 
 | Input | SHA-256 |
 |---|---|
-| [tzdm-ao-3u-bom-jlcpcb.csv](https://github.com/Takazudo/tzdm-ao/blob/f2cb708927e1bf49dcc67be60cd4064ece9ca2dd/hardware/tzdm-ao-3u/cad/fab/tzdm-ao-3u-bom-jlcpcb.csv) | `b7fd5e64523eb46d` |
-| [tzdm-ao-3u-cpl-jlcpcb.csv](https://github.com/Takazudo/tzdm-ao/blob/f2cb708927e1bf49dcc67be60cd4064ece9ca2dd/hardware/tzdm-ao-3u/cad/fab/tzdm-ao-3u-cpl-jlcpcb.csv) | `4fc02ab2050fecee` |
-| [inventory.json](https://github.com/Takazudo/tzdm-ao/blob/f2cb708927e1bf49dcc67be60cd4064ece9ca2dd/.claude/skills/component-spec-audit/references/inventory.json) | `cc3e39e459ed4041` |
+| [tzdm-ao-3u-bom-jlcpcb.csv](https://github.com/Takazudo/tzdm-ao/blob/f6f664b9bf6def7c8d9603dc6219a187ee74817f/hardware/tzdm-ao-3u/cad/fab/tzdm-ao-3u-bom-jlcpcb.csv) | `b7fd5e64523eb46d` |
+| [tzdm-ao-3u-cpl-jlcpcb.csv](https://github.com/Takazudo/tzdm-ao/blob/f6f664b9bf6def7c8d9603dc6219a187ee74817f/hardware/tzdm-ao-3u/cad/fab/tzdm-ao-3u-cpl-jlcpcb.csv) | `4fc02ab2050fecee` |
+| [inventory.json](https://github.com/Takazudo/tzdm-ao/blob/f6f664b9bf6def7c8d9603dc6219a187ee74817f/.claude/skills/component-spec-audit/references/inventory.json) | `48078d4a34944920` |
 
 `python3 verification/bom_pages.py --check` fails when this page no longer matches its inputs.
