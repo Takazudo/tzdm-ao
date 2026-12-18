@@ -1,15 +1,22 @@
 // Run the pinned tzdm-central importer CLI against one AO usage export: the export must be
 // accepted, and each mutation below must be rejected with the expected message.
-//   node verification/usage/importer-cases.mjs CATALOG_DIR EXPORT.json BOM.json [OTHER_EXPORT.json]
+//   node verification/usage/importer-cases.mjs CATALOG_DIR EXPORT.json BOM.json [OTHER_EXPORT.json] [--previous PREV.json]
 // CATALOG_DIR is a copy of tzdm-central catalog/ with its pinned dependencies installed.
+// OTHER_EXPORT: the other variant cut from the same commit; its part records must be identical.
+// --previous: the same variant's earlier snapshot; its part records are used as master and the part IDs
+// that differ are reported for central review (a changed master needs explicit review, not a failure here).
 import {execFileSync} from 'node:child_process'
 import {createHash} from 'node:crypto'
-import {mkdtempSync, readFileSync, writeFileSync, rmSync} from 'node:fs'
+import {mkdtempSync, readdirSync, readFileSync, writeFileSync, rmSync} from 'node:fs'
 import {tmpdir} from 'node:os'
 import {join, resolve} from 'node:path'
+import {isDeepStrictEqual} from 'node:util'
 
-const [catalog, exportPath, bomPath, otherPath] = process.argv.slice(2)
-if (!bomPath) throw Error('usage: importer-cases.mjs CATALOG_DIR EXPORT.json BOM.json [OTHER_EXPORT.json]')
+const argv = process.argv.slice(2)
+const prevAt = argv.indexOf('--previous')
+const previousPath = prevAt >= 0 ? argv.splice(prevAt, 2)[1] : undefined
+const [catalog, exportPath, bomPath, otherPath] = argv
+if (!bomPath) throw Error('usage: importer-cases.mjs CATALOG_DIR EXPORT.json BOM.json [OTHER_EXPORT.json] [--previous PREV.json]')
 const importer = resolve(catalog, 'import.mjs')
 const sha = b => createHash('sha256').update(b).digest('hex')
 const exportBytes = readFileSync(exportPath)
@@ -17,11 +24,12 @@ const bomBytes = readFileSync(bomPath)
 const dir = mkdtempSync(join(tmpdir(), 'ao-usage-'))
 const dumps = o => JSON.stringify(o, null, 2) + '\n'
 
-function run(exp, bom, digest) {
+function run(exp, bom, digest, out) {
   const e = join(dir, 'export.json'), b = join(dir, 'bom.json')
   writeFileSync(e, exp); writeFileSync(b, bom)
   try {
-    return {ok: true, out: execFileSync('node', [importer, e, b, digest], {encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe']}).trim()}
+    const args = [importer, e, b, digest, ...(out ? [out] : [])]
+    return {ok: true, out: execFileSync('node', args, {encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe']}).trim()}
   } catch (err) {
     const msg = String(err.stderr).split('\n').find(l => /^Error: /.test(l)) ?? String(err.stderr)
     return {ok: false, out: msg.replace(/^Error: /, '').trim()}
@@ -72,6 +80,34 @@ for (const [name, expect, fn] of cases) {
   console.log(`${pass ? 'PASS' : 'FAIL'} ${name}: ${r.ok ? 'accepted' : 'rejected'}: ${r.out.slice(0, 160)}`)
 }
 
+// The importer is stateless without a destination: the same input gives the same summary.
+{
+  const digest = sha(exportBytes)
+  const a = run(exportBytes, bomBytes, digest), b = run(exportBytes, bomBytes, digest)
+  const pass = a.ok && b.ok && a.out === b.out
+  if (!pass) failed++
+  console.log(`${pass ? 'PASS' : 'FAIL'} idempotent re-import: ${pass ? 'identical summaries' : a.out + ' / ' + b.out}`)
+}
+
+// Writing a digest-named snapshot must stop until central has reviewed the new parts and blocked IDs.
+{
+  const dest = mkdtempSync(join(tmpdir(), 'ao-usage-dest-'))
+  const r = run(exportBytes, bomBytes, sha(exportBytes), dest)
+  const left = readdirSync(dest)
+  const pass = !r.ok && /review identities first/.test(r.out) && left.length === 0
+  if (!pass) failed++
+  console.log(`${pass ? 'PASS' : 'FAIL'} snapshot write before review: ${r.ok ? 'accepted' : 'rejected'}: ${r.out.slice(0, 80)}; ${left.length} files written`)
+  rmSync(dest, {recursive: true})
+}
+
+const summary = JSON.parse(run(exportBytes, bomBytes, sha(exportBytes)).out)
+console.log(`INFO blocked: ${summary.blocked.join(' ')}; new parts: ${summary.newParts.length}; count ${summary.count}, dnp ${summary.dnp}`)
+const exportData = JSON.parse(exportBytes)
+for (const id of summary.blocked) {
+  const sites = exportData.placements.filter(p => p.part === id).map(p => p.refdes)
+  console.log(`INFO blocked ${id}: ${sites.join(' ')}`)
+}
+
 // Shared part records must be identical across variants, or central would report a canonical conflict.
 if (otherPath) {
   const {validate} = await import(importer)
@@ -80,6 +116,18 @@ if (otherPath) {
   try { validate(JSON.parse(exportBytes), bomBytes, other.parts); msg = 'accepted with the other variant parts as master' }
   catch (e) { msg = 'rejected: ' + e.message; failed++ }
   console.log(`${msg.startsWith('accepted') ? 'PASS' : 'FAIL'} cross-variant canonical parts: ${msg}`)
+}
+if (previousPath) {
+  const {validate} = await import(importer)
+  const prev = JSON.parse(readFileSync(previousPath))
+  const mine = JSON.parse(exportBytes)
+  const changed = mine.parts.filter(p => { const q = prev.parts.find(x => x.id === p.id); return q && !isDeepStrictEqual(p, q) }).map(p => p.id)
+  const added = mine.parts.filter(p => !prev.parts.some(x => x.id === p.id)).map(p => p.id)
+  const dropped = prev.parts.filter(p => !mine.parts.some(x => x.id === p.id)).map(p => p.id)
+  let msg
+  try { validate(mine, bomBytes, prev.parts); msg = 'accepted with the previous snapshot parts as master' }
+  catch (e) { msg = 'rejected: ' + e.message }
+  console.log(`INFO previous snapshot ${prev.revision} as master: ${msg}; changed part records: ${changed.join(' ') || 'none'}; added: ${added.join(' ') || 'none'}; dropped: ${dropped.join(' ') || 'none'}`)
 }
 rmSync(dir, {recursive: true})
 process.exit(failed ? 1 : 0)

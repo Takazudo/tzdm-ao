@@ -1,67 +1,72 @@
-# tzdm-ao-1u · usage export (tzdm-central usage 1.0.0)
+# tzdm-ao-1u · usage exports (tzdm-central usage 1.0.0)
 
-**One export, accepted by the pinned central importer (1daeb01): 91 placements, 0 DNP, 30 part records proposed for review, 2 identities blocked as unresolved (13 sites).** Nothing is imported or selected in central; first import belongs to central's own task.
+**Two immutable snapshots, both accepted by the pinned central importer (1daeb01): `main/a10/default` is the current board, `main/a4/default` is kept byte-identical as history.** Each has 91 placements, 0 DNP, 30 part records proposed for review and 2 identities blocked as unresolved (13 sites). This is the AO digital export only: nothing is imported, admitted or selected in central; first import belongs to central's own task.
 
-| Item | Value |
-| --- | --- |
-| Export | `main/a4/default/usage-v1.json` |
-| Export SHA-256 | `edcc627f2473670c040c2bdd8c7d295a94b79f0d694fba83c812cef9e18c8d7e` |
-| BOM projection | `main/a4/default/bom.json`, SHA-256 `9f65296bb1592e3d66aa3eb75c18742e48734eb556b76e86b27b91123b7186fc` |
-| Source revision (`commit`) | `87fd1db394203742eb94a089134e1973b212f10a`, the merged board commit |
-| Pinned BOM URL | `https://github.com/Takazudo/tzdm-ao/blob/87fd1db394203742eb94a089134e1973b212f10a/hardware/tzdm-ao-1u/cad/fab/tzdm-ao-1u-bom.csv` |
-| Native BOM / CPL retained | `main/a4/default/native/`, SHA-256 `085860ae036201d3a6eaf1769fac700de5a3ba87245178138084a61ed45cd6c3` / `33e7c73552e4bcfc60611abe52bd829177f92309407140b328f3890434de7549`, byte-equal to the 87fd1db blobs |
-| Export revision | the AO commit that adds this directory (`git log -1 -- hardware/tzdm-ao-1u/usage`) |
+| Item | `a10` (current) | `a4` (historical) |
+| --- | --- | --- |
+| Export | `main/a10/default/usage-v1.json` | `main/a4/default/usage-v1.json` |
+| Export SHA-256 | `550c4991df8a761c64a2a4a9bcd431051306aa0d510d961ecca8ca0a1954b2f9` | `edcc627f2473670c040c2bdd8c7d295a94b79f0d694fba83c812cef9e18c8d7e` |
+| BOM projection SHA-256 (`bom.json`) | `9f65296bb1592e3d66aa3eb75c18742e48734eb556b76e86b27b91123b7186fc` | `9f65296bb1592e3d66aa3eb75c18742e48734eb556b76e86b27b91123b7186fc` |
+| Source revision (`commit`) | `8f7ac59d96e021e764a4136b7a5143e1267ed2dd`, the revision-label commit | `87fd1db394203742eb94a089134e1973b212f10a`, the merged board commit |
+| Board label at that commit | silk "rev A10" (`cad/silk.py` REVISION for the `a10` routing) | silk "rev A4" |
+| Pinned BOM URL | `https://github.com/Takazudo/tzdm-ao/blob/8f7ac59d96e021e764a4136b7a5143e1267ed2dd/hardware/tzdm-ao-1u/cad/fab/tzdm-ao-1u-bom.csv` | `https://github.com/Takazudo/tzdm-ao/blob/87fd1db394203742eb94a089134e1973b212f10a/hardware/tzdm-ao-1u/cad/fab/tzdm-ao-1u-bom.csv` |
+| Native BOM / CPL SHA-256 (`native/`) | `4bbdc18277beba04b5b94a2d162bd68b705e5e14dfec81e9b6101bc2f3d021b0` / `7c930d3516ce86e0591db59004dd08afc05ccb10579ebde8fec030f68e036596` | `085860ae036201d3a6eaf1769fac700de5a3ba87245178138084a61ed45cd6c3` / `33e7c73552e4bcfc60611abe52bd829177f92309407140b328f3890434de7549` |
+| Transform script | current `verification/usage/usage.py` | `usage.py` SHA-256 `c64ce131d5ce…` as at 8255ea5 (pinned in `SNAPSHOTS`) |
+| Reconciliation sides (top / bottom) | 38 / 53 | 34 / 57 |
+| Export revision | the AO commit that adds the directory (`git log --diff-filter=A -1 -- <dir>`) | same |
 
-## Path follows the variant's recorded revision
+The projection hash is equal in both snapshots (and across both variants): it carries only refdes, manufacturer, MPN, package and DNP, none of which changed. `a10` differs from `a4` by the A10 reroute (#30: AGND plane on In2, C14, R3, R7, R20, R23, R25, R28 and R30 changed side, CPL changed) and the LCSC codes of #29: the placement `side` of those eight, the supplier/order code/status of C6, R1, R2, R6, RN2 and RN3 (LCSC, verified), the `evidence` lists of five part records (acasa1003u1003p1at, bav199-7-f, c0603c102j5gactu, frc32c2b2r2jtp, rc0603fr-071r2l gain their distributor listing) and the unresolved reason texts, which follow the updated owner bundles.
 
-`main/a4/default`: a4WHY Population `default` is the only population: every fitted site is fitted, no DNP and no alternate build exists. Schema patterns force lowercase.
+## Each revision is its own path
+
+`main/<revision>/default` follows the board's recorded label, lowercased because the schema patterns force lowercase. A changed delivered design gets a new label and a new snapshot; an existing snapshot is never re-cut. Population `default` is the only population: every fitted site is fitted, no DNP and no alternate build exists.
 
 ## Projection is the native BOM bound to inventory identity
 
 Rows are in refdes order with exactly `refdes, manufacturer, mpn, package, dnp`. The refdes set is the native BOM Designator column; manufacturer, MPN and package come from the inventory line that places the refdes (package is the inventory's manufacturer package string, not the KiCad footprint name, which is in each part's `footprint`). Inventory lines with `identity_state` UNRESOLVED (`grm188r71h104ka93d`: C7, C8, C11, C12, C15, C16, C19–C22; `wqp518ma`: J1–J3) get null identity and an `unresolved` entry carrying the owner bundle's open-coverage reason and source. The JST PHR-3 housing and SPH-002T contacts have no placements (external harness) and are not exported.
 
-The BOM URL points at the native CSV at 87fd1db as the contract requires; `bom.sha256` is the hash of the projection, not of the CSV (the CSV hash is in `transform.json` and `reconciliation.json`).
+The BOM URL points at the native CSV at the snapshot commit, which precedes the export commit as the contract requires; `bom.sha256` is the hash of the projection, not of the CSV (the CSV hash is in `transform.json` and `reconciliation.json`).
 
 ## Field derivation is mechanical and traceable
 
 - `normalizedValue`: inventory `function`. `ratings`: PASS ABSOLUTE_MAXIMUM facts of the owner record (RECOMMENDED_OPERATION if none), each with its fact ID. `tolerance`: PASS `*-tolerance`/`*-tol` facts, else "not stated in retained primary evidence".
 - `datasheet`: first AVAILABLE MANUFACTURER_PRIMARY source of the record; `revision` is document number plus revision; `date` is the retrieval date, because the evidence carries document dates in free text.
-- `symbol.sha256`: the exact `(symbol …)` block in `hardware/shared/lib/tzdm-ao.kicad_sym`; `footprint.sha256`: the `.kicad_mod` file in `hardware/shared/lib/tzdm-ao.pretty`, both at 87fd1db.
-- Placements: `role` from the schematic Role field, `side` from the CPL, `assembly` machine for SMD and hand for THT footprints (manufacturability review: hand or selective joints). Supplier is LCSC with the inventory code and the distributor-listing retrieval date (`verified`); lines without a code are `none recorded` / `unassigned` / `unverified` dated at the 87fd1db commit date (2026-12-18). `substitution` is `held`; `alternates`, `assembled` and `bench` are empty because nothing was observed.
+- `symbol.sha256`: the exact `(symbol …)` block in `hardware/shared/lib/tzdm-ao.kicad_sym`; `footprint.sha256`: the `.kicad_mod` file in `hardware/shared/lib/tzdm-ao.pretty`, both at the snapshot commit.
+- Placements: `role` from the schematic Role field, `side` from the CPL, `assembly` machine for SMD and hand for THT footprints (manufacturability review: hand or selective joints). Supplier is LCSC with the inventory code and the distributor-listing retrieval date (`verified`); lines without a code (`a10`: aphhs1005qwf-d, bas16gw-qx, wqp518ma) are `none recorded` / `unassigned` / `unverified` dated at the snapshot commit date (2026-12-18 for both). `substitution` is `held`; `alternates`, `assembled` and `bench` are empty because nothing was observed.
 
 ## Transformation proof binds sources to outputs
 
-`verification/usage/usage.py` stage 1 reads only Git blobs at 87fd1db (inventory, owner bundle files, shared sheet, symbol library, footprints, native BOM and CPL) and writes `source.json` (inputs listed with SHA-256) and the `native/` copies; stage 2 reads only those retained files and writes `bom.json` and `usage-v1.json`. `transform.json` records the script hash, retained-input hashes, output hashes and counts.
+`verification/usage/usage.py` lists every snapshot in `SNAPSHOTS`. Stage 1 reads only Git blobs at the snapshot commit (inventory, owner bundle files, shared sheet, symbol library, footprints, native BOM and CPL; for `a10` also the board file, to check the label) and writes `source.json` (inputs listed with SHA-256) and the `native/` copies; stage 2 reads only those retained files and writes `bom.json` and `usage-v1.json`. `transform.json` records the script hash, retained-input hashes, output hashes and counts. The historical snapshot keeps the hash of the script version that cut it; `--check` verifies that hash against the blob at 8255ea5.
 
 ```sh
-python3 verification/usage/usage.py --check    # in verification/validate.sh; Git tier skipped in shallow clones
+python3 verification/usage/usage.py --check                # in verification/validate.sh
+python3 verification/usage/usage.py --check --require-git  # exit 4 instead of 0 when a pinned commit is absent
 ```
+
+A snapshot whose commit is absent (shallow clone) is printed `NOT ATTESTED`: only the retained-file rebuild ran, which is not attestation.
 
 ## Independent reconciliation matches all five views
 
-`verification/usage/reconcile.py` (separately written, needs KiCad 10.0.9 pcbnew) compares the native BOM, CPL, kicad-cli XML netlist of `tzdm-ao-1u.kicad_sch`, board footprints via pcbnew and inventory placements with the projection and export: 91 fitted in every view, 0 DNP, identical footprints and sides per refdes, TP1–TP6 (and board-only MH1) excluded from BOM. Result: `reconciliation.json`, verdict MATCH.
+`verification/usage/reconcile.py` (separately written, needs KiCad 10.0.9 pcbnew) compares, per snapshot commit, the native BOM, CPL, kicad-cli XML netlist of `tzdm-ao-1u.kicad_sch`, board footprints via pcbnew and inventory placements with the projection and export: 91 fitted in every view, 0 DNP, identical footprints and sides per refdes, TP1–TP6 excluded from BOM, export commit equal to the pin. Result: `reconciliation.json` in each snapshot, verdict MATCH. An absent commit exits 4 (not run).
 
 ```sh
 /usr/bin/python3 verification/usage/reconcile.py --check
 ```
 
-## Central import commands for the later task
+## Central importer accepts both snapshots; 5 part records changed since `a4`
 
 In a clean tzdm-central checkout at 1daeb01 (Node 24, pnpm 11.5.2), after `pnpm install --frozen-lockfile`:
 
 ```sh
-node catalog/import.mjs AO/hardware/tzdm-ao-1u/usage/main/a4/default/usage-v1.json \
-  AO/hardware/tzdm-ao-1u/usage/main/a4/default/bom.json edcc627f2473670c040c2bdd8c7d295a94b79f0d694fba83c812cef9e18c8d7e
+node catalog/import.mjs AO/hardware/tzdm-ao-1u/usage/main/a10/default/usage-v1.json \
+  AO/hardware/tzdm-ao-1u/usage/main/a10/default/bom.json 550c4991df8a761c64a2a4a9bcd431051306aa0d510d961ecca8ca0a1954b2f9
 node AO/verification/usage/importer-cases.mjs catalog \
-  AO/hardware/tzdm-ao-1u/usage/main/a4/default/usage-v1.json \
-  AO/hardware/tzdm-ao-1u/usage/main/a4/default/bom.json \
-  AO/hardware/tzdm-ao-3u/usage/card/a5-r1/default/usage-v1.json
+  AO/hardware/tzdm-ao-1u/usage/main/a10/default/usage-v1.json \
+  AO/hardware/tzdm-ao-1u/usage/main/a10/default/bom.json \
+  AO/hardware/tzdm-ao-3u/usage/card/a5-r2/default/usage-v1.json \
+  --previous AO/hardware/tzdm-ao-1u/usage/main/a4/default/usage-v1.json
 ```
 
-Take the expected digest from this README or the reviewed AO commit, never from the file being checked. Observed output of the first command (2026-12-17, catalog copied to a scratch dir):
+Take the expected digest from this README or the reviewed AO commit, never from the file being checked. Observed 2026-12-18 (catalog copied to a scratch dir, ajv 8.20.0 from the frozen lockfile): the first command prints count 91, dnp 0, blocked `grm188r71h104ka93d` (C7, C8, C11, C12, C15, C16, C19–C22) and `wqp518ma` (J1–J3), and the same 30 new parts as `a4`. `importer-cases.mjs` passes all 20 cases for each snapshot: accept unchanged; reject stale export digest (twice), stale BOM hash, duplicate reference (placements and projection), wrong package (part and projection), DNP change (placement and projection), unknown property (top level, placement, part), wrong version (1.0.1, 2.0.0), identity on an unresolved site, BOM URL off the export commit; identical summaries on re-import; writing a snapshot to a destination directory stops at `review identities first` with no file written; and the part records equal the other variant's from the same commit (no canonical conflict).
 
-```
-{"variant":"tzdm-ao-1u","board":"main","revision":"a4","population":"default","count":91,"dnp":0,"blocked":["grm188r71h104ka93d","wqp518ma"],"newParts":["acasa1003u1003p1at","acasn1002u1002p1at","apg1005sec-e-t","aphhs1005qwf-d","b3b-ph-k-s","bas16gw-qx","bav199-7-f","c0603c102j5gactu","cc0603jrnpo9bn100","cc0603jrnpo9bn220","cl10a105kb8nnnc","cl31a106kbhnnne","cl31b475kbhnnne","frc32c2b2r2jtp","lm393bipwr","opa4197ipwr","ptv09a-4020f-b103","rc0603fr-07100kl","rc0603fr-07100rl","rc0603fr-0710kl","rc0603fr-0710ml","rc0603fr-071kl","rc0603fr-071ml","rc0603fr-071r2l","rc0603fr-0722k1l","rc0603fr-074k7l","rc1210fr-07499rl","ref5050aidgkr","ss14-e3-61t","tmux7412frrpr"]}
-```
-
-`importer-cases.mjs` passed all 18 cases: accept unchanged; reject stale export digest (twice), stale BOM hash, duplicate reference (placements and projection), wrong package (part and projection), DNP change (placement and projection), unknown property (top level, placement, part), wrong version (1.0.1, 2.0.0), identity on an unresolved site, BOM URL off the export commit; and the shared part records are accepted against the other variant's as master (no canonical conflict). Writing a snapshot with a destination directory stops at `review identities first`, as intended until central reviews the 30 new parts and 2 blocked IDs.
+With `--previous`, the `a4` part records used as master give `canonical conflict acasa1003u1003p1at`: five records (acasa1003u1003p1at, bav199-7-f, c0603c102j5gactu, frc32c2b2r2jtp, rc0603fr-071r2l) gained a distributor-listing evidence URL, none were added or dropped. Central must review those five as a changed master and select one revision per board and population (the `a10` snapshot supersedes `a4`; project.mjs rejects overlapping active revisions).

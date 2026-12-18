@@ -1,9 +1,9 @@
 #!/usr/bin/python3
 """Independent reconciliation of the AO usage BOM projections (second code path).
 
-Written separately from usage.py and sharing no code with it. For each variant it rebuilds the
-reference sets from five native views of the pinned commit and compares them with the committed
-bom.json / usage-v1.json:
+Written separately from usage.py and sharing no code with it. For each snapshot (pinned commit) and
+variant it rebuilds the reference sets from five native views of that commit and compares them with
+the committed bom.json / usage-v1.json:
 
   native BOM CSV, native CPL CSV, KiCad XML netlist exported from the variant schematic with
   kicad-cli, footprints of the variant board read through pcbnew, inventory.json placements.
@@ -11,6 +11,9 @@ bom.json / usage-v1.json:
 Needs KiCad 10 (kicad-cli and the pcbnew module, i.e. /usr/bin/python3).
   /usr/bin/python3 verification/usage/reconcile.py          # write reconciliation.json files
   /usr/bin/python3 verification/usage/reconcile.py --check  # recompute and compare
+
+A snapshot whose commit is absent from the object store (shallow clone) is reported NOT ATTESTED and
+the run exits 4 (not run), never 0: a skip is not attestation.
 """
 import csv
 import hashlib
@@ -26,12 +29,17 @@ from pathlib import Path
 import pcbnew
 
 REPO = Path(__file__).resolve().parents[2]
-PIN = '87fd1db394203742eb94a089134e1973b212f10a'
-CASES = {
-    'tzdm-ao-1u': ('hardware/tzdm-ao-1u/usage/main/a4/default', 'tzdm-ao-1u-bom.csv', 'tzdm-ao-1u-cpl.csv',
-                   'tzdm-ao-1u.kicad_sch', 'tzdm-ao-1u.kicad_pcb'),
-    'tzdm-ao-3u': ('hardware/tzdm-ao-3u/usage/card/a5-r1/default', 'tzdm-ao-3u-bom-jlcpcb.csv',
-                   'tzdm-ao-3u-cpl-jlcpcb.csv', 'tzdm-ao-3u.kicad_sch', 'tzdm-ao-3u.kicad_pcb'),
+FILES = {
+    'tzdm-ao-1u': ('tzdm-ao-1u-bom.csv', 'tzdm-ao-1u-cpl.csv', 'tzdm-ao-1u.kicad_sch', 'tzdm-ao-1u.kicad_pcb'),
+    'tzdm-ao-3u': ('tzdm-ao-3u-bom-jlcpcb.csv', 'tzdm-ao-3u-cpl-jlcpcb.csv', 'tzdm-ao-3u.kicad_sch',
+                   'tzdm-ao-3u.kicad_pcb'),
+}
+# pinned commit -> usage directory per variant
+SNAPSHOTS = {
+    '87fd1db394203742eb94a089134e1973b212f10a': {'tzdm-ao-1u': 'hardware/tzdm-ao-1u/usage/main/a4/default',
+                                                 'tzdm-ao-3u': 'hardware/tzdm-ao-3u/usage/card/a5-r1/default'},
+    '8f7ac59d96e021e764a4136b7a5143e1267ed2dd': {'tzdm-ao-1u': 'hardware/tzdm-ao-1u/usage/main/a10/default',
+                                                 'tzdm-ao-3u': 'hardware/tzdm-ao-3u/usage/card/a5-r2/default'},
 }
 
 
@@ -39,8 +47,12 @@ def digest(b):
     return hashlib.sha256(b).hexdigest()
 
 
-def unpack(dest):
-    tar = subprocess.run(['git', '-C', str(REPO), 'archive', '--format=tar', PIN, 'hardware',
+def present(pin):
+    return subprocess.run(['git', '-C', str(REPO), 'cat-file', '-e', pin + '^{commit}'], capture_output=True).returncode == 0
+
+
+def unpack(dest, pin):
+    tar = subprocess.run(['git', '-C', str(REPO), 'archive', '--format=tar', pin, 'hardware',
                           '.claude/skills/component-spec-audit/references/inventory.json'],
                          check=True, capture_output=True).stdout
     with tarfile.open(fileobj=BytesIO(tar)) as t:
@@ -54,8 +66,8 @@ def ordered(refs):
     return sorted(refs, key=key)
 
 
-def reconcile(tree, variant):
-    usage_dir, bom_name, cpl_name, sch_name, pcb_name = CASES[variant]
+def reconcile(tree, variant, pin, usage_dir):
+    bom_name, cpl_name, sch_name, pcb_name = FILES[variant]
     cad = tree / 'hardware' / variant / 'cad'
     findings = []
 
@@ -108,9 +120,10 @@ def reconcile(tree, variant):
     proj = {r['refdes']: r for r in rows}
     expect(len(proj) == len(rows), 'projection repeats a reference')
     expect(export['bom']['sha256'] == digest((out / 'bom.json').read_bytes()), 'export BOM hash differs from bom.json')
+    expect(export['commit'] == pin, f'export commit {export["commit"][:7]} is not the pinned {pin[:7]}')
     expect(export['bom']['url'].endswith('/' + str((cad / 'fab' / bom_name).relative_to(tree))), 'export BOM URL path')
     for name, data in ((bom_name, bom_csv), (cpl_name, cpl_csv)):
-        expect((out / 'native' / name).read_bytes() == data, f'retained native/{name} differs from {PIN[:7]}')
+        expect((out / 'native' / name).read_bytes() == data, f'retained native/{name} differs from {pin[:7]}')
 
     fitted = {
         'native_bom': set(bom_refs),
@@ -157,7 +170,7 @@ def reconcile(tree, variant):
         expect(pl[ref]['dnp'] == proj.get(ref, {}).get('dnp'), f'{ref} export DNP differs from projection')
 
     return dict(
-        variant=variant, commit=PIN, tool='kicad-cli ' + subprocess.run(['kicad-cli', 'version'], capture_output=True,
+        variant=variant, commit=pin, tool='kicad-cli ' + subprocess.run(['kicad-cli', 'version'], capture_output=True,
                                                                          text=True).stdout.strip(),
         projection_sha256=export['bom']['sha256'],
         native=dict(bom_sha256=digest(bom_csv), cpl_sha256=digest(cpl_csv)),
@@ -171,25 +184,32 @@ def reconcile(tree, variant):
 
 def main():
     check = '--check' in sys.argv[1:]
-    failed = False
-    with tempfile.TemporaryDirectory() as tmp:
-        tree = Path(tmp)
-        unpack(tree)
-        for variant, case in CASES.items():
-            rep = reconcile(tree, variant)
-            data = (json.dumps(rep, indent=2) + '\n').encode()
-            target = REPO / case[0] / 'reconciliation.json'
-            if check:
-                same = target.exists() and target.read_bytes() == data
-                failed |= not same
-                print(f'{variant}: {rep["verdict"]}, committed reconciliation {"matches" if same else "DIFFERS"}')
-            else:
-                target.write_bytes(data)
-                print(f'{variant}: {rep["verdict"]} {rep["fitted_counts"]} dnp {rep["dnp_counts"]}')
-            failed |= rep['verdict'] != 'MATCH'
-            for f in rep['findings']:
-                print('  ', f)
-    sys.exit(1 if failed else 0)
+    failed, absent = False, []
+    for pin, cases in SNAPSHOTS.items():
+        if not present(pin):
+            absent.append(pin)
+            for variant, usage_dir in cases.items():
+                print(f'{variant} {usage_dir}: NOT ATTESTED, commit {pin[:7]} absent (shallow clone?)')
+            continue
+        with tempfile.TemporaryDirectory() as tmp:
+            tree = Path(tmp)
+            unpack(tree, pin)
+            for variant, usage_dir in cases.items():
+                rep = reconcile(tree, variant, pin, usage_dir)
+                data = (json.dumps(rep, indent=2) + '\n').encode()
+                target = REPO / usage_dir / 'reconciliation.json'
+                if check:
+                    same = target.exists() and target.read_bytes() == data
+                    failed |= not same
+                    print(f'{variant} {usage_dir} @ {pin[:7]}: {rep["verdict"]}, '
+                          f'committed reconciliation {"matches" if same else "DIFFERS"}')
+                else:
+                    target.write_bytes(data)
+                    print(f'{variant} {usage_dir} @ {pin[:7]}: {rep["verdict"]} {rep["fitted_counts"]} dnp {rep["dnp_counts"]}')
+                failed |= rep['verdict'] != 'MATCH'
+                for f in rep['findings']:
+                    print('  ', f)
+    sys.exit(1 if failed else 4 if absent else 0)
 
 
 if __name__ == '__main__':

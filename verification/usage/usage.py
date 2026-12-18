@@ -5,11 +5,16 @@ Stage 1 (extract) reads only Git blobs of the pinned source revision and writes 
 byte copies of the native BOM and CPL. Stage 2 (build) reads only those retained files and writes
 bom.json (the exact source BOM projection) and usage-v1.json. transform.json binds the stages.
 
-  python3 verification/usage/usage.py            # regenerate every export in place
-  python3 verification/usage/usage.py --check    # regenerate in memory and compare byte for byte
+  python3 verification/usage/usage.py                 # regenerate every snapshot in place
+  python3 verification/usage/usage.py --check         # regenerate in memory and compare byte for byte
+  python3 verification/usage/usage.py --check --require-git   # exit 4 when a pinned commit is absent
 
---check always rebuilds from the retained files. It re-extracts from Git as well when the pinned
-commit object is present, and says so when it is not (shallow clones).
+Each snapshot is pinned to one source commit. Exports are immutable once cut: a new board revision is a
+new snapshot (new revision path, new commit), and the older snapshots stay byte-identical.
+
+--check always rebuilds every snapshot from its retained files. It re-extracts from Git as well when
+the snapshot's commit object is present. When it is absent (shallow clone) the snapshot is reported
+NOT ATTESTED: the retained-file rebuild alone does not prove the export matches its source commit.
 """
 import argparse
 import csv
@@ -23,8 +28,6 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 REPOSITORY = 'Takazudo/tzdm-ao'
-# Merged board commit of both variants; the central contract pins the BOM URL to a preceding revision.
-COMMIT = '87fd1db394203742eb94a089134e1973b212f10a'
 SCRIPT = 'verification/usage/usage.py'
 INVENTORY = '.claude/skills/component-spec-audit/references/inventory.json'
 SHEET = 'hardware/shared/ao.kicad_sch'
@@ -32,16 +35,41 @@ SYMBOLS = 'hardware/shared/lib/tzdm-ao.kicad_sym'
 FOOTPRINTS = 'hardware/shared/lib/tzdm-ao.pretty'
 BUNDLE_FILES = ('manifest.json', 'sources.json', 'facts.json', 'coverage.json', 'routing.json')
 
-VARIANTS = [
-    # board/revision follow each variant's recorded label: 1U silk "rev A4" (cad/silk.py REVISION),
-    # 3U title block and silk "A5-r1" on the "tzdm-ao-3u card" (cad/gen/gen_board.py REVISION).
-    dict(variant='tzdm-ao-1u', board='main', revision='a4', population='default',
-         bom='hardware/tzdm-ao-1u/cad/fab/tzdm-ao-1u-bom.csv',
-         cpl='hardware/tzdm-ao-1u/cad/fab/tzdm-ao-1u-cpl.csv'),
-    dict(variant='tzdm-ao-3u', board='card', revision='a5-r1', population='default',
-         bom='hardware/tzdm-ao-3u/cad/fab/tzdm-ao-3u-bom-jlcpcb.csv',
-         cpl='hardware/tzdm-ao-3u/cad/fab/tzdm-ao-3u-cpl-jlcpcb.csv'),
+NATIVE = {
+    'tzdm-ao-1u': dict(bom='hardware/tzdm-ao-1u/cad/fab/tzdm-ao-1u-bom.csv',
+                       cpl='hardware/tzdm-ao-1u/cad/fab/tzdm-ao-1u-cpl.csv'),
+    'tzdm-ao-3u': dict(bom='hardware/tzdm-ao-3u/cad/fab/tzdm-ao-3u-bom-jlcpcb.csv',
+                       cpl='hardware/tzdm-ao-3u/cad/fab/tzdm-ao-3u-cpl-jlcpcb.csv'),
+}
+
+# One entry per source commit. The central contract pins the BOM URL and commit to a revision that precedes
+# the export commit. board/revision follow each variant's recorded label. A snapshot whose transform.json was
+# written by an earlier version of this script pins that version (sha256 and a commit holding the blob);
+# script=None means the current file (for a new snapshot until it is committed; then pin it). Pinned snapshots are never re-cut. label, when set, is checked in the board file at the commit.
+SNAPSHOTS = [
+    # Merged board commit of both variants: 1U silk "rev A4" (cad/silk.py REVISION), 3U title
+    # block and silk "A5-r1" on the "tzdm-ao-3u card" (cad/gen/gen_board.py REVISION).
+    dict(commit='87fd1db394203742eb94a089134e1973b212f10a',
+         script=dict(sha256='c64ce131d5cecc559254599cbc5e9d07a0ccfe79d798b851a3a1e728084df08b',
+                     commit='8255ea568c6042fc542ed02286146db74ffbb822'),
+         variants=[dict(variant='tzdm-ao-1u', board='main', revision='a4', population='default'),
+                   dict(variant='tzdm-ao-3u', board='card', revision='a5-r1', population='default')]),
+    # Revision-label commit after the A10 1U reroute (#30) and the LCSC additions (#29): 1U silk "rev A10",
+    # 3U title block and silk "A5-r2" (same copper as A5-r1, changed LCSC fields and assembly BOM).
+    dict(commit='8f7ac59d96e021e764a4136b7a5143e1267ed2dd',
+         script=dict(sha256='7cd1cc31a7e6de560acf2900d98aea3069a6658d8fad48532b293660e22f0a2b',
+                     commit='cab2bda5394a748e4bd5ad68ba9cab48525919fc'),
+         variants=[dict(variant='tzdm-ao-1u', board='main', revision='a10', population='default',
+                        label=('hardware/tzdm-ao-1u/cad/tzdm-ao-1u.kicad_pcb', '(gr_text "rev A10"')),
+                   dict(variant='tzdm-ao-3u', board='card', revision='a5-r2', population='default',
+                        label=('hardware/tzdm-ao-3u/cad/tzdm-ao-3u.kicad_pcb', '(rev "A5-r2")'))]),
 ]
+
+
+def snapshot_variants():
+    for snap in SNAPSHOTS:
+        for v in snap['variants']:
+            yield snap, dict(v, commit=snap['commit'], **NATIVE[v['variant']])
 
 
 def sha(data):
@@ -68,8 +96,8 @@ class Git:
         self.commit = commit
         self.read = {}
 
-    def available(self):
-        return subprocess.run(['git', '-C', str(ROOT), 'cat-file', '-e', self.commit + '^{commit}'],
+    def available(self, commit=None):
+        return subprocess.run(['git', '-C', str(ROOT), 'cat-file', '-e', (commit or self.commit) + '^{commit}'],
                               capture_output=True).returncode == 0
 
     def blob(self, path):
@@ -211,7 +239,7 @@ def record_view(git, line, inventory_suppliers, commit_date):
     routes = [r for r in bundle['routing.json']['routes'] if r['record_id'] == rec['record_id']]
     aliases = sorted({a for r in routes for a in r['aliases'].get('mpn', []) if a != line['mpn']})
     supplier = dict(supplier='none recorded', orderCode='unassigned', sourcingDate=commit_date,
-                    status='unverified', basis=f'no supplier in inventory line {line["line_id"]}; date of {COMMIT[:7]}')
+                    status='unverified', basis=f'no supplier in inventory line {line["line_id"]}; date of {git.commit[:7]}')
     codes = {line['lcsc']} - {''} | {s['order_code'] for s in inventory_suppliers if s['supplier'] == 'LCSC'}
     if len(codes) > 1:
         raise SystemExit(f'{line["line_id"]}: conflicting LCSC codes {sorted(codes)}')
@@ -244,9 +272,13 @@ def record_view(git, line, inventory_suppliers, commit_date):
 
 
 def extract(git, v):
-    """Stage 1: Git blobs at COMMIT -> source.json and native byte copies."""
+    """Stage 1: Git blobs at the snapshot commit -> source.json and native byte copies."""
     git.read = {}
     bom_bytes, cpl_bytes = git.blob(v['bom']), git.blob(v['cpl'])
+    if 'label' in v:
+        path, text = v['label']
+        if git.blob(path).decode('utf-8').count(text) != 1:
+            raise SystemExit(f'{v["variant"]}: {path} at {git.commit[:7]} does not carry {text} once')
     inv = git.json(INVENTORY)
     sites = sheet_sites(git.blob(SHEET).decode('utf-8'), v['variant'])
     lib = git.blob(SYMBOLS).decode('utf-8')
@@ -290,7 +322,7 @@ def extract(git, v):
                               dnp=bool(place['dnp'] or line['dnp'] or site['dnp'])))
     source = dict(
         note='Extracted by verification/usage/usage.py from Git blobs of the pinned commit; input of the build stage.',
-        repository=REPOSITORY, commit=COMMIT, commit_date=commit_date,
+        repository=REPOSITORY, commit=git.commit, commit_date=commit_date,
         variant=v['variant'], board=v['board'], revision=v['revision'], population=v['population'],
         native=dict(bom=dict(path=v['bom'], sha256=sha(bom_bytes)), cpl=dict(path=v['cpl'], sha256=sha(cpl_bytes))),
         inputs=[dict(path=p, sha256=h) for p, h in sorted(git.read.items())],
@@ -302,7 +334,7 @@ def extract(git, v):
             'native/' + Path(v['cpl']).name: cpl_bytes}
 
 
-def build(files, v):
+def build(files, v, script_sha):
     """Stage 2: source.json + native copies -> bom.json and usage-v1.json."""
     src = json.loads(files['source.json'])
     bom_bytes = files['native/' + Path(v['bom']).name]
@@ -344,11 +376,10 @@ def build(files, v):
                   unresolved=sorted(unresolved.values(), key=lambda p: p['id']),
                   placements=placements)
     out = {'bom.json': bom, 'usage-v1.json': dump(export)}
-    script = (ROOT / SCRIPT).read_bytes()
     proof = dict(
         note='Transformation proof: stage 1 reads the Git blobs listed in source.json at the commit; stage 2 '
              'reads only the retained files below. Rerun: python3 verification/usage/usage.py --check',
-        script=dict(path=SCRIPT, sha256=sha(script)),
+        script=dict(path=SCRIPT, sha256=script_sha),
         commit=src['commit'],
         retained={k: sha(files[k]) for k in sorted(files) if k == 'source.json' or k.startswith('native/')},
         outputs={k: sha(out[k]) for k in sorted(out)},
@@ -362,50 +393,81 @@ def build(files, v):
 
 
 
+def script_sha(snap, git):
+    """Hash written into transform.json: the current script, or the pinned earlier version."""
+    if snap['script'] is None:
+        return sha((ROOT / SCRIPT).read_bytes()), 'current script'
+    pin = snap['script']
+    if not git.available(pin['commit']):
+        return pin['sha256'], f'pinned script {pin["sha256"][:12]} (commit {pin["commit"][:7]} absent, NOT ATTESTED)'
+    blob = subprocess.run(['git', '-C', str(ROOT), 'show', f'{pin["commit"]}:{SCRIPT}'],
+                          capture_output=True, check=True).stdout
+    if sha(blob) != pin['sha256']:
+        raise SystemExit(f'{SCRIPT} at {pin["commit"][:7]} is not the pinned {pin["sha256"][:12]}')
+    return pin['sha256'], f'pinned script {pin["sha256"][:12]} = {SCRIPT} at {pin["commit"][:7]}'
+
+
+def generate_one(git, v, script):
+    files = extract(git, v)
+    files.update(build(files, v, script))
+    return files
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--check', action='store_true')
+    ap.add_argument('--require-git', action='store_true', help='exit 4 when a pinned commit is absent')
     args = ap.parse_args()
-    git = Git(COMMIT)
     if not args.check:
-        if not git.available():
-            raise SystemExit(f'commit {COMMIT} not in object store')
-        for v in VARIANTS:
-            files = generate_one(git, v)
+        for snap, v in snapshot_variants():
+            if snap['script'] is not None:   # cut by a pinned earlier script: immutable, never re-cut by this code
+                print(f'kept {out_dir(v)} @ {snap["commit"][:7]} (pinned script {snap["script"]["commit"][:7]}; not re-cut)')
+                continue
+            git = Git(snap['commit'])
+            if not git.available():
+                raise SystemExit(f'commit {snap["commit"]} not in object store')
+            files = generate_one(git, v, script_sha(snap, git)[0])
             for name, data in files.items():
                 p = ROOT / out_dir(v) / name
                 p.parent.mkdir(parents=True, exist_ok=True)
                 p.write_bytes(data)
-            print(f'wrote {out_dir(v)}: export {sha(files["usage-v1.json"])} bom {sha(files["bom.json"])}')
+            print(f'wrote {out_dir(v)} @ {snap["commit"][:7]}: export {sha(files["usage-v1.json"])} '
+                  f'bom {sha(files["bom.json"])}')
         return
-    bad = []
-    full = git.available()
-    for v in VARIANTS:
+    bad, absent = [], []
+    for snap, v in snapshot_variants():
+        git = Git(snap['commit'])
+        script, script_note = script_sha(snap, git)
         d = ROOT / out_dir(v)
         names = [p.relative_to(d).as_posix() for p in d.rglob('*')
                  if p.is_file() and p.name not in ('README.md', 'reconciliation.json')]
         committed = {n: (d / n).read_bytes() for n in names}
         retained = {k: committed[k] for k in committed if k == 'source.json' or k.startswith('native/')}
+        if 'source.json' not in retained:
+            bad.append(f'{out_dir(v)} (snapshot missing)')
+            print(f'MISSING {out_dir(v)}')
+            continue
         expect = dict(retained)
-        expect.update(build(retained, v))
+        expect.update(build(retained, v, script))
+        full = git.available()
         if full:
             expect.update(extract(git, v))
-            expect.update(build(expect, v))
-        for n in sorted(set(expect) | set(committed)):
-            if expect.get(n) != committed.get(n):
-                bad.append(f'{out_dir(v)}/{n}')
-    tier = 'retained files and Git blobs at ' + COMMIT[:7] if full else \
-        f'retained files only ({COMMIT[:7]} not in object store, Git re-extraction skipped)'
+            expect.update(build(expect, v, script))
+        else:
+            absent.append(snap['commit'])
+        drift = [n for n in sorted(set(expect) | set(committed)) if expect.get(n) != committed.get(n)]
+        bad += [f'{out_dir(v)}/{n}' for n in drift]
+        tier = f'retained files and Git blobs at {snap["commit"][:7]}' if full else \
+            f'retained files only; NOT ATTESTED: commit {snap["commit"][:7]} absent (shallow clone?), Git re-extraction skipped'
+        print(f'{"DRIFT" if drift else "match"} {out_dir(v)}: {tier}; {script_note}')
     if bad:
         print('usage export drift:', *bad, sep='\n  ')
         sys.exit(1)
-    print(f'usage exports match ({tier})')
-
-
-def generate_one(git, v):
-    files = extract(git, v)
-    files.update(build(files, v))
-    return files
+    if absent:
+        print(f'usage exports match their retained files, but {len(set(absent))} pinned commit(s) are absent: '
+              'a skip is not attestation; fetch full history to attest')
+        sys.exit(4 if args.require_git else 0)
+    print(f'usage exports match ({len(list(snapshot_variants()))} snapshots, all attested against Git)')
 
 
 if __name__ == '__main__':
