@@ -714,7 +714,7 @@
    "assembly_class": "extended",
    "stock_state": "in stock",
    "route": "JLCPCB extended-library assembly",
-   "identity_state": "VERIFIED",
+   "identity_state": "UNRESOLVED",
    "source_state": "SOURCE UNAVAILABLE",
    "jlcpcb": {
     "url": "https://jlcpcb.com/partdetail/C77055",

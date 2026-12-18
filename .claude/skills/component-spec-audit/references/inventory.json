@@ -640,7 +640,7 @@
       "package": "C0603",
       "dnp": false,
       "owner_skill": "component-murata-grm188r71h104ka93d",
-      "identity_state": "VERIFIED",
+      "identity_state": "UNRESOLVED",
       "source_state": "SOURCE UNAVAILABLE",
       "function": "100 nF X7R IC supply decoupling capacitor",
       "placements": [

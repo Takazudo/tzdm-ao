@@ -27,6 +27,7 @@
       ],
       "interaction_ids": [],
       "open_domains": [
+        "electrical-limits",
         "dc-bias"
       ]
     }

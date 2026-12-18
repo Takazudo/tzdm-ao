@@ -29,11 +29,11 @@ This record in the catalog: [GRM188R71H104KA93D](/docs/components/catalog/#rec-g
 
 **Fit:** Fitted
 
-**Identity state:** VERIFIED
+**Identity state:** UNRESOLVED
 
 **Source state:** SOURCE UNAVAILABLE
 
-**Coverage:** 1 open of 3 published
+**Coverage:** 2 open of 3 published
 
 ## Documents and package
 
@@ -84,24 +84,31 @@ Coverage is stated one domain at a time and is never rolled up. A domain marked 
 
 **Coverage ID:** `cov-grm188r71h104ka93d-identity` · **Status:** COVERED
 
-**Reason:** Manufacturer and every code field, including packaging code D (180 mm paper taping), decode from the Murata part-numbering guide (primary); LCSC/JLCPCB order identity C77055 confirmed on the distributor listing (distributor identity only). The A93 individual specification is not decoded.
+**Reason:** LCSC/JLCPCB order identity confirmed for the exact code (distributor identity only).
 
 **Facts in this domain:**
 
-- [`fact-grm188r71h104ka93d-manufacturer`](#fact-grm188r71h104ka93d-manufacturer)
-- [`fact-grm188r71h104ka93d-code`](#fact-grm188r71h104ka93d-code)
 - [`fact-grm188r71h104ka93d-lcsc-identity`](#fact-grm188r71h104ka93d-lcsc-identity)
 
 ### electrical-limits
 
 <EvidenceAnchor id="cov-grm188r71h104ka93d-electrical-limits" />
 
-**Coverage ID:** `cov-grm188r71h104ka93d-electrical-limits` · **Status:** COVERED
+**Coverage ID:** `cov-grm188r71h104ka93d-electrical-limits` · **Status:** OPEN
 
-**Reason:** Nominal 100 nF, +/-10%, X7R and 50 Vdc rated voltage are primary-source decodes of the code from the Murata part-numbering guide. The part-specific specification (test conditions, A93 details) is still SOURCE UNAVAILABLE; COVERED is not hardware sign-off.
+**Reason:** Murata part-specific specification unavailable (403/404) and the mirrored catalog does not list the exact code, so the manufacturer attribution, code decode, capacitance and rated voltage are UNSOURCED. The Murata part-numbering guide (src-grm188r71h104ka93d-numbering, retrieved 2026-12-18) decodes every field of the code consistently (0603, 0.8 mm, X7R, 50 Vdc, 100 nF, +/-10%, D = 180 mm paper taping) but does not list GRM188R71H104KA93D as an existing product, so it corroborates the decode without confirming the exact part; the facts stay UNSOURCED.
 
 **Facts in this domain:**
 
+- [`fact-grm188r71h104ka93d-manufacturer`](#fact-grm188r71h104ka93d-manufacturer)
+- [`fact-grm188r71h104ka93d-code`](#fact-grm188r71h104ka93d-code)
+- [`fact-grm188r71h104ka93d-capacitance`](#fact-grm188r71h104ka93d-capacitance)
+- [`fact-grm188r71h104ka93d-voltage`](#fact-grm188r71h104ka93d-voltage)
+
+**Blocked by:** these facts must be resolved before the domain can close. Each is listed in full under Facts.
+
+- [`fact-grm188r71h104ka93d-manufacturer`](#fact-grm188r71h104ka93d-manufacturer)
+- [`fact-grm188r71h104ka93d-code`](#fact-grm188r71h104ka93d-code)
 - [`fact-grm188r71h104ka93d-capacitance`](#fact-grm188r71h104ka93d-capacitance)
 - [`fact-grm188r71h104ka93d-voltage`](#fact-grm188r71h104ka93d-voltage)
 
@@ -125,9 +132,9 @@ Coverage is stated one domain at a time and is never rolled up. A domain marked 
 
 Each fact keeps its value, its unit, the conditions it holds under, where it came from and how far it has been confirmed as separate fields, because they are separate claims. A value without its conditions is not the same fact, and a verdict is about the evidence for the value, not about the part.
 
-### RECOMMENDED\_OPERATION
+### ABSOLUTE\_MAXIMUM
 
-The range the manufacturer intends the part to be used in. Always narrower than the absolute maximum.
+A never-exceed limit. Reaching it may damage the part; it is not an operating target and there is no margin implied by it.
 
 <EvidenceFact>
   <EvidenceAnchor id="fact-grm188r71h104ka93d-voltage" />
@@ -136,11 +143,11 @@ The range the manufacturer intends the part to be used in. Always narrower than 
 
   **Value:** 50 · **Unit:** `V`
 
-  **Conditions:** nominal value decoded from the Murata part-numbering guide for the code GRM188R71H104KA93D; the guide does not list the exact product or the A93 individual specification; rated DC voltage of a standard (not voltage-derated) product
+  **Conditions:** exact-part specification
 
-  **Verdict:** PASS - primary-source confirmed · **Provenance:** PRIMARY-SPEC
+  **Verdict:** UNSOURCED · **Provenance:** UNVERIFIED
 
-  **Evidence:** [`src-grm188r71h104ka93d-numbering`](#src-grm188r71h104ka93d-numbering) — Part Numbering page 4 (index 3), table 5 Rated Voltage, Standard Product column row 1H
+  **Evidence:** [`src-grm188r71h104ka93d-spec`](#src-grm188r71h104ka93d-spec) — Part-specific specification, specification table row rated voltage
 </EvidenceFact>
 
 ### GUARANTEED\_ELECTRICAL
@@ -154,11 +161,11 @@ A parameter the manufacturer guarantees over the stated conditions, usually with
 
   **Value:** 100 · **Unit:** `nF`
 
-  **Conditions:** nominal value decoded from the Murata part-numbering guide for the code GRM188R71H104KA93D; the guide does not list the exact product or the A93 individual specification; nominal capacitance only (measurement conditions are in the unavailable part-specific specification)
+  **Conditions:** exact-part specification
 
-  **Verdict:** PASS - primary-source confirmed · **Provenance:** PRIMARY-SPEC
+  **Verdict:** UNSOURCED · **Provenance:** UNVERIFIED
 
-  **Evidence:** [`src-grm188r71h104ka93d-numbering`](#src-grm188r71h104ka93d-numbering) — Part Numbering page 4 (index 3), table 6 Capacitance code rule (three-digit pF code)
+  **Evidence:** [`src-grm188r71h104ka93d-spec`](#src-grm188r71h104ka93d-spec) — Part-specific specification, specification table row capacitance
 </EvidenceFact>
 
 ### TYPICAL\_CURVE
@@ -190,11 +197,11 @@ A value this project recorded about how the part is used here — a chosen opera
 
   **Value:** Murata · **Unit:** `NONE`
 
-  **Conditions:** GRM series prefix and part-numbering scheme published by Murata Manufacturing for this code structure
+  **Conditions:** Murata Manufacturing catalog C02E, distributor-hosted mirror copy only
 
-  **Verdict:** PASS - primary-source confirmed · **Provenance:** PRIMARY-SPEC
+  **Verdict:** UNSOURCED · **Provenance:** UNVERIFIED
 
-  **Evidence:** [`src-grm188r71h104ka93d-numbering`](#src-grm188r71h104ka93d-numbering) — Part Numbering page 1 (index 0), table 1 Series, row GRM
+  **Evidence:** [`src-grm188r71h104ka93d-catalog`](#src-grm188r71h104ka93d-catalog) — Catalog title block and Part Numbering section page p5 (index 6)
 </EvidenceFact>
 
 <EvidenceFact>
@@ -202,13 +209,13 @@ A value this project recorded about how the part is used here — a chosen opera
 
   **Fact:** `fact-grm188r71h104ka93d-code`
 
-  **Value:** GRM188R71H104KA93D decodes as GRM series (consumer and industrial), 18 = 1.6x0.8 mm (EIA 0603), 8 = 0.8 mm thickness, R7 = X7R (-55 to 125 C, +/-15%), 1H = 50 Vdc, 104 = 100 nF, K = +/-10%, A93 = individual specification code (not decoded by the guide), D = 180 mm paper taping reel · **Unit:** `NONE`
+  **Value:** GRM188R71H104KA93D decodes as GR M series, 18 = 1.6x0.8 mm (EIA 0603), 8 = 0.8 mm, R7 = X7R, 1H = DC50V, 104 = 100 nF, K = +/-10%, A93 individual specification code, D = paper taping 180 mm reel · **Unit:** `NONE`
 
-  **Conditions:** manufacturer part-numbering guide; the guide decodes fields but does not confirm that this exact product exists
+  **Conditions:** manufacturer part numbering scheme read from a mirror copy; exact-part listing absent
 
-  **Verdict:** PASS - primary-source confirmed · **Provenance:** PRIMARY-SPEC
+  **Verdict:** UNSOURCED · **Provenance:** UNVERIFIED
 
-  **Evidence:** [`src-grm188r71h104ka93d-numbering`](#src-grm188r71h104ka93d-numbering) — Part Numbering pages 1-4 (indices 0-3), tables 1-9
+  **Evidence:** [`src-grm188r71h104ka93d-catalog`](#src-grm188r71h104ka93d-catalog) — Part Numbering section, pages p5-p7 (indices 6-8), code tables
 </EvidenceFact>
 
 <EvidenceFact>
@@ -351,7 +358,6 @@ What the recorded terms on this page mean, in ordinary words. The exact terms ab
 | Recorded term                           | What it means                                                                                                                 |
 | --------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
 | `CONFIRMED - distributor identity only` | A distributor listing confirms which part this is, and nothing more. It carries no electrical, thermal or lifetime authority. |
-| `PASS - primary-source confirmed`       | Confirmed against the manufacturer's own document for this exact part.                                                        |
 | `UNSOURCED`                             | No accepted source backs this value yet. Treat it as a claim, not a fact.                                                     |
 
 ### Provenance
@@ -359,16 +365,15 @@ What the recorded terms on this page mean, in ordinary words. The exact terms ab
 | Recorded term          | What it means                                                |
 | ---------------------- | ------------------------------------------------------------ |
 | `DISTRIBUTOR-IDENTITY` | Taken from a distributor listing. Identity information only. |
-| `PRIMARY-SPEC`         | Taken from the manufacturer's own specification document.    |
 | `UNVERIFIED`           | Recorded, but not yet backed by an accepted source.          |
 
 ### Fact class
 
 | Recorded term           | What it means                                                                                                                                                      |
 | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `ABSOLUTE_MAXIMUM`      | A never-exceed limit. Reaching it may damage the part; it is not an operating target and there is no margin implied by it.                                         |
 | `GUARANTEED_ELECTRICAL` | A parameter the manufacturer guarantees over the stated conditions, usually with minimum, typical and maximum values.                                              |
 | `PROJECT_STATE`         | A value this project recorded about how the part is used here — a chosen operating point, a net assignment, or a derived figure. Not a manufacturer specification. |
-| `RECOMMENDED_OPERATION` | The range the manufacturer intends the part to be used in. Always narrower than the absolute maximum.                                                              |
 | `TYPICAL_CURVE`         | A representative figure read from a characteristic curve. Typical values are not guaranteed and vary part to part.                                                 |
 
 ### Coverage status
@@ -395,9 +400,9 @@ What the recorded terms on this page mean, in ordinary words. The exact terms ab
 
 ### Identity state
 
-| Recorded term | What it means                                                 |
-| ------------- | ------------------------------------------------------------- |
-| `VERIFIED`    | The exact orderable part has been confirmed against a source. |
+| Recorded term | What it means                                                                                                                    |
+| ------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| `UNRESOLVED`  | The exact orderable part is not yet confirmed. Substituting a same-name part from another vendor is not permitted on that basis. |
 
 ### Source state
 

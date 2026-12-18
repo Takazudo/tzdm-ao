@@ -81,11 +81,16 @@ def bom_rows(path: str, rev: str | None) -> dict[str, tuple[str, str]]:
     return refs
 
 
+def consignment(row: dict) -> bool:
+    """A JLCPCB Assembly customer-consignment entry (brand "JLCPCB Assembly", code C9900 plus at least six digits), not an LCSC listing."""
+    return row.get('brand') == 'JLCPCB Assembly' or bool(re.fullmatch(r'C9900\d{6,}', row.get('code') or ''))
+
+
 def classify(mount: str, qty: int, obs: dict) -> tuple[str, str, str]:
     """Return (assembly class, stock state, route) for one line on one board."""
     j = obs.get('jlcpcb')
     if j is None:
-        listed = [r for q in obs.get('searches', []) for r in q['rows'] if r['model'] == obs['mpn'] and not r['code'].startswith('C99')]
+        listed = [r for q in obs.get('searches', []) for r in q['rows'] if r['model'] == obs['mpn'] and not consignment(r)]
         if listed:
             fail(f"{obs['mpn']}: exact listing {listed[0]['code']} found but no LCSC code recorded")
         if mount == 'THT':

@@ -20,6 +20,7 @@ ROOT = Path(__file__).resolve().parent.parent
 INVENTORY = '.claude/skills/component-spec-audit/references/inventory.json'
 SELECTION = 'circuit/publication/selection.json'
 SKILLS = '.claude/skills'
+SOURCING = 'verification/sourcing/sourcing.json'
 OUT = 'doc/src/content/docs/project/{variant}/bom.mdx'
 # Source+output commit of the A8 sourcing integration (#22), merged with a regular merge so it stays reachable; the CSVs linked below are the ones hashed on each page.
 PINNED = 'f2cb708927e1bf49dcc67be60cd4064ece9ca2dd'
@@ -345,6 +346,18 @@ def render(variant, conf, lines, candidates, boards):
     if no_code:
         out += ['Order these by exact manufacturer part number, through global sourcing or consignment: '
                 + ', '.join(f"[{cell(r['line']['mpn'])}](#{r['line']['record']['record_id'].removeprefix('rec-')})" for r in no_code) + '.', '']
+
+    sourcing = json.loads(rel(SOURCING).read_text())
+    stock0 = [l for l in sourcing['lines'] if l['assembly_class'] == 'unavailable' and l['refs'].get(variant)]
+    for l in stock0:
+        if l['line_id'] not in lines:
+            fail(f"{SOURCING}: unknown line {l['line_id']}")
+    if stock0:
+        out += [f"These have an LCSC code but were not stocked on the sourcing snapshot of {sourcing['observed_utc'][:10]}; "
+                'plan pre-order, global sourcing or consignment (see the [sourcing report]'
+                f'({REPO}{SOURCING.replace(".json", ".md")})): '
+                + ', '.join(f"[{cell(l['mpn'])}](#{lines[l['line_id']]['record']['record_id'].removeprefix('rec-')}) "
+                            f"({compress(l['refs'][variant])}, {l['stock_state']})" for l in stock0) + '.', '']
 
     off = []
     report = rel(conf['mechanical']).read_text()
