@@ -45,7 +45,7 @@ NATIVE = {
 # One entry per source commit. The central contract pins the BOM URL and commit to a revision that precedes
 # the export commit. board/revision follow each variant's recorded label. A snapshot whose transform.json was
 # written by an earlier version of this script pins that version (sha256 and a commit holding the blob);
-# script=None means the current file. label, when set, is checked in the board file at the commit.
+# script=None means the current file (for a new snapshot until it is committed; then pin it). Pinned snapshots are never re-cut. label, when set, is checked in the board file at the commit.
 SNAPSHOTS = [
     # Merged board commit of both variants: 1U silk "rev A4" (cad/silk.py REVISION), 3U title
     # block and silk "A5-r1" on the "tzdm-ao-3u card" (cad/gen/gen_board.py REVISION).
@@ -56,7 +56,9 @@ SNAPSHOTS = [
                    dict(variant='tzdm-ao-3u', board='card', revision='a5-r1', population='default')]),
     # Revision-label commit after the A10 1U reroute (#30) and the LCSC additions (#29): 1U silk "rev A10",
     # 3U title block and silk "A5-r2" (same copper as A5-r1, changed LCSC fields and assembly BOM).
-    dict(commit='8f7ac59d96e021e764a4136b7a5143e1267ed2dd', script=None,
+    dict(commit='8f7ac59d96e021e764a4136b7a5143e1267ed2dd',
+         script=dict(sha256='7cd1cc31a7e6de560acf2900d98aea3069a6658d8fad48532b293660e22f0a2b',
+                     commit='cab2bda5394a748e4bd5ad68ba9cab48525919fc'),
          variants=[dict(variant='tzdm-ao-1u', board='main', revision='a10', population='default',
                         label=('hardware/tzdm-ao-1u/cad/tzdm-ao-1u.kicad_pcb', '(gr_text "rev A10"')),
                    dict(variant='tzdm-ao-3u', board='card', revision='a5-r2', population='default',
@@ -418,6 +420,9 @@ def main():
     args = ap.parse_args()
     if not args.check:
         for snap, v in snapshot_variants():
+            if snap['script'] is not None:   # cut by a pinned earlier script: immutable, never re-cut by this code
+                print(f'kept {out_dir(v)} @ {snap["commit"][:7]} (pinned script {snap["script"]["commit"][:7]}; not re-cut)')
+                continue
             git = Git(snap['commit'])
             if not git.available():
                 raise SystemExit(f'commit {snap["commit"]} not in object store')
