@@ -23,7 +23,7 @@
    "drc_violations": 0,
    "face_margin": 0.4,
    "footprints": 97,
-   "front": 34,
+   "front": 38,
    "panel": [
     70.8,
     39.65
@@ -31,7 +31,7 @@
    "panel_drc_violations": 0,
    "parity": 0,
    "rail_margin": 0.45,
-   "rear": 63,
+   "rear": 59,
    "tht": [
     "J1",
     "J2",
@@ -40,7 +40,7 @@
     "RV1",
     "RV2"
    ],
-   "tht_relief_min": 0.605,
+   "tht_relief_min": 0.615,
    "unconnected": 0
   }
  },
@@ -54,8 +54,8 @@
   },
   "overlapping courtyard": {
    "first": [
-    "drc: courtyards_overlap ['Footprint C8', 'Footprint J1']",
-    "drc: courtyards_overlap ['Footprint C8', 'Footprint J2']"
+    "drc: courtyards_overlap ['Footprint C8', 'Footprint J2']",
+    "drc: courtyards_overlap ['Footprint C8', 'Footprint J1']"
    ],
    "rejected": true,
    "total": 5
@@ -65,7 +65,7 @@
     "axis: J3 is 0.300 mm from panel hole B_J3"
    ],
    "rejected": true,
-   "total": 26
+   "total": 20
   },
   "wrong footprint": {
    "first": [

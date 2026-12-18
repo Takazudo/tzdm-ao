@@ -4,14 +4,16 @@
 
 On top of check_fit.check (placement, footprints, nets, rail/face envelope, panel holes vs part axes,
 KiCad DRC with schematic parity) this asserts the routed state: zero unrouted connections, no
-tracks on the In1 AGND plane, one continuous filled In1 plane, every zone filled, the Kelvin
+tracks on the AGND plane layer (layout.PLANE_LAYER of the selected routing: In1 for 'a4', In2 for 'a10'),
+one continuous filled AGND plane on that layer, every zone filled, the Kelvin
 topology of OUT_TIP (drive and sense legs meet only at the J3 tip pad, by geometric copper contact),
 the committed fab BOM/CPL against the netlist, the component-spec inventory and the board, placement.json against the board
 (the 3D envelope model is built from it) and the 3D envelope checks of cad/assembly3d.py.
 It also asserts that no silk text sits under a part body (inside any courtyard on its side) and that the
-J4 pinout is on J4's side within silk.J4_PINOUT_REACH of its courtyard. It then rejects eight mutated
+J4 pinout is on J4's side within silk.J4_PINOUT_REACH of its courtyard. It then rejects nine mutated
 copies: missing part, wrong CPL rotation, removed track, shifted jack, moved panel hole, a via and a track
-joining the two Kelvin legs mid-segment, and the J4 pinout moved under the RV2 body. Exit 0 only when the
+joining the two Kelvin legs mid-segment, the J4 pinout moved under the RV2 body, and a signal track on the
+AGND plane layer. Exit 0 only when the
 design passes and every mutation is rejected.
 """
 from math import hypot
@@ -39,7 +41,10 @@ import silk as S  # noqa: E402
 
 BOARD = 'tzdm-ao-1u'
 INVENTORY = ROOT / '.claude/skills/component-spec-audit/references/inventory.json'
-PLANE_MIN_FRACTION = 0.80     # In1 AGND fill area / board area
+PLANE_MIN_FRACTION = 0.80     # plane-layer AGND fill area / board area
+CU = {'In1.Cu': pcbnew.In1_Cu, 'In2.Cu': pcbnew.In2_Cu}
+PLANE = CU[L.PLANE_LAYER]
+INNER = CU[L.INNER_SIGNAL_LAYER]
 POS_TOL = 0.001               # CPL / placement.json vs board, mm
 CRITICAL_NETS = ['/AO/OUT_TIP', '/AO/OUT_SENSE', '/AO/OUT_FB', '/AO/OUT_DRV', '/AO/SUM_SJ', '/AO/INV_SJ',
                  '/AO/ATTEN_SJ', '/AO/REF5', '/AO/REFN5', '/AO/REF_OUT', '/AO/VCC', '/AO/VEE']
@@ -70,26 +75,28 @@ def schematic(sch, work):
 
 def routed(board, fails, info):
     for t in board.GetTracks():
-        if t.GetClass() != 'PCB_VIA' and t.GetLayer() == pcbnew.In1_Cu:
-            fails.append(f'plane: track on In1.Cu ({t.GetNetname()})')
+        if t.GetClass() != 'PCB_VIA' and t.GetLayer() == PLANE:
+            fails.append(f'plane: track on {L.PLANE_LAYER} ({t.GetNetname()})')
             break
     bb = board.GetBoardEdgesBoundingBox()
     area = mm(bb.GetWidth()) * mm(bb.GetHeight())
-    in1 = None
+    plane = None
     for z in board.Zones():
         if not z.IsFilled():
             fails.append(f'zone: {z.GetNetname()} not filled')
         for lay in z.GetLayerSet().Seq():
             polys = z.GetFilledPolysList(lay)
-            if lay == pcbnew.In1_Cu:
-                in1 = (z.GetNetname(), polys.OutlineCount(), polys.Area() / 1e12)
-    if in1 is None:
-        fails.append('plane: no In1.Cu zone')
+            if lay == PLANE:
+                if plane is not None:
+                    fails.append(f'plane: more than one zone on {L.PLANE_LAYER}')
+                plane = (z.GetNetname(), polys.OutlineCount(), polys.Area() / 1e12)
+    if plane is None:
+        fails.append(f'plane: no {L.PLANE_LAYER} zone')
     else:
-        net, outlines, a = in1
-        info['in1_plane'] = dict(net=net, outlines=outlines, area_mm2=round(a, 1), fraction=round(a / area, 3))
+        net, outlines, a = plane
+        info['plane'] = dict(layer=L.PLANE_LAYER, net=net, outlines=outlines, area_mm2=round(a, 1), fraction=round(a / area, 3))
         if net != '/AO/AGND' or outlines != 1 or a / area < PLANE_MIN_FRACTION:
-            fails.append(f'plane: In1 {net} {outlines} outlines, {a / area:.2f} of the board')
+            fails.append(f'plane: {L.PLANE_LAYER} {net} {outlines} outlines, {a / area:.2f} of the board')
 
 
 def _poly(item, layer):
@@ -350,10 +357,10 @@ def mutate(cad, kind):
         t = next(t for t in b.GetTracks() if t.GetClass() != 'PCB_VIA' and t.GetNetname() == '/AO/OUT_FB')
         b.Remove(t)
     elif kind in ('kelvin via bridge', 'kelvin track bridge'):
-        # join the sense and drive lanes in the middle of their longest parallel In2 runs (no shared endpoint)
+        # join the sense and drive lanes in the middle of their longest parallel inner-layer runs (no shared endpoint)
         lane = {}
         for t in b.GetTracks():
-            if t.GetClass() == 'PCB_TRACK' and t.GetNetname() == '/AO/OUT_TIP' and t.GetLayer() == pcbnew.In2_Cu \
+            if t.GetClass() == 'PCB_TRACK' and t.GetNetname() == '/AO/OUT_TIP' and t.GetLayer() == INNER \
                     and t.GetStart().y == t.GetEnd().y:
                 w = round(mm(t.GetWidth()), 2)
                 if t.GetLength() > lane.get(w, (0, None))[0]:
@@ -373,9 +380,18 @@ def mutate(cad, kind):
             t.SetStart(pcbnew.VECTOR2I(x, s.GetStart().y))
             t.SetEnd(pcbnew.VECTOR2I(x, d.GetStart().y))
             t.SetWidth(pcbnew.FromMM(0.15))
-            t.SetLayer(pcbnew.In2_Cu)
+            t.SetLayer(INNER)
             t.SetNet(s.GetNet())
             b.Add(t)
+    elif kind == 'track on plane':
+        # a signal track dropped onto the AGND plane layer across the middle of the board
+        t = pcbnew.PCB_TRACK(b)
+        t.SetStart(pcbnew.VECTOR2I(pcbnew.FromMM(L.ORIGIN[0] + 20.0), pcbnew.FromMM(L.ORIGIN[1] + 19.5)))
+        t.SetEnd(pcbnew.VECTOR2I(pcbnew.FromMM(L.ORIGIN[0] + 50.0), pcbnew.FromMM(L.ORIGIN[1] + 19.5)))
+        t.SetWidth(pcbnew.FromMM(0.15))
+        t.SetLayer(PLANE)
+        t.SetNet(b.FindNet('/AO/REF5'))
+        b.Add(t)
     elif kind == 'silk under body':
         # the J4 pinout dropped onto the front silk at RV2's centre, under the pot body
         t = next(d for d in b.GetDrawings() if d.GetClass() == 'PCB_TEXT' and d.GetText() == S.J4_PINOUT)
@@ -431,7 +447,7 @@ def main():
             report['negative'] = {}
             expect = {'missing part': 'placement', 'wrong cpl rotation': 'cpl', 'removed track': 'unrouted',
                       'shifted jack': 'axis', 'moved panel hole': 'axis', 'kelvin via bridge': 'kelvin',
-                      'kelvin track bridge': 'kelvin', 'silk under body': 'silk'}
+                      'kelvin track bridge': 'kelvin', 'silk under body': 'silk', 'track on plane': 'plane'}
             for kind, tag in expect.items():
                 root = work / kind.replace(' ', '-')
                 cad = mutated_tree(root)

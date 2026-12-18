@@ -72,6 +72,22 @@ LEDS_BY_HP = {
          'D20': dict(role='CLIP', x=66.2, y=28.6, rot=0)},
 }
 J4_BY_HP = {12: dict(x=33.0, y=12.95, rot=0), 14: dict(x=37.6, y=12.95, rot=0)}  # rear, top-entry; pin 1 at origin
+
+# Routing architecture (test/routing-attempts.md, issue #24). 'a4': the continuous AGND plane on In1, tracks on
+# F/In2/B. 'a10': the plane on In2, next to the rear ICs across the 0.0994 prepreg, tracks on F/In1/B, and the
+# precision parts placed before the power-entry chain. Each has its own committed routing session.
+ROUTINGS = {'a4': dict(plane='In1.Cu', inner='In2.Cu', critical_first=False, ses='tzdm-ao-1u.ses'),
+            # wide_refine: extra (window mm, sweeps) refinement passes after the 3 mm one; negotiated: the maze
+            # finisher's rip-up crosses other nets at a growing cost and removes only the copper it hits
+            'a10': dict(plane='In2.Cu', inner='In1.Cu', critical_first=True, ses='tzdm-ao-1u-a10.ses', negotiated=True,
+                        wide_refine=[(8.0, 2), (3.0, 2)]),
+            # the 'a4' placement and routing with the inner layers exchanged: the committed 'a4' session is replayed
+            # with its In2 wires on In1, so the plane moves to In2 with no re-route (every via is a through via)
+            'a10-plane': dict(plane='In2.Cu', inner='In1.Cu', critical_first=False, ses='tzdm-ao-1u.ses',
+                              ses_layers={'In2.Cu': 'In1.Cu'})}
+ROUTING = os.environ.get('AO1U_ROUTING', 'a10')   # production; 'a4' reproduces the A4 board
+PLANE_LAYER = ROUTINGS[ROUTING]['plane']          # AGND only, never tracks
+INNER_SIGNAL_LAYER = ROUTINGS[ROUTING]['inner']   # the inner routing layer; carries the Kelvin legs
 STATIONS = STATIONS_BY_HP[HP]
 LEDS = LEDS_BY_HP[HP]
 J4 = J4_BY_HP[HP]

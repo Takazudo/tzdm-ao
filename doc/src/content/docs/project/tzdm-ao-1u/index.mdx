@@ -14,7 +14,7 @@ The smallest part arrangement needs 51.90 mm with A2 allowances, 2.20 mm more th
 
 | Item | Value |
 | --- | --- |
-| Board | 70.00 × 21.60 mm, 4 layers, 0.8 mm (JLC04081H-3313), In1 one AGND plane over 86 % of the board |
+| Board | 70.00 × 21.60 mm, 4 layers, 0.8 mm (JLC04081H-3313), In2 one AGND plane over 86 % of the board, directly behind the rear ICs and feedback parts |
 | Parts | 91 fitted on 32 lines plus 6 test pads; 34 front, 63 rear |
 | Panel | 70.80 × 39.65 mm, 1.6 mm FR-4, 13 NPTH holes, silk only |
 | Support | Three jack nuts; the bushingless pots carry no panel load. Card stiffness NEEDS BENCH |
@@ -32,7 +32,7 @@ Worst case is 16.15 mm bare and 30.55 mm with a mated PHR-3 plug and its bend vo
 
 ## KiCad DRC: 0 violations, 0 unconnected, 0 parity issues
 
-`check_board.py` also checks the In1 plane, the Kelvin output legs, silk placement, BOM and CPL against the netlist and inventory, and panel holes against part axes. It rejects eight mutated copies.
+`check_board.py` also checks the In2 plane, the Kelvin output legs, silk placement, BOM and CPL against the netlist and inventory, and panel holes against part axes. It rejects nine mutated copies.
 
 ## Sources at the merged commit
 

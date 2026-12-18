@@ -40,3 +40,20 @@ t20 would shorten the summing junctions (`board-review.md`). It needs a rip-up t
 `cad/build.sh` runs `route_board.py` without `--reroute`. That rebuilds the pre-route and imports `route/tzdm-ao-1u.ses`, so the build is deterministic and takes about 40 s. After the import, `route_board.py` moves any router via closer than 0.45 hole-to-hole to another drill the shortest distance that keeps every clearance; the Specctra via clearance does not enforce hole-to-hole.
 
 t21/t22 were needed because the J4 pinout had been placed under the RV2 body on the front silk. The placer now reserves a rear silk window beside J4 before the power-entry chain. Reserving it later leaves no window within 3 mm of J4 (tested after the power-entry chain and after the critical parts). `route_board.py --reroute --seconds N` re-runs freerouting and writes a new session. The maze finisher runs after every import and asserts that nothing is left open.
+
+## A10 (issue #24): the plane moved to In2, RN2/RN3 at U2
+
+**Adopted: routing `a10`** (`cad/layout.py` `ROUTINGS`, default). The A4 board stays reproducible with `AO1U_ROUTING=a4` (byte-identical to the A4 commit) and is the comparator in `routing-compare.md`. Same rules, same clearances, same fit checks; freerouting 2.1.0 (`freerouting-2.1.0.jar`, 66,978,394 bytes, SHA-256 `2c07d58f75dac03782664081e7a58b41c25400d871a9fcf166a2ea6fe60d5def`, the GitHub release asset; the repo pins no hash), `-mt 1`, 1500 s.
+
+| Run | Change | Result |
+| --- | --- | --- |
+| a10 t1 | Plane on In2, tracks on F/In1/B; critical parts before the power-entry chain | 7 open after import; the finisher's whole-net rip-up cycled (IN_PROT ↔ CV_PROT), 6 left. Placement wirelength 1224 vs 1078: R7, R3, R11 stranded 10–25 mm from their nets |
+| a10-plane t2 | Plane on In2, A4 placement, re-routed | 5 open after import; finisher left 4. The A4 placement routes only marginally (A4 t22 needed a lucky snapshot) |
+| a10 t3 | t1 + an 8 mm refinement window (2 sweeps, then 3 mm × 2): wirelength 1070 | freerouting plateau 4; 5 open after import. **The negotiated finisher closes all 5 in 35 s** (committed `route/tzdm-ao-1u-a10.ses`) |
+| a10 t4 (not committed) | t3 with ATTEN_SJ/INV_SJ/SUM_SJ/OUT_FB restricted to B (Specctra `use_layer`) | 10 open; INV_SJ ↔ SUM_SJ cycled, 1 left |
+| a10 t5 (not committed) | t3's session, then the SJ copper off B stripped and re-joined on B by the finisher | routed, but 1259 segments, 133 vias and maze staircases on B; rejected |
+| a10-plane (reference) | A4 session replayed with its In2 wires on In1 | 0 open, identical lengths; kept as `AO1U_ROUTING=a10-plane` for the return-path effect alone |
+
+- The negotiated finisher (`maze.finish(negotiated=True)`, used by `a10`): a walled-in net may cross other unlocked signal copper at a per-cell cost of 4 × 2^(times that net was ripped), and only the segments and vias it actually hits are removed; the victims re-join locally. Afterwards stubs left by partial rip-ups are removed, unless removing one would split its net, in which case its overhanging free end is cut back to its first contact. The A4 whole-net rip-up stays the `a4` path.
+- Why a10 over a10-plane: both give the solid In2 plane next to B. a10 also halves INV_SJ and SUM_SJ, brings RN2/RN3 6 mm closer to U2 and saves 66 mm of copper, at the cost of a longer ATTEN_SJ (13.8 → 20.9, 11.9 on F, 2 vias). Numbers in `board-review.md` and `routing-compare.md`.
+- `route_board.py --reroute --keep DIR` keeps the DSN, router log and both sessions for review.
