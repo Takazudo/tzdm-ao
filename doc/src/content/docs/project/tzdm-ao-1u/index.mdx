@@ -20,6 +20,12 @@ The smallest part arrangement needs 51.90 mm with A2 allowances, 2.20 mm more th
 | Support | Three jack nuts; the bushingless pots carry no panel load. Card stiffness NEEDS BENCH |
 | Assembly | JLC Standard PCBA, two sides; 22 THT joints, selective or hand soldered |
 
+## 3D view: the merged assembly, with envelopes for part bodies
+
+<iframe src="/viewer/tzdm-ao-1u/" title="tzdm-ao-1u interactive 3D viewer" loading="lazy" width="100%" height="760" style={{ border: "0", display: "block" }} />
+
+The viewer shows the merged assembly export: board and panel from KiCad, and each part as its courtyard extruded to a sourced height. Those envelopes are not manufacturer models; the shared pot and jack models are not dimensionally faithful, so they are left out. Board-only and panel-only exports add the silkscreen. Nothing is downloaded until you press **Load 3D model**. The viewer recomputes each file's SHA-256 and refuses one that differs from the hash pinned at build time. Without WebGL it shows the KiCad renders. [Open the larger viewer](/viewer/tzdm-ao-1u/)
+
 ## Depth: 15.8 mm bare, 27.8 mm installed (nominal)
 
 Worst case is 16.15 mm bare and 30.55 mm with a mated PHR-3 plug and its bend volume. The mating and bend figures are A2 trials.

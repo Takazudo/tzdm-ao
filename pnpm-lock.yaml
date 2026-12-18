@@ -17,9 +17,15 @@ importers:
       cf:
         specifier: 1.1.0
         version: 1.1.0(@types/node@22.20.8)
+      esbuild:
+        specifier: 0.28.2
+        version: 0.28.2
       playwright:
         specifier: 1.58.2
         version: 1.58.2
+      three:
+        specifier: 0.180.0
+        version: 0.180.0
       wrangler:
         specifier: 4.173.1
         version: 4.173.1(@types/node@22.20.8)
@@ -1336,6 +1342,9 @@ packages:
   supports-color@10.2.2:
     resolution: {integrity: sha512-SS+jx45GF1QjgEXQx4NJZV9ImqmO2NPz5FNsIHrsDjh2YsHnawpan7SNQ1o8NuhrbHZy9AZhIoCUiCeaW/C80g==}
     engines: {node: '>=18'}
+
+  three@0.180.0:
+    resolution: {integrity: sha512-o+qycAMZrh+TsE01GqWUxUIKR1AL0S8pq7zDkYOQw8GqfX8b8VoCKYUoHbhiX5j+7hr8XsuHDVU6+gkQJQKg9w==}
 
   three@0.185.1:
     resolution: {integrity: sha512-5aojFCXKwnjBRZvUnt3WFfEcvUJgkN5LlijRFN95hMy8WVkG4I0QNcJE+OuWvuJ0bOdStrbfXn0pkd6/QyiAlg==}
@@ -2676,6 +2685,8 @@ snapshots:
       character-entities-legacy: 3.0.0
 
   supports-color@10.2.2: {}
+
+  three@0.180.0: {}
 
   three@0.185.1: {}
 
