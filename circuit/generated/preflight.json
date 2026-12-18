@@ -45,9 +45,9 @@
     ]
   },
   "sources": {
-    "available": 95,
-    "selected": 95,
-    "linkable": 69,
+    "available": 96,
+    "selected": 96,
+    "linkable": 70,
     "ids": [
       "src-acasa1003u1003p1at-a2-limits",
       "src-acasa1003u1003p1at-ds",
@@ -141,6 +141,7 @@
       "src-tmux7412frrpr-lcsc",
       "src-tmux7412frrpr-project",
       "src-wqp518ma-drawing",
+      "src-wqp518ma-drawing-tayda",
       "src-wqp518ma-lcsc-listing",
       "src-wqp518ma-primary-unavailable",
       "src-wqp518ma-project"
@@ -276,151 +277,151 @@
     {
       "key": "source.sourceId",
       "decision": "PUBLISH",
-      "emitted": 95,
+      "emitted": 96,
       "withheld": 0
     },
     {
       "key": "source.documentTitle",
       "decision": "PUBLISH",
-      "emitted": 95,
+      "emitted": 96,
       "withheld": 0
     },
     {
       "key": "source.documentNumber",
       "decision": "PUBLISH",
-      "emitted": 95,
+      "emitted": 96,
       "withheld": 0
     },
     {
       "key": "source.revision",
       "decision": "PUBLISH",
-      "emitted": 95,
+      "emitted": 96,
       "withheld": 0
     },
     {
       "key": "source.documentDate",
       "decision": "PUBLISH",
-      "emitted": 95,
+      "emitted": 96,
       "withheld": 0
     },
     {
       "key": "source.retrievalDate",
       "decision": "PUBLISH",
-      "emitted": 95,
+      "emitted": 96,
       "withheld": 0
     },
     {
       "key": "source.authorityClass",
       "decision": "PUBLISH",
-      "emitted": 95,
+      "emitted": 96,
       "withheld": 0
     },
     {
       "key": "source.availability",
       "decision": "PUBLISH",
-      "emitted": 95,
+      "emitted": 96,
       "withheld": 0
     },
     {
       "key": "source.locator",
       "decision": "PUBLISH",
-      "emitted": 95,
+      "emitted": 96,
       "withheld": 0
     },
     {
       "key": "source.printedPageLabel",
       "decision": "PUBLISH",
-      "emitted": 95,
+      "emitted": 96,
       "withheld": 0
     },
     {
       "key": "source.physicalPdfPageIndex",
       "decision": "DENY",
       "emitted": 0,
-      "withheld": 95
+      "withheld": 96
     },
     {
       "key": "source.authoritativeUrl",
       "decision": "PUBLISH",
-      "emitted": 69,
+      "emitted": 70,
       "withheld": 0
     },
     {
       "key": "source.alternateAuthoritativeUrl",
       "decision": "DENY",
       "emitted": 0,
-      "withheld": 95
+      "withheld": 96
     },
     {
       "key": "source.sha256",
       "decision": "DENY",
       "emitted": 0,
-      "withheld": 95
+      "withheld": 96
     },
     {
       "key": "source.evidenceExtract",
       "decision": "DENY",
       "emitted": 0,
-      "withheld": 95
+      "withheld": 96
     },
     {
       "key": "fact.factId",
       "decision": "PUBLISH",
-      "emitted": 404,
+      "emitted": 405,
       "withheld": 0
     },
     {
       "key": "fact.class",
       "decision": "PUBLISH",
-      "emitted": 404,
+      "emitted": 405,
       "withheld": 0
     },
     {
       "key": "fact.value",
       "decision": "PUBLISH",
-      "emitted": 404,
+      "emitted": 405,
       "withheld": 0
     },
     {
       "key": "fact.unit",
       "decision": "PUBLISH",
-      "emitted": 404,
+      "emitted": 405,
       "withheld": 0
     },
     {
       "key": "fact.conditions",
       "decision": "PUBLISH",
-      "emitted": 404,
+      "emitted": 405,
       "withheld": 0
     },
     {
       "key": "fact.locator",
       "decision": "PUBLISH",
-      "emitted": 404,
+      "emitted": 405,
       "withheld": 0
     },
     {
       "key": "fact.provenance",
       "decision": "PUBLISH",
-      "emitted": 404,
+      "emitted": 405,
       "withheld": 0
     },
     {
       "key": "fact.verdict",
       "decision": "PUBLISH",
-      "emitted": 404,
+      "emitted": 405,
       "withheld": 0
     },
     {
       "key": "fact.dependsOn",
       "decision": "PUBLISH",
-      "emitted": 404,
+      "emitted": 405,
       "withheld": 0
     },
     {
       "key": "fact.expression",
       "decision": "PUBLISH",
-      "emitted": 404,
+      "emitted": 405,
       "withheld": 0
     },
     {
@@ -1296,6 +1297,12 @@
       "reason": "ABSOLUTE_HTTP_URL"
     },
     {
+      "sourceId": "src-wqp518ma-drawing-tayda",
+      "url": "https://www.taydaelectronics.com/datasheets/files/w-qp-518ma_drawings.pdf",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
       "sourceId": "src-wqp518ma-lcsc-listing",
       "url": "https://www.lcsc.com/product-detail/C53058333.html",
       "decision": "ALLOW",
@@ -1317,11 +1324,11 @@
   "counts": {
     "generatedPages": 38,
     "publishedCoverageDomains": 154,
-    "publishedFacts": 404,
+    "publishedFacts": 405,
     "publishedIntegrationRules": 0,
     "publishedInteractions": 18,
     "publishedPinMaps": 34,
     "publishedRecords": 34,
-    "publishedSources": 95
+    "publishedSources": 96
   }
 }

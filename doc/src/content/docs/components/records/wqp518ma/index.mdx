@@ -115,6 +115,7 @@ Coverage is stated one domain at a time and is never rolled up. A domain marked 
 
 - [`fact-wqp518ma-body`](#fact-wqp518ma-body)
 - [`fact-wqp518ma-terminals`](#fact-wqp518ma-terminals)
+- [`fact-wqp518ma-sleeve-tab`](#fact-wqp518ma-sleeve-tab)
 - [`fact-wqp518ma-panel-hardware`](#fact-wqp518ma-panel-hardware)
 - [`fact-wqp518ma-mechanical-fit`](#fact-wqp518ma-mechanical-fit)
 
@@ -122,6 +123,7 @@ Coverage is stated one domain at a time and is never rolled up. A domain marked 
 
 - [`fact-wqp518ma-body`](#fact-wqp518ma-body)
 - [`fact-wqp518ma-terminals`](#fact-wqp518ma-terminals)
+- [`fact-wqp518ma-sleeve-tab`](#fact-wqp518ma-sleeve-tab)
 - [`fact-wqp518ma-panel-hardware`](#fact-wqp518ma-panel-hardware)
 - [`fact-wqp518ma-mechanical-fit`](#fact-wqp518ma-mechanical-fit)
 
@@ -147,7 +149,7 @@ Coverage is stated one domain at a time and is never rolled up. A domain marked 
 
 **Coverage ID:** `cov-wqp518ma-procurement` · **Status:** OPEN
 
-**Reason:** Stock 0 and no allocation (UNSOURCED).
+**Reason:** Held blank by project decision: stock 0, pre-sale, no allocation (UNSOURCED).
 
 **Facts in this domain:**
 
@@ -216,9 +218,9 @@ A value this project recorded about how the part is used here — a chosen opera
 
   **Fact:** `fact-wqp518ma-listing`
 
-  **Value:** LCSC C53058333 WQP-WQP518MA (QingPu), stock 0 on 2026-12-17; JLCPCB rows are JLCPCB Assembly consignment codes only. · **Unit:** `NONE`
+  **Value:** LCSC C53058333 WQP-WQP518MA (QingPu), stock 0 and pre-sale on 2026-12-18 (stock 0 also on 2026-12-17); JLCPCB rows other than C53058333 are JLCPCB Assembly consignment codes only, all stock 0. · **Unit:** `NONE`
 
-  **Conditions:** Listing observation.
+  **Conditions:** Listing observation 2026-12-18; responses retained in .circuit-cache/sources/src-wqp518ma-lcsc-a8/, src-wqp518ma-jlcpcb/ and jlc-search-wqp518ma/ (per-query SHA-256 in extract.json); also recorded in verification/sourcing/observations.json.
 
   **Verdict:** NOT APPLICABLE · **Provenance:** UNVERIFIED
 
@@ -260,11 +262,25 @@ A value this project recorded about how the part is used here — a chosen opera
 
   **Value:** `pin1_sleeve`=0.6 x 1.3 at -6.48; `pin2_tn`=0.6 x 1.5 at -3.38; `pin3_tip`=0.5 x 1.5 at +4.92; `project_drills_mm`=T 1.43, TN 1.42, S 1.22 round · **Unit:** `mm`
 
-  **Conditions:** A 1.5 mm wide blade cannot pass a 1.42 mm round hole if 1.5 is the blade width; slot/oval or larger drills may be required.
+  **Conditions:** PCB LAYOUT (TOP VIEW) callouts, src-wqp518ma-drawing PDF index 0 (same numbers on the corroborating src-wqp518ma-drawing-tayda copy). The drawing does not say whether they are terminal sections or board openings. The front view dimensions the sleeve tab as 0.8 wide where the pin-1 callout is 1.3, and the side view draws terminals 2/3 about 0.25 thick (scaled, undimensioned) where the callouts are 0.6/0.5, so the callouts are not usable as guaranteed maximum blade sizes. Long side drawn tangential (perpendicular to the pin row). Fit decided by the hardware/coupons/wqp518ma-fit bench measurement.
 
   **Verdict:** NEEDS BENCH · **Provenance:** UNVERIFIED
 
   **Evidence:** [`src-wqp518ma-drawing`](#src-wqp518ma-drawing) — PCB LAYOUT (TOP VIEW) figure callouts, physical PDF index 0
+</EvidenceFact>
+
+<EvidenceFact>
+  <EvidenceAnchor id="fact-wqp518ma-sleeve-tab" />
+
+  **Fact:** `fact-wqp518ma-sleeve-tab`
+
+  **Value:** `tab_below_body_mm`=1.5; `tab_width_mm`=0.8 · **Unit:** `mm`
+
+  **Conditions:** Front view of src-wqp518ma-drawing (manufacturer mirror), PDF index 0: the sleeve terminal (1) at the body bottom face before its bend. The section at the PCB plane is not dimensioned.
+
+  **Verdict:** NEEDS BENCH · **Provenance:** UNVERIFIED
+
+  **Evidence:** [`src-wqp518ma-drawing`](#src-wqp518ma-drawing) — Front view (left figure), dimensions 0.8 and 1.5 at the sleeve tab, physical PDF index 0
 </EvidenceFact>
 
 <EvidenceFact>
@@ -286,9 +302,9 @@ A value this project recorded about how the part is used here — a chosen opera
 
   **Fact:** `fact-wqp518ma-procurement-allocation`
 
-  **Value:** LCSC C53058333 stock 0; JLCPCB offers only consignment (JLCPCB Assembly) codes; three per board (J1-J3), THT. · **Unit:** `NONE`
+  **Value:** HOLD: the LCSC field stays blank on both boards. LCSC C53058333 (WQP-WQP518MA) had stock 0 and was pre-sale on 2026-12-18 and the spec string WQP518MA is not the listed model string, so the listing is not adopted (project decision 2026-12-18, no substitution); JLCPCB offers only consignment (JLCPCB Assembly) codes; three per board (J1-J3), THT, hand/THT soldering from consigned parts. · **Unit:** `NONE`
 
-  **Conditions:** Dated 2026-12-17; stock is an observation, not an allocation, consignment acceptance or order.
+  **Conditions:** Dated 2026-12-18; stock is an observation, not an allocation, consignment acceptance or order. Revisit only with a spec change to the exact orderable string plus stock or an accepted consignment.
 
   **Verdict:** UNSOURCED · **Provenance:** UNVERIFIED
 
@@ -302,7 +318,7 @@ A value this project recorded about how the part is used here — a chosen opera
 
   **Value:** Land pattern, solder joint, placement and board fit not physically checked on either variant. · **Unit:** `NONE`
 
-  **Conditions:** Applies to tzdm-ao-1u and tzdm-ao-3u boards; layout is HOLD.
+  **Conditions:** Applies to tzdm-ao-1u and tzdm-ao-3u boards; layout is HOLD. Footprint frame and all six placements checked by hardware/shared/test/check\_jack\_footprint.py (geometry and mapping only). Deciding measurement: per-terminal max diagonal at 0.3/0.8 mm below the seating face on >= 5 jacks from the fitted lot; keep the held drills only if it is \<= 1.04 (S) / 1.24 (TN) / 1.25 (T) mm and coupon site C0 seats flat by finger pressure.
 
   **Verdict:** NEEDS BENCH · **Provenance:** PROJECT-CHOICE
 
@@ -369,14 +385,34 @@ Every document cited above, with its identification, when it was retrieved, and 
 | Document number | WQP-WQP518MA                   |
 | Revision        | VER 1                          |
 | Document date   | 2019-08-02 (PDF creation date) |
-| Retrieved       | 2026-12-17                     |
+| Retrieved       | 2026-12-18                     |
 | Printed page    | PAGE 1 OF 1                    |
 
-**Locator:** Title block row MODEL NO WQP-WQP518MA; front, side and PCB LAYOUT (TOP VIEW) figures; SPECIFICATION list; parts table rows 1-5
+**Locator:** Title block row MODEL NO WQP-WQP518MA; front, side and PCB LAYOUT (TOP VIEW) figures; SPECIFICATION list; parts table rows 1-5. Front view (left figure): sleeve terminal (1) leaves the body bottom, dimensioned 0.8 wide and 1.5 below the body. PCB LAYOUT (TOP VIEW) (right figure): callout rectangles drawn with the long side perpendicular to the pin row; no 'hole', 'slot' or 'terminal' wording.
 
 **Availability:** AVAILABLE
 
 **Document URL:** [https://datasheet.lcsc.com/datasheet/pdf/7a6a35ad61f85bdb7f245bd6401824f6.pdf?productCode=C53058333](https://datasheet.lcsc.com/datasheet/pdf/7a6a35ad61f85bdb7f245bd6401824f6.pdf?productCode=C53058333)
+
+### w-qp-518ma\_drawings.pdf (Tayda Electronics recomposition of the Qingpu WQP518MA drawing)
+
+<EvidenceAnchor id="src-wqp518ma-drawing-tayda" />
+
+**Source ID:** `src-wqp518ma-drawing-tayda` · **Authority:** MANUFACTURER\_MIRROR
+
+| Field           | Recorded value                 |
+| --------------- | ------------------------------ |
+| Document number | not stated in source           |
+| Revision        | not stated in source           |
+| Document date   | 2021-08-12 (PDF creation date) |
+| Retrieved       | 2026-12-18                     |
+| Printed page    | none printed                   |
+
+**Locator:** Single page: front view figure (top left), side view figure (bottom left), SCHEMATIC and PCB LAYOUT (TOP VIEW) figures (right)
+
+**Availability:** AVAILABLE
+
+**Document URL:** [https://www.taydaelectronics.com/datasheets/files/w-qp-518ma\_drawings.pdf](https://www.taydaelectronics.com/datasheets/files/w-qp-518ma_drawings.pdf)
 
 ### LCSC product page C53058333
 

@@ -101,6 +101,7 @@
     "src-apg1005sec-e-t-project",
     "src-apg1005sec-e-t-lcsc",
     "src-wqp518ma-drawing",
+    "src-wqp518ma-drawing-tayda",
     "src-wqp518ma-lcsc-listing",
     "src-wqp518ma-primary-unavailable",
     "src-wqp518ma-project",
@@ -178,6 +179,7 @@
     "src-apg1005sec-e-t-project",
     "src-apg1005sec-e-t-lcsc",
     "src-wqp518ma-drawing",
+    "src-wqp518ma-drawing-tayda",
     "src-wqp518ma-lcsc-listing",
     "src-wqp518ma-project",
     "src-ptv09a-4020f-b103-ds",
@@ -379,7 +381,7 @@
   ],
   "expect": {
     "records": 34,
-    "sources": 95,
+    "sources": 96,
     "integrationRules": 0,
     "packages": 0
   }

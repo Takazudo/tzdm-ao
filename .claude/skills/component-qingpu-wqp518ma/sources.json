@@ -10,14 +10,34 @@
       "document_date": "2019-08-02 (PDF creation date)",
       "authoritative_url": "https://datasheet.lcsc.com/datasheet/pdf/7a6a35ad61f85bdb7f245bd6401824f6.pdf?productCode=C53058333",
       "alternate_authoritative_url": "",
-      "retrieval_date": "2026-12-17",
+      "retrieval_date": "2026-12-18",
       "authority_class": "MANUFACTURER_MIRROR",
       "sha256": "579fcc1a49665b088530ecf4569badcfba5dd953afc1cc4f673ae54ff53f4eef",
       "availability": "AVAILABLE",
       "physical_pdf_page_index": 0,
       "printed_page_label": "PAGE 1 OF 1",
-      "locator": "Title block row MODEL NO WQP-WQP518MA; front, side and PCB LAYOUT (TOP VIEW) figures; SPECIFICATION list; parts table rows 1-5",
-      "evidence_extract": "Manufacturer-authored single-page drawing served by the LCSC datasheet host (no Qingpu-hosted copy found). Front 9 x (6 + 4.5) mm with bushing axis 6 from top, 4.5 from bottom; body depth 9; bushing 5.5 incl. 1.00 collar, thread dia 6, thread 4.5; terminals extend 3.5. PCB layout: pin 3 (tip) 0.5 x 1.5 at 4.92 from axis; pin 2 0.6 x 1.5 at 3.38 other side; pin 1 0.6 x 1.3 at 6.48. Rating DC 30 V 0.5 A; contact resistance <= 0.03 ohm; life 5000 cycles; tolerance +/-0.15."
+      "locator": "Title block row MODEL NO WQP-WQP518MA; front, side and PCB LAYOUT (TOP VIEW) figures; SPECIFICATION list; parts table rows 1-5. Front view (left figure): sleeve terminal (1) leaves the body bottom, dimensioned 0.8 wide and 1.5 below the body. PCB LAYOUT (TOP VIEW) (right figure): callout rectangles drawn with the long side perpendicular to the pin row; no 'hole', 'slot' or 'terminal' wording.",
+      "evidence_extract": "Manufacturer-authored single-page drawing served by the LCSC datasheet host (no Qingpu-hosted copy found). Front 9 x (6 + 4.5) mm with bushing axis 6 from top, 4.5 from bottom; body depth 9; bushing 5.5 incl. 1.00 collar, thread dia 6, thread 4.5; terminals extend 3.5. PCB layout: pin 3 (tip) 0.5 x 1.5 at 4.92 from axis; pin 2 0.6 x 1.5 at 3.38 other side; pin 1 0.6 x 1.3 at 6.48. Rating DC 30 V 0.5 A; contact resistance <= 0.03 ohm; life 5000 cycles; tolerance +/-0.15. Re-fetched 2026-12-18: HTTP 200 application/pdf, 63304 bytes, same SHA-256. PDF producer 'Any DWG to PDF Converter', created 2019-08-02, modified 2023-11-06; vector, no extractable text. Title block TOLERANCE +/-0.15, ANGLES +/-1.5 deg, SCALE 3:1, VER 1; DESIGNER/CHECK/APPROVED blank. Front view: sleeve tab 0.8 wide, 1.5 below body bottom. Authority: the manufacturer's own drawing (Qingpu title block) served from a distributor (LCSC) host, hence MANUFACTURER_MIRROR, not primary. Corroborated, not upgraded, by src-wqp518ma-drawing-tayda.",
+      "retained_path": ".circuit-cache/sources/src-wqp518ma-drawing-lcsc/document.pdf"
+    },
+    {
+      "source_id": "src-wqp518ma-drawing-tayda",
+      "record_id": "rec-wqp518ma",
+      "document_title": "w-qp-518ma_drawings.pdf (Tayda Electronics recomposition of the Qingpu WQP518MA drawing)",
+      "document_number": "not stated in source",
+      "revision": "not stated in source",
+      "document_date": "2021-08-12 (PDF creation date)",
+      "authoritative_url": "https://www.taydaelectronics.com/datasheets/files/w-qp-518ma_drawings.pdf",
+      "alternate_authoritative_url": "",
+      "retrieval_date": "2026-12-18",
+      "authority_class": "MANUFACTURER_MIRROR",
+      "sha256": "e268002a622e9818141dc0177840efea94fb2e2a6ab6d57e5646d2efe549afe7",
+      "availability": "AVAILABLE",
+      "physical_pdf_page_index": 0,
+      "printed_page_label": "none printed",
+      "locator": "Single page: front view figure (top left), side view figure (bottom left), SCHEMATIC and PCB LAYOUT (TOP VIEW) figures (right)",
+      "evidence_extract": "Corroboration only, weaker than a mirror: a raster recomposition by a reseller (PDF creator Serif Affinity Photo 1.9.2, producer PDFlib+PDI 9.2.0p5) with the title block removed; the page names neither the manufacturer nor the model, so it cannot establish identity and no fact rests on it alone. HTTP 200 application/pdf, 123826 bytes. Same dimensions as src-wqp518ma-drawing: 9/8/6 width, 6 + 4.5 axis, 5.5 bushing, 9 body, 3.5 terminals, 8.3, 3.1000, 4.92/3.38/6.48, callouts 0.5X1.5 (3), 0.6X1.5 (2), 0.6X1.3 (1), sleeve tab 0.8 / 1.5. No title block, no tolerance block.",
+      "retained_path": ".circuit-cache/sources/src-wqp518ma-drawing-tayda/document.pdf"
     },
     {
       "source_id": "src-wqp518ma-lcsc-listing",
@@ -35,7 +55,7 @@
       "physical_pdf_page_index": 0,
       "printed_page_label": "web page",
       "locator": "Identity section: title row and productModel/brandNameEn/stockNumber fields",
-      "evidence_extract": "Title \"WQP-WQP518MA | Audio Connectors | QingPu\"; stockNumber 0 on 2026-12-17. JLCPCB search also lists consignment rows C9900052034 and \"WQP-WQP518MA / WQP-PJ398SM\" C9900009788 (JLCPCB Assembly).",
+      "evidence_extract": "Title \"WQP-WQP518MA | Audio Connectors | QingPu\"; stockNumber 0 on 2026-12-17. JLCPCB search also lists consignment rows C9900052034 and \"WQP-WQP518MA / WQP-PJ398SM\" C9900009788 (JLCPCB Assembly). Re-observed 2026-12-18 (A8): LCSC C53058333 productModel WQP-WQP518MA, brand QingPu, stockNumber 0, isPreSale true, minPacketNumber 500; JLCPCB partdetail C53058333 overseasStockCount 0, assemblyMode manualWeld. JLCPCB search 'WQP518MA' returned C9900126111 (WQP518MA), C9900052034, C9900079089, C9900091464 (WQP-WQP518MA), C9900325702 (WQP-WQP518MA-BM) and C9900009788 (WQP-WQP518MA / WQP-PJ398SM), all brand 'JLCPCB Assembly' consignment rows with stock 0, plus C53058333.",
       "retained_path": ".circuit-cache/sources/lcsc/C53058333.html"
     },
     {

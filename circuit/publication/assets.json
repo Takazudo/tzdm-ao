@@ -19,7 +19,7 @@
     },
     {
       "path": "viewer/tzdm-ao-3u/tzdm-ao-3u-card-viewer.glb",
-      "reason": "Interactive 3D viewer model for tzdm-ao-3u: byte-identical copy of the merged hardware/tzdm-ao-3u/cad/fab/3d/tzdm-ao-3u-card-viewer.glb (SHA-256 e4feff441b25571c61ec8417dfcbee0d79425c6e825dc99b786d15a572e6c2da), pinned in circuit/publication/viewers.json and re-checked by doc/viewer/build.mjs and verification/publication.py."
+      "reason": "Interactive 3D viewer model for tzdm-ao-3u: byte-identical copy of the merged hardware/tzdm-ao-3u/cad/fab/3d/tzdm-ao-3u-card-viewer.glb (SHA-256 63762a2ba68f539f3a08743c81a22a03fe0b87d58bfe72898dd9615e3a1cfe79), pinned in circuit/publication/viewers.json and re-checked by doc/viewer/build.mjs and verification/publication.py."
     },
     {
       "path": "viewer/tzdm-ao-3u/tzdm-ao-3u-panel-viewer.glb",

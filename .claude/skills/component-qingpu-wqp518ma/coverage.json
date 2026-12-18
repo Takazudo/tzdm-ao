@@ -39,12 +39,14 @@
       "fact_ids": [
         "fact-wqp518ma-body",
         "fact-wqp518ma-terminals",
+        "fact-wqp518ma-sleeve-tab",
         "fact-wqp518ma-panel-hardware",
         "fact-wqp518ma-mechanical-fit"
       ],
       "blocking_fact_ids": [
         "fact-wqp518ma-body",
         "fact-wqp518ma-terminals",
+        "fact-wqp518ma-sleeve-tab",
         "fact-wqp518ma-panel-hardware",
         "fact-wqp518ma-mechanical-fit"
       ]
@@ -67,7 +69,7 @@
       "record_id": "rec-wqp518ma",
       "domain": "procurement",
       "status": "OPEN",
-      "reason": "Stock 0 and no allocation (UNSOURCED).",
+      "reason": "Held blank by project decision: stock 0, pre-sale, no allocation (UNSOURCED).",
       "fact_ids": [
         "fact-wqp518ma-procurement-allocation"
       ],

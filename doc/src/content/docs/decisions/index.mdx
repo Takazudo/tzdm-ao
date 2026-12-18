@@ -14,7 +14,7 @@ OPA4197IPWR (three quads), LM393BIPWR, REF5050AIDGKR and TMUX7412FRRPR carry the
 
 ## Clamps: BAV199-7-F replaces BAT54S,215
 
-The BAT54S Schottky clamp's leakage at 50 °C pulled the simulated input impedance to 94.1 kΩ against the 98–102 kΩ gate. The Diodes Inc. BAV199-7-F low-leakage pair, with the same SOT-23 pin order, replaced it, and the clamp series resistance became 1 kΩ. BAT54S,215 keeps its evidence as a rejected candidate.
+The BAT54S Schottky clamp's leakage at 50 °C pulled the simulated input impedance to 94.1 kΩ against the 98–102 kΩ gate. The Diodes Inc. BAV199-7-F low-leakage pair replaced it, and the clamp series resistance became 1 kΩ. The project symbol and footprint use pin 1 VEE, 2 VCC, 3 clamp node, but the BAV199 pin numbering is not sourced from the Diodes datasheet: neither DS30232 nor the Diodes SOT23 package information prints pin numbers, so the mapping rests on the generic SOT-23 convention (`fact-bav199-7-f-pin-numbers`, UNSOURCED) until a bench or primary check. BAT54S,215 keeps its evidence as a rejected candidate.
 
 ## Compensation: 10 pF and 22 pF feedback capacitors
 

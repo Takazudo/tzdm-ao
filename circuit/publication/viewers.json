@@ -147,7 +147,7 @@
               "role": "card",
               "source": "hardware/tzdm-ao-3u/cad/fab/3d/tzdm-ao-3u-card-viewer.glb",
               "publish": "viewer/tzdm-ao-3u/tzdm-ao-3u-card-viewer.glb",
-              "sha256": "e4feff441b25571c61ec8417dfcbee0d79425c6e825dc99b786d15a572e6c2da",
+              "sha256": "63762a2ba68f539f3a08743c81a22a03fe0b87d58bfe72898dd9615e3a1cfe79",
               "bytes": 3437040,
               "entry": ["card"],
               "fields": { "sha256": "viewer_glb_sha256", "bytes": "viewer_glb_bytes", "name": "viewer_glb" },

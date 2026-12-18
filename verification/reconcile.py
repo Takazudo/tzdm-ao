@@ -301,7 +301,7 @@ def self_test():
     for name, v in (('1U', v1), ('3U', v3)):
         expect(f'{name} an identical duplicate C1 CPL row', v['cpl'], append_copy('C1'), 'C1 on two CPL rows')
         expect(f'{name} a conflicting duplicate C1 CPL row', v['cpl'], append_copy('C1', lambda l: l.replace('Bottom', 'Top')), 'C1 on two CPL rows')
-        expect(f'{name} C999999999 in the blank C6 BOM LCSC cell', v['bom'], sub(r'^(1n 50V C0G,C6,C_0603_1608Metric,)', r'\1C999999999'), "C6: BOM LCSC 'C999999999'")
+        expect(f'{name} C999999999 in the blank J1-J3 BOM LCSC cell', v['bom'], sub(r'^(WQP518MA,"J1,J2,J3",Jack_3\.5mm_QingPu_WQP518MA,)', r'\1C999999999'), "J1: BOM LCSC 'C999999999'")
         expect(f'{name} a CPL row with a missing column', v['cpl'], sub(r'^(C2,[^,\n]*,[^,\n]*,[^,\n]*),[^\n]*$', r'\1'), 'columns')
         expect(f'{name} a CPL row with an extra column', v['cpl'], sub(r'^(C2,[^\n]*)$', r'\1,x'), 'columns')
         expect(f'{name} a CPL row with a non-numeric coordinate', v['cpl'], sub(r'^(C2,)[^,\n]*', r'\1abcmm'), 'malformed')
@@ -320,10 +320,10 @@ def self_test():
     expect('3U a BOM manufacturer that disagrees with the inventory', v3['bom'], lambda t: t.replace('C0603C102J5GACTU,KEMET,', 'C0603C102J5GACTU,Kemet Corp,', 1), 'Manufacturer')
     expect('3U a BOM side that disagrees with the board', v3['bom'], sub(r'^(4\.7u 50V X7R,C3,[^\n]*),bottom,SMD', r'\1,top,SMD'), 'side')
     expect('an inventory code where the BOM and schematic are blank', INVENTORY,
-           lambda t: t.replace('"mpn": "C0603C102J5GACTU",\n      "manufacturer": "KEMET",\n      "lcsc": ""',
-                               '"mpn": "C0603C102J5GACTU",\n      "manufacturer": "KEMET",\n      "lcsc": "C1"', 1), 'C6')
+           lambda t: t.replace('"mpn": "WQP518MA",\n      "manufacturer": "Qingpu",\n      "lcsc": ""',
+                               '"mpn": "WQP518MA",\n      "manufacturer": "Qingpu",\n      "lcsc": "C1"', 1), 'J1')
     expect('a schematic code where the BOM and inventory are blank', SHARED,
-           lambda t: re.sub(r'(\(property "Reference" "C6"[^\n]*\n(?:[^\n]*\n)*?\s*\(property "LCSC" )""', r'\1"C1"', t, count=1), 'C6')
+           lambda t: re.sub(r'(\(property "Reference" "J1"[^\n]*\n(?:[^\n]*\n)*?\s*\(property "LCSC" )""', r'\1"C1"', t, count=1), 'J1')
     # A blank code is a valid sourcing hold only when schematic, BOM and inventory are all blank together.
     accept('C3 held blank in schematic, both BOMs and the inventory', {
         INVENTORY: lambda t: t.replace('"lcsc": "C51205"', '"lcsc": ""', 1),

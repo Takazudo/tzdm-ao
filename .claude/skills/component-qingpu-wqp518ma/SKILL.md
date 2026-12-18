@@ -16,5 +16,6 @@ See the [component catalog](/docs/components/catalog/) and [cross-component rule
 ## Open review points
 
 - Only a manufacturer-authored mirror drawing exists (LCSC host); identity, pinout and dimensions stay below primary authority.
-- Footprint drills (1.22..1.43 mm round) versus 0.5..0.6 x 1.3..1.5 mm terminals need a sample fit check.
+- The callouts are not proven blade sections; the held drills stay on HOLD until the hardware/coupons/wqp518ma-fit measurement (see hardware/shared/test/wqp518ma-geometry.md).
+- LCSC is held blank on both boards (project decision 2026-12-18): C53058333 WQP-WQP518MA was stock 0 / pre-sale and is not adopted; JLCPCB rows are consignment only.
 - The bundled WRL is a box centred on the bushing axis; the drawing puts the axis 6 mm from the top and 4.5 mm from the bottom.
