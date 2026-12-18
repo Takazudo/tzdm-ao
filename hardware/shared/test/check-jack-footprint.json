@@ -1,0 +1,325 @@
+{
+ "errors": [],
+ "placements": {
+  "tzdm-ao-1u": {
+   "J1": {
+    "at": [
+     109.5,
+     114.608
+    ],
+    "rotation": 90.0,
+    "pads": {
+     "S": {
+      "world": [
+       103.02,
+       114.608
+      ],
+      "net": "/AO/AGND",
+      "drill": [
+       "round",
+       1.22
+      ]
+     },
+     "T": {
+      "world": [
+       114.42,
+       114.608
+      ],
+      "net": "/AO/IN_TIP",
+      "drill": [
+       "round",
+       1.43
+      ]
+     },
+     "TN": {
+      "world": [
+       106.12,
+       114.608
+      ],
+      "net": "unconnected-(J1-Tip-normal-PadTN)",
+      "drill": [
+       "round",
+       1.42
+      ]
+     }
+    }
+   },
+   "J3": {
+    "at": [
+     164.2,
+     119.5
+    ],
+    "rotation": 0.0,
+    "pads": {
+     "S": {
+      "world": [
+       164.2,
+       113.02
+      ],
+      "net": "/AO/AGND",
+      "drill": [
+       "round",
+       1.22
+      ]
+     },
+     "T": {
+      "world": [
+       164.2,
+       124.42
+      ],
+      "net": "/AO/OUT_TIP",
+      "drill": [
+       "round",
+       1.43
+      ]
+     },
+     "TN": {
+      "world": [
+       164.2,
+       116.12
+      ],
+      "net": "unconnected-(J3-Tip-normal-PadTN)",
+      "drill": [
+       "round",
+       1.42
+      ]
+     }
+    }
+   },
+   "J2": {
+    "at": [
+     109.5,
+     125.042
+    ],
+    "rotation": 90.0,
+    "pads": {
+     "S": {
+      "world": [
+       103.02,
+       125.042
+      ],
+      "net": "/AO/AGND",
+      "drill": [
+       "round",
+       1.22
+      ]
+     },
+     "T": {
+      "world": [
+       114.42,
+       125.042
+      ],
+      "net": "/AO/OFFSET_TIP",
+      "drill": [
+       "round",
+       1.43
+      ]
+     },
+     "TN": {
+      "world": [
+       106.12,
+       125.042
+      ],
+      "net": "unconnected-(J2-Tip-normal-PadTN)",
+      "drill": [
+       "round",
+       1.42
+      ]
+     }
+    }
+   }
+  },
+  "tzdm-ao-3u": {
+   "J1": {
+    "at": [
+     110.0,
+     104.0
+    ],
+    "rotation": 0.0,
+    "pads": {
+     "S": {
+      "world": [
+       110.0,
+       97.52
+      ],
+      "net": "/AO/AGND",
+      "drill": [
+       "round",
+       1.22
+      ]
+     },
+     "T": {
+      "world": [
+       110.0,
+       108.92
+      ],
+      "net": "/AO/IN_TIP",
+      "drill": [
+       "round",
+       1.43
+      ]
+     },
+     "TN": {
+      "world": [
+       110.0,
+       100.62
+      ],
+      "net": "unconnected-(J1-Tip-normal-PadTN)",
+      "drill": [
+       "round",
+       1.42
+      ]
+     }
+    }
+   },
+   "J2": {
+    "at": [
+     110.0,
+     124.0
+    ],
+    "rotation": 0.0,
+    "pads": {
+     "S": {
+      "world": [
+       110.0,
+       117.52
+      ],
+      "net": "/AO/AGND",
+      "drill": [
+       "round",
+       1.22
+      ]
+     },
+     "T": {
+      "world": [
+       110.0,
+       128.92
+      ],
+      "net": "/AO/OFFSET_TIP",
+      "drill": [
+       "round",
+       1.43
+      ]
+     },
+     "TN": {
+      "world": [
+       110.0,
+       120.62
+      ],
+      "net": "unconnected-(J2-Tip-normal-PadTN)",
+      "drill": [
+       "round",
+       1.42
+      ]
+     }
+    }
+   },
+   "J3": {
+    "at": [
+     110.0,
+     144.0
+    ],
+    "rotation": 0.0,
+    "pads": {
+     "S": {
+      "world": [
+       110.0,
+       137.52
+      ],
+      "net": "/AO/AGND",
+      "drill": [
+       "round",
+       1.22
+      ]
+     },
+     "T": {
+      "world": [
+       110.0,
+       148.92
+      ],
+      "net": "/AO/OUT_TIP",
+      "drill": [
+       "round",
+       1.43
+      ]
+     },
+     "TN": {
+      "world": [
+       110.0,
+       140.62
+      ],
+      "net": "unconnected-(J3-Tip-normal-PadTN)",
+      "drill": [
+       "round",
+       1.42
+      ]
+     }
+    }
+   }
+  }
+ },
+ "coupon": {
+  "R0": "ok",
+  "R3": "ok",
+  "SR1": "radial",
+  "R1": "ok",
+  "ST1": "ok",
+  "SR2": "radial",
+  "C0": "ok",
+  "R2": "ok",
+  "ST2": "ok"
+ },
+ "mutations": [
+  {
+   "mutation": "library T drill 1.43 -> 1.30",
+   "rejected": true,
+   "first_error": "library T: drill ('round', 1.3), held ('round', 1.43)"
+  },
+  {
+   "mutation": "library TN drill round -> radial slot 0.9 x 1.8",
+   "rejected": true,
+   "first_error": "library TN: slot long axis radial (along the pin row); the drawing draws it tangential"
+  },
+  {
+   "mutation": "library S and T pad names swapped",
+   "rejected": true,
+   "first_error": "library T: at (0.0, -6.48), expected (0, 4.92) in the barrel-axis frame (drawing pin 3)"
+  },
+  {
+   "mutation": "library TN moved 0.2 mm",
+   "rejected": true,
+   "first_error": "library TN: at (0.0, -3.18), expected (0, -3.38) in the barrel-axis frame (drawing pin 2)"
+  },
+  {
+   "mutation": "1U J1 T drill 1.43 -> 1.30 (placement only)",
+   "rejected": true,
+   "first_error": "tzdm-ao-1u J1 T: drill ('round', 1.3), held ('round', 1.43)"
+  },
+  {
+   "mutation": "3U J2 T slot rotated radial",
+   "rejected": true,
+   "first_error": "tzdm-ao-3u J2 T: slot long axis radial (along the pin row); the drawing draws it tangential"
+  },
+  {
+   "mutation": "1U J3 S/T nets swapped (pin mapping)",
+   "rejected": true,
+   "first_error": "tzdm-ao-1u J3 S: net /AO/OUT_TIP, expected /AO/AGND"
+  },
+  {
+   "mutation": "3U J1 pad S rotated 90 relative to footprint",
+   "rejected": true,
+   "first_error": "tzdm-ao-3u J1 S: pad angle 90.0 not the footprint angle 0.0"
+  },
+  {
+   "mutation": "1U J2 footprint flipped to B.Cu",
+   "rejected": true,
+   "first_error": "tzdm-ao-1u J2: on B.Cu; panel jacks must be on F.Cu"
+  },
+  {
+   "mutation": "3U J3 TN pad shifted off the axis line",
+   "rejected": true,
+   "first_error": "tzdm-ao-3u J3 TN: at (0.25, -3.38), expected (0, -3.38) in the barrel-axis frame (drawing pin 2)"
+  }
+ ],
+ "result": "PASS"
+}

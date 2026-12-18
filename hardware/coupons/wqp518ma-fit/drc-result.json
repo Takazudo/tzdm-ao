@@ -1,0 +1,19 @@
+{
+ "kicad_cli": "10.0.9",
+ "command": "kicad-cli pcb drc --severity-all --exit-code-violations --format json",
+ "coupon": {
+  "exit": 0,
+  "violations": 0,
+  "unconnected": 0,
+  "by_type": {}
+ },
+ "rules-active probe (ring min 0.40)": {
+  "exit": 5,
+  "violations": 27,
+  "unconnected": 0,
+  "by_type": {
+   "annular_width": 27
+  }
+ },
+ "verdict": "PASS"
+}

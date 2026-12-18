@@ -18,6 +18,7 @@ import gzip
 import hashlib
 import io
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -56,13 +57,6 @@ def strip_dates(path):
     t = re.sub(r'(<title>SVG Image created as [^ ]+) date [^<]*', r'\1', t)
     t = re.sub(r"FILE_NAME\s*\(.*?\);", "FILE_NAME('tzdm-ao-3u','',(''),(''),'','','');", t, flags=re.S)
     path.write_text(t)
-
-
-def strip_pdf_dates(path):
-    """Zero the PDF date digits in place (same length, so the xref offsets stay valid)."""
-    b = path.read_bytes()
-    b = re.sub(rb'\(D:[0-9:+\-\']+\)', lambda m: re.sub(rb'[0-9]', b'0', m.group(0)), b)
-    path.write_bytes(b)
 
 
 def netlist(tmp):
@@ -127,8 +121,6 @@ def drawings(out):
     d.mkdir(parents=True, exist_ok=True)
     common = ['--mode-single', '--fit-page-to-board', '--exclude-drawing-sheet']
     jobs = [
-        ('card-assembly-front', BOARD, 'Edge.Cuts,F.Fab,F.SilkS', []),
-        ('card-assembly-rear', BOARD, 'Edge.Cuts,B.Fab,B.SilkS', ['--mirror']),
         ('card-copper-front', BOARD, 'Edge.Cuts,F.Cu', []),
         ('card-copper-in1', BOARD, 'Edge.Cuts,In1.Cu', []),
         ('card-copper-in2', BOARD, 'Edge.Cuts,In2.Cu', []),
@@ -140,10 +132,9 @@ def drawings(out):
         svg = d / f'{name}.svg'
         run('kicad-cli', 'pcb', 'export', 'svg', *common, *extra, '--layers', layers, '-o', svg, src)
         strip_dates(svg)
-    run('kicad-cli', 'pcb', 'export', 'pdf', '--mode-separate', '--layers', 'F.Fab,B.Fab',
-        '--common-layers', 'Edge.Cuts', '--include-border-title', '-o', str(d) + '/', BOARD)
-    for f in d.glob('*.pdf'):
-        strip_pdf_dates(f)
+    # tzdm-ao-3u-assembly-{top,bottom}.{svg,pdf}: drawing-only boards from the shared generator (KiCad python).
+    run(os.environ.get('KICAD_PYTHON', '/usr/bin/python3'), VAR.parent / 'shared' / 'gen' / 'assembly_drawing.py',
+        'tzdm-ao-3u', '--out', d, '--cpl', out / 'tzdm-ao-3u-cpl-jlcpcb.csv')
 
 
 def renders(out):
