@@ -80,7 +80,7 @@ The inventory marks none of this board's placements as do-not-populate.
 
 Order these by exact manufacturer part number, through global sourcing or consignment: [BAS16GW-QX](#bas16gw-qx), [APHHS1005QWF/D](#aphhs1005qwf-d), [WQP518MA](#wqp518ma).
 
-These have an LCSC code but were not stocked on the sourcing snapshot of 2026-12-18; plan pre-order, global sourcing or consignment (see the [sourcing report](https://github.com/Takazudo/tzdm-ao/blob/bf5ab5387e87f80efb1cd9c62c1345822eee1d04/verification/sourcing/sourcing.md)): [ACASA1003U1003P1AT](#acasa1003u1003p1at) (RN2, RN3, stock 0), [FRC32C2B2R2JTP](#frc32c2b2r2jtp) (R1, R2, stock 0).
+These have an LCSC code but were not stocked on the sourcing snapshot of 2026-12-18; plan pre-order, global sourcing or consignment (see the [sourcing report](https://github.com/Takazudo/tzdm-ao/blob/8f7ac59d96e021e764a4136b7a5143e1267ed2dd/verification/sourcing/sourcing.md)): [ACASA1003U1003P1AT](#acasa1003u1003p1at) (RN2, RN3, stock 0), [FRC32C2B2R2JTP](#frc32c2b2r2jtp) (R1, R2, stock 0).
 
 ## 7 items are not on the board; 5 have no owner record
 
@@ -94,13 +94,13 @@ These have an LCSC code but were not stocked on the sourcing snapshot of 2026-12
 | Light guide, Ø1.8 in a Ø2.2 bore | 4 | Hand-fit | not verified | Unrecorded: part, retention and colour open | unrecorded |
 | Panel mounting screw (Ø3.2 holes, Ø5.5 head assumed) | 4 holes | Rack hardware | not verified | Unrecorded | unrecorded |
 
-Quantities and dimensions are the ones the [mechanical report](https://github.com/Takazudo/tzdm-ao/blob/bf5ab5387e87f80efb1cd9c62c1345822eee1d04/hardware/tzdm-ao-1u/test/mechanical.md) uses. They are not orders.
+Quantities and dimensions are the ones the [mechanical report](https://github.com/Takazudo/tzdm-ao/blob/8f7ac59d96e021e764a4136b7a5143e1267ed2dd/hardware/tzdm-ao-1u/test/mechanical.md) uses. They are not orders.
 
 ## 1 rejected candidate keeps its evidence
 
 | MPN | Manufacturer | LCSC | Package | Disposition | Evidence |
 |---|---|---|---|---|---|
-| BAT54S,215 | Nexperia | C47546 | SOT23 | Rejected for the AO input clamps; replaced by Diodes Incorporated BAV199-7-F in commit 973a0b8 | [Owner bundle](https://github.com/Takazudo/tzdm-ao/tree/bf5ab5387e87f80efb1cd9c62c1345822eee1d04/.claude/skills/component-nexperia-bat54s-215) (not published as a record page) |
+| BAT54S,215 | Nexperia | C47546 | SOT23 | Rejected for the AO input clamps; replaced by Diodes Incorporated BAV199-7-F in commit 973a0b8 | [Owner bundle](https://github.com/Takazudo/tzdm-ao/tree/8f7ac59d96e021e764a4136b7a5143e1267ed2dd/.claude/skills/component-nexperia-bat54s-215) (not published as a record page) |
 
 Passive candidates rejected during selection are on [A3 passive selection](/docs/research/a3-passive-selection/).
 
@@ -108,8 +108,8 @@ Passive candidates rejected during selection are on [A3 passive selection](/docs
 
 | Input | SHA-256 |
 |---|---|
-| [tzdm-ao-1u-bom.csv](https://github.com/Takazudo/tzdm-ao/blob/bf5ab5387e87f80efb1cd9c62c1345822eee1d04/hardware/tzdm-ao-1u/cad/fab/tzdm-ao-1u-bom.csv) | `4bbdc18277beba04` |
-| [tzdm-ao-1u-cpl.csv](https://github.com/Takazudo/tzdm-ao/blob/bf5ab5387e87f80efb1cd9c62c1345822eee1d04/hardware/tzdm-ao-1u/cad/fab/tzdm-ao-1u-cpl.csv) | `7c930d3516ce86e0` |
-| [inventory.json](https://github.com/Takazudo/tzdm-ao/blob/bf5ab5387e87f80efb1cd9c62c1345822eee1d04/.claude/skills/component-spec-audit/references/inventory.json) | `48078d4a34944920` |
+| [tzdm-ao-1u-bom.csv](https://github.com/Takazudo/tzdm-ao/blob/8f7ac59d96e021e764a4136b7a5143e1267ed2dd/hardware/tzdm-ao-1u/cad/fab/tzdm-ao-1u-bom.csv) | `4bbdc18277beba04` |
+| [tzdm-ao-1u-cpl.csv](https://github.com/Takazudo/tzdm-ao/blob/8f7ac59d96e021e764a4136b7a5143e1267ed2dd/hardware/tzdm-ao-1u/cad/fab/tzdm-ao-1u-cpl.csv) | `7c930d3516ce86e0` |
+| [inventory.json](https://github.com/Takazudo/tzdm-ao/blob/8f7ac59d96e021e764a4136b7a5143e1267ed2dd/.claude/skills/component-spec-audit/references/inventory.json) | `48078d4a34944920` |
 
 `python3 verification/bom_pages.py --check` fails when this page no longer matches its inputs.
