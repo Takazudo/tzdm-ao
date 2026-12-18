@@ -47,7 +47,7 @@
   "sources": {
     "available": 96,
     "selected": 96,
-    "linkable": 70,
+    "linkable": 69,
     "ids": [
       "src-acasa1003u1003p1at-a2-limits",
       "src-acasa1003u1003p1at-ds",
@@ -343,7 +343,7 @@
     {
       "key": "source.authoritativeUrl",
       "decision": "PUBLISH",
-      "emitted": 70,
+      "emitted": 69,
       "withheld": 0
     },
     {
@@ -1298,9 +1298,9 @@
     },
     {
       "sourceId": "src-wqp518ma-drawing-tayda",
-      "url": "https://www.taydaelectronics.com/datasheets/files/w-qp-518ma_drawings.pdf",
-      "decision": "ALLOW",
-      "reason": "ABSOLUTE_HTTP_URL"
+      "url": "",
+      "decision": "DENY",
+      "reason": "SOURCE_NOT_LINKABLE"
     },
     {
       "sourceId": "src-wqp518ma-lcsc-listing",
