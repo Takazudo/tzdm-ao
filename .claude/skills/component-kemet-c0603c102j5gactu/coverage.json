@@ -6,10 +6,11 @@
       "record_id": "rec-c0603c102j5gactu",
       "domain": "identity",
       "status": "COVERED",
-      "reason": "Manufacturer and complete ordering code decoded from the manufacturer data sheet; no LCSC listing for this exact code was found on 2026-12-17 (KEMET C0603C102J3GACTU C2168445 is a different 25 V code), so lcsc is empty.",
+      "reason": "Manufacturer and complete ordering code decoded from the manufacturer data sheet; LCSC/JLCPCB order identity C2181873 confirmed on the distributor listing on 2026-12-18 (distributor identity only).",
       "fact_ids": [
         "fact-c0603c102j5gactu-manufacturer",
-        "fact-c0603c102j5gactu-code"
+        "fact-c0603c102j5gactu-code",
+        "fact-c0603c102j5gactu-lcsc-identity"
       ],
       "blocking_fact_ids": []
     },

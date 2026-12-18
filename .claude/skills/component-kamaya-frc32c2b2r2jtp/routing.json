@@ -8,7 +8,9 @@
         "mpn": [
           "FRC32C2B2R2JTP"
         ],
-        "lcsc": [],
+        "lcsc": [
+          "C4148360"
+        ],
         "manufacturer": [
           "Kamaya Electric"
         ],
@@ -19,7 +21,8 @@
       "positive": [
         "FRC32C2B2R2JTP",
         "Kamaya Electric FRC32C2B2R2JTP",
-        "2.2 Ohm fusible rail series element FRC32C2B2R2JTP"
+        "2.2 Ohm fusible rail series element FRC32C2B2R2JTP",
+        "C4148360"
       ],
       "negative": [
         "unrelated part ZZ-694921 outside this project"

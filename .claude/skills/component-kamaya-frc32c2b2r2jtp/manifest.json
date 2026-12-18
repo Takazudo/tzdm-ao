@@ -9,11 +9,12 @@
       "parent_record_id": null,
       "mpn": "FRC32C2B2R2JTP",
       "manufacturer": "Kamaya Electric",
-      "lcsc": "",
+      "lcsc": "C4148360",
       "package": "R1206",
       "source_ids": [
         "src-frc32c2b2r2jtp-ds",
-        "src-frc32c2b2r2jtp-a2-limits"
+        "src-frc32c2b2r2jtp-a2-limits",
+        "src-frc32c2b2r2jtp-jlcpcb"
       ],
       "fact_ids": [
         "fact-frc32c2b2r2jtp-manufacturer",
@@ -36,7 +37,8 @@
         "fact-frc32c2b2r2jtp-inrush-dissipation",
         "fact-frc32c2b2r2jtp-fault-dissipation",
         "fact-frc32c2b2r2jtp-fault-margin",
-        "fact-frc32c2b2r2jtp-drop-worst"
+        "fact-frc32c2b2r2jtp-drop-worst",
+        "fact-frc32c2b2r2jtp-lcsc-identity"
       ],
       "interaction_ids": [],
       "open_domains": [

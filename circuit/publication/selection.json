@@ -124,7 +124,14 @@
     "src-cc0603jrnpo9bn220-ds",
     "src-cc0603jrnpo9bn220-lcsc",
     "src-cc0603jrnpo9bn220-project",
-    "src-ptv09a-4020f-b103-footprint"
+    "src-ptv09a-4020f-b103-footprint",
+    "src-rc0603fr-071r2l-jlcpcb",
+    "src-acasa1003u1003p1at-jlcpcb",
+    "src-c0603c102j5gactu-jlcpcb",
+    "src-frc32c2b2r2jtp-jlcpcb",
+    "src-grm188r71h104ka93d-numbering",
+    "src-bav199-7-f-sim-rev",
+    "src-bav199-7-f-sot23-package"
   ],
   "linkableSourceIds": [
     "src-acasa1003u1003p1at-ds",
@@ -192,7 +199,10 @@
     "src-cc0603jrnpo9bn100-project",
     "src-cc0603jrnpo9bn220-ds",
     "src-cc0603jrnpo9bn220-lcsc",
-    "src-cc0603jrnpo9bn220-project"
+    "src-cc0603jrnpo9bn220-project",
+    "src-grm188r71h104ka93d-numbering",
+    "src-bav199-7-f-sim-rev",
+    "src-bav199-7-f-sot23-package"
   ],
   "documentSelections": [
     {
@@ -364,12 +374,12 @@
   "documentExceptions": [
     {
       "recordId": "rec-grm188r71h104ka93d",
-      "reason": "Murata part-specific specification GRM188R71H104KA93-01 could not be retrieved on 2026-12-17 (404/403/HTML); the retained Murata C02E catalog is a distributor-hosted mirror that does not list this exact code, so no document is published for this record."
+      "reason": "Murata part-specific specification GRM188R71H104KA93-01 could not be retrieved on 2026-12-17 or 2026-12-18 (404/403/HTML). The Murata part-numbering guide (src-grm188r71h104ka93d-numbering) decodes the code but is a numbering guide, not a document for this exact part, so it is listed under Sources and no datasheet is published for this record."
     }
   ],
   "expect": {
     "records": 34,
-    "sources": 88,
+    "sources": 95,
     "integrationRules": 0,
     "packages": 0
   }

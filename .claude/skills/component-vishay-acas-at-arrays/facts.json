@@ -477,6 +477,25 @@
       "verdict": "NEEDS BENCH",
       "depends_on": [],
       "expression": ""
+    },
+    {
+      "fact_id": "fact-acasa1003u1003p1at-lcsc-identity",
+      "record_id": "rec-acasa1003u1003p1at",
+      "source_id": "src-acasa1003u1003p1at-jlcpcb",
+      "class": "PROJECT_STATE",
+      "value": {
+        "lcsc": "C1731054",
+        "manufacturer": "Vishay Beyschlag",
+        "mpn": "ACASA1003U1003P1AT",
+        "variant": "listed brand Vishay Intertech (LCSC brand VISHAY), package 0603x4, JLCPCB library Extended, assembly mode smtWeld; stock observed 2026-12-18: JLCPCB overseasStockCount 0, LCSC stockNumber 0 (pre-order true)"
+      },
+      "unit": "NONE",
+      "conditions": "distributor order identity for the exact orderable; no electrical or thermal claim",
+      "locator": "JLCPCB part detail page, embedded componentInfo record row for C1731054",
+      "provenance": "DISTRIBUTOR-IDENTITY",
+      "verdict": "CONFIRMED - distributor identity only",
+      "depends_on": [],
+      "expression": ""
     }
   ]
 }

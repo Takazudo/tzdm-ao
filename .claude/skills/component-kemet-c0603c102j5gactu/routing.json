@@ -8,7 +8,9 @@
         "mpn": [
           "C0603C102J5GACTU"
         ],
-        "lcsc": [],
+        "lcsc": [
+          "C2181873"
+        ],
         "manufacturer": [
           "KEMET"
         ],
@@ -19,7 +21,8 @@
       "positive": [
         "C0603C102J5GACTU",
         "KEMET C0603C102J5GACTU",
-        "1 nF C0G output loop compensation capacitor C0603C102J5GACTU"
+        "1 nF C0G output loop compensation capacitor C0603C102J5GACTU",
+        "C2181873"
       ],
       "negative": [
         "unrelated part ZZ-920138 outside this project"

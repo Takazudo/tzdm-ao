@@ -19,7 +19,7 @@
       "record_id": "rec-bav199-7-f",
       "domain": "pinout",
       "status": "OPEN",
-      "reason": "The internal schematic gives the series topology by lead position only; numeric pin 1/2/3 assignment is UNSOURCED in DS30232.",
+      "reason": "The internal schematic gives the series topology by lead position only; numeric pin 1/2/3 assignment is UNSOURCED in DS30232 and in the Diodes SOT23 Package Information (rechecked 2026-12-18).",
       "fact_ids": [
         "fact-bav199-7-f-topology",
         "fact-bav199-7-f-pin-numbers"
@@ -87,19 +87,21 @@
       "record_id": "rec-bav199-7-f",
       "domain": "project operating point",
       "status": "OPEN",
-      "reason": "Reverse margin, leakage screening against the impedance requirement and forward clamp behaviour are calculations or judgements that need simulation with this part and bench.",
+      "reason": "The recorded schematic-derived simulation with a datasheet-fitted maximum-leakage BAV199 model passes the input impedance gate (99.775 kOhm vs 98-102 kOhm), a model result that NEEDS BENCH; reverse margin and the leakage screen are calculations, and forward clamp behaviour in fault and unpowered cases was not simulated (NOT RUN) and needs bench.",
       "fact_ids": [
         "fact-bav199-7-f-rail-span",
         "fact-bav199-7-f-vr-margin",
         "fact-bav199-7-f-zin-requirement",
         "fact-bav199-7-f-rail-half",
         "fact-bav199-7-f-leakage-bound",
-        "fact-bav199-7-f-clamp-forward"
+        "fact-bav199-7-f-clamp-forward",
+        "fact-bav199-7-f-sim-zin"
       ],
       "blocking_fact_ids": [
         "fact-bav199-7-f-vr-margin",
         "fact-bav199-7-f-leakage-bound",
-        "fact-bav199-7-f-clamp-forward"
+        "fact-bav199-7-f-clamp-forward",
+        "fact-bav199-7-f-sim-zin"
       ]
     }
   ]

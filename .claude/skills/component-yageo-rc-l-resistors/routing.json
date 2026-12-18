@@ -224,7 +224,9 @@
         "mpn": [
           "RC0603FR-071R2L"
         ],
-        "lcsc": [],
+        "lcsc": [
+          "C137771"
+        ],
         "manufacturer": [
           "YAGEO"
         ],
@@ -235,7 +237,8 @@
       "positive": [
         "RC0603FR-071R2L",
         "YAGEO RC0603FR-071R2L",
-        "1.2 Ohm 1% reference output damping RC0603FR-071R2L"
+        "1.2 Ohm 1% reference output damping RC0603FR-071R2L",
+        "C137771"
       ],
       "negative": [
         "unrelated part ZZ-159117 outside this project"

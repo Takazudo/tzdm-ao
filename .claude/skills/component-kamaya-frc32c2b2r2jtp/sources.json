@@ -36,6 +36,28 @@
       "printed_page_label": "source",
       "locator": "Table Function / Current and heat row; Section What the A2 arithmetic establishes (low filtered rail)",
       "evidence_extract": "Each rail <= 40 mA steady; inrush <= 150 mA per rail and below 40 mA within 100 ms; fault <= 60 mA steady per rail for a 60 s jack short. Low filtered rail 11.4 - 0.45 - 0.04 x 2.2 = 10.862 V."
+    },
+    {
+      "source_id": "src-frc32c2b2r2jtp-jlcpcb",
+      "record_id": "rec-frc32c2b2r2jtp",
+      "document_title": "JLCPCB part detail C4148360",
+      "document_number": "C4148360",
+      "revision": "live page retrieved 2026-12-18",
+      "document_date": "2026-12-18",
+      "authoritative_url": "https://jlcpcb.com/partdetail/C4148360",
+      "alternate_authoritative_url": "https://www.lcsc.com/product-detail/C4148360.html",
+      "retrieval_date": "2026-12-18",
+      "authority_class": "DISTRIBUTOR_IDENTITY",
+      "sha256": "d39651cc92dadaa75af839c322eabeae99bcc217a29a7970e10964c1c875199f",
+      "availability": "AVAILABLE",
+      "physical_pdf_page_index": 0,
+      "printed_page_label": "source",
+      "locator": "JLCPCB part detail page, embedded componentInfo record row (componentCode, componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, assemblyMode, overseasStockCount); LCSC product page webData row (productCode, productModel, brandNameEn, encapStandard, stockNumber, isPreSale)",
+      "evidence_extract": "JLCPCB part detail for C4148360: componentModelEn FRC32C2B2R2JTP, componentBrandEn KAMAYA, componentSpecificationEn 1206, componentLibraryType expand (Extended), assemblyMode smtWeld, overseasStockCount 0 on 2026-12-18. LCSC page \"FRC32C2B2R2JTP | Chip Resistor - Surface Mount | KAMAYA | LCSC\" (sha256 c804c44e95a5aed61d7c108b7449cb224d68acbfca94ea9fd388607e40c82258): productModel FRC32C2B2R2JTP, brandNameEn KAMAYA, encapStandard 1206, stockNumber 0, isPreSale true. Identity lane only; the listing description is not performance evidence and stock is an observation, not a verdict.",
+      "refresh_policy": "VOLATILE-HTML",
+      "refresh_note": "Stock and price on these server-rendered pages are not deterministic across time; the hash identifies only the inspected bytes.",
+      "identity_extract_sha256": "bed392810bf5e6b4f1e8bc0c965fb41bac3eccc06b4b450ee9e0bef1787ee9d9",
+      "retained_path": ".circuit-cache/sources/src-frc32c2b2r2jtp-jlcpcb/document.html"
     }
   ]
 }

@@ -6,8 +6,10 @@
       "record_id": "rec-grm188r71h104ka93d",
       "domain": "identity",
       "status": "COVERED",
-      "reason": "LCSC/JLCPCB order identity confirmed for the exact code (distributor identity only).",
+      "reason": "Manufacturer and every code field, including packaging code D (180 mm paper taping), decode from the Murata part-numbering guide (primary); LCSC/JLCPCB order identity C77055 confirmed on the distributor listing (distributor identity only). The A93 individual specification is not decoded.",
       "fact_ids": [
+        "fact-grm188r71h104ka93d-manufacturer",
+        "fact-grm188r71h104ka93d-code",
         "fact-grm188r71h104ka93d-lcsc-identity"
       ],
       "blocking_fact_ids": []
@@ -16,20 +18,13 @@
       "coverage_id": "cov-grm188r71h104ka93d-electrical-limits",
       "record_id": "rec-grm188r71h104ka93d",
       "domain": "electrical-limits",
-      "status": "OPEN",
-      "reason": "Murata part-specific specification unavailable (403/404) and the mirrored catalog does not list the exact code, so the manufacturer attribution, code decode, capacitance and rated voltage are UNSOURCED.",
+      "status": "COVERED",
+      "reason": "Nominal 100 nF, +/-10%, X7R and 50 Vdc rated voltage are primary-source decodes of the code from the Murata part-numbering guide. The part-specific specification (test conditions, A93 details) is still SOURCE UNAVAILABLE; COVERED is not hardware sign-off.",
       "fact_ids": [
-        "fact-grm188r71h104ka93d-manufacturer",
-        "fact-grm188r71h104ka93d-code",
         "fact-grm188r71h104ka93d-capacitance",
         "fact-grm188r71h104ka93d-voltage"
       ],
-      "blocking_fact_ids": [
-        "fact-grm188r71h104ka93d-manufacturer",
-        "fact-grm188r71h104ka93d-code",
-        "fact-grm188r71h104ka93d-capacitance",
-        "fact-grm188r71h104ka93d-voltage"
-      ]
+      "blocking_fact_ids": []
     },
     {
       "coverage_id": "cov-grm188r71h104ka93d-dc-bias",

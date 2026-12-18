@@ -47,11 +47,12 @@
       "parent_record_id": null,
       "mpn": "ACASA1003U1003P1AT",
       "manufacturer": "Vishay Beyschlag",
-      "lcsc": "",
+      "lcsc": "C1731054",
       "package": "ACAS 0612",
       "source_ids": [
         "src-acasa1003u1003p1at-ds",
-        "src-acasa1003u1003p1at-a2-limits"
+        "src-acasa1003u1003p1at-a2-limits",
+        "src-acasa1003u1003p1at-jlcpcb"
       ],
       "fact_ids": [
         "fact-acasa1003u1003p1at-manufacturer",
@@ -69,7 +70,8 @@
         "fact-acasa1003u1003p1at-dimensions",
         "fact-acasa1003u1003p1at-rel-dev-25k",
         "fact-acasa1003u1003p1at-a2-ratio-term",
-        "fact-acasa1003u1003p1at-a2-allocation"
+        "fact-acasa1003u1003p1at-a2-allocation",
+        "fact-acasa1003u1003p1at-lcsc-identity"
       ],
       "interaction_ids": [],
       "open_domains": [

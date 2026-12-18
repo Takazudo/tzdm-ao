@@ -15,7 +15,9 @@
         "src-bav199-7-f-ds",
         "src-bav199-7-f-lcsc",
         "src-bav199-7-f-project",
-        "src-bav199-7-f-sim"
+        "src-bav199-7-f-sim",
+        "src-bav199-7-f-sim-rev",
+        "src-bav199-7-f-sot23-package"
       ],
       "fact_ids": [
         "fact-bav199-7-f-lcsc-identity",
@@ -38,7 +40,8 @@
         "fact-bav199-7-f-rail-half",
         "fact-bav199-7-f-clamp-forward",
         "fact-bav199-7-f-procurement-allocation",
-        "fact-bav199-7-f-mechanical-fit"
+        "fact-bav199-7-f-mechanical-fit",
+        "fact-bav199-7-f-sim-zin"
       ],
       "interaction_ids": [
         "int-bav199-7-f-clamp-leakage",

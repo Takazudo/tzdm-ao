@@ -9,10 +9,11 @@
       "parent_record_id": null,
       "mpn": "C0603C102J5GACTU",
       "manufacturer": "KEMET",
-      "lcsc": "",
+      "lcsc": "C2181873",
       "package": "C0603",
       "source_ids": [
-        "src-c0603c102j5gactu-ds"
+        "src-c0603c102j5gactu-ds",
+        "src-c0603c102j5gactu-jlcpcb"
       ],
       "fact_ids": [
         "fact-c0603c102j5gactu-manufacturer",
@@ -21,7 +22,8 @@
         "fact-c0603c102j5gactu-tolerance",
         "fact-c0603c102j5gactu-voltage",
         "fact-c0603c102j5gactu-dielectric",
-        "fact-c0603c102j5gactu-dimensions"
+        "fact-c0603c102j5gactu-dimensions",
+        "fact-c0603c102j5gactu-lcsc-identity"
       ],
       "interaction_ids": [],
       "open_domains": []

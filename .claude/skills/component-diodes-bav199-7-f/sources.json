@@ -75,7 +75,44 @@
       "physical_pdf_page_index": 0,
       "printed_page_label": "not paginated",
       "locator": "Section Recorded results, gate table row Input impedance DC / 1 kHz, Diagnosis and Candidate fix paragraphs; results/gates.csv rows Input impedance DC and |Z| at 1 kHz",
-      "evidence_extract": "Input impedance gate 98-102 kOhm FAILED at 94.1 kOhm (50 C, maximum BAT54S leakage). With the candidate fix (1 kOhm clamp series, C0G compensation) the impedance failure remained; the suite states the clamp leakage at 50 C must be at most about 0.36x the BAT54 maximum curve, about 0.23 uS on the input node, independent of the series resistor. The suite has not been re-run with a BAV199 model."
+      "evidence_extract": "Input impedance gate 98-102 kOhm FAILED at 94.1 kOhm (50 C, maximum BAT54S leakage). With the candidate fix (1 kOhm clamp series, C0G compensation) the impedance failure remained; the suite states the clamp leakage at 50 C must be at most about 0.36x the BAT54 maximum curve, about 0.23 uS on the input node, independent of the series resistor. At that revision the suite had not been run with a BAV199 model; the later recorded run is src-bav199-7-f-sim-rev."
+    },
+    {
+      "source_id": "src-bav199-7-f-sim-rev",
+      "record_id": "rec-bav199-7-f",
+      "document_title": "AO schematic-derived simulation suite: recorded results of the revised circuit (BAV199 clamps)",
+      "document_number": "hardware/shared/sim/README.md",
+      "revision": "commit c7a1c959957626fc69af2db9574d6f3553939c15 (recorded full run of 88af369 on base 973a0b8); unchanged at main 24bbe31",
+      "document_date": "2026-12-17",
+      "authoritative_url": "https://github.com/Takazudo/tzdm-ao/blob/24bbe31df1308f19af5a840051d8331b9d4eb35c/hardware/shared/sim/README.md",
+      "alternate_authoritative_url": "https://github.com/Takazudo/tzdm-ao/blob/24bbe31df1308f19af5a840051d8331b9d4eb35c/hardware/shared/sim/results/gates.csv",
+      "retrieval_date": "2026-12-18",
+      "authority_class": "PROJECT_GENERATOR",
+      "sha256": "da31de8bdf19ee4a2320c8d769cbd34ae615799f47594336e1d8b59acadf0ec1",
+      "availability": "AVAILABLE",
+      "physical_pdf_page_index": 0,
+      "printed_page_label": "not paginated",
+      "locator": "Section Models, table row BAV199-7-F; section Recorded results, gate table row Input impedance DC / 1 kHz and row Unpowered isolation; section Baseline (cbb135e) versus revised (973a0b8), row Input impedance DC; results/gates.csv rows 20-21",
+      "evidence_extract": "BAV199-7-F is modelled as BAV199_LEAK in models/fitted-diodes.lib, a datasheet-fitted substitute (DS30232 max-VF table; reverse current = typical Fig. 3 shape scaled to the IR maxima 5 nA at 75 V 25 C and 80 nA at 75 V 150 C, log-linear in temperature; lks = 1 is that maximum); the Diodes product page answered HTTP 403 and no vendor model is used. Recorded run: input impedance DC 99.775-100.275 kOhm (gate 98-102, worst J1, 0 C, maximum clamp leakage) and 1 kHz 99.757-100.257 kOhm (gate 95-105): PASS. Versus the cbb135e BAT54S run: input impedance DC 94.1 kOhm FAIL -> 99.775 kOhm PASS, combined loaded error 103.11 -> 38.57 mV, cause \"BAV199 leakage (<= about 6 nA at 50 C) replaces BAT54S (uA); 1 kOhm clamp series\". Unpowered isolation, rail loss and fault rows: NOT RUN. Model results, not measurements."
+    },
+    {
+      "source_id": "src-bav199-7-f-sot23-package",
+      "record_id": "rec-bav199-7-f",
+      "document_title": "Diodes Incorporated SOT23 Package Information",
+      "document_number": "SOT23 Package Information",
+      "revision": "Rev. 2017-01-30",
+      "document_date": "2017-01-30",
+      "authoritative_url": "https://www.diodes.com/assets/Package-Files/SOT23.pdf",
+      "alternate_authoritative_url": "",
+      "retrieval_date": "2026-12-18",
+      "authority_class": "MANUFACTURER_PRIMARY",
+      "sha256": "d4843d22b6c5502465b699ec9a5e42a83dbf54dd286b0eaa9e630956841b7608",
+      "availability": "AVAILABLE",
+      "physical_pdf_page_index": 0,
+      "printed_page_label": "1 of 5",
+      "locator": "Page 1 Package View figure (Top View), Package Outline Dimensions figure and table, Suggested Pad Layout figure; page 2 Device Tape Orientation figure",
+      "evidence_extract": "Direct download 2026-12-18, HTTP 200 application/pdf, 5 pages, footer \"SOT23 Package Information Rev. 2017-01-30\". Outline dims A-M and pad layout C 2.0, X 0.8, X1 1.35, Y 0.9, Y1 2.9 mm, matching DS30232. No pin or lead numbers are printed in any figure or table on pages 1-5 (inspected visually); the tape orientation figure shows body orientation only.",
+      "retained_path": ".circuit-cache/sources/src-diodes-sot23-package/document.pdf"
     }
   ]
 }
