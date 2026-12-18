@@ -347,7 +347,7 @@ def finish(board, net_class, max_rounds=40, negotiated=False):
                             it.GetEffectiveShape(ly), mm(grid.clearance(net, t.GetNetname()) + 0.01)):
                         victims.add(t.GetNetname())
                         hit.append(t)
-            if it.GetClass() == 'PCB_VIA':   # hole-to-hole with other-net vias
+            if negotiated and it.GetClass() == 'PCB_VIA':   # hole-to-hole with other-net vias (a10 only; a4 keeps its rip-up rule)
                 for t in others:
                     if t.GetClass() == 'PCB_VIA' and pcbnew.ToMM((t.GetPosition() - it.GetPosition()).EuclideanNorm()) \
                             < VIA_HOLE + 0.45 + 0.01:

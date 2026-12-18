@@ -434,16 +434,19 @@ def remove_dangling(board, overlap=False):
             if len(touch) < 2 and v.GetNetname() != '/AO/AGND':
                 gone.append(v)
         if overlap:   # keep any candidate whose removal would split its net
-            cut = 0
+            cut, trimmed, dead = 0, 0, set()
             for t in gone:
                 before = len(maze.islands(board, t.GetNetname()))
                 if len(maze.islands(board, t.GetNetname(), skip={t.m_Uuid.AsString()})) > before:
-                    if t.GetClass() == 'PCB_TRACK':
-                        _trim_overhang(t, items)    # a bridge with an overhanging free end
+                    if t.GetClass() == 'PCB_TRACK':   # a bridge with an overhanging free end; test against live copper only
+                        live = [o for o in items if o.m_Uuid.AsString() not in dead]
+                        if _trim_overhang(t, live):
+                            trimmed += 1
                     continue
+                dead.add(t.m_Uuid.AsString())
                 board.Remove(t)
                 cut += 1
-            if not cut:
+            if not cut and not trimmed:
                 return removed
             removed += cut
             continue
