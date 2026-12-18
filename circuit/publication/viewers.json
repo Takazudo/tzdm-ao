@@ -37,8 +37,8 @@
               "role": "assembly",
               "source": "hardware/tzdm-ao-1u/cad/fab/3d/tzdm-ao-1u-assembly.glb",
               "publish": "viewer/tzdm-ao-1u/tzdm-ao-1u-assembly.glb",
-              "sha256": "c2fc25520c5eda374b305f0046351c878c50af22230a0cab34acd5a6e22fd6b8",
-              "bytes": 2510272,
+              "sha256": "14c0d8e2b50798509021b01c13a511be4401a169a9304a72998f9fa8ff2704b4",
+              "bytes": 2528776,
               "entry": ["models", "tzdm-ao-1u-assembly.glb"],
               "fields": { "sha256": "sha256", "bytes": "bytes" },
               "sources": {
@@ -58,8 +58,8 @@
               "role": "board",
               "source": "hardware/tzdm-ao-1u/cad/fab/3d/tzdm-ao-1u-board.glb",
               "publish": "viewer/tzdm-ao-1u/tzdm-ao-1u-board.glb",
-              "sha256": "31c3b274870a244d65b85acf7f162f87162215d41ca2d628d31fe0b8d6c615ed",
-              "bytes": 3211676,
+              "sha256": "b0e8a25f11cc53d0c5c39540396db37d0ebeecf873f2d517ea4bcadd95788723",
+              "bytes": 3227680,
               "entry": ["models", "tzdm-ao-1u-board.glb"],
               "fields": { "sha256": "sha256", "bytes": "bytes" },
               "sources": { "source_sha256": "hardware/tzdm-ao-1u/cad/tzdm-ao-1u.kicad_pcb" }
@@ -97,7 +97,7 @@
         {
           "source": "hardware/tzdm-ao-1u/cad/fab/renders/board-front.png",
           "publish": "viewer/tzdm-ao-1u/board-front.png",
-          "sha256": "eac495c0731ed4c3b8013946615c6e33369fe831f7b8a62509b66f91f012159c",
+          "sha256": "402309f18b4eca56b19ce3840c50dfc4eaab45390e4897611d93c6a3370393a3",
           "entry": ["renders", "board-front"],
           "width": 1568,
           "height": 536,
@@ -106,7 +106,7 @@
         {
           "source": "hardware/tzdm-ao-1u/cad/fab/renders/board-rear.png",
           "publish": "viewer/tzdm-ao-1u/board-rear.png",
-          "sha256": "df40e9b527a59c543229fc61a4709360d3993ea2f4405a5e634b0451d44eea29",
+          "sha256": "029561fbcced0f1f7716774a31ed8eff916eb5f0dd04d8eee641355c5fb54a79",
           "entry": ["renders", "board-rear"],
           "width": 1568,
           "height": 536,

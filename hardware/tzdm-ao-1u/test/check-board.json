@@ -37,52 +37,52 @@
    "cpl_rows": 91,
    "critical_nets": {
     "/AO/ATTEN_SJ": {
-     "length_mm": 13.83,
-     "vias": 0
-    },
-    "/AO/INV_SJ": {
-     "length_mm": 24.91,
+     "length_mm": 20.87,
      "vias": 2
     },
-    "/AO/OUT_DRV": {
-     "length_mm": 50.5,
+    "/AO/INV_SJ": {
+     "length_mm": 15.17,
      "vias": 0
     },
+    "/AO/OUT_DRV": {
+     "length_mm": 53.96,
+     "vias": 2
+    },
     "/AO/OUT_FB": {
-     "length_mm": 17.58,
+     "length_mm": 13.8,
      "vias": 0
     },
     "/AO/OUT_SENSE": {
-     "length_mm": 50.08,
+     "length_mm": 47.18,
      "vias": 2
     },
     "/AO/OUT_TIP": {
-     "length_mm": 128.56,
+     "length_mm": 128.75,
      "vias": 2
     },
     "/AO/REF5": {
-     "length_mm": 62.0,
-     "vias": 2
+     "length_mm": 55.72,
+     "vias": 1
     },
     "/AO/REFN5": {
-     "length_mm": 57.45,
-     "vias": 2
+     "length_mm": 66.92,
+     "vias": 1
     },
     "/AO/REF_OUT": {
-     "length_mm": 16.98,
-     "vias": 2
+     "length_mm": 28.77,
+     "vias": 1
     },
     "/AO/SUM_SJ": {
-     "length_mm": 21.29,
+     "length_mm": 10.99,
      "vias": 0
     },
     "/AO/VCC": {
-     "length_mm": 182.55,
-     "vias": 5
+     "length_mm": 148.39,
+     "vias": 8
     },
     "/AO/VEE": {
-     "length_mm": 132.61,
-     "vias": 8
+     "length_mm": 118.54,
+     "vias": 10
     }
    },
    "decoupling": {
@@ -101,7 +101,7 @@
      "rail": "VCC"
     },
     "C12": {
-     "gnd_pad_to_agnd_via_mm": 0.8,
+     "gnd_pad_to_agnd_via_mm": 0.36,
      "ic": "U2",
      "kind": "decoupling",
      "pad_to_ic_pin_mm": 3.39,
@@ -111,14 +111,14 @@
      "gnd_pad_to_agnd_via_mm": 0.8,
      "ic": "U2",
      "kind": "local",
-     "pad_to_ic_pin_mm": 4.12,
+     "pad_to_ic_pin_mm": 4.06,
      "rail": "VCC"
     },
     "C14": {
-     "gnd_pad_to_agnd_via_mm": 1.0,
+     "gnd_pad_to_agnd_via_mm": 0.8,
      "ic": "U2",
      "kind": "local",
-     "pad_to_ic_pin_mm": 4.13,
+     "pad_to_ic_pin_mm": 4.43,
      "rail": "VEE"
     },
     "C15": {
@@ -143,10 +143,10 @@
      "rail": "VCC"
     },
     "C18": {
-     "gnd_pad_to_agnd_via_mm": 0.8,
+     "gnd_pad_to_agnd_via_mm": 0.36,
      "ic": "U3",
      "kind": "local",
-     "pad_to_ic_pin_mm": 2.6,
+     "pad_to_ic_pin_mm": 2.99,
      "rail": "VEE"
     },
     "C19": {
@@ -160,7 +160,7 @@
      "gnd_pad_to_agnd_via_mm": 0.8,
      "ic": "U4",
      "kind": "decoupling",
-     "pad_to_ic_pin_mm": 2.03,
+     "pad_to_ic_pin_mm": 2.14,
      "rail": "VEE"
     },
     "C21": {
@@ -203,13 +203,7 @@
    "drc_violations": 0,
    "face_margin": 0.4,
    "footprints": 97,
-   "front": 34,
-   "in1_plane": {
-    "area_mm2": 1308.6,
-    "fraction": 0.863,
-    "net": "/AO/AGND",
-    "outlines": 1
-   },
+   "front": 38,
    "j4_pinout": {
     "at": [
      46.65,
@@ -219,7 +213,7 @@
     "layer": "B.Silkscreen"
    },
    "kelvin_legs_mm": {
-    "drive": 63.17,
+    "drive": 63.36,
     "sense": 65.39
    },
    "panel": [
@@ -228,9 +222,16 @@
    ],
    "panel_drc_violations": 0,
    "parity": 0,
+   "plane": {
+    "area_mm2": 1307.9,
+    "fraction": 0.862,
+    "layer": "In2.Cu",
+    "net": "/AO/AGND",
+    "outlines": 1
+   },
    "rail_margin": 0.45,
-   "rear": 63,
-   "silk_texts_checked": 32,
+   "rear": 59,
+   "silk_texts_checked": 34,
    "tht": [
     "J1",
     "J2",
@@ -239,7 +240,7 @@
     "RV1",
     "RV2"
    ],
-   "tht_relief_min": 0.605,
+   "tht_relief_min": 0.615,
    "unconnected": 0
   }
  },
@@ -256,7 +257,7 @@
     "kelvin: OUT_TIP sense (U5.4) and drive (U5.9) join away from the J3 tip pad"
    ],
    "rejected": true,
-   "total": 7
+   "total": 6
   },
   "missing part": {
    "first": [
@@ -285,7 +286,7 @@
     "axis: J3 is 0.300 mm from panel hole B_J3"
    ],
    "rejected": true,
-   "total": 28
+   "total": 22
   },
   "silk under body": {
    "first": [
@@ -294,6 +295,13 @@
    ],
    "rejected": true,
    "total": 2
+  },
+  "track on plane": {
+   "first": [
+    "plane: track on In2.Cu (/AO/REF5)"
+   ],
+   "rejected": true,
+   "total": 4
   },
   "wrong cpl rotation": {
    "first": [
