@@ -109,6 +109,21 @@ $('model').addEventListener('change', async () => {
   try { await viewer.load($('model').value); $('controls').disabled = false; } catch (error) { fail(error); }
 });
 window.addEventListener('pagehide', () => { viewer?.dispose(); viewer = null; });
+// A page restored from the back/forward cache keeps the DOM of the disposed viewer: return to the idle state.
+window.addEventListener('pageshow', (event) => {
+  if (!event.persisted || viewer || starting) return;
+  stage.dataset.state = 'idle';
+  stage.removeAttribute('data-error');
+  $('controls').disabled = true;
+  $('poster').hidden = false;
+  $('start').hidden = false;
+  $('start').disabled = false;
+  $('error').hidden = true;
+  $('fallback').hidden = true;
+  status('Not loaded. No model is downloaded until you load it.');
+  if (!webglAvailable()) fail(Object.assign(new Error('Your browser or device has WebGL turned off.'), { code: 'webgl' }));
+  else if (!embedded) start();
+});
 
 if (embedded) {
   $('open-large').hidden = false;
