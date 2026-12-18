@@ -630,15 +630,19 @@ def check(asm):
                 fails.append(f"seat: {p['ref']} body front is {seat_gap:.3f} from the panel rear (must seat on it)")
     rep['projection'] = proj
     # 8. depth, nominal and worst (worst adds seat, board and the governing feature's own tolerance)
-    bare = max(((zrange(f, p, asm)[1], f.get('ztol', 0.0), f"{p['ref']}.{f['name']}") for p, f in feats
-                if f['group'] != 'harness'), key=lambda v: (v[0], v[1]))
-    inst = max(((zrange(f, p, asm)[1], f.get('ztol', 0.0), f"{p['ref']}.{f['name']}") for p, f in feats),
-               key=lambda v: (v[0], v[1]))
+    def deepest(harness):
+        rows = [(zrange(f, p, asm)[1], f.get('ztol', 0.0), f"{p['ref']}.{f['name']}") for p, f in feats
+                if harness or f['group'] != 'harness']
+        nominal = max(rows, key=lambda v: (v[0], v[1]))
+        worst = max(rows, key=lambda v: (v[0] + v[1], v[0]))   # a lower feature with a larger tolerance can govern the worst case
+        return nominal, worst
+    (bare, bare_w), (inst, inst_w) = deepest(False), deepest(True)
     rear_smt = max(zrange(f, p, asm)[1] for p, f in feats if p['side'] == 'B' and p['fp'] in ENVELOPE_HEIGHT)
     add = tol['seat'] + tol['board_t']
-    rep['depth'] = dict(bare=round(bare[0], 3), bare_worst=round(bare[0] + add + bare[1], 3), bare_governed_by=bare[2],
-                        installed=round(inst[0], 3), installed_worst=round(inst[0] + add + inst[1], 3),
-                        installed_governed_by=inst[2], rear_smt_top=round(rear_smt, 3),
+    rep['depth'] = dict(bare=round(bare[0], 3), bare_worst=round(bare_w[0] + add + bare_w[1], 3), bare_governed_by=bare[2],
+                        bare_worst_governed_by=bare_w[2],
+                        installed=round(inst[0], 3), installed_worst=round(inst_w[0] + add + inst_w[1], 3),
+                        installed_governed_by=inst[2], installed_worst_governed_by=inst_w[2], rear_smt_top=round(rear_smt, 3),
                         front_tip=round(min(zrange(f, p, asm)[0] for p, f in feats), 3))
     for k in ('bare', 'installed'):
         lim = c.get(f'max_{k}_depth')

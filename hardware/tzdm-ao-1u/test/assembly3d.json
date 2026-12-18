@@ -67,10 +67,12 @@
   "bare": 15.8,
   "bare_governed_by": "J4.housing",
   "bare_worst": 16.15,
+  "bare_worst_governed_by": "J4.housing",
   "front_tip": -11.0,
   "installed": 27.8,
   "installed_governed_by": "J4.cable-bend",
   "installed_worst": 30.55,
+  "installed_worst_governed_by": "J4.cable-bend",
   "rear_smt_top": 12.24
  },
  "envelopes": 97,
@@ -91,7 +93,7 @@
  ],
  "inputs": {
   "board_sha256": "17dad7d375cc3c624d1566d9148acaabced0bc81c0be191afae7ebbbe3aa2a17",
-  "geometry_sha256": "b96532b0707213fe1935444f72a6c72d9dab8749ada8e451487125900528eee5",
+  "geometry_sha256": "f735d262931cc34fa7a6bdd71145807f3b614725a844e134f428f423313b7b02",
   "panel_sha256": "34702c3f0fd727d43a600e96a12948dd4eca58277d4009756f5f0ee84380b328",
   "source_sha256": "6b6c4098e1ed914aec75f56a4d9fe8b0596aaceb63957106705d670119ab9672"
  },
