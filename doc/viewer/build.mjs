@@ -35,6 +35,9 @@ export function layerOf(material) {
   throw new Error(`unclassified material colour ${[r, g, b].map((v) => v.toFixed(3))}`);
 }
 
+// Assembly part nodes are named REF~feature~group~fidelity by hardware/shared/gen/model_geometry.py.
+export const ASSEMBLY_NODE = /^([A-Z]+\d+)~([A-Za-z0-9-]+)~(front|rear|hardware|harness)~(derived|envelope)$/;
+
 // node index -> [part group, layer group]; every mesh node must be classified, or the build stops.
 export function classify(json, model, file, placement) {
   const nodes = {};
@@ -44,23 +47,28 @@ export function classify(json, model, file, placement) {
     const materials = new Set(json.meshes[node.mesh].primitives.map((p) => p.material));
     if (materials.size !== 1) throw new Error(`${file.publish}: node ${index} mixes materials`);
     const [material] = materials;
-    const layer = layerOf(material === undefined ? null : json.materials[material]);
+    let layer = layerOf(material === undefined ? null : json.materials[material]);
     let part;
-    if (model.layout !== 'assembly-1u') part = file.role;
+    if (model.layout !== 'assembly') part = file.role;
     else {
       const name = node.name ?? '';
+      const feature = ASSEMBLY_NODE.exec(name);
       if (/^board(_\d+)?$/.test(name)) part = 'board';
       else if (/^panel(_\d+)?$/.test(name)) part = 'panel';
-      else if (/^(J\d+|RV\d+)-axis$/.test(name)) part = 'axes';
-      else if (placement[name]) { part = placement[name].side === 'F' ? 'front' : 'rear'; seen.add(name); }
-      else throw new Error(`${file.publish}: unknown node "${name}"`);
-      if ((part === 'board' || part === 'panel') === (layer === 'body')) throw new Error(`${file.publish}: node "${name}" has layer ${layer}`);
+      else if (feature) {
+        const [, ref, , group, fidelity] = feature;
+        if (!placement[ref]) throw new Error(`${file.publish}: node "${name}" names a part that is not on the board`);
+        if ((group === 'front' || group === 'rear') && group !== (placement[ref].side === 'F' ? 'front' : 'rear')) throw new Error(`${file.publish}: node "${name}" is on the wrong side`);
+        if (layer !== 'body') throw new Error(`${file.publish}: part node "${name}" carries a board material`);
+        part = group; layer = fidelity; seen.add(ref);
+      } else throw new Error(`${file.publish}: unknown node "${name}"`);
+      if ((part === 'board' || part === 'panel') && layer === 'body') throw new Error(`${file.publish}: node "${name}" has layer ${layer}`);
     }
     nodes[index] = [part, layer];
   });
-  if (model.layout === 'assembly-1u') {
+  if (model.layout === 'assembly') {
     const missing = Object.keys(placement).filter((ref) => !seen.has(ref));
-    if (missing.length) throw new Error(`${file.publish}: placement parts without an envelope: ${missing.join(' ')}`);
+    if (missing.length) throw new Error(`${file.publish}: placement parts without a model or envelope: ${missing.join(' ')}`);
   }
   if (!Object.keys(nodes).length) throw new Error(`${file.publish}: no mesh nodes`);
   return nodes;
@@ -113,6 +121,14 @@ function verifyInfo(variant) {
   return problems;
 }
 
+// "path" or "path#key": the ref -> { side } map the assembly node names are checked against.
+export function readPlacement(variant, readSource = read) {
+  if (!variant.placement) return {};
+  const [path, key] = variant.placement.split('#');
+  const json = JSON.parse(readSource(path));
+  return key ? json[key] : json;
+}
+
 export function publishedPaths(spec) {
   const paths = ['viewer/boot.js', 'viewer/scene.js', 'viewer/viewer.css', 'viewer/THREE-LICENSE.txt'];
   for (const variant of spec.variants) {
@@ -129,14 +145,15 @@ export function verifyAll(spec, readSource = read) {
   const assets = JSON.parse(readSource('circuit/publication/assets.json'));
   const listed = new Set(assets.assets.map((a) => a.path));
   for (const variant of spec.variants) {
-    const manifest = JSON.parse(readSource(variant.manifest));
-    const placement = variant.placement ? JSON.parse(readSource(variant.placement)) : {};
+    const variantManifest = JSON.parse(readSource(variant.manifest));
+    const placement = readPlacement(variant, readSource);
     problems.push(...verifyInfo(variant));
     const models = [];
     for (const model of variant.models) {
       const files = [];
       for (const file of model.files) {
         const bytes = readSource(file.source);
+        const manifest = file.manifest ? JSON.parse(readSource(file.manifest)) : variantManifest;
         problems.push(...verifyFile(file, bytes, manifest, readSource));
         if (!listed.has(file.publish)) problems.push(`${file.publish}: not listed in circuit/publication/assets.json`);
         let nodes = {};
@@ -145,7 +162,7 @@ export function verifyAll(spec, readSource = read) {
       }
       models.push({ id: model.id, label: model.label, layout: model.layout, files });
     }
-    for (const render of variant.renders) problems.push(...verifyRender(render, readSource(render.source), manifest));
+    for (const render of variant.renders) problems.push(...verifyRender(render, readSource(render.source), variantManifest));
     config[variant.id] = { models, seat: variant.seat ?? null };
   }
   const glbs = new Set(spec.variants.flatMap((v) => v.models.flatMap((m) => m.files.map((f) => f.publish))));
@@ -160,14 +177,14 @@ function missingParts(variant) {
   return manifest.card?.parts_without_3d_model?.length ?? 0;
 }
 
-const PARTS = { board: 'Board', card: 'Card', panel: 'Panel', front: 'Front-side part envelopes', rear: 'Rear-side part envelopes', axes: 'Jack bushings and pot shafts' };
-const LAYERS = { substrate: 'Board substrate', mask: 'Solder mask', silk: 'Silkscreen', pads: 'Exposed pads', body: 'Envelope bodies' };
+const PARTS = { board: 'Board', card: 'Card', panel: 'Panel', front: 'Panel-side parts', rear: 'Rear-side parts', hardware: 'Jack nuts and washers (trial)', harness: 'Mated PHR-3 and cable bend (trial)' };
+const LAYERS = { substrate: 'Board substrate', mask: 'Solder mask', silk: 'Silkscreen', pads: 'Exposed pads', derived: 'Drawing-derived part geometry (not vendor CAD)', envelope: 'Labelled envelopes (courtyard or trial size)' };
 
 function page(spec, variant, config) {
   const url = `${spec.site}/${variant.route}`;
   const notes = variant.notes.map((n) => n.replace('{missing}', String(missingParts(variant))));
   const fileRows = variant.models.flatMap((model) => model.files.map((file) => {
-    const manifest = JSON.parse(read(variant.manifest));
+    const manifest = JSON.parse(read(file.manifest ?? variant.manifest));
     const entry = at(manifest, file.entry);
     const sources = Object.entries(file.sources).map(([field, path]) => `<li><code>${escape(basename(path))}</code> <code class="hash">${escape(entry[field])}</code></li>`).join('');
     return `<tr><th scope="row"><code>${escape(basename(file.publish))}</code><br><span class="fine">${escape(model.label)} · ${file.bytes.toLocaleString('en')} bytes</span></th><td><code class="hash">${file.sha256}</code></td><td><ul>${sources}</ul></td></tr>`;
@@ -293,6 +310,19 @@ function selfTest(spec) {
   try { classify(json, variant.models[0], file, JSON.parse(read(variant.placement))); } catch (error) { rejected = /unknown node/.test(error.message); }
   if (!rejected) throw new Error('self-test "unknown model node" was not rejected');
   console.log('PASS rejects an unknown model node');
+  const placement = readPlacement(variant);
+  const rejects = (label, mutate, pattern) => {
+    const copy = glbJson(read(file.source));
+    mutate(copy);
+    let ok = false;
+    try { classify(copy, variant.models[0], file, placement); } catch (error) { ok = pattern.test(error.message); }
+    if (!ok) throw new Error(`self-test "${label}" was not rejected`);
+    console.log(`PASS rejects ${label}`);
+  };
+  const partNode = (j) => j.nodes.find((n) => ASSEMBLY_NODE.test(n.name ?? ''));
+  rejects('an unlabelled fidelity class', (j) => { const n = partNode(j); n.name = n.name.replace(/~(derived|envelope)$/, '~exact-vendor'); }, /unknown node/);
+  rejects('a part node on the wrong side', (j) => { const n = j.nodes.find((m) => /~front~/.test(m.name ?? '')); n.name = n.name.replace('~front~', '~rear~'); }, /wrong side/);
+  rejects('a part without any model node', (j) => { const ref = partNode(j).name.split('~')[0]; j.nodes.forEach((n) => { if ((n.name ?? '').startsWith(ref + '~')) n.name = 'board'; }); }, /without a model|has layer/);
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

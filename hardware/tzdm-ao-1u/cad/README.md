@@ -21,7 +21,7 @@ A4 owns the design inputs. Version the panel and board together. The board is **
 - `layout.py` reads footprint courtyards by parsing each graphic s-expression on its own.
 - `tzdm-ao-1u.kicad_dru` also holds two rules for the secondary AGND pours on F/In2/B: THT pads do not connect to them, and SMD pads need one resolved spoke. Every AGND pad already reaches the In1 plane.
 - `width_study.py` runs the 10/12/14HP decision. `stack_drawing.py` computes and draws the depth stack.
-- `assembly3d.py` (python3 + trimesh) builds an envelope assembly, `fab/3d/tzdm-ao-1u-assembly.glb`, and checks front gaps, bores, light columns and depth.
+- `assembly3d.py` (KiCad python + trimesh) builds `fab/3d/tzdm-ao-1u-assembly.glb` from the given board and panel with drawing-derived pot, jack, J4 and LED geometry and labelled envelopes (`hardware/shared/gen/model_geometry.py`). It checks collisions, panel axes, light columns, J4 access, shaft and bushing projection and depth, and `--check` proves the outputs reproduce.
 - `fab.py` writes `fab/`:
   - `gerber/` and `panel-gerber/`: Gerbers plus PTH/NPTH drill and maps.
   - `tzdm-ao-1u-bom.csv` and `tzdm-ao-1u-cpl.csv`: JLC format, LCSC codes taken only from the schematic.

@@ -63,8 +63,36 @@ Board-to-panel support: the three jack nuts clamp the jack bodies (9.0 depth) ag
 
 Rails: no Doepfer source gives rail lip dimensions. A2's 0.15 lip uncertainty is covered by the 1.00 per end. Check with screws seated and rear rails present.
 
+## 3D assembly preview: every check passes, with holds (`cad/assembly/`, `test/assembly3d.json`)
+
+`/usr/bin/python3 hardware/tzdm-ao-3u/cad/gen/assembly3d.py` builds `cad/assembly/tzdm-ao-3u-assembly.glb` (card, panel and part models) and `cad/assembly/manifest.json` from the card and panel files it is given (`--board`, `--panel`). `--check` rebuilds in a temp directory and requires byte equality. The outputs live outside `cad/fab/` because `gen/fab.py` replaces that directory as a whole. `gen/build.sh` runs it last. The geometry and checks are shared with 1U in `hardware/shared/gen/model_geometry.py`; receipts are in `circuit/cad-receipts/geom-*.receipt.json`.
+
+- **Drawing-derived:** PTV09A housing, front plate and D-shaft; WQP518MA body, collar, M6 bushing and sleeve tab; B3B-PH-K-S housing; the 0402 LEDs. Their dimensions and sources are listed in `hardware/tzdm-ao-1u/test/mechanical.md`.
+- **Labelled envelopes:** every other part (courtyard × sourced or class height), through-card leads, the MH1 M3 standoff (Ø6.35 across corners, 9.0), trial jack nuts and washers, and the mated PHR-3 and bend volume.
+
+| Check | Result |
+| --- | --- |
+| Body collisions part vs part, vs card, vs panel | none |
+| Panel axes (pots, jacks, LEDs) | 0.000 offset (limit 0.05) |
+| Bore radial, nominal / worst | 0.40 / 0.075 jacks, 0.40 / 0.15 pots |
+| Light guide column (Ø1.8 trial, centred in the bore) | D9, D14 clear by 0.45. D19 and D20 overlap the **courtyard envelopes** of D16/D17 by up to 0.15; the bodies are not modelled, so this is a hold, not a collision |
+| J4 mated plug | no rear body within 1.0 at plug height; nearest rear body R1 at 0.67 (board level); posts 2.6 in front of the card face, clear |
+| Pot shaft beyond the panel front, nominal / worst | 9.40 / 8.44; knob engagement 7.0 |
+| Jack bushing beyond the panel front | 3.9; thread past the trial nut 1.80 / 1.04 |
+| Pot body front to the panel rear | **1.00 / 0.20** (6.8 + 1.2 housing, assumed ±0.5: hold) |
+| Depth, bare / installed | 15.8 / 27.8 nominal, 16.7 / 30.7 worst (equal to the stack above) |
+
+Negative cases, each rejected: jack shifted 0.3, pot shifted 0.5, LED shifted 0.3, panel moved 1.5 towards the card, a body in a light column, a rear body beside the J4 plug, an SMD under a pot, a pot shaft 6 mm shorter.
+
+Holds:
+
+- **PTV09A depth.** The drawing's side view gives 6.8 + 1.2 lugs from the seating face. `check_board.py` and `stack.py` use the vertical "6.0 ± 0.5" as the depth (pot front 3.0 behind the panel). The model leaves 1.0 to the panel rear.
+- **Jack thread.** `stack.py` counts 4.5 − 1.6 = 2.9 of thread in front of the panel. The drawing puts the 1.0 collar inside the 1.6 panel, so 3.9 projects, and the spare past the nut is 1.0 larger than the table above. That is conservative, but the stack needs review.
+- Scaled or trial: PTV09A body bottom, front-plate height and lead tips; WQP518MA nut, washer and terminal sections; PHR-3 depth and mated height; bend volume; B3B post section; standoff size.
+- The front M3 screw, knobs and light guides are not modelled.
+
 ## Open before release
 
-- The 3D models are not usable for fit. The pot WRL is a box centred on the board plane, so it pokes through B. The jack WRL is a box on the bushing axis. Stock STEP models (`KICAD10_3DMODEL_DIR`) are not installed, so 64 card parts export without a model (`fab/3d-manifest.json`).
+- The shared WRL models are still not usable for fit (the pot WRL is a box centred on the board plane, the jack WRL a box on the bushing axis), and stock STEP models are not installed, so 64 card parts export without a model (`fab/3d-manifest.json`). The assembly preview above uses drawing-derived geometry instead; it is a check aid, not fit proof.
 - Not yet sourced: SS14 (SMA) body height (rear depth assumes 2.5), WQP518MA nut, washer and thread pitch, M3 head size, standoff and light-guide parts.
 - The Bourns 1.8 × 2.2 recommended tab slot must run along Y. Run along X, the pad span grows to 13.4. That was negative at 3HP; at 4HP it has margin, but the Y slot is kept.

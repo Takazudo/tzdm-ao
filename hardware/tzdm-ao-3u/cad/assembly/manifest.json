@@ -1,0 +1,407 @@
+{
+ "assembly": {
+  "board_sha256": "630d323002872b1ee0d9044375090dcac60d814cb4ddfe83ec6e1952eca581b1",
+  "bytes": 2652536,
+  "geometry": "model_geometry.py",
+  "geometry_sha256": "b96532b0707213fe1935444f72a6c72d9dab8749ada8e451487125900528eee5",
+  "glb": "assembly/tzdm-ao-3u-assembly.glb",
+  "panel_sha256": "f5715e5c34ae6f883f424eb896a4c1a16bcab98136845c88ba50807cbdc3a53f",
+  "sha256": "24c4d5cb20e20b7c0b15ad6e4a157e23e7d84fec10ba17651437f870b2d6711b",
+  "source": "gen/assembly3d.py",
+  "source_sha256": "ddf587da6afb4788e9f5d467b89cf300cecd00c77138d8da70468afdbc83fc64"
+ },
+ "parts": {
+  "C1": {
+   "fp": "C_1206_3216Metric",
+   "side": "B"
+  },
+  "C10": {
+   "fp": "C_0603_1608Metric",
+   "side": "B"
+  },
+  "C11": {
+   "fp": "C_0603_1608Metric",
+   "side": "B"
+  },
+  "C12": {
+   "fp": "C_0603_1608Metric",
+   "side": "B"
+  },
+  "C13": {
+   "fp": "C_0603_1608Metric",
+   "side": "B"
+  },
+  "C14": {
+   "fp": "C_0603_1608Metric",
+   "side": "B"
+  },
+  "C15": {
+   "fp": "C_0603_1608Metric",
+   "side": "B"
+  },
+  "C16": {
+   "fp": "C_0603_1608Metric",
+   "side": "B"
+  },
+  "C17": {
+   "fp": "C_0603_1608Metric",
+   "side": "B"
+  },
+  "C18": {
+   "fp": "C_0603_1608Metric",
+   "side": "B"
+  },
+  "C19": {
+   "fp": "C_0603_1608Metric",
+   "side": "B"
+  },
+  "C2": {
+   "fp": "C_1206_3216Metric",
+   "side": "B"
+  },
+  "C20": {
+   "fp": "C_0603_1608Metric",
+   "side": "B"
+  },
+  "C21": {
+   "fp": "C_0603_1608Metric",
+   "side": "B"
+  },
+  "C22": {
+   "fp": "C_0603_1608Metric",
+   "side": "B"
+  },
+  "C23": {
+   "fp": "C_0603_1608Metric",
+   "side": "B"
+  },
+  "C24": {
+   "fp": "C_0603_1608Metric",
+   "side": "B"
+  },
+  "C25": {
+   "fp": "C_0603_1608Metric",
+   "side": "B"
+  },
+  "C26": {
+   "fp": "C_0603_1608Metric",
+   "side": "B"
+  },
+  "C3": {
+   "fp": "C_1206_3216Metric",
+   "side": "B"
+  },
+  "C4": {
+   "fp": "C_0603_1608Metric",
+   "side": "B"
+  },
+  "C5": {
+   "fp": "C_1206_3216Metric",
+   "side": "B"
+  },
+  "C6": {
+   "fp": "C_0603_1608Metric",
+   "side": "B"
+  },
+  "C7": {
+   "fp": "C_0603_1608Metric",
+   "side": "B"
+  },
+  "C8": {
+   "fp": "C_0603_1608Metric",
+   "side": "B"
+  },
+  "C9": {
+   "fp": "C_0603_1608Metric",
+   "side": "B"
+  },
+  "D1": {
+   "fp": "D_SMA",
+   "side": "B"
+  },
+  "D10": {
+   "fp": "SOD-123",
+   "side": "F"
+  },
+  "D11": {
+   "fp": "SOD-123",
+   "side": "F"
+  },
+  "D12": {
+   "fp": "SOD-123",
+   "side": "F"
+  },
+  "D13": {
+   "fp": "SOD-123",
+   "side": "F"
+  },
+  "D14": {
+   "fp": "LED0402-Kingbright-White",
+   "side": "F"
+  },
+  "D15": {
+   "fp": "SOD-123",
+   "side": "F"
+  },
+  "D16": {
+   "fp": "SOD-123",
+   "side": "F"
+  },
+  "D17": {
+   "fp": "SOD-123",
+   "side": "F"
+  },
+  "D18": {
+   "fp": "SOD-123",
+   "side": "F"
+  },
+  "D19": {
+   "fp": "LED0402-Kingbright-White",
+   "side": "F"
+  },
+  "D2": {
+   "fp": "D_SMA",
+   "side": "B"
+  },
+  "D20": {
+   "fp": "LED0402-Kingbright-Red",
+   "side": "F"
+  },
+  "D3": {
+   "fp": "SOT-23",
+   "side": "B"
+  },
+  "D4": {
+   "fp": "SOT-23",
+   "side": "B"
+  },
+  "D5": {
+   "fp": "SOD-123",
+   "side": "F"
+  },
+  "D6": {
+   "fp": "SOD-123",
+   "side": "F"
+  },
+  "D7": {
+   "fp": "SOD-123",
+   "side": "F"
+  },
+  "D8": {
+   "fp": "SOD-123",
+   "side": "F"
+  },
+  "D9": {
+   "fp": "LED0402-Kingbright-White",
+   "side": "F"
+  },
+  "J1": {
+   "fp": "Jack_3.5mm_QingPu_WQP518MA",
+   "side": "F"
+  },
+  "J2": {
+   "fp": "Jack_3.5mm_QingPu_WQP518MA",
+   "side": "F"
+  },
+  "J3": {
+   "fp": "Jack_3.5mm_QingPu_WQP518MA",
+   "side": "F"
+  },
+  "J4": {
+   "fp": "JST_PH_B3B-PH-K_1x03_P2.00mm_Vertical",
+   "side": "B"
+  },
+  "MH1": {
+   "fp": "MH1",
+   "side": "F"
+  },
+  "R1": {
+   "fp": "R_1206_3216Metric",
+   "side": "B"
+  },
+  "R10": {
+   "fp": "R_0603_1608Metric",
+   "side": "B"
+  },
+  "R11": {
+   "fp": "R_0603_1608Metric",
+   "side": "B"
+  },
+  "R12": {
+   "fp": "R_0603_1608Metric",
+   "side": "B"
+  },
+  "R13": {
+   "fp": "R_0603_1608Metric",
+   "side": "B"
+  },
+  "R14": {
+   "fp": "R_0603_1608Metric",
+   "side": "B"
+  },
+  "R15": {
+   "fp": "R_1210_3225Metric",
+   "side": "B"
+  },
+  "R16": {
+   "fp": "R_1210_3225Metric",
+   "side": "B"
+  },
+  "R17": {
+   "fp": "R_0603_1608Metric",
+   "side": "B"
+  },
+  "R18": {
+   "fp": "R_0603_1608Metric",
+   "side": "B"
+  },
+  "R19": {
+   "fp": "R_0603_1608Metric",
+   "side": "F"
+  },
+  "R2": {
+   "fp": "R_1206_3216Metric",
+   "side": "B"
+  },
+  "R20": {
+   "fp": "R_0603_1608Metric",
+   "side": "F"
+  },
+  "R21": {
+   "fp": "R_0603_1608Metric",
+   "side": "F"
+  },
+  "R22": {
+   "fp": "R_0603_1608Metric",
+   "side": "F"
+  },
+  "R23": {
+   "fp": "R_0603_1608Metric",
+   "side": "F"
+  },
+  "R24": {
+   "fp": "R_0603_1608Metric",
+   "side": "F"
+  },
+  "R25": {
+   "fp": "R_0603_1608Metric",
+   "side": "F"
+  },
+  "R26": {
+   "fp": "R_0603_1608Metric",
+   "side": "F"
+  },
+  "R27": {
+   "fp": "R_0603_1608Metric",
+   "side": "F"
+  },
+  "R28": {
+   "fp": "R_0603_1608Metric",
+   "side": "B"
+  },
+  "R29": {
+   "fp": "R_0603_1608Metric",
+   "side": "B"
+  },
+  "R3": {
+   "fp": "R_0603_1608Metric",
+   "side": "B"
+  },
+  "R30": {
+   "fp": "R_0603_1608Metric",
+   "side": "B"
+  },
+  "R4": {
+   "fp": "R_0603_1608Metric",
+   "side": "B"
+  },
+  "R5": {
+   "fp": "R_0603_1608Metric",
+   "side": "B"
+  },
+  "R6": {
+   "fp": "R_0603_1608Metric",
+   "side": "B"
+  },
+  "R7": {
+   "fp": "R_0603_1608Metric",
+   "side": "B"
+  },
+  "R8": {
+   "fp": "R_0603_1608Metric",
+   "side": "B"
+  },
+  "R9": {
+   "fp": "R_0603_1608Metric",
+   "side": "B"
+  },
+  "RN1": {
+   "fp": "R_Array_Convex_2x0606",
+   "side": "B"
+  },
+  "RN2": {
+   "fp": "R_Array_Convex_4x0612",
+   "side": "B"
+  },
+  "RN3": {
+   "fp": "R_Array_Convex_4x0612",
+   "side": "B"
+  },
+  "RV1": {
+   "fp": "PTV09A-4020F",
+   "side": "F"
+  },
+  "RV2": {
+   "fp": "PTV09A-4020F",
+   "side": "F"
+  },
+  "TP1": {
+   "fp": "TestPoint_Pad_D1.5mm",
+   "side": "B"
+  },
+  "TP2": {
+   "fp": "TestPoint_Pad_D1.5mm",
+   "side": "B"
+  },
+  "TP3": {
+   "fp": "TestPoint_Pad_D1.5mm",
+   "side": "B"
+  },
+  "TP4": {
+   "fp": "TestPoint_Pad_D1.5mm",
+   "side": "B"
+  },
+  "TP5": {
+   "fp": "TestPoint_Pad_D1.5mm",
+   "side": "B"
+  },
+  "TP6": {
+   "fp": "TestPoint_Pad_D1.5mm",
+   "side": "B"
+  },
+  "U1": {
+   "fp": "TSSOP-14_4.4x5mm_P0.65mm",
+   "side": "B"
+  },
+  "U2": {
+   "fp": "TSSOP-14_4.4x5mm_P0.65mm",
+   "side": "B"
+  },
+  "U3": {
+   "fp": "TSSOP-14_4.4x5mm_P0.65mm",
+   "side": "B"
+  },
+  "U4": {
+   "fp": "TSSOP-8_4.4x3mm_P0.65mm",
+   "side": "B"
+  },
+  "U5": {
+   "fp": "TI_RRP0016A",
+   "side": "B"
+  },
+  "U6": {
+   "fp": "MSOP-8_3x3mm_P0.65mm",
+   "side": "B"
+  }
+ }
+}

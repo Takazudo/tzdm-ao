@@ -1,0 +1,117 @@
+{
+  "receipt_version": 1,
+  "identity": {
+    "asset_id": "geom-apg1005sec-e-t",
+    "record_id": "rec-apg1005sec-e-t",
+    "manufacturer": null,
+    "mpn": "APG1005SEC/E-T",
+    "package": "LED0402-Kingbright-Red",
+    "variant_notes": "Parametric assembly geometry for fit checks; not vendor CAD"
+  },
+  "acquisition": {
+    "provider": "project-generated (hardware/shared/gen/model_geometry.py)",
+    "library_release_tag": null,
+    "source_url": null,
+    "acquired_on": null,
+    "original_filenames": [],
+    "sha256": {}
+  },
+  "representation": {
+    "files": [],
+    "formats": [
+      "in-memory features, written into the variant assembly GLBs"
+    ],
+    "units": "mm (footprint frame: KiCad x right, y down, origin = footprint origin; h above the mounting face)",
+    "original_paths": []
+  },
+  "fidelity": {
+    "class": "derived",
+    "reason": "Parametric primitives built from the dimensions listed under derivation.parameters. Features marked envelope in the model are labelled bounding volumes, not part geometry. Parameters with status scaled, family or trial are not printed dimensions and are holds: none.",
+    "evidence": [
+      "Kingbright APG1005SEC/E-T DSAM9600 V.10A: PDF index 0, Page 1 / 4: PACKAGE DIMENSIONS (1.0 x 0.5, height 0.2)"
+    ]
+  },
+  "derivation": {
+    "derived": true,
+    "input_sha256": {
+      "src-apg1005sec-e-t-ds": "19570994f99319c3b602ab3d854b1cb9e6c15a34aa69879e84d9a10594b8c03e",
+      "hardware/shared/lib/tzdm-ao.pretty/LED0402-Kingbright-Red.kicad_mod": "0ccfe01112e4c58e0ac7ee3611bccc42b9835ccc23fecb7fd2a5c7b557a48791"
+    },
+    "tool": "hardware/shared/gen/model_geometry.py model_features()",
+    "tool_version": "sha256 of the tool is recorded per assembly in the variant manifests",
+    "parameters": {
+      "l": {
+        "value": 1.0,
+        "source": "apg",
+        "locator": "1.0",
+        "status": "dimensioned"
+      },
+      "w": {
+        "value": 0.5,
+        "source": "apg",
+        "locator": "0.5",
+        "status": "dimensioned"
+      },
+      "h": {
+        "value": 0.2,
+        "source": "apg",
+        "locator": "height 0.2",
+        "status": "dimensioned"
+      }
+    },
+    "output_sha256": {
+      "features (canonical JSON)": "f206aca86d4af86fc5e3892bbaf218060d7663cb2599354886e08993bffcf044"
+    },
+    "features": [
+      {
+        "name": "body",
+        "fidelity": "derived",
+        "shape": "rect",
+        "h": [
+          0,
+          0.2
+        ],
+        "note": ""
+      }
+    ]
+  },
+  "cad_use": {
+    "symbol": null,
+    "footprint": "tzdm-ao:LED0402-Kingbright-Red",
+    "model_path": null,
+    "transform": {
+      "offset": [
+        "0",
+        "0",
+        "0"
+      ],
+      "rotation": [
+        "0",
+        "0",
+        "0"
+      ],
+      "scale": [
+        "1",
+        "1",
+        "1"
+      ]
+    },
+    "seating_plane": "h = 0 is the footprint mounting face (board surface on the part side); placement = KiCad footprint transform (B side mirrors local y, then rotation), verified against every board pad position at build time"
+  },
+  "checks": {
+    "performed": [
+      "pad positions transformed from the library footprint equal the board pads (both variants)",
+      "assembly checks in hardware/tzdm-ao-{1u,3u}/test/assembly3d.json"
+    ],
+    "remaining_physical_checks": [
+      "sample measurement of every scaled/trial parameter",
+      "fit on the bench (no fit proof here)"
+    ]
+  },
+  "publication": {
+    "preview_selected": false,
+    "download_published": false,
+    "permitted_scope": "project-authored geometry; no vendor file copied. Shown only inside the variant assembly GLBs on the 3D viewer pages, labelled by fidelity"
+  },
+  "licence": "Project-authored parametric geometry (same terms as the repository). Dimensions read from the cited manufacturer drawings, which are not redistributed."
+}

@@ -6,7 +6,7 @@
    "assembly3d": {
     "bare_depth_from_panel_rear": 15.8,
     "envelopes": 97,
-    "front_gap_min": 2.5,
+    "front_gap_min": 1.0,
     "front_gap_worst_part": "RV1",
     "light_column_intrusions": []
    },

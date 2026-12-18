@@ -1,0 +1,263 @@
+{
+  "receipt_version": 1,
+  "identity": {
+    "asset_id": "geom-ptv09a-4020f-b103",
+    "record_id": "rec-ptv09a-4020f-b103",
+    "manufacturer": null,
+    "mpn": "PTV09A-4020F-B103",
+    "package": "PTV09A-4020F",
+    "variant_notes": "Parametric assembly geometry for fit checks; not vendor CAD"
+  },
+  "acquisition": {
+    "provider": "project-generated (hardware/shared/gen/model_geometry.py)",
+    "library_release_tag": null,
+    "source_url": null,
+    "acquired_on": null,
+    "original_filenames": [],
+    "sha256": {}
+  },
+  "representation": {
+    "files": [],
+    "formats": [
+      "in-memory features, written into the variant assembly GLBs"
+    ],
+    "units": "mm (footprint frame: KiCad x right, y down, origin = footprint origin; h above the mounting face)",
+    "original_paths": []
+  },
+  "fidelity": {
+    "class": "derived",
+    "reason": "Parametric primitives built from the dimensions listed under derivation.parameters. Features marked envelope in the model are labelled bounding volumes, not part geometry. Parameters with status scaled, family or trial are not printed dimensions and are holds: axis_to_bottom, front_feature_half.",
+    "evidence": [
+      "Bourns PTV09 Series datasheet, rev 01/25: PDF index 1 (printed page not numbered): Product Dimensions (Continued), PTV09A-4 (Horizontal/Rear Mount, Bushingless) side and rear views; Shaft Styles F-Type table"
+    ]
+  },
+  "derivation": {
+    "derived": true,
+    "input_sha256": {
+      "src-ptv09a-4020f-b103-ds": "411cdb6a62e61f9c5bc2df76ed64ee21d7bcfbee035c1ba36beff08c43f28558",
+      "hardware/shared/lib/tzdm-ao.pretty/PTV09A-4020F.kicad_mod": "9324b29af3017666dadf5e30a4cedaf5b473bbdb20fc9f7bc956575b13713a90"
+    },
+    "tool": "hardware/shared/gen/model_geometry.py model_features()",
+    "tool_version": "sha256 of the tool is recorded per assembly in the variant manifests",
+    "parameters": {
+      "body_w": {
+        "value": 10.0,
+        "source": "ptv09",
+        "locator": "rear view, 10.0 body width",
+        "status": "dimensioned"
+      },
+      "axis_to_top": {
+        "value": 5.5,
+        "source": "ptv09",
+        "locator": "rear view, 5.5 shaft axis to body top",
+        "status": "dimensioned"
+      },
+      "axis_to_bottom": {
+        "value": 5.5,
+        "source": "ptv09",
+        "locator": "rear view line work, body bottom ~5.5 below the axis (undimensioned)",
+        "status": "scaled"
+      },
+      "housing_depth": {
+        "value": 6.8,
+        "source": "ptv09",
+        "locator": "side view, 6.8 from the L datum (rear seating face) to the housing front",
+        "status": "dimensioned"
+      },
+      "front_feature": {
+        "value": 1.2,
+        "source": "ptv09",
+        "locator": "side view, 1.2 lugs ahead of the housing front (1.1 plate); lateral extent scaled",
+        "status": "dimensioned"
+      },
+      "front_feature_half": {
+        "value": 4.25,
+        "source": "ptv09",
+        "locator": "side view line work, front plate/lug half-height (undimensioned)",
+        "status": "scaled"
+      },
+      "shaft_d": {
+        "value": 6.0,
+        "source": "ptv09",
+        "locator": "F-Type shaft 6.0 +0.0/-0.1",
+        "status": "dimensioned"
+      },
+      "shaft_L": {
+        "value": 20.0,
+        "source": "ptv09",
+        "locator": "side view L +/-0.5 from the L datum; F-Type table L = 20",
+        "status": "dimensioned"
+      },
+      "shaft_L_tol": {
+        "value": 0.5,
+        "source": "ptv09",
+        "locator": "L +/-0.5",
+        "status": "dimensioned"
+      },
+      "flat_len": {
+        "value": 7.0,
+        "source": "ptv09",
+        "locator": "F-Type table F = 7 for L = 20",
+        "status": "dimensioned"
+      },
+      "flat_keep": {
+        "value": 4.5,
+        "source": "ptv09",
+        "locator": "F-Type 4.5 across the flat",
+        "status": "dimensioned"
+      },
+      "rear_projection": {
+        "value": 3.8,
+        "source": "ptv09",
+        "locator": "side view, 3.8 behind the L datum (tab tip; terminal tips scale shorter)",
+        "status": "dimensioned"
+      },
+      "tab_w_total": {
+        "value": 11.4,
+        "source": "ptv09",
+        "locator": "rear view, 11.4 across the tabs",
+        "status": "dimensioned"
+      },
+      "terminal_row": {
+        "value": 7.0,
+        "source": "ptv09",
+        "locator": "side view, 7.0 from the axis to the terminal row",
+        "status": "dimensioned"
+      }
+    },
+    "output_sha256": {
+      "features (canonical JSON)": "c05d5e9a62007180b8752049fffb7dc6dbaeadfc4cadd30e020122355df09b4a"
+    },
+    "features": [
+      {
+        "name": "housing",
+        "fidelity": "derived",
+        "shape": "rect",
+        "h": [
+          0,
+          6.8
+        ],
+        "note": ""
+      },
+      {
+        "name": "front-plate",
+        "fidelity": "derived",
+        "shape": "rect",
+        "h": [
+          6.8,
+          8.0
+        ],
+        "note": "lateral extent scaled from line work (hold)"
+      },
+      {
+        "name": "shaft",
+        "fidelity": "derived",
+        "shape": "circle",
+        "h": [
+          8.0,
+          13.0
+        ],
+        "note": ""
+      },
+      {
+        "name": "shaft-flat",
+        "fidelity": "derived",
+        "shape": "dshaft",
+        "h": [
+          13.0,
+          20.0
+        ],
+        "note": "flat orientation illustrative (follows the wiper position)"
+      },
+      {
+        "name": "lead-1",
+        "fidelity": "envelope",
+        "shape": "rect",
+        "h": [
+          -3.8,
+          0
+        ],
+        "note": "pad copper x 3.8 rear projection (tab tip) envelope"
+      },
+      {
+        "name": "lead-2",
+        "fidelity": "envelope",
+        "shape": "rect",
+        "h": [
+          -3.8,
+          0
+        ],
+        "note": "pad copper x 3.8 rear projection (tab tip) envelope"
+      },
+      {
+        "name": "lead-3",
+        "fidelity": "envelope",
+        "shape": "rect",
+        "h": [
+          -3.8,
+          0
+        ],
+        "note": "pad copper x 3.8 rear projection (tab tip) envelope"
+      },
+      {
+        "name": "lead-4",
+        "fidelity": "envelope",
+        "shape": "rect",
+        "h": [
+          -3.8,
+          0
+        ],
+        "note": "pad copper x 3.8 rear projection (tab tip) envelope"
+      },
+      {
+        "name": "lead-5",
+        "fidelity": "envelope",
+        "shape": "rect",
+        "h": [
+          -3.8,
+          0
+        ],
+        "note": "pad copper x 3.8 rear projection (tab tip) envelope"
+      }
+    ]
+  },
+  "cad_use": {
+    "symbol": null,
+    "footprint": "tzdm-ao:PTV09A-4020F",
+    "model_path": null,
+    "transform": {
+      "offset": [
+        "0",
+        "0",
+        "0"
+      ],
+      "rotation": [
+        "0",
+        "0",
+        "0"
+      ],
+      "scale": [
+        "1",
+        "1",
+        "1"
+      ]
+    },
+    "seating_plane": "h = 0 is the footprint mounting face (board surface on the part side); placement = KiCad footprint transform (B side mirrors local y, then rotation), verified against every board pad position at build time"
+  },
+  "checks": {
+    "performed": [
+      "pad positions transformed from the library footprint equal the board pads (both variants)",
+      "assembly checks in hardware/tzdm-ao-{1u,3u}/test/assembly3d.json"
+    ],
+    "remaining_physical_checks": [
+      "sample measurement of every scaled/trial parameter",
+      "fit on the bench (no fit proof here)"
+    ]
+  },
+  "publication": {
+    "preview_selected": false,
+    "download_published": false,
+    "permitted_scope": "project-authored geometry; no vendor file copied. Shown only inside the variant assembly GLBs on the 3D viewer pages, labelled by fidelity"
+  },
+  "licence": "Project-authored parametric geometry (same terms as the repository). Dimensions read from the cited manufacturer drawings, which are not redistributed."
+}
