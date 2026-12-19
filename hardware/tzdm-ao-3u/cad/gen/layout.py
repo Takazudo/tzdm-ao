@@ -55,6 +55,12 @@ STANDOFF_KEEPOUT = 6.6  # hex 5.5 AF = 6.35 across corners, plus 0.25
 J4_PADS = (CARD_X0 + 1.6, CARD_Y0 + 44.85)   # x: body courtyard (pad - 1.48) on the card, pin-2 holes clear of J1
 J4_ROWS_Y = (J4_PADS[1], J4_PADS[1] + 4 * 2.54)   # pins 9-10 (+12 V) top, 1-2 (-12 V) bottom
 J4_PIN1 = (J4_PADS[0], J4_ROWS_Y[1])
+# A16 nonconductive end-stop zones (hardware/shared/test/connector/j4-connector.json, end_stops): 5.0 wide on
+# the header axis, 1.2 long, inner face 9.09 from the socket centre (17.38 / 2 + 0.15 length tolerance + 0.25 gap).
+# The placer keeps B-side parts out of both so the end stops stay possible.
+J4_AXIS = (J4_PADS[0] + 1.27, (J4_ROWS_Y[0] + J4_ROWS_Y[1]) / 2)
+J4_END_STOPS = [[J4_AXIS[0] - 2.5, J4_AXIS[1] + s * 9.09 - (1.2 if s < 0 else 0),
+                 J4_AXIS[0] + 2.5, J4_AXIS[1] + s * 9.09 + (1.2 if s > 0 else 0)] for s in (1, -1)]
 
 # Panel holes.
 POT_HOLE = 6.8    # Bourns 6.0 +0/-0.1 shaft

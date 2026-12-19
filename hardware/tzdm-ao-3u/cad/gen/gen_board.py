@@ -39,21 +39,24 @@ FRONT = {**L.STATIONS, **L.LEDS}
 GROUPS = [
     # Decouplers are written REF@IC.PIN: their target is that supply pad, so the
     # nearest free site wins. TSSOP-14 courtyards (6.0 x 7.7) do not fit the 5.9 axis
-    # bands between jack pads nor the 5.5 side strips, so U1 and U2 stay in the pot
-    # region. The clamp diodes and their 1k series resistors sit at U1, keeping the
-    # high-impedance clamp nodes short; the long runs from U5 are the source-driven
-    # IN_PROT/CV_PROT nodes, held by R7/R9 at the switch. U6 (MSOP-8) fits a side strip
-    # and drives the low-impedance 10 uF REF_OUT node up to U1.
+    # bands between jack pads, so U2 stays in the pot region; U1 fits turned 90 degrees
+    # right of J1 (below). The clamp diodes and their 1k series resistors sit at U1, keeping
+    # the high-impedance clamp nodes short; IN_PROT/CV_PROT from U5 are source-driven,
+    # held by R7/R9 at the switch. U6 (MSOP-8) fits a side strip beside U1 and drives the
+    # low-impedance 10 uF REF_OUT node.
     ('U5', (L.AXIS_X, 93.3), ['C21@U5.11', 'C22@U5.2', 'R7', 'R9', 'R3', 'R4', 'R5']),
-    ('U1', (L.AXIS_X, 14.0), ['C7@U1.4', 'C8@U1.11', 'C9@U1.4', 'C10@U1.11',
-                             'D3@U1.3', 'R8@U1.3', 'D4@U1.5', 'R10@U1.5', 'RN1', 'C26']),
+    (None, (L.AXIS_X, 55.0), ['D1', 'D2', 'R1', 'R2', 'C1', 'C2', 'TP1', 'TP2', 'TP3']),
     ('U2', (L.AXIS_X, 41.5), ['C11@U2.4', 'C12@U2.11', 'C13@U2.4', 'C14@U2.11', 'RN2', 'RN3',
                              'C23', 'C24', 'C25', 'R11', 'R13', 'R12', 'R14']),
+    # A18: U1 (input buffers, +/-5 V references) sits right of J1 between the IN and OFFSET CV
+    # jacks, packed after the supply group and U2 so the supply stays beside J4. This keeps the
+    # source-driven IN_PROT/CV_PROT runs from U5 and the REF_OUT feed from U6 short.
+    ('U1', (L.AXIS_X + 5.2, 72.0), ['C7@U1.4', 'C8@U1.11', 'C9@U1.4', 'C10@U1.11',
+                                   'D3@U1.3', 'R8@U1.3', 'D4@U1.5', 'R10@U1.5', 'RN1', 'C26']),
     ('U3', (L.AXIS_X, 114.0), ['C15@U3.4', 'C16@U3.11', 'C17@U3.4', 'C18@U3.11', 'C6', 'R15',
                                'R16', 'R17', 'R18']),
     ('U4', (L.AXIS_X + 5.6, 97.0), ['C19@U4.8', 'C20@U4.4', 'R28', 'R29', 'R30']),
     ('U6', (L.AXIS_X + 4.55, 73.0), ['C3@U6.2', 'C4', 'R6', 'C5']),
-    (None, (L.AXIS_X, 55.0), ['D1', 'D2', 'R1', 'R2', 'C1', 'C2', 'TP1', 'TP2', 'TP3']),
     (None, (L.AXIS_X, 32.0), ['TP4', 'TP5', 'TP6']),
     # Lamp bridges sit beside their lamp on the panel side, keeping LED current loops
     # off the B side where the summing and Kelvin loops live.
@@ -255,6 +258,7 @@ def build(netlist, mutate=None):
     npth_footprint(board, 'MH1', 'M3 hex standoff 9.0 mm (board only)', L.STANDOFF,
                    L.STANDOFF_HOLE, keepout=L.STANDOFF_KEEPOUT)
     placed_b.extend(keepouts('B'))
+    placed_b.extend(L.J4_END_STOPS)
     placed_f.extend(keepouts('F'))
     sx, sy = L.STANDOFF
     r = L.STANDOFF_KEEPOUT / 2
@@ -422,11 +426,13 @@ def silk(board):
         placed[value] = side
     j4 = next((f for f in board.GetFootprints() if f.GetReference() == 'J4'), None)
     if j4:
-        for num, label, dy in (('1', '-12', 2.6), ('9', '+12', -2.6)):   # below the bottom row, above the top row
+        # Cable polarity: the ribbon's red stripe is the -12 V wire on pins 1-2 (A16, j4-power-connector).
+        # "-12" sits nearest pin 1, "RED STRIPE" next to it, "+12" above the top row.
+        for num, label, dy, rad in (('1', '-12', 2.6, 7.0), ('1', 'RED STRIPE', 6.0, 10.0), ('9', '+12', -2.6, 7.0)):
             p = next(p for p in j4.Pads() if p.GetNumber() == num)
             x, y = frame(p.GetPosition())
             placed[f'J4.{num} {label}'] = place_text(board, label, True, (x, y + dy), angles=(90, 0),
-                                                     radius=7.0, size=0.8) is not None
+                                                     radius=rad, size=0.8) is not None
     refs = []
     for fp in sorted(board.GetFootprints(), key=lambda f: f.GetReference()):
         if fp.GetAttributes() & pcbnew.FP_BOARD_ONLY:

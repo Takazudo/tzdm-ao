@@ -40,17 +40,17 @@ Lamp and lampdrv keep 0.50 to sense and to refcore, set as class-to-class rules.
 - **OUT Kelvin pair** (`preroutes.py`). The ADG1611 drive switch (U5 S3, pin 9) and sense switch (U5 S4, pin 4) each run their own 0.25 mm OUT_TIP leg: B stub, via, then F to the J3 tip pad. The legs join only at that pad, so the sense leg carries no drive current. The router added no OUT_TIP copper (37.7 mm total, all pre-routed).
 - **SW_EN ties**. U5 pins 6–7 and 14–15 are joined at the package edge.
 - **U4 CLIP_N and REFN5 stubs** (`preroutes.py`). The LM393 pinout puts CLIP_N (pin 7) next to REFN5 (pin 6), with the pads 0.25 apart. A track from either pad centre would be 0.35 from the other pad. Both stubs therefore leave 0.135 off centre, on the side away from the neighbour. CLIP_N ties pin 7 to pin 1 under the body. Its closest approach to REF5 is 0.715, measured by `check_board.py`. REFN5 leaves the package edge before the router takes over. All CLIP_N and REFN5 copper outside the two pads is at least 0.51 apart. The DRC rule exempts only U4's own pad pairs, through `memberOfFootprint('U4')` on both items. `U4` is fixed at 90° so the stub offsets stay valid, and `route.py` asserts that each stub starts on its pad.
-- **AGND return vias** (`route.py FIXUPS`). The router closed every connection, so FIXUPS no longer completes any connection. It adds one AGND via beside C8 and one beside C17, with a 0.25 B stub to each. Their nearest return via had been 3.02 and 3.08 mm away. The via spots came from a clearance search on the routed board, and DRC checks them. A new session from `route.sh` means measuring them again.
+- **FIXUPS** (`route.py`), all re-measured on the A18 session (attempt 23), all checked by DRC. The router closed every connection, so FIXUPS completes none. It adds: a direct 0.25 mm supply track from each first decoupler (C7, C8, C11, C12, C15, C16, C19, C20, C21, C22) and C3 to its IC pin, entering the pin from its outer end; AGND vias beside C7, C16 and C21 (their nearest return via was 2.6–4.6 mm away); VCC vias from C3, C15 and C21 to the In1 VCC pour (this session routes VCC on B only, so the pour touched no VCC copper and DRC reported it as isolated); and a short SW_EN stub so the router's join in the middle of the U5 pin 14–15 tie ends on a track end. Via spots came from a clearance search on the routed board. A new session from `route.sh` means measuring them again.
 
-## Result (4HP)
+## Result (4HP, A18)
 
 | Item | Value |
 | --- | --- |
-| Router | Best freerouting count 2 of 100 passes (`pass1-log.txt`). KiCad sees 0 unconnected after import (`route.json`): freerouting counts the two off-centre U4 stubs as unattached to their pads. |
+| Router | Best freerouting count 2 of 200 passes (`pass1-log.txt`). KiCad sees 0 unconnected after import (`route.json`): freerouting counts the two off-centre U4 stubs as unattached to their pads. |
 | After FIXUPS | 0 unconnected, 0 DRC violations, 0 schematic-parity issues, no exclusions (`kicad-cli pcb drc --schematic-parity --severity-all`) |
-| Track length | 2242.4 mm: F 846.8, In1 630.8, B 764.8. In2 has no tracks. |
-| Vias | 144 (0.45 / 0.20) |
-| Zones | In2 AGND 1768.0 mm² in 1 piece (85 % of the 2073.6 mm² card). In1 VCC 440.2 mm² in 4 pieces, VEE 464.8 mm² in 1 piece. The pours fill around the In1 tracks. VCC and VEE are fully connected by tracks without them. |
+| Track length | 1947.2 mm: F 571.0, In1 584.2, B 792.0. In2 has no tracks. |
+| Vias | 136 (0.45 / 0.20) |
+| Zones | In2 AGND 1745.8 mm² in 1 piece (84 % of the 2073.6 mm² card). In1 VCC 305.0 mm² in 2 pieces, VEE 425.4 mm² in 4 pieces. The pours fill around the In1 tracks. VCC and VEE are fully connected by tracks without them. |
 
 Per-net numbers for the critical nets are in `../../test/board-report.json` (`baseline.stats.critical`). The design review is in [../BOARD-REVIEW.md](../BOARD-REVIEW.md).
 
@@ -79,12 +79,15 @@ The first nine attempts were at 3HP (14.25 card). "Open" is freerouting's incomp
 | 15 | J4 at card X 1.9 | As 8 | driver, 100 passes | 3 (KiCad 1) | Superseded: J4's pin-2 column holes entered the J1 courtyard |
 | 16 | J4 at card X 1.6, courtyard tightened to the XFCN body + 0.25 | As 8 | driver, 100 passes | 3 (KiCad 1, INV_SJ at C25) | Not used: no via spot in the C25 pocket clears the F and In1 copper |
 | 17 | As 16 | As 8 | driver, 160 passes | 3 (KiCad 1, AGND at C16) | Not used: no free AGND via spot beside C16 |
-| 18 | As 16 | As 8 | driver, 130 passes | **2 (KiCad 0)** | **Committed**. FIXUPS add three AGND return vias (C8, C10, C21). A router via between J4's rows cut an In2 sliver off the plane, so `route.py finish` leaves In2 unfilled from the J4 left column to the card edge |
+| 18 | As 16 | As 8 | driver, 130 passes | **2 (KiCad 0)** | Committed until A18. FIXUPS add three AGND return vias (C8, C10, C21). A router via between J4's rows cut an In2 sliver off the plane, so `route.py finish` leaves In2 unfilled from the J4 left column to the card edge |
 | 19, 20 | As 16, plus a via keep-out over the J4 pin field | As 8 | driver, 130 / 100 passes | 7 / 11 | Rejected by `route.sh` |
+| 21 | A18: R7/R9 on the 0805 land, XL-1005UWC lamps, same groups (candidate A) | As 8 | driver, 100 and 200 passes | 5 / 3 (KiCad 3) | Not used: three long connections open (ATTEN_W RV1 to R11, REFN5 to U4, SW_EN), and IN_PROT/CV_PROT stay 93–95 mm |
+| 22 | A18 candidate B: U1 group packed after the supply group and U2, target (15.2, 72), so U1 lands right of J1 between the IN and OFFSET CV jacks | As 8 | driver, 100 then 200 passes | 5, then 2 (KiCad 0) | Superseded: placed C4 and U6 in the A16 pin-1 end-stop zone beside J4 |
+| 23 | As 22, plus both A16 end-stop zones as placer keep-outs and the RED STRIPE legend | As 8 | driver, 200 passes, two runs | 2 and 2 (KiCad 0) | **Committed.** The run with the shorter protected inputs was kept (IN_PROT 29.2 / CV_PROT 27.3 against 43.4 / 23.8) |
 
-Attempts 12 and 13 tried to keep the summing junctions off F. In the committed route, ATTEN_SJ has 5.54 mm and INV_SJ 5.95 mm on F (BOARD-REVIEW.md). `route.py finish` also drops router stubs (duplicate and dangling signal segments) before the FIXUPS.
+Attempts 12 and 13 tried to keep the summing junctions off F. In the committed A18 route, only ATTEN_SJ has copper on F (3.05 mm; BOARD-REVIEW.md). `route.py finish` also drops router stubs (duplicate and dangling signal segments) before the FIXUPS.
 
-Why 3HP did not route. Between the jack courtyards (9.5 wide on the axis) a 14.25 card leaves 2.0–2.1 mm strips on each side for everything that runs the length of the card. Those strips carry IN_PROT and CV_PROT (U1 sits at the top, 60–70 mm from the inputs), both reference rails, both supply rails and the three lamp drives. Every 3HP run ran out of track channels around J1–J3. The leftovers moved between runs but never fell below 5. The TSSOP-14 courtyard (6.0 × 7.7) is wider than the 5.9 mm axis band between jack pads and the 5.5 mm side strips, so U1–U3 cannot leave the pot and bottom regions to shorten the runs.
+Why 3HP did not route. Between the jack courtyards (9.5 wide on the axis) a 14.25 card leaves 2.0–2.1 mm strips on each side for everything that runs the length of the card. Those strips carry IN_PROT and CV_PROT (U1 sits at the top, 60–70 mm from the inputs), both reference rails, both supply rails and the three lamp drives. Every 3HP run ran out of track channels around J1–J3. The leftovers moved between runs but never fell below 5. The TSSOP-14 courtyard (6.0 × 7.7) is wider than the 5.9 mm axis band between jack pads and the 5.5 mm side strips, so at 3HP U1–U3 cannot leave the pot and bottom regions to shorten the runs. At 4HP, A18 found that U1 fits turned 90° right of J1 (attempt 23).
 
 The 3HP precision-outline route also had a fabrication problem. On the JLCPCB capability page, the ±0.10 routed-edge tolerance needs a board at least 50 × 50 with three tooling holes. A single 14.25 card could get it only inside an array. 4HP passes the width study at the regular ±0.20.
 

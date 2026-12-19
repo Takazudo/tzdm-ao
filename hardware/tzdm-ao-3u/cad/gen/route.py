@@ -92,13 +92,31 @@ def add_power_pours(board):
 # checked by DRC). They belong to the sessions in cad/route/: re-running route.sh means
 # re-measuring them.
 FIXUPS = [
-    # The router left no connection open for this session. These add AGND return vias beside
-    # decoupler ground pads whose nearest AGND via was over 2.5 mm away (C8 3.06, C10 2.58,
-    # C21 3.44 before; free spots found by a clearance search, then checked by DRC). C7 (2.62)
-    # has no spot clear of the CV_CLAMP sense track.
-    ('AGND', 'B', 0.25, [('pad', 'C8', '1'), (13.9, 14.775), ('via', 13.9, 14.775)]),
-    ('AGND', 'B', 0.25, [('pad', 'C10', '1'), (13.875, 11.5), ('via', 13.875, 11.5)]),
-    ('AGND', 'B', 0.25, [('pad', 'C21', '2'), (6.4, 91.475), ('via', 6.4, 91.475)]),
+    # A18 decoupling: a direct 0.25 mm supply track from each capacitor pad to its IC supply pin, entering the
+    # pin straight from its outer end (the router's own connection stays), so each loop is the shortest DRC-clean path.
+    ('VCC', 'B', 0.25, [('pad', 'C7', '1'), (15.15, 75.9), ('pad', 'U1', '4')]),
+    ('VEE', 'B', 0.25, [('pad', 'C8', '2'), (15.15, 68.1), ('pad', 'U1', '11')]),
+    ('VCC', 'B', 0.25, [('pad', 'C11', '1'), (9.9, 45.4), ('pad', 'U2', '4')]),
+    ('VEE', 'B', 0.25, [('pad', 'C12', '2'), (9.9, 37.6), ('pad', 'U2', '11')]),
+    ('VCC', 'B', 0.25, [('pad', 'C15', '1'), (6.0, 114.0), ('pad', 'U3', '4')]),
+    ('VEE', 'B', 0.25, [('pad', 'C16', '2'), (13.8, 114.0), ('pad', 'U3', '11')]),
+    ('VEE', 'B', 0.25, [('pad', 'C20', '2'), (13.425, 102.9), ('pad', 'U4', '4')]),
+    ('VCC', 'B', 0.25, [('pad', 'C3', '1'), (4.225, 76.975), ('pad', 'U6', '2')]),
+    ('VCC', 'B', 0.25, [('pad', 'C19', '1'), ('pad', 'U4', '8')]),
+    ('VCC', 'B', 0.25, [('pad', 'C21', '1'), ('pad', 'U5', '11')]),
+    ('VEE', 'B', 0.25, [('pad', 'C22', '2'), ('pad', 'U5', '2')]),
+    # AGND return vias beside decoupler ground pads whose nearest AGND via was over 2.5 mm away on this session
+    # (C7 2.6, C16 4.62, C21 3.44 before; free spots from a clearance search, then checked by DRC).
+    ('AGND', 'B', 0.25, [('pad', 'C7', '2'), (15.925, 77.575), ('via', 15.925, 77.575)]),
+    ('AGND', 'B', 0.25, [('pad', 'C16', '1'), (14.65, 115.6), ('via', 14.65, 115.6)]),
+    ('AGND', 'B', 0.25, [('pad', 'C21', '2'), (5.275, 92.675), ('via', 5.275, 92.675)]),
+    # The router joins SW_EN at the middle of the U5 pin 14-15 tie; KiCad counts only track ends, so give it one there.
+    ('SW_EN', 'B', 0.2, [('pad', 'U5', '14'), (9.9, 91.35)]),
+    # This session routes VCC on B only, so the In1 VCC pour would touch no VCC copper: stitch it to the VCC
+    # decoupler pads left of the split.
+    ('VCC', 'B', 0.25, [('pad', 'C21', '1'), (7.225, 93.475), ('via', 7.225, 93.475)]),
+    ('VCC', 'B', 0.25, [('pad', 'C3', '1'), (1.85, 77.275), ('via', 1.85, 77.275)]),
+    ('VCC', 'B', 0.25, [('pad', 'C15', '1'), (4.7, 115.525), ('via', 4.7, 115.525)]),
 ]
 
 

@@ -3704,10 +3704,7 @@
       },
       {
        "end": "pin-9 end",
-       "occupied_by": [
-        "TP1",
-        "TP3"
-       ],
+       "occupied_by": [],
        "on_card": true,
        "zone": [
         100.77,
@@ -3884,75 +3881,93 @@
     "rear_silk_near_j4": [
      {
       "at": [
-       102.25,
-       107.86
+       101.75,
+       108.36
       ],
-      "distance_to_pin1": 2.612,
+      "distance_to_pin1": 3.11,
       "layer": "B.SilkS",
       "text": "-12"
      },
      {
       "at": [
-       104.5,
-       107.76
+       103.9,
+       109.75
       ],
-      "distance_to_pin1": 3.536,
-      "layer": "B.SilkS",
-      "text": "J4"
-     },
-     {
-      "at": [
-       104.15,
-       113.0
-      ],
-      "distance_to_pin1": 8.033,
-      "layer": "B.SilkS",
-      "text": "C5"
-     },
-     {
-      "at": [
-       108.15,
-       115.25
-      ],
-      "distance_to_pin1": 11.731,
-      "layer": "B.SilkS",
-      "text": "C3"
-     },
-     {
-      "at": [
-       113.9,
-       102.0
-      ],
-      "distance_to_pin1": 12.338,
-      "layer": "B.SilkS",
-      "text": "C1"
-     },
-     {
-      "at": [
-       114.65,
-       108.75
-      ],
-      "distance_to_pin1": 13.123,
+      "distance_to_pin1": 4.875,
       "layer": "B.SilkS",
       "text": "R6"
      },
      {
       "at": [
-       107.4,
-       90.75
+       106.9,
+       110.0
       ],
-      "distance_to_pin1": 15.482,
+      "distance_to_pin1": 6.817,
       "layer": "B.SilkS",
-      "text": "TP1"
+      "text": "RN1"
+     },
+     {
+      "at": [
+       109.75,
+       106.76
+      ],
+      "distance_to_pin1": 7.894,
+      "layer": "B.SilkS",
+      "text": "RED STRIPE"
+     },
+     {
+      "at": [
+       103.9,
+       113.75
+      ],
+      "distance_to_pin1": 8.7,
+      "layer": "B.SilkS",
+      "text": "U6"
      },
      {
       "at": [
        102.25,
-       87.75
+       92.5
       ],
-      "distance_to_pin1": 17.512,
+      "distance_to_pin1": 12.762,
       "layer": "B.SilkS",
       "text": "+12"
+     },
+     {
+      "at": [
+       112.65,
+       97.75
+      ],
+      "distance_to_pin1": 13.032,
+      "layer": "B.SilkS",
+      "text": "R2"
+     },
+     {
+      "at": [
+       116.15,
+       104.0
+      ],
+      "distance_to_pin1": 14.206,
+      "layer": "B.SilkS",
+      "text": "C10"
+     },
+     {
+      "at": [
+       104.9,
+       90.5
+      ],
+      "distance_to_pin1": 15.042,
+      "layer": "B.SilkS",
+      "text": "TP2"
+     },
+     {
+      "at": [
+       102.15,
+       87.0
+      ],
+      "distance_to_pin1": 18.261,
+      "layer": "B.SilkS",
+      "text": "R12"
      },
      {
       "at": [
@@ -3978,7 +3993,7 @@
     },
     "schematic_checked": true,
     "stripe_down": true,
-    "stripe_word_on_board": false
+    "stripe_word_on_board": true
    },
    "relocation_scan": {
     "cases": {
