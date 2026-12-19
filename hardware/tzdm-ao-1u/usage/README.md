@@ -1,8 +1,24 @@
 # tzdm-ao-1u · usage exports (tzdm-central usage 1.0.0)
 
-**Two immutable snapshots, both accepted by the pinned central importer (1daeb01): `main/a10/default` is the current board, `main/a4/default` is kept byte-identical as history.** Each has 91 placements, 0 DNP, 30 part records proposed for review and 2 identities blocked as unresolved (13 sites). This is the AO digital export only: nothing is imported, admitted or selected in central; first import belongs to central's own task.
+**Three immutable snapshots: `main/a18/default` is the current board (rev A18, cut in A19 at merged commit 7c3a1df); `main/a10/default` and the oldest snapshot are kept byte-identical as history.** The A18 snapshot has 91 placements, 0 DNP, 29 part records proposed for review and 5 identities blocked as unresolved (29 sites). This is the AO digital export only: nothing is imported, admitted or selected in central; first import belongs to central's own task.
 
-| Item | `a10` (current) | `a4` (historical) |
+| Item | `a18` (current) |
+| --- | --- |
+| Export | `main/a18/default/usage-v1.json` |
+| Export SHA-256 | `29fe94b20645b2dbefef4bc96b3a0cb33909138298c260007502701a653dcfb6` |
+| BOM projection SHA-256 (`bom.json`) | `262b180786e8229e8a1e1ceb7372d3321bd32eaef0570e3cb977faec5aa97cfb` |
+| Source revision (`commit`) | `7c3a1df1e626075ba38f662a31588cefcc2e9bf5`, the merge of PR #51 (labels) |
+| Board label at that commit | silk "rev A18" (`cad/silk.py` REVISION for the `a18` routing) |
+| Pinned BOM URL | `https://github.com/Takazudo/tzdm-ao/blob/7c3a1df1e626075ba38f662a31588cefcc2e9bf5/hardware/tzdm-ao-1u/cad/fab/tzdm-ao-1u-bom.csv` |
+| Native BOM / CPL SHA-256 (`native/`) | `dbffb5e6d62acf947881a6379d224b866902f994624b98808e55b2cab7845348` / `6ec33a5cda062c8588729a669d3d39c7ccc45eac0be985663790e6e7695df2bc` |
+| Transform script | `usage.py` SHA-256 `9faeec9c0a4b…` as at b901c2b (pinned in `SNAPSHOTS`) |
+| Reconciliation sides (top / bottom) | 35 / 56 |
+
+The A18 export reflects the A17/A18 part changes, so its projection hash differs from the earlier snapshots. Against the previous snapshot as master, no part record changed; 4 were added (ac1210fr-07499rl, ptv09a-4025f-b103, rt0603brd07100kl, rt0805brd07101kl) and 5 dropped (aphhs1005qwf-d, b3b-ph-k-s, bas16gw-qx, ptv09a-4020f-b103, rc1210fr-07499rl). Five identities are blocked as unresolved because the owner inventory keeps them UNRESOLVED: 1n4148w (D5–D8, D10–D13, D15–D18), grm188r71h104ka93d (C7, C8, C11, C12, C15, C16, C19–C22), pz254v-12-10p (J4), wqp518ma (J1–J3) and xl-1005uwc (D9, D14, D19). Observed 2026-12-19 with the pinned importer at 1daeb01 (extracted with `git archive`, frozen lockfile): `import.mjs` accepts the export with the digest below, and `importer-cases.mjs` passes all 20 cases, with the other variant's A18 export as canonical master and with the previous snapshot as `--previous`.
+
+Earlier snapshots, as recorded when `a10` was current (each kept with 91 placements, 0 DNP, 30 part records and 2 blocked identities, 13 sites):
+
+| Item | `a10` | `a4` (historical) |
 | --- | --- | --- |
 | Export | `main/a10/default/usage-v1.json` | `main/a4/default/usage-v1.json` |
 | Export SHA-256 | `550c4991df8a761c64a2a4a9bcd431051306aa0d510d961ecca8ca0a1954b2f9` | `edcc627f2473670c040c2bdd8c7d295a94b79f0d694fba83c812cef9e18c8d7e` |
@@ -11,7 +27,7 @@
 | Board label at that commit | silk "rev A10" (`cad/silk.py` REVISION for the `a10` routing) | silk "rev A4" |
 | Pinned BOM URL | `https://github.com/Takazudo/tzdm-ao/blob/8f7ac59d96e021e764a4136b7a5143e1267ed2dd/hardware/tzdm-ao-1u/cad/fab/tzdm-ao-1u-bom.csv` | `https://github.com/Takazudo/tzdm-ao/blob/87fd1db394203742eb94a089134e1973b212f10a/hardware/tzdm-ao-1u/cad/fab/tzdm-ao-1u-bom.csv` |
 | Native BOM / CPL SHA-256 (`native/`) | `4bbdc18277beba04b5b94a2d162bd68b705e5e14dfec81e9b6101bc2f3d021b0` / `7c930d3516ce86e0591db59004dd08afc05ccb10579ebde8fec030f68e036596` | `085860ae036201d3a6eaf1769fac700de5a3ba87245178138084a61ed45cd6c3` / `33e7c73552e4bcfc60611abe52bd829177f92309407140b328f3890434de7549` |
-| Transform script | current `verification/usage/usage.py` | `usage.py` SHA-256 `c64ce131d5ce…` as at 8255ea5 (pinned in `SNAPSHOTS`) |
+| Transform script | `usage.py` as pinned in `SNAPSHOTS` | `usage.py` SHA-256 `c64ce131d5ce…` as at 8255ea5 (pinned in `SNAPSHOTS`) |
 | Reconciliation sides (top / bottom) | 38 / 53 | 34 / 57 |
 | Export revision | the AO commit that adds the directory (`git log --diff-filter=A -1 -- <dir>`) | same |
 

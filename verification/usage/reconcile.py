@@ -40,6 +40,8 @@ SNAPSHOTS = {
                                                  'tzdm-ao-3u': 'hardware/tzdm-ao-3u/usage/card/a5-r1/default'},
     '8f7ac59d96e021e764a4136b7a5143e1267ed2dd': {'tzdm-ao-1u': 'hardware/tzdm-ao-1u/usage/main/a10/default',
                                                  'tzdm-ao-3u': 'hardware/tzdm-ao-3u/usage/card/a5-r2/default'},
+    '7c3a1df1e626075ba38f662a31588cefcc2e9bf5': {'tzdm-ao-1u': 'hardware/tzdm-ao-1u/usage/main/a18/default',
+                                                 'tzdm-ao-3u': 'hardware/tzdm-ao-3u/usage/card/a18/default'},
 }
 
 

@@ -13,6 +13,7 @@ sidebar_position: 2
   - XL-1005UWC lamps (A18), with a bench hold on visibility.
 - J4 stays the unshrouded XFCN PZ254V-12-10P. 3U now keeps both A16 end-stop zones clear and adds a RED STRIPE legend. On 1U, both zones are still occupied (TP2/TP4 and C4/TP3).
 - Per board: 91 placements, 85 SMT (1U 30 top / 55 bottom, 3U 25 / 60), 6 THT and 29 THT joints. The known cost of a combined 5 + 5 order is $664.49 ([A14 sourcing and cost](/docs/research/a14-sourcing-cost/)).
+- Usage exports for tzdm-central were cut at rev A18 (1U `main/a18`, 3U `card/a18`, merged commit 7c3a1df). The pinned central importer accepts both; nothing is imported into central.
 - Fab data exists for review only. Nothing is ordered.
 
 ## Inrush fails at fast hot-plug and is held open
@@ -24,7 +25,7 @@ Each rail draws up to 5.3 A for a 1 µs J4 rise against the 150 mA limit. The li
 | Gap | Where |
 | --- | --- |
 | Unpowered isolation, rail loss, missing wiper, open sense and latch: NOT RUN | [Verification](/docs/verification/) |
-| GRM188R71H104KA93D and WQP518MA identity or source unresolved | [1U BOM](/docs/project/tzdm-ao-1u/bom/), [3U BOM](/docs/project/tzdm-ao-3u/bom/) |
+| Identity or source unresolved in the inventory: GRM188R71H104KA93D, WQP518MA, 1N4148W, PZ254V-12-10P and XL-1005UWC (manufacturer documents only as mirrors); the A18 usage exports block these 29 sites | [1U BOM](/docs/project/tzdm-ao-1u/bom/), [3U BOM](/docs/project/tzdm-ao-3u/bom/) |
 | WQP518MA has no LCSC code and stays consigned; ACASA1003U1003P1AT and FRC32C2B2R2JTP are listed at stock 0 (pre-order). A17 replaced BAS16GW-QX, PTV09A-4020F-B103 and RC1210FR-07499RL, and A18 replaced APHHS1005QWF/D with stocked parts. On the 2026-12-19 snapshot 81 of 85 SMT placements per board list positive stock; the other four are R1/R2 and RN2/RN3 | BOM pages, `verification/sourcing/sourcing.md` |
 | XL-1005UWC (D9/D14/D19) is adopted with a bench hold: the data sheet gives VF only at 20 mA, and visibility at the 0.53 mA lamp current: NEEDS BENCH | [XL-1005UWC record](/docs/components/records/xl-1005uwc-c20613596/) |
 | A18 1U layout regressions kept for a later re-pack: C12→U2.11 21.7 mm with 4 vias (RV1 pins block the pin), ATTEN_SJ 17.7 mm with 3 vias, CV_PROT 38.8 mm, REF_OUT 30.9 mm | `hardware/tzdm-ao-1u/test/routing-attempts.md`, [#40](https://github.com/Takazudo/tzdm-ao/issues/40) |
@@ -38,4 +39,4 @@ Each rail draws up to 5.3 A for a 1 µs J4 rise against the 150 mA limit. The li
 
 ## Next: decide inrush, then measure
 
-Decide the inrush hold. Then, before any first prototype order: measure WQP518MA terminals from the fitted lot on the coupon, settle supply for the uncoded WQP518MA line and the two stock-0 lines, resolve the GRM188 and WQP518MA identities, record owners for the mechanical accessories, and hand release review to Moya. Bench work follows the first build, using the [bench and mechanical procedures](/docs/verification/bench-procedures/).
+Decide the inrush hold. Then, before any first prototype order: measure WQP518MA terminals from the fitted lot on the coupon, settle supply for the uncoded WQP518MA line and the two stock-0 lines, resolve the five unresolved identities, record owners for the mechanical accessories, and hand release review to Moya. Bench work follows the first build, using the [bench and mechanical procedures](/docs/verification/bench-procedures/).
