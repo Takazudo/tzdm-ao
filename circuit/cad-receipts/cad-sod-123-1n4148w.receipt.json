@@ -1,12 +1,12 @@
 {
   "receipt_version": 1,
   "identity": {
-    "asset_id": "cad-sod-123-bas16gw-qx",
-    "record_id": "rec-bas16gw-qx",
-    "manufacturer": "Nexperia",
-    "mpn": "BAS16GW-QX",
-    "package": "SOD123",
-    "variant_notes": "SOD123 confirmed for the exact OPN (not SOT323)"
+    "asset_id": "cad-sod-123-1n4148w",
+    "record_id": "rec-semtech-1n4148w-c81598",
+    "manufacturer": "Semtech Electronics Ltd.",
+    "mpn": "1N4148W",
+    "package": "SOD-123",
+    "variant_notes": "SOD-123 per the Semtech 1N4148W package outline (LCSC-hosted copy); pin 1 cathode"
   },
   "acquisition": {
     "provider": "OSC library copy of KiCad SOD-123",
@@ -39,9 +39,10 @@
   },
   "fidelity": {
     "class": "family",
-    "reason": "Pads 0.9 x 1.2 at +/-1.65 equal the Nexperia SOD123 reflow land (0.91 x 1.22, inner 2.36, outer 4.18) within 0.04 mm; pad 1 cathode. WRL box 2.8 x 1.7 x 1.3 mm vs body 2.675 x 1.6 x 1.15.",
+    "reason": "Pads 0.9 x 1.2 at +/-1.65 (the OSC copy of the KiCad SOD-123 land, previously checked against the Nexperia SOD123 reflow land). The 1N4148W source gives no land pattern; its outline (body 2.6-2.7 x 1.55-1.65, span HE 3.55-3.85, lead bp 0.5-0.6, A 1.05-1.15) fits that land. Pad 1 cathode matches the pinning table. WRL box 2.8 x 1.7 x 1.3 mm.",
     "evidence": [
-      "BAS16GW-Q v.1 Fig. 10, PDF index 6",
+      "1N4148W PACKAGE OUTLINE SOD-123 table, physical PDF index 2 (src-1n4148w-c81598-ds)",
+      "1N4148W PINNING table, physical PDF index 0",
       "WRL bbox"
     ]
   },
@@ -78,7 +79,7 @@
   },
   "checks": {
     "performed": [
-      "land vs Fig. 10",
+      "outline vs land",
       "polarity"
     ],
     "remaining_physical_checks": [

@@ -8,6 +8,8 @@
 .model D_BAT54_MAXVF D (IS=1.0965e-08 N=1.04 RS=3.69 EG=0.69 XTI=2 CJO=10p M=0.5 TT=5n BV=30 IBV=2u)
 * D_BAS16GW_MAXVF: Nexperia BAS16GW-Q maximum VF table (high-VF corner); 4 points, rms residual 4.2 mV
 .model D_BAS16GW_MAXVF D (IS=5.0438e-10 N=1.92 RS=1.92 EG=1.11 XTI=3 CJO=1.5p M=0.3 TT=3n BV=100 IBV=0.5u)
+* D_1N4148W_MAXVF: Semtech 1N4148W maximum VF table (high-VF corner); 4 points, rms residual 4.2 mV
+.model D_1N4148W_MAXVF D (IS=5.0438e-10 N=1.92 RS=1.92 EG=1.11 XTI=3 CJO=2p M=0.3 TT=4n BV=100 IBV=1u)
 * D_BAV199_MAXVF: Diodes Inc. BAV199 DS30232 maximum VF table (high-VF corner); leakage added in subckt; 4 points, rms residual 1.5 mV
 .model D_BAV199_MAXVF D (IS=3.7745e-14 N=1.46 RS=1.08 EG=1.11 XTI=3 CJO=1.6p M=0.3 TT=1u BV=85 IBV=100u)
 * D_SS14_TYP: Vishay SS14 typical Fig. 3 approximate readings; 3 points, rms residual 2.1 mV
@@ -22,6 +24,12 @@ BLK k a I={lks*(0.3u+0.05u*0.5*(v(k,a)+sqrt(v(k,a)*v(k,a)+1e-4)))*exp(0.0652*(te
 * stalls the vendor op amp models when the bridges sit in their dead zone.
 D1 a k D_BAS16GW_MAXVF
 BLK k a I={lks*30n*exp(0.05526*(temper-25))*v(k,a)/25}
+.ends
+.subckt W1N4148W_LEAK a k params: lks=1
+* Semtech 1N4148W IR max 25 nA @20 V 25 C and 30 uA @25 V 150 C; linear in V like BAS16_LEAK (exact at 20 V),
+* same x1000-per-125 K temperature factor.
+D1 a k D_1N4148W_MAXVF
+BLK k a I={lks*25n*exp(0.05526*(temper-25))*v(k,a)/20}
 .ends
 .subckt BAV199_LEAK a k params: lks=1
 * Diodes Inc. BAV199 (DS30232) FITTED SUBSTITUTE, one diode of the series pair. Reverse current shape from the

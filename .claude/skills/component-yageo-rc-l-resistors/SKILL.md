@@ -1,6 +1,6 @@
 ---
 name: component-yageo-rc-l-resistors
-description: Resolve the exact YAGEO RC_L thick-film resistors fitted on tzdm-ao (RC0603FR-07100KL, -0710KL, -071KL, -0710ML, -071ML, -07100RL, -074K7L, -0722K1L, -071R2L and RC1210FR-07499RL). Use whenever one of these MPNs or LCSC IDs, a resistor rating, TCR, placement or substitution is relevant.
+description: Resolve the exact YAGEO RC_L thick-film resistors fitted on tzdm-ao (RC0603FR-07100KL, -0710KL, -071KL, -0710ML, -071ML, -07100RL, -074K7L, -0722K1L, -071R2L; the retired RC1210FR-07499RL is a REJECTED candidate). Use whenever one of these MPNs or LCSC IDs, a resistor rating, TCR, placement or substitution is relevant.
 ---
 
 # YAGEO RC_L thick-film chip resistors
@@ -26,7 +26,6 @@ variants share it). Stock and library type are dated distributor observations, n
 - [RC0603FR-074K7L](/docs/components/records/rc0603fr-074k7l/)
 - [RC0603FR-0722K1L](/docs/components/records/rc0603fr-0722k1l/)
 - [RC0603FR-071R2L](/docs/components/records/rc0603fr-071r2l/)
-- [RC1210FR-07499RL](/docs/components/records/rc1210fr-07499rl/)
 
 See the [component catalog](/docs/components/catalog/) and
 [cross-component rules](/docs/components/integration/). These pages are generated from this

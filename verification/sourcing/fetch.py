@@ -23,7 +23,6 @@ SEARCH = 'https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/sele
 # Extra search keywords for lines without a verified listing; the MPN itself is always searched.
 EXTRA = {
     'line-aphhs1005qwf-d': ['APHHS1005QWF', 'APHHS1005QWF-D'],
-    'line-bas16gw-qx': ['BAS16GW-Q', 'BAS16GW'],
     'line-wqp518ma': ['WQP-WQP518MA'],
 }
 

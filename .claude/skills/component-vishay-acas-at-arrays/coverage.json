@@ -65,7 +65,7 @@
       "record_id": "rec-acasa1003u1003p1at",
       "domain": "a2-precision-budget",
       "status": "OPEN",
-      "reason": "Grade U worst relative deviation over 0-50 C is 0.0625% per element, giving an A2 opposing-ratio term of about 43.8 mV against the 35.04 mV A2 allocation (8.8 mV over; A2 reserve 6.96 mV). No 0.05% part can meet \"0.05% including drift\" with non-zero tracking. The recorded simulation (hardware/shared/sim, run of 88af369 on 973a0b8) passes the combined loaded error at 38.57 mV and Monte Carlo at 27.56 mV against 100 mV, but the gain/CV unity row sits at its 0.005 V/V limit (37 ppm inside) with the arrays at their matching extreme; this needs an A2 budget review or tighter (0.025% / 2.5 ppm/K on request) parts, and bench proof.",
+      "reason": "Grade U worst relative deviation over 0-50 C is 0.0625% per element, giving an A2 opposing-ratio term of about 43.8 mV against the 35.04 mV A2 allocation (8.8 mV over; A2 reserve 6.96 mV). No 0.05% part can meet \"0.05% including drift\" with non-zero tracking. The recorded simulation (hardware/shared/sim, run of 88af369 on 973a0b8) passes the combined loaded error at 38.57 mV and Monte Carlo at 27.56 mV against 100 mV, but the gain/CV unity row sits 0.037 ppm (unity-relative) inside its 0.005 V/V limit with the arrays at their matching extreme; A15 (project/a2/A15-NOTES.md) puts the full A2 sum at 101.82 mV (136.97 mV with 1000 h relative drift) while the simulated combined error passes; this needs an A2 budget review or tighter (0.025% / 2.5 ppm/K on request) parts, and bench proof.",
       "fact_ids": [
         "fact-acasa1003u1003p1at-rel-dev-25k",
         "fact-acasa1003u1003p1at-a2-ratio-term",

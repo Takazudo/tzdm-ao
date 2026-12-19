@@ -2,8 +2,8 @@
   "schema_version": 1,
   "generator_specs": [],
   "assertions": {
-    "orderable_lines": 32,
-    "fitted_lines": 32,
+    "orderable_lines": 33,
+    "fitted_lines": 33,
     "dnp_or_hand_fit_lines": 0,
     "fitted_placements": 182,
     "dnp_placements": 0
@@ -68,16 +68,6 @@
           "dnp": false
         },
         {
-          "board": "tzdm-ao-1u",
-          "refdes": "R28",
-          "dnp": false
-        },
-        {
-          "board": "tzdm-ao-1u",
-          "refdes": "R29",
-          "dnp": false
-        },
-        {
           "board": "tzdm-ao-3u",
           "refdes": "R4",
           "dnp": false
@@ -120,16 +110,6 @@
         {
           "board": "tzdm-ao-3u",
           "refdes": "R26",
-          "dnp": false
-        },
-        {
-          "board": "tzdm-ao-3u",
-          "refdes": "R28",
-          "dnp": false
-        },
-        {
-          "board": "tzdm-ao-3u",
-          "refdes": "R29",
           "dnp": false
         }
       ],
@@ -483,50 +463,6 @@
           "board": "tzdm-ao-3u",
           "refdes": "R6",
           "dnp": false
-        }
-      ]
-    },
-    {
-      "line_id": "line-rc1210fr-07499rl",
-      "mpn": "RC1210FR-07499RL",
-      "manufacturer": "YAGEO",
-      "lcsc": "C728384",
-      "package": "R1210",
-      "dnp": false,
-      "owner_skill": "component-yageo-rc-l-resistors",
-      "identity_state": "VERIFIED",
-      "source_state": "AVAILABLE",
-      "function": "499 Ohm 1% 1210 output isolation",
-      "placements": [
-        {
-          "board": "tzdm-ao-1u",
-          "refdes": "R15",
-          "dnp": false
-        },
-        {
-          "board": "tzdm-ao-1u",
-          "refdes": "R16",
-          "dnp": false
-        },
-        {
-          "board": "tzdm-ao-3u",
-          "refdes": "R15",
-          "dnp": false
-        },
-        {
-          "board": "tzdm-ao-3u",
-          "refdes": "R16",
-          "dnp": false
-        }
-      ],
-      "suppliers": [
-        {
-          "supplier": "LCSC",
-          "order_code": "C728384"
-        },
-        {
-          "supplier": "JLCPCB",
-          "order_code": "C728384"
         }
       ]
     },
@@ -1211,140 +1147,6 @@
       ]
     },
     {
-      "line_id": "line-bas16gw-qx",
-      "mpn": "BAS16GW-QX",
-      "manufacturer": "Nexperia",
-      "lcsc": "",
-      "package": "SOD123",
-      "dnp": false,
-      "owner_skill": "component-nexperia-bas16gw-qx",
-      "identity_state": "VERIFIED",
-      "source_state": "AVAILABLE",
-      "function": "light bridge switching diode",
-      "placements": [
-        {
-          "board": "tzdm-ao-1u",
-          "refdes": "D5",
-          "dnp": false
-        },
-        {
-          "board": "tzdm-ao-1u",
-          "refdes": "D6",
-          "dnp": false
-        },
-        {
-          "board": "tzdm-ao-1u",
-          "refdes": "D7",
-          "dnp": false
-        },
-        {
-          "board": "tzdm-ao-1u",
-          "refdes": "D8",
-          "dnp": false
-        },
-        {
-          "board": "tzdm-ao-1u",
-          "refdes": "D10",
-          "dnp": false
-        },
-        {
-          "board": "tzdm-ao-1u",
-          "refdes": "D11",
-          "dnp": false
-        },
-        {
-          "board": "tzdm-ao-1u",
-          "refdes": "D12",
-          "dnp": false
-        },
-        {
-          "board": "tzdm-ao-1u",
-          "refdes": "D13",
-          "dnp": false
-        },
-        {
-          "board": "tzdm-ao-1u",
-          "refdes": "D15",
-          "dnp": false
-        },
-        {
-          "board": "tzdm-ao-1u",
-          "refdes": "D16",
-          "dnp": false
-        },
-        {
-          "board": "tzdm-ao-1u",
-          "refdes": "D17",
-          "dnp": false
-        },
-        {
-          "board": "tzdm-ao-1u",
-          "refdes": "D18",
-          "dnp": false
-        },
-        {
-          "board": "tzdm-ao-3u",
-          "refdes": "D5",
-          "dnp": false
-        },
-        {
-          "board": "tzdm-ao-3u",
-          "refdes": "D6",
-          "dnp": false
-        },
-        {
-          "board": "tzdm-ao-3u",
-          "refdes": "D7",
-          "dnp": false
-        },
-        {
-          "board": "tzdm-ao-3u",
-          "refdes": "D8",
-          "dnp": false
-        },
-        {
-          "board": "tzdm-ao-3u",
-          "refdes": "D10",
-          "dnp": false
-        },
-        {
-          "board": "tzdm-ao-3u",
-          "refdes": "D11",
-          "dnp": false
-        },
-        {
-          "board": "tzdm-ao-3u",
-          "refdes": "D12",
-          "dnp": false
-        },
-        {
-          "board": "tzdm-ao-3u",
-          "refdes": "D13",
-          "dnp": false
-        },
-        {
-          "board": "tzdm-ao-3u",
-          "refdes": "D15",
-          "dnp": false
-        },
-        {
-          "board": "tzdm-ao-3u",
-          "refdes": "D16",
-          "dnp": false
-        },
-        {
-          "board": "tzdm-ao-3u",
-          "refdes": "D17",
-          "dnp": false
-        },
-        {
-          "board": "tzdm-ao-3u",
-          "refdes": "D18",
-          "dnp": false
-        }
-      ]
-    },
-    {
       "line_id": "line-ss14-e3-61t",
       "mpn": "SS14-E3/61T",
       "manufacturer": "Vishay",
@@ -1491,40 +1293,6 @@
       ]
     },
     {
-      "line_id": "line-ptv09a-4020f-b103",
-      "mpn": "PTV09A-4020F-B103",
-      "manufacturer": "Bourns",
-      "lcsc": "C5848782",
-      "package": "PTV09A-4 horizontal/rear mount, bushingless, 20 mm flat shaft",
-      "dnp": false,
-      "owner_skill": "component-bourns-ptv09a-4020f-b103",
-      "identity_state": "VERIFIED",
-      "source_state": "AVAILABLE",
-      "function": "10k linear panel pot",
-      "placements": [
-        {
-          "board": "tzdm-ao-1u",
-          "refdes": "RV1",
-          "dnp": false
-        },
-        {
-          "board": "tzdm-ao-1u",
-          "refdes": "RV2",
-          "dnp": false
-        },
-        {
-          "board": "tzdm-ao-3u",
-          "refdes": "RV1",
-          "dnp": false
-        },
-        {
-          "board": "tzdm-ao-3u",
-          "refdes": "RV2",
-          "dnp": false
-        }
-      ]
-    },
-    {
       "line_id": "line-pz254v-12-10p",
       "mpn": "PZ254V-12-10P",
       "manufacturer": "XFCN",
@@ -1555,6 +1323,282 @@
         {
           "supplier": "JLCPCB",
           "order_code": "C492422"
+        }
+      ]
+    },
+    {
+      "line_id": "line-1n4148w",
+      "mpn": "1N4148W",
+      "manufacturer": "Semtech Electronics Ltd.",
+      "lcsc": "C81598",
+      "package": "SOD-123",
+      "dnp": false,
+      "owner_skill": "component-st-semtech-1n4148w",
+      "identity_state": "UNRESOLVED",
+      "source_state": "SOURCE UNAVAILABLE",
+      "function": "light bridge switching diode",
+      "suppliers": [
+        {
+          "supplier": "LCSC",
+          "order_code": "C81598"
+        },
+        {
+          "supplier": "JLCPCB",
+          "order_code": "C81598"
+        }
+      ],
+      "placements": [
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "D5",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "D6",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "D7",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "D8",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "D10",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "D11",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "D12",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "D13",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "D15",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "D16",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "D17",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "D18",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "D5",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "D6",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "D7",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "D8",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "D10",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "D11",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "D12",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "D13",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "D15",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "D16",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "D17",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "D18",
+          "dnp": false
+        }
+      ]
+    },
+    {
+      "line_id": "line-ac1210fr-07499rl",
+      "mpn": "AC1210FR-07499RL",
+      "manufacturer": "YAGEO",
+      "lcsc": "C230259",
+      "package": "1210",
+      "dnp": false,
+      "owner_skill": "component-yageo-ac1210fr-07499rl",
+      "identity_state": "VERIFIED",
+      "source_state": "AVAILABLE",
+      "function": "499 Ohm 1% 1210 output isolation resistor",
+      "suppliers": [
+        {
+          "supplier": "LCSC",
+          "order_code": "C230259"
+        },
+        {
+          "supplier": "JLCPCB",
+          "order_code": "C230259"
+        }
+      ],
+      "placements": [
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "R15",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "R16",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "R15",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "R16",
+          "dnp": false
+        }
+      ]
+    },
+    {
+      "line_id": "line-ptv09a-4025f-b103",
+      "mpn": "PTV09A-4025F-B103",
+      "manufacturer": "Bourns",
+      "lcsc": "C7262626",
+      "package": "PTV09A-4 horizontal/rear mount, 25 mm F shaft",
+      "dnp": false,
+      "owner_skill": "component-bourns-ptv09a-4025f-b103",
+      "identity_state": "VERIFIED",
+      "source_state": "AVAILABLE",
+      "function": "10 kOhm linear panel potentiometer, 25 mm F shaft",
+      "suppliers": [
+        {
+          "supplier": "LCSC",
+          "order_code": "C7262626"
+        },
+        {
+          "supplier": "JLCPCB",
+          "order_code": "C7262626"
+        }
+      ],
+      "placements": [
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "RV1",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "RV2",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "RV1",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "RV2",
+          "dnp": false
+        }
+      ]
+    },
+    {
+      "line_id": "line-rt0603brd07100kl",
+      "mpn": "RT0603BRD07100KL",
+      "manufacturer": "YAGEO",
+      "lcsc": "C122538",
+      "package": "0603",
+      "dnp": false,
+      "owner_skill": "component-yageo-rt0603brd07100kl",
+      "identity_state": "VERIFIED",
+      "source_state": "AVAILABLE",
+      "function": "100 kOhm 0.1% 25 ppm/K CLIP divider resistor",
+      "suppliers": [
+        {
+          "supplier": "LCSC",
+          "order_code": "C122538"
+        },
+        {
+          "supplier": "JLCPCB",
+          "order_code": "C122538"
+        }
+      ],
+      "placements": [
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "R28",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "R29",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "R28",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "R29",
+          "dnp": false
         }
       ]
     }

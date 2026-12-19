@@ -61,10 +61,17 @@
       "fidelity": "datasheet-fitted substitute"
     },
     {
-      "part": "BAS16GW-QX (and historical BAT54S,215, no longer fitted)",
+      "part": "BAS16GW-QX and BAT54S,215 (historical, no longer fitted)",
       "attempt": "https://www.nexperia.com/product/BAT54S, https://assets.nexperia.com/documents/spice-model/BAT54S.prm and BAS16GW.prm",
       "reason": "HTTP 403 Access Denied (CDN bot policy) on 2026-12-17; not circumvented.",
       "substitute": "models/fitted-diodes.lib D_BAT54_MAXVF / D_BAS16GW_MAXVF fitted to the Nexperia maximum-VF tables, with leakage elements from the data-sheet IR values. Data sheets read from the pinned zudo-osc-hole-field d999b92 copies circuit/sources/ic-library/BAT54S.pdf (sha256 0baaac4f52b05b5d41932c445eb8dddc636e464b1f717d11ee41b27ba1202fe7) and BAS16GW-Q.pdf (sha256 36b9d598de374dbdcc666f0516477d958e02471b323842704249e0e447e2be6b).",
+      "fidelity": "datasheet-fitted substitute"
+    },
+    {
+      "part": "1N4148W (fitted since A17, #39)",
+      "attempt": "No Semtech Electronics model or primary product page was identified on 2026-12-19; the only data sheet is the LCSC-hosted copy.",
+      "reason": "No vendor SPICE model; a data-sheet fit like the BAS16GW one.",
+      "substitute": "models/fitted-diodes.lib D_1N4148W_MAXVF fitted to the maximum-VF table, inside subckt W1N4148W_LEAK with reverse leakage linear in V, exact at the IR maximum 25 nA at 20 V 25 C and x1000 per 125 K. Data sheet: LCSC-hosted 1N4148W (C81598), sha256 54de8e4089bb8221cf6cf191ee3acc2bdb20c9933cf59e7b5de3ef4ee291ce3f (owner bundle component-st-semtech-1n4148w).",
       "fidelity": "datasheet-fitted substitute"
     },
     {

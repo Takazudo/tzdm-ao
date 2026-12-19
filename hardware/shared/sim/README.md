@@ -57,7 +57,8 @@ Receipts (URL, resolved URL, retrieval date, SHA-256 of archive and file, versio
 | REF5050 | TI SLIM175 REF5050 Rev A | vendor; noise diodes/sources neutralised except in the noise gate, 1 pF at node 62 |
 | TMUX7412F | `models/tmux7412f-behavioral.lib` (TI offers IBIS only) | behavioural substitute from SCDS404B parameters |
 | BAV199-7-F | `BAV199_LEAK` in `models/fitted-diodes.lib` (Diodes Inc. product page answers HTTP 403; not circumvented) | datasheet-fitted substitute: DS30232 max-VF table; reverse current = typical Fig. 3 shape scaled to the IR maxima 5 nA (75 V, 25 °C) and 80 nA (75 V, 150 °C), log-linear in temperature; `lks = 1` is that maximum |
-| BAS16GW | `models/fitted-diodes.lib` (Nexperia model URLs answer HTTP 403; not circumvented) | fitted to max-VF table; leakage from table values; `lks = 1` is the maximum |
+| 1N4148W | `W1N4148W_LEAK` in `models/fitted-diodes.lib` (no Semtech model or primary page found; LCSC-hosted data sheet) | datasheet-fitted substitute: max-VF table (equal to BAS16GW); leakage linear in V, exact at the IR maximum 25 nA (20 V, 25 °C), ×1000 per 125 K; `lks = 1` is the maximum. A17 replaced the BAS16GW model in the netlist |
+| Resistors 0.1 % | RT0603BRD07100KL at R28/R29 (class `precision`): 0.1 %, 25 ppm/K | data-sheet tolerances (adopted in A17) |
 | Resistors | ACAS AT arrays: package absolute 0.1 %/10 ppm/K plus element matching 0.05 %/5 ppm/K tracking (owner bundle `component-vishay-acas-at-arrays`); Yageo RC 1 %/100 ppm/K; Kamaya FRC32 2.2 Ω 5 %, +1000 ppm/K | data-sheet tolerances |
 | MLCCs | nominal in signal/reference benches; inrush uses the Samsung typical DC-bias readings (fitted C0/(1+(V/V0)^n)) and, separately, C0 × 1.1 with no derating | typical curve, not a guaranteed minimum |
 | SS14 | fitted to Vishay SS12-SS16 Fig. 3 typical readings | datasheet-fitted substitute |
@@ -216,7 +217,10 @@ about 25 µA). This needs a bench measurement.
 ### Candidate fix proposals
 
 The A15 studies below turn up three signal-path failures under the prescribed corners and one supply decision. They
-are proposals for A17 (issue #39); `spec.py` is not changed here.
+were proposals for A17 (issue #39). A17 fitted item 1 (R28/R29 RT0603BRD07100KL) and re-recorded both the full run and
+the A15 studies with the fitted 1N4148W bridge model; no gate changed status. The clip table rows keep their A15 labels
+because `a15.py` is hashed into the record: "(present)" there means the pre-A17 1 % parts. Item 2 (R7/R9, 0805) moves
+to A18 with its footprint change; item 3 remains an open decision.
 
 1. R28/R29 (clip half divider): RC0603FR-07100KL → YAGEO RT0603BRD07100KL (LCSC C122538, 0.1 %, 25 ppm/K). Clip
    onset 9.858–10.160 V FAIL becomes 9.965–10.049 V PASS.
@@ -271,8 +275,8 @@ extremes, divider at its tolerance-and-drift extremes; onset and release are bot
 
 | R28/R29 | Onset span | Status |
 | --- | --- | --- |
-| RC0603FR-07100KL, 1 %, 100 ppm/K (fitted) | 9.858–10.160 V | FAIL |
-| RT0603BRD07100KL, 0.1 %, 25 ppm/K (C122538) | 9.965–10.049 V | PASS |
+| RC0603FR-07100KL, 1 %, 100 ppm/K (fitted before A17) | 9.858–10.160 V | FAIL |
+| RT0603BRD07100KL, 0.1 %, 25 ppm/K (C122538, fitted since A17) | 9.965–10.049 V | PASS |
 
 ### Faults are bounded in the model; unpowered isolation stays NOT RUN
 

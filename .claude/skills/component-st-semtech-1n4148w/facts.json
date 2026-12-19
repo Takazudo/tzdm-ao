@@ -3,7 +3,7 @@
   "facts": [
     {
       "fact_id": "fact-1n4148w-c81598-manufacturer",
-      "record_id": "rec-1n4148w-c81598",
+      "record_id": "rec-semtech-1n4148w-c81598",
       "source_id": "src-1n4148w-c81598-ds",
       "class": "PROJECT_STATE",
       "value": "Semtech Electronics Ltd.",
@@ -17,7 +17,7 @@
     },
     {
       "fact_id": "fact-1n4148w-c81598-orderable-identity",
-      "record_id": "rec-1n4148w-c81598",
+      "record_id": "rec-semtech-1n4148w-c81598",
       "source_id": "src-1n4148w-c81598-primary-unavailable",
       "class": "PROJECT_STATE",
       "value": {
@@ -35,7 +35,7 @@
     },
     {
       "fact_id": "fact-1n4148w-c81598-pinout",
-      "record_id": "rec-1n4148w-c81598",
+      "record_id": "rec-semtech-1n4148w-c81598",
       "source_id": "src-1n4148w-c81598-ds",
       "class": "PROJECT_STATE",
       "value": "pin 1 cathode; pin 2 anode (same numbering as BAS16GW-QX)",
@@ -49,7 +49,7 @@
     },
     {
       "fact_id": "fact-1n4148w-c81598-limits",
-      "record_id": "rec-1n4148w-c81598",
+      "record_id": "rec-semtech-1n4148w-c81598",
       "source_id": "src-1n4148w-c81598-ds",
       "class": "ABSOLUTE_MAXIMUM",
       "value": {
@@ -73,7 +73,7 @@
     },
     {
       "fact_id": "fact-1n4148w-c81598-vf",
-      "record_id": "rec-1n4148w-c81598",
+      "record_id": "rec-semtech-1n4148w-c81598",
       "source_id": "src-1n4148w-c81598-ds",
       "class": "GUARANTEED_ELECTRICAL",
       "value": {
@@ -92,7 +92,7 @@
     },
     {
       "fact_id": "fact-1n4148w-c81598-ir-ct",
-      "record_id": "rec-1n4148w-c81598",
+      "record_id": "rec-semtech-1n4148w-c81598",
       "source_id": "src-1n4148w-c81598-ds",
       "class": "GUARANTEED_ELECTRICAL",
       "value": {
@@ -114,7 +114,7 @@
     },
     {
       "fact_id": "fact-1n4148w-c81598-package-land",
-      "record_id": "rec-1n4148w-c81598",
+      "record_id": "rec-semtech-1n4148w-c81598",
       "source_id": "src-1n4148w-c81598-ds",
       "class": "PROJECT_STATE",
       "value": {
@@ -135,7 +135,7 @@
     },
     {
       "fact_id": "fact-1n4148w-c81598-lcsc-identity",
-      "record_id": "rec-1n4148w-c81598",
+      "record_id": "rec-semtech-1n4148w-c81598",
       "source_id": "src-1n4148w-c81598-jlcpcb",
       "class": "PROJECT_STATE",
       "value": {
@@ -154,7 +154,7 @@
     },
     {
       "fact_id": "fact-1n4148w-c81598-procurement",
-      "record_id": "rec-1n4148w-c81598",
+      "record_id": "rec-semtech-1n4148w-c81598",
       "source_id": "src-1n4148w-c81598-a14-catalog",
       "class": "PROJECT_STATE",
       "value": "JLCPCB Basic library, stock 2981524 on 2026-12-19 (A14 snapshot); twelve per board would replace BAS16GW-QX D5-D8, D10-D13, D15-D18.",
@@ -168,7 +168,7 @@
     },
     {
       "fact_id": "fact-1n4148w-c81598-selection",
-      "record_id": "rec-1n4148w-c81598",
+      "record_id": "rec-semtech-1n4148w-c81598",
       "source_id": "src-1n4148w-c81598-project",
       "class": "PROJECT_STATE",
       "value": "A14 rank 3 replacement for BAS16GW-QX in the three indicator bridges only; never for the BAV199-7-F input clamps D3/D4.",
@@ -182,7 +182,7 @@
     },
     {
       "fact_id": "fact-1n4148w-c81598-mechanical-fit",
-      "record_id": "rec-1n4148w-c81598",
+      "record_id": "rec-semtech-1n4148w-c81598",
       "source_id": "src-1n4148w-c81598-project",
       "class": "PROJECT_STATE",
       "value": "Reuse of the fitted SOD-123 land and bridge placement not checked on either board.",

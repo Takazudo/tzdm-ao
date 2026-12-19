@@ -1,5 +1,5 @@
 {
- "netlist_connectivity_sha256": "063fccaa578ea7ff54cdc99caa7349d2e5fc7541cf3cc815688f4d02cc72384e",
+ "netlist_connectivity_sha256": "1282065aab7273deec0f862dcc0adad2827b7cc0d1c85a43126cf3e9dadbbf17",
  "vendor_models": [
   {
    "id": "SBOMA34",
@@ -48,20 +48,20 @@
   }
  ],
  "scripts_sha256": {
-  "a15.py": "e375b7f444dbb9dfc02174fd2b82f5d6b16f7b9e7ead214d818ec674a800e4b5",
+  "a15.py": "45459e3dc2f549bfe519e7b70ebf6a3585d7c81b24c9e46d24a5bcd8d09c4234",
   "a15_analytic.py": "08770dd7508f2ebf29208bc24753678b38356f7a3b3220ea4116e77d2eb2292a",
   "bench.py": "e4c7ac91e4eec33330bb52f4e77a0e2913932f41c2da5b956190ad2a85763a2d",
   "benches.py": "c31f166f3110b78a8d94b17ffd0423eeb7480d3e01f165ba8461b53efa818592",
-  "circuit.py": "a537f4fb858a9a057e13e538e198f1391fa849622ce88470392280b686154c33",
+  "circuit.py": "5da49502164d942ca5be7225ddf973509eef438424d92ac06b320285a358960b",
   "limiter.py": "3b65af1e4dba5a93c9f9035b6eee8ef3a5ec303c7778dbb2515a291301afc649",
-  "netlist.py": "33fc386bb58784219737fc11ddea1ce403b78ad222cf2a76e5efacbb4aa0da16",
-  "run.py": "6cdab2963e0cd2ae89542b3430f476ff9b0030c0ae07acf7d485b9fac6950053",
-  "fitted-diodes.lib": "3efd4ed2deda416e68c06c9319b51b4af891a6ed894b9bb658d6b3a230f40ae1",
+  "netlist.py": "5a8d65b605a13036149151d09ab0a150e4aeec3496b0736f395870c65c6d1d93",
+  "run.py": "f6434ecddc0d52426bdb40a970671312eea7bd42b43a0e7fa14efcf9eb2629e1",
+  "fitted-diodes.lib": "df28fa74eeed844e4c5c2b2e050f7f3afae4ed507fa27e9d1edac22153737fb8",
   "tmux7412f-behavioral.lib": "c313b62e5fef21b1d0fac28b54674699c84329dd224ebbbe22b23315d0bd09e2"
  },
  "ngspice": "** ngspice-42 : Circuit level simulation program",
  "mode": "FULL",
- "solver_fallbacks": 35,
+ "solver_fallbacks": 33,
  "gates": [
   {
    "gate": "Combined loaded error |S|<=9 V, Rs 0/100 ohm",
@@ -255,7 +255,7 @@
   {
    "gate": "Lamp currents, IN, CV and OUT monitors (OUT swept via CV at g=0)",
    "limit": "5 V: 0.40-0.65 mA, mismatch <=15 %, zero <=10 uA, monotonic",
-   "worst": "5 V 0.527-0.535 mA, mismatch 0.01 %, zero 0.005 uA",
+   "worst": "5 V 0.527-0.535 mA, mismatch 0.01 %, zero 0.006 uA",
    "worst_vector": "lamps T50 corner+1 OUT-5 / lamps T50 corner-1 OUT",
    "status": "PASS",
    "model_fidelity": "OPAx197 TI vendor PSpice (noise generators neutralised); TMUX7412F behavioural substitute; BAV199/BAS16GW datasheet-fitted substitutes; ideal VCC/VEE/REF5/REFN5 fixture values from the supply and REF5050 benches; LED fitted to typical IF-VF curve",
@@ -372,8 +372,8 @@
   {
    "gate": "THD+N 1 kHz 9 V peak at OUT_TIP (g=+1, IN 5 V + CV 4 V peak)",
    "limit": "<=0.2 % (20 Hz-20 kHz), no flat tops (crest deviation <=18 mV = 0.2 % of 9 V)",
-   "worst": "8.3e-06 % (numerical floor 2e-06 %); crest 0.007 mV; amplitude 8.989 V",
-   "worst_vector": "thd vp11.4 vn11.4 RL10000 CL0",
+   "worst": "8.1e-06 % (numerical floor 9e-07 %); crest 0.007 mV; amplitude 8.989 V",
+   "worst_vector": "thd vp11.4 vn11.4 RL10000 CL2.2e-09",
    "status": "PASS",
    "model_fidelity": "LM393B via TI LM2903B vendor PSpice; OPAx197 TI vendor PSpice (noise generators neutralised); TMUX7412F behavioural substitute; BAV199/BAS16GW datasheet-fitted substitutes; ideal VCC/VEE/REF5/REFN5 fixture values from the supply and REF5050 benches",
    "note": "Shows no clipping or flat tops at 9 V peak on the lowest rails. The macromodels are near-linear in this range and the TMUX substitute has constant RON, so the THD figure is not a distortion prediction; hardware analyser measurement remains required."

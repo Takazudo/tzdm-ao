@@ -29,7 +29,9 @@ PARTS = {
     'R22K1_1': ('22.1k 1%', 'R0603', 'RC0603FR-0722K1L', 'YAGEO', 'C137768'),
     'R1R2_1': ('1.2 1%', 'R0603', 'RC0603FR-071R2L', 'YAGEO', 'C137771'),
     'R2R2_FUSE': ('2.2 5% fusible', 'R1206', 'FRC32C2B2R2JTP', 'Kamaya Electric', 'C4148360'),
-    'R499_1210': ('499 1% 1210', 'R1210', 'RC1210FR-07499RL', 'YAGEO', 'C728384'),
+    'R499_1210': ('499 1% 1210', 'R1210', 'AC1210FR-07499RL', 'YAGEO', 'C230259'),
+    # A17 (#39): A15 CLIP corner needs 0.1 % 25 ppm/K for the half divider (project/a2/A15-NOTES.md).
+    'R100K_01': ('100k 0.1%', 'R0603', 'RT0603BRD07100KL', 'YAGEO', 'C122538'),
     'C100N': ('100n 50V X7R', 'C0603', 'GRM188R71H104KA93D', 'Murata', 'C77055'),
     'C1U': ('1u 50V X5R', 'C0603', 'CL10A105KB8NNNC', 'Samsung Electro-Mechanics', 'C15849'),
     'C4U7': ('4.7u 50V X7R', 'C1206', 'CL31B475KBHNNNE', 'Samsung Electro-Mechanics', 'C51205'),
@@ -72,7 +74,7 @@ def _next(prefix: str) -> int:
 # owner records; MPNs absent here have no verified listing yet.
 LCSC_BY_MPN = {
     'OPA4197IPWR': 'C2057327', 'LM393BIPWR': 'C2869777', 'REF5050AIDGKR': 'C194571',
-    'TMUX7412FRRPR': 'C2982617', 'APG1005SEC/E-T': 'C5360599', 'PTV09A-4020F-B103': 'C5848782',
+    'TMUX7412FRRPR': 'C2982617', 'APG1005SEC/E-T': 'C5360599', 'PTV09A-4025F-B103': 'C7262626',
     'PZ254V-12-10P': 'C492422', 'BAV199-7-F': 'C155248',
 }
 
@@ -159,8 +161,8 @@ def build() -> Family:
     single('J', 'Conn_02x05_Odd_Even', {'1': 'NEG_RAW', '2': 'NEG_RAW', **{str(n): 'AGND' for n in range(3, 9)}, '9': 'POS_RAW', '10': 'POS_RAW'},
            'J4 POWER, Eurorack 10-pin: 1-2 NEG_RAW / 3-8 AGND / 9-10 POS_RAW', 'PZ254V-12-10P', FP['HDR2x5'], 'PZ254V-12-10P', 'XFCN')
     # Pot mounting tabs 4/5 are mechanical only.
-    single('RV', 'PTV09A-4020F-B103', {'1': 'AGND', '2': 'ATTEN_W', '3': 'IN_BUFFER', '4': None, '5': None}, 'RV1 ATTEN +/-', 'B103', f'{LIB}:PTV09A-4020F', 'PTV09A-4020F-B103', 'Bourns')
-    single('RV', 'PTV09A-4020F-B103', {'1': 'REFN5', '2': 'MANUAL_W', '3': 'REF5', '4': None, '5': None}, 'RV2 OFFSET', 'B103', f'{LIB}:PTV09A-4020F', 'PTV09A-4020F-B103', 'Bourns')
+    single('RV', 'PTV09A-4025F-B103', {'1': 'AGND', '2': 'ATTEN_W', '3': 'IN_BUFFER', '4': None, '5': None}, 'RV1 ATTEN +/-', 'B103', f'{LIB}:PTV09A-4020F', 'PTV09A-4025F-B103', 'Bourns')
+    single('RV', 'PTV09A-4025F-B103', {'1': 'REFN5', '2': 'MANUAL_W', '3': 'REF5', '4': None, '5': None}, 'RV2 OFFSET', 'B103', f'{LIB}:PTV09A-4020F', 'PTV09A-4025F-B103', 'Bourns')
 
     # Supply entry: series Schottky per rail, then fusible element and bulk.
     v, fp, mpn, mfr, lcsc = PARTS['SS14']
@@ -238,11 +240,11 @@ def build() -> Family:
         passive('R100K_1', f'{tag}_HALF', 'AGND', f'{role} light divider bottom')
         passive('R4K7_1', f'{tag}_SNS', 'AGND', f'{role} light current sense')
         for k, a in ((f'{tag}_P', f'{tag}_DRV'), (f'{tag}_P', f'{tag}_SNS'), (f'{tag}_DRV', f'{tag}_N'), (f'{tag}_SNS', f'{tag}_N')):
-            diode('BAS16GW-QX', k, a, f'{role} light bridge', f'{LIB}:SOD-123', 'BAS16GW-QX', 'Nexperia')
+            diode('1N4148W', k, a, f'{role} light bridge', f'{LIB}:SOD-123', '1N4148W', 'Semtech Electronics Ltd.', lcsc='C81598')
         diode('APHHS1005QWF-D', f'{tag}_N', f'{tag}_P', f'{role} magnitude light', f'{LIB}:LED0402-Kingbright-White', 'APHHS1005QWF/D', 'Kingbright')
 
-    passive('R100K_1', 'OUT_INTERNAL', 'CLIP_HALF', 'clip divider top')
-    passive('R100K_1', 'CLIP_HALF', 'AGND', 'clip divider bottom')
+    passive('R100K_01', 'OUT_INTERNAL', 'CLIP_HALF', 'clip divider top')
+    passive('R100K_01', 'CLIP_HALF', 'AGND', 'clip divider bottom')
     passive('R22K1_1', 'VCC', 'CLIP_A', 'CLIP light feed')
     diode('APG1005SEC-E-T', 'CLIP_N', 'CLIP_A', 'CLIP light', f'{LIB}:LED0402-Kingbright-Red', 'APG1005SEC/E-T', 'Kingbright')
 

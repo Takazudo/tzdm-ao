@@ -1,19 +1,136 @@
 {
- "netlist_connectivity_sha256": "063fccaa578ea7ff54cdc99caa7349d2e5fc7541cf3cc815688f4d02cc72384e",
+ "netlist_connectivity_sha256": "1282065aab7273deec0f862dcc0adad2827b7cc0d1c85a43126cf3e9dadbbf17",
  "mode": "FULL",
  "scripts_sha256": {
-  "a15.py": "7bd101635f875410c4f43d632ebe160262ce721530aecec332070f1599375aee",
+  "a15.py": "45459e3dc2f549bfe519e7b70ebf6a3585d7c81b24c9e46d24a5bcd8d09c4234",
   "a15_analytic.py": "08770dd7508f2ebf29208bc24753678b38356f7a3b3220ea4116e77d2eb2292a",
   "bench.py": "e4c7ac91e4eec33330bb52f4e77a0e2913932f41c2da5b956190ad2a85763a2d",
   "benches.py": "c31f166f3110b78a8d94b17ffd0423eeb7480d3e01f165ba8461b53efa818592",
-  "circuit.py": "a537f4fb858a9a057e13e538e198f1391fa849622ce88470392280b686154c33",
+  "circuit.py": "5da49502164d942ca5be7225ddf973509eef438424d92ac06b320285a358960b",
   "limiter.py": "3b65af1e4dba5a93c9f9035b6eee8ef3a5ec303c7778dbb2515a291301afc649",
-  "netlist.py": "33fc386bb58784219737fc11ddea1ce403b78ad222cf2a76e5efacbb4aa0da16",
-  "run.py": "6cdab2963e0cd2ae89542b3430f476ff9b0030c0ae07acf7d485b9fac6950053"
+  "netlist.py": "5a8d65b605a13036149151d09ab0a150e4aeec3496b0736f395870c65c6d1d93",
+  "run.py": "f6434ecddc0d52426bdb40a970671312eea7bd42b43a0e7fa14efcf9eb2629e1"
  },
  "rows": {
+  "candidates": {
+   "seconds": 1440.2,
+   "rows": [
+    {
+     "study": "candidates",
+     "case": "U3 = OPA4991: combined loaded error |S| <= 9 V at corner +- (Vos 850 uV)",
+     "limit": "100 mV",
+     "worst_mV": 39.40020042239922,
+     "vector": "id 142 | U3=OPA4991 corner- vp12.6 vn12.6 T50",
+     "status": "PASS",
+     "not_run": 0
+    },
+    {
+     "study": "candidates",
+     "case": "U3=OPA4991: lamp currents at 11.4 V rails",
+     "limit": "0.40-0.65 mA, <=15 %, <=10 uA, monotonic",
+     "worst": "5 V 0.527-0.535 mA, mismatch 0.01 %, zero 0.021 uA",
+     "vector": "U3=OPA4991 lamps T50 corner+1 vp11.4 OUT-5 / U3=OPA4991 lamps T50 corner-1 vp11.4 OUT",
+     "status": "PASS"
+    },
+    {
+     "study": "candidates",
+     "case": "LED VF bound 3.3 V: lamp currents at 11.4 V rails",
+     "limit": "0.40-0.65 mA, <=15 %, <=10 uA, monotonic",
+     "worst": "5 V 0.527-0.535 mA, mismatch 0.01 %, zero 0.000 uA",
+     "vector": "LED VF bound 3.3 V lamps T50 corner+1 vp11.4 OUT-5 / LED VF bound 3.3 V lamps T50 corner-1 vp11.4 OUT",
+     "status": "PASS"
+    },
+    {
+     "study": "candidates",
+     "case": "baseline: lamp currents at 11.4 V rails",
+     "limit": "0.40-0.65 mA, <=15 %, <=10 uA, monotonic",
+     "worst": "5 V 0.527-0.535 mA, mismatch 0.01 %, zero 0.007 uA",
+     "vector": "baseline lamps T50 corner+1 vp11.4 OUT-5 / baseline lamps T50 corner-1 vp11.4 OUT",
+     "status": "PASS"
+    },
+    {
+     "study": "candidates",
+     "case": "U3 = OPA4991: step 0 -> +-5 V",
+     "limit": "<=15 %, 1 % in 100 us; 10 nF no oscillation",
+     "worst": "3.89 %, 6.4 us; 10 nF late 0.000 mV p-p",
+     "status": "PASS",
+     "not_run": 0
+    },
+    {
+     "study": "candidates",
+     "case": "U3 = OPA4991: overload +-15 V -> +-2 V",
+     "limit": "20 mV in <=1 ms, hold 10 ms, CLIP",
+     "worst": "14.3 us; tip -12.152 / 12.156 V",
+     "status": "NOT RUN",
+     "not_run": 2
+    },
+    {
+     "study": "candidates",
+     "case": "U3 = OPA4991: output jack short",
+     "limit": "<=60 mA per rail",
+     "worst": "19.91 mA, amp 12.01 mA, R15+R16 143.6 mW",
+     "status": "PASS"
+    },
+    {
+     "study": "candidates",
+     "case": "U3 = OPA4991: output noise 20 Hz-20 kHz (signal bench, vendor noise)",
+     "limit": "100 uVrms",
+     "worst": "17.57 uVrms",
+     "status": "PASS"
+    },
+    {
+     "study": "candidates",
+     "case": "U3 = OPA4991: loop stability U3A-U3D",
+     "limit": "PM >= 50 deg, GM >= 8 dB",
+     "worst": "PM 24.0 deg (U3=OPA4991 U3B RL10000 CL2.2e-09 bias+5), GM 16.4 dB",
+     "status": "FAIL",
+     "not_run": 0
+    }
+   ]
+  },
+  "softstart": {
+   "seconds": 117.2,
+   "rows": [
+    {
+     "study": "softstart",
+     "case": "AO3401A (+12 V) / AO3400A (-12 V), generic gate network {'cgs': '220n', 'cgd': '22n', 'rg': '100k'}, datasheet-fitted level-1",
+     "limit": "150 mA peak, <40 mA at 100 ms, |VGS| < 12 V, drop budget",
+     "worst_peak_mA": 515.0254,
+     "vector": "generic gate network, rise 0.0001 s, max capacitance, VGS(th) min",
+     "max_fet_energy_mJ": 1.61921,
+     "max_fet_peak_power_W": 4.313779,
+     "max_vgs_V": 6.151532,
+     "max_ramp_ms": 9.299750000000001,
+     "drop_40mA_V": 0.37009000000000114,
+     "present_drop_40mA_V": 0.3694000000000006,
+     "drop_budget_V": 0.538,
+     "rows_pass": 12,
+     "rows": 24,
+     "status": "REPORT",
+     "not_run": 0
+    },
+    {
+     "study": "softstart",
+     "case": "AO3401A (+12 V) / AO3400A (-12 V), retuned gate network {'cgs': '470n', 'cgd': '10n', 'rg': '220k'}, datasheet-fitted level-1",
+     "limit": "150 mA peak, <40 mA at 100 ms, |VGS| < 12 V, drop budget",
+     "worst_peak_mA": 110.763,
+     "vector": "retuned gate network, rise 0.01 s, max capacitance, VGS(th) min",
+     "max_fet_energy_mJ": 1.69862,
+     "max_fet_peak_power_W": 0.7212733,
+     "max_vgs_V": 5.789688,
+     "max_ramp_ms": 20.908199999999997,
+     "drop_40mA_V": 0.37009000000000114,
+     "present_drop_40mA_V": 0.3694000000000006,
+     "drop_budget_V": 0.538,
+     "rows_pass": 24,
+     "rows": 24,
+     "status": "REPORT",
+     "not_run": 0
+    }
+   ]
+  },
   "reference": {
-   "seconds": 21.7,
+   "seconds": 17.9,
    "rows": [
     {
      "study": "reference",
@@ -35,7 +152,7 @@
    ]
   },
   "gain": {
-   "seconds": 37.5,
+   "seconds": 28.2,
    "rows": [
     {
      "study": "gain",
@@ -51,8 +168,8 @@
      "study": "gain",
      "case": "general1",
      "limit": 0.005,
-     "worst_err": 0.005012839957867277,
-     "margin_ppm": -12.839957867276548,
+     "worst_err": 0.005012839915019995,
+     "margin_ppm": -12.839915019995269,
      "vector": "g-1 | corner- vp11.4 vn11.4 T50 pot8000 | + general 1 % adverse",
      "status": "FAIL",
      "unsolved": 0
@@ -71,8 +188,8 @@
      "study": "gain",
      "case": "rt101k_terms",
      "limit": 0.005,
-     "worst_err": 0.004993123726135473,
-     "margin_ppm": 6.87627386452682,
+     "worst_err": 0.004993123727272342,
+     "margin_ppm": 6.876272727658443,
      "vector": "g-1 | corner- vp11.4 vn11.4 T50 pot8000 | + general adverse, R7/R9 101k 0.1 % 25 ppm/K",
      "status": "PASS",
      "unsolved": 0
@@ -88,8 +205,60 @@
     }
    ]
   },
+  "clip": {
+   "seconds": 331.5,
+   "rows": [
+    {
+     "study": "clip",
+     "case": "RT0603BRD07100KL 0.1 % 25 ppm/K",
+     "limit": "9.90-10.10 V",
+     "onset_min_V": 9.96545692,
+     "onset_max_V": 10.0493775,
+     "vector": "min RT0603BRD07100KL 0.1 % 25 ppm/K pol-1 vp11.4 vn12.6 T50 triplow; max RT0603BRD07100KL 0.1 % 25 ppm/K pol-1 vp12.6 vn11.4 T0 triphigh",
+     "status": "PASS",
+     "not_run": 0
+    },
+    {
+     "study": "clip",
+     "case": "RC0603FR 1 % 100 ppm/K (present)",
+     "limit": "9.90-10.10 V",
+     "onset_min_V": 9.858435,
+     "onset_max_V": 10.1599911,
+     "vector": "min RC0603FR 1 % 100 ppm/K (present) pol-1 vp12.6 vn11.4 T50 triplow; max RC0603FR 1 % 100 ppm/K (present) pol-1 vp12.0 vn12.0 T0 triphigh",
+     "status": "FAIL",
+     "not_run": 0
+    }
+   ]
+  },
+  "inrush": {
+   "seconds": 75.4,
+   "rows": [
+    {
+     "study": "inrush",
+     "case": "all supply cases (typical DC-bias and C0 x 1.1 capacitance)",
+     "limit": "150 mA peak, <40 mA late",
+     "worst_peak_mA": 5301.0599999999995,
+     "vector": "rise 1e-06 s, series 0 uH / 0 ohm, max capacitance",
+     "status": "FAIL",
+     "not_run": 0,
+     "pass_rows": [
+      "rise 0.002 s, series 1 uH / 0.3 ohm, bias capacitance",
+      "rise 0.005 s, series 1 uH / 0.3 ohm, bias capacitance",
+      "rise 0.005 s, series 1 uH / 0.3 ohm, max capacitance"
+     ]
+    },
+    {
+     "study": "inrush",
+     "case": "reference start-up current (REF5050, U1C/U1D, C3/C4/C5) from 3 V, 1 ms ramp",
+     "limit": "adds to the supply-bench peak",
+     "ref_inrush_vcc_mA": 29.129184,
+     "ref_inrush_vee_mA": 3.50073045,
+     "status": "REPORT"
+    }
+   ]
+  },
   "faults": {
-   "seconds": 14.1,
+   "seconds": 17.9,
    "rows": [
     {
      "study": "faults",
@@ -155,175 +324,14 @@
      "max_abs_out_amp_V": 0.021413871400000003
     }
    ]
-  },
-  "clip": {
-   "seconds": 391.7,
-   "rows": [
-    {
-     "study": "clip",
-     "case": "RC0603FR 1 % 100 ppm/K (present)",
-     "limit": "9.90-10.10 V",
-     "onset_min_V": 9.858435,
-     "onset_max_V": 10.1599911,
-     "vector": "min RC0603FR 1 % 100 ppm/K (present) pol-1 vp12.6 vn11.4 T50 triplow; max RC0603FR 1 % 100 ppm/K (present) pol-1 vp12.0 vn12.0 T0 triphigh",
-     "status": "FAIL",
-     "not_run": 0
-    },
-    {
-     "study": "clip",
-     "case": "RT0603BRD07100KL 0.1 % 25 ppm/K",
-     "limit": "9.90-10.10 V",
-     "onset_min_V": 9.96545692,
-     "onset_max_V": 10.0493775,
-     "vector": "min RT0603BRD07100KL 0.1 % 25 ppm/K pol-1 vp11.4 vn12.6 T50 triplow; max RT0603BRD07100KL 0.1 % 25 ppm/K pol-1 vp12.6 vn11.4 T0 triphigh",
-     "status": "PASS",
-     "not_run": 0
-    }
-   ]
-  },
-  "inrush": {
-   "seconds": 63.9,
-   "rows": [
-    {
-     "study": "inrush",
-     "case": "all supply cases (typical DC-bias and C0 x 1.1 capacitance)",
-     "limit": "150 mA peak, <40 mA late",
-     "worst_peak_mA": 5301.0599999999995,
-     "vector": "rise 1e-06 s, series 0 uH / 0 ohm, max capacitance",
-     "status": "FAIL",
-     "not_run": 0,
-     "pass_rows": [
-      "rise 0.002 s, series 1 uH / 0.3 ohm, bias capacitance",
-      "rise 0.005 s, series 1 uH / 0.3 ohm, bias capacitance",
-      "rise 0.005 s, series 1 uH / 0.3 ohm, max capacitance"
-     ]
-    },
-    {
-     "study": "inrush",
-     "case": "reference start-up current (REF5050, U1C/U1D, C3/C4/C5) from 3 V, 1 ms ramp",
-     "limit": "adds to the supply-bench peak",
-     "ref_inrush_vcc_mA": 29.129184,
-     "ref_inrush_vee_mA": 3.50073045,
-     "status": "REPORT"
-    }
-   ]
-  },
-  "softstart": {
-   "seconds": 151.6,
-   "rows": [
-    {
-     "study": "softstart",
-     "case": "AO3401A (+12 V) / AO3400A (-12 V), generic gate network {'cgs': '220n', 'cgd': '22n', 'rg': '100k'}, datasheet-fitted level-1",
-     "limit": "150 mA peak, <40 mA at 100 ms, |VGS| < 12 V, drop budget",
-     "worst_peak_mA": 515.0254,
-     "vector": "generic gate network, rise 0.0001 s, max capacitance, VGS(th) min",
-     "max_fet_energy_mJ": 1.61921,
-     "max_fet_peak_power_W": 4.313779,
-     "max_vgs_V": 6.151532,
-     "max_ramp_ms": 9.299750000000001,
-     "drop_40mA_V": 0.37009000000000114,
-     "present_drop_40mA_V": 0.3694000000000006,
-     "drop_budget_V": 0.538,
-     "rows_pass": 12,
-     "rows": 24,
-     "status": "REPORT",
-     "not_run": 0
-    },
-    {
-     "study": "softstart",
-     "case": "AO3401A (+12 V) / AO3400A (-12 V), retuned gate network {'cgs': '470n', 'cgd': '10n', 'rg': '220k'}, datasheet-fitted level-1",
-     "limit": "150 mA peak, <40 mA at 100 ms, |VGS| < 12 V, drop budget",
-     "worst_peak_mA": 110.763,
-     "vector": "retuned gate network, rise 0.01 s, max capacitance, VGS(th) min",
-     "max_fet_energy_mJ": 1.69862,
-     "max_fet_peak_power_W": 0.7212733,
-     "max_vgs_V": 5.789688,
-     "max_ramp_ms": 20.908199999999997,
-     "drop_40mA_V": 0.37009000000000114,
-     "present_drop_40mA_V": 0.3694000000000006,
-     "drop_budget_V": 0.538,
-     "rows_pass": 24,
-     "rows": 24,
-     "status": "REPORT",
-     "not_run": 0
-    }
-   ]
-  },
-  "candidates": {
-   "seconds": 1457.9,
-   "rows": [
-    {
-     "study": "candidates",
-     "case": "U3 = OPA4991: combined loaded error |S| <= 9 V at corner +- (Vos 850 uV)",
-     "limit": "100 mV",
-     "worst_mV": 39.40019913249593,
-     "vector": "id 142 | U3=OPA4991 corner- vp12.6 vn12.6 T50",
-     "status": "PASS",
-     "not_run": 0
-    },
-    {
-     "study": "candidates",
-     "case": "U3=OPA4991: lamp currents at 11.4 V rails",
-     "limit": "0.40-0.65 mA, <=15 %, <=10 uA, monotonic",
-     "worst": "5 V 0.527-0.535 mA, mismatch 0.01 %, zero 0.024 uA",
-     "vector": "U3=OPA4991 lamps T50 corner+1 vp11.4 OUT-5 / U3=OPA4991 lamps T50 corner-1 vp11.4 OUT",
-     "status": "PASS"
-    },
-    {
-     "study": "candidates",
-     "case": "LED VF bound 3.3 V: lamp currents at 11.4 V rails",
-     "limit": "0.40-0.65 mA, <=15 %, <=10 uA, monotonic",
-     "worst": "5 V 0.527-0.535 mA, mismatch 0.01 %, zero 0.000 uA",
-     "vector": "LED VF bound 3.3 V lamps T50 corner+1 vp11.4 OUT-5 / LED VF bound 3.3 V lamps T50 corner-1 vp11.4 OUT",
-     "status": "PASS"
-    },
-    {
-     "study": "candidates",
-     "case": "baseline: lamp currents at 11.4 V rails",
-     "limit": "0.40-0.65 mA, <=15 %, <=10 uA, monotonic",
-     "worst": "5 V 0.527-0.535 mA, mismatch 0.01 %, zero 0.005 uA",
-     "vector": "baseline lamps T50 corner+1 vp11.4 OUT-5 / baseline lamps T50 corner-1 vp11.4 OUT",
-     "status": "PASS"
-    },
-    {
-     "study": "candidates",
-     "case": "U3 = OPA4991: step 0 -> +-5 V",
-     "limit": "<=15 %, 1 % in 100 us; 10 nF no oscillation",
-     "worst": "3.89 %, 6.4 us; 10 nF late 0.000 mV p-p",
-     "status": "PASS",
-     "not_run": 0
-    },
-    {
-     "study": "candidates",
-     "case": "U3 = OPA4991: overload +-15 V -> +-2 V",
-     "limit": "20 mV in <=1 ms, hold 10 ms, CLIP",
-     "worst": "14.3 us; tip -12.152 / 12.156 V",
-     "status": "NOT RUN",
-     "not_run": 2
-    },
-    {
-     "study": "candidates",
-     "case": "U3 = OPA4991: output jack short",
-     "limit": "<=60 mA per rail",
-     "worst": "19.91 mA, amp 12.01 mA, R15+R16 143.6 mW",
-     "status": "PASS"
-    },
-    {
-     "study": "candidates",
-     "case": "U3 = OPA4991: output noise 20 Hz-20 kHz (signal bench, vendor noise)",
-     "limit": "100 uVrms",
-     "worst": "17.57 uVrms",
-     "status": "NOT RUN"
-    },
-    {
-     "study": "candidates",
-     "case": "U3 = OPA4991: loop stability U3A-U3D",
-     "limit": "PM >= 50 deg, GM >= 8 dB",
-     "worst": "PM 23.9 deg (U3=OPA4991 U3B RL10000 CL2.2e-09 bias+5), GM 16.4 dB",
-     "status": "FAIL",
-     "not_run": 0
-    }
-   ]
   }
+ },
+ "gain_adverse_general": {
+  "R7": -0.01,
+  "R8": 0.01,
+  "R15": 0.01,
+  "R16": 0.01,
+  "R17": 0.01,
+  "R18": -0.01
  }
 }

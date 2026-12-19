@@ -5,17 +5,20 @@
     route_manifest.py write ROUTE_DIR PASS1_DSN PASS1_LOG KICAD_OPEN
     route_manifest.py check ROUTE_DIR PASS1_DSN
     route_manifest.py sessions ROUTE_DIR
-The DSN's first line holds the export path, so the hash skips it.
+The DSN's first line holds the export path, so the hash skips it. Part-number fields (PN "...") carry only the
+schematic value, which the router never reads, so the hash skips them too: a value-only change keeps the session.
 """
 import hashlib
 import json
+import re
 import sys
 from pathlib import Path
 
 
 def dsn_hash(path):
     lines = Path(path).read_text().splitlines(keepends=True)
-    return hashlib.sha256(''.join(lines[1:]).encode()).hexdigest()
+    body = re.sub(r' \(PN (?:"[^"]*"|[^()\s]+)\)', '', ''.join(lines[1:]))
+    return hashlib.sha256(body.encode()).hexdigest()
 
 
 def best(log):

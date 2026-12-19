@@ -30,7 +30,7 @@ SKILLS = '.claude/skills'
 SOURCING = 'verification/sourcing/sourcing.json'
 OUT = 'doc/src/content/docs/project/{variant}/bom.mdx'
 # Inputs commit of the rev A10 (1U) / A5-r2 (3U) labels: the CSVs and reports linked below are the ones hashed on each page.
-PINNED = '0310bcffc7b76df937b34148797dbc64f8d9efc1'
+PINNED = 'c12ae9c28f5f59d33d3adb9c8d1b61146451ee72'
 REPO = f'https://github.com/Takazudo/tzdm-ao/blob/{PINNED}/'
 REPO_TREE = REPO.replace('/blob/', '/tree/')
 
@@ -62,7 +62,7 @@ OFF_BOARD = [
      'record': None, 'status': 'Generated fab data; no owner record',
      'quote': {'tzdm-ao-1u': 'a 1.6 FR-4 panel', 'tzdm-ao-3u': 'in 1.6 FR-4, with black mask'},
      'source': {'tzdm-ao-1u': 'hardware/tzdm-ao-1u/cad/README.md', 'tzdm-ao-3u': 'hardware/tzdm-ao-3u/cad/MECHANICAL.md'}},
-    {'item': 'Knob for the PTV09A 20 mm flat shaft', 'qty': '2', 'method': 'Hand-fit',
+    {'item': 'Knob for the PTV09A 25 mm F shaft (12 mm flat)', 'qty': '2', 'method': 'Hand-fit',
      'record': None, 'status': 'Unrecorded: no part chosen',
      'quote': {'tzdm-ao-1u': 'Knob on the 7.0 flat', 'tzdm-ao-3u': 'the Ø10 knob has 4.86 per side'}},
     {'item': 'Jack nut and washer for WQP518MA', 'qty': '3 + 3', 'method': 'Hand-fit',

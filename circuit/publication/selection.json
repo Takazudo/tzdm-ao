@@ -18,21 +18,22 @@
     "rec-rc0603fr-071r2l",
     "rec-rc0603fr-0722k1l",
     "rec-rc0603fr-074k7l",
-    "rec-rc1210fr-07499rl",
     "rec-opa4197ipwr",
     "rec-lm393bipwr",
     "rec-ref5050aidgkr",
     "rec-tmux7412frrpr",
-    "rec-bas16gw-qx",
     "rec-ss14-e3-61t",
     "rec-aphhs1005qwf-d",
     "rec-apg1005sec-e-t",
     "rec-wqp518ma",
-    "rec-ptv09a-4020f-b103",
     "rec-pz254v-12-10p",
     "rec-bav199-7-f",
     "rec-cc0603jrnpo9bn100",
-    "rec-cc0603jrnpo9bn220"
+    "rec-cc0603jrnpo9bn220",
+    "rec-semtech-1n4148w-c81598",
+    "rec-ac1210fr-07499rl",
+    "rec-ptv09a-4025f-b103",
+    "rec-rt0603brd07100kl"
   ],
   "sourceIds": [
     "src-acasa1003u1003p1at-a2-limits",
@@ -72,9 +73,6 @@
     "src-rc0603fr-0722k1l-jlcpcb",
     "src-rc0603fr-074k7l-ds",
     "src-rc0603fr-074k7l-jlcpcb",
-    "src-rc1210fr-07499rl-a2-limits",
-    "src-rc1210fr-07499rl-ds",
-    "src-rc1210fr-07499rl-jlcpcb",
     "src-opa4197ipwr-ds",
     "src-opa4197ipwr-project",
     "src-opa4197ipwr-lcsc",
@@ -87,9 +85,6 @@
     "src-tmux7412frrpr-ds",
     "src-tmux7412frrpr-project",
     "src-tmux7412frrpr-lcsc",
-    "src-bas16gw-qx-ds",
-    "src-bas16gw-qx-opn",
-    "src-bas16gw-qx-project",
     "src-ss14-e3-61t-ds",
     "src-ss14-e3-61t-project",
     "src-ss14-e3-61t-lcsc",
@@ -103,9 +98,6 @@
     "src-wqp518ma-lcsc-listing",
     "src-wqp518ma-primary-unavailable",
     "src-wqp518ma-project",
-    "src-ptv09a-4020f-b103-ds",
-    "src-ptv09a-4020f-b103-project",
-    "src-ptv09a-4020f-b103-lcsc",
     "src-pz254v-12-10p-drawing",
     "src-pz254v-12-10p-primary-unavailable",
     "src-pz254v-12-10p-lcsc",
@@ -121,14 +113,34 @@
     "src-cc0603jrnpo9bn220-ds",
     "src-cc0603jrnpo9bn220-lcsc",
     "src-cc0603jrnpo9bn220-project",
-    "src-ptv09a-4020f-b103-footprint",
     "src-rc0603fr-071r2l-jlcpcb",
     "src-acasa1003u1003p1at-jlcpcb",
     "src-c0603c102j5gactu-jlcpcb",
     "src-frc32c2b2r2jtp-jlcpcb",
     "src-grm188r71h104ka93d-numbering",
     "src-bav199-7-f-sim-rev",
-    "src-bav199-7-f-sot23-package"
+    "src-bav199-7-f-sot23-package",
+    "src-1n4148w-c81598-ds",
+    "src-1n4148w-c81598-primary-unavailable",
+    "src-1n4148w-c81598-jlcpcb",
+    "src-1n4148w-c81598-a14-catalog",
+    "src-1n4148w-c81598-project",
+    "src-ac1210fr-07499rl-ds",
+    "src-ac1210fr-07499rl-specsheet",
+    "src-ac1210fr-07499rl-jlcpcb",
+    "src-ac1210fr-07499rl-a14-catalog",
+    "src-ac1210fr-07499rl-project",
+    "src-ac1210fr-07499rl-a2-limits",
+    "src-ptv09a-4025f-b103-ds",
+    "src-ptv09a-4025f-b103-jlcpcb",
+    "src-ptv09a-4025f-b103-a14-catalog",
+    "src-ptv09a-4025f-b103-project",
+    "src-ptv09a-4025f-b103-a16",
+    "src-rt0603brd07100kl-ds",
+    "src-rt0603brd07100kl-specsheet",
+    "src-rt0603brd07100kl-jlcpcb",
+    "src-rt0603brd07100kl-a14-catalog",
+    "src-rt0603brd07100kl-project"
   ],
   "linkableSourceIds": [
     "src-acasa1003u1003p1at-ds",
@@ -150,7 +162,6 @@
     "src-rc0603fr-071r2l-ds",
     "src-rc0603fr-0722k1l-ds",
     "src-rc0603fr-074k7l-ds",
-    "src-rc1210fr-07499rl-ds",
     "src-opa4197ipwr-ds",
     "src-opa4197ipwr-project",
     "src-opa4197ipwr-lcsc",
@@ -163,9 +174,6 @@
     "src-tmux7412frrpr-ds",
     "src-tmux7412frrpr-project",
     "src-tmux7412frrpr-lcsc",
-    "src-bas16gw-qx-ds",
-    "src-bas16gw-qx-opn",
-    "src-bas16gw-qx-project",
     "src-ss14-e3-61t-ds",
     "src-ss14-e3-61t-project",
     "src-ss14-e3-61t-lcsc",
@@ -177,9 +185,6 @@
     "src-wqp518ma-drawing",
     "src-wqp518ma-lcsc-listing",
     "src-wqp518ma-project",
-    "src-ptv09a-4020f-b103-ds",
-    "src-ptv09a-4020f-b103-project",
-    "src-ptv09a-4020f-b103-lcsc",
     "src-pz254v-12-10p-drawing",
     "src-pz254v-12-10p-lcsc",
     "src-pz254v-12-10p-doepfer-bus",
@@ -196,7 +201,17 @@
     "src-cc0603jrnpo9bn220-project",
     "src-grm188r71h104ka93d-numbering",
     "src-bav199-7-f-sim-rev",
-    "src-bav199-7-f-sot23-package"
+    "src-bav199-7-f-sot23-package",
+    "src-1n4148w-c81598-ds",
+    "src-1n4148w-c81598-project",
+    "src-ac1210fr-07499rl-ds",
+    "src-ac1210fr-07499rl-specsheet",
+    "src-ac1210fr-07499rl-project",
+    "src-ptv09a-4025f-b103-ds",
+    "src-ptv09a-4025f-b103-project",
+    "src-rt0603brd07100kl-ds",
+    "src-rt0603brd07100kl-specsheet",
+    "src-rt0603brd07100kl-project"
   ],
   "documentSelections": [
     {
@@ -242,11 +257,6 @@
     {
       "recordId": "rec-rc0603fr-071r2l",
       "sourceId": "src-rc0603fr-071r2l-ds",
-      "documentKind": "datasheet"
-    },
-    {
-      "recordId": "rec-rc1210fr-07499rl",
-      "sourceId": "src-rc1210fr-07499rl-ds",
       "documentKind": "datasheet"
     },
     {
@@ -305,11 +315,6 @@
       "documentKind": "datasheet"
     },
     {
-      "recordId": "rec-bas16gw-qx",
-      "sourceId": "src-bas16gw-qx-ds",
-      "documentKind": "datasheet"
-    },
-    {
       "recordId": "rec-ss14-e3-61t",
       "sourceId": "src-ss14-e3-61t-ds",
       "documentKind": "datasheet"
@@ -330,11 +335,6 @@
       "documentKind": "drawing"
     },
     {
-      "recordId": "rec-ptv09a-4020f-b103",
-      "sourceId": "src-ptv09a-4020f-b103-ds",
-      "documentKind": "datasheet"
-    },
-    {
       "recordId": "rec-pz254v-12-10p",
       "sourceId": "src-pz254v-12-10p-drawing",
       "documentKind": "drawing"
@@ -353,6 +353,26 @@
       "recordId": "rec-cc0603jrnpo9bn220",
       "sourceId": "src-cc0603jrnpo9bn220-ds",
       "documentKind": "specification"
+    },
+    {
+      "recordId": "rec-semtech-1n4148w-c81598",
+      "sourceId": "src-1n4148w-c81598-ds",
+      "documentKind": "datasheet"
+    },
+    {
+      "recordId": "rec-ac1210fr-07499rl",
+      "sourceId": "src-ac1210fr-07499rl-ds",
+      "documentKind": "datasheet"
+    },
+    {
+      "recordId": "rec-ptv09a-4025f-b103",
+      "sourceId": "src-ptv09a-4025f-b103-ds",
+      "documentKind": "datasheet"
+    },
+    {
+      "recordId": "rec-rt0603brd07100kl",
+      "sourceId": "src-rt0603brd07100kl-ds",
+      "documentKind": "datasheet"
     }
   ],
   "documentExceptions": [
@@ -362,8 +382,8 @@
     }
   ],
   "expect": {
-    "records": 32,
-    "sources": 94,
+    "records": 33,
+    "sources": 105,
     "integrationRules": 0,
     "packages": 0
   }

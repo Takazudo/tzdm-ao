@@ -3,7 +3,7 @@
   "pin_maps": [
     {
       "pin_map_id": "pinmap-1n4148w-c81598",
-      "record_id": "rec-1n4148w-c81598",
+      "record_id": "rec-semtech-1n4148w-c81598",
       "symbol": "BAS16GW-QX (intended symbol reuse; same K/A numbering)",
       "footprint": "tzdm-ao:SOD-123",
       "pins": [

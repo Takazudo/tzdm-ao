@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "status": "A14 planning study. Candidates are not adopted; A17 owns every circuit, inventory and owner-bundle change. Not a quotation, order or fabrication authorization.",
+ "status": "A14 planning study, updated by A17 (#39): adopted lines are current BOM lines; remaining candidates are not adopted. Not a quotation, order or fabrication authorization.",
  "evidence": {
   "opa4991": {
    "url": "https://www.ti.com/lit/ds/symlink/opa4991.pdf",
@@ -97,39 +97,23 @@
      "evidence": [
       "opa4991"
      ],
-     "verdict": "CANDIDATE FOR U3 ONLY: same TSSOP-14 land and pin map; offset arithmetic stays inside the 6 mV amplifier allocation only when U1 and U2 remain OPA4197 (see opamp_study).",
+     "verdict": "REJECTED BY A15 (#37): OPA4991 at U3 gives 23.9 deg phase margin in the U3 loops (gate 50 deg). CANDIDATE FOR U3 ONLY: same TSSOP-14 land and pin map; offset arithmetic stays inside the 6 mV amplifier allocation only when U1 and U2 remain OPA4197 (see opamp_study).",
      "requires": {
       "A15": "Run the full OPA4991 vendor-model suite for U3: OUT_AMP Kelvin loop with R17/R18/C6 and 10 nF load (phase margin >= 50 deg, overshoot <= 15 %), clip/overload recovery within 20 mV in 1 ms, 9 V 1 kHz THD+N, input transition region (V+)-2..(V+)-1 V at the low 10.86 V rail, and lamp-driver bridge crossover on U3B-D including lamp switching shifting jack DC <= 2 mV."
      },
-     "recommended": true
+     "recommended": false
     }
    ]
   },
-  "line-bas16gw-qx": {
+  "line-1n4148w": {
    "role": "D5-D8, D10-D13, D15-D18: magnitude-lamp precision bridges in U3B-D feedback (0.5-1 mA)",
    "lifecycle": {
-    "status": "Nexperia OPN state RFS (owner bundle)",
-    "basis": "owner bundle"
+    "status": "not checked",
+    "basis": "no manufacturer lifecycle source retrieved (Semtech Electronics source unavailable; LCSC-hosted data sheet only)"
    },
-   "action": "replace-candidate",
-   "note": "No JLCPCB/LCSC listing for the exact automotive OPN; 12 placements per board need global sourcing or consignment.",
+   "action": "keep",
+   "note": "A17 (#39) adopted 1N4148W C81598 (Basic) in place of BAS16GW-QX, which had no JLCPCB/LCSC listing. BAS16GWX stays the documented fallback.",
    "candidates": [
-    {
-     "mpn": "1N4148W",
-     "manufacturer": "Semtech Electronics (LCSC brand ST(Semtech))",
-     "lcsc": "C81598",
-     "package": "SOD-123",
-     "positions": "all 12 bridge diodes",
-     "footprint_change": false,
-     "evidence": [
-      "1n4148w"
-     ],
-     "verdict": "RECOMMENDED: Basic library, stock above 2.9 M. Same SOD-123 land and pin 1 cathode. VF max at 1 mA equals BAS16GW (0.715 V); IR 25 nA at 20 V; CT 2 pF max vs 1.5 pF. Lamp current is set by V_HALF/4.7 kOhm through the sense resistor, not by the diodes.",
-     "requires": {
-      "A15": "Lamp bench vectors with the bridge model swapped: polarity mismatch <= 15 %, zero <= 10 µA, U3B-D loop stability with 2 pF per diode, and crossover glitch coupling to the jack <= 2 mV DC / 25 µVrms. Do not use for the BAV199 clamps."
-     },
-     "recommended": true
-    },
     {
      "mpn": "BAS16GWX",
      "manufacturer": "Nexperia",
@@ -214,31 +198,15 @@
     }
    ]
   },
-  "line-ptv09a-4020f-b103": {
+  "line-ptv09a-4025f-b103": {
    "role": "RV1 ATTEN, RV2 OFFSET panel potentiometers (THT, 5 joints each)",
    "lifecycle": {
     "status": "not checked",
     "basis": "no manufacturer lifecycle source retrieved"
    },
-   "action": "replace-candidate",
-   "note": "Stock 8 against 2 per board.",
+   "action": "keep",
+   "note": "A17 (#39) adopted PTV09A-4025F-B103 C7262626 (25 mm F shaft, same land) after the A16 knob-seat review; PTV09A-4020F-B103 had stock 8.",
    "candidates": [
-    {
-     "mpn": "PTV09A-4025F-B103",
-     "manufacturer": "Bourns",
-     "lcsc": "C7262626",
-     "package": "same PTV09A-4 rear mount",
-     "positions": "RV1, RV2",
-     "footprint_change": false,
-     "evidence": [
-      "ptv09"
-     ],
-     "verdict": "MECHANICAL CANDIDATE: identical except a 25 mm flat shaft (5 mm longer). Same land, body, taper, resistance and travel.",
-     "requires": {
-      "A16": "Knob seat, shaft protrusion above both panels and 1U RV1/RV2 tab trimming with the longer shaft."
-     },
-     "recommended": true
-    },
     {
      "mpn": "PTV09A-4020U-B103",
      "manufacturer": "Bourns",
@@ -267,32 +235,15 @@
    "note": "Only JLCPCB Assembly consignment codes and LCSC C53058333 (WQP-WQP518MA, stock 0, pre-sale) are listed; no stocked mechanically compatible 3.5 mm vertical jack was found (PJ-398A-5A C707238 is SMD and different). Fitted-lot coupon and physical holds stay.",
    "candidates": []
   },
-  "line-rc1210fr-07499rl": {
+  "line-ac1210fr-07499rl": {
    "role": "R15, R16: series output isolation (998 Ohm total), output fault pulse path",
    "lifecycle": {
     "status": "not checked",
     "basis": "no manufacturer lifecycle source retrieved"
    },
-   "action": "replace-candidate",
-   "note": "Stock 45 with a JLCPCB minimum purchase of 700, so the listing cannot supply even one order.",
-   "candidates": [
-    {
-     "mpn": "AC1210FR-07499RL",
-     "manufacturer": "YAGEO",
-     "lcsc": "C230259",
-     "package": "1210",
-     "positions": "R15, R16",
-     "footprint_change": false,
-     "evidence": [
-      "rc1210"
-     ],
-     "verdict": "CANDIDATE: same maker, value, tolerance, TCR, 1/2 W and 200 V as the catalogue row; stock about 4.9 k with MOQ 1. Its own AC-series data sheet (pulse curve) must be retained.",
-     "requires": {
-      "A15": "Compare the AC1210 single-pulse rating with the 12.6 V short (about 81 mW each) and the opposite-output fault; keep 1/2 W at 70 C."
-     },
-     "recommended": true
-    }
-   ]
+   "action": "keep",
+   "note": "A17 (#39) adopted AC1210FR-07499RL C230259 after the A15 pulse-rating comparison; RC1210FR-07499RL had stock 45 against MOQ 700.",
+   "candidates": []
   },
   "line-grm188r71h104ka93d": {
    "role": "C7, C8, C11, C12, C15, C16, C19-C22: 100 nF supply decoupling at U1-U5 pins",

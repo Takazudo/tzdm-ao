@@ -25,8 +25,8 @@ LIBS = [HERE / 'models' / 'fitted-diodes.lib', HERE / 'models' / 'tmux7412f-beha
 # relative 0.05 % and 5 ppm/K tracking to the array medial axis. An element is modelled as
 # R0 (1 + m_pkg + d_i)(1 + (t_pkg + t_i)(T - 25)) with |d_i| <= ARRAY_REL, |t_i| <= ARRAY_REL_TCR and
 # |m_pkg + d_i| <= ARRAY_ABS, |t_pkg + t_i| <= ARRAY_ABS_TCR (see run.array_dev).
-TOL = {'array': 0.001, 'general': 0.01, 'fusible': 0.05}
-TCR = {'array': 10e-6, 'general': 100e-6, 'fusible': 1000e-6}
+TOL = {'array': 0.001, 'general': 0.01, 'precision': 0.001, 'fusible': 0.05}
+TCR = {'array': 10e-6, 'general': 100e-6, 'precision': 25e-6, 'fusible': 1000e-6}
 ARRAY_ABS, ARRAY_REL, ARRAY_ABS_TCR, ARRAY_REL_TCR = 0.001, 0.0005, 10e-6, 5e-6
 CAPTOL = {'mlcc': 0.20, 'c0g': 0.25}
 CAPTOL_K = 0.10  # every fitted MLCC is tolerance code K (owner bundles); 'max' capacitor model, no DC-bias derating

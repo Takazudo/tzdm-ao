@@ -4,8 +4,7 @@
   "records": [
     {
       "record_id": "rec-ac1210fr-07499rl",
-      "line_id": null,
-      "candidate_id": "candidate-ac1210fr-07499rl",
+      "line_id": "line-ac1210fr-07499rl",
       "kind": "standalone",
       "parent_record_id": null,
       "mpn": "AC1210FR-07499RL",

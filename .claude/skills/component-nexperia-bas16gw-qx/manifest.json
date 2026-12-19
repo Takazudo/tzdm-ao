@@ -4,7 +4,7 @@
   "records": [
     {
       "record_id": "rec-bas16gw-qx",
-      "line_id": "line-bas16gw-qx",
+      "line_id": null,
       "kind": "standalone",
       "parent_record_id": null,
       "mpn": "BAS16GW-QX",
@@ -27,7 +27,8 @@
         "fact-bas16gw-qx-land",
         "fact-bas16gw-qx-distributor-gap",
         "fact-bas16gw-qx-procurement-allocation",
-        "fact-bas16gw-qx-mechanical-fit"
+        "fact-bas16gw-qx-mechanical-fit",
+        "fact-bas16gw-qx-rejection"
       ],
       "interaction_ids": [
         "int-bas16gw-qx-bridge"
@@ -35,7 +36,8 @@
       "open_domains": [
         "procurement",
         "mechanical fit"
-      ]
+      ],
+      "candidate_id": "candidate-bas16gw-qx"
     }
   ]
 }

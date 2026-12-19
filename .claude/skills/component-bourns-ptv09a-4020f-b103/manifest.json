@@ -4,7 +4,7 @@
   "records": [
     {
       "record_id": "rec-ptv09a-4020f-b103",
-      "line_id": "line-ptv09a-4020f-b103",
+      "line_id": null,
       "kind": "standalone",
       "parent_record_id": null,
       "mpn": "PTV09A-4020F-B103",
@@ -28,7 +28,8 @@
         "fact-ptv09a-4020f-b103-tab-hole-fit",
         "fact-ptv09a-4020f-b103-stock-quantity",
         "fact-ptv09a-4020f-b103-procurement-allocation",
-        "fact-ptv09a-4020f-b103-mechanical-fit"
+        "fact-ptv09a-4020f-b103-mechanical-fit",
+        "fact-ptv09a-4020f-b103-rejection"
       ],
       "interaction_ids": [
         "int-ptv09a-4020f-b103-dissipation"
@@ -36,7 +37,8 @@
       "open_domains": [
         "mechanical fit",
         "procurement"
-      ]
+      ],
+      "candidate_id": "candidate-ptv09a-4020f-b103"
     }
   ]
 }

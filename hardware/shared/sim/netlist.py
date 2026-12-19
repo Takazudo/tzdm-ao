@@ -26,7 +26,7 @@ GROUND = 'AGND'
 NO_MODEL = {'PWR_FLAG', 'TestPoint'}
 
 # Pin functions from manufacturer pin tables (TI SBOS737C OPA4197 PW, SLCS005AH LM393B PW,
-# SBOS410O REF5050 DGK, SCDS404B TMUX7412F RRP; Diodes DS30232 BAV199 SOT23; BAS16GW SOD123; Kingbright 0402).
+# SBOS410O REF5050 DGK, SCDS404B TMUX7412F RRP; Diodes DS30232 BAV199 SOT23; 1N4148W SOD123; Kingbright 0402).
 OPA4_SECTIONS = {'A': ('1', '2', '3'), 'B': ('7', '6', '5'), 'C': ('8', '9', '10'), 'D': ('14', '13', '12')}
 OPA4_SUPPLY = ('4', '11')
 LM393_SECTIONS = {'A': ('1', '2', '3'), 'B': ('7', '6', '5')}
@@ -118,7 +118,8 @@ def number(value: str) -> float:
 # fusible (component-kamaya-frc32c2b2r2jtp).
 R_CLASSES = (
     (r'RC0603FR-07[0-9RKM]+L', r'[0-9.]+[kM]? 1%', 'general'),
-    (r'RC1210FR-07[0-9RKM]+L', r'[0-9.]+[kM]? 1% 1210', 'general'),
+    (r'AC1210FR-07[0-9RKM]+L', r'[0-9.]+[kM]? 1% 1210', 'general'),
+    (r'RT0603BRD07[0-9RKM]+L', r'[0-9.]+[kM]? 0\.1%', 'precision'),
     (r'FRC32C2B2R2JTP', r'2\.2 5% fusible', 'fusible'),
 )
 # Matched thin-film arrays (owner bundle component-vishay-acas-at-arrays, pin-map and facts
@@ -191,7 +192,7 @@ def classify(comps: dict[str, Comp]):
             elems.append(('C', ref, n['1'], n['2'], number(c.value), c_class(c)))
             if C_PARTS[c.mpn][2]:
                 CAP_BIAS[ref] = C_PARTS[c.mpn][2]
-        elif s == 'PTV09A-4020F-B103' and c.value == 'B103':
+        elif s == 'PTV09A-4025F-B103' and c.value == 'B103':
             if n.get('4') or n.get('5'):
                 raise ValueError(f'{ref}: mechanical tab connected')
             elems.append(('POT', ref, n['1'], n['2'], n['3'], 10e3))
@@ -209,8 +210,8 @@ def classify(comps: dict[str, Comp]):
         elif s == 'BAV199-7-F' and c.mpn == 'BAV199-7-F':
             # Diodes Inc. DS30232 internal schematic: pin 1 anode of D1, pin 3 D1 cathode / D2 anode, pin 2 D2 cathode.
             elems.append(('CLAMP2', ref, n['1'], n['3'], n['2'], 'BAV199_LEAK'))
-        elif s == 'BAS16GW-QX' and c.mpn == 'BAS16GW-QX':
-            elems.append(('DL', ref, n['2'], n['1'], 'BAS16_LEAK'))
+        elif s == '1N4148W' and c.mpn == '1N4148W':
+            elems.append(('DL', ref, n['2'], n['1'], 'W1N4148W_LEAK'))
         elif s == 'APHHS1005QWF-D' and c.mpn == 'APHHS1005QWF/D':
             elems.append(('LED', ref, n['2'], n['1'], 'D_APHHS1005QWF_D'))
         elif s == 'APG1005SEC-E-T' and c.mpn == 'APG1005SEC/E-T':
@@ -241,7 +242,7 @@ def nets_of(elems):
     for e in elems:
         for x in e[2:]:
             if isinstance(x, str) and not x.startswith('D_') and x not in ('source', 'load') and '_LEAK' not in x \
-                    and x not in ('array', 'general', 'fusible', 'c0g', 'mlcc'):
+                    and x not in ('array', 'general', 'precision', 'fusible', 'c0g', 'mlcc'):
                 out.add(x)
     return out
 

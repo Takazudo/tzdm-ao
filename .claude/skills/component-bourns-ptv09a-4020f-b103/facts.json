@@ -191,6 +191,20 @@
       "verdict": "NEEDS BENCH",
       "depends_on": [],
       "expression": ""
+    },
+    {
+      "fact_id": "fact-ptv09a-4020f-b103-rejection",
+      "record_id": "rec-ptv09a-4020f-b103",
+      "source_id": "src-ptv09a-4020f-b103-project",
+      "class": "PROJECT_STATE",
+      "value": "Rejected for RV1/RV2; replaced by Bourns PTV09A-4025F-B103 C7262626 (line-ptv09a-4025f-b103) in A17 (Takazudo/tzdm-ao#39) because LCSC stock was 8 against two per board (A14 #36). Same body and land; the 25 mm shaft passed the A16 (#38) projection check. Kept as preserved evidence; no fitted placements.",
+      "unit": "NONE",
+      "conditions": "Project selection decision; A14 sourcing table row PTV09A-4020F-B103 and A16 shaft-projection table.",
+      "locator": "Section A17 selection table row for this record (issue #39)",
+      "provenance": "PROJECT-CHOICE",
+      "verdict": "NOT APPLICABLE",
+      "depends_on": [],
+      "expression": ""
     }
   ]
 }

@@ -88,7 +88,7 @@ class CostTests(unittest.TestCase):
 
     def test_unknown_evidence_is_rejected(self):
         def bad(pol):
-            pol['lines']['line-bas16gw-qx']['candidates'][0]['evidence'] = ['nope']
+            pol['lines']['line-1n4148w']['candidates'][0]['evidence'] = ['nope']
         with Inputs(policy=bad), self.assertRaises(SystemExit):
             cost.build()
 
@@ -113,7 +113,7 @@ class CostTests(unittest.TestCase):
     def test_unstocked_and_unlisted_parts_are_not_counted_as_zero(self):
         s = next(s for s in self.data['scenarios'] if s['tag'] == 'current / combined / 5')
         joined = ' '.join(s['unavailable'])
-        for mpn in ('BAS16GW-QX', 'APHHS1005QWF/D', 'WQP518MA', 'ACASA1003U1003P1AT', 'FRC32C2B2R2JTP'):
+        for mpn in ('APHHS1005QWF/D', 'WQP518MA', 'ACASA1003U1003P1AT', 'FRC32C2B2R2JTP'):
             self.assertIn(mpn, joined)
         self.assertIn('PCB fabrication', joined)
         for line in s['components']:

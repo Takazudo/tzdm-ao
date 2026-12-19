@@ -3,9 +3,8 @@
   "skill": "component-st-semtech-1n4148w",
   "records": [
     {
-      "record_id": "rec-1n4148w-c81598",
-      "line_id": null,
-      "candidate_id": "candidate-1n4148w-c81598",
+      "record_id": "rec-semtech-1n4148w-c81598",
+      "line_id": "line-1n4148w",
       "kind": "standalone",
       "parent_record_id": null,
       "mpn": "1N4148W",
