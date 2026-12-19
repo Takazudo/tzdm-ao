@@ -38,8 +38,8 @@
               "role": "assembly",
               "source": "hardware/tzdm-ao-1u/cad/fab/3d/tzdm-ao-1u-assembly.glb",
               "publish": "viewer/tzdm-ao-1u/tzdm-ao-1u-assembly.glb",
-              "sha256": "121561163dc182ca34f9f16681841dfc2c5f7c0b45562906727e27256b513d1b",
-              "bytes": 2904308,
+              "sha256": "c67c3b1db29cb802181e8af9812202c232df2f2ecfa01430a7ab0cb18ba5214d",
+              "bytes": 2914096,
               "entry": ["models", "tzdm-ao-1u-assembly.glb"],
               "fields": { "sha256": "sha256", "bytes": "bytes" },
               "sources": {
@@ -60,8 +60,8 @@
               "role": "board",
               "source": "hardware/tzdm-ao-1u/cad/fab/3d/tzdm-ao-1u-board.glb",
               "publish": "viewer/tzdm-ao-1u/tzdm-ao-1u-board.glb",
-              "sha256": "0d8df1bfc6213f48443d460c13d8d6e65d79a5ff3b04120af30f2fc876691d7a",
-              "bytes": 3363952,
+              "sha256": "a7775df86c540b4ee831de5ddd0e61f8a1ea1adb56f9ac3401e0b2976fb7caae",
+              "bytes": 3372320,
               "entry": ["models", "tzdm-ao-1u-board.glb"],
               "fields": { "sha256": "sha256", "bytes": "bytes" },
               "sources": { "source_sha256": "hardware/tzdm-ao-1u/cad/tzdm-ao-1u.kicad_pcb" }
