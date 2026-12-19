@@ -10,7 +10,7 @@
   "tzdm-ao-1u-assembly-top.svg"
  ],
  "board": "tzdm-ao-1u.kicad_pcb",
- "board_sha256": "632b232ab6b8ed34a30f2f2612bc9261960531440756bf7dfc7bd865926c737f",
+ "board_sha256": "f00d72b3775c70a2724f43fdf3c99e4e86655f1905da073069cccb3d482e2c86",
  "bom_lines": 34,
  "bom_parts": 91,
  "cpl_rows": 91,
@@ -34,7 +34,7 @@
  ],
  "models": {
   "tzdm-ao-1u-assembly.glb": {
-   "board_sha256": "632b232ab6b8ed34a30f2f2612bc9261960531440756bf7dfc7bd865926c737f",
+   "board_sha256": "f00d72b3775c70a2724f43fdf3c99e4e86655f1905da073069cccb3d482e2c86",
    "bytes": 2914096,
    "geometry": "model_geometry.py",
    "geometry_sha256": "a7176028403419f2e7fcffb4279f68bc84bc78654e4d3ca879851974b67785fe",
@@ -44,10 +44,10 @@
    "source_sha256": "43be1dbbcf42174646994e5944fd2836822c8ddf366de5f0884845269eeab1fd"
   },
   "tzdm-ao-1u-board.glb": {
-   "bytes": 3372320,
-   "sha256": "a7775df86c540b4ee831de5ddd0e61f8a1ea1adb56f9ac3401e0b2976fb7caae",
+   "bytes": 3373172,
+   "sha256": "d8f3c03c2b05ab4d7bef05b15e34a784d6487756a43cf99dcea1a4a0f41b4206",
    "source": "tzdm-ao-1u.kicad_pcb",
-   "source_sha256": "632b232ab6b8ed34a30f2f2612bc9261960531440756bf7dfc7bd865926c737f"
+   "source_sha256": "f00d72b3775c70a2724f43fdf3c99e4e86655f1905da073069cccb3d482e2c86"
   },
   "tzdm-ao-1u-panel.glb": {
    "bytes": 301176,
@@ -73,8 +73,8 @@
  ],
  "panel_sha256": "1e3af1b0ad42112a8eef298609474df8144a9d51b89a586f6104a19001b913cc",
  "renders": {
-  "board-front": "c82bbd696bdb00ffba65d0fb626581403f52ed92251bb07bfcebf86945b00412",
-  "board-rear": "8813a0d8c16c5c636a9ce168c890d3164367878a5fc345f61f63cf9f28c29ae8",
+  "board-front": "c2c11013a3fbe54f54935752efffcf8436cb4fca320faadc813d5601ee569658",
+  "board-rear": "921272649d7cbbbeb958bbcf33c4ba875dd7879e5d71320c4b96e6a6cef874d5",
   "panel-front": "c9bde39d9d8f0f03313b8a3b343c9554d376fae157c99f81e1241ce617f37302",
   "panel-rear": "b1c080b4089201aaccd665de67581cf171c502f61e6fc1136288040c9034f564"
  }

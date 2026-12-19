@@ -1,0 +1,101 @@
+---
+title: "Bench and mechanical procedures"
+description: "Exact remaining physical checks for the first build of both variants, with the parts and instruments each needs."
+sidebar_position: 3
+---
+
+Nothing on this page has been done. The design has no bench measurement and no physical fit check yet, and `python3 verification/check.py --release` stays fail-closed. These procedures turn each open physical hold into a recorded measurement on the first built boards. Limits come from [`project/a2/LIMITS.md`](https://github.com/Takazudo/tzdm-ao/blob/main/project/a2/LIMITS.md) and stay as written. A result outside a limit is recorded as a FAIL, and the limit is not changed.
+
+## Scope excludes misconnection, reversal and forced-fault tests
+
+The isolation-and-faults row of LIMITS.md includes supply reversal, a lost rail and jacks forced while the module is powered. This page does not prescribe any of them. They need a separate owner-reviewed plan with sacrificial hardware. Every powered step below uses the correct J4 orientation, a current-limited supply and in-range signals.
+
+## Parts and instruments needed before the first build
+
+| Item | Use | Owner state |
+| --- | --- | --- |
+| Assembled boards, both variants, rev A18 silk | Every procedure | Not ordered |
+| WQP518MA jacks from the fitted lot, at least 10 | Hole coupon, panel fit | Consigned; no LCSC code |
+| `hardware/coupons/wqp518ma-fit/` coupon | Jack hole sizes | Fab data only |
+| Knobs for the 6 mm D/F 25 mm shaft (PTV09A-4025F-B103) | Knob seat and protrusion | No owner record |
+| Jack nuts and washers, the 3U M3 standoff and screws, light guides | Panel stack and depth | No owner record |
+| Eurorack 10-to-16 bus cable (Doepfer A-100BM10 class) with a Würth 61201023021-style socket | J4 fit, unpowered | Reference parts only |
+| Dual bench supply with independent ±12 V current limits and an adjustable rise time ≥ 2 ms | First power | Lab |
+| 6½-digit DMM, oscilloscope with 10× probes, signal generator ±10 V, audio analyser or FFT scope | Electrical procedures | Lab |
+| 10 kΩ and 100 kΩ loads, 10 nF, 100 pF, 1 nF and 2.2 nF capacitors | Load cases | Lab |
+| Lux meter or camera with fixed exposure, and the chosen light guide | Lamp visibility | Lab |
+
+## Unpowered inspection and fit, both variants
+
+1. **Assembly.** Compare every part with the assembly drawings and CPL. Check D1/D2 (SS14), D3/D4 (BAV199) and all 1N4148W bridges for orientation, and D9/D14/D19 (XL-1005UWC) and D20 for cathode marks.
+2. **Rails.** With nothing connected, measure resistance from VCC, VEE, REF5, REFN5 and OUT_INTERNAL to AGND at the test pads TP1–TP6. Record each value. A reading under 100 Ω is a short to find before any power.
+3. **J4.** Confirm with the DMM that pins 1–2 reach the −12 V side of D2, pins 3–8 reach AGND, and pins 9–10 reach the +12 V side of D1. Mate the bus cable unpowered and record:
+   - its seating,
+   - the stripe side against the "-12" and "RED STRIPE" silk,
+   - whether a one-row shift is physically possible.
+4. **Jack holes.** Fit fitted-lot WQP518MA terminals in the coupon, and record the smallest hole that seats every terminal without force.
+5. **Panel stack.** Mount the card, pots, jacks and nuts on the panel. Measure:
+   - front protrusion of each shaft and the knob seat,
+   - the 1U tab cut (must be 1.6 mm or shorter),
+   - the gap from the panel back to the nearest rear-side body (≥ 0.5 mm),
+   - installed depth with the cable bent (3D reports: 38.0 mm nominal; worst 41.15 mm on 1U, 41.3 mm on 3U).
+6. **1U stiffness.** With the card held only by the three jack nuts, press each pot knob at 5 N axially and record the card deflection.
+7. **PTV09A housing.** Measure the pot housing depth. The drawing gives 6.8 + 1.2 mm, against the 6.0 mm used in the depth stacks.
+
+## First power at the correct orientation
+
+1. Set both supply limits to 60 mA and a rise time of at least 2 ms.
+2. Connect J4 at the correct orientation, then enable both rails together.
+3. Record each rail's steady current, with inputs open and with them grounded. The limit is ≤ 40 mA per rail.
+4. Inrush needs its own capture, because a 60 mA limit clamps the very current being measured. Power down, raise both supply limits to 200 mA (above the 150 mA inrush limit), and put a 1 Ω sense resistor in each rail lead. Enable both rails together and record, from the scope across each resistor:
+   - the inrush peak against the 150 mA limit,
+   - the current at 100 ms against the 40 mA limit,
+   - the actual supply rise time.
+   The inrush hold is open: simulation meets the limit only for rises of 1.52 ms or slower. A capture that touches the 200 mA limit is a FAIL, not a reading.
+5. Measure REF5 and REFN5 at the test pads. Each must be within 12 mV of ±5 V, settled within 100 ms of power-up, with no excursion beyond ±5.3 V.
+
+## Signal-path measurements
+
+Run each at 12.0 V first, then at 11.4 V and 12.6 V per rail where the supply allows. Use a 10 kΩ load on OUT. Record actual values, not just pass or fail.
+
+- **Gain and CV unity.**
+  - Setup: ±5 V DC at IN (then CV), the other inputs grounded. Set the gain knob to each end stop and the marked centre.
+  - Limit: Within 0.005 V/V electrical; physical endpoints 0.03, centre 0.05.
+- **Offset.**
+  - Setup: Inputs grounded. Set the offset knob to each end stop and the centre.
+  - Limit: Endpoints ±5 V within 35 mV electrical, electrical centre within 15 mV; physical stop ≤ 150 mV, marked centre ≤ 250 mV.
+- **Input impedance.**
+  - Setup: ±1 V and ±5 V DC through a known series resistor at IN and at CV.
+  - Limit: 98–102 kΩ DC; 95–105 kΩ at 1 kHz.
+- **Clip onset.**
+  - Setup: Ramp the sum through ±10 V at about 1 V/ms. Watch CLIP_N and the D20 lamp.
+  - Limit: 9.90–10.10 V at OUT_INTERNAL, release within 100 mV.
+- **Overload recovery.**
+  - Setup: Both ±15 V combinations at IN and CV (same and opposite polarity) for 100 ms, then ±2 V, then 2 V of the opposite polarity. Record the rail currents and clamp current during the overload.
+  - Limit: Correct output polarity, no latch, CLIP asserted during the sustained overload. Recovery within 20 mV in ≤ 1 ms, and staying there for 10 ms.
+- **Step and stability.**
+  - Setup: 0 to ±5 V step, 1 µs rise, at 0 pF and 10 nF on OUT.
+  - Limit: ≤ 15 % overshoot, within 1 % in 100 µs, no oscillation.
+- **THD+N.**
+  - Setup: 1 kHz, 9 V peak at OUT, gain +1, IN 5 V plus CV 4 V.
+  - Limit: ≤ 0.2 %, no flat tops.
+- **Noise.**
+  - Setup: Inputs grounded; gain at −1, 0 and +1; offset centred; 20 Hz–20 kHz.
+  - Limit: ≤ 100 µVrms.
+- **Kelvin sense.**
+  - Setup: With the 10 kΩ load at the jack tip, compare OUT_TIP to OUT_INTERNAL across ±9 V.
+  - Limit: Within the 100 mV combined budget.
+
+## Lamp visibility at 0.53 mA is the XL-1005UWC bench hold
+
+The owner adopted XL-1005UWC with a bench hold. Its data sheet gives forward voltage only at 20 mA.
+
+1. Measure each lamp's current at ±1, ±2.5 and ±5 V on its monitor. The current must rise monotonically and read 0.40–0.65 mA at 5 V. Polarity mismatch must be ≤ 15 %, and the zero-signal current ≤ 10 µA.
+2. Record the brightness with and without the light guide, in room light, against the red D20 at clip.
+3. Record whether lamp switching moves the OUT DC by more than the LIMITS.md allowance.
+
+A visibility failure reopens the lamp choice. It does not change the current limits.
+
+## Results go to the issues, not this page
+
+Record each measurement with the board revision (silk "rev A18" or "A18"), serial and instrument in a comment on [#7](https://github.com/Takazudo/tzdm-ao/issues/7). Physical holds in [#4](https://github.com/Takazudo/tzdm-ao/issues/4) and [#7](https://github.com/Takazudo/tzdm-ao/issues/7) stay open until the owner reviews those records.

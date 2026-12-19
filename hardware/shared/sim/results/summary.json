@@ -53,14 +53,14 @@
   }
  ],
  "scripts_sha256": {
-  "a15.py": "45459e3dc2f549bfe519e7b70ebf6a3585d7c81b24c9e46d24a5bcd8d09c4234",
+  "a15.py": "3a30bd52ee4e45d7d9fad0605d8ca37a6929d0a9f66b35878f25c2cffb51388d",
   "a15_analytic.py": "08770dd7508f2ebf29208bc24753678b38356f7a3b3220ea4116e77d2eb2292a",
   "bench.py": "e4c7ac91e4eec33330bb52f4e77a0e2913932f41c2da5b956190ad2a85763a2d",
   "benches.py": "c31f166f3110b78a8d94b17ffd0423eeb7480d3e01f165ba8461b53efa818592",
   "circuit.py": "5da49502164d942ca5be7225ddf973509eef438424d92ac06b320285a358960b",
   "limiter.py": "3b65af1e4dba5a93c9f9035b6eee8ef3a5ec303c7778dbb2515a291301afc649",
   "netlist.py": "3bd453fab65e316ec7f596d4115a22af95ecf72f47fe09d17485b6d43996ef39",
-  "run.py": "f6434ecddc0d52426bdb40a970671312eea7bd42b43a0e7fa14efcf9eb2629e1",
+  "run.py": "d4da6b23f190b60bc4e56ddb40deed29c775f1cd4e6728767eba1d5349597bd4",
   "fitted-diodes.lib": "035adb03a208f94ae85726265c861a2a519e5f39502b1d1dec0edf8af9a17090",
   "tmux7412f-behavioral.lib": "c313b62e5fef21b1d0fac28b54674699c84329dd224ebbbe22b23315d0bd09e2"
  },
@@ -74,7 +74,7 @@
    "worst": "38.48 mV",
    "worst_vector": "id 142 g=1.0 IN=-5.0 M=0.0 CV=-4.0 | corner- vp12.6 vn12.6 T50 Rs100/100 pot8000 RL10k Ron25",
    "status": "PASS",
-   "model_fidelity": "OPAx197 TI vendor PSpice (noise generators neutralised); TMUX7412F behavioural substitute; BAV199/BAS16GW datasheet-fitted substitutes; ideal VCC/VEE/REF5/REFN5 fixture values from the supply and REF5050 benches",
+   "model_fidelity": "OPAx197 TI vendor PSpice (noise generators neutralised); TMUX7412F behavioural substitute; BAV199/1N4148W datasheet-fitted substitutes; ideal VCC/VEE/REF5/REFN5 fixture values from the supply and REF5050 benches",
    "note": "Includes +-9 V cases 142/143 and the seven frozen cases. Loads 100p..2.2n are DC-irrelevant."
   },
   {
@@ -83,7 +83,7 @@
    "worst": "103.49 mV",
    "worst_vector": "id 114 | stress Rs1000/1000 vp12 vn12 T25 RL10k Ron25",
    "status": "REPORT",
-   "model_fidelity": "OPAx197 TI vendor PSpice (noise generators neutralised); TMUX7412F behavioural substitute; BAV199/BAS16GW datasheet-fitted substitutes; ideal VCC/VEE/REF5/REFN5 fixture values from the supply and REF5050 benches",
+   "model_fidelity": "OPAx197 TI vendor PSpice (noise generators neutralised); TMUX7412F behavioural substitute; BAV199/1N4148W datasheet-fitted substitutes; ideal VCC/VEE/REF5/REFN5 fixture values from the supply and REF5050 benches",
    "note": ""
   },
   {
@@ -92,7 +92,7 @@
    "worst": "0.00499 (centre 0.00103)",
    "worst_vector": "gain g=-1 | corner- vp11.4 vn11.4 T50 Rs100/100 pot8000 RL10k Ron25",
    "status": "PASS",
-   "model_fidelity": "OPAx197 TI vendor PSpice (noise generators neutralised); TMUX7412F behavioural substitute; BAV199/BAS16GW datasheet-fitted substitutes; ideal VCC/VEE/REF5/REFN5 fixture values from the supply and REF5050 benches",
+   "model_fidelity": "OPAx197 TI vendor PSpice (noise generators neutralised); TMUX7412F behavioural substitute; BAV199/1N4148W datasheet-fitted substitutes; ideal VCC/VEE/REF5/REFN5 fixture values from the supply and REF5050 benches",
    "note": "Physical end stops and marked centre need the bench (NOT RUN)."
   },
   {
@@ -101,7 +101,7 @@
    "worst": "22.73 mV / 3.65 mV",
    "worst_vector": "M=-5.0 | corner- vp12.6 vn12.6 T50 Rs100/100 pot8000 RL10k Ron25",
    "status": "PASS",
-   "model_fidelity": "OPAx197 TI vendor PSpice (noise generators neutralised); TMUX7412F behavioural substitute; BAV199/BAS16GW datasheet-fitted substitutes; ideal VCC/VEE/REF5/REFN5 fixture values from the supply and REF5050 benches",
+   "model_fidelity": "OPAx197 TI vendor PSpice (noise generators neutralised); TMUX7412F behavioural substitute; BAV199/1N4148W datasheet-fitted substitutes; ideal VCC/VEE/REF5/REFN5 fixture values from the supply and REF5050 benches",
    "note": ""
   },
   {
@@ -110,7 +110,7 @@
    "worst": "13.75 mV; over-range min |OUT| 9.988 V, max 11.092 V",
    "worst_vector": "id 114 | ordered vp11.4 vn11.4 T50 Rs100/100 RL10k",
    "status": "PASS",
-   "model_fidelity": "OPAx197 TI vendor PSpice (noise generators neutralised); TMUX7412F behavioural substitute; BAV199/BAS16GW datasheet-fitted substitutes; ideal VCC/VEE/REF5/REFN5 fixture values from the supply and REF5050 benches",
+   "model_fidelity": "OPAx197 TI vendor PSpice (noise generators neutralised); TMUX7412F behavioural substitute; BAV199/1N4148W datasheet-fitted substitutes; ideal VCC/VEE/REF5/REFN5 fixture values from the supply and REF5050 benches",
    "note": "Same 2 ms hold/last 25 % window as the DC grid; over-range rows are reported, not accuracy-gated."
   },
   {
@@ -119,7 +119,7 @@
    "worst": "27.45 mV",
    "worst_vector": "id 142 | mc0457",
    "status": "PASS",
-   "model_fidelity": "OPAx197 TI vendor PSpice (noise generators neutralised); TMUX7412F behavioural substitute; BAV199/BAS16GW datasheet-fitted substitutes; ideal VCC/VEE/REF5/REFN5 fixture values from the supply and REF5050 benches",
+   "model_fidelity": "OPAx197 TI vendor PSpice (noise generators neutralised); TMUX7412F behavioural substitute; BAV199/1N4148W datasheet-fitted substitutes; ideal VCC/VEE/REF5/REFN5 fixture values from the supply and REF5050 benches",
    "note": "Draw parameters are reproduced from the seed by mc_draw(); see README for the subset."
   },
   {
@@ -164,7 +164,7 @@
    "worst": "onset 10.0124 V, release 10.0098637 V",
    "worst_vector": "clip vp12.6 vn11.4 T25 vos-1 pol-1",
    "status": "PASS",
-   "model_fidelity": "LM393B via TI LM2903B vendor PSpice; OPAx197 TI vendor PSpice (noise generators neutralised); TMUX7412F behavioural substitute; BAV199/BAS16GW datasheet-fitted substitutes; ideal VCC/VEE/REF5/REFN5 fixture values from the supply and REF5050 benches",
+   "model_fidelity": "LM393B via TI LM2903B vendor PSpice; OPAx197 TI vendor PSpice (noise generators neutralised); TMUX7412F behavioural substitute; BAV199/1N4148W datasheet-fitted substitutes; ideal VCC/VEE/REF5/REFN5 fixture values from the supply and REF5050 benches",
    "note": "REF5/REFN5 fixture at nominal-corner REF bench values; LM393B Vos corners +-2.5 mV (25 C max)."
   },
   {
@@ -173,7 +173,7 @@
    "worst": "15.6 us (half-step 15.5 us)",
    "worst_vector": "ov vp12.6 vn11.4 RL10000 CL0 pol+1 tgt+2",
    "status": "PASS",
-   "model_fidelity": "LM393B via TI LM2903B vendor PSpice; OPAx197 TI vendor PSpice (noise generators neutralised); TMUX7412F behavioural substitute; BAV199/BAS16GW datasheet-fitted substitutes; ideal VCC/VEE/REF5/REFN5 fixture values from the supply and REF5050 benches",
+   "model_fidelity": "LM393B via TI LM2903B vendor PSpice; OPAx197 TI vendor PSpice (noise generators neutralised); TMUX7412F behavioural substitute; BAV199/1N4148W datasheet-fitted substitutes; ideal VCC/VEE/REF5/REFN5 fixture values from the supply and REF5050 benches",
    "note": "Rail limits at tip -12.142 / 12.147 V; input clamps carry no current (overload is summed internally)."
   },
   {
@@ -182,7 +182,7 @@
    "worst": "21.8 us",
    "worst_vector": "ov-stress vp12 vn12 RL10000 CL1e-08 pol-1 tgt+2",
    "status": "REPORT",
-   "model_fidelity": "LM393B via TI LM2903B vendor PSpice; OPAx197 TI vendor PSpice (noise generators neutralised); TMUX7412F behavioural substitute; BAV199/BAS16GW datasheet-fitted substitutes; ideal VCC/VEE/REF5/REFN5 fixture values from the supply and REF5050 benches",
+   "model_fidelity": "LM393B via TI LM2903B vendor PSpice; OPAx197 TI vendor PSpice (noise generators neutralised); TMUX7412F behavioural substitute; BAV199/1N4148W datasheet-fitted substitutes; ideal VCC/VEE/REF5/REFN5 fixture values from the supply and REF5050 benches",
    "note": ""
   },
   {
@@ -191,7 +191,7 @@
    "worst": "2.88 %, 6.4 us",
    "worst_vector": "step RL100000 CL2.2e-09 pol-1",
    "status": "PASS",
-   "model_fidelity": "OPAx197 TI vendor PSpice (noise generators neutralised); TMUX7412F behavioural substitute; BAV199/BAS16GW datasheet-fitted substitutes; ideal VCC/VEE/REF5/REFN5 fixture values from the supply and REF5050 benches",
+   "model_fidelity": "OPAx197 TI vendor PSpice (noise generators neutralised); TMUX7412F behavioural substitute; BAV199/1N4148W datasheet-fitted substitutes; ideal VCC/VEE/REF5/REFN5 fixture values from the supply and REF5050 benches",
    "note": ""
   },
   {
@@ -200,7 +200,7 @@
    "worst": "0.000 mV p-p (last 100 us)",
    "worst_vector": "step-stress RL10000 CL1e-08 pol+1",
    "status": "PASS",
-   "model_fidelity": "OPAx197 TI vendor PSpice (noise generators neutralised); TMUX7412F behavioural substitute; BAV199/BAS16GW datasheet-fitted substitutes; ideal VCC/VEE/REF5/REFN5 fixture values from the supply and REF5050 benches",
+   "model_fidelity": "OPAx197 TI vendor PSpice (noise generators neutralised); TMUX7412F behavioural substitute; BAV199/1N4148W datasheet-fitted substitutes; ideal VCC/VEE/REF5/REFN5 fixture values from the supply and REF5050 benches",
    "note": ""
   },
   {
@@ -209,7 +209,7 @@
    "worst": "PM 61.1 deg (U1B RL10000 CL2.2e-09 bias+0); GM 13.4 dB (U1C RL10000 CL2.2e-09 bias+0 ref5)",
    "worst_vector": "U1B RL10000 CL2.2e-09 bias+0",
    "status": "PASS",
-   "model_fidelity": "OPAx197 TI vendor PSpice (noise generators neutralised); TMUX7412F behavioural substitute; BAV199/BAS16GW datasheet-fitted substitutes; ideal VCC/VEE/REF5/REFN5 fixture values from the supply and REF5050 benches",
+   "model_fidelity": "OPAx197 TI vendor PSpice (noise generators neutralised); TMUX7412F behavioural substitute; BAV199/1N4148W datasheet-fitted substitutes; ideal VCC/VEE/REF5/REFN5 fixture values from the supply and REF5050 benches",
    "note": "31 cases. Bridge drivers at +-1/+-2.5/+-5 V monitor input (dead zone at 0 V by design); REF buffers at 0 V and at the 5 V REF_RAW bias (transient-primed operating point where ngspice op fails; op_hint column)."
   },
   {
@@ -218,7 +218,7 @@
    "worst": "PM 113.75726669673203",
    "worst_vector": "U3A RL10000 CL1e-08 bias+0",
    "status": "REPORT",
-   "model_fidelity": "OPAx197 TI vendor PSpice (noise generators neutralised); TMUX7412F behavioural substitute; BAV199/BAS16GW datasheet-fitted substitutes; ideal VCC/VEE/REF5/REFN5 fixture values from the supply and REF5050 benches",
+   "model_fidelity": "OPAx197 TI vendor PSpice (noise generators neutralised); TMUX7412F behavioural substitute; BAV199/1N4148W datasheet-fitted substitutes; ideal VCC/VEE/REF5/REFN5 fixture values from the supply and REF5050 benches",
    "note": ""
   },
   {
@@ -227,7 +227,7 @@
    "worst": "0.210 dB, f-3dB min 83176 Hz",
    "worst_vector": "freq J1 a0.0 RL10000 CL0",
    "status": "PASS",
-   "model_fidelity": "OPAx197 TI vendor PSpice (noise generators neutralised); TMUX7412F behavioural substitute; BAV199/BAS16GW datasheet-fitted substitutes; ideal VCC/VEE/REF5/REFN5 fixture values from the supply and REF5050 benches",
+   "model_fidelity": "OPAx197 TI vendor PSpice (noise generators neutralised); TMUX7412F behavioural substitute; BAV199/1N4148W datasheet-fitted substitutes; ideal VCC/VEE/REF5/REFN5 fixture values from the supply and REF5050 benches",
    "note": "Small-signal AC at the zero-input operating point; 100 mV peak is within the linear range."
   },
   {
@@ -236,7 +236,7 @@
    "worst": "100.961-101.088 kOhm",
    "worst_vector": "zin J1 T0 lks1.0",
    "status": "PASS",
-   "model_fidelity": "OPAx197 TI vendor PSpice (noise generators neutralised); TMUX7412F behavioural substitute; BAV199/BAS16GW datasheet-fitted substitutes; ideal VCC/VEE/REF5/REFN5 fixture values from the supply and REF5050 benches",
+   "model_fidelity": "OPAx197 TI vendor PSpice (noise generators neutralised); TMUX7412F behavioural substitute; BAV199/1N4148W datasheet-fitted substitutes; ideal VCC/VEE/REF5/REFN5 fixture values from the supply and REF5050 benches",
    "note": "Clamp leakage at the fitted BAV199 maximum (lks 1) and at zero."
   },
   {
@@ -245,7 +245,7 @@
    "worst": "100.943-101.070 kOhm",
    "worst_vector": "-",
    "status": "PASS",
-   "model_fidelity": "OPAx197 TI vendor PSpice (noise generators neutralised); TMUX7412F behavioural substitute; BAV199/BAS16GW datasheet-fitted substitutes; ideal VCC/VEE/REF5/REFN5 fixture values from the supply and REF5050 benches",
+   "model_fidelity": "OPAx197 TI vendor PSpice (noise generators neutralised); TMUX7412F behavioural substitute; BAV199/1N4148W datasheet-fitted substitutes; ideal VCC/VEE/REF5/REFN5 fixture values from the supply and REF5050 benches",
    "note": ""
   },
   {
@@ -263,7 +263,7 @@
    "worst": "5 V 0.527-0.535 mA, mismatch 0.01 %, zero 0.011 uA",
    "worst_vector": "lamps T50 corner+1 OUT-5 / lamps T50 corner-1 OUT",
    "status": "PASS",
-   "model_fidelity": "OPAx197 TI vendor PSpice (noise generators neutralised); TMUX7412F behavioural substitute; BAV199/BAS16GW datasheet-fitted substitutes; ideal VCC/VEE/REF5/REFN5 fixture values from the supply and REF5050 benches; LED fitted to typical IF-VF curve",
+   "model_fidelity": "OPAx197 TI vendor PSpice (noise generators neutralised); TMUX7412F behavioural substitute; BAV199/1N4148W datasheet-fitted substitutes; ideal VCC/VEE/REF5/REFN5 fixture values from the supply and REF5050 benches; LED fitted to typical IF-VF curve",
    "note": "Brightness, bleed and lamp-switching coupling into jack DC need hardware (NOT RUN)."
   },
   {
@@ -272,7 +272,7 @@
    "worst": "0.000 mV",
    "worst_vector": "fault J3 -12 V via 1k",
    "status": "PASS",
-   "model_fidelity": "OPAx197 TI vendor PSpice (noise generators neutralised); TMUX7412F behavioural substitute; BAV199/BAS16GW datasheet-fitted substitutes; ideal VCC/VEE/REF5/REFN5 fixture values from the supply and REF5050 benches (TMUX fault behaviour is a behavioural substitute)",
+   "model_fidelity": "OPAx197 TI vendor PSpice (noise generators neutralised); TMUX7412F behavioural substitute; BAV199/1N4148W datasheet-fitted substitutes; ideal VCC/VEE/REF5/REFN5 fixture values from the supply and REF5050 benches (TMUX fault behaviour is a behavioural substitute)",
    "note": ""
   },
   {
@@ -281,7 +281,7 @@
    "worst": "20.09 mA",
    "worst_vector": "short vp12.6 vn12.6 pol 1",
    "status": "PASS",
-   "model_fidelity": "OPAx197 TI vendor PSpice (noise generators neutralised); TMUX7412F behavioural substitute; BAV199/BAS16GW datasheet-fitted substitutes; ideal VCC/VEE/REF5/REFN5 fixture values from the supply and REF5050 benches",
+   "model_fidelity": "OPAx197 TI vendor PSpice (noise generators neutralised); TMUX7412F behavioural substitute; BAV199/1N4148W datasheet-fitted substitutes; ideal VCC/VEE/REF5/REFN5 fixture values from the supply and REF5050 benches",
    "note": "R25+R26 dissipation 137.2 mW. REF bench current added in the supply-current gate."
   },
   {
@@ -308,7 +308,7 @@
    "worst": "21.31 mA",
    "worst_vector": "vp12.6 T50 ovl+1",
    "status": "PASS",
-   "model_fidelity": "LM393B via TI LM2903B vendor PSpice; OPAx197 TI vendor PSpice (noise generators neutralised); TMUX7412F behavioural substitute; BAV199/BAS16GW datasheet-fitted substitutes; ideal VCC/VEE/REF5/REFN5 fixture values from the supply and REF5050 benches; plus REF bench current",
+   "model_fidelity": "LM393B via TI LM2903B vendor PSpice; OPAx197 TI vendor PSpice (noise generators neutralised); TMUX7412F behavioural substitute; BAV199/1N4148W datasheet-fitted substitutes; ideal VCC/VEE/REF5/REFN5 fixture values from the supply and REF5050 benches; plus REF bench current",
    "note": ""
   },
   {
@@ -380,7 +380,7 @@
    "worst": "8.1e-06 % (numerical floor 2e-07 %); crest 0.005 mV; amplitude 8.989 V",
    "worst_vector": "thd vp11.4 vn11.4 RL10000 CL0",
    "status": "PASS",
-   "model_fidelity": "LM393B via TI LM2903B vendor PSpice; OPAx197 TI vendor PSpice (noise generators neutralised); TMUX7412F behavioural substitute; BAV199/BAS16GW datasheet-fitted substitutes; ideal VCC/VEE/REF5/REFN5 fixture values from the supply and REF5050 benches",
+   "model_fidelity": "LM393B via TI LM2903B vendor PSpice; OPAx197 TI vendor PSpice (noise generators neutralised); TMUX7412F behavioural substitute; BAV199/1N4148W datasheet-fitted substitutes; ideal VCC/VEE/REF5/REFN5 fixture values from the supply and REF5050 benches",
    "note": "Shows no clipping or flat tops at 9 V peak on the lowest rails. The macromodels are near-linear in this range and the TMUX substitute has constant RON, so the THD figure is not a distortion prediction; hardware analyser measurement remains required."
   }
  ]

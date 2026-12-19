@@ -137,7 +137,8 @@ class CostTests(unittest.TestCase):
         self.assertTrue(v['D']['footprint_change'])
 
     def test_research_page_quotes_current_figures(self):
-        page = (cost.ROOT / 'doc/src/content/docs/research/a14-sourcing-cost.mdx').read_text()
+        # Dollar signs are escaped in the MDX so the site's math parser leaves them alone.
+        page = (cost.ROOT / 'doc/src/content/docs/research/a14-sourcing-cost.mdx').read_text().replace('\\$', '$')
         for s in self.data['scenarios']:
             bom, order, n = s['tag'].split(' / ')
             if order == 'combined' or n == '5':

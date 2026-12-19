@@ -4,14 +4,15 @@ description: "Current state, the open inrush hold, remaining evidence gaps and t
 sidebar_position: 2
 ---
 
-## Second engineering revision merged; physical hold stays
+## Third engineering revision (A13–A19) merged at rev A18; physical hold stays
 
-- Both boards are routed and pass KiCad DRC with schematic parity. [tzdm-ao-1u](/docs/project/tzdm-ao-1u/) is now rev A10: rerouted with the AGND plane on In2 behind the rear ICs ([#30](https://github.com/Takazudo/tzdm-ao/pull/30)). [tzdm-ao-3u](/docs/project/tzdm-ao-3u/) is A5-r2: same copper, updated LCSC fields ([#29](https://github.com/Takazudo/tzdm-ao/pull/29), [#32](https://github.com/Takazudo/tzdm-ao/pull/32)).
-- J4 is now the Eurorack 10-pin bus header (XFCN PZ254V-12-10P, unshrouded 2×5) on both boards, and both boards were re-placed around it and re-routed.
-- Assembly drawings now label all 91 fitted parts per board on the correct side, and BOM/CPL reconciliation rejects duplicates and blank-to-code changes ([#27](https://github.com/Takazudo/tzdm-ao/pull/27)).
-- Both 3D viewers are published and show drawing-derived pot, jack, J4 and LED geometry with labelled envelopes ([#20](https://github.com/Takazudo/tzdm-ao/pull/20), [#31](https://github.com/Takazudo/tzdm-ao/pull/31)). They are previews, not fit proof.
-- Usage-v1 exports exist for 1U `main/a10` and 3U `card/a5-r2` next to the historical a4 / a5-r1 snapshots. Both predate the J4 change, so `usage.py --check` reports them BEHIND the current boards until a new revision is cut ([#41](https://github.com/Takazudo/tzdm-ao/issues/41)). Central import and identity review belong to tzdm-central.
-- BOM pages and the sourcing report now read mount type, side and THT joints from the native boards: per board 91 placements, 85 SMT (1U 31 top / 54 bottom, 3U 25 / 60), 6 THT and 29 THT joints. CI checks the sourcing report and the history-pinned BOM and usage checks with full Git history ([#35](https://github.com/Takazudo/tzdm-ao/issues/35)).
+- Both boards are revision A18 and pass KiCad DRC with schematic parity. [tzdm-ao-1u](/docs/project/tzdm-ao-1u/) was re-placed with decoupler groups: the bypass-route mean fell from 6.12 to 4.16 mm, C3→U6.2 from 11.8 to 2.8 mm, and OUT_SENSE from 61 mm with 8 vias to 44.5 mm with 2. On [tzdm-ao-3u](/docs/project/tzdm-ao-3u/), U1 moved beside the jacks: IN_PROT and CV_PROT fell from 99 and 106 mm to 29 and 27 mm, and REF_OUT from 80 to 28 mm ([#40](https://github.com/Takazudo/tzdm-ao/issues/40)).
+- The round fitted stocked parts:
+  - 1N4148W at the lamp bridges, AC1210FR-07499RL at R15/R16 and PTV09A-4025F-B103 pots (A17).
+  - RT0603BRD07100KL at R28/R29 and RT0805BRD07101KL at R7/R9, which close the A15 clip and gain corners.
+  - XL-1005UWC lamps (A18), with a bench hold on visibility.
+- J4 stays the unshrouded XFCN PZ254V-12-10P. 3U now keeps both A16 end-stop zones clear and adds a RED STRIPE legend. On 1U, both zones are still occupied (TP2/TP4 and C4/TP3).
+- Per board: 91 placements, 85 SMT (1U 30 top / 55 bottom, 3U 25 / 60), 6 THT and 29 THT joints. The known cost of a combined 5 + 5 order is $664.49 ([A14 sourcing and cost](/docs/research/a14-sourcing-cost/)).
 - Fab data exists for review only. Nothing is ordered.
 
 ## Inrush fails at fast hot-plug and is held open
@@ -32,10 +33,9 @@ Each rail draws up to 5.3 A for a 1 µs J4 rise against the 150 mA limit. The li
 | 1U card stiffness on three jack nuts and LED visibility without guides: NEEDS BENCH | [1U mechanical report](https://github.com/Takazudo/tzdm-ao/blob/87fd1db394203742eb94a089134e1973b212f10a/hardware/tzdm-ao-1u/test/mechanical.md) |
 | WQP518MA hole sizes are held: the drawing callouts are not proven blade sizes; measure jacks from the fitted lot on the fit coupon | `hardware/coupons/wqp518ma-fit/README.md` |
 | PTV09A housing depth conflict (drawing 6.8 + 1.2 mm vs 6.0 in the depth stacks) and scaled model dimensions are holds; models are previews, not fit proof | Each variant's `test/assembly3d.json` |
-| 3U references and protected inputs run long with little AGND behind them; fixing needs a 3U placement change | [1U routing comparison](https://github.com/Takazudo/tzdm-ao/blob/bf5ab5387e87f80efb1cd9c62c1345822eee1d04/hardware/tzdm-ao-1u/test/routing-compare.md) |
-| 1U re-pack around the new J4: 1 of 10 100 nF decouplers within 2.1 mm of its pin (6 before), signal over tight AGND 71 % (79 %); a placement pass should recover them | `hardware/tzdm-ao-1u/test/board-review.md` |
-| J4 is unshrouded: D1/D2 block a reversed cable, but a one-row shift joins a rail to AGND ahead of them. No position clears a shroud; end-stop zones are occupied by test pads and C3; the 3U outward key sits 0.73 mm beyond the panel face; 1U tab cut must be 1.6 mm or shorter. Real-cable fit: NEEDS BENCH | [J4 power connector](/docs/verification/j4-power-connector/) |
+| 1U: 5 of 10 100 nF decouplers within 2.1 mm of their pin and 9 of 10 within 5 mm; signal over tight AGND 72.7 % (79.1 % before the J4 change) | `hardware/tzdm-ao-1u/test/routing-attempts.md` |
+| J4 is unshrouded: D1/D2 block a reversed cable, but a one-row shift joins a rail to AGND ahead of them. No position clears a shroud; the 3U end-stop zones are clear, the 1U zones are occupied by TP2/TP4 and C4/TP3; the 3U outward key sits 0.73 mm beyond the panel face; 1U tab cut must be 1.6 mm or shorter. Real-cable fit: NEEDS BENCH | [J4 power connector](/docs/verification/j4-power-connector/) |
 
 ## Next: decide inrush, then measure
 
-Decide the inrush hold. Then, before any first prototype order: measure WQP518MA terminals from the fitted lot on the coupon, settle supply for the three uncoded and two stock-0 lines, resolve the GRM188 and WQP518MA identities, record owners for the mechanical accessories, and hand release review to Moya. Bench work (isolation, ATTEN_SJ noise and offset, fit and depth) follows the first build.
+Decide the inrush hold. Then, before any first prototype order: measure WQP518MA terminals from the fitted lot on the coupon, settle supply for the uncoded WQP518MA line and the two stock-0 lines, resolve the GRM188 and WQP518MA identities, record owners for the mechanical accessories, and hand release review to Moya. Bench work follows the first build, using the [bench and mechanical procedures](/docs/verification/bench-procedures/).
