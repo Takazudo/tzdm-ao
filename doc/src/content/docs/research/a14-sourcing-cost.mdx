@@ -1,0 +1,129 @@
+---
+title: "A14 sourcing and cost"
+description: "JLCPCB stock, price and assembly-fee study for both variants, with ranked candidates for A17. Nothing is adopted."
+sidebar_position: 20
+---
+
+This is an engineering study for [A14](https://github.com/Takazudo/tzdm-ao/issues/36). It adopts no part. The schematic, inventory, owner bundles and both boards are unchanged. [A17](https://github.com/Takazudo/tzdm-ao/issues/39) owns any adoption. No quote, cart, upload, order or supplier contact was made. Stock and prices come from the JLCPCB catalogue on 2026-12-19. They are dated observations, not allocations.
+
+The reproducible data lives in `verification/sourcing/`. `catalog_fetch.py` takes the dated catalogue, published-fee and TI-lifecycle snapshot (`catalog.json`). `policy.json` holds the authored roles, candidates and verdicts. The offline `cost.py` writes the [full report](https://github.com/Takazudo/tzdm-ao/blob/main/verification/sourcing/cost.md) and `cost.json`, and CI runs `cost.py --check` and `test_cost.py`.
+
+## Seven of 32 lines have no stocked JLCPCB route
+
+The current BOM cannot be fully assembled from JLCPCB stock at 5 boards per format.
+
+| Line | Per board | Problem on 2026-12-19 | Recommended route |
+|---|---|---|---|
+| BAS16GW-QX | 12 | No listing for the exact automotive part | 1N4148W C81598 (Basic, same SOD-123 land) |
+| APHHS1005QWF/D | 3 | No listing | XL-1005UWC C20613596, gated by A16 and a land review |
+| WQP518MA | 3 | Consignment codes only. LCSC C53058333 at stock 0 and pre-sale | Consign, with a costed manual fallback |
+| ACASA1003U1003P1AT | 2 | Stock 0, pre-order flagged, MOQ 11 | Keep, pre-order. No stocked qualifying network exists |
+| FRC32C2B2R2JTP | 2 | Stock 0, pre-order flagged, MOQ 98 | Keep, pre-order. No stocked fusible chip resistor exists |
+| PTV09A-4020F-B103 | 2 | Stock 8 | PTV09A-4025F-B103 C7262626, gated by A16 |
+| RC1210FR-07499RL | 2 | Stock 45, but JLCPCB minimum purchase is 700 | AC1210FR-07499RL C230259, gated by an A15 pulse check |
+
+The other 25 lines are stocked for the 52 boards built at 25 per format. The tightest are TMUX7412FRRPR at 97 against 52 and OPA4197IPWR at 365 against 156.
+
+## Both boards need two-sided Standard PCBA in arrays
+
+Economic PCBA is single-sided only, and both cards carry SMT on both faces. Standard PCBA has a 70 × 70 mm minimum and needs rails and fiducials. The planning arrays are the ones already in the mechanical reports: 1 × 3 for 1U at 70.0 × 78.8 mm, and 5 × 1 for 3U at 114 × 118 mm. Neither array has been designed yet.
+
+These Standard PCBA fees, last updated 22 October 2026, drive the result:
+
+- Setup is $51.12 for a double-sided design.
+- Each extra design in one array costs $51.12.
+- The double-sided stencil is $16.42.
+- Feeder loading is $1.53 for every unique SMT part, Basic or Extended.
+
+In Standard PCBA, moving a part to the Basic library therefore saves only its unit-price difference. Swapping the 1 % resistors to Basic equivalents would save less than $0.01 per board, so this study does not recommend it.
+
+## Proposed selections cut known cost per board by 6–38 %
+
+"Known" sums stocked catalogue prices and published fees. Several costs are unavailable and are counted as such, not as zero:
+
+- PCB fabrication and front panels need the instant quote, which this round does not request.
+- Global-sourcing parts and consigned jacks have no listed price.
+- Knobs, nuts, washers, light guides, the 3U standoff and panel screws are unowned.
+
+Because the current BOM leaves more parts unpriced, its known total understates its real cost more than the proposed totals do.
+
+| BOM | Order | Known total | Known per target board | Unavailable items |
+|---|---|---|---|---|
+| Current | 1U, 5 boards | $392.93 | $78.59 | 11 |
+| Current | 3U, 5 boards | $348.69 | $69.74 | 11 |
+| Current | Combined, 5 + 5 | $623.27 | $62.33 | 12 |
+| Current | Combined, 25 + 25 | $2,095.69 | $41.91 | 12 |
+| Proposed | 1U, 5 boards | $364.40 | $72.88 | 7 |
+| Proposed | 3U, 5 boards | $325.26 | $65.05 | 7 |
+| Proposed | Combined, 5 + 5 | $587.79 | $58.78 | 8 |
+| Proposed | Combined, 25 + 25 | $1,856.22 | $37.12 | 8 |
+| Proposed + SOIC | 1U, 5 boards | $291.74 | $58.35 | 7 |
+| Proposed + SOIC | 3U, 5 boards | $264.46 | $52.89 | 7 |
+| Proposed + SOIC | Combined, 5 + 5 | $448.70 | $44.87 | 8 |
+| Proposed + SOIC | Combined, 25 + 25 | $1,309.90 | $26.20 | 8 |
+
+"Proposed" applies the same-land candidates below, with op-amp configuration A. "Proposed + SOIC" also moves all three quads to OPA4197IDR (configuration D). Combined procurement needs a multi-design array that does not exist yet. It adds a $51.12 design fee and saves one stencil and the duplicate feeder loading. Its PCB charges are unavailable. The full per-order fee breakdown, including the conditional fixture fee in the upper bound, is in `cost.md`.
+
+## OPA4197IDR is the main saving, and only configuration A fits the offset budget
+
+The op-amps are about 67 % of the known component cost of the current combined 5 + 5 order. The [LIMITS.md](https://github.com/Takazudo/tzdm-ao/blob/main/project/a2/LIMITS.md) budget gives 6 mV to amplifier offsets and drift. The signal-path noise gains in `spec.py` sum to 12:
+
+- U1 contributes 2: the IN and CV followers.
+- U2 contributes 9: the attenuverter 2, manual follower 1, summer 4 and sign restore 2.
+- U3 contributes 1: the output follower.
+
+The table below uses each part's maximum offset at 50 °C: 162.5 µV for OPA4197 and 850 µV for OPA4991.
+
+| Config | U1 / U2 / U3 | Signal offset | Op-amps per board (5 / 25) | Verdict |
+|---|---|---|---|---|
+| Baseline | 4197IPWR ×3 | 1.95 mV | $26.71 / $24.40 | Current design |
+| A | 4197IPWR, 4197IPWR, 4991IPWR | 2.64 mV | $20.06 / $17.17 | Candidate, gated by A15 U3 checks |
+| B | 4197IPWR, 4991IPWR ×2 | 8.83 mV | $11.54 / $10.47 | Rejected: over the 6 mV allocation |
+| C | 4991IPWR ×3 | 10.20 mV | $2.70 / $2.35 | Rejected: over the 6 mV allocation |
+| D | 4197IDR ×3 | 1.95 mV | $7.56 / $6.69 | Candidate, gated by A18 SOIC-14 fit |
+| E | 4197IDR ×2, 4991IPWR | 2.64 mV | $6.60 / $5.36 | Candidate, gated by A18 and A15 |
+
+The historical mothership figure of about $34.73 per board refreshes to $26.71 at 30 pieces. The per-board costs in this table assume exactly 5 or 25 boards per format bought together, without array rounding.
+
+OPA4197IDR has the same die and data sheet as the fitted part, and its full-temperature input bias row improves from ±15 nA to ±5 nA. The cost is a SOIC-14 land, an 8.65 × 3.9 mm body, on both boards.
+
+OPA4991IPWR keeps the TSSOP-14 land and pin map. Its tradeoffs are:
+
+- GBW is 4.5 MHz against 10 MHz.
+- Noise is 10.8 nV/√Hz against 5.5 nV/√Hz.
+- Its input transition region is (V+) − 2 V to (V+) − 1 V.
+- Quiescent current is lower: 685 µA against 1.3 mA per amplifier.
+
+Configuration A therefore needs these A15 runs with the vendor model before adoption:
+
+- the U3 Kelvin-loop stability into 10 nF;
+- overload recovery;
+- 9 V THD+N at the 10.86 V low rail;
+- the U3B–D lamp-bridge crossover.
+
+TMUX7412F protection and Kelvin sensing are unchanged in every configuration. The Tokmas "OPA4197IPWR(TOKMAS)" listing is a different part and is rejected.
+
+## Candidate verdicts for A17
+
+| Rank | Line | Candidate | Evidence | What must pass before adoption |
+|---|---|---|---|---|
+| 1 | OPA4197IPWR (U1–U3) | OPA4197IDR C2058532 | TI SBOS737C | A18: three SOIC-14 bodies and short bypass routes on both boards |
+| 2 | OPA4197IPWR (U3 only) | OPA4991IPWR C2873620 | TI SBOS969F | A15: the U3 runs listed above |
+| 3 | BAS16GW-QX ×12 | 1N4148W C81598, Basic | Semtech data sheet: VF ≤ 0.715 V at 1 mA, IR ≤ 25 nA at 20 V, CT ≤ 2 pF, pin 1 cathode | A15: lamp polarity mismatch ≤ 15 %, zero ≤ 10 µA, U3B–D stability, switching coupling ≤ 2 mV. Never for the BAV199 clamps |
+| 4 | APHHS1005QWF/D ×3 | XL-1005UWC C20613596 | XINGLIGHT data sheet: pin 1 cathode, 0.4 mm body, 0.5 mm-gap land; no data near 0.5 mA | A16 light-guide stack, A17/A18 land review, bench visibility at 0.1–1 mA |
+| 5 | RC1210FR-07499RL ×2 | AC1210FR-07499RL C230259 | Catalogue identity only; AC data sheet still to retain | A15: pulse rating against the short and opposite-output fault |
+| 6 | PTV09A-4020F-B103 ×2 | PTV09A-4025F-B103 C7262626 | Bourns PTV09 data sheet: only the 25 mm shaft differs | A16: knob seat, protrusion and 1U tab trimming |
+| 7 | GRM188R71H104KA93D ×10 | CC0603KRX7R9BB104 C14663, Basic | YAGEO X7R specification; Murata part recorded as plannedDiscontinue in the reference repository | A15: use 70 % effective capacitance at 12 V until a DC-bias curve is retained |
+| 8 | C0603C102J5GACTU | 0603CG102J500NT C1636 | Catalogue identity only | Optional: removes the 179-piece minimum |
+
+Alternates are BAS16GWX C179340 (the same Nexperia BAS16GW data sheet) and PTV09A-4020U-B103 C5357831 (a 40-tooth knurled shaft).
+
+## Two lines stay on pre-order with explicit holds
+
+No stocked 100 kΩ network meets the ratio budget. Every 100 kΩ ACAS variant, MORNTA1003QT5 and Susumu RM2012B reads stock 0. LT5400 is listed only at 10 kΩ and would change the input impedance. Discrete 0.1 % resistors put the opposing-ratio term near 87 mV against the 35.04 mV allocation. RN2 and RN3 therefore keep ACASA1003U1003P1AT through the LCSC pre-order route, with the lead time unknown. A15 owns the existing 43.8 mV ratio overrun.
+
+No stocked chip fusible resistor exists either. R1 and R2 keep FRC32C2B2R2JTP through pre-order at a 98-piece minimum. A chip fuse plus a 2.2 Ω resistor is a costed fallback architecture, not a substitute: Littelfuse 0466.250NRHF C83557 with RC1206FR-072R2L C137327. It adds two lands and needs its own fault-energy and inrush review in A15. A PTC or an ordinary resistor is not equivalent.
+
+## The jacks remain a consigned manual part
+
+No stocked, mechanically compatible vertical 3.5 mm jack was found. J1–J3 stay WQP518MA, consigned and hand-soldered. The nine joints per board are inside the manual-assembly fee. The consigned parts, nuts and washers are unavailable costs. The fitted-lot coupon and physical holds in [#7](https://github.com/Takazudo/tzdm-ao/issues/7) are unchanged.

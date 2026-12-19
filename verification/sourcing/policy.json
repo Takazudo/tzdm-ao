@@ -1,0 +1,523 @@
+{
+ "schema_version": 1,
+ "status": "A14 planning study. Candidates are not adopted; A17 owns every circuit, inventory and owner-bundle change. Not a quotation, order or fabrication authorization.",
+ "evidence": {
+  "opa4991": {
+   "url": "https://www.ti.com/lit/ds/symlink/opa4991.pdf",
+   "retrieved": "2026-12-19",
+   "sha256": "d5fdf79f83b1712e8c5bce2011dbd327fc88df112b384b6a7c01dc71202f5cf6",
+   "authority_class": "MANUFACTURER_PRIMARY",
+   "extract": "SBOS969F (Jan 2022) 6.7: OPA4991 VOS ±125 typ / ±830 max µV at 25 C, ±850 max -40..125 C; IB ±10 pA typ; eN 10.8 nV/rtHz at 1 kHz; GBW 4.5 MHz; SR 21 V/us; PM 60 deg (G=+1, 10 kOhm); overload recovery 400 ns; ISC ±75 mA; CLOAD 1000 pF; IQ 560 typ / 685 max µA per amplifier (750 max over temperature); input transition region typ (V+)-2 V to (V+)-1 V (7.3); Table 5-5: SOIC/TSSOP pins OUT1 1, IN1- 2, IN1+ 3, V+ 4, IN2+ 5, IN2- 6, OUT2 7, OUT3 8, IN3- 9, IN3+ 10, V- 11, IN4+ 12, IN4- 13, OUT4 14"
+  },
+  "opa4197": {
+   "url": "https://www.ti.com/lit/ds/symlink/opa4197.pdf",
+   "retrieved": "2026-12-19",
+   "sha256": "27653a7d5e965cbb2d23f7998919ebd774efd5cd3e126b8f0881469ae91166fd",
+   "authority_class": "MANUFACTURER_PRIMARY",
+   "extract": "SBOS737C (Mar 2018) 6.7: VOS ±25 typ / ±100 max µV (VS ±18 V); dVOS/dT ±2.5 µV/C max; IB ±20 pA max at 25 C, ±5 nA max -40..125 C with a ±15 nA PW-package-only row; eN 5.5 nV/rtHz at 1 kHz; GBW 10 MHz; SR 20 V/us; tOR 200 ns; ISC ±65 mA; IQ 1 typ / 1.3 max mA per amplifier; offset row for (V+)-3.5 V < VCM < (V+)-1.5 V refers to the common-mode section. The same data sheet covers OPA4197IPWR (TSSOP-14) and OPA4197IDR (SOIC-14)."
+  },
+  "bas16gw": {
+   "url": "https://www.lcsc.com/datasheet/lcsc_datasheet_1810101728_Nexperia-BAS16GWX_C179340.pdf",
+   "retrieved": "2026-12-19",
+   "sha256": "813d6b800060e35fd7fba468ba60baf540829ead5d449a916d13813b30bde21b",
+   "authority_class": "DISTRIBUTOR_MIRROR",
+   "extract": "Nexperia BAS16GW product data sheet (23 Nov 2016) as served for C179340: SOD123, VF max 715 mV at 1 mA and 855 mV at 10 mA, IR max 30 nA at 25 V, Cd max 1.5 pF at 0 V, AEC-Q101 qualified; ordering table lists type BAS16GW. The packing-suffix (X) decode is not in this document.",
+   "mirror_of": "https://assets.nexperia.com/documents/data-sheet/BAS16GW.pdf (HTTP 403 on 2026-12-19)"
+  },
+  "1n4148w": {
+   "url": "https://www.lcsc.com/datasheet/lcsc_datasheet_1811061725_ST-Semtech-1N4148W_C81598.pdf",
+   "retrieved": "2026-12-19",
+   "sha256": "54de8e4089bb8221cf6cf191ee3acc2bdb20c9933cf59e7b5de3ef4ee291ce3f",
+   "authority_class": "DISTRIBUTOR_MIRROR",
+   "extract": "Semtech Electronics 1N4148W: SOD-123, pin 1 cathode / pin 2 anode, marking W1; VR 75 V; VF max 0.715 V at 1 mA, 0.855 V at 10 mA; IR max 25 nA at 20 V and 1 µA at 75 V (25 C); CT max 2 pF at 0 V; trr 4 ns; Ptot 400 mW."
+  },
+  "xl1005uwc": {
+   "url": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2401261524_XINGLIGHT-XL-1005UWC_C20613596.pdf",
+   "retrieved": "2026-12-19",
+   "sha256": "c549ed712b822f6e83634539a541e8b5e0bdbc52afd1d487ed2f19af7d0b19a1",
+   "authority_class": "DISTRIBUTOR_MIRROR",
+   "extract": "XINGLIGHT XL-1005UWC: 1.0 x 0.5 x 0.4 mm, pin 1 cathode (-) / pin 2 anode (+) (page 8 polarity figure); recommended land 0.3 x 0.55 mm pads, 0.5 mm gap, 1.1 mm outer; IF max 20 mA, VR 9 V, Iv 350-1000 mcd and VF 2.6-3.3 V at 20 mA only; MSL 3. No characteristic is tabulated near 0.5 mA. The catalogue row (5 mA, 1 cd) differs from the data sheet test condition (20 mA)."
+  },
+  "ptv09": {
+   "url": "https://www.bourns.com/docs/Product-Datasheets/ptv09.pdf",
+   "retrieved": "2026-12-19",
+   "sha256": "411cdb6a62e61f9c5bc2df76ed64ee21d7bcfbee035c1ba36beff08c43f28558",
+   "authority_class": "MANUFACTURER_PRIMARY",
+   "extract": "Same PTV09 data sheet hash as the fitted owner bundle. How To Order: standard shaft length 15/20/25/30 mm; shaft style F = flat type insulated, S = insulated knurled (18 teeth), U = insulated knurled (40 teeth). PTV09A-4025F-B103 differs from the fitted part only in the 25 mm shaft length; PTV09A-4020U-B103 differs only in the 40-tooth knurled shaft."
+  },
+  "cc0603x7r": {
+   "url": "https://www.lcsc.com/datasheet/lcsc_datasheet_2211101700_YAGEO-CC0603KRX7R9BB104_C14663.pdf",
+   "retrieved": "2026-12-19",
+   "sha256": "61a606825ab314ea318cfb5362848a62fdffb851efa9818d642e9a541c56a648",
+   "authority_class": "DISTRIBUTOR_MIRROR",
+   "extract": "YAGEO General Purpose X7R 6.3-250 V product specification V.26 (19 Nov 2024): Class 2 X7R, temperature characteristic ±15 %. No DC-bias curve for the 0603 50 V 100 nF value is tabulated in the retained text."
+  },
+  "rc1210": {
+   "url": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2304140030_YAGEO-RC1210FR-07499RL_C728384.pdf",
+   "retrieved": "2026-12-19",
+   "sha256": "e7dbabb0611925227ccfc429c14c8833a7b1f2c755684444124446f20b22a229",
+   "authority_class": "DISTRIBUTOR_MIRROR",
+   "extract": "YAGEO RC_L data sheet: RC1210 1/2 W at 70 C, 200 V working, 500 V overload; short-time overload 2.5 x RCWV for 5 s. The AC1210 automotive series is a separate YAGEO data sheet not retained this round."
+  }
+ },
+ "lines": {
+  "line-opa4197ipwr": {
+   "role": "U1-U3 precision quads: input/CV buffers and +/-5 V references (U1), attenuverter/manual/summer/sign restore (U2), output driver and three lamp drivers (U3)",
+   "lifecycle": {
+    "status": "TI product folder status (catalog.json lifecycle.OPA4197)",
+    "basis": "ti.com product page"
+   },
+   "action": "replace-candidate",
+   "note": "Largest cost line: three TSSOP-14 quads per board at C2057327 (stock 365), Extended library.",
+   "candidates": [
+    {
+     "mpn": "OPA4197IDR",
+     "manufacturer": "Texas Instruments",
+     "lcsc": "C2058532",
+     "package": "SOIC-14",
+     "positions": "U1, U2, U3",
+     "footprint_change": true,
+     "evidence": [
+      "opa4197"
+     ],
+     "verdict": "ENGINEERING CANDIDATE: same die and data sheet, so offset, noise, GBW, slew, drive and model are unchanged and IB over temperature improves (±5 nA vs the ±15 nA PW row). Requires the SOIC-14 land (8.65 x 3.9 mm body, 6.0 mm lead span) in place of TSSOP-14 on both boards.",
+     "requires": {
+      "A18": "Placement feasibility of three SOIC-14 bodies on the 70 x 21.6 mm 1U card and the 19.2 mm wide 3U card, with bypass routing at least as short as the TSSOP layout.",
+      "A15": "None beyond the existing model; same OPA4197 macromodel."
+     },
+     "recommended": true
+    },
+    {
+     "mpn": "OPA4991IPWR",
+     "manufacturer": "Texas Instruments",
+     "lcsc": "C2873620",
+     "package": "TSSOP-14",
+     "positions": "U3 only (configuration A)",
+     "footprint_change": false,
+     "evidence": [
+      "opa4991"
+     ],
+     "verdict": "CANDIDATE FOR U3 ONLY: same TSSOP-14 land and pin map; offset arithmetic stays inside the 6 mV amplifier allocation only when U1 and U2 remain OPA4197 (see opamp_study).",
+     "requires": {
+      "A15": "Run the full OPA4991 vendor-model suite for U3: OUT_AMP Kelvin loop with R17/R18/C6 and 10 nF load (phase margin >= 50 deg, overshoot <= 15 %), clip/overload recovery within 20 mV in 1 ms, 9 V 1 kHz THD+N, input transition region (V+)-2..(V+)-1 V at the low 10.86 V rail, and lamp-driver bridge crossover on U3B-D including lamp switching shifting jack DC <= 2 mV."
+     },
+     "recommended": true
+    }
+   ]
+  },
+  "line-bas16gw-qx": {
+   "role": "D5-D8, D10-D13, D15-D18: magnitude-lamp precision bridges in U3B-D feedback (0.5-1 mA)",
+   "lifecycle": {
+    "status": "Nexperia OPN state RFS (owner bundle)",
+    "basis": "owner bundle"
+   },
+   "action": "replace-candidate",
+   "note": "No JLCPCB/LCSC listing for the exact automotive OPN; 12 placements per board need global sourcing or consignment.",
+   "candidates": [
+    {
+     "mpn": "1N4148W",
+     "manufacturer": "Semtech Electronics (LCSC brand ST(Semtech))",
+     "lcsc": "C81598",
+     "package": "SOD-123",
+     "positions": "all 12 bridge diodes",
+     "footprint_change": false,
+     "evidence": [
+      "1n4148w"
+     ],
+     "verdict": "RECOMMENDED: Basic library, stock above 2.9 M. Same SOD-123 land and pin 1 cathode. VF max at 1 mA equals BAS16GW (0.715 V); IR 25 nA at 20 V; CT 2 pF max vs 1.5 pF. Lamp current is set by V_HALF/4.7 kOhm through the sense resistor, not by the diodes.",
+     "requires": {
+      "A15": "Lamp bench vectors with the bridge model swapped: polarity mismatch <= 15 %, zero <= 10 µA, U3B-D loop stability with 2 pF per diode, and crossover glitch coupling to the jack <= 2 mV DC / 25 µVrms. Do not use for the BAV199 clamps."
+     },
+     "recommended": true
+    },
+    {
+     "mpn": "BAS16GWX",
+     "manufacturer": "Nexperia",
+     "lcsc": "C179340",
+     "package": "SOD-123",
+     "positions": "all 12 bridge diodes",
+     "footprint_change": false,
+     "evidence": [
+      "bas16gw"
+     ],
+     "verdict": "ALTERNATE: same Nexperia BAS16GW data sheet and limits as the fitted part; Extended library, stock about 6.5 k (enough for 25 boards per format only once). The suffix decode is not in the retained document.",
+     "requires": {
+      "A15": "Identity only; electrical rows equal the fitted BAS16GW-QX."
+     },
+     "recommended": false
+    }
+   ]
+  },
+  "line-aphhs1005qwf-d": {
+   "role": "D9, D14, D19: white magnitude lamps across the bridges, about 0.53 mA at 5 V",
+   "lifecycle": {
+    "status": "not checked",
+    "basis": "no manufacturer lifecycle source retrieved"
+   },
+   "action": "replace-candidate",
+   "note": "No JLCPCB/LCSC listing; three per board need global sourcing or consignment.",
+   "candidates": [
+    {
+     "mpn": "XL-1005UWC",
+     "manufacturer": "XINGLIGHT",
+     "lcsc": "C20613596",
+     "package": "0402 (1.0 x 0.5 x 0.4 mm)",
+     "positions": "D9, D14, D19",
+     "footprint_change": false,
+     "evidence": [
+      "xl1005uwc"
+     ],
+     "verdict": "CANDIDATE: stocked (about 370 k), pin 1 cathode like the Kingbright part. Body is 0.4 mm high (Kingbright 0.5 mm) and the recommended land has a 0.5 mm gap while the project land has a 0.3 mm gap. No low-current data.",
+     "requires": {
+      "A15": "Nothing electrical beyond VF headroom at the low rail (VF up to 3.3 V at 20 mA).",
+      "A16": "Light-guide and bore stack with a 0.4 mm body.",
+      "A17/A18": "Land review against the 0.3 x 0.55 / 0.5 gap recommendation (tombstoning).",
+      "bench": "Visibility, monotonic brightness and colour at 0.1-1 mA beside the Kingbright red D20."
+     },
+     "recommended": true
+    }
+   ]
+  },
+  "line-acasa1003u1003p1at": {
+   "role": "RN2, RN3: 100 kOhm x4 matched arrays setting attenuverter, summer and sign-restore ratios",
+   "lifecycle": {
+    "status": "not checked",
+    "basis": "no manufacturer lifecycle source retrieved"
+   },
+   "action": "keep-preorder",
+   "note": "Stock 0 with LCSC pre-order flagged; MOQ 11. No stocked 100 kOhm array with 0.05 % matching was found; every 100 kOhm ACAS variant, MORNTA1003QT5 and Susumu RM2012B 100k pairs read stock 0. LT5400 exists only at 10 kOhm / 1k-9k (stock 20 or less) and would change the 100 kOhm input impedance. Discrete 0.1 % parts (RT0603BRD07100KL, RT0603BRB07100KL) give an opposing ratio term of about 87 mV against the 35.04 mV allocation, and 0.05 % discretes (RT0603W*) read stock 0.",
+   "candidates": []
+  },
+  "line-frc32c2b2r2jtp": {
+   "role": "R1, R2: per-rail fusible series element after the SS14 polarity diodes",
+   "lifecycle": {
+    "status": "not checked",
+    "basis": "no manufacturer lifecycle source retrieved"
+   },
+   "action": "keep-preorder",
+   "note": "Stock 0 with LCSC pre-order flagged; MOQ 98. No stocked chip fusible resistor is listed (FRC32C2B family all stock 0). An ordinary 2.2 Ohm thick-film part is not equivalent.",
+   "candidates": [
+    {
+     "mpn": "0466.250NRHF + RC1206FR-072R2L",
+     "manufacturer": "Littelfuse + YAGEO",
+     "lcsc": "C83557 + C137327",
+     "package": "1206 + 1206",
+     "positions": "R1, R2 (adds two placements per board)",
+     "footprint_change": true,
+     "evidence": [],
+     "verdict": "FALLBACK ARCHITECTURE, NOT A SUBSTITUTE: a 250 mA fast chip fuse in series with a 2.2 Ohm resistor needs an extra land per rail and new evidence (fuse cold resistance, I2t versus the 223-273 mA inrush, no opening during the 60 mA 60 s fault). Data sheets not retained this round.",
+     "requires": {
+      "A15": "Fault energy, inrush I2t and rail headroom with the fuse resistance added.",
+      "A18": "Space for two extra 1206 lands."
+     },
+     "recommended": false
+    }
+   ]
+  },
+  "line-ptv09a-4020f-b103": {
+   "role": "RV1 ATTEN, RV2 OFFSET panel potentiometers (THT, 5 joints each)",
+   "lifecycle": {
+    "status": "not checked",
+    "basis": "no manufacturer lifecycle source retrieved"
+   },
+   "action": "replace-candidate",
+   "note": "Stock 8 against 2 per board.",
+   "candidates": [
+    {
+     "mpn": "PTV09A-4025F-B103",
+     "manufacturer": "Bourns",
+     "lcsc": "C7262626",
+     "package": "same PTV09A-4 rear mount",
+     "positions": "RV1, RV2",
+     "footprint_change": false,
+     "evidence": [
+      "ptv09"
+     ],
+     "verdict": "MECHANICAL CANDIDATE: identical except a 25 mm flat shaft (5 mm longer). Same land, body, taper, resistance and travel.",
+     "requires": {
+      "A16": "Knob seat, shaft protrusion above both panels and 1U RV1/RV2 tab trimming with the longer shaft."
+     },
+     "recommended": true
+    },
+    {
+     "mpn": "PTV09A-4020U-B103",
+     "manufacturer": "Bourns",
+     "lcsc": "C5357831",
+     "package": "same PTV09A-4 rear mount",
+     "positions": "RV1, RV2",
+     "footprint_change": false,
+     "evidence": [
+      "ptv09"
+     ],
+     "verdict": "ALTERNATE: identical except a 40-tooth knurled insulated shaft; needs a different knob.",
+     "requires": {
+      "A16": "Knob selection for a 40-tooth knurl."
+     },
+     "recommended": false
+    }
+   ]
+  },
+  "line-wqp518ma": {
+   "role": "J1 IN, J2 OFFSET CV, J3 OUT 3.5 mm jacks (THT, 3 joints each); the jack nut is the board support",
+   "lifecycle": {
+    "status": "not checked",
+    "basis": "no manufacturer-hosted part list (owner bundle)"
+   },
+   "action": "consign",
+   "note": "Only JLCPCB Assembly consignment codes and LCSC C53058333 (WQP-WQP518MA, stock 0, pre-sale) are listed; no stocked mechanically compatible 3.5 mm vertical jack was found (PJ-398A-5A C707238 is SMD and different). Fitted-lot coupon and physical holds stay.",
+   "candidates": []
+  },
+  "line-rc1210fr-07499rl": {
+   "role": "R15, R16: series output isolation (998 Ohm total), output fault pulse path",
+   "lifecycle": {
+    "status": "not checked",
+    "basis": "no manufacturer lifecycle source retrieved"
+   },
+   "action": "replace-candidate",
+   "note": "Stock 45 with a JLCPCB minimum purchase of 700, so the listing cannot supply even one order.",
+   "candidates": [
+    {
+     "mpn": "AC1210FR-07499RL",
+     "manufacturer": "YAGEO",
+     "lcsc": "C230259",
+     "package": "1210",
+     "positions": "R15, R16",
+     "footprint_change": false,
+     "evidence": [
+      "rc1210"
+     ],
+     "verdict": "CANDIDATE: same maker, value, tolerance, TCR, 1/2 W and 200 V as the catalogue row; stock about 4.9 k with MOQ 1. Its own AC-series data sheet (pulse curve) must be retained.",
+     "requires": {
+      "A15": "Compare the AC1210 single-pulse rating with the 12.6 V short (about 81 mW each) and the opposite-output fault; keep 1/2 W at 70 C."
+     },
+     "recommended": true
+    }
+   ]
+  },
+  "line-grm188r71h104ka93d": {
+   "role": "C7, C8, C11, C12, C15, C16, C19-C22: 100 nF supply decoupling at U1-U5 pins",
+   "lifecycle": {
+    "status": "plannedDiscontinue (Murata catalogue observation 2026-10-01 recorded in zudo-osc-hole-field design/standard/bypass-lifecycle-work-note.md; not re-read this round)",
+    "basis": "reference repository"
+   },
+   "action": "replace-candidate",
+   "note": "Stocked and cheap today; lifecycle risk only.",
+   "candidates": [
+    {
+     "mpn": "CC0603KRX7R9BB104",
+     "manufacturer": "YAGEO",
+     "lcsc": "C14663",
+     "package": "0603",
+     "positions": "all ten 100 nF decoupling positions",
+     "footprint_change": false,
+     "evidence": [
+      "cc0603x7r"
+     ],
+     "verdict": "RECOMMENDED: Basic library, stock about 29.6 M, 100 nF 50 V X7R ±10 % 0603, same land. All ten positions are supply decoupling, not filter or timing roles.",
+     "requires": {
+      "A15": "Use 70 % effective capacitance at 12 V bias in the startup and inrush runs until a YAGEO DC-bias curve is retained."
+     },
+     "recommended": true
+    }
+   ]
+  },
+  "line-c0603c102j5gactu": {
+   "role": "C6: output loop compensation (1 nF C0G across R18)",
+   "lifecycle": {
+    "status": "not checked",
+    "basis": "no manufacturer lifecycle source retrieved"
+   },
+   "action": "replace-candidate",
+   "note": "Stock 676 but JLCPCB minimum purchase 179, so each order buys at least 179.",
+   "candidates": [
+    {
+     "mpn": "0603CG102J500NT",
+     "manufacturer": "FH (Guangdong Fenghua)",
+     "lcsc": "C1636",
+     "package": "0603",
+     "positions": "C6",
+     "footprint_change": false,
+     "evidence": [],
+     "verdict": "LOW-RISK CANDIDATE: 1 nF 50 V C0G ±5 % 0603, MOQ 1. Manufacturer data sheet not retained this round.",
+     "requires": {
+      "A15": "None beyond the ±25 % compensation sensitivity already in the limits; C0G to C0G."
+     },
+     "recommended": false
+    }
+   ]
+  }
+ },
+ "opamp_study": {
+  "positions": {
+   "U1": {
+    "role": "IN buffer, CV buffer, REF5 buffer, REFN5 inverter",
+    "signal_offset_gain": 2,
+    "reference_offset_gain": 3
+   },
+   "U2": {
+    "role": "attenuverter, manual buffer, summer, sign restore",
+    "signal_offset_gain": 9,
+    "reference_offset_gain": 0
+   },
+   "U3": {
+    "role": "output driver (Kelvin loop) and three lamp drivers",
+    "signal_offset_gain": 1,
+    "reference_offset_gain": 0
+   }
+  },
+  "offset_gain_basis": "Noise gains read from hardware/shared/gen/spec.py: followers 1 (IN, CV, manual, output), attenuverter 2, summer 4 (three 100k inputs plus feedback), sign restore 2; REF5 buffer 1 and REFN5 inverter 2 feed the 12 mV reference allocation instead. Lamp drivers set lamp current, not jack DC.",
+  "allocation_mv": 6.0,
+  "allocation_basis": "project/a2/LIMITS.md: 6 mV for amplifier offsets and drift inside the 100 mV combined budget",
+  "temperature_c": 50,
+  "parts": {
+   "OPA4197IPWR": {
+    "lcsc": "C2057327",
+    "package": "TSSOP-14",
+    "vos_uv_25c": 100,
+    "vos_drift_uv_per_c": 2.5,
+    "vos_uv_full": null,
+    "iq_ma_max": 1.3,
+    "gbw_mhz": 10,
+    "sr_v_us": 20,
+    "en_nv": 5.5,
+    "isc_ma": 65,
+    "tor_ns": 200,
+    "ib_hot_na": 15,
+    "evidence": "opa4197"
+   },
+   "OPA4197IDR": {
+    "lcsc": "C2058532",
+    "package": "SOIC-14",
+    "vos_uv_25c": 100,
+    "vos_drift_uv_per_c": 2.5,
+    "vos_uv_full": null,
+    "iq_ma_max": 1.3,
+    "gbw_mhz": 10,
+    "sr_v_us": 20,
+    "en_nv": 5.5,
+    "isc_ma": 65,
+    "tor_ns": 200,
+    "ib_hot_na": 5,
+    "evidence": "opa4197"
+   },
+   "OPA4991IPWR": {
+    "lcsc": "C2873620",
+    "package": "TSSOP-14",
+    "vos_uv_25c": 830,
+    "vos_drift_uv_per_c": null,
+    "vos_uv_full": 850,
+    "iq_ma_max": 0.685,
+    "gbw_mhz": 4.5,
+    "sr_v_us": 21,
+    "en_nv": 10.8,
+    "isc_ma": 75,
+    "tor_ns": 400,
+    "ib_hot_na": null,
+    "evidence": "opa4991"
+   }
+  },
+  "configs": {
+   "Baseline": {
+    "U1": "OPA4197IPWR",
+    "U2": "OPA4197IPWR",
+    "U3": "OPA4197IPWR"
+   },
+   "A": {
+    "U1": "OPA4197IPWR",
+    "U2": "OPA4197IPWR",
+    "U3": "OPA4991IPWR"
+   },
+   "B": {
+    "U1": "OPA4197IPWR",
+    "U2": "OPA4991IPWR",
+    "U3": "OPA4991IPWR"
+   },
+   "C": {
+    "U1": "OPA4991IPWR",
+    "U2": "OPA4991IPWR",
+    "U3": "OPA4991IPWR"
+   },
+   "D": {
+    "U1": "OPA4197IDR",
+    "U2": "OPA4197IDR",
+    "U3": "OPA4197IDR"
+   },
+   "E": {
+    "U1": "OPA4197IDR",
+    "U2": "OPA4197IDR",
+    "U3": "OPA4991IPWR"
+   }
+  },
+  "rejected_rows": {
+   "OPA4197IPWR(TOKMAS) C48586493": "Tokmas part with a different data sheet (2.75 mA, 24 V); not the TI part; rejected."
+  }
+ },
+ "scenarios": {
+  "boards_per_format": [
+   5,
+   25
+  ],
+  "panel": {
+   "tzdm-ao-1u": {
+    "per_panel": 3,
+    "size_mm": [
+     70.0,
+     78.8
+    ],
+    "basis": "1 x 3 array with 2 mm gaps and 5 mm rails (hardware/tzdm-ao-1u/test/manufacturability.md); 70.0 x (3 x 21.6 + 2 x 2 + 2 x 5) mm. Planning assumption, array not designed."
+   },
+   "tzdm-ao-3u": {
+    "per_panel": 5,
+    "size_mm": [
+     114.0,
+     118.0
+    ],
+    "basis": "5 x 1 array with 2 mm gaps and 5 mm rails, 114.0 x 118 mm (hardware/tzdm-ao-3u/cad/MECHANICAL.md). Planning assumption, array not designed."
+   }
+  },
+  "qfn_per_board": 1,
+  "qfn_basis": "U5 TMUX7412FRRPR WQFN-16 is leadless, so the published X-ray inspection fee applies per component",
+  "exclusions": [
+   "shipping, customs, duty and tax",
+   "promotional coupons",
+   "stencil and fixture storage",
+   "optional Confirm Parts Placement service",
+   "engineering and bench labour"
+  ],
+  "unavailable": [
+   [
+    "PCB fabrication, 4-layer 0.8 mm boards in arrays",
+    "needs the JLCPCB instant quote, which this round does not request"
+   ],
+   [
+    "Front panels (1.6 mm FR-4, no copper)",
+    "needs the JLCPCB instant quote, which this round does not request"
+   ],
+   [
+    "Global-sourcing or consigned parts without a stocked JLCPCB listing",
+    "no listed price for the exact part"
+   ],
+   [
+    "Unowned mechanical items (knobs, jack nuts and washers, light guides, 3U standoff, panel screws)",
+    "no part selected (sourcing.json unowned_mechanical)"
+   ],
+   [
+    "Multi-design array PCB charges for combined procurement",
+    "needs a designed array and the instant quote"
+   ]
+  ],
+  "conditional": [
+   [
+    "Fixture (Standard rigid PCB)",
+    "published, but the page does not say which orders need it; counted only in the upper bound"
+   ]
+  ],
+  "fee_interpretations": [
+   "Two-sided SMT places both boards in Standard PCBA (Economic is single-sided only), so Standard fees apply.",
+   "Feeder loading ($1.53) is charged per unique SMT line on the order; THT lines are hand-soldered and not loaded.",
+   "Component cost buys max(need + lossNumber, minPurchaseNum) at the catalogue tier for that quantity; JLCPCB states that spare-part fees are included in the component fee.",
+   "THT parts are priced as manual-assembly joints plus one hand-soldering labour fee per order.",
+   "The single-board SMT minimum is applied per assembled array."
+  ]
+ }
+}
