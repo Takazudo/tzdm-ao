@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "pin_maps": [
+    {
+      "pin_map_id": "pinmap-xl-1005uwc-c20613596",
+      "record_id": "rec-xl-1005uwc-c20613596",
+      "symbol": "APHHS1005QWF-D (intended symbol reuse; K=1, A=2)",
+      "footprint": "XL-1005UWC land (not yet in tzdm-ao.pretty; 2 x 0.30 x 0.55 mm at +/-0.40 mm)",
+      "pins": [
+        {
+          "symbol_pin": "1",
+          "name": "K",
+          "footprint_pad": "1",
+          "function": "cathode",
+          "net": "D9: LIN_N; D14: LCV_N; D19: LOUT_N"
+        },
+        {
+          "symbol_pin": "2",
+          "name": "A",
+          "footprint_pad": "2",
+          "function": "anode",
+          "net": "D9: LIN_P; D14: LCV_P; D19: LOUT_P"
+        }
+      ],
+      "reviewed_by": "not independently reviewed; prepared by the A17 evidence worker from the retained source and the spec.py nets of the part it would replace"
+    }
+  ]
+}

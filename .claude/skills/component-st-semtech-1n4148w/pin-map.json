@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "pin_maps": [
+    {
+      "pin_map_id": "pinmap-1n4148w-c81598",
+      "record_id": "rec-1n4148w-c81598",
+      "symbol": "BAS16GW-QX (intended symbol reuse; same K/A numbering)",
+      "footprint": "tzdm-ao:SOD-123",
+      "pins": [
+        {
+          "symbol_pin": "1",
+          "name": "K",
+          "footprint_pad": "1",
+          "function": "cathode",
+          "net": "D5: LIN_P; D6: LIN_P; D7: LIN_DRV; D8: LIN_SNS; D10: LCV_P; D11: LCV_P; D12: LCV_DRV; D13: LCV_SNS; D15: LOUT_P; D16: LOUT_P; D17: LOUT_DRV; D18: LOUT_SNS"
+        },
+        {
+          "symbol_pin": "2",
+          "name": "A",
+          "footprint_pad": "2",
+          "function": "anode",
+          "net": "D5: LIN_DRV; D6: LIN_SNS; D7: LIN_N; D8: LIN_N; D10: LCV_DRV; D11: LCV_SNS; D12: LCV_N; D13: LCV_N; D15: LOUT_DRV; D16: LOUT_SNS; D17: LOUT_N; D18: LOUT_N"
+        }
+      ],
+      "reviewed_by": "not independently reviewed; prepared by the A17 evidence worker from the retained source and the spec.py nets of the part it would replace"
+    }
+  ]
+}

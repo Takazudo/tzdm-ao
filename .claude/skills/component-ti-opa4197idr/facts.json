@@ -1,0 +1,250 @@
+{
+  "schema_version": 1,
+  "facts": [
+    {
+      "fact_id": "fact-opa4197idr-manufacturer",
+      "record_id": "rec-opa4197idr",
+      "source_id": "src-opa4197idr-ds",
+      "class": "PROJECT_STATE",
+      "value": "Texas Instruments",
+      "unit": "NONE",
+      "conditions": "Manufacturer.",
+      "locator": "src-opa4197idr-ds title block, physical PDF index 0, printed 1",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-opa4197idr-orderable-identity",
+      "record_id": "rec-opa4197idr",
+      "source_id": "src-opa4197idr-ds",
+      "class": "PROJECT_STATE",
+      "value": {
+        "mpn": "OPA4197IDR",
+        "package": "SOIC (D) 14",
+        "packing": "2500 LARGE T&R",
+        "status": "Active",
+        "msl": "Level-3-260C-168 HR"
+      },
+      "unit": "NONE",
+      "conditions": "Exact orderable row; not stock. MSL 3 differs from the PW part.",
+      "locator": "src-opa4197idr-ds package option addendum row OPA4197IDR, physical PDF index 34, printed label none",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-opa4197idr-pinout",
+      "record_id": "rec-opa4197idr",
+      "source_id": "src-opa4197idr-ds",
+      "class": "PROJECT_STATE",
+      "value": "OUT A 1; -IN A 2; +IN A 3; V+ 4; +IN B 5; -IN B 6; OUT B 7; OUT C 8; -IN C 9; +IN C 10; V- 11; +IN D 12; -IN D 13; OUT D 14",
+      "unit": "NONE",
+      "conditions": "D (SOIC) shares the OPA4197 column with PW (TSSOP): identical numbering to the fitted OPA4197IPWR.",
+      "locator": "src-opa4197idr-ds Pin Functions: OPA2197 and OPA4197, physical PDF index 3, printed 4",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-opa4197idr-supply",
+      "record_id": "rec-opa4197idr",
+      "source_id": "src-opa4197idr-ds",
+      "class": "RECOMMENDED_OPERATION",
+      "value": {
+        "abs_max_dual_V": 20,
+        "abs_max_single_V": 40,
+        "rec_dual_V": "2.25..18",
+        "rec_single_V": "4.5..36"
+      },
+      "unit": "V",
+      "conditions": "Same die and table as the fitted part.",
+      "locator": "src-opa4197idr-ds Section 6.1 and 6.3 supply rows, physical PDF index 4, printed 5",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-opa4197idr-offset-voltage",
+      "record_id": "rec-opa4197idr",
+      "source_id": "src-opa4197idr-ds",
+      "class": "GUARANTEED_ELECTRICAL",
+      "value": {
+        "typ_uV": 25,
+        "max_uV": 100
+      },
+      "unit": "uV",
+      "conditions": "VS = +/-18 V, TA = 25 C, VCM = VS/2.",
+      "locator": "src-opa4197idr-ds 6.7 OFFSET VOLTAGE VOS row, physical PDF index 6, printed 7",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-opa4197idr-bias-current",
+      "record_id": "rec-opa4197idr",
+      "source_id": "src-opa4197idr-ds",
+      "class": "GUARANTEED_ELECTRICAL",
+      "value": {
+        "IB_max_25C_pA": 20,
+        "IB_max_full_temp_nA": 5,
+        "IOS_max_full_temp_nA": 2,
+        "PW_only_IB_nA": 15
+      },
+      "unit": "pA / nA",
+      "conditions": "TA = 25 C and -40..125 C; the D package takes the general +/-5 nA / +/-2 nA rows, not the PW-only +/-15 / +/-10 nA rows.",
+      "locator": "src-opa4197idr-ds 6.7 INPUT BIAS CURRENT rows, physical PDF index 6, printed 7",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-opa4197idr-quiescent-current",
+      "record_id": "rec-opa4197idr",
+      "source_id": "src-opa4197idr-ds",
+      "class": "GUARANTEED_ELECTRICAL",
+      "value": 1.5,
+      "unit": "mA per amplifier (max, full temperature)",
+      "conditions": "IO = 0, TA = -40..125 C.",
+      "locator": "src-opa4197idr-ds 6.7 POWER SUPPLY IQ rows, physical PDF index 7, printed 8",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-opa4197idr-thermal-d",
+      "record_id": "rec-opa4197idr",
+      "source_id": "src-opa4197idr-ds",
+      "class": "THERMAL_SOA",
+      "value": 86.4,
+      "unit": "C/W",
+      "conditions": "RthetaJA, D (SOIC) 14 pins, JEDEC board.",
+      "locator": "src-opa4197idr-ds Section 6.6 Thermal Information table: OPA4197, D column, physical PDF index 5, printed 6",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-opa4197idr-package-land",
+      "record_id": "rec-opa4197idr",
+      "source_id": "src-opa4197idr-ds",
+      "class": "PROJECT_STATE",
+      "value": {
+        "body_mm": "8.55-8.75 x 3.8-4.0",
+        "span_mm": "5.8-6.2",
+        "height_max_mm": 1.75,
+        "pitch_mm": 1.27,
+        "ti_land_pad_mm": "1.55 x 0.6",
+        "ti_land_row_centres_mm": 5.4,
+        "project": "no SOIC-14 footprint in tzdm-ao.pretty; KiCad stock SOIC-14_3.9x8.7mm_P1.27mm via hardware/shared/gen/library.py is the intended route"
+      },
+      "unit": "mm",
+      "conditions": "TI D0014A drawing 4220718/A (MS-012 AB).",
+      "locator": "src-opa4197idr-ds D0014A Package outline and Example board layout figures, physical PDF index 46-47, printed label none",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-opa4197idr-rail-span",
+      "record_id": "rec-opa4197idr",
+      "source_id": "src-opa4197idr-project",
+      "class": "PROJECT_STATE",
+      "value": 25.2,
+      "unit": "V",
+      "conditions": "Worst-case Eurorack rail span used by A2 (+/-12.6 V).",
+      "locator": "Section/table audit: project/a2 rail assumption row",
+      "provenance": "PROJECT-CHOICE",
+      "verdict": "NOT APPLICABLE",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-opa4197idr-quiescent-power",
+      "record_id": "rec-opa4197idr",
+      "source_id": "src-opa4197idr-project",
+      "class": "PROJECT_STATE",
+      "value": 151.2,
+      "unit": "mW",
+      "conditions": "Four amplifiers at full-temperature IQ maximum across the span; excludes load current.",
+      "locator": "Calculated",
+      "provenance": "CALCULATED",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [
+        "fact-opa4197idr-quiescent-current",
+        "fact-opa4197idr-rail-span"
+      ],
+      "expression": "4 * fact_opa4197idr_quiescent_current * fact_opa4197idr_rail_span"
+    },
+    {
+      "fact_id": "fact-opa4197idr-lcsc-identity",
+      "record_id": "rec-opa4197idr",
+      "source_id": "src-opa4197idr-jlcpcb",
+      "class": "PROJECT_STATE",
+      "value": {
+        "lcsc": "C2058532",
+        "manufacturer": "Texas Instruments",
+        "mpn": "OPA4197IDR",
+        "variant": "JLCPCB part detail C2058532 titles OPA4197IDR with brand Texas Instruments; dated 2026-12-19 observation, not an allocation."
+      },
+      "unit": "NONE",
+      "conditions": "Distributor identity only; not stock allocation or assembly acceptance.",
+      "locator": "src-opa4197idr-jlcpcb title block and meta description row",
+      "provenance": "DISTRIBUTOR-IDENTITY",
+      "verdict": "CONFIRMED - distributor identity only",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-opa4197idr-procurement",
+      "record_id": "rec-opa4197idr",
+      "source_id": "src-opa4197idr-a14-catalog",
+      "class": "PROJECT_STATE",
+      "value": "JLCPCB Extended library, stock 4175 on 2026-12-19 (A14 snapshot); up to three per board (U1-U3).",
+      "unit": "NONE",
+      "conditions": "Dated catalogue observation; not an allocation, quotation, cart or order.",
+      "locator": "src-opa4197idr-a14-catalog row C2058532",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-opa4197idr-selection",
+      "record_id": "rec-opa4197idr",
+      "source_id": "src-opa4197idr-project",
+      "class": "PROJECT_STATE",
+      "value": "A14 rank 1 package alternative for OPA4197IPWR at U1-U3 (configuration D); needs a SOIC-14 land and A18 placement on both boards.",
+      "unit": "NONE",
+      "conditions": "Candidate only: no inventory line, placement, schematic, generator or board change in this record.",
+      "locator": "Section A14 ranked candidate table row (doc research/a14-sourcing-cost.mdx); issue #39",
+      "provenance": "PROJECT-CHOICE",
+      "verdict": "NOT APPLICABLE",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-opa4197idr-mechanical-fit",
+      "record_id": "rec-opa4197idr",
+      "source_id": "src-opa4197idr-project",
+      "class": "PROJECT_STATE",
+      "value": "Three 8.65 x 3.9 mm bodies and their bypass routes are not placed on either board.",
+      "unit": "NONE",
+      "conditions": "Applies to tzdm-ao-1u and tzdm-ao-3u; no board with this part exists.",
+      "locator": "Section/table audit: no layout or assembled board with this candidate",
+      "provenance": "PROJECT-CHOICE",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    }
+  ]
+}

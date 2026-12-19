@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "routes": [
+    {
+      "route_id": "route-rt0603brd07100kl",
+      "record_id": "rec-rt0603brd07100kl",
+      "aliases": {
+        "mpn": [
+          "RT0603BRD07100KL"
+        ],
+        "lcsc": [
+          "C122538"
+        ],
+        "manufacturer": [
+          "YAGEO"
+        ],
+        "function": [
+          "CLIP divider precision resistor candidate"
+        ]
+      },
+      "positive": [
+        "check RT0603BRD07100KL pinout",
+        "CLIP divider precision resistor candidate RT0603BRD07100KL"
+      ],
+      "negative": [
+        "check unrelated part ZZ9999 pinout"
+      ]
+    }
+  ]
+}

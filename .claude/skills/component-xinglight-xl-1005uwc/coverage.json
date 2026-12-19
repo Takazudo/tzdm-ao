@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "coverage": [
+    {
+      "coverage_id": "cov-xl-1005uwc-c20613596-exact-orderable-identity",
+      "record_id": "rec-xl-1005uwc-c20613596",
+      "domain": "exact orderable identity",
+      "status": "OPEN",
+      "reason": "Distributor identity confirmed; manufacturer and lot identity rest on a mirror copy, with a catalogue rating mismatch (UNSOURCED).",
+      "fact_ids": [
+        "fact-xl-1005uwc-c20613596-manufacturer",
+        "fact-xl-1005uwc-c20613596-orderable-identity",
+        "fact-xl-1005uwc-c20613596-lcsc-identity",
+        "fact-xl-1005uwc-c20613596-catalogue-mismatch"
+      ],
+      "blocking_fact_ids": [
+        "fact-xl-1005uwc-c20613596-manufacturer",
+        "fact-xl-1005uwc-c20613596-orderable-identity",
+        "fact-xl-1005uwc-c20613596-catalogue-mismatch"
+      ]
+    },
+    {
+      "coverage_id": "cov-xl-1005uwc-c20613596-electrical-limits",
+      "record_id": "rec-xl-1005uwc-c20613596",
+      "domain": "electrical limits",
+      "status": "OPEN",
+      "reason": "Ratings from the mirror copy; no data near 0.53 mA.",
+      "fact_ids": [
+        "fact-xl-1005uwc-c20613596-limits",
+        "fact-xl-1005uwc-c20613596-optical-20ma",
+        "fact-xl-1005uwc-c20613596-low-current"
+      ],
+      "blocking_fact_ids": [
+        "fact-xl-1005uwc-c20613596-limits",
+        "fact-xl-1005uwc-c20613596-optical-20ma",
+        "fact-xl-1005uwc-c20613596-low-current"
+      ]
+    },
+    {
+      "coverage_id": "cov-xl-1005uwc-c20613596-pinout",
+      "record_id": "rec-xl-1005uwc-c20613596",
+      "domain": "pinout",
+      "status": "OPEN",
+      "reason": "Pad 1 cathode from the mirror copy only.",
+      "fact_ids": [
+        "fact-xl-1005uwc-c20613596-polarity-land"
+      ],
+      "blocking_fact_ids": [
+        "fact-xl-1005uwc-c20613596-polarity-land"
+      ]
+    },
+    {
+      "coverage_id": "cov-xl-1005uwc-c20613596-package-and-land",
+      "record_id": "rec-xl-1005uwc-c20613596",
+      "domain": "package and land",
+      "status": "OPEN",
+      "reason": "Mirror land differs from the fitted footprint; no project footprint exists yet.",
+      "fact_ids": [
+        "fact-xl-1005uwc-c20613596-polarity-land"
+      ],
+      "blocking_fact_ids": [
+        "fact-xl-1005uwc-c20613596-polarity-land"
+      ]
+    },
+    {
+      "coverage_id": "cov-xl-1005uwc-c20613596-procurement",
+      "record_id": "rec-xl-1005uwc-c20613596",
+      "domain": "procurement",
+      "status": "OPEN",
+      "reason": "Stock is a dated catalogue observation; no allocation (UNSOURCED).",
+      "fact_ids": [
+        "fact-xl-1005uwc-c20613596-procurement"
+      ],
+      "blocking_fact_ids": [
+        "fact-xl-1005uwc-c20613596-procurement"
+      ]
+    },
+    {
+      "coverage_id": "cov-xl-1005uwc-c20613596-selection",
+      "record_id": "rec-xl-1005uwc-c20613596",
+      "domain": "selection",
+      "status": "COVERED",
+      "reason": "Candidate status recorded; adoption is an A17 manager decision.",
+      "fact_ids": [
+        "fact-xl-1005uwc-c20613596-selection"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-xl-1005uwc-c20613596-mechanical-fit",
+      "record_id": "rec-xl-1005uwc-c20613596",
+      "domain": "mechanical fit",
+      "status": "OPEN",
+      "reason": "No board or assembly with this candidate exists.",
+      "fact_ids": [
+        "fact-xl-1005uwc-c20613596-mechanical-fit"
+      ],
+      "blocking_fact_ids": [
+        "fact-xl-1005uwc-c20613596-mechanical-fit"
+      ]
+    }
+  ]
+}

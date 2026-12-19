@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "skill": "component-st-semtech-1n4148w",
+  "records": [
+    {
+      "record_id": "rec-1n4148w-c81598",
+      "line_id": null,
+      "candidate_id": "candidate-1n4148w-c81598",
+      "kind": "standalone",
+      "parent_record_id": null,
+      "mpn": "1N4148W",
+      "manufacturer": "Semtech Electronics Ltd.",
+      "lcsc": "C81598",
+      "package": "SOD-123",
+      "source_ids": [
+        "src-1n4148w-c81598-ds",
+        "src-1n4148w-c81598-primary-unavailable",
+        "src-1n4148w-c81598-jlcpcb",
+        "src-1n4148w-c81598-a14-catalog",
+        "src-1n4148w-c81598-project"
+      ],
+      "fact_ids": [
+        "fact-1n4148w-c81598-manufacturer",
+        "fact-1n4148w-c81598-orderable-identity",
+        "fact-1n4148w-c81598-pinout",
+        "fact-1n4148w-c81598-limits",
+        "fact-1n4148w-c81598-vf",
+        "fact-1n4148w-c81598-ir-ct",
+        "fact-1n4148w-c81598-package-land",
+        "fact-1n4148w-c81598-lcsc-identity",
+        "fact-1n4148w-c81598-procurement",
+        "fact-1n4148w-c81598-selection",
+        "fact-1n4148w-c81598-mechanical-fit"
+      ],
+      "interaction_ids": [
+        "int-1n4148w-c81598-bridge"
+      ],
+      "open_domains": [
+        "exact orderable identity",
+        "pinout",
+        "electrical limits",
+        "package and land",
+        "procurement",
+        "mechanical fit"
+      ]
+    }
+  ]
+}

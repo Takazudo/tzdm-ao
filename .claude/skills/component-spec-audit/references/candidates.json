@@ -66,6 +66,87 @@
       "function": "named commercial J4 power cable (A16)",
       "status": "REFERENCE",
       "rejection_reason": "Not a board part: named commercial 10-to-16 Eurorack cable for installation documentation; its socket geometry is unpublished, so fit is analysed with the Wurth envelope. No placement, no order."
+    },
+    {
+      "candidate_id": "candidate-1n4148w-c81598",
+      "owner_skill": "component-st-semtech-1n4148w",
+      "mpn": "1N4148W",
+      "manufacturer": "Semtech Electronics Ltd.",
+      "lcsc": "C81598",
+      "package": "SOD-123",
+      "function": "indicator bridge switching diode candidate (D5-D8, D10-D13, D15-D18)",
+      "status": "CANDIDATE",
+      "replaces_line_ids": [
+        "line-bas16gw-qx"
+      ],
+      "note": "Audited A17 candidate (issue #39); not adopted, no placements."
+    },
+    {
+      "candidate_id": "candidate-ac1210fr-07499rl",
+      "owner_skill": "component-yageo-ac1210fr-07499rl",
+      "mpn": "AC1210FR-07499RL",
+      "manufacturer": "YAGEO",
+      "lcsc": "C230259",
+      "package": "1210",
+      "function": "output isolation resistor candidate (R15, R16)",
+      "status": "CANDIDATE",
+      "replaces_line_ids": [
+        "line-rc1210fr-07499rl"
+      ],
+      "note": "Audited A17 candidate (issue #39); not adopted, no placements."
+    },
+    {
+      "candidate_id": "candidate-ptv09a-4025f-b103",
+      "owner_skill": "component-bourns-ptv09a-4025f-b103",
+      "mpn": "PTV09A-4025F-B103",
+      "manufacturer": "Bourns",
+      "lcsc": "C7262626",
+      "package": "PTV09A-4 horizontal/rear mount, 25 mm F shaft",
+      "function": "panel potentiometer candidate (RV1, RV2)",
+      "status": "CANDIDATE",
+      "replaces_line_ids": [
+        "line-ptv09a-4020f-b103"
+      ],
+      "note": "Audited A17 candidate (issue #39); not adopted, no placements."
+    },
+    {
+      "candidate_id": "candidate-xl-1005uwc-c20613596",
+      "owner_skill": "component-xinglight-xl-1005uwc",
+      "mpn": "XL-1005UWC",
+      "manufacturer": "XINGLIGHT",
+      "lcsc": "C20613596",
+      "package": "0402 (1.0 x 0.5 x 0.4 mm)",
+      "function": "white indicator LED candidate (D9, D14, D19)",
+      "status": "CANDIDATE",
+      "replaces_line_ids": [
+        "line-aphhs1005qwf-d"
+      ],
+      "note": "Audited A17 candidate (issue #39); not adopted, no placements."
+    },
+    {
+      "candidate_id": "candidate-rt0603brd07100kl",
+      "owner_skill": "component-yageo-rt0603brd07100kl",
+      "mpn": "RT0603BRD07100KL",
+      "manufacturer": "YAGEO",
+      "lcsc": "C122538",
+      "package": "0603",
+      "function": "CLIP divider precision resistor candidate (R28, R29)",
+      "status": "CANDIDATE",
+      "note": "Audited A17 candidate (issue #39); not adopted, no placements."
+    },
+    {
+      "candidate_id": "candidate-opa4197idr",
+      "owner_skill": "component-ti-opa4197idr",
+      "mpn": "OPA4197IDR",
+      "manufacturer": "Texas Instruments",
+      "lcsc": "C2058532",
+      "package": "SOIC-14 D",
+      "function": "precision quad op amp package candidate (U1-U3)",
+      "status": "CANDIDATE",
+      "replaces_line_ids": [
+        "line-opa4197ipwr"
+      ],
+      "note": "Audited A17 candidate (issue #39); not adopted, no placements."
     }
   ]
 }

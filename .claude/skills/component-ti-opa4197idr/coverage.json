@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "coverage": [
+    {
+      "coverage_id": "cov-opa4197idr-exact-orderable-identity",
+      "record_id": "rec-opa4197idr",
+      "domain": "exact orderable identity",
+      "status": "COVERED",
+      "reason": "TI addendum names OPA4197IDR in D; JLCPCB page confirms C2058532.",
+      "fact_ids": [
+        "fact-opa4197idr-manufacturer",
+        "fact-opa4197idr-orderable-identity",
+        "fact-opa4197idr-lcsc-identity"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-opa4197idr-pinout",
+      "record_id": "rec-opa4197idr",
+      "domain": "pinout",
+      "status": "COVERED",
+      "reason": "D and PW share one pin column; the fitted symbol mapping carries over.",
+      "fact_ids": [
+        "fact-opa4197idr-pinout"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-opa4197idr-electrical-limits",
+      "record_id": "rec-opa4197idr",
+      "domain": "electrical limits",
+      "status": "COVERED",
+      "reason": "Supply, offset, bias and IQ rows retained; D bias limits are tighter than PW.",
+      "fact_ids": [
+        "fact-opa4197idr-supply",
+        "fact-opa4197idr-offset-voltage",
+        "fact-opa4197idr-bias-current",
+        "fact-opa4197idr-quiescent-current"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-opa4197idr-package-and-land",
+      "record_id": "rec-opa4197idr",
+      "domain": "package and land",
+      "status": "COVERED",
+      "reason": "D0014A outline and example land retained; project footprint still to be generated.",
+      "fact_ids": [
+        "fact-opa4197idr-package-land",
+        "fact-opa4197idr-thermal-d"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-opa4197idr-project-operating-point",
+      "record_id": "rec-opa4197idr",
+      "domain": "project operating point",
+      "status": "OPEN",
+      "reason": "Dissipation depends on a project rail assumption; loaded thermal and stability need bench.",
+      "fact_ids": [
+        "fact-opa4197idr-rail-span",
+        "fact-opa4197idr-quiescent-power"
+      ],
+      "blocking_fact_ids": [
+        "fact-opa4197idr-quiescent-power"
+      ]
+    },
+    {
+      "coverage_id": "cov-opa4197idr-procurement",
+      "record_id": "rec-opa4197idr",
+      "domain": "procurement",
+      "status": "OPEN",
+      "reason": "Stock is a dated catalogue observation; no allocation (UNSOURCED).",
+      "fact_ids": [
+        "fact-opa4197idr-procurement"
+      ],
+      "blocking_fact_ids": [
+        "fact-opa4197idr-procurement"
+      ]
+    },
+    {
+      "coverage_id": "cov-opa4197idr-selection",
+      "record_id": "rec-opa4197idr",
+      "domain": "selection",
+      "status": "COVERED",
+      "reason": "Candidate status recorded; adoption is an A17 manager decision.",
+      "fact_ids": [
+        "fact-opa4197idr-selection"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-opa4197idr-mechanical-fit",
+      "record_id": "rec-opa4197idr",
+      "domain": "mechanical fit",
+      "status": "OPEN",
+      "reason": "No board or assembly with this candidate exists.",
+      "fact_ids": [
+        "fact-opa4197idr-mechanical-fit"
+      ],
+      "blocking_fact_ids": [
+        "fact-opa4197idr-mechanical-fit"
+      ]
+    }
+  ]
+}
