@@ -1,13 +1,4 @@
-name,g,signal_uVrms,density_20Hz_nV,density_100Hz_nV,density_1000Hz_nV,density_10000Hz_nV,status,error
-U3=OPA4991 noise g-1 RL1e4 T50,-1,17.50339,167.866525,134.001053,125.146704,123.733884,,
-U3=OPA4991 noise g+0 RL1e4 T50,0,17.57413,166.911868,134.146985,125.623629,124.244841,,
-U3=OPA4991 noise g+1 RL1e4 T50,,,,,,,NOT RUN,"ibility modes selected: ps a
-
-
-Circuit: * ao channel — generated from kicad xml by hardware/shared/sim/circuit.py
-
-Error: unknown subckt: xu3a vos_u3a out_fb vcc_u3a vee_u3a out_u3a opa2991
-    Simulation interrupted due to error!
-
-Note: No "".plot"", "".print"", or "".fourier"" lines; no simulations run
-"
+name,g,signal_uVrms,density_20Hz_nV,density_100Hz_nV,density_1000Hz_nV,density_10000Hz_nV
+U3=OPA4991 noise g-1 RL1e4 T50,-1,17.50339,167.866525,134.001053,125.146704,123.733884
+U3=OPA4991 noise g+0 RL1e4 T50,0,17.57413,166.911868,134.146985,125.623629,124.244841
+U3=OPA4991 noise g+1 RL1e4 T50,1,17.50377,167.865932,134.000846,125.146635,123.735944

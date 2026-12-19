@@ -217,7 +217,10 @@ about 25 µA). This needs a bench measurement.
 ### Candidate fix proposals
 
 The A15 studies below turn up three signal-path failures under the prescribed corners and one supply decision. They
-are proposals for A17 (issue #39); `spec.py` is not changed here.
+were proposals for A17 (issue #39). A17 fitted item 1 (R28/R29 RT0603BRD07100KL) and re-recorded both the full run and
+the A15 studies with the fitted 1N4148W bridge model; no gate changed status. The clip table rows keep their A15 labels
+because `a15.py` is hashed into the record: "(present)" there means the pre-A17 1 % parts. Item 2 (R7/R9, 0805) moves
+to A18 with its footprint change; item 3 remains an open decision.
 
 1. R28/R29 (clip half divider): RC0603FR-07100KL → YAGEO RT0603BRD07100KL (LCSC C122538, 0.1 %, 25 ppm/K). Clip
    onset 9.858–10.160 V FAIL becomes 9.965–10.049 V PASS.
@@ -272,8 +275,8 @@ extremes, divider at its tolerance-and-drift extremes; onset and release are bot
 
 | R28/R29 | Onset span | Status |
 | --- | --- | --- |
-| RC0603FR-07100KL, 1 %, 100 ppm/K (fitted) | 9.858–10.160 V | FAIL |
-| RT0603BRD07100KL, 0.1 %, 25 ppm/K (C122538) | 9.965–10.049 V | PASS |
+| RC0603FR-07100KL, 1 %, 100 ppm/K (fitted before A17) | 9.858–10.160 V | FAIL |
+| RT0603BRD07100KL, 0.1 %, 25 ppm/K (C122538, fitted since A17) | 9.965–10.049 V | PASS |
 
 ### Faults are bounded in the model; unpowered isolation stays NOT RUN
 
