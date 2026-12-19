@@ -17,3 +17,4 @@ fi
 python3 "$gen/verify.py" --out "$out" --mutate
 python3 "$gen/evidence.py" "$out"
 python3 "$gen/loaded.py" "$out"
+python3 hardware/shared/test/connector/j4_connector.py --check

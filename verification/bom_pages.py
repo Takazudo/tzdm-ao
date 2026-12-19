@@ -24,6 +24,7 @@ sys.path.insert(0, str(ROOT / 'verification'))
 from board_facts import BOARDS, BoardError, board_parts, summarize  # noqa: E402
 REQUIRE_GIT = False
 INVENTORY = '.claude/skills/component-spec-audit/references/inventory.json'
+CANDIDATES = '.claude/skills/component-spec-audit/references/candidates.json'
 SELECTION = 'circuit/publication/selection.json'
 SKILLS = '.claude/skills'
 SOURCING = 'verification/sourcing/sourcing.json'
@@ -55,7 +56,7 @@ VARIANTS = {
 # Off-board items named in the mechanical reports. `record` is a published record slug or None (unrecorded).
 OFF_BOARD = [
     {'item': 'Eurorack 10-to-16 pin IDC ribbon power cable (2.54 mm, red stripe)', 'qty': '1', 'method': 'External harness',
-     'record': None, 'status': 'Unrecorded: cable part and length open; bus pinout from the Doepfer A-100 source of the J4 record',
+     'record': None, 'status': 'Reference cable Doepfer A-100BM10 (20 cm) with a Wurth 61201023021 socket envelope, candidate records in component-wurth-wr-bhd-idc-socket; fit and length open. Install with the power off',
      'quote': {'tzdm-ao-1u': 'mated 10-pin IDC socket', 'tzdm-ao-3u': 'mated 10-pin IDC socket'}},
     {'item': 'Front panel, 1.6 mm FR-4 board with NPTH holes and silk', 'qty': '1', 'method': 'Separate fabrication (panel Gerbers)',
      'record': None, 'status': 'Generated fab data; no owner record',
@@ -153,6 +154,8 @@ def load_evidence():
     published = set(selection['recordIds'])
     records = {}  # line_id -> record manifest entry
     candidates = []
+    # The BOM pages list rejected candidates only; REFERENCE candidates (external cable parts) are off-board items.
+    status = {c['candidate_id']: c['status'] for c in json.loads(rel(CANDIDATES).read_text())['candidates']}
     for manifest in sorted(rel(SKILLS).glob('component-*/manifest.json')):
         data = json.loads(manifest.read_text())
         for record in data['records']:
@@ -161,7 +164,7 @@ def load_evidence():
                 if record['line_id'] in records:
                     fail(f"two records for {record['line_id']}")
                 records[record['line_id']] = record
-            elif record.get('candidate_id'):
+            elif record.get('candidate_id') and status.get(record['candidate_id']) == 'REJECTED':
                 candidates.append(record)
     lines = {}
     for line in inventory['lines']:

@@ -28,6 +28,12 @@ import xml.etree.ElementTree as ET
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[3]
 sys.path.insert(0, str(ROOT / 'hardware/shared/gen'))
+try:
+    import numpy  # noqa: F401
+except ImportError:
+    # CI runners lack numpy; model_geometry only needs it for mesh export, which this check never calls.
+    import types
+    sys.modules['numpy'] = types.ModuleType('numpy')
 import model_geometry as G  # noqa: E402
 
 OUT = HERE / 'j4-connector.json'
@@ -619,6 +625,13 @@ def build(use_sch=True):
            rw['column_shift'] == 0]
     if any(rw['cls'] != 'blocked' for rw in rev):
         rep['fails'].append('fault matrix: the reversed aligned 10-pin insertion is not blocked by D1/D2')
+    model = G.PARAMS['idc-socket']
+    pairs = dict(length='length', width='width', key_len='key_length', body_h='body_h')
+    for mk, sk in pairs.items():
+        if abs(model[mk][0] - SOCKET[sk][0]) > 1e-9:
+            rep['fails'].append(f'model_geometry idc-socket {mk} {model[mk][0]} disagrees with the analysis {SOCKET[sk][0]}')
+    if abs(model['key_w'][0] - (SOCKET['width_key'][0] - SOCKET['width'][0])) > 1e-9:
+        rep['fails'].append('model_geometry idc-socket key_w disagrees with the analysis key width')
     rep['pass'] = not rep['fails']
     return rep
 
