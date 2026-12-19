@@ -100,7 +100,7 @@
    "drc schematic parity issues: 1"
   ],
   "wrong footprint R7 (1206)": [
-   "completeness: R7 footprint tzdm-ao:R_1206_3216Metric != tzdm-ao:R_0603_1608Metric",
+   "completeness: R7 footprint tzdm-ao:R_1206_3216Metric != tzdm-ao:R_0805_2012Metric",
    "drc schematic parity issues: 1"
   ],
   "shifted jack J2 +0.20 mm X": [

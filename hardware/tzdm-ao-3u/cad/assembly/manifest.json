@@ -1,12 +1,12 @@
 {
  "assembly": {
-  "board_sha256": "08af3fb607e9367ee9276ec1ee7321f1a4a60674890e8fab13de34326e94d9c3",
-  "bytes": 2774588,
+  "board_sha256": "4282e391f6fbbcd6938aceeb26f681adb14ffc762929bbf07a743381f0e8f4e5",
+  "bytes": 2760148,
   "geometry": "model_geometry.py",
-  "geometry_sha256": "3c4b89149b6ff7e2b5d8e7de6df315b212401d39acd85ebabba183db8e698f4e",
+  "geometry_sha256": "a7176028403419f2e7fcffb4279f68bc84bc78654e4d3ca879851974b67785fe",
   "glb": "assembly/tzdm-ao-3u-assembly.glb",
   "panel_sha256": "f5715e5c34ae6f883f424eb896a4c1a16bcab98136845c88ba50807cbdc3a53f",
-  "sha256": "0e7043355b6831046b5eddc38d115e7e1e612e6a20e0a74931bca0d2e11b49d9",
+  "sha256": "1771a6e862a10e03811a917a7e871fdb7ff62eb8e2941f6c8d4a9efa802dfa6d",
   "source": "gen/assembly3d.py",
   "source_sha256": "fa7e6c0fd545679d64516e0d3eeaac1175125192a90d6d0b6c81b7a02a64c944"
  },
@@ -136,7 +136,7 @@
    "side": "F"
   },
   "D14": {
-   "fp": "LED0402-Kingbright-White",
+   "fp": "LED0402-XL-1005UWC",
    "side": "F"
   },
   "D15": {
@@ -156,7 +156,7 @@
    "side": "F"
   },
   "D19": {
-   "fp": "LED0402-Kingbright-White",
+   "fp": "LED0402-XL-1005UWC",
    "side": "F"
   },
   "D2": {
@@ -192,7 +192,7 @@
    "side": "F"
   },
   "D9": {
-   "fp": "LED0402-Kingbright-White",
+   "fp": "LED0402-XL-1005UWC",
    "side": "F"
   },
   "J1": {
@@ -324,7 +324,7 @@
    "side": "B"
   },
   "R7": {
-   "fp": "R_0603_1608Metric",
+   "fp": "R_0805_2012Metric",
    "side": "B"
   },
   "R8": {
@@ -332,7 +332,7 @@
    "side": "B"
   },
   "R9": {
-   "fp": "R_0603_1608Metric",
+   "fp": "R_0805_2012Metric",
    "side": "B"
   },
   "RN1": {
