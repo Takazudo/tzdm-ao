@@ -20,13 +20,13 @@
 <line x1="392.0" y1="522.1" x2="392.0" y2="534.1" stroke="#163346"/>
 <line x1="400.8" y1="522.1" x2="400.8" y2="534.1" stroke="#163346"/>
 <line x1="494.3" y1="522.1" x2="494.3" y2="534.1" stroke="#163346"/>
-<line x1="642.8" y1="522.1" x2="642.8" y2="534.1" stroke="#163346"/>
+<line x1="711.0" y1="522.1" x2="711.0" y2="534.1" stroke="#163346"/>
 <text x="162.0" y="548.1">-11.0</text>
 <text x="222.5" y="548.1">-5.5</text>
 <text x="283.0" y="548.1">0.0</text>
 <text x="382.0" y="548.1">9.0</text>
 <text x="484.3" y="548.1">18.3</text>
-<text x="632.8" y="548.1">31.8</text>
+<text x="701.0" y="548.1">38.0</text>
 <rect x="634.0" y="70" width="14" height="12" fill="#dfe7eb" stroke="#163346"/>
 <text x="654.0" y="80">panel 1.6 FR-4 (Z -1.6..0)</text>
 <rect x="634.0" y="88" width="14" height="12" fill="#eeeeee" stroke="#163346"/>
@@ -54,8 +54,8 @@
 <rect x="172.0" y="801.5" width="154.0" height="66.0" fill="#f2c58f" stroke="#163346" stroke-width="0.8"/>
 <rect x="172.0" y="779.5" width="77.0" height="110.0" fill="#fbe3c4" stroke="#163346" stroke-width="0.8"/>
 <rect x="400.8" y="768.2" width="93.5" height="139.7" fill="#b74459" stroke="#163346" stroke-width="0.8"/>
-<rect x="494.3" y="753.4" width="38.5" height="169.4" fill="#e7a0ab" stroke="#163346" stroke-width="0.8"/>
-<rect x="532.8" y="758.9" width="110.0" height="158.4" fill="#f6d5da" stroke="#163346" stroke-width="0.8"/>
+<rect x="494.3" y="753.4" width="106.7" height="169.4" fill="#e7a0ab" stroke="#163346" stroke-width="0.8"/>
+<rect x="601.0" y="758.9" width="110.0" height="158.4" fill="#f6d5da" stroke="#163346" stroke-width="0.8"/>
 <line x1="172.0" y1="1062.2" x2="172.0" y2="1074.2" stroke="#163346"/>
 <line x1="232.5" y1="1062.2" x2="232.5" y2="1074.2" stroke="#163346"/>
 <line x1="252.3" y1="1062.2" x2="252.3" y2="1074.2" stroke="#163346"/>
@@ -63,13 +63,13 @@
 <line x1="392.0" y1="1062.2" x2="392.0" y2="1074.2" stroke="#163346"/>
 <line x1="400.8" y1="1062.2" x2="400.8" y2="1074.2" stroke="#163346"/>
 <line x1="494.3" y1="1062.2" x2="494.3" y2="1074.2" stroke="#163346"/>
-<line x1="642.8" y1="1062.2" x2="642.8" y2="1074.2" stroke="#163346"/>
+<line x1="711.0" y1="1062.2" x2="711.0" y2="1074.2" stroke="#163346"/>
 <text x="162.0" y="1088.2">-11.0</text>
 <text x="222.5" y="1088.2">-5.5</text>
 <text x="283.0" y="1088.2">0.0</text>
 <text x="382.0" y="1088.2">9.0</text>
 <text x="484.3" y="1088.2">18.3</text>
-<text x="632.8" y="1088.2">31.8</text>
+<text x="701.0" y="1088.2">38.0</text>
 <rect x="634.0" y="610" width="14" height="12" fill="#dfe7eb" stroke="#163346"/>
 <text x="654.0" y="620">panel 1.6 FR-4 (Z -1.6..0)</text>
 <rect x="634.0" y="628" width="14" height="12" fill="#eeeeee" stroke="#163346"/>
@@ -85,10 +85,10 @@
 <rect x="634.0" y="718" width="14" height="12" fill="#b74459" stroke="#163346"/>
 <text x="654.0" y="728">2x5 pin header 8.5</text>
 <rect x="634.0" y="736" width="14" height="12" fill="#e7a0ab" stroke="#163346"/>
-<text x="654.0" y="746">mated IDC socket to 12.0 (trial)</text>
+<text x="654.0" y="746">mated IDC socket to 18.2 (Wurth envelope, relief scaled)</text>
 <rect x="634.0" y="754" width="14" height="12" fill="#f6d5da" stroke="#163346"/>
 <text x="654.0" y="764">cable bend / strain 10 (trial)</text>
-<text x="20" y="1180" font-size="13" fill="#163346">bare electronics 18.3 (worst 18.8) · installed with mated IDC socket + bend 31.8 (worst 35.0)</text>
+<text x="20" y="1180" font-size="13" fill="#163346">bare electronics 18.3 (worst 18.8) · installed with mated IDC socket + bend 38.0 (worst 41.1)</text>
 <text x="20" y="1200" font-size="13" fill="#163346">thread past nut 1.80 (worst 1.40) · nut start past collar 0.90 (worst 0.65)</text>
 <text x="20" y="1220" font-size="13" fill="#163346">shaft free 9.40 (worst 8.65) · pot body to panel 3.00 (worst 2.35)</text>
 <text x="20" y="1240" font-size="13" fill="#163346">light guide 10.10 for a flush face · Ø2.2 bore radial 0.20 (worst 0.05) · jack tail past board 2.70</text>

@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "skill": "component-wurth-wr-bhd-idc-socket",
+  "records": [
+    {
+      "record_id": "rec-61201023021",
+      "line_id": null,
+      "candidate_id": "candidate-61201023021",
+      "kind": "standalone",
+      "parent_record_id": null,
+      "mpn": "61201023021",
+      "manufacturer": "Wurth Elektronik",
+      "lcsc": "",
+      "package": "2x5 2.54 mm female IDC socket with strain relief (external cable)",
+      "source_ids": [
+        "src-61201023021-ds",
+        "src-61201023021-primary-unavailable",
+        "src-61201023021-project"
+      ],
+      "fact_ids": [
+        "fact-61201023021-manufacturer",
+        "fact-61201023021-orderable-identity",
+        "fact-61201023021-body",
+        "fact-61201023021-ratings",
+        "fact-61201023021-key-side",
+        "fact-61201023021-fit",
+        "fact-61201023021-procurement",
+        "fact-61201023021-selection"
+      ],
+      "interaction_ids": [
+        "int-61201023021-j4"
+      ],
+      "open_domains": [
+        "exact orderable identity",
+        "mechanical fit",
+        "procurement"
+      ]
+    },
+    {
+      "record_id": "rec-a-100bm10",
+      "line_id": null,
+      "candidate_id": "candidate-a-100bm10",
+      "kind": "standalone",
+      "parent_record_id": null,
+      "mpn": "A-100BM10",
+      "manufacturer": "Doepfer",
+      "lcsc": "",
+      "package": "Eurorack bus cable, 10-pin to 16-pin, 20 cm (external)",
+      "source_ids": [
+        "src-a-100bm10-doepfer-z",
+        "src-a-100bm10-doepfer-t"
+      ],
+      "fact_ids": [
+        "fact-a-100bm10-manufacturer",
+        "fact-a-100bm10-identity",
+        "fact-a-100bm10-polarity",
+        "fact-a-100bm10-socket-geometry",
+        "fact-a-100bm10-fit",
+        "fact-a-100bm10-selection"
+      ],
+      "interaction_ids": [
+        "int-a-100bm10-j4"
+      ],
+      "open_domains": [
+        "package and land",
+        "mechanical fit"
+      ]
+    }
+  ]
+}

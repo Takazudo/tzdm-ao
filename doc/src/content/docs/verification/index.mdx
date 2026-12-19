@@ -63,6 +63,10 @@ Run each with `/usr/bin/python3 hardware/tzdm-ao-{1u,3u}/test/check_board.py`.
 
 `bash verification/validate.sh` validates the evidence, regenerates the catalog, fails on stale BOM pages (`verification/bom_pages.py --check`), builds the site and checks the exact published routes. `verification/reconcile.py` checks that schematic, board, BOM, CPL, fab manifest, inventory and panel bores agree for each variant (97 schematic parts, 91 on the BOM, 9 panel bores). The 3D viewer models are byte-identical copies of the merged exports, pinned by SHA-256 in `circuit/publication/viewers.json` and re-checked at build, in the published site and in the browser; mutated copies are rejected at each step. `verification/visual.sh` captures the main pages and both viewers at 390 and 1440 px in both colour schemes, and checks presets, toggles, the WebGL-off fallback and the refusal of an altered model.
 
+## J4 connector analysis passes offline; fit is NEEDS BENCH
+
+`python3 hardware/shared/test/connector/j4_connector.py --check` re-derives the J4 pinout from both netlists, the keyed socket fit, the relocation scan and the pin-contact fault matrix, and rejects six mutated cases. Results are on [J4 power connector](/docs/verification/j4-power-connector/).
+
 ## Release evidence
 
 | Check | 1U | 3U |

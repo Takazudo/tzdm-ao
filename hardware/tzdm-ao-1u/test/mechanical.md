@@ -134,7 +134,7 @@ From `cad/stack_drawing.py`, also drawn in `cad/drawings/stack.svg`.
 | Pot bore radial | | 0.15 | Ø6.8 −0.1 vs Ø6.0, 0.20 axis error |
 | Jack tail past board rear | 2.70 | | Terminal 3.5 from the seating plane |
 | Bare electronics depth | **18.3** | **18.75** | J4 header 8.5 (2.5 insulator + 6.0 pins, ±0.2) on the rear face; rear SMT envelope ≤ 2.5 |
-| Installed (mated 10-pin IDC socket + bend) | **31.8** | **35.05** | Mated 12.0/13.0 and bend 10/12 are trials |
+| Installed (mated 10-pin IDC socket + bend) | **38.0** | **41.15** | Würth 61201023021 socket with strain relief: 2.5 insulator + 6.9 body + 8.8 relief (scaled) = 18.2 (19.1); bend 10/12 is a trial |
 
 Light guides are not in the BOM: the part, retention, bleed baffles and colour are open. Without guides the LEDs sit 8.5 behind a 1.6 bore, which NEEDS BENCH for visibility.
 
@@ -154,9 +154,9 @@ Support: the board is carried by the three jack nuts clamping the panel against 
 Rear power: J4 is an XFCN PZ254V-12-10P unboxed 2×5 header on the rear, between the RV1 and RV2 mounting tabs. Pin 1 is at panel X 36.33, Y 24.905; its rows run up to pins 9/10 at Y 14.745.
 
 - Eurorack 10-pin bus: pins 1–2 NEG_RAW (−12 V, red stripe, at the bottom), 3–8 AGND, 9–10 POS_RAW.
-- The cable leaves straight back: a mated 10-pin IDC socket to 12.0, then a 10 bend volume.
-- The header is unshrouded, so the socket can be fitted reversed or offset. D1/D2 block a reversed cable; an offset one is not covered. The cable part and length are open.
-- The socket clears the RV1/RV2 mounting tabs by 0.3 on each side. The tabs are cut to 2.0 past the rear face after soldering, below the socket seat (2.5), so the 1.0 grip margin applies above them.
+- The cable leaves straight back: the Würth 61201023021 reference socket (17.38 × 6.0 body, 1.0 × 3.70 key on one long side) reaches 18.2 above the rear with its strain relief (scaled), then a 10 bend volume.
+- The header is unshrouded, so the socket can be fitted reversed or offset. D1/D2 block a reversed cable; a socket shifted by a row shorts bus rails through J4 copper ahead of D1/D2. See the offline fault matrix in `hardware/shared/test/connector/j4-connector.json`.
+- The 6.0 socket body clears the RV1/RV2 tab pads by 0.5 (0.25 worst). The polarising key, on whichever side the cable crimp puts it, overlaps the RV1.5 or RV2.4 tab in plan, so the tabs are cut after soldering. At the 2.0 cut the worst-case margin below the socket face is −0.1 with an assumed ±0.3 cut; `j4-connector.json` recommends a cut of at most 1.6.
 
 ## 3D: drawing-derived assembly passes every check, with holds
 
@@ -170,7 +170,7 @@ Fidelity per part (receipts in `circuit/cad-receipts/geom-*.receipt.json`; none 
 | J1–J3 WQP518MA | derived | Qingpu WQP-WQP518MA VER 1 (LCSC mirror), PDF index 0 | Body 9 × 10.5 (axis 6 from the top, 4.5 from the bottom), 9 deep; 1.0 collar; M6 bushing to 5.5; sleeve tab 0.8 × 1.5 |
 | J4 PZ254V-12-10P | derived | XFCN PZ254V-12-XX drawing rev A1 (LCSC mirror) | Insulator 12.7 × 5.0 × 2.5; 0.64 pins 6.0 above it and 3.0 tails below the seating face |
 | D9, D14, D19 APHHS1005QWF/D; D20 APG1005SEC/E-T | derived | Kingbright DSAK0125 V.10B / DSAM9600 V.10A, package dimensions | 1.0 × 0.5 × 0.5 (white), × 0.2 (red) |
-| Mated 10-pin IDC socket and cable bend | envelope | Trial: socket 15.4 × 6.4, mated height 12.0 (13.0) and bend 10 (12); no socket drawing retained | Box over the header |
+| Mated 10-pin IDC socket and cable bend | envelope | Würth 61201023021 rev 001.001: 17.38 ± 0.15 × 6.0 body, key 1.0 × 3.70 drawn on both sides, body 6.9; strain relief 8.8 scaled, mated top 18.2 (19.1); bend 10 (12) trial | Box over the header |
 | Jack nuts and washers | envelope | A2 trials 1.8 × Ø8 and 0.3; WQP hardware UNSOURCED | Rings in front of the panel |
 | Through-board leads (pots, jacks) | envelope | Pad copper × the drawn lead length (3.8, 3.5); RV1/RV2 tabs cut to 2.0 past the rear face | Boxes through the board |
 | All other parts | envelope | Courtyard × `ENVELOPE_HEIGHT` (sourced or class maximum) | Boxes |
@@ -187,7 +187,7 @@ The footprint-to-board transform (B side mirrors local y, then the KiCad rotatio
 | Pot shaft beyond the panel front, nominal / worst | 9.40 / 8.65; flat starts 2.40 / 1.65 in front of the panel; knob engagement 7.0 |
 | Jack bushing beyond the panel front | 3.9 (the 1.0 collar ends inside the 1.6 panel); thread past the trial nut 1.80 / 1.25; nut lands 0.90 / 0.50 past the collar |
 | Pot body front to the panel rear | **1.00 nominal, 0.35 worst** with an assumed ±0.5 (hold, below the 0.5 screen) |
-| Depth, bare / installed | 18.3 / 31.8 nominal, 18.75 / 35.05 worst (equal to the stack above) |
+| Depth, bare / installed | 18.3 / 38.0 nominal, 18.75 / 41.15 worst (equal to the stack above) |
 
 Negative cases, each rejected: jack shifted 0.3, pot shifted 0.5, LED shifted 0.3, panel moved 1.5 towards the board, a body in a light column, a rear body beside the J4 socket, an SMD under a pot, a pot shaft 6 mm shorter.
 
@@ -196,7 +196,7 @@ Holds:
 - **PTV09A depth.** The drawing's side view dimensions 6.8 from the L datum (the seating face) to the housing front, plus 1.2 lugs. The "6.0 ± 0.5" on the same view is the vertical height of the rear step, not a depth. The stack above and `fact-ptv09a-4020f-b103-drawing-4` read it as the depth (pot front 3.0 behind the panel). The model uses 6.8 + 1.2, which leaves 1.0. That still clears the panel, but at the assumed ±0.5 it drops below the 0.5 screen. The owner fact and `stack_drawing.py` need review.
 - Scaled from line work, not dimensioned: the PTV09A body bottom (5.5 below the axis), its front plate/lug height and its terminal tip projection.
 - WQP518MA terminal sections (A7) and sleeve-tab bend are not dimensioned. The nut, washer and thread pitch are UNSOURCED.
-- The IDC socket size and mated height and the bend volume are trials. The PZ254V drawing is an LCSC-hosted mirror, so its dimensions are NEEDS BENCH.
+- The IDC socket outline is the Würth drawing; its strain-relief height is scaled and the real cable's socket is unchecked. The bend volume is a trial. The PZ254V drawing is an LCSC-hosted mirror, so its dimensions are NEEDS BENCH.
 - Light guides, knobs and plug barrels are not modelled.
 
 `kicad-cli` still places no component bodies here (no KiCad stock 3D library, and the shared WRLs are not dimensionally faithful), so the board and panel in the GLB are bare exports: pads and mask, plus panel silkscreen.

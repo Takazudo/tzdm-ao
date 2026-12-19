@@ -1,0 +1,4007 @@
+{
+ "assembly": {
+  "bend": [
+   10.0,
+   2.0
+  ],
+  "board_t": 0.8,
+  "board_t_tol": 0.1,
+  "hp_pitch": 5.08,
+  "lateral_float": 0.1,
+  "min_gap": 0.3,
+  "placement": 0.1,
+  "trim_target": 2.0,
+  "trim_tol": 0.3
+ },
+ "fails": [],
+ "fault_matrix": {
+  "assumptions": [
+   "Header: rows 0-4 = pins 1-2, 3-4, 5-6, 7-8, 9-10; nets as EXPECTED_PINS on both boards.",
+   "Socket: contact n at row (n-1)//2, column (n-1)%2; 10-pin bus -12 V, GND x6, +12 V; 16-pin adds +5 V, CV, GATE.",
+   "Shifts: 10-pin row shift -2..+2 and column shift -1..+1; 16-pin placements covering the header plus one row either way. Rotated = turned 180 degrees (stripe up); crimp mirrored = contact 1 on the pin-2 column (both columns carry the same net, so this changes only column-shift cases).",
+   "Bookkeeping only: no currents, no survival claim, no energized test performed or prescribed."
+  ],
+  "rows": [
+   {
+    "blocked_by": [
+     "D2 at 0 V"
+    ],
+    "board": {
+     "AGND": "+12V + GND",
+     "NEG_RAW": "GND"
+    },
+    "cls": "bus-short",
+    "column_shift": -1,
+    "crimp_mirrored": false,
+    "notes": [
+     "bus lines joined through J4 copper ahead of D1/D2 and R1/R2: not blocked on this board",
+     "POS_RAW open: VCC unpowered"
+    ],
+    "overhang_rows": 2,
+    "rotated_180": false,
+    "row_shift": -2,
+    "rows_engaged": 3,
+    "shorts": [
+     "AGND: +12V + GND"
+    ],
+    "socket": "10-pin socket (module end)"
+   },
+   {
+    "blocked_by": [
+     "D2 at 0 V"
+    ],
+    "board": {
+     "AGND": "+12V + GND",
+     "NEG_RAW": "GND"
+    },
+    "cls": "bus-short",
+    "column_shift": 0,
+    "crimp_mirrored": false,
+    "notes": [
+     "bus lines joined through J4 copper ahead of D1/D2 and R1/R2: not blocked on this board",
+     "POS_RAW open: VCC unpowered"
+    ],
+    "overhang_rows": 2,
+    "rotated_180": false,
+    "row_shift": -2,
+    "rows_engaged": 3,
+    "shorts": [
+     "AGND: +12V + GND"
+    ],
+    "socket": "10-pin socket (module end)"
+   },
+   {
+    "blocked_by": [
+     "D2 at 0 V"
+    ],
+    "board": {
+     "AGND": "+12V + GND",
+     "NEG_RAW": "GND"
+    },
+    "cls": "bus-short",
+    "column_shift": 1,
+    "crimp_mirrored": false,
+    "notes": [
+     "bus lines joined through J4 copper ahead of D1/D2 and R1/R2: not blocked on this board",
+     "POS_RAW open: VCC unpowered"
+    ],
+    "overhang_rows": 2,
+    "rotated_180": false,
+    "row_shift": -2,
+    "rows_engaged": 3,
+    "shorts": [
+     "AGND: +12V + GND"
+    ],
+    "socket": "10-pin socket (module end)"
+   },
+   {
+    "blocked_by": [
+     "D2 at 0 V"
+    ],
+    "board": {
+     "AGND": "+12V + GND",
+     "NEG_RAW": "GND"
+    },
+    "cls": "bus-short",
+    "column_shift": -1,
+    "crimp_mirrored": false,
+    "notes": [
+     "bus lines joined through J4 copper ahead of D1/D2 and R1/R2: not blocked on this board",
+     "POS_RAW open: VCC unpowered"
+    ],
+    "overhang_rows": 1,
+    "rotated_180": false,
+    "row_shift": -1,
+    "rows_engaged": 4,
+    "shorts": [
+     "AGND: +12V + GND"
+    ],
+    "socket": "10-pin socket (module end)"
+   },
+   {
+    "blocked_by": [
+     "D2 at 0 V"
+    ],
+    "board": {
+     "AGND": "+12V + GND",
+     "NEG_RAW": "GND"
+    },
+    "cls": "bus-short",
+    "column_shift": 0,
+    "crimp_mirrored": false,
+    "notes": [
+     "bus lines joined through J4 copper ahead of D1/D2 and R1/R2: not blocked on this board",
+     "POS_RAW open: VCC unpowered"
+    ],
+    "overhang_rows": 1,
+    "rotated_180": false,
+    "row_shift": -1,
+    "rows_engaged": 4,
+    "shorts": [
+     "AGND: +12V + GND"
+    ],
+    "socket": "10-pin socket (module end)"
+   },
+   {
+    "blocked_by": [
+     "D2 at 0 V"
+    ],
+    "board": {
+     "AGND": "+12V + GND",
+     "NEG_RAW": "GND"
+    },
+    "cls": "bus-short",
+    "column_shift": 1,
+    "crimp_mirrored": false,
+    "notes": [
+     "bus lines joined through J4 copper ahead of D1/D2 and R1/R2: not blocked on this board",
+     "POS_RAW open: VCC unpowered"
+    ],
+    "overhang_rows": 1,
+    "rotated_180": false,
+    "row_shift": -1,
+    "rows_engaged": 4,
+    "shorts": [
+     "AGND: +12V + GND"
+    ],
+    "socket": "10-pin socket (module end)"
+   },
+   {
+    "blocked_by": [],
+    "board": {
+     "AGND": "GND",
+     "NEG_RAW": "-12V",
+     "POS_RAW": "+12V"
+    },
+    "cls": "correct-half-contacts",
+    "column_shift": -1,
+    "crimp_mirrored": false,
+    "notes": [
+     "one contact per rail pair; the socket overhangs the header by one column"
+    ],
+    "overhang_rows": 0,
+    "rotated_180": false,
+    "row_shift": 0,
+    "rows_engaged": 5,
+    "shorts": [],
+    "socket": "10-pin socket (module end)"
+   },
+   {
+    "blocked_by": [],
+    "board": {
+     "AGND": "GND",
+     "NEG_RAW": "-12V",
+     "POS_RAW": "+12V"
+    },
+    "cls": "correct",
+    "column_shift": 0,
+    "crimp_mirrored": false,
+    "notes": [],
+    "overhang_rows": 0,
+    "rotated_180": false,
+    "row_shift": 0,
+    "rows_engaged": 5,
+    "shorts": [],
+    "socket": "10-pin socket (module end)"
+   },
+   {
+    "blocked_by": [],
+    "board": {
+     "AGND": "GND",
+     "NEG_RAW": "-12V",
+     "POS_RAW": "+12V"
+    },
+    "cls": "correct-half-contacts",
+    "column_shift": 1,
+    "crimp_mirrored": false,
+    "notes": [
+     "one contact per rail pair; the socket overhangs the header by one column"
+    ],
+    "overhang_rows": 0,
+    "rotated_180": false,
+    "row_shift": 0,
+    "rows_engaged": 5,
+    "shorts": [],
+    "socket": "10-pin socket (module end)"
+   },
+   {
+    "blocked_by": [
+     "D1 at 0 V"
+    ],
+    "board": {
+     "AGND": "-12V + GND",
+     "POS_RAW": "GND"
+    },
+    "cls": "bus-short",
+    "column_shift": -1,
+    "crimp_mirrored": false,
+    "notes": [
+     "bus lines joined through J4 copper ahead of D1/D2 and R1/R2: not blocked on this board",
+     "NEG_RAW open: VEE unpowered"
+    ],
+    "overhang_rows": 1,
+    "rotated_180": false,
+    "row_shift": 1,
+    "rows_engaged": 4,
+    "shorts": [
+     "AGND: -12V + GND"
+    ],
+    "socket": "10-pin socket (module end)"
+   },
+   {
+    "blocked_by": [
+     "D1 at 0 V"
+    ],
+    "board": {
+     "AGND": "-12V + GND",
+     "POS_RAW": "GND"
+    },
+    "cls": "bus-short",
+    "column_shift": 0,
+    "crimp_mirrored": false,
+    "notes": [
+     "bus lines joined through J4 copper ahead of D1/D2 and R1/R2: not blocked on this board",
+     "NEG_RAW open: VEE unpowered"
+    ],
+    "overhang_rows": 1,
+    "rotated_180": false,
+    "row_shift": 1,
+    "rows_engaged": 4,
+    "shorts": [
+     "AGND: -12V + GND"
+    ],
+    "socket": "10-pin socket (module end)"
+   },
+   {
+    "blocked_by": [
+     "D1 at 0 V"
+    ],
+    "board": {
+     "AGND": "-12V + GND",
+     "POS_RAW": "GND"
+    },
+    "cls": "bus-short",
+    "column_shift": 1,
+    "crimp_mirrored": false,
+    "notes": [
+     "bus lines joined through J4 copper ahead of D1/D2 and R1/R2: not blocked on this board",
+     "NEG_RAW open: VEE unpowered"
+    ],
+    "overhang_rows": 1,
+    "rotated_180": false,
+    "row_shift": 1,
+    "rows_engaged": 4,
+    "shorts": [
+     "AGND: -12V + GND"
+    ],
+    "socket": "10-pin socket (module end)"
+   },
+   {
+    "blocked_by": [
+     "D1 at 0 V"
+    ],
+    "board": {
+     "AGND": "-12V + GND",
+     "POS_RAW": "GND"
+    },
+    "cls": "bus-short",
+    "column_shift": -1,
+    "crimp_mirrored": false,
+    "notes": [
+     "bus lines joined through J4 copper ahead of D1/D2 and R1/R2: not blocked on this board",
+     "NEG_RAW open: VEE unpowered"
+    ],
+    "overhang_rows": 2,
+    "rotated_180": false,
+    "row_shift": 2,
+    "rows_engaged": 3,
+    "shorts": [
+     "AGND: -12V + GND"
+    ],
+    "socket": "10-pin socket (module end)"
+   },
+   {
+    "blocked_by": [
+     "D1 at 0 V"
+    ],
+    "board": {
+     "AGND": "-12V + GND",
+     "POS_RAW": "GND"
+    },
+    "cls": "bus-short",
+    "column_shift": 0,
+    "crimp_mirrored": false,
+    "notes": [
+     "bus lines joined through J4 copper ahead of D1/D2 and R1/R2: not blocked on this board",
+     "NEG_RAW open: VEE unpowered"
+    ],
+    "overhang_rows": 2,
+    "rotated_180": false,
+    "row_shift": 2,
+    "rows_engaged": 3,
+    "shorts": [
+     "AGND: -12V + GND"
+    ],
+    "socket": "10-pin socket (module end)"
+   },
+   {
+    "blocked_by": [
+     "D1 at 0 V"
+    ],
+    "board": {
+     "AGND": "-12V + GND",
+     "POS_RAW": "GND"
+    },
+    "cls": "bus-short",
+    "column_shift": 1,
+    "crimp_mirrored": false,
+    "notes": [
+     "bus lines joined through J4 copper ahead of D1/D2 and R1/R2: not blocked on this board",
+     "NEG_RAW open: VEE unpowered"
+    ],
+    "overhang_rows": 2,
+    "rotated_180": false,
+    "row_shift": 2,
+    "rows_engaged": 3,
+    "shorts": [
+     "AGND: -12V + GND"
+    ],
+    "socket": "10-pin socket (module end)"
+   },
+   {
+    "blocked_by": [
+     "D2 at 0 V"
+    ],
+    "board": {
+     "AGND": "+12V + GND",
+     "NEG_RAW": "GND"
+    },
+    "cls": "bus-short",
+    "column_shift": -1,
+    "crimp_mirrored": true,
+    "notes": [
+     "bus lines joined through J4 copper ahead of D1/D2 and R1/R2: not blocked on this board",
+     "POS_RAW open: VCC unpowered"
+    ],
+    "overhang_rows": 2,
+    "rotated_180": false,
+    "row_shift": -2,
+    "rows_engaged": 3,
+    "shorts": [
+     "AGND: +12V + GND"
+    ],
+    "socket": "10-pin socket (module end)"
+   },
+   {
+    "blocked_by": [
+     "D2 at 0 V"
+    ],
+    "board": {
+     "AGND": "+12V + GND",
+     "NEG_RAW": "GND"
+    },
+    "cls": "bus-short",
+    "column_shift": 0,
+    "crimp_mirrored": true,
+    "notes": [
+     "bus lines joined through J4 copper ahead of D1/D2 and R1/R2: not blocked on this board",
+     "POS_RAW open: VCC unpowered"
+    ],
+    "overhang_rows": 2,
+    "rotated_180": false,
+    "row_shift": -2,
+    "rows_engaged": 3,
+    "shorts": [
+     "AGND: +12V + GND"
+    ],
+    "socket": "10-pin socket (module end)"
+   },
+   {
+    "blocked_by": [
+     "D2 at 0 V"
+    ],
+    "board": {
+     "AGND": "+12V + GND",
+     "NEG_RAW": "GND"
+    },
+    "cls": "bus-short",
+    "column_shift": 1,
+    "crimp_mirrored": true,
+    "notes": [
+     "bus lines joined through J4 copper ahead of D1/D2 and R1/R2: not blocked on this board",
+     "POS_RAW open: VCC unpowered"
+    ],
+    "overhang_rows": 2,
+    "rotated_180": false,
+    "row_shift": -2,
+    "rows_engaged": 3,
+    "shorts": [
+     "AGND: +12V + GND"
+    ],
+    "socket": "10-pin socket (module end)"
+   },
+   {
+    "blocked_by": [
+     "D2 at 0 V"
+    ],
+    "board": {
+     "AGND": "+12V + GND",
+     "NEG_RAW": "GND"
+    },
+    "cls": "bus-short",
+    "column_shift": -1,
+    "crimp_mirrored": true,
+    "notes": [
+     "bus lines joined through J4 copper ahead of D1/D2 and R1/R2: not blocked on this board",
+     "POS_RAW open: VCC unpowered"
+    ],
+    "overhang_rows": 1,
+    "rotated_180": false,
+    "row_shift": -1,
+    "rows_engaged": 4,
+    "shorts": [
+     "AGND: +12V + GND"
+    ],
+    "socket": "10-pin socket (module end)"
+   },
+   {
+    "blocked_by": [
+     "D2 at 0 V"
+    ],
+    "board": {
+     "AGND": "+12V + GND",
+     "NEG_RAW": "GND"
+    },
+    "cls": "bus-short",
+    "column_shift": 0,
+    "crimp_mirrored": true,
+    "notes": [
+     "bus lines joined through J4 copper ahead of D1/D2 and R1/R2: not blocked on this board",
+     "POS_RAW open: VCC unpowered"
+    ],
+    "overhang_rows": 1,
+    "rotated_180": false,
+    "row_shift": -1,
+    "rows_engaged": 4,
+    "shorts": [
+     "AGND: +12V + GND"
+    ],
+    "socket": "10-pin socket (module end)"
+   },
+   {
+    "blocked_by": [
+     "D2 at 0 V"
+    ],
+    "board": {
+     "AGND": "+12V + GND",
+     "NEG_RAW": "GND"
+    },
+    "cls": "bus-short",
+    "column_shift": 1,
+    "crimp_mirrored": true,
+    "notes": [
+     "bus lines joined through J4 copper ahead of D1/D2 and R1/R2: not blocked on this board",
+     "POS_RAW open: VCC unpowered"
+    ],
+    "overhang_rows": 1,
+    "rotated_180": false,
+    "row_shift": -1,
+    "rows_engaged": 4,
+    "shorts": [
+     "AGND: +12V + GND"
+    ],
+    "socket": "10-pin socket (module end)"
+   },
+   {
+    "blocked_by": [],
+    "board": {
+     "AGND": "GND",
+     "NEG_RAW": "-12V",
+     "POS_RAW": "+12V"
+    },
+    "cls": "correct-half-contacts",
+    "column_shift": -1,
+    "crimp_mirrored": true,
+    "notes": [
+     "one contact per rail pair; the socket overhangs the header by one column"
+    ],
+    "overhang_rows": 0,
+    "rotated_180": false,
+    "row_shift": 0,
+    "rows_engaged": 5,
+    "shorts": [],
+    "socket": "10-pin socket (module end)"
+   },
+   {
+    "blocked_by": [],
+    "board": {
+     "AGND": "GND",
+     "NEG_RAW": "-12V",
+     "POS_RAW": "+12V"
+    },
+    "cls": "correct",
+    "column_shift": 0,
+    "crimp_mirrored": true,
+    "notes": [],
+    "overhang_rows": 0,
+    "rotated_180": false,
+    "row_shift": 0,
+    "rows_engaged": 5,
+    "shorts": [],
+    "socket": "10-pin socket (module end)"
+   },
+   {
+    "blocked_by": [],
+    "board": {
+     "AGND": "GND",
+     "NEG_RAW": "-12V",
+     "POS_RAW": "+12V"
+    },
+    "cls": "correct-half-contacts",
+    "column_shift": 1,
+    "crimp_mirrored": true,
+    "notes": [
+     "one contact per rail pair; the socket overhangs the header by one column"
+    ],
+    "overhang_rows": 0,
+    "rotated_180": false,
+    "row_shift": 0,
+    "rows_engaged": 5,
+    "shorts": [],
+    "socket": "10-pin socket (module end)"
+   },
+   {
+    "blocked_by": [
+     "D1 at 0 V"
+    ],
+    "board": {
+     "AGND": "-12V + GND",
+     "POS_RAW": "GND"
+    },
+    "cls": "bus-short",
+    "column_shift": -1,
+    "crimp_mirrored": true,
+    "notes": [
+     "bus lines joined through J4 copper ahead of D1/D2 and R1/R2: not blocked on this board",
+     "NEG_RAW open: VEE unpowered"
+    ],
+    "overhang_rows": 1,
+    "rotated_180": false,
+    "row_shift": 1,
+    "rows_engaged": 4,
+    "shorts": [
+     "AGND: -12V + GND"
+    ],
+    "socket": "10-pin socket (module end)"
+   },
+   {
+    "blocked_by": [
+     "D1 at 0 V"
+    ],
+    "board": {
+     "AGND": "-12V + GND",
+     "POS_RAW": "GND"
+    },
+    "cls": "bus-short",
+    "column_shift": 0,
+    "crimp_mirrored": true,
+    "notes": [
+     "bus lines joined through J4 copper ahead of D1/D2 and R1/R2: not blocked on this board",
+     "NEG_RAW open: VEE unpowered"
+    ],
+    "overhang_rows": 1,
+    "rotated_180": false,
+    "row_shift": 1,
+    "rows_engaged": 4,
+    "shorts": [
+     "AGND: -12V + GND"
+    ],
+    "socket": "10-pin socket (module end)"
+   },
+   {
+    "blocked_by": [
+     "D1 at 0 V"
+    ],
+    "board": {
+     "AGND": "-12V + GND",
+     "POS_RAW": "GND"
+    },
+    "cls": "bus-short",
+    "column_shift": 1,
+    "crimp_mirrored": true,
+    "notes": [
+     "bus lines joined through J4 copper ahead of D1/D2 and R1/R2: not blocked on this board",
+     "NEG_RAW open: VEE unpowered"
+    ],
+    "overhang_rows": 1,
+    "rotated_180": false,
+    "row_shift": 1,
+    "rows_engaged": 4,
+    "shorts": [
+     "AGND: -12V + GND"
+    ],
+    "socket": "10-pin socket (module end)"
+   },
+   {
+    "blocked_by": [
+     "D1 at 0 V"
+    ],
+    "board": {
+     "AGND": "-12V + GND",
+     "POS_RAW": "GND"
+    },
+    "cls": "bus-short",
+    "column_shift": -1,
+    "crimp_mirrored": true,
+    "notes": [
+     "bus lines joined through J4 copper ahead of D1/D2 and R1/R2: not blocked on this board",
+     "NEG_RAW open: VEE unpowered"
+    ],
+    "overhang_rows": 2,
+    "rotated_180": false,
+    "row_shift": 2,
+    "rows_engaged": 3,
+    "shorts": [
+     "AGND: -12V + GND"
+    ],
+    "socket": "10-pin socket (module end)"
+   },
+   {
+    "blocked_by": [
+     "D1 at 0 V"
+    ],
+    "board": {
+     "AGND": "-12V + GND",
+     "POS_RAW": "GND"
+    },
+    "cls": "bus-short",
+    "column_shift": 0,
+    "crimp_mirrored": true,
+    "notes": [
+     "bus lines joined through J4 copper ahead of D1/D2 and R1/R2: not blocked on this board",
+     "NEG_RAW open: VEE unpowered"
+    ],
+    "overhang_rows": 2,
+    "rotated_180": false,
+    "row_shift": 2,
+    "rows_engaged": 3,
+    "shorts": [
+     "AGND: -12V + GND"
+    ],
+    "socket": "10-pin socket (module end)"
+   },
+   {
+    "blocked_by": [
+     "D1 at 0 V"
+    ],
+    "board": {
+     "AGND": "-12V + GND",
+     "POS_RAW": "GND"
+    },
+    "cls": "bus-short",
+    "column_shift": 1,
+    "crimp_mirrored": true,
+    "notes": [
+     "bus lines joined through J4 copper ahead of D1/D2 and R1/R2: not blocked on this board",
+     "NEG_RAW open: VEE unpowered"
+    ],
+    "overhang_rows": 2,
+    "rotated_180": false,
+    "row_shift": 2,
+    "rows_engaged": 3,
+    "shorts": [
+     "AGND: -12V + GND"
+    ],
+    "socket": "10-pin socket (module end)"
+   },
+   {
+    "blocked_by": [
+     "D2 at 0 V"
+    ],
+    "board": {
+     "AGND": "-12V + GND",
+     "NEG_RAW": "GND"
+    },
+    "cls": "bus-short",
+    "column_shift": -1,
+    "crimp_mirrored": false,
+    "notes": [
+     "bus lines joined through J4 copper ahead of D1/D2 and R1/R2: not blocked on this board",
+     "POS_RAW open: VCC unpowered"
+    ],
+    "overhang_rows": 2,
+    "rotated_180": true,
+    "row_shift": -2,
+    "rows_engaged": 3,
+    "shorts": [
+     "AGND: -12V + GND"
+    ],
+    "socket": "10-pin socket (module end)"
+   },
+   {
+    "blocked_by": [
+     "D2 at 0 V"
+    ],
+    "board": {
+     "AGND": "-12V + GND",
+     "NEG_RAW": "GND"
+    },
+    "cls": "bus-short",
+    "column_shift": 0,
+    "crimp_mirrored": false,
+    "notes": [
+     "bus lines joined through J4 copper ahead of D1/D2 and R1/R2: not blocked on this board",
+     "POS_RAW open: VCC unpowered"
+    ],
+    "overhang_rows": 2,
+    "rotated_180": true,
+    "row_shift": -2,
+    "rows_engaged": 3,
+    "shorts": [
+     "AGND: -12V + GND"
+    ],
+    "socket": "10-pin socket (module end)"
+   },
+   {
+    "blocked_by": [
+     "D2 at 0 V"
+    ],
+    "board": {
+     "AGND": "-12V + GND",
+     "NEG_RAW": "GND"
+    },
+    "cls": "bus-short",
+    "column_shift": 1,
+    "crimp_mirrored": false,
+    "notes": [
+     "bus lines joined through J4 copper ahead of D1/D2 and R1/R2: not blocked on this board",
+     "POS_RAW open: VCC unpowered"
+    ],
+    "overhang_rows": 2,
+    "rotated_180": true,
+    "row_shift": -2,
+    "rows_engaged": 3,
+    "shorts": [
+     "AGND: -12V + GND"
+    ],
+    "socket": "10-pin socket (module end)"
+   },
+   {
+    "blocked_by": [
+     "D2 at 0 V"
+    ],
+    "board": {
+     "AGND": "-12V + GND",
+     "NEG_RAW": "GND"
+    },
+    "cls": "bus-short",
+    "column_shift": -1,
+    "crimp_mirrored": false,
+    "notes": [
+     "bus lines joined through J4 copper ahead of D1/D2 and R1/R2: not blocked on this board",
+     "POS_RAW open: VCC unpowered"
+    ],
+    "overhang_rows": 1,
+    "rotated_180": true,
+    "row_shift": -1,
+    "rows_engaged": 4,
+    "shorts": [
+     "AGND: -12V + GND"
+    ],
+    "socket": "10-pin socket (module end)"
+   },
+   {
+    "blocked_by": [
+     "D2 at 0 V"
+    ],
+    "board": {
+     "AGND": "-12V + GND",
+     "NEG_RAW": "GND"
+    },
+    "cls": "bus-short",
+    "column_shift": 0,
+    "crimp_mirrored": false,
+    "notes": [
+     "bus lines joined through J4 copper ahead of D1/D2 and R1/R2: not blocked on this board",
+     "POS_RAW open: VCC unpowered"
+    ],
+    "overhang_rows": 1,
+    "rotated_180": true,
+    "row_shift": -1,
+    "rows_engaged": 4,
+    "shorts": [
+     "AGND: -12V + GND"
+    ],
+    "socket": "10-pin socket (module end)"
+   },
+   {
+    "blocked_by": [
+     "D2 at 0 V"
+    ],
+    "board": {
+     "AGND": "-12V + GND",
+     "NEG_RAW": "GND"
+    },
+    "cls": "bus-short",
+    "column_shift": 1,
+    "crimp_mirrored": false,
+    "notes": [
+     "bus lines joined through J4 copper ahead of D1/D2 and R1/R2: not blocked on this board",
+     "POS_RAW open: VCC unpowered"
+    ],
+    "overhang_rows": 1,
+    "rotated_180": true,
+    "row_shift": -1,
+    "rows_engaged": 4,
+    "shorts": [
+     "AGND: -12V + GND"
+    ],
+    "socket": "10-pin socket (module end)"
+   },
+   {
+    "blocked_by": [
+     "D1 reverse-biased 12 V",
+     "D2 reverse-biased 12 V"
+    ],
+    "board": {
+     "AGND": "GND",
+     "NEG_RAW": "+12V",
+     "POS_RAW": "-12V"
+    },
+    "cls": "blocked",
+    "column_shift": -1,
+    "crimp_mirrored": false,
+    "notes": [
+     "both rails reversed: D1 and D2 are in series reverse across 24 V, so either can see up to 24 V (SS14 VRRM 40 V, fact-ss14-e3-61t-limits); only diode leakage reaches the module"
+    ],
+    "overhang_rows": 0,
+    "rotated_180": true,
+    "row_shift": 0,
+    "rows_engaged": 5,
+    "shorts": [],
+    "socket": "10-pin socket (module end)"
+   },
+   {
+    "blocked_by": [
+     "D1 reverse-biased 12 V",
+     "D2 reverse-biased 12 V"
+    ],
+    "board": {
+     "AGND": "GND",
+     "NEG_RAW": "+12V",
+     "POS_RAW": "-12V"
+    },
+    "cls": "blocked",
+    "column_shift": 0,
+    "crimp_mirrored": false,
+    "notes": [
+     "both rails reversed: D1 and D2 are in series reverse across 24 V, so either can see up to 24 V (SS14 VRRM 40 V, fact-ss14-e3-61t-limits); only diode leakage reaches the module"
+    ],
+    "overhang_rows": 0,
+    "rotated_180": true,
+    "row_shift": 0,
+    "rows_engaged": 5,
+    "shorts": [],
+    "socket": "10-pin socket (module end)"
+   },
+   {
+    "blocked_by": [
+     "D1 reverse-biased 12 V",
+     "D2 reverse-biased 12 V"
+    ],
+    "board": {
+     "AGND": "GND",
+     "NEG_RAW": "+12V",
+     "POS_RAW": "-12V"
+    },
+    "cls": "blocked",
+    "column_shift": 1,
+    "crimp_mirrored": false,
+    "notes": [
+     "both rails reversed: D1 and D2 are in series reverse across 24 V, so either can see up to 24 V (SS14 VRRM 40 V, fact-ss14-e3-61t-limits); only diode leakage reaches the module"
+    ],
+    "overhang_rows": 0,
+    "rotated_180": true,
+    "row_shift": 0,
+    "rows_engaged": 5,
+    "shorts": [],
+    "socket": "10-pin socket (module end)"
+   },
+   {
+    "blocked_by": [
+     "D1 at 0 V"
+    ],
+    "board": {
+     "AGND": "+12V + GND",
+     "POS_RAW": "GND"
+    },
+    "cls": "bus-short",
+    "column_shift": -1,
+    "crimp_mirrored": false,
+    "notes": [
+     "bus lines joined through J4 copper ahead of D1/D2 and R1/R2: not blocked on this board",
+     "NEG_RAW open: VEE unpowered"
+    ],
+    "overhang_rows": 1,
+    "rotated_180": true,
+    "row_shift": 1,
+    "rows_engaged": 4,
+    "shorts": [
+     "AGND: +12V + GND"
+    ],
+    "socket": "10-pin socket (module end)"
+   },
+   {
+    "blocked_by": [
+     "D1 at 0 V"
+    ],
+    "board": {
+     "AGND": "+12V + GND",
+     "POS_RAW": "GND"
+    },
+    "cls": "bus-short",
+    "column_shift": 0,
+    "crimp_mirrored": false,
+    "notes": [
+     "bus lines joined through J4 copper ahead of D1/D2 and R1/R2: not blocked on this board",
+     "NEG_RAW open: VEE unpowered"
+    ],
+    "overhang_rows": 1,
+    "rotated_180": true,
+    "row_shift": 1,
+    "rows_engaged": 4,
+    "shorts": [
+     "AGND: +12V + GND"
+    ],
+    "socket": "10-pin socket (module end)"
+   },
+   {
+    "blocked_by": [
+     "D1 at 0 V"
+    ],
+    "board": {
+     "AGND": "+12V + GND",
+     "POS_RAW": "GND"
+    },
+    "cls": "bus-short",
+    "column_shift": 1,
+    "crimp_mirrored": false,
+    "notes": [
+     "bus lines joined through J4 copper ahead of D1/D2 and R1/R2: not blocked on this board",
+     "NEG_RAW open: VEE unpowered"
+    ],
+    "overhang_rows": 1,
+    "rotated_180": true,
+    "row_shift": 1,
+    "rows_engaged": 4,
+    "shorts": [
+     "AGND: +12V + GND"
+    ],
+    "socket": "10-pin socket (module end)"
+   },
+   {
+    "blocked_by": [
+     "D1 at 0 V"
+    ],
+    "board": {
+     "AGND": "+12V + GND",
+     "POS_RAW": "GND"
+    },
+    "cls": "bus-short",
+    "column_shift": -1,
+    "crimp_mirrored": false,
+    "notes": [
+     "bus lines joined through J4 copper ahead of D1/D2 and R1/R2: not blocked on this board",
+     "NEG_RAW open: VEE unpowered"
+    ],
+    "overhang_rows": 2,
+    "rotated_180": true,
+    "row_shift": 2,
+    "rows_engaged": 3,
+    "shorts": [
+     "AGND: +12V + GND"
+    ],
+    "socket": "10-pin socket (module end)"
+   },
+   {
+    "blocked_by": [
+     "D1 at 0 V"
+    ],
+    "board": {
+     "AGND": "+12V + GND",
+     "POS_RAW": "GND"
+    },
+    "cls": "bus-short",
+    "column_shift": 0,
+    "crimp_mirrored": false,
+    "notes": [
+     "bus lines joined through J4 copper ahead of D1/D2 and R1/R2: not blocked on this board",
+     "NEG_RAW open: VEE unpowered"
+    ],
+    "overhang_rows": 2,
+    "rotated_180": true,
+    "row_shift": 2,
+    "rows_engaged": 3,
+    "shorts": [
+     "AGND: +12V + GND"
+    ],
+    "socket": "10-pin socket (module end)"
+   },
+   {
+    "blocked_by": [
+     "D1 at 0 V"
+    ],
+    "board": {
+     "AGND": "+12V + GND",
+     "POS_RAW": "GND"
+    },
+    "cls": "bus-short",
+    "column_shift": 1,
+    "crimp_mirrored": false,
+    "notes": [
+     "bus lines joined through J4 copper ahead of D1/D2 and R1/R2: not blocked on this board",
+     "NEG_RAW open: VEE unpowered"
+    ],
+    "overhang_rows": 2,
+    "rotated_180": true,
+    "row_shift": 2,
+    "rows_engaged": 3,
+    "shorts": [
+     "AGND: +12V + GND"
+    ],
+    "socket": "10-pin socket (module end)"
+   },
+   {
+    "blocked_by": [
+     "D2 at 0 V"
+    ],
+    "board": {
+     "AGND": "-12V + GND",
+     "NEG_RAW": "GND"
+    },
+    "cls": "bus-short",
+    "column_shift": -1,
+    "crimp_mirrored": true,
+    "notes": [
+     "bus lines joined through J4 copper ahead of D1/D2 and R1/R2: not blocked on this board",
+     "POS_RAW open: VCC unpowered"
+    ],
+    "overhang_rows": 2,
+    "rotated_180": true,
+    "row_shift": -2,
+    "rows_engaged": 3,
+    "shorts": [
+     "AGND: -12V + GND"
+    ],
+    "socket": "10-pin socket (module end)"
+   },
+   {
+    "blocked_by": [
+     "D2 at 0 V"
+    ],
+    "board": {
+     "AGND": "-12V + GND",
+     "NEG_RAW": "GND"
+    },
+    "cls": "bus-short",
+    "column_shift": 0,
+    "crimp_mirrored": true,
+    "notes": [
+     "bus lines joined through J4 copper ahead of D1/D2 and R1/R2: not blocked on this board",
+     "POS_RAW open: VCC unpowered"
+    ],
+    "overhang_rows": 2,
+    "rotated_180": true,
+    "row_shift": -2,
+    "rows_engaged": 3,
+    "shorts": [
+     "AGND: -12V + GND"
+    ],
+    "socket": "10-pin socket (module end)"
+   },
+   {
+    "blocked_by": [
+     "D2 at 0 V"
+    ],
+    "board": {
+     "AGND": "-12V + GND",
+     "NEG_RAW": "GND"
+    },
+    "cls": "bus-short",
+    "column_shift": 1,
+    "crimp_mirrored": true,
+    "notes": [
+     "bus lines joined through J4 copper ahead of D1/D2 and R1/R2: not blocked on this board",
+     "POS_RAW open: VCC unpowered"
+    ],
+    "overhang_rows": 2,
+    "rotated_180": true,
+    "row_shift": -2,
+    "rows_engaged": 3,
+    "shorts": [
+     "AGND: -12V + GND"
+    ],
+    "socket": "10-pin socket (module end)"
+   },
+   {
+    "blocked_by": [
+     "D2 at 0 V"
+    ],
+    "board": {
+     "AGND": "-12V + GND",
+     "NEG_RAW": "GND"
+    },
+    "cls": "bus-short",
+    "column_shift": -1,
+    "crimp_mirrored": true,
+    "notes": [
+     "bus lines joined through J4 copper ahead of D1/D2 and R1/R2: not blocked on this board",
+     "POS_RAW open: VCC unpowered"
+    ],
+    "overhang_rows": 1,
+    "rotated_180": true,
+    "row_shift": -1,
+    "rows_engaged": 4,
+    "shorts": [
+     "AGND: -12V + GND"
+    ],
+    "socket": "10-pin socket (module end)"
+   },
+   {
+    "blocked_by": [
+     "D2 at 0 V"
+    ],
+    "board": {
+     "AGND": "-12V + GND",
+     "NEG_RAW": "GND"
+    },
+    "cls": "bus-short",
+    "column_shift": 0,
+    "crimp_mirrored": true,
+    "notes": [
+     "bus lines joined through J4 copper ahead of D1/D2 and R1/R2: not blocked on this board",
+     "POS_RAW open: VCC unpowered"
+    ],
+    "overhang_rows": 1,
+    "rotated_180": true,
+    "row_shift": -1,
+    "rows_engaged": 4,
+    "shorts": [
+     "AGND: -12V + GND"
+    ],
+    "socket": "10-pin socket (module end)"
+   },
+   {
+    "blocked_by": [
+     "D2 at 0 V"
+    ],
+    "board": {
+     "AGND": "-12V + GND",
+     "NEG_RAW": "GND"
+    },
+    "cls": "bus-short",
+    "column_shift": 1,
+    "crimp_mirrored": true,
+    "notes": [
+     "bus lines joined through J4 copper ahead of D1/D2 and R1/R2: not blocked on this board",
+     "POS_RAW open: VCC unpowered"
+    ],
+    "overhang_rows": 1,
+    "rotated_180": true,
+    "row_shift": -1,
+    "rows_engaged": 4,
+    "shorts": [
+     "AGND: -12V + GND"
+    ],
+    "socket": "10-pin socket (module end)"
+   },
+   {
+    "blocked_by": [
+     "D1 reverse-biased 12 V",
+     "D2 reverse-biased 12 V"
+    ],
+    "board": {
+     "AGND": "GND",
+     "NEG_RAW": "+12V",
+     "POS_RAW": "-12V"
+    },
+    "cls": "blocked",
+    "column_shift": -1,
+    "crimp_mirrored": true,
+    "notes": [
+     "both rails reversed: D1 and D2 are in series reverse across 24 V, so either can see up to 24 V (SS14 VRRM 40 V, fact-ss14-e3-61t-limits); only diode leakage reaches the module"
+    ],
+    "overhang_rows": 0,
+    "rotated_180": true,
+    "row_shift": 0,
+    "rows_engaged": 5,
+    "shorts": [],
+    "socket": "10-pin socket (module end)"
+   },
+   {
+    "blocked_by": [
+     "D1 reverse-biased 12 V",
+     "D2 reverse-biased 12 V"
+    ],
+    "board": {
+     "AGND": "GND",
+     "NEG_RAW": "+12V",
+     "POS_RAW": "-12V"
+    },
+    "cls": "blocked",
+    "column_shift": 0,
+    "crimp_mirrored": true,
+    "notes": [
+     "both rails reversed: D1 and D2 are in series reverse across 24 V, so either can see up to 24 V (SS14 VRRM 40 V, fact-ss14-e3-61t-limits); only diode leakage reaches the module"
+    ],
+    "overhang_rows": 0,
+    "rotated_180": true,
+    "row_shift": 0,
+    "rows_engaged": 5,
+    "shorts": [],
+    "socket": "10-pin socket (module end)"
+   },
+   {
+    "blocked_by": [
+     "D1 reverse-biased 12 V",
+     "D2 reverse-biased 12 V"
+    ],
+    "board": {
+     "AGND": "GND",
+     "NEG_RAW": "+12V",
+     "POS_RAW": "-12V"
+    },
+    "cls": "blocked",
+    "column_shift": 1,
+    "crimp_mirrored": true,
+    "notes": [
+     "both rails reversed: D1 and D2 are in series reverse across 24 V, so either can see up to 24 V (SS14 VRRM 40 V, fact-ss14-e3-61t-limits); only diode leakage reaches the module"
+    ],
+    "overhang_rows": 0,
+    "rotated_180": true,
+    "row_shift": 0,
+    "rows_engaged": 5,
+    "shorts": [],
+    "socket": "10-pin socket (module end)"
+   },
+   {
+    "blocked_by": [
+     "D1 at 0 V"
+    ],
+    "board": {
+     "AGND": "+12V + GND",
+     "POS_RAW": "GND"
+    },
+    "cls": "bus-short",
+    "column_shift": -1,
+    "crimp_mirrored": true,
+    "notes": [
+     "bus lines joined through J4 copper ahead of D1/D2 and R1/R2: not blocked on this board",
+     "NEG_RAW open: VEE unpowered"
+    ],
+    "overhang_rows": 1,
+    "rotated_180": true,
+    "row_shift": 1,
+    "rows_engaged": 4,
+    "shorts": [
+     "AGND: +12V + GND"
+    ],
+    "socket": "10-pin socket (module end)"
+   },
+   {
+    "blocked_by": [
+     "D1 at 0 V"
+    ],
+    "board": {
+     "AGND": "+12V + GND",
+     "POS_RAW": "GND"
+    },
+    "cls": "bus-short",
+    "column_shift": 0,
+    "crimp_mirrored": true,
+    "notes": [
+     "bus lines joined through J4 copper ahead of D1/D2 and R1/R2: not blocked on this board",
+     "NEG_RAW open: VEE unpowered"
+    ],
+    "overhang_rows": 1,
+    "rotated_180": true,
+    "row_shift": 1,
+    "rows_engaged": 4,
+    "shorts": [
+     "AGND: +12V + GND"
+    ],
+    "socket": "10-pin socket (module end)"
+   },
+   {
+    "blocked_by": [
+     "D1 at 0 V"
+    ],
+    "board": {
+     "AGND": "+12V + GND",
+     "POS_RAW": "GND"
+    },
+    "cls": "bus-short",
+    "column_shift": 1,
+    "crimp_mirrored": true,
+    "notes": [
+     "bus lines joined through J4 copper ahead of D1/D2 and R1/R2: not blocked on this board",
+     "NEG_RAW open: VEE unpowered"
+    ],
+    "overhang_rows": 1,
+    "rotated_180": true,
+    "row_shift": 1,
+    "rows_engaged": 4,
+    "shorts": [
+     "AGND: +12V + GND"
+    ],
+    "socket": "10-pin socket (module end)"
+   },
+   {
+    "blocked_by": [
+     "D1 at 0 V"
+    ],
+    "board": {
+     "AGND": "+12V + GND",
+     "POS_RAW": "GND"
+    },
+    "cls": "bus-short",
+    "column_shift": -1,
+    "crimp_mirrored": true,
+    "notes": [
+     "bus lines joined through J4 copper ahead of D1/D2 and R1/R2: not blocked on this board",
+     "NEG_RAW open: VEE unpowered"
+    ],
+    "overhang_rows": 2,
+    "rotated_180": true,
+    "row_shift": 2,
+    "rows_engaged": 3,
+    "shorts": [
+     "AGND: +12V + GND"
+    ],
+    "socket": "10-pin socket (module end)"
+   },
+   {
+    "blocked_by": [
+     "D1 at 0 V"
+    ],
+    "board": {
+     "AGND": "+12V + GND",
+     "POS_RAW": "GND"
+    },
+    "cls": "bus-short",
+    "column_shift": 0,
+    "crimp_mirrored": true,
+    "notes": [
+     "bus lines joined through J4 copper ahead of D1/D2 and R1/R2: not blocked on this board",
+     "NEG_RAW open: VEE unpowered"
+    ],
+    "overhang_rows": 2,
+    "rotated_180": true,
+    "row_shift": 2,
+    "rows_engaged": 3,
+    "shorts": [
+     "AGND: +12V + GND"
+    ],
+    "socket": "10-pin socket (module end)"
+   },
+   {
+    "blocked_by": [
+     "D1 at 0 V"
+    ],
+    "board": {
+     "AGND": "+12V + GND",
+     "POS_RAW": "GND"
+    },
+    "cls": "bus-short",
+    "column_shift": 1,
+    "crimp_mirrored": true,
+    "notes": [
+     "bus lines joined through J4 copper ahead of D1/D2 and R1/R2: not blocked on this board",
+     "NEG_RAW open: VEE unpowered"
+    ],
+    "overhang_rows": 2,
+    "rotated_180": true,
+    "row_shift": 2,
+    "rows_engaged": 3,
+    "shorts": [
+     "AGND: +12V + GND"
+    ],
+    "socket": "10-pin socket (module end)"
+   },
+   {
+    "blocked_by": [
+     "D2 reverse-biased 12 V"
+    ],
+    "board": {
+     "AGND": "+5V + CV + GATE",
+     "NEG_RAW": "+12V"
+    },
+    "cls": "bus-short",
+    "column_shift": -1,
+    "crimp_mirrored": false,
+    "notes": [
+     "bus lines joined through J4 copper ahead of D1/D2 and R1/R2: not blocked on this board",
+     "POS_RAW open: VCC unpowered"
+    ],
+    "overhang_rows": 1,
+    "rotated_180": false,
+    "row_shift": -4,
+    "rows_engaged": 4,
+    "shorts": [
+     "AGND: +5V + CV + GATE"
+    ],
+    "socket": "16-pin socket (wrong cable end)"
+   },
+   {
+    "blocked_by": [
+     "D2 reverse-biased 12 V"
+    ],
+    "board": {
+     "AGND": "+5V + CV + GATE",
+     "NEG_RAW": "+12V"
+    },
+    "cls": "bus-short",
+    "column_shift": 0,
+    "crimp_mirrored": false,
+    "notes": [
+     "bus lines joined through J4 copper ahead of D1/D2 and R1/R2: not blocked on this board",
+     "POS_RAW open: VCC unpowered"
+    ],
+    "overhang_rows": 1,
+    "rotated_180": false,
+    "row_shift": -4,
+    "rows_engaged": 4,
+    "shorts": [
+     "AGND: +5V + CV + GATE"
+    ],
+    "socket": "16-pin socket (wrong cable end)"
+   },
+   {
+    "blocked_by": [
+     "D2 reverse-biased 12 V"
+    ],
+    "board": {
+     "AGND": "+5V + CV + GATE",
+     "NEG_RAW": "+12V"
+    },
+    "cls": "bus-short",
+    "column_shift": 1,
+    "crimp_mirrored": false,
+    "notes": [
+     "bus lines joined through J4 copper ahead of D1/D2 and R1/R2: not blocked on this board",
+     "POS_RAW open: VCC unpowered"
+    ],
+    "overhang_rows": 1,
+    "rotated_180": false,
+    "row_shift": -4,
+    "rows_engaged": 4,
+    "shorts": [
+     "AGND: +5V + CV + GATE"
+    ],
+    "socket": "16-pin socket (wrong cable end)"
+   },
+   {
+    "blocked_by": [
+     "D2 at 0 V"
+    ],
+    "board": {
+     "AGND": "+12V + +5V + CV",
+     "NEG_RAW": "GND",
+     "POS_RAW": "GATE"
+    },
+    "cls": "bus-short",
+    "column_shift": -1,
+    "crimp_mirrored": false,
+    "notes": [
+     "bus lines joined through J4 copper ahead of D1/D2 and R1/R2: not blocked on this board",
+     "POS_RAW on a bus signal line (CV or GATE): D1 conducts only if that line goes above AGND"
+    ],
+    "overhang_rows": 0,
+    "rotated_180": false,
+    "row_shift": -3,
+    "rows_engaged": 5,
+    "shorts": [
+     "AGND: +12V + +5V + CV"
+    ],
+    "socket": "16-pin socket (wrong cable end)"
+   },
+   {
+    "blocked_by": [
+     "D2 at 0 V"
+    ],
+    "board": {
+     "AGND": "+12V + +5V + CV",
+     "NEG_RAW": "GND",
+     "POS_RAW": "GATE"
+    },
+    "cls": "bus-short",
+    "column_shift": 0,
+    "crimp_mirrored": false,
+    "notes": [
+     "bus lines joined through J4 copper ahead of D1/D2 and R1/R2: not blocked on this board",
+     "POS_RAW on a bus signal line (CV or GATE): D1 conducts only if that line goes above AGND"
+    ],
+    "overhang_rows": 0,
+    "rotated_180": false,
+    "row_shift": -3,
+    "rows_engaged": 5,
+    "shorts": [
+     "AGND: +12V + +5V + CV"
+    ],
+    "socket": "16-pin socket (wrong cable end)"
+   },
+   {
+    "blocked_by": [
+     "D2 at 0 V"
+    ],
+    "board": {
+     "AGND": "+12V + +5V + CV",
+     "NEG_RAW": "GND",
+     "POS_RAW": "GATE"
+    },
+    "cls": "bus-short",
+    "column_shift": 1,
+    "crimp_mirrored": false,
+    "notes": [
+     "bus lines joined through J4 copper ahead of D1/D2 and R1/R2: not blocked on this board",
+     "POS_RAW on a bus signal line (CV or GATE): D1 conducts only if that line goes above AGND"
+    ],
+    "overhang_rows": 0,
+    "rotated_180": false,
+    "row_shift": -3,
+    "rows_engaged": 5,
+    "shorts": [
+     "AGND: +12V + +5V + CV"
+    ],
+    "socket": "16-pin socket (wrong cable end)"
+   },
+   {
+    "blocked_by": [
+     "D2 at 0 V"
+    ],
+    "board": {
+     "AGND": "+12V + +5V + GND",
+     "NEG_RAW": "GND",
+     "POS_RAW": "CV"
+    },
+    "cls": "bus-short",
+    "column_shift": -1,
+    "crimp_mirrored": false,
+    "notes": [
+     "bus lines joined through J4 copper ahead of D1/D2 and R1/R2: not blocked on this board",
+     "POS_RAW on a bus signal line (CV or GATE): D1 conducts only if that line goes above AGND"
+    ],
+    "overhang_rows": 0,
+    "rotated_180": false,
+    "row_shift": -2,
+    "rows_engaged": 5,
+    "shorts": [
+     "AGND: +12V + +5V + GND"
+    ],
+    "socket": "16-pin socket (wrong cable end)"
+   },
+   {
+    "blocked_by": [
+     "D2 at 0 V"
+    ],
+    "board": {
+     "AGND": "+12V + +5V + GND",
+     "NEG_RAW": "GND",
+     "POS_RAW": "CV"
+    },
+    "cls": "bus-short",
+    "column_shift": 0,
+    "crimp_mirrored": false,
+    "notes": [
+     "bus lines joined through J4 copper ahead of D1/D2 and R1/R2: not blocked on this board",
+     "POS_RAW on a bus signal line (CV or GATE): D1 conducts only if that line goes above AGND"
+    ],
+    "overhang_rows": 0,
+    "rotated_180": false,
+    "row_shift": -2,
+    "rows_engaged": 5,
+    "shorts": [
+     "AGND: +12V + +5V + GND"
+    ],
+    "socket": "16-pin socket (wrong cable end)"
+   },
+   {
+    "blocked_by": [
+     "D2 at 0 V"
+    ],
+    "board": {
+     "AGND": "+12V + +5V + GND",
+     "NEG_RAW": "GND",
+     "POS_RAW": "CV"
+    },
+    "cls": "bus-short",
+    "column_shift": 1,
+    "crimp_mirrored": false,
+    "notes": [
+     "bus lines joined through J4 copper ahead of D1/D2 and R1/R2: not blocked on this board",
+     "POS_RAW on a bus signal line (CV or GATE): D1 conducts only if that line goes above AGND"
+    ],
+    "overhang_rows": 0,
+    "rotated_180": false,
+    "row_shift": -2,
+    "rows_engaged": 5,
+    "shorts": [
+     "AGND: +12V + +5V + GND"
+    ],
+    "socket": "16-pin socket (wrong cable end)"
+   },
+   {
+    "blocked_by": [
+     "D2 at 0 V"
+    ],
+    "board": {
+     "AGND": "+12V + GND",
+     "NEG_RAW": "GND",
+     "POS_RAW": "+5V"
+    },
+    "cls": "bus-short",
+    "column_shift": -1,
+    "crimp_mirrored": false,
+    "notes": [
+     "bus lines joined through J4 copper ahead of D1/D2 and R1/R2: not blocked on this board",
+     "POS_RAW at +5 V from AGND: D1 conducts"
+    ],
+    "overhang_rows": 0,
+    "rotated_180": false,
+    "row_shift": -1,
+    "rows_engaged": 5,
+    "shorts": [
+     "AGND: +12V + GND"
+    ],
+    "socket": "16-pin socket (wrong cable end)"
+   },
+   {
+    "blocked_by": [
+     "D2 at 0 V"
+    ],
+    "board": {
+     "AGND": "+12V + GND",
+     "NEG_RAW": "GND",
+     "POS_RAW": "+5V"
+    },
+    "cls": "bus-short",
+    "column_shift": 0,
+    "crimp_mirrored": false,
+    "notes": [
+     "bus lines joined through J4 copper ahead of D1/D2 and R1/R2: not blocked on this board",
+     "POS_RAW at +5 V from AGND: D1 conducts"
+    ],
+    "overhang_rows": 0,
+    "rotated_180": false,
+    "row_shift": -1,
+    "rows_engaged": 5,
+    "shorts": [
+     "AGND: +12V + GND"
+    ],
+    "socket": "16-pin socket (wrong cable end)"
+   },
+   {
+    "blocked_by": [
+     "D2 at 0 V"
+    ],
+    "board": {
+     "AGND": "+12V + GND",
+     "NEG_RAW": "GND",
+     "POS_RAW": "+5V"
+    },
+    "cls": "bus-short",
+    "column_shift": 1,
+    "crimp_mirrored": false,
+    "notes": [
+     "bus lines joined through J4 copper ahead of D1/D2 and R1/R2: not blocked on this board",
+     "POS_RAW at +5 V from AGND: D1 conducts"
+    ],
+    "overhang_rows": 0,
+    "rotated_180": false,
+    "row_shift": -1,
+    "rows_engaged": 5,
+    "shorts": [
+     "AGND: +12V + GND"
+    ],
+    "socket": "16-pin socket (wrong cable end)"
+   },
+   {
+    "blocked_by": [],
+    "board": {
+     "AGND": "GND",
+     "NEG_RAW": "-12V",
+     "POS_RAW": "+12V"
+    },
+    "cls": "correct-half-contacts",
+    "column_shift": -1,
+    "crimp_mirrored": false,
+    "notes": [
+     "one contact per rail pair; the socket overhangs the header by one column"
+    ],
+    "overhang_rows": 0,
+    "rotated_180": false,
+    "row_shift": 0,
+    "rows_engaged": 5,
+    "shorts": [],
+    "socket": "16-pin socket (wrong cable end)"
+   },
+   {
+    "blocked_by": [],
+    "board": {
+     "AGND": "GND",
+     "NEG_RAW": "-12V",
+     "POS_RAW": "+12V"
+    },
+    "cls": "correct",
+    "column_shift": 0,
+    "crimp_mirrored": false,
+    "notes": [
+     "the +5 V, CV and GATE rows of the 16-pin socket overhang the header unconnected"
+    ],
+    "overhang_rows": 0,
+    "rotated_180": false,
+    "row_shift": 0,
+    "rows_engaged": 5,
+    "shorts": [],
+    "socket": "16-pin socket (wrong cable end)"
+   },
+   {
+    "blocked_by": [],
+    "board": {
+     "AGND": "GND",
+     "NEG_RAW": "-12V",
+     "POS_RAW": "+12V"
+    },
+    "cls": "correct-half-contacts",
+    "column_shift": 1,
+    "crimp_mirrored": false,
+    "notes": [
+     "one contact per rail pair; the socket overhangs the header by one column"
+    ],
+    "overhang_rows": 0,
+    "rotated_180": false,
+    "row_shift": 0,
+    "rows_engaged": 5,
+    "shorts": [],
+    "socket": "16-pin socket (wrong cable end)"
+   },
+   {
+    "blocked_by": [
+     "D1 at 0 V"
+    ],
+    "board": {
+     "AGND": "-12V + GND",
+     "POS_RAW": "GND"
+    },
+    "cls": "bus-short",
+    "column_shift": -1,
+    "crimp_mirrored": false,
+    "notes": [
+     "bus lines joined through J4 copper ahead of D1/D2 and R1/R2: not blocked on this board",
+     "NEG_RAW open: VEE unpowered"
+    ],
+    "overhang_rows": 1,
+    "rotated_180": false,
+    "row_shift": 1,
+    "rows_engaged": 4,
+    "shorts": [
+     "AGND: -12V + GND"
+    ],
+    "socket": "16-pin socket (wrong cable end)"
+   },
+   {
+    "blocked_by": [
+     "D1 at 0 V"
+    ],
+    "board": {
+     "AGND": "-12V + GND",
+     "POS_RAW": "GND"
+    },
+    "cls": "bus-short",
+    "column_shift": 0,
+    "crimp_mirrored": false,
+    "notes": [
+     "bus lines joined through J4 copper ahead of D1/D2 and R1/R2: not blocked on this board",
+     "NEG_RAW open: VEE unpowered"
+    ],
+    "overhang_rows": 1,
+    "rotated_180": false,
+    "row_shift": 1,
+    "rows_engaged": 4,
+    "shorts": [
+     "AGND: -12V + GND"
+    ],
+    "socket": "16-pin socket (wrong cable end)"
+   },
+   {
+    "blocked_by": [
+     "D1 at 0 V"
+    ],
+    "board": {
+     "AGND": "-12V + GND",
+     "POS_RAW": "GND"
+    },
+    "cls": "bus-short",
+    "column_shift": 1,
+    "crimp_mirrored": false,
+    "notes": [
+     "bus lines joined through J4 copper ahead of D1/D2 and R1/R2: not blocked on this board",
+     "NEG_RAW open: VEE unpowered"
+    ],
+    "overhang_rows": 1,
+    "rotated_180": false,
+    "row_shift": 1,
+    "rows_engaged": 4,
+    "shorts": [
+     "AGND: -12V + GND"
+    ],
+    "socket": "16-pin socket (wrong cable end)"
+   },
+   {
+    "blocked_by": [
+     "D2 reverse-biased 12 V"
+    ],
+    "board": {
+     "AGND": "+5V + CV + GATE",
+     "NEG_RAW": "+12V"
+    },
+    "cls": "bus-short",
+    "column_shift": -1,
+    "crimp_mirrored": true,
+    "notes": [
+     "bus lines joined through J4 copper ahead of D1/D2 and R1/R2: not blocked on this board",
+     "POS_RAW open: VCC unpowered"
+    ],
+    "overhang_rows": 1,
+    "rotated_180": false,
+    "row_shift": -4,
+    "rows_engaged": 4,
+    "shorts": [
+     "AGND: +5V + CV + GATE"
+    ],
+    "socket": "16-pin socket (wrong cable end)"
+   },
+   {
+    "blocked_by": [
+     "D2 reverse-biased 12 V"
+    ],
+    "board": {
+     "AGND": "+5V + CV + GATE",
+     "NEG_RAW": "+12V"
+    },
+    "cls": "bus-short",
+    "column_shift": 0,
+    "crimp_mirrored": true,
+    "notes": [
+     "bus lines joined through J4 copper ahead of D1/D2 and R1/R2: not blocked on this board",
+     "POS_RAW open: VCC unpowered"
+    ],
+    "overhang_rows": 1,
+    "rotated_180": false,
+    "row_shift": -4,
+    "rows_engaged": 4,
+    "shorts": [
+     "AGND: +5V + CV + GATE"
+    ],
+    "socket": "16-pin socket (wrong cable end)"
+   },
+   {
+    "blocked_by": [
+     "D2 reverse-biased 12 V"
+    ],
+    "board": {
+     "AGND": "+5V + CV + GATE",
+     "NEG_RAW": "+12V"
+    },
+    "cls": "bus-short",
+    "column_shift": 1,
+    "crimp_mirrored": true,
+    "notes": [
+     "bus lines joined through J4 copper ahead of D1/D2 and R1/R2: not blocked on this board",
+     "POS_RAW open: VCC unpowered"
+    ],
+    "overhang_rows": 1,
+    "rotated_180": false,
+    "row_shift": -4,
+    "rows_engaged": 4,
+    "shorts": [
+     "AGND: +5V + CV + GATE"
+    ],
+    "socket": "16-pin socket (wrong cable end)"
+   },
+   {
+    "blocked_by": [
+     "D2 at 0 V"
+    ],
+    "board": {
+     "AGND": "+12V + +5V + CV",
+     "NEG_RAW": "GND",
+     "POS_RAW": "GATE"
+    },
+    "cls": "bus-short",
+    "column_shift": -1,
+    "crimp_mirrored": true,
+    "notes": [
+     "bus lines joined through J4 copper ahead of D1/D2 and R1/R2: not blocked on this board",
+     "POS_RAW on a bus signal line (CV or GATE): D1 conducts only if that line goes above AGND"
+    ],
+    "overhang_rows": 0,
+    "rotated_180": false,
+    "row_shift": -3,
+    "rows_engaged": 5,
+    "shorts": [
+     "AGND: +12V + +5V + CV"
+    ],
+    "socket": "16-pin socket (wrong cable end)"
+   },
+   {
+    "blocked_by": [
+     "D2 at 0 V"
+    ],
+    "board": {
+     "AGND": "+12V + +5V + CV",
+     "NEG_RAW": "GND",
+     "POS_RAW": "GATE"
+    },
+    "cls": "bus-short",
+    "column_shift": 0,
+    "crimp_mirrored": true,
+    "notes": [
+     "bus lines joined through J4 copper ahead of D1/D2 and R1/R2: not blocked on this board",
+     "POS_RAW on a bus signal line (CV or GATE): D1 conducts only if that line goes above AGND"
+    ],
+    "overhang_rows": 0,
+    "rotated_180": false,
+    "row_shift": -3,
+    "rows_engaged": 5,
+    "shorts": [
+     "AGND: +12V + +5V + CV"
+    ],
+    "socket": "16-pin socket (wrong cable end)"
+   },
+   {
+    "blocked_by": [
+     "D2 at 0 V"
+    ],
+    "board": {
+     "AGND": "+12V + +5V + CV",
+     "NEG_RAW": "GND",
+     "POS_RAW": "GATE"
+    },
+    "cls": "bus-short",
+    "column_shift": 1,
+    "crimp_mirrored": true,
+    "notes": [
+     "bus lines joined through J4 copper ahead of D1/D2 and R1/R2: not blocked on this board",
+     "POS_RAW on a bus signal line (CV or GATE): D1 conducts only if that line goes above AGND"
+    ],
+    "overhang_rows": 0,
+    "rotated_180": false,
+    "row_shift": -3,
+    "rows_engaged": 5,
+    "shorts": [
+     "AGND: +12V + +5V + CV"
+    ],
+    "socket": "16-pin socket (wrong cable end)"
+   },
+   {
+    "blocked_by": [
+     "D2 at 0 V"
+    ],
+    "board": {
+     "AGND": "+12V + +5V + GND",
+     "NEG_RAW": "GND",
+     "POS_RAW": "CV"
+    },
+    "cls": "bus-short",
+    "column_shift": -1,
+    "crimp_mirrored": true,
+    "notes": [
+     "bus lines joined through J4 copper ahead of D1/D2 and R1/R2: not blocked on this board",
+     "POS_RAW on a bus signal line (CV or GATE): D1 conducts only if that line goes above AGND"
+    ],
+    "overhang_rows": 0,
+    "rotated_180": false,
+    "row_shift": -2,
+    "rows_engaged": 5,
+    "shorts": [
+     "AGND: +12V + +5V + GND"
+    ],
+    "socket": "16-pin socket (wrong cable end)"
+   },
+   {
+    "blocked_by": [
+     "D2 at 0 V"
+    ],
+    "board": {
+     "AGND": "+12V + +5V + GND",
+     "NEG_RAW": "GND",
+     "POS_RAW": "CV"
+    },
+    "cls": "bus-short",
+    "column_shift": 0,
+    "crimp_mirrored": true,
+    "notes": [
+     "bus lines joined through J4 copper ahead of D1/D2 and R1/R2: not blocked on this board",
+     "POS_RAW on a bus signal line (CV or GATE): D1 conducts only if that line goes above AGND"
+    ],
+    "overhang_rows": 0,
+    "rotated_180": false,
+    "row_shift": -2,
+    "rows_engaged": 5,
+    "shorts": [
+     "AGND: +12V + +5V + GND"
+    ],
+    "socket": "16-pin socket (wrong cable end)"
+   },
+   {
+    "blocked_by": [
+     "D2 at 0 V"
+    ],
+    "board": {
+     "AGND": "+12V + +5V + GND",
+     "NEG_RAW": "GND",
+     "POS_RAW": "CV"
+    },
+    "cls": "bus-short",
+    "column_shift": 1,
+    "crimp_mirrored": true,
+    "notes": [
+     "bus lines joined through J4 copper ahead of D1/D2 and R1/R2: not blocked on this board",
+     "POS_RAW on a bus signal line (CV or GATE): D1 conducts only if that line goes above AGND"
+    ],
+    "overhang_rows": 0,
+    "rotated_180": false,
+    "row_shift": -2,
+    "rows_engaged": 5,
+    "shorts": [
+     "AGND: +12V + +5V + GND"
+    ],
+    "socket": "16-pin socket (wrong cable end)"
+   },
+   {
+    "blocked_by": [
+     "D2 at 0 V"
+    ],
+    "board": {
+     "AGND": "+12V + GND",
+     "NEG_RAW": "GND",
+     "POS_RAW": "+5V"
+    },
+    "cls": "bus-short",
+    "column_shift": -1,
+    "crimp_mirrored": true,
+    "notes": [
+     "bus lines joined through J4 copper ahead of D1/D2 and R1/R2: not blocked on this board",
+     "POS_RAW at +5 V from AGND: D1 conducts"
+    ],
+    "overhang_rows": 0,
+    "rotated_180": false,
+    "row_shift": -1,
+    "rows_engaged": 5,
+    "shorts": [
+     "AGND: +12V + GND"
+    ],
+    "socket": "16-pin socket (wrong cable end)"
+   },
+   {
+    "blocked_by": [
+     "D2 at 0 V"
+    ],
+    "board": {
+     "AGND": "+12V + GND",
+     "NEG_RAW": "GND",
+     "POS_RAW": "+5V"
+    },
+    "cls": "bus-short",
+    "column_shift": 0,
+    "crimp_mirrored": true,
+    "notes": [
+     "bus lines joined through J4 copper ahead of D1/D2 and R1/R2: not blocked on this board",
+     "POS_RAW at +5 V from AGND: D1 conducts"
+    ],
+    "overhang_rows": 0,
+    "rotated_180": false,
+    "row_shift": -1,
+    "rows_engaged": 5,
+    "shorts": [
+     "AGND: +12V + GND"
+    ],
+    "socket": "16-pin socket (wrong cable end)"
+   },
+   {
+    "blocked_by": [
+     "D2 at 0 V"
+    ],
+    "board": {
+     "AGND": "+12V + GND",
+     "NEG_RAW": "GND",
+     "POS_RAW": "+5V"
+    },
+    "cls": "bus-short",
+    "column_shift": 1,
+    "crimp_mirrored": true,
+    "notes": [
+     "bus lines joined through J4 copper ahead of D1/D2 and R1/R2: not blocked on this board",
+     "POS_RAW at +5 V from AGND: D1 conducts"
+    ],
+    "overhang_rows": 0,
+    "rotated_180": false,
+    "row_shift": -1,
+    "rows_engaged": 5,
+    "shorts": [
+     "AGND: +12V + GND"
+    ],
+    "socket": "16-pin socket (wrong cable end)"
+   },
+   {
+    "blocked_by": [],
+    "board": {
+     "AGND": "GND",
+     "NEG_RAW": "-12V",
+     "POS_RAW": "+12V"
+    },
+    "cls": "correct-half-contacts",
+    "column_shift": -1,
+    "crimp_mirrored": true,
+    "notes": [
+     "one contact per rail pair; the socket overhangs the header by one column"
+    ],
+    "overhang_rows": 0,
+    "rotated_180": false,
+    "row_shift": 0,
+    "rows_engaged": 5,
+    "shorts": [],
+    "socket": "16-pin socket (wrong cable end)"
+   },
+   {
+    "blocked_by": [],
+    "board": {
+     "AGND": "GND",
+     "NEG_RAW": "-12V",
+     "POS_RAW": "+12V"
+    },
+    "cls": "correct",
+    "column_shift": 0,
+    "crimp_mirrored": true,
+    "notes": [
+     "the +5 V, CV and GATE rows of the 16-pin socket overhang the header unconnected"
+    ],
+    "overhang_rows": 0,
+    "rotated_180": false,
+    "row_shift": 0,
+    "rows_engaged": 5,
+    "shorts": [],
+    "socket": "16-pin socket (wrong cable end)"
+   },
+   {
+    "blocked_by": [],
+    "board": {
+     "AGND": "GND",
+     "NEG_RAW": "-12V",
+     "POS_RAW": "+12V"
+    },
+    "cls": "correct-half-contacts",
+    "column_shift": 1,
+    "crimp_mirrored": true,
+    "notes": [
+     "one contact per rail pair; the socket overhangs the header by one column"
+    ],
+    "overhang_rows": 0,
+    "rotated_180": false,
+    "row_shift": 0,
+    "rows_engaged": 5,
+    "shorts": [],
+    "socket": "16-pin socket (wrong cable end)"
+   },
+   {
+    "blocked_by": [
+     "D1 at 0 V"
+    ],
+    "board": {
+     "AGND": "-12V + GND",
+     "POS_RAW": "GND"
+    },
+    "cls": "bus-short",
+    "column_shift": -1,
+    "crimp_mirrored": true,
+    "notes": [
+     "bus lines joined through J4 copper ahead of D1/D2 and R1/R2: not blocked on this board",
+     "NEG_RAW open: VEE unpowered"
+    ],
+    "overhang_rows": 1,
+    "rotated_180": false,
+    "row_shift": 1,
+    "rows_engaged": 4,
+    "shorts": [
+     "AGND: -12V + GND"
+    ],
+    "socket": "16-pin socket (wrong cable end)"
+   },
+   {
+    "blocked_by": [
+     "D1 at 0 V"
+    ],
+    "board": {
+     "AGND": "-12V + GND",
+     "POS_RAW": "GND"
+    },
+    "cls": "bus-short",
+    "column_shift": 0,
+    "crimp_mirrored": true,
+    "notes": [
+     "bus lines joined through J4 copper ahead of D1/D2 and R1/R2: not blocked on this board",
+     "NEG_RAW open: VEE unpowered"
+    ],
+    "overhang_rows": 1,
+    "rotated_180": false,
+    "row_shift": 1,
+    "rows_engaged": 4,
+    "shorts": [
+     "AGND: -12V + GND"
+    ],
+    "socket": "16-pin socket (wrong cable end)"
+   },
+   {
+    "blocked_by": [
+     "D1 at 0 V"
+    ],
+    "board": {
+     "AGND": "-12V + GND",
+     "POS_RAW": "GND"
+    },
+    "cls": "bus-short",
+    "column_shift": 1,
+    "crimp_mirrored": true,
+    "notes": [
+     "bus lines joined through J4 copper ahead of D1/D2 and R1/R2: not blocked on this board",
+     "NEG_RAW open: VEE unpowered"
+    ],
+    "overhang_rows": 1,
+    "rotated_180": false,
+    "row_shift": 1,
+    "rows_engaged": 4,
+    "shorts": [
+     "AGND: -12V + GND"
+    ],
+    "socket": "16-pin socket (wrong cable end)"
+   },
+   {
+    "blocked_by": [
+     "D2 at 0 V"
+    ],
+    "board": {
+     "AGND": "-12V + GND",
+     "NEG_RAW": "GND"
+    },
+    "cls": "bus-short",
+    "column_shift": -1,
+    "crimp_mirrored": false,
+    "notes": [
+     "bus lines joined through J4 copper ahead of D1/D2 and R1/R2: not blocked on this board",
+     "POS_RAW open: VCC unpowered"
+    ],
+    "overhang_rows": 1,
+    "rotated_180": true,
+    "row_shift": -4,
+    "rows_engaged": 4,
+    "shorts": [
+     "AGND: -12V + GND"
+    ],
+    "socket": "16-pin socket (wrong cable end)"
+   },
+   {
+    "blocked_by": [
+     "D2 at 0 V"
+    ],
+    "board": {
+     "AGND": "-12V + GND",
+     "NEG_RAW": "GND"
+    },
+    "cls": "bus-short",
+    "column_shift": 0,
+    "crimp_mirrored": false,
+    "notes": [
+     "bus lines joined through J4 copper ahead of D1/D2 and R1/R2: not blocked on this board",
+     "POS_RAW open: VCC unpowered"
+    ],
+    "overhang_rows": 1,
+    "rotated_180": true,
+    "row_shift": -4,
+    "rows_engaged": 4,
+    "shorts": [
+     "AGND: -12V + GND"
+    ],
+    "socket": "16-pin socket (wrong cable end)"
+   },
+   {
+    "blocked_by": [
+     "D2 at 0 V"
+    ],
+    "board": {
+     "AGND": "-12V + GND",
+     "NEG_RAW": "GND"
+    },
+    "cls": "bus-short",
+    "column_shift": 1,
+    "crimp_mirrored": false,
+    "notes": [
+     "bus lines joined through J4 copper ahead of D1/D2 and R1/R2: not blocked on this board",
+     "POS_RAW open: VCC unpowered"
+    ],
+    "overhang_rows": 1,
+    "rotated_180": true,
+    "row_shift": -4,
+    "rows_engaged": 4,
+    "shorts": [
+     "AGND: -12V + GND"
+    ],
+    "socket": "16-pin socket (wrong cable end)"
+   },
+   {
+    "blocked_by": [
+     "D1 reverse-biased 12 V",
+     "D2 reverse-biased 12 V"
+    ],
+    "board": {
+     "AGND": "GND",
+     "NEG_RAW": "+12V",
+     "POS_RAW": "-12V"
+    },
+    "cls": "blocked",
+    "column_shift": -1,
+    "crimp_mirrored": false,
+    "notes": [
+     "both rails reversed: D1 and D2 are in series reverse across 24 V, so either can see up to 24 V (SS14 VRRM 40 V, fact-ss14-e3-61t-limits); only diode leakage reaches the module"
+    ],
+    "overhang_rows": 0,
+    "rotated_180": true,
+    "row_shift": -3,
+    "rows_engaged": 5,
+    "shorts": [],
+    "socket": "16-pin socket (wrong cable end)"
+   },
+   {
+    "blocked_by": [
+     "D1 reverse-biased 12 V",
+     "D2 reverse-biased 12 V"
+    ],
+    "board": {
+     "AGND": "GND",
+     "NEG_RAW": "+12V",
+     "POS_RAW": "-12V"
+    },
+    "cls": "blocked",
+    "column_shift": 0,
+    "crimp_mirrored": false,
+    "notes": [
+     "both rails reversed: D1 and D2 are in series reverse across 24 V, so either can see up to 24 V (SS14 VRRM 40 V, fact-ss14-e3-61t-limits); only diode leakage reaches the module"
+    ],
+    "overhang_rows": 0,
+    "rotated_180": true,
+    "row_shift": -3,
+    "rows_engaged": 5,
+    "shorts": [],
+    "socket": "16-pin socket (wrong cable end)"
+   },
+   {
+    "blocked_by": [
+     "D1 reverse-biased 12 V",
+     "D2 reverse-biased 12 V"
+    ],
+    "board": {
+     "AGND": "GND",
+     "NEG_RAW": "+12V",
+     "POS_RAW": "-12V"
+    },
+    "cls": "blocked",
+    "column_shift": 1,
+    "crimp_mirrored": false,
+    "notes": [
+     "both rails reversed: D1 and D2 are in series reverse across 24 V, so either can see up to 24 V (SS14 VRRM 40 V, fact-ss14-e3-61t-limits); only diode leakage reaches the module"
+    ],
+    "overhang_rows": 0,
+    "rotated_180": true,
+    "row_shift": -3,
+    "rows_engaged": 5,
+    "shorts": [],
+    "socket": "16-pin socket (wrong cable end)"
+   },
+   {
+    "blocked_by": [
+     "D1 at 0 V",
+     "D2 reverse-biased 5 V"
+    ],
+    "board": {
+     "AGND": "+12V + GND",
+     "NEG_RAW": "+5V",
+     "POS_RAW": "GND"
+    },
+    "cls": "bus-short",
+    "column_shift": -1,
+    "crimp_mirrored": false,
+    "notes": [
+     "bus lines joined through J4 copper ahead of D1/D2 and R1/R2: not blocked on this board"
+    ],
+    "overhang_rows": 0,
+    "rotated_180": true,
+    "row_shift": -2,
+    "rows_engaged": 5,
+    "shorts": [
+     "AGND: +12V + GND"
+    ],
+    "socket": "16-pin socket (wrong cable end)"
+   },
+   {
+    "blocked_by": [
+     "D1 at 0 V",
+     "D2 reverse-biased 5 V"
+    ],
+    "board": {
+     "AGND": "+12V + GND",
+     "NEG_RAW": "+5V",
+     "POS_RAW": "GND"
+    },
+    "cls": "bus-short",
+    "column_shift": 0,
+    "crimp_mirrored": false,
+    "notes": [
+     "bus lines joined through J4 copper ahead of D1/D2 and R1/R2: not blocked on this board"
+    ],
+    "overhang_rows": 0,
+    "rotated_180": true,
+    "row_shift": -2,
+    "rows_engaged": 5,
+    "shorts": [
+     "AGND: +12V + GND"
+    ],
+    "socket": "16-pin socket (wrong cable end)"
+   },
+   {
+    "blocked_by": [
+     "D1 at 0 V",
+     "D2 reverse-biased 5 V"
+    ],
+    "board": {
+     "AGND": "+12V + GND",
+     "NEG_RAW": "+5V",
+     "POS_RAW": "GND"
+    },
+    "cls": "bus-short",
+    "column_shift": 1,
+    "crimp_mirrored": false,
+    "notes": [
+     "bus lines joined through J4 copper ahead of D1/D2 and R1/R2: not blocked on this board"
+    ],
+    "overhang_rows": 0,
+    "rotated_180": true,
+    "row_shift": -2,
+    "rows_engaged": 5,
+    "shorts": [
+     "AGND: +12V + GND"
+    ],
+    "socket": "16-pin socket (wrong cable end)"
+   },
+   {
+    "blocked_by": [
+     "D1 at 0 V"
+    ],
+    "board": {
+     "AGND": "+12V + +5V + GND",
+     "NEG_RAW": "CV",
+     "POS_RAW": "GND"
+    },
+    "cls": "bus-short",
+    "column_shift": -1,
+    "crimp_mirrored": false,
+    "notes": [
+     "bus lines joined through J4 copper ahead of D1/D2 and R1/R2: not blocked on this board",
+     "NEG_RAW on a bus signal line (CV or GATE): D2 conducts only if that line goes below AGND"
+    ],
+    "overhang_rows": 0,
+    "rotated_180": true,
+    "row_shift": -1,
+    "rows_engaged": 5,
+    "shorts": [
+     "AGND: +12V + +5V + GND"
+    ],
+    "socket": "16-pin socket (wrong cable end)"
+   },
+   {
+    "blocked_by": [
+     "D1 at 0 V"
+    ],
+    "board": {
+     "AGND": "+12V + +5V + GND",
+     "NEG_RAW": "CV",
+     "POS_RAW": "GND"
+    },
+    "cls": "bus-short",
+    "column_shift": 0,
+    "crimp_mirrored": false,
+    "notes": [
+     "bus lines joined through J4 copper ahead of D1/D2 and R1/R2: not blocked on this board",
+     "NEG_RAW on a bus signal line (CV or GATE): D2 conducts only if that line goes below AGND"
+    ],
+    "overhang_rows": 0,
+    "rotated_180": true,
+    "row_shift": -1,
+    "rows_engaged": 5,
+    "shorts": [
+     "AGND: +12V + +5V + GND"
+    ],
+    "socket": "16-pin socket (wrong cable end)"
+   },
+   {
+    "blocked_by": [
+     "D1 at 0 V"
+    ],
+    "board": {
+     "AGND": "+12V + +5V + GND",
+     "NEG_RAW": "CV",
+     "POS_RAW": "GND"
+    },
+    "cls": "bus-short",
+    "column_shift": 1,
+    "crimp_mirrored": false,
+    "notes": [
+     "bus lines joined through J4 copper ahead of D1/D2 and R1/R2: not blocked on this board",
+     "NEG_RAW on a bus signal line (CV or GATE): D2 conducts only if that line goes below AGND"
+    ],
+    "overhang_rows": 0,
+    "rotated_180": true,
+    "row_shift": -1,
+    "rows_engaged": 5,
+    "shorts": [
+     "AGND: +12V + +5V + GND"
+    ],
+    "socket": "16-pin socket (wrong cable end)"
+   },
+   {
+    "blocked_by": [
+     "D1 at 0 V"
+    ],
+    "board": {
+     "AGND": "+12V + +5V + CV",
+     "NEG_RAW": "GATE",
+     "POS_RAW": "GND"
+    },
+    "cls": "bus-short",
+    "column_shift": -1,
+    "crimp_mirrored": false,
+    "notes": [
+     "bus lines joined through J4 copper ahead of D1/D2 and R1/R2: not blocked on this board",
+     "NEG_RAW on a bus signal line (CV or GATE): D2 conducts only if that line goes below AGND"
+    ],
+    "overhang_rows": 0,
+    "rotated_180": true,
+    "row_shift": 0,
+    "rows_engaged": 5,
+    "shorts": [
+     "AGND: +12V + +5V + CV"
+    ],
+    "socket": "16-pin socket (wrong cable end)"
+   },
+   {
+    "blocked_by": [
+     "D1 at 0 V"
+    ],
+    "board": {
+     "AGND": "+12V + +5V + CV",
+     "NEG_RAW": "GATE",
+     "POS_RAW": "GND"
+    },
+    "cls": "bus-short",
+    "column_shift": 0,
+    "crimp_mirrored": false,
+    "notes": [
+     "bus lines joined through J4 copper ahead of D1/D2 and R1/R2: not blocked on this board",
+     "NEG_RAW on a bus signal line (CV or GATE): D2 conducts only if that line goes below AGND"
+    ],
+    "overhang_rows": 0,
+    "rotated_180": true,
+    "row_shift": 0,
+    "rows_engaged": 5,
+    "shorts": [
+     "AGND: +12V + +5V + CV"
+    ],
+    "socket": "16-pin socket (wrong cable end)"
+   },
+   {
+    "blocked_by": [
+     "D1 at 0 V"
+    ],
+    "board": {
+     "AGND": "+12V + +5V + CV",
+     "NEG_RAW": "GATE",
+     "POS_RAW": "GND"
+    },
+    "cls": "bus-short",
+    "column_shift": 1,
+    "crimp_mirrored": false,
+    "notes": [
+     "bus lines joined through J4 copper ahead of D1/D2 and R1/R2: not blocked on this board",
+     "NEG_RAW on a bus signal line (CV or GATE): D2 conducts only if that line goes below AGND"
+    ],
+    "overhang_rows": 0,
+    "rotated_180": true,
+    "row_shift": 0,
+    "rows_engaged": 5,
+    "shorts": [
+     "AGND: +12V + +5V + CV"
+    ],
+    "socket": "16-pin socket (wrong cable end)"
+   },
+   {
+    "blocked_by": [],
+    "board": {
+     "AGND": "+5V + CV + GATE",
+     "POS_RAW": "+12V"
+    },
+    "cls": "bus-short",
+    "column_shift": -1,
+    "crimp_mirrored": false,
+    "notes": [
+     "bus lines joined through J4 copper ahead of D1/D2 and R1/R2: not blocked on this board",
+     "NEG_RAW open: VEE unpowered"
+    ],
+    "overhang_rows": 1,
+    "rotated_180": true,
+    "row_shift": 1,
+    "rows_engaged": 4,
+    "shorts": [
+     "AGND: +5V + CV + GATE"
+    ],
+    "socket": "16-pin socket (wrong cable end)"
+   },
+   {
+    "blocked_by": [],
+    "board": {
+     "AGND": "+5V + CV + GATE",
+     "POS_RAW": "+12V"
+    },
+    "cls": "bus-short",
+    "column_shift": 0,
+    "crimp_mirrored": false,
+    "notes": [
+     "bus lines joined through J4 copper ahead of D1/D2 and R1/R2: not blocked on this board",
+     "NEG_RAW open: VEE unpowered"
+    ],
+    "overhang_rows": 1,
+    "rotated_180": true,
+    "row_shift": 1,
+    "rows_engaged": 4,
+    "shorts": [
+     "AGND: +5V + CV + GATE"
+    ],
+    "socket": "16-pin socket (wrong cable end)"
+   },
+   {
+    "blocked_by": [],
+    "board": {
+     "AGND": "+5V + CV + GATE",
+     "POS_RAW": "+12V"
+    },
+    "cls": "bus-short",
+    "column_shift": 1,
+    "crimp_mirrored": false,
+    "notes": [
+     "bus lines joined through J4 copper ahead of D1/D2 and R1/R2: not blocked on this board",
+     "NEG_RAW open: VEE unpowered"
+    ],
+    "overhang_rows": 1,
+    "rotated_180": true,
+    "row_shift": 1,
+    "rows_engaged": 4,
+    "shorts": [
+     "AGND: +5V + CV + GATE"
+    ],
+    "socket": "16-pin socket (wrong cable end)"
+   },
+   {
+    "blocked_by": [
+     "D2 at 0 V"
+    ],
+    "board": {
+     "AGND": "-12V + GND",
+     "NEG_RAW": "GND"
+    },
+    "cls": "bus-short",
+    "column_shift": -1,
+    "crimp_mirrored": true,
+    "notes": [
+     "bus lines joined through J4 copper ahead of D1/D2 and R1/R2: not blocked on this board",
+     "POS_RAW open: VCC unpowered"
+    ],
+    "overhang_rows": 1,
+    "rotated_180": true,
+    "row_shift": -4,
+    "rows_engaged": 4,
+    "shorts": [
+     "AGND: -12V + GND"
+    ],
+    "socket": "16-pin socket (wrong cable end)"
+   },
+   {
+    "blocked_by": [
+     "D2 at 0 V"
+    ],
+    "board": {
+     "AGND": "-12V + GND",
+     "NEG_RAW": "GND"
+    },
+    "cls": "bus-short",
+    "column_shift": 0,
+    "crimp_mirrored": true,
+    "notes": [
+     "bus lines joined through J4 copper ahead of D1/D2 and R1/R2: not blocked on this board",
+     "POS_RAW open: VCC unpowered"
+    ],
+    "overhang_rows": 1,
+    "rotated_180": true,
+    "row_shift": -4,
+    "rows_engaged": 4,
+    "shorts": [
+     "AGND: -12V + GND"
+    ],
+    "socket": "16-pin socket (wrong cable end)"
+   },
+   {
+    "blocked_by": [
+     "D2 at 0 V"
+    ],
+    "board": {
+     "AGND": "-12V + GND",
+     "NEG_RAW": "GND"
+    },
+    "cls": "bus-short",
+    "column_shift": 1,
+    "crimp_mirrored": true,
+    "notes": [
+     "bus lines joined through J4 copper ahead of D1/D2 and R1/R2: not blocked on this board",
+     "POS_RAW open: VCC unpowered"
+    ],
+    "overhang_rows": 1,
+    "rotated_180": true,
+    "row_shift": -4,
+    "rows_engaged": 4,
+    "shorts": [
+     "AGND: -12V + GND"
+    ],
+    "socket": "16-pin socket (wrong cable end)"
+   },
+   {
+    "blocked_by": [
+     "D1 reverse-biased 12 V",
+     "D2 reverse-biased 12 V"
+    ],
+    "board": {
+     "AGND": "GND",
+     "NEG_RAW": "+12V",
+     "POS_RAW": "-12V"
+    },
+    "cls": "blocked",
+    "column_shift": -1,
+    "crimp_mirrored": true,
+    "notes": [
+     "both rails reversed: D1 and D2 are in series reverse across 24 V, so either can see up to 24 V (SS14 VRRM 40 V, fact-ss14-e3-61t-limits); only diode leakage reaches the module"
+    ],
+    "overhang_rows": 0,
+    "rotated_180": true,
+    "row_shift": -3,
+    "rows_engaged": 5,
+    "shorts": [],
+    "socket": "16-pin socket (wrong cable end)"
+   },
+   {
+    "blocked_by": [
+     "D1 reverse-biased 12 V",
+     "D2 reverse-biased 12 V"
+    ],
+    "board": {
+     "AGND": "GND",
+     "NEG_RAW": "+12V",
+     "POS_RAW": "-12V"
+    },
+    "cls": "blocked",
+    "column_shift": 0,
+    "crimp_mirrored": true,
+    "notes": [
+     "both rails reversed: D1 and D2 are in series reverse across 24 V, so either can see up to 24 V (SS14 VRRM 40 V, fact-ss14-e3-61t-limits); only diode leakage reaches the module"
+    ],
+    "overhang_rows": 0,
+    "rotated_180": true,
+    "row_shift": -3,
+    "rows_engaged": 5,
+    "shorts": [],
+    "socket": "16-pin socket (wrong cable end)"
+   },
+   {
+    "blocked_by": [
+     "D1 reverse-biased 12 V",
+     "D2 reverse-biased 12 V"
+    ],
+    "board": {
+     "AGND": "GND",
+     "NEG_RAW": "+12V",
+     "POS_RAW": "-12V"
+    },
+    "cls": "blocked",
+    "column_shift": 1,
+    "crimp_mirrored": true,
+    "notes": [
+     "both rails reversed: D1 and D2 are in series reverse across 24 V, so either can see up to 24 V (SS14 VRRM 40 V, fact-ss14-e3-61t-limits); only diode leakage reaches the module"
+    ],
+    "overhang_rows": 0,
+    "rotated_180": true,
+    "row_shift": -3,
+    "rows_engaged": 5,
+    "shorts": [],
+    "socket": "16-pin socket (wrong cable end)"
+   },
+   {
+    "blocked_by": [
+     "D1 at 0 V",
+     "D2 reverse-biased 5 V"
+    ],
+    "board": {
+     "AGND": "+12V + GND",
+     "NEG_RAW": "+5V",
+     "POS_RAW": "GND"
+    },
+    "cls": "bus-short",
+    "column_shift": -1,
+    "crimp_mirrored": true,
+    "notes": [
+     "bus lines joined through J4 copper ahead of D1/D2 and R1/R2: not blocked on this board"
+    ],
+    "overhang_rows": 0,
+    "rotated_180": true,
+    "row_shift": -2,
+    "rows_engaged": 5,
+    "shorts": [
+     "AGND: +12V + GND"
+    ],
+    "socket": "16-pin socket (wrong cable end)"
+   },
+   {
+    "blocked_by": [
+     "D1 at 0 V",
+     "D2 reverse-biased 5 V"
+    ],
+    "board": {
+     "AGND": "+12V + GND",
+     "NEG_RAW": "+5V",
+     "POS_RAW": "GND"
+    },
+    "cls": "bus-short",
+    "column_shift": 0,
+    "crimp_mirrored": true,
+    "notes": [
+     "bus lines joined through J4 copper ahead of D1/D2 and R1/R2: not blocked on this board"
+    ],
+    "overhang_rows": 0,
+    "rotated_180": true,
+    "row_shift": -2,
+    "rows_engaged": 5,
+    "shorts": [
+     "AGND: +12V + GND"
+    ],
+    "socket": "16-pin socket (wrong cable end)"
+   },
+   {
+    "blocked_by": [
+     "D1 at 0 V",
+     "D2 reverse-biased 5 V"
+    ],
+    "board": {
+     "AGND": "+12V + GND",
+     "NEG_RAW": "+5V",
+     "POS_RAW": "GND"
+    },
+    "cls": "bus-short",
+    "column_shift": 1,
+    "crimp_mirrored": true,
+    "notes": [
+     "bus lines joined through J4 copper ahead of D1/D2 and R1/R2: not blocked on this board"
+    ],
+    "overhang_rows": 0,
+    "rotated_180": true,
+    "row_shift": -2,
+    "rows_engaged": 5,
+    "shorts": [
+     "AGND: +12V + GND"
+    ],
+    "socket": "16-pin socket (wrong cable end)"
+   },
+   {
+    "blocked_by": [
+     "D1 at 0 V"
+    ],
+    "board": {
+     "AGND": "+12V + +5V + GND",
+     "NEG_RAW": "CV",
+     "POS_RAW": "GND"
+    },
+    "cls": "bus-short",
+    "column_shift": -1,
+    "crimp_mirrored": true,
+    "notes": [
+     "bus lines joined through J4 copper ahead of D1/D2 and R1/R2: not blocked on this board",
+     "NEG_RAW on a bus signal line (CV or GATE): D2 conducts only if that line goes below AGND"
+    ],
+    "overhang_rows": 0,
+    "rotated_180": true,
+    "row_shift": -1,
+    "rows_engaged": 5,
+    "shorts": [
+     "AGND: +12V + +5V + GND"
+    ],
+    "socket": "16-pin socket (wrong cable end)"
+   },
+   {
+    "blocked_by": [
+     "D1 at 0 V"
+    ],
+    "board": {
+     "AGND": "+12V + +5V + GND",
+     "NEG_RAW": "CV",
+     "POS_RAW": "GND"
+    },
+    "cls": "bus-short",
+    "column_shift": 0,
+    "crimp_mirrored": true,
+    "notes": [
+     "bus lines joined through J4 copper ahead of D1/D2 and R1/R2: not blocked on this board",
+     "NEG_RAW on a bus signal line (CV or GATE): D2 conducts only if that line goes below AGND"
+    ],
+    "overhang_rows": 0,
+    "rotated_180": true,
+    "row_shift": -1,
+    "rows_engaged": 5,
+    "shorts": [
+     "AGND: +12V + +5V + GND"
+    ],
+    "socket": "16-pin socket (wrong cable end)"
+   },
+   {
+    "blocked_by": [
+     "D1 at 0 V"
+    ],
+    "board": {
+     "AGND": "+12V + +5V + GND",
+     "NEG_RAW": "CV",
+     "POS_RAW": "GND"
+    },
+    "cls": "bus-short",
+    "column_shift": 1,
+    "crimp_mirrored": true,
+    "notes": [
+     "bus lines joined through J4 copper ahead of D1/D2 and R1/R2: not blocked on this board",
+     "NEG_RAW on a bus signal line (CV or GATE): D2 conducts only if that line goes below AGND"
+    ],
+    "overhang_rows": 0,
+    "rotated_180": true,
+    "row_shift": -1,
+    "rows_engaged": 5,
+    "shorts": [
+     "AGND: +12V + +5V + GND"
+    ],
+    "socket": "16-pin socket (wrong cable end)"
+   },
+   {
+    "blocked_by": [
+     "D1 at 0 V"
+    ],
+    "board": {
+     "AGND": "+12V + +5V + CV",
+     "NEG_RAW": "GATE",
+     "POS_RAW": "GND"
+    },
+    "cls": "bus-short",
+    "column_shift": -1,
+    "crimp_mirrored": true,
+    "notes": [
+     "bus lines joined through J4 copper ahead of D1/D2 and R1/R2: not blocked on this board",
+     "NEG_RAW on a bus signal line (CV or GATE): D2 conducts only if that line goes below AGND"
+    ],
+    "overhang_rows": 0,
+    "rotated_180": true,
+    "row_shift": 0,
+    "rows_engaged": 5,
+    "shorts": [
+     "AGND: +12V + +5V + CV"
+    ],
+    "socket": "16-pin socket (wrong cable end)"
+   },
+   {
+    "blocked_by": [
+     "D1 at 0 V"
+    ],
+    "board": {
+     "AGND": "+12V + +5V + CV",
+     "NEG_RAW": "GATE",
+     "POS_RAW": "GND"
+    },
+    "cls": "bus-short",
+    "column_shift": 0,
+    "crimp_mirrored": true,
+    "notes": [
+     "bus lines joined through J4 copper ahead of D1/D2 and R1/R2: not blocked on this board",
+     "NEG_RAW on a bus signal line (CV or GATE): D2 conducts only if that line goes below AGND"
+    ],
+    "overhang_rows": 0,
+    "rotated_180": true,
+    "row_shift": 0,
+    "rows_engaged": 5,
+    "shorts": [
+     "AGND: +12V + +5V + CV"
+    ],
+    "socket": "16-pin socket (wrong cable end)"
+   },
+   {
+    "blocked_by": [
+     "D1 at 0 V"
+    ],
+    "board": {
+     "AGND": "+12V + +5V + CV",
+     "NEG_RAW": "GATE",
+     "POS_RAW": "GND"
+    },
+    "cls": "bus-short",
+    "column_shift": 1,
+    "crimp_mirrored": true,
+    "notes": [
+     "bus lines joined through J4 copper ahead of D1/D2 and R1/R2: not blocked on this board",
+     "NEG_RAW on a bus signal line (CV or GATE): D2 conducts only if that line goes below AGND"
+    ],
+    "overhang_rows": 0,
+    "rotated_180": true,
+    "row_shift": 0,
+    "rows_engaged": 5,
+    "shorts": [
+     "AGND: +12V + +5V + CV"
+    ],
+    "socket": "16-pin socket (wrong cable end)"
+   },
+   {
+    "blocked_by": [],
+    "board": {
+     "AGND": "+5V + CV + GATE",
+     "POS_RAW": "+12V"
+    },
+    "cls": "bus-short",
+    "column_shift": -1,
+    "crimp_mirrored": true,
+    "notes": [
+     "bus lines joined through J4 copper ahead of D1/D2 and R1/R2: not blocked on this board",
+     "NEG_RAW open: VEE unpowered"
+    ],
+    "overhang_rows": 1,
+    "rotated_180": true,
+    "row_shift": 1,
+    "rows_engaged": 4,
+    "shorts": [
+     "AGND: +5V + CV + GATE"
+    ],
+    "socket": "16-pin socket (wrong cable end)"
+   },
+   {
+    "blocked_by": [],
+    "board": {
+     "AGND": "+5V + CV + GATE",
+     "POS_RAW": "+12V"
+    },
+    "cls": "bus-short",
+    "column_shift": 0,
+    "crimp_mirrored": true,
+    "notes": [
+     "bus lines joined through J4 copper ahead of D1/D2 and R1/R2: not blocked on this board",
+     "NEG_RAW open: VEE unpowered"
+    ],
+    "overhang_rows": 1,
+    "rotated_180": true,
+    "row_shift": 1,
+    "rows_engaged": 4,
+    "shorts": [
+     "AGND: +5V + CV + GATE"
+    ],
+    "socket": "16-pin socket (wrong cable end)"
+   },
+   {
+    "blocked_by": [],
+    "board": {
+     "AGND": "+5V + CV + GATE",
+     "POS_RAW": "+12V"
+    },
+    "cls": "bus-short",
+    "column_shift": 1,
+    "crimp_mirrored": true,
+    "notes": [
+     "bus lines joined through J4 copper ahead of D1/D2 and R1/R2: not blocked on this board",
+     "NEG_RAW open: VEE unpowered"
+    ],
+    "overhang_rows": 1,
+    "rotated_180": true,
+    "row_shift": 1,
+    "rows_engaged": 4,
+    "shorts": [
+     "AGND: +5V + CV + GATE"
+    ],
+    "socket": "16-pin socket (wrong cable end)"
+   }
+  ],
+  "summary": [
+   {
+    "cls": "blocked",
+    "count": 6,
+    "socket": "10-pin socket (module end)"
+   },
+   {
+    "cls": "bus-short",
+    "count": 48,
+    "socket": "10-pin socket (module end)"
+   },
+   {
+    "cls": "correct",
+    "count": 2,
+    "socket": "10-pin socket (module end)"
+   },
+   {
+    "cls": "correct-half-contacts",
+    "count": 4,
+    "socket": "10-pin socket (module end)"
+   },
+   {
+    "cls": "blocked",
+    "count": 6,
+    "socket": "16-pin socket (wrong cable end)"
+   },
+   {
+    "cls": "bus-short",
+    "count": 60,
+    "socket": "16-pin socket (wrong cable end)"
+   },
+   {
+    "cls": "correct",
+    "count": 2,
+    "socket": "16-pin socket (wrong cable end)"
+   },
+   {
+    "cls": "correct-half-contacts",
+    "count": 4,
+    "socket": "16-pin socket (wrong cable end)"
+   }
+  ]
+ },
+ "header": {
+  "contact": 0.64,
+  "insulator": 2.5,
+  "insulator_tol": 0.2,
+  "pin_above": 6.0,
+  "pin_above_tol": 0.2,
+  "tail": 3.0,
+  "tail_tol": 0.2
+ },
+ "pass": true,
+ "purpose": "J4 Eurorack 10-pin power connector: pinout, mated socket envelope, clearances, offline fault matrix. Offline bookkeeping only: not a fit result, not an energized test.",
+ "socket": {
+  "body_h": {
+   "locator": "Close view 6.9 body height, mating face to the cover seam",
+   "status": "general",
+   "tol": 0.2,
+   "value": 6.9
+  },
+  "key_length": {
+   "locator": "bottom view 3.70 +/-0.15 key length, centred on the body length",
+   "status": "dimensioned",
+   "tol": 0.15,
+   "value": 3.7
+  },
+  "length": {
+   "locator": "Open view L +/-0.15; Article Properties L 17.38",
+   "status": "dimensioned",
+   "tol": 0.15,
+   "value": 17.38
+  },
+  "pitch": {
+   "locator": "top view 2.54 +/-0.05 both directions",
+   "status": "dimensioned",
+   "tol": 0.05,
+   "value": 2.54
+  },
+  "relief_h": {
+   "locator": "Close view strain relief above the body, 8.8 scaled at 35.6 px/mm from the 3.35 and 2.3 dimensions (600 dpi render); tolerance is a project hold",
+   "status": "scaled",
+   "tol": 0.5,
+   "value": 8.8
+  },
+  "width": {
+   "locator": "bottom view 6.0 body width",
+   "status": "general",
+   "tol": 0.1,
+   "value": 6.0
+  },
+  "width_key": {
+   "locator": "bottom view 7.0 over the polarising key (key protrudes on one long side)",
+   "status": "general",
+   "tol": 0.2,
+   "value": 7.0
+  }
+ },
+ "sources": {
+  "doepfer-a100t": {
+   "document": "Doepfer A-100 Construction Details: bus (a100t_e.htm)",
+   "locator": "bus section: unboxed headers on modules; colored (red) wire marks -12 V and points to the bottom; 10-pin version carries -12 V, GND, +12 V",
+   "retrieved": "2026-12-19",
+   "sha256": "fe61a443b436ea7181c48d502a6f03e41b7cf1b3d2b59a2f1bb9732fcb4b1ea7",
+   "source_id": "src-doepfer-a100-bus",
+   "url": "https://doepfer.de/a100_man/a100t_e.htm"
+  },
+  "doepfer-a100z": {
+   "document": "Doepfer A-100 accessories (a100z_e.htm)",
+   "locator": "A-100BM10: connection cable between module and bus (10-to-16 pin), 20 cm length; bus board V6 note: nose to the right, red wire to the bottom, older cables may have the 16-pin nose reversed",
+   "retrieved": "2026-12-19",
+   "sha256": "184952c34c3abddd5084dac62dd934e745c8bbad7e120f6d4e7e1311c9d562ae",
+   "source_id": "src-doepfer-a100-accessories",
+   "url": "https://doepfer.de/a100z_e.htm"
+  },
+  "wurth-61201023021": {
+   "document": "Wurth Elektronik WR-BHD Female IDC Connector with Strain Relief, 2.54 mm, order code 61201023021, data sheet revision 001.001 (2020-01-15), 6 pages",
+   "locator": "PDF index 0, page 1/6: Dimensions [mm] top, Open, Close and bottom views; Article Properties (Pins 10, Pl 10.16, L 17.38); title block general tolerance DIN ISO 2768-1m",
+   "retrieved": "2026-12-19",
+   "retrieved_via": "https://docs.rs-online.com/c047/0900766b813627e4.pdf (RS-hosted copy of the Wurth-generated PDF; the we-online.com host returned HTTP 403 to this environment on 2026-12-19)",
+   "sha256": "261f22de9c40c0fbcee220d51adb132114c6bc2d45d9c75bbb358244b5105cde",
+   "source_id": "src-61201023021-ds",
+   "url": "https://www.we-online.com/components/products/datasheet/61201023021.pdf"
+  }
+ },
+ "units": "mm",
+ "variants": {
+  "tzdm-ao-1u": {
+   "board": "hardware/tzdm-ao-1u/cad/tzdm-ao-1u.kicad_pcb",
+   "fit": {
+    "depth_from_panel_rear": {
+     "board_rear": 9.8,
+     "installed_with_relief": 38.0,
+     "installed_with_relief_worst": 41.15,
+     "note": "seat tolerance as in each variant stack (1U 0.15, 3U 0.30); bend volume is the unchanged A2 trial",
+     "socket_no_relief": 19.2,
+     "socket_no_relief_worst": 19.85,
+     "socket_with_relief": 28.0,
+     "socket_with_relief_worst": 29.15
+    },
+    "end_stops": {
+     "concept": "two nonconductive blocks, 5.0 wide (the header insulator width), 1.2 long, at least 2.5 + 3.0 high, with their inner faces 0.25 beyond the worst socket length: a row slip is limited to 0.8 < 2.54, column slips are not stopped",
+     "max_row_slip": 0.8,
+     "zones": [
+      {
+       "end": "pin-1 end",
+       "occupied_by": [
+        "TP3",
+        "TP4"
+       ],
+       "on_card": true,
+       "zone": [
+        135.1,
+        128.915,
+        140.1,
+        130.115
+       ]
+      },
+      {
+       "end": "pin-9 end",
+       "occupied_by": [
+        "C3",
+        "TP2"
+       ],
+       "on_card": true,
+       "zone": [
+        135.1,
+        109.535,
+        140.1,
+        110.735
+       ]
+      }
+     ]
+    },
+    "insertion": {
+     "note": "The socket seats on the 2.5 insulator; contact wipe point is not on the drawing (NEEDS BENCH).",
+     "pin_above_insulator": 6.0,
+     "pin_above_tol": 0.2
+    },
+    "orientations": {
+     "key-toward-pin1-column": {
+      "nominal": {
+       "beyond_card": {
+        "bottom": -2.11,
+        "left": -33.2,
+        "right": -29.8,
+        "top": -2.11
+       },
+       "beyond_panel_face": {
+        "bottom": -11.135,
+        "left": -33.6,
+        "right": -30.2,
+        "top": -11.135
+       },
+       "envelope": [
+        133.6,
+        111.135,
+        140.6,
+        128.515
+       ],
+       "key_face_from_centre": 4.0,
+       "rear_conflicts": [
+        {
+         "obstacle": "RV1.lead-5",
+         "obstacle_top": 3.0,
+         "plan_gap": -0.5,
+         "socket": "key",
+         "socket_face": 2.5,
+         "trim": null,
+         "z_overlap": 0.5
+        }
+       ]
+      },
+      "worst": {
+       "beyond_card": {
+        "bottom": -1.76,
+        "left": -32.75,
+        "right": -29.55,
+        "top": -1.76
+       },
+       "beyond_panel_face": {
+        "bottom": -10.785,
+        "left": -33.15,
+        "right": -29.95,
+        "top": -10.785
+       },
+       "envelope": [
+        133.15,
+        110.785,
+        140.85,
+        128.865
+       ],
+       "key_face_from_centre": 4.45,
+       "rear_conflicts": [
+        {
+         "obstacle": "RV1.lead-5",
+         "obstacle_top": 2.4,
+         "plan_gap": 0.25,
+         "socket": "body",
+         "socket_face": 2.3,
+         "trim": 2.0,
+         "z_overlap": 0.1
+        },
+        {
+         "obstacle": "RV1.lead-5",
+         "obstacle_top": 2.4,
+         "plan_gap": -0.95,
+         "socket": "key",
+         "socket_face": 2.3,
+         "trim": 2.0,
+         "z_overlap": 0.1
+        },
+        {
+         "obstacle": "RV2.lead-4",
+         "obstacle_top": 2.4,
+         "plan_gap": 0.25,
+         "socket": "body",
+         "socket_face": 2.3,
+         "trim": 2.0,
+         "z_overlap": 0.1
+        },
+        {
+         "obstacle": "RV1.lead-5",
+         "obstacle_top": 3.1,
+         "plan_gap": 0.25,
+         "socket": "body",
+         "socket_face": 2.3,
+         "trim": null,
+         "z_overlap": 0.8
+        },
+        {
+         "obstacle": "RV1.lead-5",
+         "obstacle_top": 3.1,
+         "plan_gap": -0.95,
+         "socket": "key",
+         "socket_face": 2.3,
+         "trim": null,
+         "z_overlap": 0.8
+        },
+        {
+         "obstacle": "RV2.lead-4",
+         "obstacle_top": 3.1,
+         "plan_gap": 0.25,
+         "socket": "body",
+         "socket_face": 2.3,
+         "trim": null,
+         "z_overlap": 0.8
+        }
+       ]
+      }
+     },
+     "key-toward-pin2-column": {
+      "nominal": {
+       "beyond_card": {
+        "bottom": -2.11,
+        "left": -34.2,
+        "right": -28.8,
+        "top": -2.11
+       },
+       "beyond_panel_face": {
+        "bottom": -11.135,
+        "left": -34.6,
+        "right": -29.2,
+        "top": -11.135
+       },
+       "envelope": [
+        134.6,
+        111.135,
+        141.6,
+        128.515
+       ],
+       "key_face_from_centre": 4.0,
+       "rear_conflicts": [
+        {
+         "obstacle": "RV2.lead-4",
+         "obstacle_top": 3.0,
+         "plan_gap": -0.5,
+         "socket": "key",
+         "socket_face": 2.5,
+         "trim": null,
+         "z_overlap": 0.5
+        }
+       ]
+      },
+      "worst": {
+       "beyond_card": {
+        "bottom": -1.76,
+        "left": -33.95,
+        "right": -28.35,
+        "top": -1.76
+       },
+       "beyond_panel_face": {
+        "bottom": -10.785,
+        "left": -34.35,
+        "right": -28.75,
+        "top": -10.785
+       },
+       "envelope": [
+        134.35,
+        110.785,
+        142.05,
+        128.865
+       ],
+       "key_face_from_centre": 4.45,
+       "rear_conflicts": [
+        {
+         "obstacle": "RV1.lead-5",
+         "obstacle_top": 2.4,
+         "plan_gap": 0.25,
+         "socket": "body",
+         "socket_face": 2.3,
+         "trim": 2.0,
+         "z_overlap": 0.1
+        },
+        {
+         "obstacle": "RV2.lead-4",
+         "obstacle_top": 2.4,
+         "plan_gap": 0.25,
+         "socket": "body",
+         "socket_face": 2.3,
+         "trim": 2.0,
+         "z_overlap": 0.1
+        },
+        {
+         "obstacle": "RV2.lead-4",
+         "obstacle_top": 2.4,
+         "plan_gap": -0.95,
+         "socket": "key",
+         "socket_face": 2.3,
+         "trim": 2.0,
+         "z_overlap": 0.1
+        },
+        {
+         "obstacle": "RV1.lead-5",
+         "obstacle_top": 3.1,
+         "plan_gap": 0.25,
+         "socket": "body",
+         "socket_face": 2.3,
+         "trim": null,
+         "z_overlap": 0.8
+        },
+        {
+         "obstacle": "RV2.lead-4",
+         "obstacle_top": 3.1,
+         "plan_gap": 0.25,
+         "socket": "body",
+         "socket_face": 2.3,
+         "trim": null,
+         "z_overlap": 0.8
+        },
+        {
+         "obstacle": "RV2.lead-4",
+         "obstacle_top": 3.1,
+         "plan_gap": -0.95,
+         "socket": "key",
+         "socket_face": 2.3,
+         "trim": null,
+         "z_overlap": 0.8
+        }
+       ]
+      }
+     }
+    },
+    "pin2_side": [
+     1.0,
+     0.0
+    ],
+    "pin_field_centre": [
+     137.6,
+     119.825
+    ],
+    "rows_axis": [
+     0.0,
+     -1.0
+    ],
+    "tab_trim": {
+     "margin_nominal": 0.5,
+     "margin_worst": -0.1,
+     "max_target_for_zero_worst_margin": 1.9,
+     "note": "Only the 1.0 polarising key reaches the RV1.5 / RV2.4 tabs in plan; the 6.0 socket body clears their pads. Trim tolerance +/-0.3 is a project trial.",
+     "recommended_max_target": 1.6,
+     "target": 2.0,
+     "untrimmed_overlap_nominal": 0.5,
+     "untrimmed_overlap_worst": 0.8,
+     "untrimmed_tip_past_rear": 3.0
+    },
+    "z_above_rear": {
+     "cover": 9.4,
+     "cover_worst": 9.8,
+     "mating_face": 2.5,
+     "mating_face_worst_low": 2.3,
+     "strain_relief_top": 18.2,
+     "strain_relief_top_worst": 19.1
+    }
+   },
+   "opening": "Intellijel 1U rail opening 22.5; the card (21.6) is 0.45 inside each lip",
+   "pinout": {
+    "fails": [],
+    "pcb": {
+     "1": "NEG_RAW",
+     "10": "POS_RAW",
+     "2": "NEG_RAW",
+     "3": "AGND",
+     "4": "AGND",
+     "5": "AGND",
+     "6": "AGND",
+     "7": "AGND",
+     "8": "AGND",
+     "9": "POS_RAW"
+    },
+    "pin1": [
+     136.33,
+     124.905
+    ],
+    "pin9": [
+     136.33,
+     114.745
+    ],
+    "rear_silk_near_j4": [
+     {
+      "at": [
+       145.15,
+       115.325
+      ],
+      "distance_to_pin1": 13.022,
+      "layer": "B.SilkS",
+      "text": "+12\\nGND\\n-12 STRIPE"
+     }
+    ],
+    "schematic": {
+     "1": "NEG_RAW",
+     "10": "POS_RAW",
+     "2": "NEG_RAW",
+     "3": "AGND",
+     "4": "AGND",
+     "5": "AGND",
+     "6": "AGND",
+     "7": "AGND",
+     "8": "AGND",
+     "9": "POS_RAW"
+    },
+    "schematic_checked": true,
+    "stripe_down": true,
+    "stripe_word_on_board": true
+   },
+   "relocation_scan": {
+    "cases": {
+     "rows-as-placed-nominal": {
+      "feasible_count": 0
+     },
+     "rows-as-placed-worst": {
+      "feasible_count": 0
+     },
+     "rows-turned-90-nominal": {
+      "feasible_count": 0
+     },
+     "rows-turned-90-worst": {
+      "feasible_count": 0
+     }
+    },
+    "current": [
+     137.6,
+     119.825
+    ],
+    "screen": 0.3,
+    "step": 0.25
+   }
+  },
+  "tzdm-ao-3u": {
+   "board": "hardware/tzdm-ao-3u/cad/tzdm-ao-3u.kicad_pcb",
+   "fit": {
+    "adjacent_module": {
+     "body_beyond_panel_face_worst": -0.02,
+     "depth_band_from_panel_rear": [
+      12.3,
+      19.2
+     ],
+     "hp_allotment": 20.32,
+     "intrusion_into_neighbour_allotment_min": 0.41,
+     "intrusion_into_neighbour_allotment_worst": 1.18,
+     "note": "The neighbour gap is 0 to the full slack depending on how both panels sit in their slots; the key side is set by the cable crimp, not by this board.",
+     "outward_key_beyond_panel_face": 0.73,
+     "outward_key_beyond_panel_face_worst": 1.18,
+     "panel_width": 20.0,
+     "slack_total": 0.32
+    },
+    "depth_from_panel_rear": {
+     "board_rear": 9.8,
+     "installed_with_relief": 38.0,
+     "installed_with_relief_worst": 41.3,
+     "note": "seat tolerance as in each variant stack (1U 0.15, 3U 0.30); bend volume is the unchanged A2 trial",
+     "socket_no_relief": 19.2,
+     "socket_no_relief_worst": 20.0,
+     "socket_with_relief": 28.0,
+     "socket_with_relief_worst": 29.3
+    },
+    "end_stops": {
+     "concept": "two nonconductive blocks, 5.0 wide (the header insulator width), 1.2 long, at least 2.5 + 3.0 high, with their inner faces 0.25 beyond the worst socket length: a row slip is limited to 0.8 < 2.54, column slips are not stopped",
+     "max_row_slip": 0.8,
+     "zones": [
+      {
+       "end": "pin-1 end",
+       "occupied_by": [],
+       "on_card": true,
+       "zone": [
+        100.77,
+        109.27,
+        105.77,
+        110.47
+       ]
+      },
+      {
+       "end": "pin-9 end",
+       "occupied_by": [
+        "TP1",
+        "TP3"
+       ],
+       "on_card": true,
+       "zone": [
+        100.77,
+        89.89,
+        105.77,
+        91.09
+       ]
+      }
+     ]
+    },
+    "insertion": {
+     "note": "The socket seats on the 2.5 insulator; contact wipe point is not on the drawing (NEEDS BENCH).",
+     "pin_above_insulator": 6.0,
+     "pin_above_tol": 0.2
+    },
+    "orientations": {
+     "key-toward-pin1-column": {
+      "nominal": {
+       "beyond_card": {
+        "bottom": -49.38,
+        "left": 1.13,
+        "right": -13.33,
+        "top": -41.24
+       },
+       "beyond_panel_face": {
+        "bottom": -59.63,
+        "left": 0.73,
+        "right": -13.73,
+        "top": -51.49
+       },
+       "envelope": [
+        99.27,
+        91.49,
+        106.27,
+        108.87
+       ],
+       "key_face_from_centre": 4.0,
+       "rear_conflicts": []
+      },
+      "worst": {
+       "beyond_card": {
+        "bottom": -49.03,
+        "left": 1.58,
+        "right": -13.08,
+        "top": -40.89
+       },
+       "beyond_panel_face": {
+        "bottom": -59.28,
+        "left": 1.18,
+        "right": -13.48,
+        "top": -51.14
+       },
+       "envelope": [
+        98.82,
+        91.14,
+        106.52,
+        109.22
+       ],
+       "key_face_from_centre": 4.45,
+       "rear_conflicts": [
+        {
+         "obstacle": "D1.body",
+         "obstacle_top": 2.54,
+         "plan_gap": -0.12,
+         "socket": "body",
+         "socket_face": 2.3,
+         "trim": null,
+         "z_overlap": 0.24
+        }
+       ]
+      }
+     },
+     "key-toward-pin2-column": {
+      "nominal": {
+       "beyond_card": {
+        "bottom": -49.38,
+        "left": 0.13,
+        "right": -12.33,
+        "top": -41.24
+       },
+       "beyond_panel_face": {
+        "bottom": -59.63,
+        "left": -0.27,
+        "right": -12.73,
+        "top": -51.49
+       },
+       "envelope": [
+        100.27,
+        91.49,
+        107.27,
+        108.87
+       ],
+       "key_face_from_centre": 4.0,
+       "rear_conflicts": []
+      },
+      "worst": {
+       "beyond_card": {
+        "bottom": -49.03,
+        "left": 0.38,
+        "right": -11.88,
+        "top": -40.89
+       },
+       "beyond_panel_face": {
+        "bottom": -59.28,
+        "left": -0.02,
+        "right": -12.28,
+        "top": -51.14
+       },
+       "envelope": [
+        100.02,
+        91.14,
+        107.72,
+        109.22
+       ],
+       "key_face_from_centre": 4.45,
+       "rear_conflicts": [
+        {
+         "obstacle": "D1.body",
+         "obstacle_top": 2.54,
+         "plan_gap": -0.12,
+         "socket": "body",
+         "socket_face": 2.3,
+         "trim": null,
+         "z_overlap": 0.24
+        }
+       ]
+      }
+     }
+    },
+    "pin2_side": [
+     1.0,
+     0.0
+    ],
+    "pin_field_centre": [
+     103.27,
+     100.18
+    ],
+    "rows_axis": [
+     0.0,
+     -1.0
+    ],
+    "z_above_rear": {
+     "cover": 9.4,
+     "cover_worst": 9.8,
+     "mating_face": 2.5,
+     "mating_face_worst_low": 2.3,
+     "strain_relief_top": 18.2,
+     "strain_relief_top_worst": 19.1
+    }
+   },
+   "opening": "Eurorack 3U: 4HP panel 20.00 actual on a 20.32 pitch",
+   "pinout": {
+    "fails": [],
+    "pcb": {
+     "1": "NEG_RAW",
+     "10": "POS_RAW",
+     "2": "NEG_RAW",
+     "3": "AGND",
+     "4": "AGND",
+     "5": "AGND",
+     "6": "AGND",
+     "7": "AGND",
+     "8": "AGND",
+     "9": "POS_RAW"
+    },
+    "pin1": [
+     102.0,
+     105.26
+    ],
+    "pin9": [
+     102.0,
+     95.1
+    ],
+    "rear_silk_near_j4": [
+     {
+      "at": [
+       102.25,
+       107.86
+      ],
+      "distance_to_pin1": 2.612,
+      "layer": "B.SilkS",
+      "text": "-12"
+     },
+     {
+      "at": [
+       104.5,
+       107.76
+      ],
+      "distance_to_pin1": 3.536,
+      "layer": "B.SilkS",
+      "text": "J4"
+     },
+     {
+      "at": [
+       104.15,
+       113.0
+      ],
+      "distance_to_pin1": 8.033,
+      "layer": "B.SilkS",
+      "text": "C5"
+     },
+     {
+      "at": [
+       108.15,
+       115.25
+      ],
+      "distance_to_pin1": 11.731,
+      "layer": "B.SilkS",
+      "text": "C3"
+     },
+     {
+      "at": [
+       113.9,
+       102.0
+      ],
+      "distance_to_pin1": 12.338,
+      "layer": "B.SilkS",
+      "text": "C1"
+     },
+     {
+      "at": [
+       114.65,
+       108.75
+      ],
+      "distance_to_pin1": 13.123,
+      "layer": "B.SilkS",
+      "text": "R6"
+     },
+     {
+      "at": [
+       107.4,
+       90.75
+      ],
+      "distance_to_pin1": 15.482,
+      "layer": "B.SilkS",
+      "text": "TP1"
+     },
+     {
+      "at": [
+       102.25,
+       87.75
+      ],
+      "distance_to_pin1": 17.512,
+      "layer": "B.SilkS",
+      "text": "+12"
+     },
+     {
+      "at": [
+       105.4,
+       86.25
+      ],
+      "distance_to_pin1": 19.312,
+      "layer": "B.SilkS",
+      "text": "C25"
+     }
+    ],
+    "schematic": {
+     "1": "NEG_RAW",
+     "10": "POS_RAW",
+     "2": "NEG_RAW",
+     "3": "AGND",
+     "4": "AGND",
+     "5": "AGND",
+     "6": "AGND",
+     "7": "AGND",
+     "8": "AGND",
+     "9": "POS_RAW"
+    },
+    "schematic_checked": true,
+    "stripe_down": true,
+    "stripe_word_on_board": false
+   },
+   "relocation_scan": {
+    "cases": {
+     "rows-as-placed-nominal": {
+      "feasible_count": 0
+     },
+     "rows-as-placed-worst": {
+      "feasible_count": 0
+     },
+     "rows-turned-90-nominal": {
+      "feasible_count": 0
+     },
+     "rows-turned-90-worst": {
+      "feasible_count": 0
+     }
+    },
+    "current": [
+     103.27,
+     100.18
+    ],
+    "screen": 0.3,
+    "step": 0.25
+   }
+  }
+ }
+}

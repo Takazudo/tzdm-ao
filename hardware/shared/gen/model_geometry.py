@@ -53,6 +53,11 @@ SOURCES = {
     'aphhs': dict(source_id='src-aphhs1005qwf-d-ds', document='Kingbright APHHS1005QWF/D DSAK0125 V.10B',
                   sha256='025c18fdb1abd9cb727a24a04f44af8f609b492e7a55c62679ee665bbd09765c',
                   locator='PDF index 0, Page 1 / 4: PACKAGE DIMENSIONS (1.0 x 0.5, height 0.5)'),
+    'wurth': dict(source_id='src-61201023021-ds', document='Wurth Elektronik 61201023021 WR-BHD Female IDC Connector with '
+                  'Strain Relief, 2.54 mm, rev 001.001 (2020-01-15)',
+                  sha256='261f22de9c40c0fbcee220d51adb132114c6bc2d45d9c75bbb358244b5105cde',
+                  locator='PDF index 0, page 1/6: top, Open, Close and bottom views; Article Properties L 17.38; '
+                          'general tolerance DIN ISO 2768-1m'),
     'trial': dict(source_id='project-trial', document='A2 trial values (hardware/tzdm-ao-1u/cad/stack_drawing.py P, '
                   'hardware/tzdm-ao-3u/cad/gen/stack.py)', sha256=None, locator='not supplier-confirmed'),
 }
@@ -100,10 +105,14 @@ PARAMS = {
         'contact': (0.64, 'xfcn', '0.64 x 0.64 contact', 'dimensioned'),
     },
     'idc-socket': {
-        'length': (15.4, 'trial', '2x5 IDC ribbon socket body length (no socket drawing retained)', 'trial'),
-        'width': (6.4, 'trial', '2x5 IDC ribbon socket body width (no socket drawing retained)', 'trial'),
-        'mated': (12.0, 'trial', 'mated socket top 12.0 above the board rear (pins 8.5 plus socket and strain relief)', 'trial'),
-        'mated_tol': (1.0, 'trial', 'trial', 'trial'),
+        'length': (17.38, 'wurth', 'Open view L +/-0.15 (Article Properties L 17.38)', 'dimensioned'),
+        'width': (6.0, 'wurth', 'bottom view 6.0 body width (ISO 2768-m +/-0.1)', 'dimensioned'),
+        'key_w': (1.0, 'wurth', 'bottom view 7.0 over the key minus the 6.0 body; one long side, set by the cable crimp', 'dimensioned'),
+        'key_len': (3.70, 'wurth', 'bottom view key 3.70 +/-0.15, centred on the length', 'dimensioned'),
+        'body_h': (6.9, 'wurth', 'Close view 6.9 body height from the mating face (ISO 2768-m +/-0.2)', 'dimensioned'),
+        'mated': (18.2, 'wurth', 'mated top above the board rear: insulator 2.5 + body 6.9 + strain relief 8.8 scaled from the '
+                  'Close view', 'scaled'),
+        'mated_tol': (0.9, 'wurth', 'insulator 0.2 + body 0.2 + 0.5 hold on the scaled strain relief', 'scaled'),
         'bend': (10.0, 'trial', 'A2 trial cable bend volume 10 (12 worst), kept from the earlier harness envelope', 'trial'),
         'bend_tol': (2.0, 'trial', 'A2 trial', 'trial'),
     },
@@ -145,8 +154,9 @@ MODELS = {
     'Jack_3.5mm_QingPu_WQP518MA': dict(model_id='geom-wqp518ma', record_id='rec-wqp518ma', mpn='WQP-WQP518MA',
                                        params='wqp518ma', fidelity='derived', sources=['wqp', 'trial']),
     'PinHeader_2x05_P2.54mm_Vertical': dict(model_id='geom-pz254v-12-10p-idc', record_id='rec-pz254v-12-10p',
-                                             mpn='PZ254V-12-10P + 2x5 IDC ribbon socket', params='pz254v-12-10p',
-                                             fidelity='derived', sources=['xfcn', 'kicad-hdr', 'trial']),
+                                             mpn='PZ254V-12-10P + Wurth 61201023021 IDC socket envelope',
+                                             params='pz254v-12-10p', fidelity='derived',
+                                             sources=['xfcn', 'kicad-hdr', 'wurth', 'trial']),
     'LED0402-Kingbright-White': dict(model_id='geom-aphhs1005qwf-d', record_id='rec-aphhs1005qwf-d',
                                      mpn='APHHS1005QWF/D', params='led-white', fidelity='derived', sources=['aphhs']),
     'LED0402-Kingbright-Red': dict(model_id='geom-apg1005sec-e-t', record_id='rec-apg1005sec-e-t',
@@ -273,8 +283,13 @@ def model_features(fp, params=None):
                           note='3.0 tail below the insulator; part of it is inside the board'))
         h = 'idc-socket'
         sw, sl = v(h, 'width') / 2, v(h, 'length') / 2
+        kw, kl = v(h, 'key_w'), v(h, 'key_len') / 2
         f.append(feat('idc-mated', ('rect', cx - sw, cy - sl, cx + sw, cy + sl), ins, v(h, 'mated'), 'envelope', group='harness',
-                      ztol=v(h, 'mated_tol'), note='mated 2x5 IDC socket envelope; outline and height trial'))
+                      ztol=v(h, 'mated_tol'), note='Wurth 61201023021 socket with strain relief; strain-relief height scaled'))
+        for side, x0, x1 in (('pin1', cx - sw - kw, cx - sw), ('pin2', cx + sw, cx + sw + kw)):
+            f.append(feat(f'idc-key-{side}', ('rect', x0, cy - kl, x1, cy + kl), ins, ins + v(h, 'body_h'), 'envelope',
+                          group='harness', ztol=0.2, note=f'polarising key toward the {side} column: a cable has one, '
+                          'on the side its crimp sets; both are drawn'))
         f.append(feat('cable-bend', ('rect', cx - sw, cy - sl, cx + sw, cy + sl), v(h, 'mated'), v(h, 'mated') + v(h, 'bend'),
                       'envelope', group='harness', ztol=v(h, 'mated_tol') + v(h, 'bend_tol'), note='A2 trial bend volume'))
         return f
