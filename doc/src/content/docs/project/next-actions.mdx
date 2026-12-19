@@ -10,7 +10,8 @@ sidebar_position: 2
 - J4 is now the Eurorack 10-pin bus header (XFCN PZ254V-12-10P, unshrouded 2×5) on both boards, and both boards were re-placed around it and re-routed.
 - Assembly drawings now label all 91 fitted parts per board on the correct side, and BOM/CPL reconciliation rejects duplicates and blank-to-code changes ([#27](https://github.com/Takazudo/tzdm-ao/pull/27)).
 - Both 3D viewers are published and show drawing-derived pot, jack, J4 and LED geometry with labelled envelopes ([#20](https://github.com/Takazudo/tzdm-ao/pull/20), [#31](https://github.com/Takazudo/tzdm-ao/pull/31)). They are previews, not fit proof.
-- Usage-v1 exports exist for the current revisions (1U `main/a10`, 3U `card/a5-r2`) next to the historical a4 / a5-r1 snapshots. Central import and identity review belong to tzdm-central.
+- Usage-v1 exports exist for 1U `main/a10` and 3U `card/a5-r2` next to the historical a4 / a5-r1 snapshots. Both predate the J4 change, so `usage.py --check` reports them BEHIND the current boards until a new revision is cut ([#41](https://github.com/Takazudo/tzdm-ao/issues/41)). Central import and identity review belong to tzdm-central.
+- BOM pages and the sourcing report now read mount type, side and THT joints from the native boards: per board 91 placements, 85 SMT (1U 31 top / 54 bottom, 3U 25 / 60), 6 THT and 29 THT joints. CI checks the sourcing report and the history-pinned BOM and usage checks with full Git history ([#35](https://github.com/Takazudo/tzdm-ao/issues/35)).
 - Fab data exists for review only. Nothing is ordered.
 
 ## Inrush fails at fast hot-plug and is held open
@@ -23,7 +24,7 @@ Each rail draws up to 5.3 A for a 1 µs J4 rise against the 150 mA limit. The li
 | --- | --- |
 | Unpowered isolation, rail loss, missing wiper, open sense and latch: NOT RUN | [Verification](/docs/verification/) |
 | GRM188R71H104KA93D and WQP518MA identity or source unresolved | [1U BOM](/docs/project/tzdm-ao-1u/bom/), [3U BOM](/docs/project/tzdm-ao-3u/bom/) |
-| Three lines (APHHS1005QWF/D, BAS16GW-QX, WQP518MA) are held with no LCSC code and need global sourcing or consignment; ACASA1003U1003P1AT and FRC32C2B2R2JTP are listed at stock 0 | BOM pages, `verification/sourcing/sourcing.md` |
+| Three lines (APHHS1005QWF/D, BAS16GW-QX, WQP518MA) are held with no LCSC code and need global sourcing or consignment; ACASA1003U1003P1AT and FRC32C2B2R2JTP are listed at stock 0, PTV09A-4020F-B103 at 8. On the 2026-12-19 snapshot 66 of 85 SMT placements per board have positive stock | BOM pages, `verification/sourcing/sourcing.md` |
 | Summing ratio about 43.8 mV against a 35.04 mV allocation; bulk 10 µF effective wording | [A3 passive selection](/docs/research/a3-passive-selection/) |
 | Knobs, jack nuts and washers, light guides, screws and the 3U standoff have no owner record | BOM pages |
 | 1U card stiffness on three jack nuts and LED visibility without guides: NEEDS BENCH | [1U mechanical report](https://github.com/Takazudo/tzdm-ao/blob/87fd1db394203742eb94a089134e1973b212f10a/hardware/tzdm-ao-1u/test/mechanical.md) |

@@ -13,14 +13,15 @@ sidebar_position: 1
 | Count | Value |
 |---|---|
 | Fitted parts (BOM and CPL rows agree) | 91 |
-| SMT top (panel side) / bottom | 25 / 61 |
-| THT top / bottom | 5 / 0 |
+| SMT top (panel side) / bottom | 25 / 60 |
+| THT top / bottom | 5 / 1 |
+| THT solder joints (plated through-hole pads) | 29 |
 | Lines without a verified LCSC code | 3 |
 | Lines with an open identity or source gap | 3 |
 | DNP placements | 0 |
 | Test pads without a part | TP1–TP6 |
 
-Top is the panel side. THT parts are soldered among bottom SMT parts, so expect selective or hand soldering; see the mechanical report linked below.
+Top is the panel side. Mount type, side and joints are read from the native board footprints. THT parts are soldered among bottom SMT parts, so expect selective or hand soldering; see the mechanical report linked below.
 
 ## Fitted lines
 
@@ -41,7 +42,7 @@ Each part number links to its evidence record.
 | D9, D14, D19 | 3 | white indicator LED | <span id="aphhs1005qwf-d"></span>[APHHS1005QWF/D](/docs/components/records/aphhs1005qwf-d/)<br />Kingbright<br />0402 (1.0 x 0.5 mm) SMD LED | not verified | SMT top |
 | D20 | 1 | red indicator LED | <span id="apg1005sec-e-t"></span>[APG1005SEC/E-T](/docs/components/records/apg1005sec-e-t/)<br />Kingbright<br />0402 (1.0 x 0.5 mm) SMD LED | C5360599 | SMT top |
 | J1–J3 | 3 | 3.5 mm panel jack | <span id="wqp518ma"></span>[WQP518MA](/docs/components/records/wqp518ma/)<br />Qingpu<br />3.5 mm mono panel jack, threaded bushing, 3 PCB terminals (THT) | not verified | THT top |
-| J4 | 1 | Eurorack power header | <span id="pz254v-12-10p"></span>[PZ254V-12-10P](/docs/components/records/pz254v-12-10p/)<br />XFCN<br />2x5 2.54 mm unboxed pin header, through hole, vertical | C492422 | SMT bottom |
+| J4 | 1 | Eurorack power header | <span id="pz254v-12-10p"></span>[PZ254V-12-10P](/docs/components/records/pz254v-12-10p/)<br />XFCN<br />2x5 2.54 mm unboxed pin header, through hole, vertical | C492422 | THT bottom |
 | R1, R2 | 2 | 2.2 5% fusible<br />2.2 Ohm fusible rail series element | <span id="frc32c2b2r2jtp"></span>[FRC32C2B2R2JTP](/docs/components/records/frc32c2b2r2jtp/)<br />Kamaya Electric<br />R1206 | C4148360 | SMT bottom |
 | R3 | 1 | 10k 1%<br />10 kOhm 1% general resistor | <span id="rc0603fr-0710kl"></span>[RC0603FR-0710KL](/docs/components/records/rc0603fr-0710kl/)<br />YAGEO<br />R0603 | C98220 | SMT bottom |
 | R4, R7, R9, R19, R20, R22, R23, R25, R26, R28, R29 | 11 | 100k 1%<br />100 kOhm 1% general resistor | <span id="rc0603fr-07100kl"></span>[RC0603FR-07100KL](/docs/components/records/rc0603fr-07100kl/)<br />YAGEO<br />R0603 | C14675 | SMT top ×6, bottom ×5 |
@@ -81,7 +82,7 @@ The inventory marks none of this board's placements as do-not-populate.
 
 Order these by exact manufacturer part number, through global sourcing or consignment: [BAS16GW-QX](#bas16gw-qx), [APHHS1005QWF/D](#aphhs1005qwf-d), [WQP518MA](#wqp518ma).
 
-These have an LCSC code but were not stocked on the sourcing snapshot of 2026-12-18; plan pre-order, global sourcing or consignment (see the [sourcing report](https://github.com/Takazudo/tzdm-ao/blob/0310bcffc7b76df937b34148797dbc64f8d9efc1/verification/sourcing/sourcing.md)): [ACASA1003U1003P1AT](#acasa1003u1003p1at) (RN2, RN3, stock 0), [FRC32C2B2R2JTP](#frc32c2b2r2jtp) (R1, R2, stock 0).
+These have an LCSC code but were not stocked on the sourcing snapshot of 2026-12-19; plan pre-order, global sourcing or consignment (see the [sourcing report](https://github.com/Takazudo/tzdm-ao/blob/main/verification/sourcing/sourcing.md)): [ACASA1003U1003P1AT](#acasa1003u1003p1at) (RN2, RN3, stock 0), [FRC32C2B2R2JTP](#frc32c2b2r2jtp) (R1, R2, stock 0).
 
 ## 7 items are not on the board; 7 have no owner record
 
@@ -115,5 +116,6 @@ Passive candidates rejected during selection are on [A3 passive selection](/docs
 | [tzdm-ao-3u-bom-jlcpcb.csv](https://github.com/Takazudo/tzdm-ao/blob/0310bcffc7b76df937b34148797dbc64f8d9efc1/hardware/tzdm-ao-3u/cad/fab/tzdm-ao-3u-bom-jlcpcb.csv) | `52b5c1d44939c9a0` |
 | [tzdm-ao-3u-cpl-jlcpcb.csv](https://github.com/Takazudo/tzdm-ao/blob/0310bcffc7b76df937b34148797dbc64f8d9efc1/hardware/tzdm-ao-3u/cad/fab/tzdm-ao-3u-cpl-jlcpcb.csv) | `4ecdd461c4e22ec5` |
 | [inventory.json](https://github.com/Takazudo/tzdm-ao/blob/0310bcffc7b76df937b34148797dbc64f8d9efc1/.claude/skills/component-spec-audit/references/inventory.json) | `b9132023d8f52c33` |
+| [sourcing.json](https://github.com/Takazudo/tzdm-ao/blob/main/verification/sourcing/sourcing.json) (current report) | `a4fac9557db8e75b` |
 
 `python3 verification/bom_pages.py --check` fails when this page no longer matches its inputs.
