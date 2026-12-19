@@ -9,7 +9,7 @@ The card is routed at **4HP (19.20 × 108 card, 20.00 panel)**. At 3HP (14.25 ca
 | Placement | `gen/gen_board.py` (group packer, pre-route keep-outs from `gen/preroutes.py`) | `placement.json` (positions and silk report) |
 | Planes and pre-routes | `gen/route.py prep` | In2 AGND zone, locked Kelvin pair, SW_EN ties and U4 CLIP_N/REFN5 stubs, Specctra DSN with net classes |
 | Autoroute | `gen/route.sh`: freerouting 2.1.0 through `gen/frdriver/Ao3uRoute.java`, 2 threads, 100 passes, keeps the best pass | `pass1.ses`, `pass1-log.txt`, `route.json` |
-| Completion | `gen/route.py finish`: import session, add `FIXUPS`, pour In1 VCC/VEE, fill, normalise | `../tzdm-ao-3u.kicad_pcb` |
+| Completion | `gen/route.py finish`: import session, drop router stubs, add `FIXUPS`, trim In2 beside J4, pour In1 VCC/VEE, fill, normalise | `../tzdm-ao-3u.kicad_pcb` |
 
 Pre-route keep-outs: pre-routes that touch no pad are keep-outs from the start. Pre-routes that start on a pad (the U5 Kelvin stubs, the U4 stubs) become keep-outs when their part is placed, for the parts of each segment that lie outside that part's courtyard. The packer also rejects a position whose stubs would cross a courtyard that is already placed. The U5 OUT_TIP stubs reach Y 96.4–97.1, beyond U5's courtyard edge at Y 95.7. That keep-out moved R5 (FAULT_N pull-up) to a hinted spot at (4.90, 95.75), and moved U4 0.5 mm down.
 
@@ -72,11 +72,17 @@ The first nine attempts were at 3HP (14.25 card). "Open" is freerouting's incomp
 | 8 | As 7 | No In1 planes during routing (pours added after), AGND F/In2/B | driver, 100 passes | 7 | KiCad 5 unconnected (CLIP_A, REF5, CV_PROT, MANUAL_G, OFFSET_BUFFER). A locked second pass stayed at 7. An unlocked repair pass stayed at 6. |
 | 9 | As 7 | As 8, signal 0.125 wide, lamp 0.15/0.15 | driver, 100 passes | 9 | Worse; widths reverted |
 | 10 | **4HP**, same groups, pre-route keep-outs | As 8 | driver, 100 passes | 1 | Closed with one fix-up. Superseded: lamp-drive and CLIP nets were outside the 0.5 rule (CLIP_N 0.20 from REF5, LCV_DRV 0.24 from REF5) |
-| 11 | As 10, plus lampdrv class, U4 stubs, keep-outs outside the U5 courtyard, 0.18 boundary inset | As 8 | driver, 100 passes | **2 (KiCad 0)** | **Committed**. No connection fix-up needed |
+| 11 | As 10, plus lampdrv class, U4 stubs, keep-outs outside the U5 courtyard, 0.18 boundary inset | As 8 | driver, 100 passes | **2 (KiCad 0)** | Committed until the J4 change. No connection fix-up needed |
 | 12 | As 11 | As 8, sense class on In1 and B only | driver, 100 passes | 6 | Rejected by `route.sh`: KiCad 4 unconnected |
 | 13 | As 11 | As 8, only SUM_SJ, ATTEN_SJ and INV_SJ on In1 and B | driver, 100 passes | 6 | Rejected by `route.sh`: KiCad 4 unconnected |
+| 14 | J4 becomes the PZ254V-12-10P 2×5 header in the left strip beside J1 (card X 1.45) | As 8 | driver, 100 passes | 3 (KiCad 1) | Superseded: the J4 courtyard was 0.37 outside the card |
+| 15 | J4 at card X 1.9 | As 8 | driver, 100 passes | 3 (KiCad 1) | Superseded: J4's pin-2 column holes entered the J1 courtyard |
+| 16 | J4 at card X 1.6, courtyard tightened to the XFCN body + 0.25 | As 8 | driver, 100 passes | 3 (KiCad 1, INV_SJ at C25) | Not used: no via spot in the C25 pocket clears the F and In1 copper |
+| 17 | As 16 | As 8 | driver, 160 passes | 3 (KiCad 1, AGND at C16) | Not used: no free AGND via spot beside C16 |
+| 18 | As 16 | As 8 | driver, 130 passes | **2 (KiCad 0)** | **Committed**. FIXUPS add three AGND return vias (C8, C10, C21). A router via between J4's rows cut an In2 sliver off the plane, so `route.py finish` leaves In2 unfilled from the J4 left column to the card edge |
+| 19, 20 | As 16, plus a via keep-out over the J4 pin field | As 8 | driver, 130 / 100 passes | 7 / 11 | Rejected by `route.sh` |
 
-Attempts 12 and 13 tried to keep the summing junctions off F. In the committed route, INV_SJ has 7.62 mm on F (BOARD-REVIEW.md).
+Attempts 12 and 13 tried to keep the summing junctions off F. In the committed route, ATTEN_SJ has 5.54 mm and INV_SJ 5.95 mm on F (BOARD-REVIEW.md). `route.py finish` also drops router stubs (duplicate and dangling signal segments) before the FIXUPS.
 
 Why 3HP did not route. Between the jack courtyards (9.5 wide on the axis) a 14.25 card leaves 2.0–2.1 mm strips on each side for everything that runs the length of the card. Those strips carry IN_PROT and CV_PROT (U1 sits at the top, 60–70 mm from the inputs), both reference rails, both supply rails and the three lamp drives. Every 3HP run ran out of track channels around J1–J3. The leftovers moved between runs but never fell below 5. The TSSOP-14 courtyard (6.0 × 7.7) is wider than the 5.9 mm axis band between jack pads and the 5.5 mm side strips, so U1–U3 cannot leave the pot and bottom regions to shorten the runs.
 

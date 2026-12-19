@@ -45,7 +45,7 @@ SYMBOLS = [
     ('R_Pack02_Split', 'stock', 'Device:R_Pack02_Split', {}),
     ('R_Pack04_Split', 'stock', 'Device:R_Pack04_Split', {}),
     ('D_Schottky', 'stock', 'Device:D_Schottky', {}),
-    ('Conn_01x03', 'stock', 'Connector_Generic:Conn_01x03', {}),
+    ('Conn_02x05_Odd_Even', 'stock', 'Connector_Generic:Conn_02x05_Odd_Even', {}),
     ('TestPoint', 'stock', 'Connector:TestPoint', {}),
     ('PWR_FLAG', 'stock', 'power:PWR_FLAG', {}),
 ]
@@ -59,6 +59,11 @@ FOOTPRINT_EDITS = {
         ('(pad "5" thru_hole circle (at 5.3 0) (size 2.4 2.4) (drill 1.8)',
          '(pad "5" thru_hole oval (at 5.3 0) (size 2.4 2.8) (drill oval 1.8 2.2)',
          'Bourns PTV09A-4 PCB layout: mounting-tab hole 1.8 x 2.2 slot'),
+    ],
+    'PinHeader_2x05_P2.54mm_Vertical': [
+        ('(start -1.77 -1.77)\n\t\t(end 4.32 11.93)',
+         '(start -1.48 -1.52)\n\t\t(end 4.02 11.68)',
+         'XFCN PZ254V-12-XX drawing: insulator 5.0 x 12.7 about the pin field, courtyard = body + 0.25'),
     ],
 }
 
@@ -77,7 +82,7 @@ FOOTPRINTS = [
     ('TSSOP-8_4.4x3mm_P0.65mm', 'stock', 'Package_SO.pretty/TSSOP-8_4.4x3mm_P0.65mm'),
     ('MSOP-8_3x3mm_P0.65mm', 'stock', 'Package_SO.pretty/MSOP-8_3x3mm_P0.65mm'),
     ('D_SMA', 'stock', 'Diode_SMD.pretty/D_SMA'),
-    ('JST_PH_B3B-PH-K_1x03_P2.00mm_Vertical', 'stock', 'Connector_JST.pretty/JST_PH_B3B-PH-K_1x03_P2.00mm_Vertical'),
+    ('PinHeader_2x05_P2.54mm_Vertical', 'stock', 'Connector_PinHeader_2.54mm.pretty/PinHeader_2x05_P2.54mm_Vertical'),
     ('R_1206_3216Metric', 'stock', 'Resistor_SMD.pretty/R_1206_3216Metric'),
     ('R_1210_3225Metric', 'stock', 'Resistor_SMD.pretty/R_1210_3225Metric'),
     ('R_Array_Convex_2x0606', 'stock', 'Resistor_SMD.pretty/R_Array_Convex_2x0606'),

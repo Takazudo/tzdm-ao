@@ -1,0 +1,99 @@
+{
+  "receipt_version": 1,
+  "identity": {
+    "asset_id": "cad-pz254v-12-10p",
+    "record_id": "rec-pz254v-12-10p",
+    "manufacturer": "XFCN",
+    "mpn": "PZ254V-12-10P",
+    "package": "2.54 mm 2x5 unshrouded vertical pin header THT",
+    "variant_notes": "KiCad stock generic 2x05 header footprint, courtyard re-cut to the XFCN body; STEP external"
+  },
+  "acquisition": {
+    "provider": "KiCad stock library 10.0.9",
+    "library_release_tag": "KiCad 10.0.9",
+    "source_url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/10.0.9/Connector_PinHeader_2.54mm.pretty/PinHeader_2x05_P2.54mm_Vertical.kicad_mod",
+    "acquired_on": "2026-12-18",
+    "original_filenames": [
+      "PinHeader_2x05_P2.54mm_Vertical.kicad_mod",
+      "PinHeader_2x05_P2.54mm_Vertical.step"
+    ],
+    "sha256": {
+      "KiCad 10.0.9 footprints Connector_PinHeader_2.54mm.pretty/PinHeader_2x05_P2.54mm_Vertical.kicad_mod": "e92fcd01a2df9c567dbd6e2c8c05c4e021cb1b96ca035b85d568d1710f9d48b1",
+      "hardware/shared/lib/tzdm-ao.pretty/PinHeader_2x05_P2.54mm_Vertical.kicad_mod": "f78f05a72bb272e5aa85e030a9eee0bf27e92bb1821fef7c74b09e0d7f60c091"
+    }
+  },
+  "representation": {
+    "files": [
+      "hardware/shared/lib/tzdm-ao.pretty/PinHeader_2x05_P2.54mm_Vertical.kicad_mod"
+    ],
+    "formats": [
+      "kicad_mod",
+      "step (external, not committed)"
+    ],
+    "units": "mm",
+    "original_paths": [
+      "PinHeader_2x05_P2.54mm_Vertical.kicad_mod",
+      "PinHeader_2x05_P2.54mm_Vertical.step"
+    ]
+  },
+  "fidelity": {
+    "class": "family",
+    "reason": "Generic 2.54 mm 2x5 header: pitch 2.54 both ways, pad 1.7 round, drill 1.0 against the XFCN 1.02 hole and 0.64 square pin; pin 1 at the origin. The courtyard is re-cut to the XFCN insulator 5.0 x 12.7 + 0.25. The stock STEP is a generic header, not the XFCN part.",
+    "evidence": [
+      "XFCN PZ254V-12-XX drawing rev A1 (LCSC mirror, src-pz254v-12-10p-drawing)",
+      "hardware/shared/lib/library-receipts.json"
+    ]
+  },
+  "derivation": {
+    "derived": true,
+    "input_sha256": {
+      "KiCad 10.0.9 Connector_PinHeader_2.54mm.pretty/PinHeader_2x05_P2.54mm_Vertical.kicad_mod": "e92fcd01a2df9c567dbd6e2c8c05c4e021cb1b96ca035b85d568d1710f9d48b1"
+    },
+    "tool": "hardware/shared/gen/library.py (FOOTPRINT_EDITS: courtyard rectangle)",
+    "tool_version": "this change",
+    "parameters": {
+      "courtyard": "start (-1.48, -1.52) end (4.02, 11.68), from (-1.77, -1.77) (4.32, 11.93)"
+    },
+    "output_sha256": {
+      "hardware/shared/lib/tzdm-ao.pretty/PinHeader_2x05_P2.54mm_Vertical.kicad_mod": "f78f05a72bb272e5aa85e030a9eee0bf27e92bb1821fef7c74b09e0d7f60c091"
+    }
+  },
+  "cad_use": {
+    "symbol": "Connector_Generic:Conn_02x05_Odd_Even",
+    "footprint": "tzdm-ao:PinHeader_2x05_P2.54mm_Vertical",
+    "model_path": "${KICAD10_3DMODEL_DIR}/Connector_PinHeader_2.54mm.3dshapes/PinHeader_2x05_P2.54mm_Vertical.step",
+    "transform": {
+      "offset": [
+        "0",
+        "0",
+        "0"
+      ],
+      "rotation": [
+        "0",
+        "0",
+        "0"
+      ],
+      "scale": [
+        "1",
+        "1",
+        "1"
+      ]
+    },
+    "seating_plane": "z = 0 at board top"
+  },
+  "checks": {
+    "performed": [
+      "drill/pitch vs XFCN drawing",
+      "courtyard vs XFCN insulator"
+    ],
+    "remaining_physical_checks": [
+      "assembled-board check",
+      "IDC socket mating on the fitted lot"
+    ]
+  },
+  "publication": {
+    "preview_selected": false,
+    "download_published": false,
+    "permitted_scope": "project-internal; previews not selected (cad.enabled false)"
+  }
+}

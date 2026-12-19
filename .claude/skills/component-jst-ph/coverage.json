@@ -87,6 +87,17 @@
       ]
     },
     {
+      "coverage_id": "cov-b3b-ph-k-s-selection",
+      "record_id": "rec-b3b-ph-k-s",
+      "domain": "selection",
+      "status": "COVERED",
+      "reason": "Rejected candidate: J4 moved to the Eurorack 10-pin bus header XFCN PZ254V-12-10P; no fitted placements.",
+      "fact_ids": [
+        "fact-b3b-ph-k-s-rejection"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
       "coverage_id": "cov-phr-3-exact-orderable-identity",
       "record_id": "rec-phr-3",
       "domain": "exact orderable identity",
@@ -134,6 +145,17 @@
       ]
     },
     {
+      "coverage_id": "cov-phr-3-selection",
+      "record_id": "rec-phr-3",
+      "domain": "selection",
+      "status": "COVERED",
+      "reason": "Rejected candidate: J4 moved to the Eurorack 10-pin bus header XFCN PZ254V-12-10P; no fitted placements.",
+      "fact_ids": [
+        "fact-phr-3-rejection"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
       "coverage_id": "cov-sph-002t-p0-5s-exact-orderable-identity",
       "record_id": "rec-sph-002t-p0-5s",
       "domain": "exact orderable identity",
@@ -179,6 +201,17 @@
       "blocking_fact_ids": [
         "fact-sph-002t-p0-5s-harness-definition"
       ]
+    },
+    {
+      "coverage_id": "cov-sph-002t-p0-5s-selection",
+      "record_id": "rec-sph-002t-p0-5s",
+      "domain": "selection",
+      "status": "COVERED",
+      "reason": "Rejected candidate: J4 moved to the Eurorack 10-pin bus header XFCN PZ254V-12-10P; no fitted placements.",
+      "fact_ids": [
+        "fact-sph-002t-p0-5s-rejection"
+      ],
+      "blocking_fact_ids": []
     }
   ]
 }

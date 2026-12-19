@@ -78,8 +78,8 @@
       "source_file_sha256": "d8cd2847723eef0397104b8647872c80147795358312230604a502750f87023d"
     },
     {
-      "symbol": "Conn_01x03",
-      "from": "stock:Connector_Generic:Conn_01x03",
+      "symbol": "Conn_02x05_Odd_Even",
+      "from": "stock:Connector_Generic:Conn_02x05_Odd_Even",
       "source_file_sha256": "b40057d620867e58e8c3d1be9ab822bba6955e76ccfc566fd0945eedcf527fd3"
     },
     {
@@ -203,11 +203,14 @@
       ]
     },
     {
-      "footprint": "JST_PH_B3B-PH-K_1x03_P2.00mm_Vertical",
-      "from": "stock:Connector_JST.pretty/JST_PH_B3B-PH-K_1x03_P2.00mm_Vertical",
-      "source_sha256": "dd50eb4b509c1f7584aff9b58968d46cfac74ce253d4d5cf31c0565c3bf53f4c",
+      "footprint": "PinHeader_2x05_P2.54mm_Vertical",
+      "from": "stock:Connector_PinHeader_2.54mm.pretty/PinHeader_2x05_P2.54mm_Vertical",
+      "source_sha256": "e92fcd01a2df9c567dbd6e2c8c05c4e021cb1b96ca035b85d568d1710f9d48b1",
       "models": [
-        "${KICAD10_3DMODEL_DIR}/Connector_JST.3dshapes/JST_PH_B3B-PH-K_1x03_P2.00mm_Vertical.step"
+        "${KICAD10_3DMODEL_DIR}/Connector_PinHeader_2.54mm.3dshapes/PinHeader_2x05_P2.54mm_Vertical.step"
+      ],
+      "derived": [
+        "XFCN PZ254V-12-XX drawing: insulator 5.0 x 12.7 about the pin field, courtyard = body + 0.25"
       ]
     },
     {

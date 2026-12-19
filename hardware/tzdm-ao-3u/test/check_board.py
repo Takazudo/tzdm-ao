@@ -106,6 +106,8 @@ def board_stats(board):
     stats['layers'] = {k: round(v, 1) for k, v in sorted(stats['layers'].items())}
     zones = []
     for z in board.Zones():
+        if z.GetIsRuleArea():
+            continue
         fill = z.GetFilledPolysList(z.GetLayer())
         zones.append({'net': z.GetNetname().replace('/AO/', ''), 'layer': board.GetLayerName(z.GetLayer()),
                       'pieces': fill.OutlineCount(), 'filled_mm2': round(fill.Area() / 1e12, 1)})

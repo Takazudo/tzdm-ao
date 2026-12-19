@@ -4,7 +4,8 @@
   "records": [
     {
       "record_id": "rec-b3b-ph-k-s",
-      "line_id": "line-b3b-ph-k-s",
+      "line_id": null,
+      "candidate_id": "candidate-b3b-ph-k-s",
       "kind": "standalone",
       "parent_record_id": null,
       "mpn": "B3B-PH-K-S(LF)(SN)",
@@ -25,7 +26,8 @@
         "fact-b3b-ph-k-s-pcb-layout",
         "fact-b3b-ph-k-s-cable-keying",
         "fact-b3b-ph-k-s-procurement-allocation",
-        "fact-b3b-ph-k-s-mechanical-fit"
+        "fact-b3b-ph-k-s-mechanical-fit",
+        "fact-b3b-ph-k-s-rejection"
       ],
       "interaction_ids": [
         "int-b3b-ph-k-s-power-entry"
@@ -38,7 +40,8 @@
     },
     {
       "record_id": "rec-phr-3",
-      "line_id": "line-phr-3",
+      "line_id": null,
+      "candidate_id": "candidate-phr-3",
       "kind": "standalone",
       "parent_record_id": null,
       "mpn": "PHR-3",
@@ -54,7 +57,8 @@
         "fact-phr-3-series-ratings",
         "fact-phr-3-orderable-identity",
         "fact-phr-3-pinout",
-        "fact-phr-3-harness-definition"
+        "fact-phr-3-harness-definition",
+        "fact-phr-3-rejection"
       ],
       "interaction_ids": [
         "int-phr-3-mate"
@@ -65,7 +69,8 @@
     },
     {
       "record_id": "rec-sph-002t-p0-5s",
-      "line_id": "line-sph-002t-p0-5s",
+      "line_id": null,
+      "candidate_id": "candidate-sph-002t-p0-5s",
       "kind": "standalone",
       "parent_record_id": null,
       "mpn": "SPH-002T-P0.5S",
@@ -81,7 +86,8 @@
         "fact-sph-002t-p0-5s-series-ratings",
         "fact-sph-002t-p0-5s-orderable-identity",
         "fact-sph-002t-p0-5s-pinout",
-        "fact-sph-002t-p0-5s-harness-definition"
+        "fact-sph-002t-p0-5s-harness-definition",
+        "fact-sph-002t-p0-5s-rejection"
       ],
       "interaction_ids": [
         "int-sph-002t-p0-5s-crimp"

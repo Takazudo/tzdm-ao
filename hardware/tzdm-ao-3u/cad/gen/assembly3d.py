@@ -44,7 +44,7 @@ CFG = dict(
     axis_err=dict(jack=0.2, pot=0.2),          # MECHANICAL.md: card-to-panel axis error 0.2 for pot and jack
     feature_tol=dict(jack=0.15, pot=0.0),
     tol=dict(seat=0.30, board_t=0.10, panel_t=0.16, washer=0.05, nut=0.10, bushing=0.15, collar=0.15),  # gen/stack.py
-    ph_ztol=0.5,                                # gen/stack.py PH_ALLOW
+    header_ztol=0.2,                            # gen/stack.py PH_ALLOW (pin length tolerance)
     knob_gap=0.5,
     min_front_gap=0.5,
     pot_body_tol=0.5,
@@ -60,7 +60,7 @@ CFG = dict(
         'WQP518MA terminal sections and sleeve-tab bend not dimensioned (A7 hold); nut, washer and thread pitch UNSOURCED.',
         'gen/stack.py counts the jack thread beyond the panel front as 4.5 - 1.6 = 2.9; the drawing puts the 1.0 collar '
         'inside the 1.6 panel, so the model gives 3.9 and 1.0 more spare past the nut. Conservative, but the stack needs review.',
-        'PHR-3 depth and mated height, cable bend volume, B3B-PH-K-S post section and the M3 standoff are trials or envelopes.',
+        'Mated 2x5 IDC socket outline and height, cable bend volume and the M3 standoff are trials or envelopes.',
         'Passive, diode and IC bodies are courtyard envelopes; light guides, knobs, the front M3 screw and plugs are not modelled.',
     ],
 )

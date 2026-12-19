@@ -20,13 +20,13 @@
    12.3,
    12.7
   ],
-  "bare electronics incl. PH header Z": [
-   15.8,
-   16.7
+  "bare electronics incl. J4 header Z": [
+   18.3,
+   18.9
   ],
-  "installed incl. mated PHR-3 and bend Z": [
-   27.8,
-   30.7
+  "installed incl. mated IDC socket and bend Z": [
+   31.8,
+   35.2
   ]
  },
  "front_mm_nominal_worst": {

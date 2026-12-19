@@ -23,7 +23,7 @@ SKILLS = '.claude/skills'
 SOURCING = 'verification/sourcing/sourcing.json'
 OUT = 'doc/src/content/docs/project/{variant}/bom.mdx'
 # Inputs commit of the rev A10 (1U) / A5-r2 (3U) labels: the CSVs and reports linked below are the ones hashed on each page.
-PINNED = '8f7ac59d96e021e764a4136b7a5143e1267ed2dd'
+PINNED = '0310bcffc7b76df937b34148797dbc64f8d9efc1'
 REPO = f'https://github.com/Takazudo/tzdm-ao/blob/{PINNED}/'
 REPO_TREE = REPO.replace('/blob/', '/tree/')
 
@@ -48,12 +48,9 @@ VARIANTS = {
 
 # Off-board items named in the mechanical reports. `record` is a published record slug or None (unrecorded).
 OFF_BOARD = [
-    {'item': 'PH 3-circuit crimp housing PHR-3 (JST)', 'qty': '1', 'method': 'External harness',
-     'record': 'phr-3', 'status': 'Recorded. Harness length, other end and keying are open',
-     'quote': {'tzdm-ao-1u': 'Installed (mated PHR-3 + bend)', 'tzdm-ao-3u': 'Installed with mated PHR-3'}},
-    {'item': 'PH crimp contact SPH-002T-P0.5S (JST)', 'qty': '3 (one per housing circuit)', 'method': 'External harness',
-     'record': 'sph-002t-p0-5s', 'status': 'Recorded',
-     'quote': {'tzdm-ao-1u': 'Strain relief, harness and keying', 'tzdm-ao-3u': 'Installed with mated PHR-3'}},
+    {'item': 'Eurorack 10-to-16 pin IDC ribbon power cable (2.54 mm, red stripe)', 'qty': '1', 'method': 'External harness',
+     'record': None, 'status': 'Unrecorded: cable part and length open; bus pinout from the Doepfer A-100 source of the J4 record',
+     'quote': {'tzdm-ao-1u': 'mated 10-pin IDC socket', 'tzdm-ao-3u': 'mated 10-pin IDC socket'}},
     {'item': 'Front panel, 1.6 mm FR-4 board with NPTH holes and silk', 'qty': '1', 'method': 'Separate fabrication (panel Gerbers)',
      'record': None, 'status': 'Generated fab data; no owner record',
      'quote': {'tzdm-ao-1u': 'a 1.6 FR-4 panel', 'tzdm-ao-3u': 'in 1.6 FR-4, with black mask'},

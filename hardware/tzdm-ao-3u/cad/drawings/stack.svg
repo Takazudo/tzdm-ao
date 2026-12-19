@@ -24,18 +24,18 @@
 <rect x="109.8" y="400.0" width="12.6" height="28.8" fill="#b7cad3" stroke="#163346" stroke-width="0.6"/>
 <rect x="132.0" y="143.3" width="54.0" height="19.8" fill="#bbbbbb" stroke="#163346" stroke-width="0.6"/>
 <text x="190.0" y="157.2">M3 standoff 9.0</text>
-<rect x="190.8" y="224.9" width="36.0" height="16.2" fill="#b74459" stroke="#163346" stroke-width="0.6"/>
-<text x="230.8" y="237.0">J4 PH</text>
-<rect x="226.8" y="225.8" width="72.0" height="14.4" fill="#f0c0c8" stroke="#163346" stroke-width="0.6"/>
-<text x="302.8" y="237.0">mate + bend</text>
+<rect x="190.8" y="233.8" width="51.0" height="45.7" fill="#b74459" stroke="#163346" stroke-width="0.6"/>
+<text x="245.8" y="260.6">J4 2x5</text>
+<rect x="241.8" y="228.9" width="81.0" height="55.4" fill="#f0c0c8" stroke="#163346" stroke-width="0.6"/>
+<text x="326.8" y="260.6">IDC socket + bend</text>
 <text x="20" y="640" font-size="12">Depth (nominal / worst)</text>
 <text x="20" y="656">panel front Z: -1.60 / -1.76</text>
 <text x="20" y="672">card F face Z: 9.00 / 9.30</text>
 <text x="20" y="688">card B face Z: 9.80 / 10.20</text>
 <text x="20" y="704">THT lead tips Z: 12.50 / 12.90</text>
 <text x="20" y="720">rear SMD top Z (assumed 2.5): 12.30 / 12.70</text>
-<text x="20" y="736">bare electronics incl. PH header Z: 15.80 / 16.70</text>
-<text x="20" y="752">installed incl. mated PHR-3 and bend Z: 27.80 / 30.70</text>
+<text x="20" y="736">bare electronics incl. J4 header Z: 18.30 / 18.90</text>
+<text x="20" y="752">installed incl. mated IDC socket and bend Z: 31.80 / 35.20</text>
 <text x="20" y="768">pot shaft beyond panel front: 9.40 / 8.44</text>
 <text x="20" y="784">pot D-flat length (F type): 7.00 / 7.00</text>
 <text x="20" y="800">jack thread beyond panel front: 2.90 / 2.59</text>

@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "interactions": [
+    {
+      "interaction_id": "int-pz254v-12-10p-power-entry",
+      "record_ids": [
+        "rec-pz254v-12-10p"
+      ],
+      "fact_ids": [
+        "fact-pz254v-12-10p-pinout",
+        "fact-pz254v-12-10p-ratings"
+      ],
+      "conditions": "J4 pins 1-2 NEG_RAW, 3-8 AGND, 9-10 POS_RAW feed D1/D2; the unkeyed header accepts a reversed cable, which the series Schottkys block.",
+      "verdict": "NEEDS BENCH"
+    }
+  ]
+}

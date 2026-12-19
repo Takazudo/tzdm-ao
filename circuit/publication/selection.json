@@ -29,9 +29,7 @@
     "rec-apg1005sec-e-t",
     "rec-wqp518ma",
     "rec-ptv09a-4020f-b103",
-    "rec-b3b-ph-k-s",
-    "rec-phr-3",
-    "rec-sph-002t-p0-5s",
+    "rec-pz254v-12-10p",
     "rec-bav199-7-f",
     "rec-cc0603jrnpo9bn100",
     "rec-cc0603jrnpo9bn220"
@@ -108,13 +106,11 @@
     "src-ptv09a-4020f-b103-ds",
     "src-ptv09a-4020f-b103-project",
     "src-ptv09a-4020f-b103-lcsc",
-    "src-b3b-ph-k-s-ds",
-    "src-b3b-ph-k-s-project",
-    "src-b3b-ph-k-s-lcsc",
-    "src-phr-3-ds",
-    "src-phr-3-project",
-    "src-sph-002t-p0-5s-ds",
-    "src-sph-002t-p0-5s-project",
+    "src-pz254v-12-10p-drawing",
+    "src-pz254v-12-10p-primary-unavailable",
+    "src-pz254v-12-10p-lcsc",
+    "src-pz254v-12-10p-doepfer-bus",
+    "src-pz254v-12-10p-project",
     "src-bav199-7-f-ds",
     "src-bav199-7-f-lcsc",
     "src-bav199-7-f-project",
@@ -184,13 +180,10 @@
     "src-ptv09a-4020f-b103-ds",
     "src-ptv09a-4020f-b103-project",
     "src-ptv09a-4020f-b103-lcsc",
-    "src-b3b-ph-k-s-ds",
-    "src-b3b-ph-k-s-project",
-    "src-b3b-ph-k-s-lcsc",
-    "src-phr-3-ds",
-    "src-phr-3-project",
-    "src-sph-002t-p0-5s-ds",
-    "src-sph-002t-p0-5s-project",
+    "src-pz254v-12-10p-drawing",
+    "src-pz254v-12-10p-lcsc",
+    "src-pz254v-12-10p-doepfer-bus",
+    "src-pz254v-12-10p-project",
     "src-bav199-7-f-ds",
     "src-bav199-7-f-lcsc",
     "src-bav199-7-f-project",
@@ -342,19 +335,9 @@
       "documentKind": "datasheet"
     },
     {
-      "recordId": "rec-b3b-ph-k-s",
-      "sourceId": "src-b3b-ph-k-s-ds",
-      "documentKind": "datasheet"
-    },
-    {
-      "recordId": "rec-phr-3",
-      "sourceId": "src-phr-3-ds",
-      "documentKind": "datasheet"
-    },
-    {
-      "recordId": "rec-sph-002t-p0-5s",
-      "sourceId": "src-sph-002t-p0-5s-ds",
-      "documentKind": "datasheet"
+      "recordId": "rec-pz254v-12-10p",
+      "sourceId": "src-pz254v-12-10p-drawing",
+      "documentKind": "drawing"
     },
     {
       "recordId": "rec-bav199-7-f",
@@ -379,8 +362,8 @@
     }
   ],
   "expect": {
-    "records": 34,
-    "sources": 96,
+    "records": 32,
+    "sources": 94,
     "integrationRules": 0,
     "packages": 0
   }

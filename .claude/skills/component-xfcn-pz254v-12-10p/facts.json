@@ -1,0 +1,167 @@
+{
+  "schema_version": 1,
+  "facts": [
+    {
+      "fact_id": "fact-pz254v-12-10p-manufacturer",
+      "record_id": "rec-pz254v-12-10p",
+      "source_id": "src-pz254v-12-10p-drawing",
+      "class": "PROJECT_STATE",
+      "value": "XFCN",
+      "unit": "NONE",
+      "conditions": "Mirror copy only; title block reads XFCN 兴飞连接器",
+      "locator": "src-pz254v-12-10p-drawing title block row PART NO / company block, physical PDF index 0, printed SHEET 1/1",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-pz254v-12-10p-exact-identity",
+      "record_id": "rec-pz254v-12-10p",
+      "source_id": "src-pz254v-12-10p-primary-unavailable",
+      "class": "PROJECT_STATE",
+      "value": "PZ254V-12-10P: ordering code PZ254V-12-XX with XX = 10 positions (2x05)",
+      "unit": "NONE",
+      "conditions": "Exact orderable variant needs a manufacturer-hosted document",
+      "locator": "Requested table: manufacturer-hosted drawing for PZ254V-12-10P; mirror ordering-code row read instead",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-pz254v-12-10p-lcsc-identity",
+      "record_id": "rec-pz254v-12-10p",
+      "source_id": "src-pz254v-12-10p-lcsc",
+      "class": "PROJECT_STATE",
+      "value": {
+        "lcsc": "C492422",
+        "manufacturer": "XFCN",
+        "mpn": "PZ254V-12-10P",
+        "variant": "LCSC product page C492422: brand XFCN, model PZ254V-12-10P, package Through Hole,P=2.54mm; stock 137440 observed 2026-12-18 is a dated observation, not an allocation; JLCPCB lists it in the extended library."
+      },
+      "unit": "NONE",
+      "conditions": "Distributor identity only; not stock allocation or assembly acceptance.",
+      "locator": "Identity section: src-pz254v-12-10p-lcsc productModel/brandNameEn row",
+      "provenance": "DISTRIBUTOR-IDENTITY",
+      "verdict": "CONFIRMED - distributor identity only",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-pz254v-12-10p-ratings",
+      "record_id": "rec-pz254v-12-10p",
+      "source_id": "src-pz254v-12-10p-drawing",
+      "class": "RECOMMENDED_OPERATION",
+      "value": {
+        "current_A": 3,
+        "temp_C": "-40..+105",
+        "withstand_VAC_1min": 600,
+        "insulation_Mohm_min": 1000,
+        "contact_mohm_max": 20
+      },
+      "unit": "A / V / C",
+      "conditions": "Series specification list; no derating curve or per-contact conditions stated.",
+      "locator": "SPECIFICATIONS list rows 1-5, physical PDF index 0, printed SHEET 1/1",
+      "provenance": "UNVERIFIED",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-pz254v-12-10p-body",
+      "record_id": "rec-pz254v-12-10p",
+      "source_id": "src-pz254v-12-10p-drawing",
+      "class": "PROJECT_STATE",
+      "value": {
+        "length_mm": 12.7,
+        "width_mm": 5.0,
+        "insulator_mm": 2.5,
+        "pin_above_mm": 6.0,
+        "tail_below_mm": 3.0,
+        "contact_mm": 0.64
+      },
+      "unit": "mm",
+      "conditions": "2x05 row of the dimension table; tolerances +/-0.20 to +/-0.35 as drawn.",
+      "locator": "Top/front/end view figures and dimension table row 2x05, physical PDF index 0, printed SHEET 1/1",
+      "provenance": "UNVERIFIED",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-pz254v-12-10p-land",
+      "record_id": "rec-pz254v-12-10p",
+      "source_id": "src-pz254v-12-10p-drawing",
+      "class": "PROJECT_STATE",
+      "value": {
+        "pitch_mm": 2.54,
+        "hole_mm": "1.02 +/-0.05",
+        "project": "KiCad 10.0.9 PinHeader_2x05_P2.54mm_Vertical: drill 1.0, pads 1.7, pad 1 square at origin, pad 2 at +2.54 x (stock copy, not derived)"
+      },
+      "unit": "mm",
+      "conditions": "Project drill 1.0 is inside the drawn 1.02 +/-0.05 hole.",
+      "locator": "P.C.B Hole Layout figure, physical PDF index 0, printed SHEET 1/1",
+      "provenance": "UNVERIFIED",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-pz254v-12-10p-pinout",
+      "record_id": "rec-pz254v-12-10p",
+      "source_id": "src-pz254v-12-10p-doepfer-bus",
+      "class": "PROJECT_STATE",
+      "value": "Doepfer 10-pin module bus rows bottom to top -12V, GND, GND, GND, +12V; with the ribbon stripe on pin 1 this is pins 1-2 NEG_RAW, 3-8 AGND, 9-10 POS_RAW. The header is unkeyed: the stripe must be aligned by the board marking, and a reversed cable is blocked by the series Schottkys D1/D2.",
+      "unit": "NONE",
+      "conditions": "Stripe-to-pin-1 convention and board silk need a mated check.",
+      "locator": "Figure bus connectors of A-100 modules, 10 pin version",
+      "provenance": "REFERENCE-DESIGN",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-pz254v-12-10p-cable",
+      "record_id": "rec-pz254v-12-10p",
+      "source_id": "src-pz254v-12-10p-doepfer-bus",
+      "class": "PROJECT_STATE",
+      "value": "Mates a standard 2x5 IDC ribbon socket (Eurorack 10-to-16 or 10-to-10 power cable); the cable is external and not part of the board BOM.",
+      "unit": "NONE",
+      "conditions": "Cable socket identity and mated height are not recorded in this repository.",
+      "locator": "Section Power Supply and System Bus (a100t_e.htm), female sockets paragraph",
+      "provenance": "REFERENCE-DESIGN",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-pz254v-12-10p-procurement-allocation",
+      "record_id": "rec-pz254v-12-10p",
+      "source_id": "src-pz254v-12-10p-project",
+      "class": "PROJECT_STATE",
+      "value": "LCSC C492422 stock 137440, JLCPCB extended 139194 on 2026-12-18; one per board (J4), THT on the B side.",
+      "unit": "NONE",
+      "conditions": "Dated 2026-12-18; stock is an observation, not an allocation, consignment acceptance or order.",
+      "locator": "Section/table audit: procurement row for this line; no allocation record exists",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-pz254v-12-10p-mechanical-fit",
+      "record_id": "rec-pz254v-12-10p",
+      "source_id": "src-pz254v-12-10p-project",
+      "class": "PROJECT_STATE",
+      "value": "Placement, tail projection on the panel side (3.0 tails through the board), cable access and board fit not physically checked on either variant.",
+      "unit": "NONE",
+      "conditions": "Applies to tzdm-ao-1u and tzdm-ao-3u boards; layout is HOLD.",
+      "locator": "Section/table audit: no assembled board exists at base",
+      "provenance": "PROJECT-CHOICE",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    }
+  ]
+}

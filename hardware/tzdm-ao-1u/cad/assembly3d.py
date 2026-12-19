@@ -7,8 +7,8 @@
 
 Needs KiCad's python (pcbnew reads the board and panel) and trimesh. The part geometry, its sources and fidelity
 labels, the board/panel transforms and every check live in hardware/shared/gen/model_geometry.py; this file holds
-only the 1U constants. Drawing-derived models: PTV09A, WQP518MA, B3B-PH-K-S, both LEDs. Everything else is a
-labelled envelope (courtyard x sourced height); the mated PHR-3, cable bend, nuts and washers are trial envelopes.
+only the 1U constants. Drawing-derived models: PTV09A, WQP518MA, PZ254V-12-10P, both LEDs. Everything else is a
+labelled envelope (courtyard x sourced height); the mated IDC socket, cable bend, nuts and washers are trial envelopes.
 Units mm in the report; the GLB is in metres like KiCad's.
 """
 from pathlib import Path
@@ -37,10 +37,12 @@ CFG = dict(
     axis_err=dict(jack=0.10, pot=0.20),
     feature_tol=dict(jack=0.15, pot=0.0),   # thread 6 +/-0.15; shaft 6.0 +0/-0.1
     tol=dict(seat=0.15, board_t=0.10, panel_t=0.10, washer=0.05, nut=0.10, bushing=0.15, collar=0.15),
+    header_ztol=0.2,
+    pot_tab_trim=2.0,       # RV1/RV2 mounting tabs cut to 2.0 past the rear face: below the IDC socket seat (2.5) beside J4        # stack_drawing.py ph_header tolerance (PZ254V pin length +/-0.20)
     knob_gap=0.5,           # A2 knob skirt gap
     min_front_gap=0.5,      # project screen: air between a front body and the panel rear
     pot_body_tol=0.5,       # assumed: the drawing gives no tolerance on 6.8/1.2; +/-0.5 is its only depth tolerance
-    j4_grip=1.0,            # project trial: free margin around the mated PHR-3 outline for insertion and removal
+    j4_grip=1.0,            # project trial: free margin around the mated IDC socket outline for insertion and removal
     light_guide_d=1.8,      # layout.LIGHT_GUIDE_D trial guide, centred in the bore
     glb_limit=5_000_000,
     panel_silk=True,
@@ -52,9 +54,8 @@ CFG = dict(
         'scaled from line work, not dimensioned.',
         'WQP518MA terminal sections (A7 hold) and the sleeve-tab bend are not dimensioned: rear terminals are pad-copper envelopes.',
         'WQP518MA nut, washer and thread pitch are UNSOURCED: nuts and washers are A2 trial envelopes.',
-        'PHR-3 depth and mated height, cable bend volume, B3B-PH-K-S post section: A2 trials or envelopes. '
-        'The JST catalogue answered HTTP 403 on 2026-12-18; values are from the owner-bundle extract.',
-        'B3B-PH-K-S body position relative to pin 1 comes from the KiCad stock footprint (family), not the JST drawing.',
+        'Mated 2x5 IDC socket outline and height, cable bend volume: trials or envelopes.',
+        'PZ254V-12-10P insulator centred on the stock KiCad pin field (family placement), dimensions from the XFCN drawing.',
         'Passive, diode and IC bodies are courtyard envelopes with sourced or class heights (ENVELOPE_HEIGHT), not models.',
         'Light guides, knobs and the plug barrels are not modelled; no fit is proven by this model.',
     ],

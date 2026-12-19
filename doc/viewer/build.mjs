@@ -177,7 +177,7 @@ function missingParts(variant) {
   return manifest.card?.parts_without_3d_model?.length ?? 0;
 }
 
-const PARTS = { board: 'Board', card: 'Card', panel: 'Panel', front: 'Panel-side parts', rear: 'Rear-side parts', hardware: 'Jack nuts and washers (trial)', harness: 'Mated PHR-3 and cable bend (trial)' };
+const PARTS = { board: 'Board', card: 'Card', panel: 'Panel', front: 'Panel-side parts', rear: 'Rear-side parts', hardware: 'Jack nuts and washers (trial)', harness: 'Mated 10-pin IDC socket and cable bend (trial)' };
 const LAYERS = { substrate: 'Board substrate', mask: 'Solder mask', silk: 'Silkscreen', pads: 'Exposed pads', derived: 'Drawing-derived part geometry (not vendor CAD)', envelope: 'Labelled envelopes (courtyard or trial size)' };
 
 function page(spec, variant, config) {

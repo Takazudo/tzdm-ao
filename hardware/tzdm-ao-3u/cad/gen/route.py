@@ -92,11 +92,13 @@ def add_power_pours(board):
 # checked by DRC). They belong to the sessions in cad/route/: re-running route.sh means
 # re-measuring them.
 FIXUPS = [
-    # The router left no connection open for this session. These add AGND return vias
-    # beside decoupler ground pads whose nearest AGND via was over 2.5 mm away (C8 3.02,
-    # C17 3.08 before; free spots found by a clearance search, then checked by DRC).
-    ('AGND', 'B', 0.25, [('pad', 'C8', '1'), (13.816, 14.609), ('via', 13.816, 14.609)]),
-    ('AGND', 'B', 0.25, [('pad', 'C17', '2'), (5.5, 110.715), ('via', 5.5, 110.715)]),
+    # The router left no connection open for this session. These add AGND return vias beside
+    # decoupler ground pads whose nearest AGND via was over 2.5 mm away (C8 3.06, C10 2.58,
+    # C21 3.44 before; free spots found by a clearance search, then checked by DRC). C7 (2.62)
+    # has no spot clear of the CV_CLAMP sense track.
+    ('AGND', 'B', 0.25, [('pad', 'C8', '1'), (13.9, 14.775), ('via', 13.9, 14.775)]),
+    ('AGND', 'B', 0.25, [('pad', 'C10', '1'), (13.875, 11.5), ('via', 13.875, 11.5)]),
+    ('AGND', 'B', 0.25, [('pad', 'C21', '2'), (6.4, 91.475), ('via', 6.4, 91.475)]),
 ]
 
 
@@ -192,6 +194,83 @@ def dsn_structure(text):
     return text
 
 
+def on_segment(p, t, tol=1000):
+    """Point p within tol nm of the centreline of track t."""
+    ax, ay, bx, by = t.GetStart().x, t.GetStart().y, t.GetEnd().x, t.GetEnd().y
+    dx, dy = bx - ax, by - ay
+    k = max(0.0, min(1.0, ((p.x - ax) * dx + (p.y - ay) * dy) / float(dx * dx + dy * dy or 1)))
+    return ((ax + k * dx - p.x) ** 2 + (ay + k * dy - p.y) ** 2) ** 0.5 <= tol
+
+
+_REMOVED = []   # removed items stay referenced: letting SWIG collect them crashes later board calls
+
+
+def remove_dangling(board):
+    """Drop router stubs: signal track segments with an end that touches no same-net copper, repeatedly.
+    Pour nets (AGND, VCC, VEE) are skipped, since their tracks may end in a pour filled later."""
+    pours = {N + 'AGND', N + 'VCC', N + 'VEE'}
+    removed = 0
+    seen = set()
+    for t in list(board.GetTracks()):   # exact duplicates (a segment and its reverse) first
+        if t.GetClass() != 'PCB_TRACK':
+            continue
+        a, b = (t.GetStart().x, t.GetStart().y), (t.GetEnd().x, t.GetEnd().y)
+        key = (t.GetLayer(), t.GetNetCode(), min(a, b), max(a, b))
+        if key in seen:
+            board.Remove(t)
+            _REMOVED.append(t)
+            removed += 1
+        seen.add(key)
+    segs = [t for t in board.GetTracks() if t.GetClass() == 'PCB_TRACK']
+    for t in segs:   # then segments lying wholly on another same-net segment (KiCad flags their ends as dangling)
+        for o in segs:
+            if o is not t and o.GetLayer() == t.GetLayer() and o.GetNetCode() == t.GetNetCode() and \
+                    o.GetLength() > t.GetLength() and all(on_segment(p, o) for p in (t.GetStart(), t.GetEnd())):
+                board.Remove(t)
+                _REMOVED.append(t)
+                removed += 1
+                break
+    while True:
+        items = list(board.GetPads()) + list(board.GetTracks())
+        gone = []
+        for t in board.GetTracks():
+            if t.GetClass() != 'PCB_TRACK' or t.GetNetname() in pours:
+                continue
+            tid = t.m_Uuid.AsString()
+            for end in (t.GetStart(), t.GetEnd()):
+                if not any(o.m_Uuid.AsString() != tid and o.GetNetCode() == t.GetNetCode() and o.IsOnLayer(t.GetLayer())
+                           and o.GetEffectiveShape(t.GetLayer()).Collide(pcbnew.SHAPE_CIRCLE(end, 1), 0) for o in items):
+                    gone.append(t)
+                    break
+        if not gone:
+            return removed
+        for t in gone:
+            board.Remove(t)
+            _REMOVED.append(t)
+        removed += len(gone)
+
+
+def add_j4_plane_trim(board):
+    """In2 keepout from the card edge to J4's left pin column: the plane there is only the gaps
+    between pins, cut off from the main plane by vias between the rows, so it is left unfilled."""
+    x0, x1 = L.CARD_X0, L.J4_PADS[0]
+    y0, y1 = L.J4_ROWS_Y[0] - 1.0, L.J4_ROWS_Y[1] + 1.0
+    z = pcbnew.ZONE(board)
+    z.SetIsRuleArea(True)
+    z.SetLayer(pcbnew.In2_Cu)
+    z.SetDoNotAllowZoneFills(True)
+    z.SetDoNotAllowVias(False)
+    z.SetDoNotAllowTracks(False)
+    z.SetDoNotAllowPads(False)
+    z.SetDoNotAllowFootprints(False)
+    z.SetZoneName('J4 In2 trim')
+    o = z.Outline()
+    o.NewOutline()
+    for x, y in [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]:
+        o.Append(pt(x, y))
+    board.Add(z)
+
+
 def prep(placed, pre, dsn):
     board = pcbnew.LoadBoard(placed)
     ds = board.GetDesignSettings()
@@ -227,7 +306,9 @@ def finish(pre, out, *sessions):
     """Import the sessions in order, fill zones, normalise."""
     board = pcbnew.LoadBoard(pre)
     import_sessions(board, sessions)
+    remove_dangling(board)
     add_preroutes(board, FIXUPS)
+    add_j4_plane_trim(board)
     if POURS:
         add_power_pours(board)
     for z in board.Zones():

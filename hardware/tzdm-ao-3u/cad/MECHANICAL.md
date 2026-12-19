@@ -22,12 +22,12 @@ Sources: Doepfer A-100 mechanical page (panel height 128.5, 2HP 9.80, 4HP 20.00,
 | Side | Parts | Content |
 | --- | --- | --- |
 | F (panel side) | 30 (25 SMD, 5 THT) | RV1, RV2, J1–J3 at the stations. Lamps D9, D14, D19, D20. Bridges D5–D8, D10–D13 and D15–D18, and lamp dividers R19–R27, beside their lamps. This keeps LED loops off the B side. |
-| B (rear) | 67 (66 SMD incl. 6 test pads, J4 THT) | All ICs, the remaining passives and power entry. J4 B3B-PH-K top entry at pin row Y 53.6. |
+| B (rear) | 67 (66 SMD incl. 6 test pads, J4 THT) | All ICs, the remaining passives and power entry. J4 is an XFCN PZ254V-12-10P unboxed 2×5 header in the left strip beside J1, rows along Y: pins 9/10 (+12 V) at frame Y 55.1, pins 1/2 (−12 V, red stripe) at Y 65.26, pin column X 2.0 / 4.54. |
 | Board only | MH1 | Ø3.2 NPTH at (10.00, 31.45) for an M3 × 9.0 hex standoff, with a Ø6.6 keepout on both sides. |
 
 Stations: RV1 Y 20, RV2 42, J1 64, J2 84, J3 104, all on X 10.00. Lamps sit 9.4 below each jack. The OUT and CLIP lamps are split ±2.0, up from A2's ±1.9: at ±1.9 the lamp guide cleared D17 by only 0.05. KiCad courtyards measure 2.405 pot-to-edge, including the courtyard stroke, after the budget. Lamp guides clear neighbouring bodies by ≥0.15.
 
-Assembly: JLCPCB Standard PCBA is required. It is the only two-sided service, and it needs a 70 × 70 minimum, rails and fiducials. A 5 × 1 array with 2 mm gaps and 5 mm rails is 114.0 × 118. Fiducials go on the rails. There are 6 THT parts with 22 PTH joints (pots 2 × 5 including tabs, jacks 3 × 3, J4 3). JLC lists THT as wave-soldered, but B carries SMD on the wave side. Expect selective soldering or a pallet, or 22 hand joints if THT is declined.
+Assembly: JLCPCB Standard PCBA is required. It is the only two-sided service, and it needs a 70 × 70 minimum, rails and fiducials. A 5 × 1 array with 2 mm gaps and 5 mm rails is 114.0 × 118. Fiducials go on the rails. There are 6 THT parts with 29 PTH joints (pots 2 × 5 including tabs, jacks 3 × 3, J4 10). JLC lists THT as wave-soldered, but B carries SMD on the wave side. Expect selective soldering or a pallet, or 29 hand joints if THT is declined.
 
 ## Panel: 4HP FR-4, all openings are NPTH
 
@@ -45,8 +45,8 @@ Assembly: JLCPCB Standard PCBA is required. It is the only two-sided service, an
 | Card F face Z (9.0 jack seat ±0.3) | 9.0 | 9.3 |
 | Card B face Z | 9.8 | 10.2 |
 | THT lead tips (3.5 terminal) | 12.5 | 12.9 |
-| Bare electronics including PH header (6.0, +0.5 allowance) | 15.8 | 16.7 |
-| Installed with mated PHR-3 and bend volume (A2 8/10, worst 8.5/12) | 27.8 | 30.7 |
+| Bare electronics including the J4 header (2.5 insulator + 6.0 pins, ±0.2) | 18.3 | 18.9 |
+| Installed with a mated 10-pin IDC socket and bend volume (trial 12/10, worst 13/12) | 31.8 | 35.2 |
 | Pot shaft beyond panel front (L 20 ±0.5) | 9.4 | 8.44 |
 | Jack thread beyond panel front (4.5 ±0.15) | 2.9 | 2.59 |
 | Thread spare after 0.3 washer and 1.8 nut (assumed) | 0.8 | 0.39 |
@@ -67,8 +67,8 @@ Rails: no Doepfer source gives rail lip dimensions. A2's 0.15 lip uncertainty is
 
 `/usr/bin/python3 hardware/tzdm-ao-3u/cad/gen/assembly3d.py` builds `cad/assembly/tzdm-ao-3u-assembly.glb` (card, panel and part models) and `cad/assembly/manifest.json` from the card and panel files it is given (`--board`, `--panel`). `--check` rebuilds in a temp directory and requires byte equality. The outputs live outside `cad/fab/` because `gen/fab.py` replaces that directory as a whole. `gen/build.sh` runs it last. The geometry and checks are shared with 1U in `hardware/shared/gen/model_geometry.py`; receipts are in `circuit/cad-receipts/geom-*.receipt.json`.
 
-- **Drawing-derived:** PTV09A housing, front plate and D-shaft; WQP518MA body, collar, M6 bushing and sleeve tab; B3B-PH-K-S housing; the 0402 LEDs. Their dimensions and sources are listed in `hardware/tzdm-ao-1u/test/mechanical.md`.
-- **Labelled envelopes:** every other part (courtyard × sourced or class height), through-card leads, the MH1 M3 standoff (Ø6.35 across corners, 9.0), trial jack nuts and washers, and the mated PHR-3 and bend volume.
+- **Drawing-derived:** PTV09A housing, front plate and D-shaft; WQP518MA body, collar, M6 bushing and sleeve tab; the PZ254V-12-10P insulator, pins and tails; the 0402 LEDs. Their dimensions and sources are listed in `hardware/tzdm-ao-1u/test/mechanical.md`.
+- **Labelled envelopes:** every other part (courtyard × sourced or class height), through-card leads, the MH1 M3 standoff (Ø6.35 across corners, 9.0), trial jack nuts and washers, and the mated 10-pin IDC socket and bend volume.
 
 | Check | Result |
 | --- | --- |
@@ -76,19 +76,19 @@ Rails: no Doepfer source gives rail lip dimensions. A2's 0.15 lip uncertainty is
 | Panel axes (pots, jacks, LEDs) | 0.000 offset (limit 0.05) |
 | Bore radial, nominal / worst | 0.40 / 0.075 jacks, 0.40 / 0.15 pots |
 | Light guide column (Ø1.8 trial, centred in the bore) | D9, D14 clear by 0.45. D19 and D20 overlap the **courtyard envelopes** of D16/D17 by up to 0.15; the bodies are not modelled, so this is a hold, not a collision |
-| J4 mated plug | no rear body within 1.0 at plug height; nearest rear body R1 at 0.67 (board level); posts 2.6 in front of the card face, clear |
+| J4 mated socket | no rear body within 1.0 at socket height; R2 lies under the socket outline at board level. The socket overhangs the card edge by 0.33 but stays 0.07 inside the panel face. J4 tails reach 2.2 in front of the card face, clear of the J1 body |
 | Pot shaft beyond the panel front, nominal / worst | 9.40 / 8.44; knob engagement 7.0 |
 | Jack bushing beyond the panel front | 3.9; thread past the trial nut 1.80 / 1.04 |
 | Pot body front to the panel rear | **1.00 / 0.20** (6.8 + 1.2 housing, assumed ±0.5: hold) |
-| Depth, bare / installed | 15.8 / 27.8 nominal, 16.7 / 30.7 worst (equal to the stack above) |
+| Depth, bare / installed | 18.3 / 31.8 nominal, 18.9 / 35.2 worst (equal to the stack above) |
 
-Negative cases, each rejected: jack shifted 0.3, pot shifted 0.5, LED shifted 0.3, panel moved 1.5 towards the card, a body in a light column, a rear body beside the J4 plug, an SMD under a pot, a pot shaft 6 mm shorter.
+Negative cases, each rejected: jack shifted 0.3, pot shifted 0.5, LED shifted 0.3, panel moved 1.5 towards the card, a body in a light column, a rear body beside the J4 socket, an SMD under a pot, a pot shaft 6 mm shorter.
 
 Holds:
 
 - **PTV09A depth.** The drawing's side view gives 6.8 + 1.2 lugs from the seating face. `check_board.py` and `stack.py` use the vertical "6.0 ± 0.5" as the depth (pot front 3.0 behind the panel). The model leaves 1.0 to the panel rear.
 - **Jack thread.** `stack.py` counts 4.5 − 1.6 = 2.9 of thread in front of the panel. The drawing puts the 1.0 collar inside the 1.6 panel, so 3.9 projects, and the spare past the nut is 1.0 larger than the table above. That is conservative, but the stack needs review.
-- Scaled or trial: PTV09A body bottom, front-plate height and lead tips; WQP518MA nut, washer and terminal sections; PHR-3 depth and mated height; bend volume; B3B post section; standoff size.
+- Scaled or trial: PTV09A body bottom, front-plate height and lead tips; WQP518MA nut, washer and terminal sections; IDC socket size and mated height; bend volume; standoff size. The PZ254V drawing is an LCSC-hosted mirror, so its dimensions are NEEDS BENCH.
 - The front M3 screw, knobs and light guides are not modelled.
 
 ## Open before release

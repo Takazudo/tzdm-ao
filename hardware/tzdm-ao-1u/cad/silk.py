@@ -19,7 +19,7 @@ EDGE_GAP = 0.30
 # reproduce their committed boards byte for byte
 REVISION = 'A10' if L.ROUTING == 'a10' else 'A4'
 J4_PINOUT_REACH = 3.0   # mm from the J4 courtyard; check_board.py asserts the same bound
-J4_PINOUT = '1 NEG\n2 GND\n3 POS'   # stacked: a one-line legend (16 mm) has no room beside J4 between the pot tab keepouts
+J4_PINOUT = '+12\nGND\n-12 STRIPE'   # stacked top to bottom like the rows: 9-10 +12 V, 3-8 GND, 1-2 -12 V (ribbon stripe)
 
 
 def mm(v):

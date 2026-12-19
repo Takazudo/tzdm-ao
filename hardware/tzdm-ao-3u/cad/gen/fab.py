@@ -102,7 +102,7 @@ def bom_cpl(comps, tmp, out):
         for key in sorted(groups, key=lambda k: ref_key(groups[k][0])):
             refs = groups[key]
             sides = sorted({placed[r]['Side'] for r in refs if r in placed})
-            tht = any(comps[r]['footprint'].split(':')[1].startswith(('Jack', 'PTV09', 'JST')) for r in refs)
+            tht = any(comps[r]['footprint'].split(':')[1].startswith(('Jack', 'PTV09', 'PinHeader')) for r in refs)
             w.writerow([key[0], ','.join(refs), key[1], key[2], key[3], key[4], len(refs), '+'.join(sides),
                         'THT' if tht else 'SMD'])
     with (out / 'tzdm-ao-3u-cpl-jlcpcb.csv').open('w', newline='') as f:

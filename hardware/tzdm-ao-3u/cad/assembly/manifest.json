@@ -1,14 +1,14 @@
 {
  "assembly": {
-  "board_sha256": "d1c7c9ae0e1d1b2cb220923bf68885575a3269e700902f5de9cde1f7d5568b18",
-  "bytes": 2652536,
+  "board_sha256": "547b38b2ac2be38a916956ec95632ffff3a4cb05667ba23ffa28d90cefb8c41a",
+  "bytes": 2773448,
   "geometry": "model_geometry.py",
-  "geometry_sha256": "f735d262931cc34fa7a6bdd71145807f3b614725a844e134f428f423313b7b02",
+  "geometry_sha256": "504ab8c7b1e9b186f475a008a97804773afa86f64ad7d925e9782f6f065ad5b9",
   "glb": "assembly/tzdm-ao-3u-assembly.glb",
   "panel_sha256": "f5715e5c34ae6f883f424eb896a4c1a16bcab98136845c88ba50807cbdc3a53f",
-  "sha256": "24c4d5cb20e20b7c0b15ad6e4a157e23e7d84fec10ba17651437f870b2d6711b",
+  "sha256": "aaa167333f29ef77867f67f476e7a6566ed0ef58af27d2fdaa418e793c450881",
   "source": "gen/assembly3d.py",
-  "source_sha256": "ddf587da6afb4788e9f5d467b89cf300cecd00c77138d8da70468afdbc83fc64"
+  "source_sha256": "9d9452fcda2aed93257080f7793aeaf017cef5ec7c97d1855df2d0c4ccda6596"
  },
  "parts": {
   "C1": {
@@ -208,7 +208,7 @@
    "side": "F"
   },
   "J4": {
-   "fp": "JST_PH_B3B-PH-K_1x03_P2.00mm_Vertical",
+   "fp": "PinHeader_2x05_P2.54mm_Vertical",
    "side": "B"
   },
   "MH1": {

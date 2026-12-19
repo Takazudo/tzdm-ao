@@ -37,7 +37,8 @@ REF5050_PINS = {'vin': '2', 'temp': '3', 'gnd': '4', 'trim': '5', 'vout': '6', '
 
 # Jacks are identified by reference and their Role field; anything else fails closed.
 JACK_FIXTURE = {'J1': ('J1 IN', 'source'), 'J2': ('J2 OFFSET CV', 'source'), 'J3': ('J3 OUT', 'load')}
-POWER_FIXTURE = {'J4': {'1': 'NEG_RAW', '2': 'AGND', '3': 'POS_RAW'}}
+# Eurorack 10-pin bus: 1-2 -12 V, 3-8 GND, 9-10 +12 V (Doepfer A-100).
+POWER_FIXTURE = {'J4': {'1': 'NEG_RAW', '2': 'NEG_RAW', **{str(n): 'AGND' for n in range(3, 9)}, '9': 'POS_RAW', '10': 'POS_RAW'}}
 
 
 @dataclass
@@ -199,10 +200,10 @@ def classify(comps: dict[str, Comp]):
             if role != c.role or n.get('TN') is not None:
                 raise ValueError(f'{ref}: unexpected jack role {c.role!r} or connected normal')
             elems.append(('JACK', ref, n['T'], n['S'], kind))
-        elif s == 'Conn_01x03' and ref in POWER_FIXTURE:
-            if {p: c.pins[p] for p in '123'} != POWER_FIXTURE[ref]:
+        elif s == 'Conn_02x05_Odd_Even' and ref in POWER_FIXTURE:
+            if {p: c.pins[p] for p in POWER_FIXTURE[ref]} != POWER_FIXTURE[ref]:
                 raise ValueError(f'{ref}: power pinout differs from fixture')
-            elems.append(('POWER', ref, n['3'], n['2'], n['1']))
+            elems.append(('POWER', ref, n['9'], n['3'], n['1']))
         elif s == 'D_Schottky' and c.mpn == 'SS14-E3/61T':
             elems.append(('D', ref, n['2'], n['1'], 'D_SS14_TYP'))
         elif s == 'BAV199-7-F' and c.mpn == 'BAV199-7-F':

@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "pin_maps": [
+    {
+      "pin_map_id": "pinmap-pz254v-12-10p",
+      "record_id": "rec-pz254v-12-10p",
+      "symbol": "Conn_02x05_Odd_Even",
+      "footprint": "PinHeader_2x05_P2.54mm_Vertical",
+      "pins": [
+        {
+          "symbol_pin": "1",
+          "name": "Pin_1",
+          "footprint_pad": "1",
+          "function": "-12V bus row",
+          "net": "NEG_RAW"
+        },
+        {
+          "symbol_pin": "2",
+          "name": "Pin_2",
+          "footprint_pad": "2",
+          "function": "-12V bus row",
+          "net": "NEG_RAW"
+        },
+        {
+          "symbol_pin": "3",
+          "name": "Pin_3",
+          "footprint_pad": "3",
+          "function": "GND bus row",
+          "net": "AGND"
+        },
+        {
+          "symbol_pin": "4",
+          "name": "Pin_4",
+          "footprint_pad": "4",
+          "function": "GND bus row",
+          "net": "AGND"
+        },
+        {
+          "symbol_pin": "5",
+          "name": "Pin_5",
+          "footprint_pad": "5",
+          "function": "GND bus row",
+          "net": "AGND"
+        },
+        {
+          "symbol_pin": "6",
+          "name": "Pin_6",
+          "footprint_pad": "6",
+          "function": "GND bus row",
+          "net": "AGND"
+        },
+        {
+          "symbol_pin": "7",
+          "name": "Pin_7",
+          "footprint_pad": "7",
+          "function": "GND bus row",
+          "net": "AGND"
+        },
+        {
+          "symbol_pin": "8",
+          "name": "Pin_8",
+          "footprint_pad": "8",
+          "function": "GND bus row",
+          "net": "AGND"
+        },
+        {
+          "symbol_pin": "9",
+          "name": "Pin_9",
+          "footprint_pad": "9",
+          "function": "+12V bus row",
+          "net": "POS_RAW"
+        },
+        {
+          "symbol_pin": "10",
+          "name": "Pin_10",
+          "footprint_pad": "10",
+          "function": "+12V bus row",
+          "net": "POS_RAW"
+        }
+      ],
+      "reviewed_by": "not independently reviewed; prepared from the Doepfer bus figure and kicad-cli netlist export"
+    }
+  ]
+}

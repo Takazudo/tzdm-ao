@@ -7,6 +7,7 @@ sidebar_position: 2
 ## Second engineering revision merged; physical hold stays
 
 - Both boards are routed and pass KiCad DRC with schematic parity. [tzdm-ao-1u](/docs/project/tzdm-ao-1u/) is now rev A10: rerouted with the AGND plane on In2 behind the rear ICs ([#30](https://github.com/Takazudo/tzdm-ao/pull/30)). [tzdm-ao-3u](/docs/project/tzdm-ao-3u/) is A5-r2: same copper, updated LCSC fields ([#29](https://github.com/Takazudo/tzdm-ao/pull/29), [#32](https://github.com/Takazudo/tzdm-ao/pull/32)).
+- J4 is now the Eurorack 10-pin bus header (XFCN PZ254V-12-10P, unshrouded 2×5) on both boards, and both boards were re-placed around it and re-routed.
 - Assembly drawings now label all 91 fitted parts per board on the correct side, and BOM/CPL reconciliation rejects duplicates and blank-to-code changes ([#27](https://github.com/Takazudo/tzdm-ao/pull/27)).
 - Both 3D viewers are published and show drawing-derived pot, jack, J4 and LED geometry with labelled envelopes ([#20](https://github.com/Takazudo/tzdm-ao/pull/20), [#31](https://github.com/Takazudo/tzdm-ao/pull/31)). They are previews, not fit proof.
 - Usage-v1 exports exist for the current revisions (1U `main/a10`, 3U `card/a5-r2`) next to the historical a4 / a5-r1 snapshots. Central import and identity review belong to tzdm-central.
@@ -29,7 +30,8 @@ Each rail draws up to 5.3 A for a 1 µs J4 rise against the 150 mA limit. The li
 | WQP518MA hole sizes are held: the drawing callouts are not proven blade sizes; measure jacks from the fitted lot on the fit coupon | `hardware/coupons/wqp518ma-fit/README.md` |
 | PTV09A housing depth conflict (drawing 6.8 + 1.2 mm vs 6.0 in the depth stacks) and scaled model dimensions are holds; models are previews, not fit proof | Each variant's `test/assembly3d.json` |
 | 3U references and protected inputs run long with little AGND behind them; fixing needs a 3U placement change | [1U routing comparison](https://github.com/Takazudo/tzdm-ao/blob/bf5ab5387e87f80efb1cd9c62c1345822eee1d04/hardware/tzdm-ao-1u/test/routing-compare.md) |
-| 1U reroute (AGND on In2): ATTEN_SJ grew from 13.8 to 20.9 mm with 2 vias; its noise and offset need bench measurement | [1U routing comparison](https://github.com/Takazudo/tzdm-ao/blob/bf5ab5387e87f80efb1cd9c62c1345822eee1d04/hardware/tzdm-ao-1u/test/routing-compare.md) |
+| 1U re-pack around the new J4: 1 of 10 100 nF decouplers within 2.1 mm of its pin (6 before), signal over tight AGND 71 % (79 %); a placement pass should recover them | `hardware/tzdm-ao-1u/test/board-review.md` |
+| J4 is unshrouded: D1/D2 block a reversed cable, but a socket shifted by one row is not covered. The cable part and length have no owner record | `hardware/tzdm-ao-1u/test/mechanical.md` |
 
 ## Next: decide inrush, then measure
 

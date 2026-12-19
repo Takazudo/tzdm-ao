@@ -74,3 +74,9 @@
 (rule "lamp to sense"
   (condition "(A.NetName == '/AO/LIN_P' || A.NetName == '/AO/LIN_N' || A.NetName == '/AO/LCV_P' || A.NetName == '/AO/LCV_N' || A.NetName == '/AO/LOUT_P' || A.NetName == '/AO/LOUT_N' || A.NetName == '/AO/LIN_DRV' || A.NetName == '/AO/LCV_DRV' || A.NetName == '/AO/LOUT_DRV' || A.NetName == '/AO/LIN_SNS' || A.NetName == '/AO/LCV_SNS' || A.NetName == '/AO/LOUT_SNS' || A.NetName == '/AO/CLIP_N' || A.NetName == '/AO/CLIP_A') && (B.NetName == '/AO/SUM_SJ' || B.NetName == '/AO/ATTEN_SJ' || B.NetName == '/AO/INV_SJ' || B.NetName == '/AO/REF5' || B.NetName == '/AO/REFN5') && !(A.memberOfFootprint('U4') && B.memberOfFootprint('U4'))")
   (constraint clearance (min 0.5mm)))
+
+# J4 left-column ground pins (5, 7): route.py leaves the In2 strip between them and the card
+# edge unfilled (it is only pin gaps, cut off by vias between the rows), so each keeps one spoke.
+(rule "J4 ground spokes"
+  (condition "A.memberOfFootprint('J4') && A.NetName == '/AO/AGND'")
+  (constraint min_resolved_spokes 1))

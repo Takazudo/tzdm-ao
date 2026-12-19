@@ -9,10 +9,10 @@ Capabilities source: the JLCPCB PCB capabilities and assembly capabilities pages
 | Item | JLC (2026-12-17) | Board | Margin |
 | --- | --- | --- | --- |
 | Track / space, multilayer 1 oz | 0.09 / 0.09 | 0.15 / 0.15 (signal), 0.20 (sense, power) | ≥ 0.06 |
-| Via hole / diameter | 0.15 min, 0.2 preferred; diameter ≥ hole + 0.1; 0.2–0.25 holes under 0.45 cost extra | 0.20 / 0.45 (120 vias) | at the no-surcharge limit |
+| Via hole / diameter | 0.15 min, 0.2 preferred; diameter ≥ hole + 0.1; 0.2–0.25 holes under 0.45 cost extra | 0.20 / 0.45 (139 vias) | at the no-surcharge limit |
 | Via annular ring | (0.45 − 0.20) / 2 = 0.125 | 0.125 | 0 |
-| PTH annular ring | 0.15 min, 0.20 recommended | 0.225 (J4), ≥ 0.30 elsewhere | +0.075 |
-| PTH drills | | 0.75, 1.0, 1.22, 1.42, 1.43; RV1/RV2 tab slots 1.8 × 2.2 | slots are plated, see below |
+| PTH annular ring | 0.15 min, 0.20 recommended | ≥ 0.30 (J4 0.35) | +0.10 |
+| PTH drills | | 1.0, 1.22, 1.42, 1.43; RV1/RV2 tab slots 1.8 × 2.2 | slots are plated, see below |
 | Hole to hole | 0.45 | DRC rule 0.45, clean | |
 | PTH to track / via hole to track | 0.28 / 0.20 | DRC rules 0.28 / 0.20, clean | |
 | Copper to routed edge | ≥ 0.20 | 0.30 rule, plus a 0.15 router inset | +0.10 |
@@ -25,17 +25,18 @@ Capabilities source: the JLCPCB PCB capabilities and assembly capabilities pages
 
 ## Assembly needs two-sided Standard PCBA, an array and THT work
 
-- **Two sides.** The front has 34 parts: 5 panel THT, 4 LEDs, 25 SMT. The rear has 63: 56 SMT, 6 test pads and J4. Economic PCBA is one side only, so this needs Standard PCBA.
+- **Two sides.** The front has 36 parts: 5 panel THT, 4 LEDs, 27 SMT. The rear has 61: 54 SMT, 6 test pads and J4. Economic PCBA is one side only, so this needs Standard PCBA.
 - **Size.** Standard PCBA has a 70 × 70 minimum and needs rails and fiducials. The 70.0 × 21.6 card needs an array with rails, for example 1 × 3 with 5 mm rails (A2 planned 2 × 3 at 12HP). Fiducials go on the rails. The card itself has none.
 - **BOM.** 32 lines and 91 placed parts in `cad/fab/tzdm-ao-1u-bom.csv`; the 6 test pads are bare copper and are excluded from the BOM. The LCSC codes are copied from the schematic only. `check_board.py` checks every code against the component inventory.
 - **3 BOM lines have no LCSC code** in the schematic or the inventory, held blank by project decision (no substitution): `APHHS1005QWF/D` (D9/D14/D19), `BAS16GW-QX` (D5–D8, D10–D13, D15–D18), `WQP518MA` (J1–J3). They need global sourcing or consignment before an assembly order. Four lines that were blank now carry distributor-identity LCSC codes verified on 2026-12-18 (`verification/sourcing/`): `1.2 1%` R6 C137771, `100k 0.05% x4` RN2/RN3 C1731054, `1n 50V C0G` C6 C2181873, `2.2 5% fusible` R1/R2 C4148360. RN2/RN3 and R1/R2 had stock 0 on that date. No codes were invented; unresolved placements per board went from 24 to 18 (`verification/sourcing/sourcing.md`).
 - **CPL.** 91 rows in `cad/fab/tzdm-ao-1u-cpl.csv`: KiCad footprint centre, mm, Y up, Top/Bottom, and KiCad rotation. `check_board.py` cross-checks every row against the board. JLC's rotation convention differs per package from KiCad's for some footprints (SOD-123, SOT-23, TSSOP pin-1 origin). The placement preview must be checked before ordering: this review cannot see JLC's library orientation.
-- **THT.** 22 joints: J1–J3 3 × 3, RV1/RV2 2 × 5 including the tabs, J4 3.
-  - All 22 are hand or selective joints. 19 of them sit on the rear among SMT parts, and every rear SMT courtyard is ≥ 0.605 from a front THT pad.
-  - J4 is a rear part whose 3 joints are soldered on the front.
+- **THT.** 29 joints: J1–J3 3 × 3, RV1/RV2 2 × 5 including the tabs, J4 10.
+  - All 29 are hand or selective joints. 19 of them sit on the rear among SMT parts, and every rear SMT courtyard is ≥ 0.60 from a front THT pad.
+  - J4 is a rear part whose 10 joints are soldered on the front.
+  - After soldering, cut the RV1/RV2 mounting tabs to 2.0 past the rear face: the J4 IDC socket seats 2.5 above it, 0.3 beside the tabs.
   - WQP518MA has no adopted LCSC code (the WQP-WQP518MA listing C53058333 had stock 0 on 2026-12-18), and PTV09A has 8 against 2 per board (`verification/sourcing/sourcing.md`, 2026-12-18).
-- **Assembly drawings.** `cad/fab/assembly/tzdm-ao-1u-assembly-{top,bottom}.{svg,pdf}` are drawn by `hardware/shared/gen/assembly_drawing.py` from drawing-only copies (the production silkscreen is untouched): fab bodies and pads at 3:1, the bottom mirrored, one reference label per CPL part (34 top, 57 bottom) inside or beside the part or on a leader, filled cathode/tip/pin-1 pads, and a reference/value/rotation table. `verification/assembly_drawings.py` checks coverage, label geometry and reproducibility. Silkscreen refdes that would sit under a part body (inside any courtyard on its side) or collide with pads or other silk stay hidden on the board (68 of 97 parts); `check_board.py` fails on any silk text inside a courtyard.
-- **Polarity and pinout.** The footprint silk carries pin-1 and polarity marks for the diodes, LEDs, ICs and J4. The J4 pinout (`1 NEG` / `2 GND` / `3 POS`, stacked) is on the rear silk, the side J4 and its cable sit on, at (46.65, 12.33), 0.1 from the J4 courtyard. The placer reserves that window before the power-entry chain; a one-line legend (16 mm) does not fit beside J4 between the pot tab keepouts. `check_board.py` requires the pinout on J4's side within 3.0 of its courtyard. The rear silk carries "rev A10". "tzdm ao-1u" is on the front silk at 1.0 mm, because no rear site clear of every courtyard holds it.
+- **Assembly drawings.** `cad/fab/assembly/tzdm-ao-1u-assembly-{top,bottom}.{svg,pdf}` are drawn by `hardware/shared/gen/assembly_drawing.py` from drawing-only copies (the production silkscreen is untouched): fab bodies and pads at 3:1, the bottom mirrored, one reference label per CPL part (36 top, 55 bottom) inside or beside the part or on a leader, filled cathode/tip/pin-1 pads, and a reference/value/rotation table. `verification/assembly_drawings.py` checks coverage, label geometry and reproducibility. Silkscreen refdes that would sit under a part body (inside any courtyard on its side) or collide with pads or other silk stay hidden on the board (73 of 97 parts); `check_board.py` fails on any silk text inside a courtyard.
+- **Polarity and pinout.** The footprint silk carries pin-1 and polarity marks for the diodes, LEDs, ICs and J4. The J4 pinout (`+12` / `GND` / `-12 STRIPE`, stacked top to bottom like the pins) is on the rear silk, the side J4 and its cable sit on, at (45.15, 15.33), 0.19 from the J4 courtyard. The placer reserves that window before the power-entry chain. `check_board.py` requires the pinout on J4's side within 3.0 of its courtyard. The rear silk carries "rev A10" and "tzdm ao-1u" at 1.0 mm.
 
 ## The panel is a plain two-layer FR-4 job
 
