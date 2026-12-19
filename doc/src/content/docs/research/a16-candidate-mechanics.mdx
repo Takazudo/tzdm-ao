@@ -1,0 +1,40 @@
+---
+title: "A16 review of A14 replacement candidates"
+description: "Mechanical verdicts on the longer-shaft PTV09A and the XINGLIGHT white LED proposed by the A14 sourcing review."
+sidebar_position: 30
+---
+
+The A14 sourcing review proposed two replacements whose mechanics A16 owns. Both use the current footprints. Nothing here changes a board, the BOM or a 3D model; adopting either part is a separate selection change. Figures come from each variant's committed stack (`hardware/tzdm-ao-1u/test/stack.json`, `hardware/tzdm-ao-3u/test/depth-stack.json`) plus the deltas below.
+
+## PTV09A-4025F-B103 fits both panels; knob seat stays NEEDS BENCH
+
+Bourns PTV09A-4025F-B103 (LCSC C7262626) for RV1/RV2 changes only the shaft length code. The PTV09 data sheet (SHA-256 `411cdb6a…f28558`, the hash of the fitted owner bundle, re-read 2026-12-19) gives the F-type shaft table L 15 / 20 / 25 / 30 mm with flat length F 6 / 7 / 12 / 12 mm, L ± 0.5 from the rear seating datum. Body, housing depth, bushing, tabs, terminals, taper and resistance are the same order code fields as the fitted part.
+
+| Item | Fitted 4020F, 1U / 3U | 4025F, 1U / 3U |
+| --- | --- | --- |
+| Shaft beyond panel front, nominal | 9.4 / 9.4 mm | 14.4 / 14.4 mm |
+| Same, shortest worst case | 8.65 / 8.44 mm | 13.65 / 13.44 mm |
+| D-flat length from the tip | 7 mm | 12 mm |
+| Flat start beyond panel front, shortest | 1.65 / 1.44 mm | 1.65 / 1.44 mm |
+| Shaft in the 6.80 mm panel bore | 6.0 +0/−0.1 mm, unchanged | unchanged |
+
+The flat still starts in front of the panel in the worst case, so the bore sees a round shaft. The longer shaft only adds 5 mm of knob length and lever arm. No knob is chosen yet, so the knob seat and the 0.5 mm skirt gap are `NEEDS BENCH`. On 1U the extra lever arm acts on a card held by three jack nuts, which is already a `NEEDS BENCH` stiffness item.
+
+The 1U tab-trim question does not change. The tabs, terminals and their 3.8 mm rear projection are the same, so the J4 socket key still lands over the RV1.5 or RV2.4 tab end, and the cut stays 1.6 mm or shorter (see [J4 power connector](/docs/verification/j4-power-connector/)).
+
+The alternate PTV09A-4020U-B103 (LCSC C5357831) keeps the 20 mm length and changes the shaft to a 40-tooth insulated knurl. Its panel stack equals the fitted part; it needs a 40-tooth knurled knob instead of a D-flat knob. Verdict: `NEEDS BENCH` for the knob only.
+
+## XL-1005UWC keeps optics and orientation; the land needs an A17/A18 decision
+
+XINGLIGHT XL-1005UWC (LCSC C20613596) for D9/D14/D19. The figures are the A14 extract of the LCSC-hosted data sheet (SHA-256 `c549ed71…0b19a1`, distributor mirror); A16 could not re-download the PDF, so they are not independently re-read.
+
+| Item | Fitted APHHS1005QWF/D | XL-1005UWC |
+| --- | --- | --- |
+| Body | 1.0 × 0.5 × 0.5 mm | 1.0 × 0.5 × 0.4 mm |
+| Pin 1 | Cathode | Cathode |
+| Light-guide length, panel front to LED top, nominal | 10.1 mm | 10.2 mm |
+| Land | Project 0.65 × 0.5 mm pads, 0.3 mm gap, 1.6 mm outer | Vendor 0.3 × 0.55 mm pads, 0.5 mm gap, 1.1 mm outer |
+
+Both are top-emitting 0402 parts with pin 1 as cathode, so the placement rotation, the nets (K on `LIN_N`, `LCV_N`, `LOUT_N`) and the light-bore positions are unchanged. The lower body puts the emitting face 0.1 mm farther from the panel; a flush light guide becomes 0.1 mm longer. The XL height tolerance is not in the A14 extract, so the worst-case guide length is not computed.
+
+The project land is much larger than the vendor land: 0.25 mm longer per pad at each end, with a 0.3 mm gap where the vendor asks for 0.5 mm. On a 0.4 mm-high part that raises tombstoning and solder-bridge risk under the body. Recommendation for A17/A18: give this line its own land with pads at ±0.40 mm, 0.30 × 0.55 mm each, if the part is adopted. Verdict: `NEEDS BENCH` for visibility through the guide and for assembly yield on either land.
