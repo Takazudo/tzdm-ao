@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "routes": [
+    {
+      "route_id": "route-61201023021",
+      "record_id": "rec-61201023021",
+      "aliases": {
+        "mpn": [
+          "61201023021"
+        ],
+        "lcsc": [],
+        "manufacturer": [
+          "Wurth Elektronik"
+        ],
+        "function": [
+          "Eurorack cable IDC socket"
+        ]
+      },
+      "positive": [
+        "check 61201023021 pinout",
+        "Eurorack cable IDC socket 61201023021"
+      ],
+      "negative": [
+        "check unrelated part ZZ9999 pinout"
+      ]
+    },
+    {
+      "route_id": "route-a-100bm10",
+      "record_id": "rec-a-100bm10",
+      "aliases": {
+        "mpn": [
+          "A-100BM10"
+        ],
+        "lcsc": [],
+        "manufacturer": [
+          "Doepfer"
+        ],
+        "function": [
+          "Eurorack bus cable"
+        ]
+      },
+      "positive": [
+        "check A-100BM10 pinout",
+        "Eurorack bus cable A-100BM10"
+      ],
+      "negative": [
+        "check unrelated part ZZ9999 pinout"
+      ]
+    }
+  ]
+}

@@ -16,11 +16,11 @@
         ["Board", "70.00 × 21.60 mm, 4 layers, 0.8 mm"],
         ["Board front face behind panel rear", "9.0 mm (jack body seat)"],
         ["Depth behind panel rear, bare", "18.3 mm nominal, 18.75 mm worst"],
-        ["Depth installed, mated 10-pin IDC socket and bend", "31.8 mm nominal, 35.05 mm worst"]
+        ["Depth installed, mated 10-pin IDC socket and bend", "38.0 mm nominal, 41.15 mm worst (Würth 61201023021 socket with strain relief, height scaled; bend volume trial)"]
       ],
       "infoSource": "hardware/tzdm-ao-1u/test/mechanical.md",
       "notes": [
-        "Fidelity is labelled per part and switchable under Layers. Drawing-derived (parametric primitives from the manufacturer drawings, not vendor CAD): PTV09A-4020F pots (housing, front plate, D-shaft), WQP518MA jacks (body, collar, M6 bushing, sleeve tab), the PZ254V-12-10P 2×5 header and both 0402 LEDs. Labelled envelopes: every other part (courtyard extruded to a sourced or class height), the through-board leads, and the trial jack nuts, washers, mated 10-pin IDC socket and cable-bend volume.",
+        "Fidelity is labelled per part and switchable under Layers. Drawing-derived (parametric primitives from the manufacturer drawings, not vendor CAD): PTV09A-4020F pots (housing, front plate, D-shaft), WQP518MA jacks (body, collar, M6 bushing, sleeve tab), the PZ254V-12-10P 2×5 header and both 0402 LEDs. Labelled envelopes: every other part (courtyard extruded to a sourced or class height), the through-board leads, the mated 10-pin IDC socket drawn to the Würth 61201023021 drawing (polarising key shown on both sides because the cable sets which one it has; strain-relief height scaled), and the trial jack nuts, washers and cable-bend volume.",
         "Some derived dimensions are scaled from drawing line work or are A2 trials; they are listed as holds in hardware/tzdm-ao-1u/test/assembly3d.json with the receipts in circuit/cad-receipts/geom-*.receipt.json. The model is a fit-check aid, not fit proof and not a manufacturer model.",
         "The PTV09A housing is modelled 6.8 + 1.2 mm deep from the drawing's side view, which puts the pot front 1.0 mm behind the panel rear; the depth stack table still carries the older 6.0 reading. That conflict is an open hold.",
         "The board and panel exports show pads, solder mask and (panel and the board-only and panel-only models) silkscreen. Tracks are omitted to keep each file under 5 MB. Light guides, knobs and plugs are not modelled.",
@@ -38,8 +38,8 @@
               "role": "assembly",
               "source": "hardware/tzdm-ao-1u/cad/fab/3d/tzdm-ao-1u-assembly.glb",
               "publish": "viewer/tzdm-ao-1u/tzdm-ao-1u-assembly.glb",
-              "sha256": "94527c578290d7c07eb0a580b4059867f4710160e5482fb9611e09448a03f822",
-              "bytes": 2903164,
+              "sha256": "147fa99beb134f67a394f75c80e7b65c3e2cc6c7536c4c71d23e6b1746ecd139",
+              "bytes": 2904308,
               "entry": ["models", "tzdm-ao-1u-assembly.glb"],
               "fields": { "sha256": "sha256", "bytes": "bytes" },
               "sources": {
@@ -128,11 +128,11 @@
         ["Card", "19.20 × 108.00 mm, 4 layers, 0.8 mm"],
         ["Card front face behind panel rear", "9.0 mm (jack body seat)"],
         ["Depth behind panel rear, bare", "18.3 mm nominal, 18.9 mm worst"],
-        ["Depth installed, mated 10-pin IDC socket and bend", "31.8 mm nominal, 35.2 mm worst"]
+        ["Depth installed, mated 10-pin IDC socket and bend", "38.0 mm nominal, 41.3 mm worst (Würth 61201023021 socket with strain relief, height scaled; bend volume trial)"]
       ],
       "infoSource": "hardware/tzdm-ao-3u/cad/MECHANICAL.md",
       "notes": [
-        "The assembly model places part geometry on the card from cad/gen/assembly3d.py. Drawing-derived (parametric, not vendor CAD): PTV09A-4020F pots, WQP518MA jacks, the PZ254V-12-10P 2×5 header and the 0402 LEDs. Labelled envelopes: every other part, the through-card leads, the M3 standoff, and the trial jack nuts, washers, mated 10-pin IDC socket and cable bend. Switch them under Layers.",
+        "The assembly model places part geometry on the card from cad/gen/assembly3d.py. Drawing-derived (parametric, not vendor CAD): PTV09A-4020F pots, WQP518MA jacks, the PZ254V-12-10P 2×5 header and the 0402 LEDs. Labelled envelopes: every other part, the through-card leads, the M3 standoff, the mated 10-pin IDC socket drawn to the Würth 61201023021 drawing (key shown on both sides; strain-relief height scaled), and the trial jack nuts, washers and cable bend. Switch them under Layers.",
         "Scaled or trial dimensions are holds, listed in hardware/tzdm-ao-3u/test/assembly3d.json with receipts in circuit/cad-receipts/geom-*.receipt.json. The model is a fit-check aid, not fit proof.",
         "The card-and-panel model is the plain KiCad export: {missing} card parts have no stock 3D model in the fab 3D manifest, so it shows pads, solder mask and silkscreen only, with the panel placed 9.0 mm in front of the card face (CARD_SEAT_Z) and a 0.8 mm card.",
         "Tracks and zones are omitted from the viewer exports. Exploded view moves only the panel (and, in the assembly, nuts and washers) along the mounting axis for reading; it is not an assembly sequence."
@@ -149,8 +149,8 @@
               "role": "assembly",
               "source": "hardware/tzdm-ao-3u/cad/assembly/tzdm-ao-3u-assembly.glb",
               "publish": "viewer/tzdm-ao-3u/tzdm-ao-3u-assembly.glb",
-              "sha256": "aaa167333f29ef77867f67f476e7a6566ed0ef58af27d2fdaa418e793c450881",
-              "bytes": 2773448,
+              "sha256": "e137f3e21fc888ef346c01ae5f38b0f35b758e7b540c8a3c644bcbbce18b22fe",
+              "bytes": 2774588,
               "manifest": "hardware/tzdm-ao-3u/cad/assembly/manifest.json",
               "entry": ["assembly"],
               "fields": { "sha256": "sha256", "bytes": "bytes" },

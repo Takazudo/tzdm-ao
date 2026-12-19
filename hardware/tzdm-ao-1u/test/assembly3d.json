@@ -69,9 +69,9 @@
   "bare_worst": 18.75,
   "bare_worst_governed_by": "J4.pin-1",
   "front_tip": -11.0,
-  "installed": 31.8,
+  "installed": 38.0,
   "installed_governed_by": "J4.cable-bend",
-  "installed_worst": 35.05,
+  "installed_worst": 41.15,
   "installed_worst_governed_by": "J4.cable-bend",
   "rear_smt_top": 12.24
  },
@@ -86,38 +86,38 @@
   "PTV09A body bottom (5.5 below the axis), front plate/lug lateral extent and the terminal tip projection are scaled from line work, not dimensioned.",
   "WQP518MA terminal sections (A7 hold) and the sleeve-tab bend are not dimensioned: rear terminals are pad-copper envelopes.",
   "WQP518MA nut, washer and thread pitch are UNSOURCED: nuts and washers are A2 trial envelopes.",
-  "Mated 2x5 IDC socket outline and height, cable bend volume: trials or envelopes.",
+  "Mated socket: Wurth 61201023021 drawing outline (17.38 x 6.0, key 1.0 x 3.70 on either side) with the strain-relief height scaled (18.2 above the rear); the real cable socket and its key side are unchecked; cable bend volume trial. See hardware/shared/test/connector/j4-connector.json.",
   "PZ254V-12-10P insulator centred on the stock KiCad pin field (family placement), dimensions from the XFCN drawing.",
   "Passive, diode and IC bodies are courtyard envelopes with sourced or class heights (ENVELOPE_HEIGHT), not models.",
   "Light guides, knobs and the plug barrels are not modelled; no fit is proven by this model."
  ],
  "inputs": {
   "board_sha256": "01d8e72e9302b1cfcee41a0e140c8209909a142e8c4a5203c61e76c62867c943",
-  "geometry_sha256": "504ab8c7b1e9b186f475a008a97804773afa86f64ad7d925e9782f6f065ad5b9",
+  "geometry_sha256": "131f3f7c5875fe538178b39eca38824927cf3961d111b145c8280cae15ceccf0",
   "panel_sha256": "1e3af1b0ad42112a8eef298609474df8144a9d51b89a586f6104a19001b913cc",
-  "source_sha256": "410d095dbd52056d30535d5a050b60c523a3a4ece2d9e85f56e7f7543f019c65"
+  "source_sha256": "43be1dbbcf42174646994e5944fd2836822c8ddf366de5f0884845269eeab1fd"
  },
  "j4": {
   "blockers": [],
   "grip_margin": 1.0,
   "grip_zone_z": [
    12.3,
-   31.8
+   38.0
   ],
   "nearest_rear_body": [
-   "TP3",
-   -0.7
+   "TP2",
+   -1.69
   ],
   "plug_outline": [
-   134.4,
-   112.125,
-   140.8,
-   127.525
+   134.6,
+   111.135,
+   140.6,
+   128.515
   ],
   "plug_within_board_outline": true,
   "plug_z": [
    12.3,
-   21.8
+   28.0
   ]
  },
  "leds": {

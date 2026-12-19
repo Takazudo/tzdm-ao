@@ -44,6 +44,28 @@
       "function": "power harness crimp contact (superseded with the J4 PH header)",
       "status": "REJECTED",
       "rejection_reason": "Superseded on 2026-12-18 by line-pz254v-12-10p (XFCN PZ254V-12-10P, Eurorack 10-pin unboxed pin header): a JST PH 3-circuit header mates no standard Eurorack bus cable, so J4 moved to the Doepfer 10-pin bus pinout. A shrouded (boxed) 2x5 was rejected because neither card has a 20.4 mm run free of pot and jack pins for its body."
+    },
+    {
+      "candidate_id": "candidate-61201023021",
+      "owner_skill": "component-wurth-wr-bhd-idc-socket",
+      "mpn": "61201023021",
+      "manufacturer": "Wurth Elektronik",
+      "lcsc": "",
+      "package": "2x5 2.54 mm female IDC socket with strain relief (external cable)",
+      "function": "J4 Eurorack cable socket reference envelope (A16)",
+      "status": "REFERENCE",
+      "rejection_reason": "Not a board part: external cable socket used as the documented envelope and compatible termination for J4 (hardware/shared/test/connector/j4-connector.json). No placement, no order."
+    },
+    {
+      "candidate_id": "candidate-a-100bm10",
+      "owner_skill": "component-wurth-wr-bhd-idc-socket",
+      "mpn": "A-100BM10",
+      "manufacturer": "Doepfer",
+      "lcsc": "",
+      "package": "Eurorack bus cable, 10-pin to 16-pin, 20 cm (external)",
+      "function": "named commercial J4 power cable (A16)",
+      "status": "REFERENCE",
+      "rejection_reason": "Not a board part: named commercial 10-to-16 Eurorack cable for installation documentation; its socket geometry is unpublished, so fit is analysed with the Wurth envelope. No placement, no order."
     }
   ]
 }

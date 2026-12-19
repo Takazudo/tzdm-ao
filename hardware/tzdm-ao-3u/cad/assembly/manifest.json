@@ -1,14 +1,14 @@
 {
  "assembly": {
   "board_sha256": "547b38b2ac2be38a916956ec95632ffff3a4cb05667ba23ffa28d90cefb8c41a",
-  "bytes": 2773448,
+  "bytes": 2774588,
   "geometry": "model_geometry.py",
-  "geometry_sha256": "504ab8c7b1e9b186f475a008a97804773afa86f64ad7d925e9782f6f065ad5b9",
+  "geometry_sha256": "131f3f7c5875fe538178b39eca38824927cf3961d111b145c8280cae15ceccf0",
   "glb": "assembly/tzdm-ao-3u-assembly.glb",
   "panel_sha256": "f5715e5c34ae6f883f424eb896a4c1a16bcab98136845c88ba50807cbdc3a53f",
-  "sha256": "aaa167333f29ef77867f67f476e7a6566ed0ef58af27d2fdaa418e793c450881",
+  "sha256": "e137f3e21fc888ef346c01ae5f38b0f35b758e7b540c8a3c644bcbbce18b22fe",
   "source": "gen/assembly3d.py",
-  "source_sha256": "9d9452fcda2aed93257080f7793aeaf017cef5ec7c97d1855df2d0c4ccda6596"
+  "source_sha256": "fa7e6c0fd545679d64516e0d3eeaac1175125192a90d6d0b6c81b7a02a64c944"
  },
  "parts": {
   "C1": {

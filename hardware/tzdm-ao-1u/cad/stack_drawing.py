@@ -28,7 +28,8 @@ P = {
     'led_h': (0.5, 0.05, 'LED0402 shared model height 0.5 (white); supplier drawing not checked here'),
     'rear_smt': (2.5, 0.0, 'assumed envelope: SMA 2.3 class is the tallest rear SMT'),
     'ph_header': (8.5, 0.2, 'XFCN PZ254V-12-10P insulator 2.5 + pins 6.0 +/-0.20 (fact-pz254v-12-10p-body)'),
-    'ph_mated': (12.0, 1.0, 'trial mated 2x5 IDC socket top 12.0 (13.0 worst); no socket drawing retained'),
+    'ph_mated': (18.2, 0.9, 'Wurth 61201023021 mated top: insulator 2.5 + body 6.9 + strain relief 8.8 scaled '
+                             '(src-61201023021-ds; hardware/shared/test/connector/j4-connector.json)'),
     'bend': (10.0, 2.0, 'A2 trial cable bend/strain volume 10 (12 worst)'),
     'knob_gap': (0.5, 0.0, 'A2 requirement: knob skirt gap >= 0.5'),
 }
@@ -140,7 +141,7 @@ def svg(z, r, out):
         (z['pot_shaft_tip'], z['pot_body_front'], yp - 3.0, yp + 3.0, '#f2c58f', 'Ø6 shaft L 20 from seating plane'),
         (z['pot_shaft_tip'], z['pot_shaft_tip'] + 7.0, yp - 5.0, yp + 5.0, '#fbe3c4', 'Ø10 knob on 7 flat (trial)'),
         (z['board_back'], z['ph_top'], yj - 6.35, yj + 6.35, '#b74459', '2x5 pin header 8.5'),
-        (z['ph_top'], z['ph_mated'], yj - 7.7, yj + 7.7, '#e7a0ab', 'mated IDC socket to 12.0 (trial)'),
+        (z['ph_top'], z['ph_mated'], yj - 7.7, yj + 7.7, '#e7a0ab', 'mated IDC socket to 18.2 (Wurth envelope, relief scaled)'),
         (z['ph_mated'], z['installed'], yj - 7.2, yj + 7.2, '#f6d5da', 'cable bend / strain 10 (trial)'),
     ])
     lines = [f'bare electronics {r["bare_depth"]:.1f} (worst {r["bare_depth_worst"]:.1f}) · installed with mated IDC socket + bend '

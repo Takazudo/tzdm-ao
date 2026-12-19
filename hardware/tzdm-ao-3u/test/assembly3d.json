@@ -68,9 +68,9 @@
   "bare_worst": 18.9,
   "bare_worst_governed_by": "J4.pin-1",
   "front_tip": -11.0,
-  "installed": 31.8,
+  "installed": 38.0,
   "installed_governed_by": "J4.cable-bend",
-  "installed_worst": 35.2,
+  "installed_worst": 41.3,
   "installed_worst_governed_by": "J4.cable-bend",
   "rear_smt_top": 12.24
  },
@@ -85,36 +85,36 @@
   "PTV09A body bottom, front plate/lug lateral extent and the terminal tip projection are scaled, not dimensioned.",
   "WQP518MA terminal sections and sleeve-tab bend not dimensioned (A7 hold); nut, washer and thread pitch UNSOURCED.",
   "gen/stack.py counts the jack thread beyond the panel front as 4.5 - 1.6 = 2.9; the drawing puts the 1.0 collar inside the 1.6 panel, so the model gives 3.9 and 1.0 more spare past the nut. Conservative, but the stack needs review.",
-  "Mated 2x5 IDC socket outline and height, cable bend volume and the M3 standoff are trials or envelopes.",
+  "Mated socket: Wurth 61201023021 drawing outline (17.38 x 6.0, key 1.0 x 3.70 on either side) with the strain-relief height scaled (18.2 above the rear); the real cable socket and its key side are unchecked. Cable bend volume and the M3 standoff are trials or envelopes. See hardware/shared/test/connector/j4-connector.json.",
   "Passive, diode and IC bodies are courtyard envelopes; light guides, knobs, the front M3 screw and plugs are not modelled."
  ],
  "inputs": {
   "board_sha256": "547b38b2ac2be38a916956ec95632ffff3a4cb05667ba23ffa28d90cefb8c41a",
-  "geometry_sha256": "504ab8c7b1e9b186f475a008a97804773afa86f64ad7d925e9782f6f065ad5b9",
+  "geometry_sha256": "131f3f7c5875fe538178b39eca38824927cf3961d111b145c8280cae15ceccf0",
   "panel_sha256": "f5715e5c34ae6f883f424eb896a4c1a16bcab98136845c88ba50807cbdc3a53f",
-  "source_sha256": "9d9452fcda2aed93257080f7793aeaf017cef5ec7c97d1855df2d0c4ccda6596"
+  "source_sha256": "fa7e6c0fd545679d64516e0d3eeaac1175125192a90d6d0b6c81b7a02a64c944"
  },
  "j4": {
   "blockers": [],
   "grip_margin": 1.0,
   "grip_zone_z": [
    12.3,
-   31.8
+   38.0
   ],
   "nearest_rear_body": [
    "R2",
-   -0.9
+   -1.89
   ],
   "plug_outline": [
-   100.07,
-   92.48,
-   106.47,
-   107.88
+   100.27,
+   91.49,
+   106.27,
+   108.87
   ],
   "plug_within_board_outline": false,
   "plug_z": [
    12.3,
-   21.8
+   28.0
   ]
  },
  "leds": {

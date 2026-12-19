@@ -1,0 +1,165 @@
+{
+  "schema_version": 1,
+  "pin_maps": [
+    {
+      "pin_map_id": "pinmap-61201023021",
+      "record_id": "rec-61201023021",
+      "symbol": "",
+      "footprint": "",
+      "pins": [
+        {
+          "symbol_pin": "1",
+          "name": "contact 1",
+          "footprint_pad": "1",
+          "function": "bus -12 V",
+          "net": "NEG_RAW"
+        },
+        {
+          "symbol_pin": "2",
+          "name": "contact 2",
+          "footprint_pad": "2",
+          "function": "bus -12 V",
+          "net": "NEG_RAW"
+        },
+        {
+          "symbol_pin": "3",
+          "name": "contact 3",
+          "footprint_pad": "3",
+          "function": "bus GND",
+          "net": "AGND"
+        },
+        {
+          "symbol_pin": "4",
+          "name": "contact 4",
+          "footprint_pad": "4",
+          "function": "bus GND",
+          "net": "AGND"
+        },
+        {
+          "symbol_pin": "5",
+          "name": "contact 5",
+          "footprint_pad": "5",
+          "function": "bus GND",
+          "net": "AGND"
+        },
+        {
+          "symbol_pin": "6",
+          "name": "contact 6",
+          "footprint_pad": "6",
+          "function": "bus GND",
+          "net": "AGND"
+        },
+        {
+          "symbol_pin": "7",
+          "name": "contact 7",
+          "footprint_pad": "7",
+          "function": "bus GND",
+          "net": "AGND"
+        },
+        {
+          "symbol_pin": "8",
+          "name": "contact 8",
+          "footprint_pad": "8",
+          "function": "bus GND",
+          "net": "AGND"
+        },
+        {
+          "symbol_pin": "9",
+          "name": "contact 9",
+          "footprint_pad": "9",
+          "function": "bus +12 V",
+          "net": "POS_RAW"
+        },
+        {
+          "symbol_pin": "10",
+          "name": "contact 10",
+          "footprint_pad": "10",
+          "function": "bus +12 V",
+          "net": "POS_RAW"
+        }
+      ],
+      "mounting": "external",
+      "reviewed_by": "not independently reviewed; prepared by the A16 worker from the drawing and the kicad-cli netlist export"
+    },
+    {
+      "pin_map_id": "pinmap-a-100bm10",
+      "record_id": "rec-a-100bm10",
+      "symbol": "",
+      "footprint": "",
+      "pins": [
+        {
+          "symbol_pin": "1",
+          "name": "contact 1",
+          "footprint_pad": "1",
+          "function": "bus -12 V",
+          "net": "NEG_RAW"
+        },
+        {
+          "symbol_pin": "2",
+          "name": "contact 2",
+          "footprint_pad": "2",
+          "function": "bus -12 V",
+          "net": "NEG_RAW"
+        },
+        {
+          "symbol_pin": "3",
+          "name": "contact 3",
+          "footprint_pad": "3",
+          "function": "bus GND",
+          "net": "AGND"
+        },
+        {
+          "symbol_pin": "4",
+          "name": "contact 4",
+          "footprint_pad": "4",
+          "function": "bus GND",
+          "net": "AGND"
+        },
+        {
+          "symbol_pin": "5",
+          "name": "contact 5",
+          "footprint_pad": "5",
+          "function": "bus GND",
+          "net": "AGND"
+        },
+        {
+          "symbol_pin": "6",
+          "name": "contact 6",
+          "footprint_pad": "6",
+          "function": "bus GND",
+          "net": "AGND"
+        },
+        {
+          "symbol_pin": "7",
+          "name": "contact 7",
+          "footprint_pad": "7",
+          "function": "bus GND",
+          "net": "AGND"
+        },
+        {
+          "symbol_pin": "8",
+          "name": "contact 8",
+          "footprint_pad": "8",
+          "function": "bus GND",
+          "net": "AGND"
+        },
+        {
+          "symbol_pin": "9",
+          "name": "contact 9",
+          "footprint_pad": "9",
+          "function": "bus +12 V",
+          "net": "POS_RAW"
+        },
+        {
+          "symbol_pin": "10",
+          "name": "contact 10",
+          "footprint_pad": "10",
+          "function": "bus +12 V",
+          "net": "POS_RAW"
+        }
+      ],
+      "mounting": "external",
+      "reviewed_by": "not independently reviewed; prepared by the A16 worker from the Doepfer bus page"
+    }
+  ]
+}
