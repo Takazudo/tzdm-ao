@@ -11,7 +11,7 @@
       "route": "viewer/tzdm-ao-1u/",
       "info": [
         ["Format", "Intellijel 1U, 14HP"],
-        ["Revision", "A10 routed board (14HP, AGND plane on In2), silk \"rev A10\"; the KiCad title blocks carry no revision field. Status: physical hold"],
+        ["Revision", "A18 board (14HP, A18 decoupler-group placement, AGND plane on In2), silk \"rev A18\"; the KiCad title blocks carry no revision field. Status: physical hold"],
         ["Panel", "70.80 × 39.65 mm, 1.6 mm FR-4, 13 NPTH holes"],
         ["Board", "70.00 × 21.60 mm, 4 layers, 0.8 mm"],
         ["Board front face behind panel rear", "9.0 mm (jack body seat)"],
@@ -123,7 +123,7 @@
       "route": "viewer/tzdm-ao-3u/",
       "info": [
         ["Format", "Eurorack 3U, 4HP"],
-        ["Revision", "Card A5-r2 (A5-r1 copper with the updated LCSC fields and assembly BOM), panel A5 (KiCad title blocks). Status: physical hold"],
+        ["Revision", "Card A18 (U1 beside the jacks, re-routed in A18), panel A5 (KiCad title blocks). Status: physical hold"],
         ["Panel", "20.00 × 128.50 mm, 1.6 mm FR-4, black mask, all openings NPTH"],
         ["Card", "19.20 × 108.00 mm, 4 layers, 0.8 mm"],
         ["Card front face behind panel rear", "9.0 mm (jack body seat)"],

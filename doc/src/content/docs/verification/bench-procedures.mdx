@@ -38,7 +38,7 @@ The isolation-and-faults row of LIMITS.md includes supply reversal, a lost rail 
    - front protrusion of each shaft and the knob seat,
    - the 1U tab cut (must be 1.6 mm or shorter),
    - the gap from the panel back to the nearest rear-side body (≥ 0.5 mm),
-   - installed depth with the cable bent (3D report: 38.0 mm nominal, 41.3 mm worst).
+   - installed depth with the cable bent (3D reports: 38.0 mm nominal; worst 41.15 mm on 1U, 41.3 mm on 3U).
 6. **1U stiffness.** With the card held only by the three jack nuts, press each pot knob at 5 N axially and record the card deflection.
 7. **PTV09A housing.** Measure the pot housing depth. The drawing gives 6.8 + 1.2 mm, against the 6.0 mm used in the depth stacks.
 
@@ -54,17 +54,33 @@ The isolation-and-faults row of LIMITS.md includes supply reversal, a lost rail 
 
 Run each at 12.0 V first, then at 11.4 V and 12.6 V per rail where the supply allows. Use a 10 kΩ load on OUT. Record actual values, not just pass or fail.
 
-| Procedure | Setup | Limit (LIMITS.md) |
-| --- | --- | --- |
-| Gain and CV unity | ±5 V DC at IN (then CV), the other inputs grounded. Set the gain knob to each end stop and the marked centre | Within 0.005 V/V electrical; physical endpoints 0.03, centre 0.05 |
-| Offset | Inputs grounded. Set the offset knob to each end stop and the centre | Endpoints ±5 V within 35 mV electrical, physical stop ≤ 150 mV, centre ≤ 250 mV |
-| Input impedance | ±1 V and ±5 V DC through a known series resistor at IN and at CV | 98–102 kΩ DC; 95–105 kΩ at 1 kHz |
-| Clip onset | Ramp the sum through ±10 V at about 1 V/ms. Watch CLIP_N and the D20 lamp | 9.90–10.10 V at OUT_INTERNAL, release within 100 mV |
-| Overload recovery | ±12 V at IN with gain +1 for 100 ms (a Eurorack-level signal), then ±2 V | Recovery within 20 mV in ≤ 1 ms, no latch |
-| Step and stability | 0 to ±5 V step, 1 µs rise, at 0 pF and 10 nF on OUT | ≤ 15 % overshoot, within 1 % in 100 µs, no oscillation |
-| THD+N | 1 kHz, 9 V peak at OUT, gain +1, IN 5 V plus CV 4 V | ≤ 0.2 %, no flat tops |
-| Noise | Inputs grounded; gain at −1, 0 and +1; offset centred; 20 Hz–20 kHz | ≤ 100 µVrms |
-| Kelvin sense | With the 10 kΩ load at the jack tip, compare OUT_TIP to OUT_INTERNAL across ±9 V | Within the 100 mV combined budget |
+- **Gain and CV unity.**
+  - Setup: ±5 V DC at IN (then CV), the other inputs grounded. Set the gain knob to each end stop and the marked centre.
+  - Limit: Within 0.005 V/V electrical; physical endpoints 0.03, centre 0.05.
+- **Offset.**
+  - Setup: Inputs grounded. Set the offset knob to each end stop and the centre.
+  - Limit: Endpoints ±5 V within 35 mV electrical, physical stop ≤ 150 mV, centre ≤ 250 mV.
+- **Input impedance.**
+  - Setup: ±1 V and ±5 V DC through a known series resistor at IN and at CV.
+  - Limit: 98–102 kΩ DC; 95–105 kΩ at 1 kHz.
+- **Clip onset.**
+  - Setup: Ramp the sum through ±10 V at about 1 V/ms. Watch CLIP_N and the D20 lamp.
+  - Limit: 9.90–10.10 V at OUT_INTERNAL, release within 100 mV.
+- **Overload recovery.**
+  - Setup: ±12 V at IN with gain +1 for 100 ms (a Eurorack-level signal), then ±2 V.
+  - Limit: Recovery within 20 mV in ≤ 1 ms, no latch.
+- **Step and stability.**
+  - Setup: 0 to ±5 V step, 1 µs rise, at 0 pF and 10 nF on OUT.
+  - Limit: ≤ 15 % overshoot, within 1 % in 100 µs, no oscillation.
+- **THD+N.**
+  - Setup: 1 kHz, 9 V peak at OUT, gain +1, IN 5 V plus CV 4 V.
+  - Limit: ≤ 0.2 %, no flat tops.
+- **Noise.**
+  - Setup: Inputs grounded; gain at −1, 0 and +1; offset centred; 20 Hz–20 kHz.
+  - Limit: ≤ 100 µVrms.
+- **Kelvin sense.**
+  - Setup: With the 10 kΩ load at the jack tip, compare OUT_TIP to OUT_INTERNAL across ±9 V.
+  - Limit: Within the 100 mV combined budget.
 
 ## Lamp visibility at 0.53 mA is the XL-1005UWC bench hold
 
@@ -78,4 +94,4 @@ A visibility failure reopens the lamp choice. It does not change the current lim
 
 ## Results go to the issues, not this page
 
-Record each measurement with the board revision (silk "rev A18" or "A18"), serial and instrument in a comment on [#7](https://github.com/Takazudo/tzdm-ao/issues/7). Physical holds in #4 and #7 stay open until the owner reviews those records.
+Record each measurement with the board revision (silk "rev A18" or "A18"), serial and instrument in a comment on [#7](https://github.com/Takazudo/tzdm-ao/issues/7). Physical holds in [#4](https://github.com/Takazudo/tzdm-ao/issues/4) and [#7](https://github.com/Takazudo/tzdm-ao/issues/7) stay open until the owner reviews those records.
