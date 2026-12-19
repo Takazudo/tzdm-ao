@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "skill": "component-yageo-ac1210fr-07499rl",
+  "records": [
+    {
+      "record_id": "rec-ac1210fr-07499rl",
+      "line_id": null,
+      "candidate_id": "candidate-ac1210fr-07499rl",
+      "kind": "standalone",
+      "parent_record_id": null,
+      "mpn": "AC1210FR-07499RL",
+      "manufacturer": "YAGEO",
+      "lcsc": "C230259",
+      "package": "1210",
+      "source_ids": [
+        "src-ac1210fr-07499rl-ds",
+        "src-ac1210fr-07499rl-specsheet",
+        "src-ac1210fr-07499rl-jlcpcb",
+        "src-ac1210fr-07499rl-a14-catalog",
+        "src-ac1210fr-07499rl-project",
+        "src-ac1210fr-07499rl-a2-limits"
+      ],
+      "fact_ids": [
+        "fact-ac1210fr-07499rl-manufacturer",
+        "fact-ac1210fr-07499rl-orderable-identity",
+        "fact-ac1210fr-07499rl-power",
+        "fact-ac1210fr-07499rl-voltage",
+        "fact-ac1210fr-07499rl-tolerance-tcr",
+        "fact-ac1210fr-07499rl-short-time-overload",
+        "fact-ac1210fr-07499rl-pulse-rating",
+        "fact-ac1210fr-07499rl-dimensions",
+        "fact-ac1210fr-07499rl-fault-power-each",
+        "fact-ac1210fr-07499rl-steady-fault-margin",
+        "fact-ac1210fr-07499rl-lcsc-identity",
+        "fact-ac1210fr-07499rl-procurement",
+        "fact-ac1210fr-07499rl-selection",
+        "fact-ac1210fr-07499rl-mechanical-fit"
+      ],
+      "interaction_ids": [
+        "int-ac1210fr-07499rl-output-isolation"
+      ],
+      "open_domains": [
+        "fault energy",
+        "procurement",
+        "mechanical fit"
+      ]
+    }
+  ]
+}

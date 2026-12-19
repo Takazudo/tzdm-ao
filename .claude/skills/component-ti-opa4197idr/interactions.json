@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "interactions": [
+    {
+      "interaction_id": "int-opa4197idr-package-swap",
+      "record_ids": [
+        "rec-opa4197idr"
+      ],
+      "fact_ids": [
+        "fact-opa4197idr-pinout",
+        "fact-opa4197idr-bias-current",
+        "fact-opa4197idr-package-land"
+      ],
+      "conditions": "Same die, pin numbering and nets as OPA4197IPWR at U1-U3; only the land and body change (8.65 x 3.9 mm). Bypass distance, summing-junction compactness and Kelvin routing must be re-measured in A18 on both boards.",
+      "verdict": "NEEDS BENCH"
+    }
+  ]
+}

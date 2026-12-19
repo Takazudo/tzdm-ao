@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "coverage": [
+    {
+      "coverage_id": "cov-1n4148w-c81598-exact-orderable-identity",
+      "record_id": "rec-1n4148w-c81598",
+      "domain": "exact orderable identity",
+      "status": "OPEN",
+      "reason": "Distributor identity confirmed; manufacturer entity and ordering code rest on a mirror copy (manufacturer primary SOURCE UNAVAILABLE).",
+      "fact_ids": [
+        "fact-1n4148w-c81598-manufacturer",
+        "fact-1n4148w-c81598-orderable-identity",
+        "fact-1n4148w-c81598-lcsc-identity"
+      ],
+      "blocking_fact_ids": [
+        "fact-1n4148w-c81598-manufacturer",
+        "fact-1n4148w-c81598-orderable-identity"
+      ]
+    },
+    {
+      "coverage_id": "cov-1n4148w-c81598-pinout",
+      "record_id": "rec-1n4148w-c81598",
+      "domain": "pinout",
+      "status": "OPEN",
+      "reason": "Pin 1 cathode from the mirror copy only.",
+      "fact_ids": [
+        "fact-1n4148w-c81598-pinout"
+      ],
+      "blocking_fact_ids": [
+        "fact-1n4148w-c81598-pinout"
+      ]
+    },
+    {
+      "coverage_id": "cov-1n4148w-c81598-electrical-limits",
+      "record_id": "rec-1n4148w-c81598",
+      "domain": "electrical limits",
+      "status": "OPEN",
+      "reason": "Limits, VF and leakage from the mirror copy; no VF guarantee below 1 mA.",
+      "fact_ids": [
+        "fact-1n4148w-c81598-limits",
+        "fact-1n4148w-c81598-vf",
+        "fact-1n4148w-c81598-ir-ct"
+      ],
+      "blocking_fact_ids": [
+        "fact-1n4148w-c81598-limits",
+        "fact-1n4148w-c81598-vf",
+        "fact-1n4148w-c81598-ir-ct"
+      ]
+    },
+    {
+      "coverage_id": "cov-1n4148w-c81598-package-and-land",
+      "record_id": "rec-1n4148w-c81598",
+      "domain": "package and land",
+      "status": "OPEN",
+      "reason": "Outline from the mirror copy; no manufacturer land pattern.",
+      "fact_ids": [
+        "fact-1n4148w-c81598-package-land"
+      ],
+      "blocking_fact_ids": [
+        "fact-1n4148w-c81598-package-land"
+      ]
+    },
+    {
+      "coverage_id": "cov-1n4148w-c81598-procurement",
+      "record_id": "rec-1n4148w-c81598",
+      "domain": "procurement",
+      "status": "OPEN",
+      "reason": "Stock is a dated catalogue observation; no allocation (UNSOURCED).",
+      "fact_ids": [
+        "fact-1n4148w-c81598-procurement"
+      ],
+      "blocking_fact_ids": [
+        "fact-1n4148w-c81598-procurement"
+      ]
+    },
+    {
+      "coverage_id": "cov-1n4148w-c81598-selection",
+      "record_id": "rec-1n4148w-c81598",
+      "domain": "selection",
+      "status": "COVERED",
+      "reason": "Candidate status recorded; adoption is an A17 manager decision.",
+      "fact_ids": [
+        "fact-1n4148w-c81598-selection"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-1n4148w-c81598-mechanical-fit",
+      "record_id": "rec-1n4148w-c81598",
+      "domain": "mechanical fit",
+      "status": "OPEN",
+      "reason": "No board or assembly with this candidate exists.",
+      "fact_ids": [
+        "fact-1n4148w-c81598-mechanical-fit"
+      ],
+      "blocking_fact_ids": [
+        "fact-1n4148w-c81598-mechanical-fit"
+      ]
+    }
+  ]
+}

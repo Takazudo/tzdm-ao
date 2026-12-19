@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "interactions": [
+    {
+      "interaction_id": "int-rt0603brd07100kl-clip-divider",
+      "record_ids": [
+        "rec-rt0603brd07100kl"
+      ],
+      "fact_ids": [
+        "fact-rt0603brd07100kl-tolerance-tcr",
+        "fact-rt0603brd07100kl-stability"
+      ],
+      "conditions": "R28/R29 halve OUT_INTERNAL into CLIP_HALF for the LM393B windows at REF5/REFN5 (A2 clip onset 9.90-10.10 V). With 0.1% parts the opposing-tolerance ratio error is about +/-0.2% (about 20 mV at 10 V) before comparator offset, reference error, hysteresis and drift; the full corner budget belongs to A15.",
+      "verdict": "NEEDS BENCH"
+    }
+  ]
+}

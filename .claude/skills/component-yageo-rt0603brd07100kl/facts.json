@@ -1,0 +1,170 @@
+{
+  "schema_version": 1,
+  "facts": [
+    {
+      "fact_id": "fact-rt0603brd07100kl-manufacturer",
+      "record_id": "rec-rt0603brd07100kl",
+      "source_id": "src-rt0603brd07100kl-specsheet",
+      "class": "PROJECT_STATE",
+      "value": "YAGEO",
+      "unit": "NONE",
+      "conditions": "Supplier field of the exact-part specsheet.",
+      "locator": "src-rt0603brd07100kl-specsheet General Information Supplier row",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-rt0603brd07100kl-orderable-identity",
+      "record_id": "rec-rt0603brd07100kl",
+      "source_id": "src-rt0603brd07100kl-specsheet",
+      "class": "PROJECT_STATE",
+      "value": {
+        "mpn": "RT0603BRD07100KL",
+        "decode": "RT 0603, B = 0.1%, R = paper reel, D = 25 ppm/C, 07 = 7 inch reel, 100K, L default"
+      },
+      "unit": "NONE",
+      "conditions": "Exact MPN titled specsheet; series ordering key on data sheet index 1.",
+      "locator": "src-rt0603brd07100kl-specsheet title block",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-rt0603brd07100kl-ratings",
+      "record_id": "rec-rt0603brd07100kl",
+      "source_id": "src-rt0603brd07100kl-ds",
+      "class": "RECOMMENDED_OPERATION",
+      "value": {
+        "power_W": 0.1,
+        "max_working_V": 75,
+        "max_overload_V": 150,
+        "temp_C": "-55..155"
+      },
+      "unit": "W / V / C",
+      "conditions": "RT0603; power at 70 C.",
+      "locator": "src-rt0603brd07100kl-ds Table 2 RT0603 row, physical PDF index 4, printed 5",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-rt0603brd07100kl-tolerance-tcr",
+      "record_id": "rec-rt0603brd07100kl",
+      "source_id": "src-rt0603brd07100kl-ds",
+      "class": "GUARANTEED_ELECTRICAL",
+      "value": {
+        "tolerance_pct": 0.1,
+        "tcr_ppm_per_C": 25,
+        "range": "1 Ohm-1 MOhm for 0.1% at 25 ppm/C"
+      },
+      "unit": "% / ppm/C",
+      "conditions": "RT0603 25 ppm/C row, 0.1% column.",
+      "locator": "src-rt0603brd07100kl-ds Table 2 RT0603 +/-25 ppm row, physical PDF index 4, printed 5",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-rt0603brd07100kl-stability",
+      "record_id": "rec-rt0603brd07100kl",
+      "source_id": "src-rt0603brd07100kl-ds",
+      "class": "GUARANTEED_ELECTRICAL",
+      "value": {
+        "life_1000h_70C_dR": "+/-(0.5% + 0.05 Ohm)",
+        "short_time_overload_dR": "+/-(0.5% + 0.05 Ohm)"
+      },
+      "unit": "NONE",
+      "conditions": "Qualification test limits; larger than the 0.1% initial tolerance.",
+      "locator": "src-rt0603brd07100kl-ds Tests and requirements, Life/Endurance and Short Time Overload rows, physical PDF index 6-7, printed 7-8",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-rt0603brd07100kl-dimensions",
+      "record_id": "rec-rt0603brd07100kl",
+      "source_id": "src-rt0603brd07100kl-ds",
+      "class": "PROJECT_STATE",
+      "value": {
+        "L": "1.60 +/-0.10",
+        "W": "0.80 +/-0.10",
+        "H": "0.45 +/-0.10",
+        "land": "fitted tzdm-ao:R_0603_1608Metric is the intended land"
+      },
+      "unit": "mm",
+      "conditions": "RT0603.",
+      "locator": "src-rt0603brd07100kl-ds Table 1 RT0603 row, physical PDF index 3, printed 4",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-rt0603brd07100kl-lcsc-identity",
+      "record_id": "rec-rt0603brd07100kl",
+      "source_id": "src-rt0603brd07100kl-jlcpcb",
+      "class": "PROJECT_STATE",
+      "value": {
+        "lcsc": "C122538",
+        "manufacturer": "YAGEO",
+        "mpn": "RT0603BRD07100KL",
+        "variant": "JLCPCB part detail C122538 titles RT0603BRD07100KL with brand YAGEO; dated 2026-12-19 observation, not an allocation."
+      },
+      "unit": "NONE",
+      "conditions": "Distributor identity only; not stock allocation or assembly acceptance.",
+      "locator": "src-rt0603brd07100kl-jlcpcb title block and meta description row",
+      "provenance": "DISTRIBUTOR-IDENTITY",
+      "verdict": "CONFIRMED - distributor identity only",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-rt0603brd07100kl-procurement",
+      "record_id": "rec-rt0603brd07100kl",
+      "source_id": "src-rt0603brd07100kl-a14-catalog",
+      "class": "PROJECT_STATE",
+      "value": "JLCPCB Extended library, stock 744861 on 2026-12-19 (A14 snapshot); two per board (R28, R29).",
+      "unit": "NONE",
+      "conditions": "Dated catalogue observation; not an allocation, quotation, cart or order.",
+      "locator": "src-rt0603brd07100kl-a14-catalog row C122538",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-rt0603brd07100kl-selection",
+      "record_id": "rec-rt0603brd07100kl",
+      "source_id": "src-rt0603brd07100kl-project",
+      "class": "PROJECT_STATE",
+      "value": "A15 candidate for the R28/R29 CLIP divider (replacing RC0603FR-07100KL there only); other positions need their own analysis.",
+      "unit": "NONE",
+      "conditions": "Candidate only: no inventory line, placement, schematic, generator or board change in this record.",
+      "locator": "Section A14 ranked candidate table row (doc research/a14-sourcing-cost.mdx); issue #39",
+      "provenance": "PROJECT-CHOICE",
+      "verdict": "NOT APPLICABLE",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-rt0603brd07100kl-mechanical-fit",
+      "record_id": "rec-rt0603brd07100kl",
+      "source_id": "src-rt0603brd07100kl-project",
+      "class": "PROJECT_STATE",
+      "value": "Reuse of the fitted 0603 land not checked on an assembled board.",
+      "unit": "NONE",
+      "conditions": "Applies to tzdm-ao-1u and tzdm-ao-3u; no board with this part exists.",
+      "locator": "Section/table audit: no layout or assembled board with this candidate",
+      "provenance": "PROJECT-CHOICE",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    }
+  ]
+}

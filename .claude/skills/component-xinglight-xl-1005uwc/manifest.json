@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "skill": "component-xinglight-xl-1005uwc",
+  "records": [
+    {
+      "record_id": "rec-xl-1005uwc-c20613596",
+      "line_id": null,
+      "candidate_id": "candidate-xl-1005uwc-c20613596",
+      "kind": "standalone",
+      "parent_record_id": null,
+      "mpn": "XL-1005UWC",
+      "manufacturer": "XINGLIGHT",
+      "lcsc": "C20613596",
+      "package": "0402 (1.0 x 0.5 x 0.4 mm)",
+      "source_ids": [
+        "src-xl-1005uwc-c20613596-ds",
+        "src-xl-1005uwc-c20613596-primary-unavailable",
+        "src-xl-1005uwc-c20613596-jlcpcb",
+        "src-xl-1005uwc-c20613596-a14-catalog",
+        "src-xl-1005uwc-c20613596-project"
+      ],
+      "fact_ids": [
+        "fact-xl-1005uwc-c20613596-manufacturer",
+        "fact-xl-1005uwc-c20613596-orderable-identity",
+        "fact-xl-1005uwc-c20613596-catalogue-mismatch",
+        "fact-xl-1005uwc-c20613596-limits",
+        "fact-xl-1005uwc-c20613596-optical-20ma",
+        "fact-xl-1005uwc-c20613596-low-current",
+        "fact-xl-1005uwc-c20613596-polarity-land",
+        "fact-xl-1005uwc-c20613596-lcsc-identity",
+        "fact-xl-1005uwc-c20613596-procurement",
+        "fact-xl-1005uwc-c20613596-selection",
+        "fact-xl-1005uwc-c20613596-mechanical-fit"
+      ],
+      "interaction_ids": [
+        "int-xl-1005uwc-c20613596-indicator"
+      ],
+      "open_domains": [
+        "exact orderable identity",
+        "electrical limits",
+        "pinout",
+        "package and land",
+        "procurement",
+        "mechanical fit"
+      ]
+    }
+  ]
+}

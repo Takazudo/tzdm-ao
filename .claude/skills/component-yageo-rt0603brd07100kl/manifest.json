@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "skill": "component-yageo-rt0603brd07100kl",
+  "records": [
+    {
+      "record_id": "rec-rt0603brd07100kl",
+      "line_id": null,
+      "candidate_id": "candidate-rt0603brd07100kl",
+      "kind": "standalone",
+      "parent_record_id": null,
+      "mpn": "RT0603BRD07100KL",
+      "manufacturer": "YAGEO",
+      "lcsc": "C122538",
+      "package": "0603",
+      "source_ids": [
+        "src-rt0603brd07100kl-ds",
+        "src-rt0603brd07100kl-specsheet",
+        "src-rt0603brd07100kl-jlcpcb",
+        "src-rt0603brd07100kl-a14-catalog",
+        "src-rt0603brd07100kl-project"
+      ],
+      "fact_ids": [
+        "fact-rt0603brd07100kl-manufacturer",
+        "fact-rt0603brd07100kl-orderable-identity",
+        "fact-rt0603brd07100kl-ratings",
+        "fact-rt0603brd07100kl-tolerance-tcr",
+        "fact-rt0603brd07100kl-stability",
+        "fact-rt0603brd07100kl-dimensions",
+        "fact-rt0603brd07100kl-lcsc-identity",
+        "fact-rt0603brd07100kl-procurement",
+        "fact-rt0603brd07100kl-selection",
+        "fact-rt0603brd07100kl-mechanical-fit"
+      ],
+      "interaction_ids": [
+        "int-rt0603brd07100kl-clip-divider"
+      ],
+      "open_domains": [
+        "procurement",
+        "mechanical fit"
+      ]
+    }
+  ]
+}

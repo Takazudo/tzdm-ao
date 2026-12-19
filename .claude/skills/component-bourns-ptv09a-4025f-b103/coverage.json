@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "coverage": [
+    {
+      "coverage_id": "cov-ptv09a-4025f-b103-exact-orderable-identity",
+      "record_id": "rec-ptv09a-4025f-b103",
+      "domain": "exact orderable identity",
+      "status": "COVERED",
+      "reason": "Bourns order key decodes the exact MPN; JLCPCB page confirms C7262626.",
+      "fact_ids": [
+        "fact-ptv09a-4025f-b103-manufacturer",
+        "fact-ptv09a-4025f-b103-orderable-identity",
+        "fact-ptv09a-4025f-b103-lcsc-identity"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-ptv09a-4025f-b103-pinout",
+      "record_id": "rec-ptv09a-4025f-b103",
+      "domain": "pinout",
+      "status": "COVERED",
+      "reason": "Terminal order and rotation sense as the fitted part.",
+      "fact_ids": [
+        "fact-ptv09a-4025f-b103-pinout-rotation"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-ptv09a-4025f-b103-electrical-limits",
+      "record_id": "rec-ptv09a-4025f-b103",
+      "domain": "electrical limits",
+      "status": "COVERED",
+      "reason": "Ratings retained.",
+      "fact_ids": [
+        "fact-ptv09a-4025f-b103-ratings"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-ptv09a-4025f-b103-package-and-land",
+      "record_id": "rec-ptv09a-4025f-b103",
+      "domain": "package and land",
+      "status": "COVERED",
+      "reason": "Same land as the fitted footprint; shaft 25 mm with 12 mm flat.",
+      "fact_ids": [
+        "fact-ptv09a-4025f-b103-shaft",
+        "fact-ptv09a-4025f-b103-pcb-layout"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-ptv09a-4025f-b103-panel-stack",
+      "record_id": "rec-ptv09a-4025f-b103",
+      "domain": "panel stack",
+      "status": "OPEN",
+      "reason": "Protrusion from offline A16 arithmetic; knob seat needs bench.",
+      "fact_ids": [
+        "fact-ptv09a-4025f-b103-panel-protrusion"
+      ],
+      "blocking_fact_ids": [
+        "fact-ptv09a-4025f-b103-panel-protrusion"
+      ]
+    },
+    {
+      "coverage_id": "cov-ptv09a-4025f-b103-procurement",
+      "record_id": "rec-ptv09a-4025f-b103",
+      "domain": "procurement",
+      "status": "OPEN",
+      "reason": "Stock is a dated catalogue observation; no allocation (UNSOURCED).",
+      "fact_ids": [
+        "fact-ptv09a-4025f-b103-procurement"
+      ],
+      "blocking_fact_ids": [
+        "fact-ptv09a-4025f-b103-procurement"
+      ]
+    },
+    {
+      "coverage_id": "cov-ptv09a-4025f-b103-selection",
+      "record_id": "rec-ptv09a-4025f-b103",
+      "domain": "selection",
+      "status": "COVERED",
+      "reason": "Candidate status recorded; adoption is an A17 manager decision.",
+      "fact_ids": [
+        "fact-ptv09a-4025f-b103-selection"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-ptv09a-4025f-b103-mechanical-fit",
+      "record_id": "rec-ptv09a-4025f-b103",
+      "domain": "mechanical fit",
+      "status": "OPEN",
+      "reason": "No board or assembly with this candidate exists.",
+      "fact_ids": [
+        "fact-ptv09a-4025f-b103-mechanical-fit"
+      ],
+      "blocking_fact_ids": [
+        "fact-ptv09a-4025f-b103-mechanical-fit"
+      ]
+    }
+  ]
+}

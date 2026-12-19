@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "coverage": [
+    {
+      "coverage_id": "cov-ac1210fr-07499rl-exact-orderable-identity",
+      "record_id": "rec-ac1210fr-07499rl",
+      "domain": "exact orderable identity",
+      "status": "COVERED",
+      "reason": "Exact-part specsheet and ordering decode name AC1210FR-07499RL; JLCPCB page confirms C230259.",
+      "fact_ids": [
+        "fact-ac1210fr-07499rl-manufacturer",
+        "fact-ac1210fr-07499rl-orderable-identity",
+        "fact-ac1210fr-07499rl-lcsc-identity"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-ac1210fr-07499rl-electrical-limits",
+      "record_id": "rec-ac1210fr-07499rl",
+      "domain": "electrical limits",
+      "status": "COVERED",
+      "reason": "Power, voltage, tolerance and TCR retained with conditions.",
+      "fact_ids": [
+        "fact-ac1210fr-07499rl-power",
+        "fact-ac1210fr-07499rl-voltage",
+        "fact-ac1210fr-07499rl-tolerance-tcr"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-ac1210fr-07499rl-fault-energy",
+      "record_id": "rec-ac1210fr-07499rl",
+      "domain": "fault energy",
+      "status": "OPEN",
+      "reason": "No pulse-load curve (UNSOURCED); steady short margin needs bench and A15.",
+      "fact_ids": [
+        "fact-ac1210fr-07499rl-short-time-overload",
+        "fact-ac1210fr-07499rl-pulse-rating",
+        "fact-ac1210fr-07499rl-fault-power-each",
+        "fact-ac1210fr-07499rl-steady-fault-margin"
+      ],
+      "blocking_fact_ids": [
+        "fact-ac1210fr-07499rl-pulse-rating",
+        "fact-ac1210fr-07499rl-steady-fault-margin"
+      ]
+    },
+    {
+      "coverage_id": "cov-ac1210fr-07499rl-package-and-land",
+      "record_id": "rec-ac1210fr-07499rl",
+      "domain": "package and land",
+      "status": "COVERED",
+      "reason": "AC1210 outline equals the fitted RC1210 body class.",
+      "fact_ids": [
+        "fact-ac1210fr-07499rl-dimensions"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-ac1210fr-07499rl-procurement",
+      "record_id": "rec-ac1210fr-07499rl",
+      "domain": "procurement",
+      "status": "OPEN",
+      "reason": "Stock is a dated catalogue observation; no allocation (UNSOURCED).",
+      "fact_ids": [
+        "fact-ac1210fr-07499rl-procurement"
+      ],
+      "blocking_fact_ids": [
+        "fact-ac1210fr-07499rl-procurement"
+      ]
+    },
+    {
+      "coverage_id": "cov-ac1210fr-07499rl-selection",
+      "record_id": "rec-ac1210fr-07499rl",
+      "domain": "selection",
+      "status": "COVERED",
+      "reason": "Candidate status recorded; adoption is an A17 manager decision.",
+      "fact_ids": [
+        "fact-ac1210fr-07499rl-selection"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-ac1210fr-07499rl-mechanical-fit",
+      "record_id": "rec-ac1210fr-07499rl",
+      "domain": "mechanical fit",
+      "status": "OPEN",
+      "reason": "No board or assembly with this candidate exists.",
+      "fact_ids": [
+        "fact-ac1210fr-07499rl-mechanical-fit"
+      ],
+      "blocking_fact_ids": [
+        "fact-ac1210fr-07499rl-mechanical-fit"
+      ]
+    }
+  ]
+}

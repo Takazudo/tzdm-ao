@@ -1,0 +1,231 @@
+{
+  "schema_version": 1,
+  "facts": [
+    {
+      "fact_id": "fact-ac1210fr-07499rl-manufacturer",
+      "record_id": "rec-ac1210fr-07499rl",
+      "source_id": "src-ac1210fr-07499rl-specsheet",
+      "class": "PROJECT_STATE",
+      "value": "YAGEO",
+      "unit": "NONE",
+      "conditions": "Supplier field of the exact-part specsheet.",
+      "locator": "src-ac1210fr-07499rl-specsheet General Information Supplier row",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-ac1210fr-07499rl-orderable-identity",
+      "record_id": "rec-ac1210fr-07499rl",
+      "source_id": "src-ac1210fr-07499rl-ds",
+      "class": "PROJECT_STATE",
+      "value": {
+        "mpn": "AC1210FR-07499RL",
+        "decode": "AC series, 1210, F = 1%, R = paper reel, 07 = 7 inch reel and standard power, 499R, L default",
+        "qualification": "AEC-Q200"
+      },
+      "unit": "NONE",
+      "conditions": "Global part number decode.",
+      "locator": "src-ac1210fr-07499rl-ds Section ORDERING INFORMATION - GLOBAL PART NUMBER, physical PDF index 1",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-ac1210fr-07499rl-power",
+      "record_id": "rec-ac1210fr-07499rl",
+      "source_id": "src-ac1210fr-07499rl-ds",
+      "class": "RECOMMENDED_OPERATION",
+      "value": 0.5,
+      "unit": "W",
+      "conditions": "Rated power at 70 C, standard-power AC1210 (reel code 07).",
+      "locator": "src-ac1210fr-07499rl-ds Table 2 AC1210 standard-power row, physical PDF index 5",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-ac1210fr-07499rl-voltage",
+      "record_id": "rec-ac1210fr-07499rl",
+      "source_id": "src-ac1210fr-07499rl-ds",
+      "class": "ABSOLUTE_MAXIMUM",
+      "value": {
+        "max_working_V": 200,
+        "max_overload_V": 500,
+        "dielectric_withstanding_V": 500
+      },
+      "unit": "V",
+      "conditions": "AC1210 standard power; overload is a short-time test level, not a continuous rating.",
+      "locator": "src-ac1210fr-07499rl-ds Table 2 AC1210 row, physical PDF index 5",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-ac1210fr-07499rl-tolerance-tcr",
+      "record_id": "rec-ac1210fr-07499rl",
+      "source_id": "src-ac1210fr-07499rl-ds",
+      "class": "GUARANTEED_ELECTRICAL",
+      "value": {
+        "tolerance_pct": 1,
+        "tcr_ppm_per_C": 100,
+        "temp_range_C": "-55..155"
+      },
+      "unit": "% / ppm/C / C",
+      "conditions": "10 Ohm <= R <= 10 MOhm.",
+      "locator": "src-ac1210fr-07499rl-ds Table 2 AC1210 row, physical PDF index 5",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-ac1210fr-07499rl-short-time-overload",
+      "record_id": "rec-ac1210fr-07499rl",
+      "source_id": "src-ac1210fr-07499rl-ds",
+      "class": "TRANSIENT",
+      "value": {
+        "stress": "2.5 x rated voltage or max overload voltage, whichever is less, 5 s, room temperature",
+        "requirement": "+/-(1.0% + 0.05 Ohm)"
+      },
+      "unit": "NONE",
+      "conditions": "Qualification test condition, not a repetitive pulse rating.",
+      "locator": "src-ac1210fr-07499rl-ds Table 5 Short Time Overload row, physical PDF index 10",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-ac1210fr-07499rl-pulse-rating",
+      "record_id": "rec-ac1210fr-07499rl",
+      "source_id": "src-ac1210fr-07499rl-ds",
+      "class": "TRANSIENT",
+      "value": "No single-pulse or repetitive pulse-load curve is published for AC1210 in the retained data sheet or specsheet.",
+      "unit": "NONE",
+      "conditions": "Needed for the jack short and forced-opposite-output fault energy.",
+      "locator": "src-ac1210fr-07499rl-ds whole document reviewed; no pulse section",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-ac1210fr-07499rl-dimensions",
+      "record_id": "rec-ac1210fr-07499rl",
+      "source_id": "src-ac1210fr-07499rl-ds",
+      "class": "PROJECT_STATE",
+      "value": {
+        "L": "3.10 +/-0.10",
+        "W": "2.60 +/-0.15",
+        "H": "0.55 +/-0.10",
+        "I1": "0.45 +/-0.15",
+        "I2": "0.50 +/-0.20",
+        "land": "same 1210 body as RC1210; fitted tzdm-ao:R_1210_3225Metric is the intended land"
+      },
+      "unit": "mm",
+      "conditions": "AC1210.",
+      "locator": "src-ac1210fr-07499rl-ds Table 1 dimensions AC1210 row, physical PDF index 3",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-ac1210fr-07499rl-fault-power-each",
+      "record_id": "rec-ac1210fr-07499rl",
+      "source_id": "src-ac1210fr-07499rl-a2-limits",
+      "class": "PROJECT_STATE",
+      "value": 0.081,
+      "unit": "W",
+      "conditions": "A2 ground-short estimate per resistor before foldback; single driven output only.",
+      "locator": "Section What the A2 arithmetic establishes, final paragraph",
+      "provenance": "PROJECT-CHOICE",
+      "verdict": "NOT APPLICABLE",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-ac1210fr-07499rl-steady-fault-margin",
+      "record_id": "rec-ac1210fr-07499rl",
+      "source_id": "src-ac1210fr-07499rl-a2-limits",
+      "class": "PROJECT_STATE",
+      "value": 6.172839506172839,
+      "unit": "ratio",
+      "conditions": "Rated power over the A2 per-resistor short estimate; steady state only, says nothing about pulse or the forced-opposite case.",
+      "locator": "Calculated",
+      "provenance": "CALCULATED",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [
+        "fact-ac1210fr-07499rl-power",
+        "fact-ac1210fr-07499rl-fault-power-each"
+      ],
+      "expression": "fact_ac1210fr_07499rl_power / fact_ac1210fr_07499rl_fault_power_each"
+    },
+    {
+      "fact_id": "fact-ac1210fr-07499rl-lcsc-identity",
+      "record_id": "rec-ac1210fr-07499rl",
+      "source_id": "src-ac1210fr-07499rl-jlcpcb",
+      "class": "PROJECT_STATE",
+      "value": {
+        "lcsc": "C230259",
+        "manufacturer": "YAGEO",
+        "mpn": "AC1210FR-07499RL",
+        "variant": "JLCPCB part detail C230259 titles AC1210FR-07499RL with brand YAGEO; dated 2026-12-19 observation, not an allocation."
+      },
+      "unit": "NONE",
+      "conditions": "Distributor identity only; not stock allocation or assembly acceptance.",
+      "locator": "src-ac1210fr-07499rl-jlcpcb title block and meta description row",
+      "provenance": "DISTRIBUTOR-IDENTITY",
+      "verdict": "CONFIRMED - distributor identity only",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-ac1210fr-07499rl-procurement",
+      "record_id": "rec-ac1210fr-07499rl",
+      "source_id": "src-ac1210fr-07499rl-a14-catalog",
+      "class": "PROJECT_STATE",
+      "value": "JLCPCB Extended library, stock 4943 on 2026-12-19 (A14 snapshot); two per board (R15, R16).",
+      "unit": "NONE",
+      "conditions": "Dated catalogue observation; not an allocation, quotation, cart or order.",
+      "locator": "src-ac1210fr-07499rl-a14-catalog row C230259",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-ac1210fr-07499rl-selection",
+      "record_id": "rec-ac1210fr-07499rl",
+      "source_id": "src-ac1210fr-07499rl-project",
+      "class": "PROJECT_STATE",
+      "value": "A14 rank 5 replacement for RC1210FR-07499RL (stock 45, minimum purchase 700) at R15/R16, gated by an A15 pulse check.",
+      "unit": "NONE",
+      "conditions": "Candidate only: no inventory line, placement, schematic, generator or board change in this record.",
+      "locator": "Section A14 ranked candidate table row (doc research/a14-sourcing-cost.mdx); issue #39",
+      "provenance": "PROJECT-CHOICE",
+      "verdict": "NOT APPLICABLE",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-ac1210fr-07499rl-mechanical-fit",
+      "record_id": "rec-ac1210fr-07499rl",
+      "source_id": "src-ac1210fr-07499rl-project",
+      "class": "PROJECT_STATE",
+      "value": "Reuse of the fitted 1210 land not checked on an assembled board.",
+      "unit": "NONE",
+      "conditions": "Applies to tzdm-ao-1u and tzdm-ao-3u; no board with this part exists.",
+      "locator": "Section/table audit: no layout or assembled board with this candidate",
+      "provenance": "PROJECT-CHOICE",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    }
+  ]
+}

@@ -1,0 +1,188 @@
+{
+  "schema_version": 1,
+  "facts": [
+    {
+      "fact_id": "fact-xl-1005uwc-c20613596-manufacturer",
+      "record_id": "rec-xl-1005uwc-c20613596",
+      "source_id": "src-xl-1005uwc-c20613596-ds",
+      "class": "PROJECT_STATE",
+      "value": "XINGLIGHT",
+      "unit": "NONE",
+      "conditions": "Logo and part number header of the mirror copy.",
+      "locator": "src-xl-1005uwc-c20613596-ds title block page header, physical PDF index 0",
+      "provenance": "UNVERIFIED",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-xl-1005uwc-c20613596-orderable-identity",
+      "record_id": "rec-xl-1005uwc-c20613596",
+      "source_id": "src-xl-1005uwc-c20613596-primary-unavailable",
+      "class": "PROJECT_STATE",
+      "value": {
+        "mpn": "XL-1005UWC",
+        "note": "three LCSC codes (C20613596, C965796, C4355041) list this MPN with different catalogue ratings; no manufacturer ordering table distinguishes them"
+      },
+      "unit": "NONE",
+      "conditions": "Identity of the C20613596 lot against the data sheet is not manufacturer-confirmed.",
+      "locator": "src-xl-1005uwc-c20613596-primary-unavailable: section not retrieved",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-xl-1005uwc-c20613596-catalogue-mismatch",
+      "record_id": "rec-xl-1005uwc-c20613596",
+      "source_id": "src-xl-1005uwc-c20613596-jlcpcb",
+      "class": "PROJECT_STATE",
+      "value": "Catalogue description for C20613596 states 1 cd at 5 mA, 2.8 V; the linked data sheet states Iv 350-1000 mcd and VF 2.6-3.3 V at 20 mA.",
+      "unit": "NONE",
+      "conditions": "Records a disagreement only; the catalogue string is not performance evidence.",
+      "locator": "src-xl-1005uwc-c20613596-jlcpcb meta description row",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-xl-1005uwc-c20613596-limits",
+      "record_id": "rec-xl-1005uwc-c20613596",
+      "source_id": "src-xl-1005uwc-c20613596-ds",
+      "class": "ABSOLUTE_MAXIMUM",
+      "value": {
+        "PD_mW": 75,
+        "IF_mA": 20,
+        "IFP_mA": 60,
+        "VR_V": 9,
+        "ESD_V": 2000,
+        "Topr_C": "-40..85"
+      },
+      "unit": "mW / mA / V / C",
+      "conditions": "Ta = 25 C; IFP at 0.1 ms, duty 1/10. Mirror copy only; manufacturer-hosted source unavailable.",
+      "locator": "src-xl-1005uwc-c20613596-ds Absolute Maximum Rating table, physical PDF index 2, printed 3",
+      "provenance": "UNVERIFIED",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-xl-1005uwc-c20613596-optical-20ma",
+      "record_id": "rec-xl-1005uwc-c20613596",
+      "source_id": "src-xl-1005uwc-c20613596-ds",
+      "class": "GUARANTEED_ELECTRICAL",
+      "value": {
+        "Iv_mcd": "350-1000",
+        "VF_V": "2.6-3.3",
+        "viewing_deg": 120,
+        "IR_uA_max_9V": 1,
+        "CCT_K_typ": 15000
+      },
+      "unit": "mcd / V / deg / uA / K",
+      "conditions": "IF = 20 mA, Ta = 25 C. Mirror copy only; manufacturer-hosted source unavailable.",
+      "locator": "src-xl-1005uwc-c20613596-ds Optical-electrical parameter table, physical PDF index 2, printed 3",
+      "provenance": "UNVERIFIED",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-xl-1005uwc-c20613596-low-current",
+      "record_id": "rec-xl-1005uwc-c20613596",
+      "source_id": "src-xl-1005uwc-c20613596-ds",
+      "class": "TYPICAL_CURVE",
+      "value": "No characterised or guaranteed VF or Iv near the 0.53 mA indicator current; the V-I curve shows conduction from about 2.5 V and relative Iv is plotted only on a 0-45 mA scale.",
+      "unit": "NONE",
+      "conditions": "Typical curves; nothing below about 1 mA is readable. Mirror copy only; manufacturer-hosted source unavailable.",
+      "locator": "src-xl-1005uwc-c20613596-ds Typical Characteristics Curves figures, physical PDF index 5, printed 6",
+      "provenance": "UNVERIFIED",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-xl-1005uwc-c20613596-polarity-land",
+      "record_id": "rec-xl-1005uwc-c20613596",
+      "source_id": "src-xl-1005uwc-c20613596-ds",
+      "class": "PROJECT_STATE",
+      "value": {
+        "pad1": "cathode (-), green mark side",
+        "pad2": "anode (+)",
+        "body_mm": "1.0 x 0.5 x 0.4",
+        "land_pads_mm": "2 x 0.30 x 0.55",
+        "land_centres_mm": 0.8,
+        "land_gap_mm": 0.5,
+        "project": "differs from the fitted LED0402-Kingbright-White land; a new land is required before placement"
+      },
+      "unit": "mm",
+      "conditions": "Tolerance +/-0.25 mm unless noted. Mirror copy only; manufacturer-hosted source unavailable.",
+      "locator": "src-xl-1005uwc-c20613596-ds Outline Dimension, Polarity and Recommended Soldering Pattern figures, physical PDF index 7, printed 8",
+      "provenance": "UNVERIFIED",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-xl-1005uwc-c20613596-lcsc-identity",
+      "record_id": "rec-xl-1005uwc-c20613596",
+      "source_id": "src-xl-1005uwc-c20613596-jlcpcb",
+      "class": "PROJECT_STATE",
+      "value": {
+        "lcsc": "C20613596",
+        "manufacturer": "XINGLIGHT",
+        "mpn": "XL-1005UWC",
+        "variant": "JLCPCB part detail C20613596 titles XL-1005UWC with brand XINGLIGHT; dated 2026-12-19 observation, not an allocation."
+      },
+      "unit": "NONE",
+      "conditions": "Distributor identity only; not stock allocation or assembly acceptance.",
+      "locator": "src-xl-1005uwc-c20613596-jlcpcb title block and meta description row",
+      "provenance": "DISTRIBUTOR-IDENTITY",
+      "verdict": "CONFIRMED - distributor identity only",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-xl-1005uwc-c20613596-procurement",
+      "record_id": "rec-xl-1005uwc-c20613596",
+      "source_id": "src-xl-1005uwc-c20613596-a14-catalog",
+      "class": "PROJECT_STATE",
+      "value": "JLCPCB Extended library, stock 371723 on 2026-12-19 (A14 snapshot); three per board (D9, D14, D19).",
+      "unit": "NONE",
+      "conditions": "Dated catalogue observation; not an allocation, quotation, cart or order.",
+      "locator": "src-xl-1005uwc-c20613596-a14-catalog row C20613596",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-xl-1005uwc-c20613596-selection",
+      "record_id": "rec-xl-1005uwc-c20613596",
+      "source_id": "src-xl-1005uwc-c20613596-project",
+      "class": "PROJECT_STATE",
+      "value": "A14 rank 4 replacement for APHHS1005QWF/D (no listing) at D9/D14/D19, gated by the A16 light-guide stack, an A17/A18 land review and bench visibility at 0.1-1 mA.",
+      "unit": "NONE",
+      "conditions": "Candidate only: no inventory line, placement, schematic, generator or board change in this record.",
+      "locator": "Section A14 ranked candidate table row (doc research/a14-sourcing-cost.mdx); issue #39",
+      "provenance": "PROJECT-CHOICE",
+      "verdict": "NOT APPLICABLE",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-xl-1005uwc-c20613596-mechanical-fit",
+      "record_id": "rec-xl-1005uwc-c20613596",
+      "source_id": "src-xl-1005uwc-c20613596-project",
+      "class": "PROJECT_STATE",
+      "value": "New land, light-guide stack and optical orientation not checked on either board.",
+      "unit": "NONE",
+      "conditions": "Applies to tzdm-ao-1u and tzdm-ao-3u; no board with this part exists.",
+      "locator": "Section/table audit: no layout or assembled board with this candidate",
+      "provenance": "PROJECT-CHOICE",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    }
+  ]
+}

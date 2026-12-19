@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "interactions": [
+    {
+      "interaction_id": "int-ac1210fr-07499rl-output-isolation",
+      "record_ids": [
+        "rec-ac1210fr-07499rl"
+      ],
+      "fact_ids": [
+        "fact-ac1210fr-07499rl-power",
+        "fact-ac1210fr-07499rl-pulse-rating",
+        "fact-ac1210fr-07499rl-steady-fault-margin"
+      ],
+      "conditions": "R15/R16 in series between OUT_AMP and OUT_DRV (998 Ohm total). A jack ground short gives about 81 mW each steady; a forced opposite +/-10 V through 1 kOhm and two driven outputs can be larger. Without a pulse curve the fault energy remains for A15 and bench.",
+      "verdict": "NEEDS BENCH"
+    }
+  ]
+}

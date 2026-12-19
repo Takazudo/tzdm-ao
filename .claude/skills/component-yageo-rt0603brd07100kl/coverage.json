@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "coverage": [
+    {
+      "coverage_id": "cov-rt0603brd07100kl-exact-orderable-identity",
+      "record_id": "rec-rt0603brd07100kl",
+      "domain": "exact orderable identity",
+      "status": "COVERED",
+      "reason": "Exact-part specsheet names RT0603BRD07100KL; JLCPCB page confirms C122538.",
+      "fact_ids": [
+        "fact-rt0603brd07100kl-manufacturer",
+        "fact-rt0603brd07100kl-orderable-identity",
+        "fact-rt0603brd07100kl-lcsc-identity"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-rt0603brd07100kl-electrical-limits",
+      "record_id": "rec-rt0603brd07100kl",
+      "domain": "electrical limits",
+      "status": "COVERED",
+      "reason": "Power, voltage, tolerance, TCR and stability limits retained.",
+      "fact_ids": [
+        "fact-rt0603brd07100kl-ratings",
+        "fact-rt0603brd07100kl-tolerance-tcr",
+        "fact-rt0603brd07100kl-stability"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-rt0603brd07100kl-package-and-land",
+      "record_id": "rec-rt0603brd07100kl",
+      "domain": "package and land",
+      "status": "COVERED",
+      "reason": "RT0603 outline matches the fitted 0603 land class.",
+      "fact_ids": [
+        "fact-rt0603brd07100kl-dimensions"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-rt0603brd07100kl-procurement",
+      "record_id": "rec-rt0603brd07100kl",
+      "domain": "procurement",
+      "status": "OPEN",
+      "reason": "Stock is a dated catalogue observation; no allocation (UNSOURCED).",
+      "fact_ids": [
+        "fact-rt0603brd07100kl-procurement"
+      ],
+      "blocking_fact_ids": [
+        "fact-rt0603brd07100kl-procurement"
+      ]
+    },
+    {
+      "coverage_id": "cov-rt0603brd07100kl-selection",
+      "record_id": "rec-rt0603brd07100kl",
+      "domain": "selection",
+      "status": "COVERED",
+      "reason": "Candidate status recorded; adoption is an A17 manager decision.",
+      "fact_ids": [
+        "fact-rt0603brd07100kl-selection"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-rt0603brd07100kl-mechanical-fit",
+      "record_id": "rec-rt0603brd07100kl",
+      "domain": "mechanical fit",
+      "status": "OPEN",
+      "reason": "No board or assembly with this candidate exists.",
+      "fact_ids": [
+        "fact-rt0603brd07100kl-mechanical-fit"
+      ],
+      "blocking_fact_ids": [
+        "fact-rt0603brd07100kl-mechanical-fit"
+      ]
+    }
+  ]
+}
