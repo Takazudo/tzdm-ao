@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "routes": [
+    {
+      "route_id": "route-ac1210fr-07499rl",
+      "record_id": "rec-ac1210fr-07499rl",
+      "aliases": {
+        "mpn": [
+          "AC1210FR-07499RL"
+        ],
+        "lcsc": [
+          "C230259"
+        ],
+        "manufacturer": [
+          "YAGEO"
+        ],
+        "function": [
+          "output isolation resistor candidate"
+        ]
+      },
+      "positive": [
+        "check AC1210FR-07499RL pinout",
+        "output isolation resistor candidate AC1210FR-07499RL"
+      ],
+      "negative": [
+        "check unrelated part ZZ9999 pinout"
+      ]
+    }
+  ]
+}

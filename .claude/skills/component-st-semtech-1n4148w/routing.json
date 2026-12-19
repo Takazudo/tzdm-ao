@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "routes": [
+    {
+      "route_id": "route-1n4148w-c81598",
+      "record_id": "rec-1n4148w-c81598",
+      "aliases": {
+        "mpn": [
+          "1N4148W"
+        ],
+        "lcsc": [
+          "C81598"
+        ],
+        "manufacturer": [
+          "Semtech Electronics Ltd."
+        ],
+        "function": [
+          "indicator bridge switching diode candidate"
+        ]
+      },
+      "positive": [
+        "check 1N4148W pinout",
+        "indicator bridge switching diode candidate 1N4148W"
+      ],
+      "negative": [
+        "check unrelated part ZZ9999 pinout"
+      ]
+    }
+  ]
+}

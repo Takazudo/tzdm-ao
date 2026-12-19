@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "routes": [
+    {
+      "route_id": "route-xl-1005uwc-c20613596",
+      "record_id": "rec-xl-1005uwc-c20613596",
+      "aliases": {
+        "mpn": [
+          "XL-1005UWC"
+        ],
+        "lcsc": [
+          "C20613596"
+        ],
+        "manufacturer": [
+          "XINGLIGHT"
+        ],
+        "function": [
+          "white indicator LED candidate"
+        ]
+      },
+      "positive": [
+        "check XL-1005UWC pinout",
+        "white indicator LED candidate XL-1005UWC"
+      ],
+      "negative": [
+        "check unrelated part ZZ9999 pinout"
+      ]
+    }
+  ]
+}

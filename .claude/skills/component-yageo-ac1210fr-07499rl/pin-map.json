@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "pin_maps": [
+    {
+      "pin_map_id": "pinmap-ac1210fr-07499rl",
+      "record_id": "rec-ac1210fr-07499rl",
+      "symbol": "tzdm-ao:R",
+      "footprint": "tzdm-ao:R_1210_3225Metric",
+      "pins": [
+        {
+          "symbol_pin": "1",
+          "name": "1",
+          "footprint_pad": "1",
+          "function": "resistor terminal 1",
+          "net": "R15: OUT_AMP; R16: OUT_MID"
+        },
+        {
+          "symbol_pin": "2",
+          "name": "2",
+          "footprint_pad": "2",
+          "function": "resistor terminal 2",
+          "net": "R15: OUT_MID; R16: OUT_DRV"
+        }
+      ],
+      "reviewed_by": "not independently reviewed; prepared by the A17 evidence worker from the retained source and the spec.py nets of the part it would replace"
+    }
+  ]
+}

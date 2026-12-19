@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "interactions": [
+    {
+      "interaction_id": "int-1n4148w-c81598-bridge",
+      "record_ids": [
+        "rec-1n4148w-c81598"
+      ],
+      "fact_ids": [
+        "fact-1n4148w-c81598-vf",
+        "fact-1n4148w-c81598-ir-ct"
+      ],
+      "conditions": "Would form the four-diode bridge around each indicator LED in the U3B-D feedback (D5-D8 LIN, D10-D13 LCV, D15-D18 LOUT). Headroom needs sense + 2 VF + LED VF below the U3 swing; VF and its matching near 0.5 mA, lamp polarity symmetry, zero current and U3B-D stability with CT 2 pF are not guaranteed and stay with A15 simulation and bench.",
+      "verdict": "NEEDS BENCH"
+    }
+  ]
+}

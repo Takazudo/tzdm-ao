@@ -1,0 +1,198 @@
+{
+  "schema_version": 1,
+  "facts": [
+    {
+      "fact_id": "fact-1n4148w-c81598-manufacturer",
+      "record_id": "rec-1n4148w-c81598",
+      "source_id": "src-1n4148w-c81598-ds",
+      "class": "PROJECT_STATE",
+      "value": "Semtech Electronics Ltd.",
+      "unit": "NONE",
+      "conditions": "Footer title block of the mirror copy (SEMTECH ELECTRONICS LTD.); LCSC/JLCPCB brand string ST(Semtech); not Semtech Corporation.",
+      "locator": "src-1n4148w-c81598-ds title block footer, physical PDF index 0",
+      "provenance": "UNVERIFIED",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-1n4148w-c81598-orderable-identity",
+      "record_id": "rec-1n4148w-c81598",
+      "source_id": "src-1n4148w-c81598-primary-unavailable",
+      "class": "PROJECT_STATE",
+      "value": {
+        "mpn": "1N4148W",
+        "package": "SOD-123",
+        "marking": "W1"
+      },
+      "unit": "NONE",
+      "conditions": "No manufacturer ordering table or packing code exists in the retained document.",
+      "locator": "src-1n4148w-c81598-primary-unavailable: section not retrieved",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-1n4148w-c81598-pinout",
+      "record_id": "rec-1n4148w-c81598",
+      "source_id": "src-1n4148w-c81598-ds",
+      "class": "PROJECT_STATE",
+      "value": "pin 1 cathode; pin 2 anode (same numbering as BAS16GW-QX)",
+      "unit": "NONE",
+      "conditions": "Mirror copy only; manufacturer-hosted source unavailable.",
+      "locator": "src-1n4148w-c81598-ds PINNING table, physical PDF index 0",
+      "provenance": "UNVERIFIED",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-1n4148w-c81598-limits",
+      "record_id": "rec-1n4148w-c81598",
+      "source_id": "src-1n4148w-c81598-ds",
+      "class": "ABSOLUTE_MAXIMUM",
+      "value": {
+        "VRM_V": 100,
+        "VR_V": 75,
+        "IF_AV_mA": 150,
+        "IFSM_A_1s": 0.5,
+        "IFSM_A_1ms": 1,
+        "IFSM_A_1us": 4,
+        "Ptot_mW": 400,
+        "RthJA_C_per_W": 312,
+        "Tj_C": 150
+      },
+      "unit": "V / mA / A / mW / C/W / C",
+      "conditions": "Ta = 25 C. Mirror copy only; manufacturer-hosted source unavailable.",
+      "locator": "src-1n4148w-c81598-ds Absolute Maximum Ratings table, physical PDF index 0",
+      "provenance": "UNVERIFIED",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-1n4148w-c81598-vf",
+      "record_id": "rec-1n4148w-c81598",
+      "source_id": "src-1n4148w-c81598-ds",
+      "class": "GUARANTEED_ELECTRICAL",
+      "value": {
+        "1mA_V": 0.715,
+        "10mA_V": 0.855,
+        "50mA_V": 1.0,
+        "150mA_V": 1.25
+      },
+      "unit": "V max",
+      "conditions": "Ta = 25 C; no guaranteed VF below 1 mA (bridge runs near 0.5 mA). Mirror copy only; manufacturer-hosted source unavailable.",
+      "locator": "src-1n4148w-c81598-ds Characteristics table, Forward Voltage rows, physical PDF index 0",
+      "provenance": "UNVERIFIED",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-1n4148w-c81598-ir-ct",
+      "record_id": "rec-1n4148w-c81598",
+      "source_id": "src-1n4148w-c81598-ds",
+      "class": "GUARANTEED_ELECTRICAL",
+      "value": {
+        "IR_max_nA_20V_25C": 25,
+        "IR_max_uA_75V_25C": 1,
+        "IR_max_uA_25V_150C": 30,
+        "IR_max_uA_75V_150C": 50,
+        "CT_max_pF_0V": 2,
+        "trr_max_ns": 4,
+        "VBR_min_V_1uA": 75
+      },
+      "unit": "nA / uA / pF / ns / V",
+      "conditions": "As stated per row. Mirror copy only; manufacturer-hosted source unavailable.",
+      "locator": "src-1n4148w-c81598-ds Characteristics table, Peak Reverse Current, Total Capacitance, trr rows, physical PDF index 0",
+      "provenance": "UNVERIFIED",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-1n4148w-c81598-package-land",
+      "record_id": "rec-1n4148w-c81598",
+      "source_id": "src-1n4148w-c81598-ds",
+      "class": "PROJECT_STATE",
+      "value": {
+        "body_D_mm": "2.6-2.7",
+        "body_E_mm": "1.55-1.65",
+        "span_HE_mm": "3.55-3.85",
+        "height_A_mm": "1.05-1.15",
+        "lead_bp_mm": "0.5-0.6",
+        "land": "no land pattern in the source; the fitted tzdm-ao:SOD-123 land is the intended reuse"
+      },
+      "unit": "mm",
+      "conditions": "SOD-123 outline only. Mirror copy only; manufacturer-hosted source unavailable.",
+      "locator": "src-1n4148w-c81598-ds PACKAGE OUTLINE SOD-123 table, physical PDF index 2",
+      "provenance": "UNVERIFIED",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-1n4148w-c81598-lcsc-identity",
+      "record_id": "rec-1n4148w-c81598",
+      "source_id": "src-1n4148w-c81598-jlcpcb",
+      "class": "PROJECT_STATE",
+      "value": {
+        "lcsc": "C81598",
+        "manufacturer": "Semtech Electronics Ltd.",
+        "mpn": "1N4148W",
+        "variant": "JLCPCB part detail C81598 titles 1N4148W with brand ST(Semtech); dated 2026-12-19 observation, not an allocation."
+      },
+      "unit": "NONE",
+      "conditions": "Distributor identity only; not stock allocation or assembly acceptance.",
+      "locator": "src-1n4148w-c81598-jlcpcb title block and meta description row",
+      "provenance": "DISTRIBUTOR-IDENTITY",
+      "verdict": "CONFIRMED - distributor identity only",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-1n4148w-c81598-procurement",
+      "record_id": "rec-1n4148w-c81598",
+      "source_id": "src-1n4148w-c81598-a14-catalog",
+      "class": "PROJECT_STATE",
+      "value": "JLCPCB Basic library, stock 2981524 on 2026-12-19 (A14 snapshot); twelve per board would replace BAS16GW-QX D5-D8, D10-D13, D15-D18.",
+      "unit": "NONE",
+      "conditions": "Dated catalogue observation; not an allocation, quotation, cart or order.",
+      "locator": "src-1n4148w-c81598-a14-catalog row C81598",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-1n4148w-c81598-selection",
+      "record_id": "rec-1n4148w-c81598",
+      "source_id": "src-1n4148w-c81598-project",
+      "class": "PROJECT_STATE",
+      "value": "A14 rank 3 replacement for BAS16GW-QX in the three indicator bridges only; never for the BAV199-7-F input clamps D3/D4.",
+      "unit": "NONE",
+      "conditions": "Candidate only: no inventory line, placement, schematic, generator or board change in this record.",
+      "locator": "Section A14 ranked candidate table row (doc research/a14-sourcing-cost.mdx); issue #39",
+      "provenance": "PROJECT-CHOICE",
+      "verdict": "NOT APPLICABLE",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-1n4148w-c81598-mechanical-fit",
+      "record_id": "rec-1n4148w-c81598",
+      "source_id": "src-1n4148w-c81598-project",
+      "class": "PROJECT_STATE",
+      "value": "Reuse of the fitted SOD-123 land and bridge placement not checked on either board.",
+      "unit": "NONE",
+      "conditions": "Applies to tzdm-ao-1u and tzdm-ao-3u; no board with this part exists.",
+      "locator": "Section/table audit: no layout or assembled board with this candidate",
+      "provenance": "PROJECT-CHOICE",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    }
+  ]
+}

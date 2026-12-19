@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "interactions": [
+    {
+      "interaction_id": "int-xl-1005uwc-c20613596-indicator",
+      "record_ids": [
+        "rec-xl-1005uwc-c20613596"
+      ],
+      "fact_ids": [
+        "fact-xl-1005uwc-c20613596-low-current",
+        "fact-xl-1005uwc-c20613596-optical-20ma"
+      ],
+      "conditions": "Would sit across each U3B-D diode bridge (D9 LIN, D14 LCV, D19 LOUT) at about 0.53 mA. Bridge headroom uses LED VF at that current, which is uncharacterised; visibility and headroom stay with A15 and bench.",
+      "verdict": "NEEDS BENCH"
+    }
+  ]
+}
