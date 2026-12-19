@@ -33,6 +33,9 @@ BAS16_MAX = [(1e-3, .715), (1e-2, .855), (5e-2, 1.0), (1.5e-1, 1.25)]
 # diode, TA 25 C (current A, voltage V). Source: https://www.diodes.com/assets/Datasheets/ds30232.pdf, sha256
 # 9f9bf1807d06ef4c3fa850872613796971618ea841d48f8298f64ecf36848654 (retrieved 2026-12-17).
 BAV199_MAX = [(1e-3, .90), (1e-2, 1.0), (5e-2, 1.1), (1.5e-1, 1.25)]
+# Semtech Electronics 1N4148W (LCSC C81598) data sheet, Characteristics table maximum VF, Tj 25 C; LCSC-hosted copy
+# sha256 54de8e4089bb8221cf6cf191ee3acc2bdb20c9933cf59e7b5de3ef4ee291ce3f (owner bundle component-st-semtech-1n4148w).
+W4148_MAX = [(1e-3, .715), (1e-2, .855), (5e-2, 1.0), (1.5e-1, 1.25)]
 # Vishay SS12..SS16 Doc 88746 Rev 23-Apr-2020, Fig. 3 typical, TJ 25 C, approximate visual readings of a log plot
 # (0.01 A, 0.1 A, 1 A); table maximum 0.50 V at 1.0 A.
 SS14_TYP = [(1e-2, .27), (1e-1, .33), (1.0, .45)]
@@ -80,6 +83,8 @@ def lib():
          'Nexperia BAT54 maximum VF table (high-VF corner); leakage added in subckt'),
         ('D_BAS16GW_MAXVF', BAS16_MAX, 'EG=1.11 XTI=3 CJO=1.5p M=0.3 TT=3n BV=100 IBV=0.5u',
          'Nexperia BAS16GW-Q maximum VF table (high-VF corner)'),
+        ('D_1N4148W_MAXVF', W4148_MAX, 'EG=1.11 XTI=3 CJO=2p M=0.3 TT=4n BV=100 IBV=1u',
+         'Semtech 1N4148W maximum VF table (high-VF corner)'),
         ('D_BAV199_MAXVF', BAV199_MAX, 'EG=1.11 XTI=3 CJO=1.6p M=0.3 TT=1u BV=85 IBV=100u',
          'Diodes Inc. BAV199 DS30232 maximum VF table (high-VF corner); leakage added in subckt'),
         ('D_SS14_TYP', SS14_TYP, 'EG=0.69 XTI=2 CJO=200p M=0.5 TT=10n BV=40 IBV=0.2m',
@@ -103,6 +108,12 @@ def lib():
         '* stalls the vendor op amp models when the bridges sit in their dead zone.',
         'D1 a k D_BAS16GW_MAXVF',
         'BLK k a I={lks*30n*exp(0.05526*(temper-25))*v(k,a)/25}',
+        '.ends',
+        '.subckt W1N4148W_LEAK a k params: lks=1',
+        '* Semtech 1N4148W IR max 25 nA @20 V 25 C and 30 uA @25 V 150 C; linear in V like BAS16_LEAK (exact at 20 V),',
+        '* same x1000-per-125 K temperature factor.',
+        'D1 a k D_1N4148W_MAXVF',
+        'BLK k a I={lks*25n*exp(0.05526*(temper-25))*v(k,a)/20}',
         '.ends',
         '.subckt BAV199_LEAK a k params: lks=1',
         '* Diodes Inc. BAV199 (DS30232) FITTED SUBSTITUTE, one diode of the series pair. Reverse current shape from the',

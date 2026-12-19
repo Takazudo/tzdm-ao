@@ -3,7 +3,7 @@
   "sources": [
     {
       "source_id": "src-1n4148w-c81598-ds",
-      "record_id": "rec-1n4148w-c81598",
+      "record_id": "rec-semtech-1n4148w-c81598",
       "document_title": "1N4148W Silicon Epitaxial Planar Switching Diode",
       "document_number": "1N4148W",
       "revision": "Rev: 05",
@@ -21,7 +21,7 @@
     },
     {
       "source_id": "src-1n4148w-c81598-primary-unavailable",
-      "record_id": "rec-1n4148w-c81598",
+      "record_id": "rec-semtech-1n4148w-c81598",
       "document_title": "1N4148W manufacturer-hosted data sheet",
       "document_number": "1N4148W",
       "revision": "not retrieved",
@@ -39,7 +39,7 @@
     },
     {
       "source_id": "src-1n4148w-c81598-jlcpcb",
-      "record_id": "rec-1n4148w-c81598",
+      "record_id": "rec-semtech-1n4148w-c81598",
       "document_title": "JLCPCB part detail C81598",
       "document_number": "C81598",
       "revision": "live page retrieved 2026-12-19",
@@ -58,7 +58,7 @@
     },
     {
       "source_id": "src-1n4148w-c81598-a14-catalog",
-      "record_id": "rec-1n4148w-c81598",
+      "record_id": "rec-semtech-1n4148w-c81598",
       "document_title": "A14 JLCPCB catalogue snapshot (verification/sourcing/catalog.json)",
       "document_number": "verification/sourcing/catalog.json",
       "revision": "main 060dc4a (snapshot retrieved 2026-12-19T09:36:57Z)",
@@ -76,7 +76,7 @@
     },
     {
       "source_id": "src-1n4148w-c81598-project",
-      "record_id": "rec-1n4148w-c81598",
+      "record_id": "rec-semtech-1n4148w-c81598",
       "document_title": "AO generator specification (single maintained circuit source)",
       "document_number": "hardware/shared/gen/spec.py",
       "revision": "main 060dc4a841b7a969ac049ecc8bb7520a55bad6a1",

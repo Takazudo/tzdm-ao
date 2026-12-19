@@ -57,7 +57,8 @@ Receipts (URL, resolved URL, retrieval date, SHA-256 of archive and file, versio
 | REF5050 | TI SLIM175 REF5050 Rev A | vendor; noise diodes/sources neutralised except in the noise gate, 1 pF at node 62 |
 | TMUX7412F | `models/tmux7412f-behavioral.lib` (TI offers IBIS only) | behavioural substitute from SCDS404B parameters |
 | BAV199-7-F | `BAV199_LEAK` in `models/fitted-diodes.lib` (Diodes Inc. product page answers HTTP 403; not circumvented) | datasheet-fitted substitute: DS30232 max-VF table; reverse current = typical Fig. 3 shape scaled to the IR maxima 5 nA (75 V, 25 °C) and 80 nA (75 V, 150 °C), log-linear in temperature; `lks = 1` is that maximum |
-| BAS16GW | `models/fitted-diodes.lib` (Nexperia model URLs answer HTTP 403; not circumvented) | fitted to max-VF table; leakage from table values; `lks = 1` is the maximum |
+| 1N4148W | `W1N4148W_LEAK` in `models/fitted-diodes.lib` (no Semtech model or primary page found; LCSC-hosted data sheet) | datasheet-fitted substitute: max-VF table (equal to BAS16GW); leakage linear in V, exact at the IR maximum 25 nA (20 V, 25 °C), ×1000 per 125 K; `lks = 1` is the maximum. A17 replaced the BAS16GW model in the netlist |
+| Resistors 0.1 % | RT0603BRD07100KL at R28/R29 (class `precision`): 0.1 %, 25 ppm/K | data-sheet tolerances (adopted in A17) |
 | Resistors | ACAS AT arrays: package absolute 0.1 %/10 ppm/K plus element matching 0.05 %/5 ppm/K tracking (owner bundle `component-vishay-acas-at-arrays`); Yageo RC 1 %/100 ppm/K; Kamaya FRC32 2.2 Ω 5 %, +1000 ppm/K | data-sheet tolerances |
 | MLCCs | nominal in signal/reference benches; inrush uses the Samsung typical DC-bias readings (fitted C0/(1+(V/V0)^n)) and, separately, C0 × 1.1 with no derating | typical curve, not a guaranteed minimum |
 | SS14 | fitted to Vishay SS12-SS16 Fig. 3 typical readings | datasheet-fitted substitute |

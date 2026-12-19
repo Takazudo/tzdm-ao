@@ -24,34 +24,31 @@ Feeder loading applies to Basic and Extended parts alike in Standard PCBA, so mo
 
 | BOM | Order | Boards built | Components (stocked) | Fees | Known total | Known per target board | Upper known total | Unavailable items |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| current | tzdm-ao-1u / 5 per format | 1U 6 | $261.81 | $131.12 | $392.93 | $78.59 | $448.26 | 11 |
-| current | tzdm-ao-3u / 5 per format | 3U 5 | $220.09 | $128.60 | $348.69 | $69.74 | $401.45 | 11 |
-| current | combined / 5 per format | 1U 6, 3U 5 | $437.45 | $185.82 | $623.27 | $62.33 | $695.91 | 12 |
-| current | tzdm-ao-1u / 25 per format | 1U 27 | $1,054.74 | $161.92 | $1,216.65 | $48.67 | $1,339.14 | 11 |
-| current | tzdm-ao-3u / 25 per format | 3U 25 | $977.45 | $158.52 | $1,135.97 | $45.44 | $1,251.94 | 11 |
-| current | combined / 25 per format | 1U 27, 3U 25 | $1,857.29 | $238.41 | $2,095.69 | $41.91 | $2,296.52 | 12 |
-| proposed | tzdm-ao-1u / 5 per format | 1U 6 | $231.75 | $132.65 | $364.40 | $72.88 | $400.60 | 7 |
-| proposed | tzdm-ao-3u / 5 per format | 3U 5 | $195.14 | $130.13 | $325.26 | $65.05 | $360.58 | 7 |
-| proposed | combined / 5 per format | 1U 6, 3U 5 | $400.44 | $187.35 | $587.79 | $58.78 | $632.88 | 8 |
-| proposed | tzdm-ao-1u / 25 per format | 1U 27 | $921.49 | $163.45 | $1,084.94 | $43.40 | $1,158.48 | 7 |
-| proposed | tzdm-ao-3u / 25 per format | 3U 25 | $854.12 | $160.05 | $1,014.17 | $40.57 | $1,084.15 | 7 |
-| proposed | combined / 25 per format | 1U 27, 3U 25 | $1,616.29 | $239.94 | $1,856.22 | $37.12 | $1,983.17 | 8 |
-| proposed+SOIC | tzdm-ao-1u / 5 per format | 1U 6 | $160.63 | $131.12 | $291.74 | $58.35 | $327.95 | 7 |
-| proposed+SOIC | tzdm-ao-3u / 5 per format | 3U 5 | $135.87 | $128.60 | $264.46 | $52.89 | $299.78 | 7 |
-| proposed+SOIC | combined / 5 per format | 1U 6, 3U 5 | $262.88 | $185.82 | $448.70 | $44.87 | $493.79 | 8 |
-| proposed+SOIC | tzdm-ao-1u / 25 per format | 1U 27 | $617.62 | $161.92 | $779.53 | $31.18 | $853.07 | 7 |
-| proposed+SOIC | tzdm-ao-3u / 25 per format | 3U 25 | $572.75 | $158.52 | $731.27 | $29.25 | $801.25 | 7 |
-| proposed+SOIC | combined / 25 per format | 1U 27, 3U 25 | $1,071.50 | $238.41 | $1,309.90 | $26.20 | $1,436.85 | 8 |
+| current | tzdm-ao-1u / 5 per format | 1U 6 | $282.01 | $132.65 | $414.65 | $82.93 | $450.86 | 8 |
+| current | tzdm-ao-3u / 5 per format | 3U 5 | $237.01 | $130.13 | $367.14 | $73.43 | $402.45 | 8 |
+| current | combined / 5 per format | 1U 6, 3U 5 | $474.05 | $187.35 | $661.40 | $66.14 | $706.49 | 9 |
+| current | tzdm-ao-1u / 25 per format | 1U 27 | $1,135.99 | $163.45 | $1,299.44 | $51.98 | $1,372.98 | 8 |
+| current | tzdm-ao-3u / 25 per format | 3U 25 | $1,052.72 | $160.05 | $1,212.77 | $48.51 | $1,282.76 | 8 |
+| current | combined / 25 per format | 1U 27, 3U 25 | $1,994.71 | $239.94 | $2,234.65 | $44.69 | $2,361.59 | 9 |
+| proposed | tzdm-ao-1u / 5 per format | 1U 6 | $282.15 | $132.65 | $414.79 | $82.96 | $451.00 | 7 |
+| proposed | tzdm-ao-3u / 5 per format | 3U 5 | $237.16 | $130.13 | $367.29 | $73.46 | $402.60 | 7 |
+| proposed | combined / 5 per format | 1U 6, 3U 5 | $474.14 | $187.35 | $661.49 | $66.15 | $706.59 | 8 |
+| proposed | tzdm-ao-1u / 25 per format | 1U 27 | $1,135.94 | $163.45 | $1,299.39 | $51.98 | $1,372.93 | 7 |
+| proposed | tzdm-ao-3u / 25 per format | 3U 25 | $1,052.69 | $160.05 | $1,212.74 | $48.51 | $1,282.72 | 7 |
+| proposed | combined / 25 per format | 1U 27, 3U 25 | $1,994.44 | $239.94 | $2,234.37 | $44.69 | $2,361.32 | 8 |
+| proposed+SOIC | tzdm-ao-1u / 5 per format | 1U 6 | $161.00 | $132.65 | $293.65 | $58.73 | $329.85 | 7 |
+| proposed+SOIC | tzdm-ao-3u / 5 per format | 3U 5 | $136.20 | $130.13 | $266.33 | $53.27 | $301.64 | 7 |
+| proposed+SOIC | combined / 5 per format | 1U 6, 3U 5 | $263.43 | $187.35 | $450.78 | $45.08 | $495.87 | 8 |
+| proposed+SOIC | tzdm-ao-1u / 25 per format | 1U 27 | $618.73 | $163.45 | $782.18 | $31.29 | $855.72 | 7 |
+| proposed+SOIC | tzdm-ao-3u / 25 per format | 3U 25 | $573.79 | $160.05 | $733.84 | $29.35 | $803.83 | 7 |
+| proposed+SOIC | combined / 25 per format | 1U 27, 3U 25 | $1,073.51 | $239.94 | $1,313.44 | $26.27 | $1,440.39 | 8 |
 
 Unavailable items per order (current BOM, combined, 5 per format):
 
 - APHHS1005QWF/D (no JLCPCB listing; 33 pcs)
-- BAS16GW-QX (no JLCPCB listing; 132 pcs)
 - WQP518MA (no JLCPCB listing; 33 pcs)
 - ACASA1003U1003P1AT (stock 0 < purchase 22; listed $19.56)
 - FRC32C2B2R2JTP (stock 0 < purchase 98; listed $9.11)
-- RC1210FR-07499RL (stock 45 < purchase 700; listed $9.03)
-- PTV09A-4020F-B103 (stock 8 < purchase 22; listed $18.52)
 - PCB fabrication, 4-layer 0.8 mm boards in arrays: needs the JLCPCB instant quote, which this round does not request
 - Front panels (1.6 mm FR-4, no copper): needs the JLCPCB instant quote, which this round does not request
 - Global-sourcing or consigned parts without a stocked JLCPCB listing: no listed price for the exact part
@@ -95,25 +92,25 @@ Ranked by sourcing tier (no stocked route at 5 per format, stock short at 25 per
 | # | MPN | Refs | Qty | LCSC | Library | Stock | MOQ / attrition | Per board (5) | Tier | Lifecycle | Action | Recommended candidate |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 | ACASA1003U1003P1AT | RN2, RN3 | 2 | C1731054 | Extended | 0 | 11 / 0 | $1.78 | no stocked route at 5 per format | not checked | keep-preorder | — |
-| 2 | PTV09A-4020F-B103 | RV1, RV2 | 2 | C5848782 | Extended | 8 | 1 / 0 | $1.68 | no stocked route at 5 per format | not checked | replace-candidate | PTV09A-4025F-B103 C7262626 |
-| 3 | FRC32C2B2R2JTP | R1, R2 | 2 | C4148360 | Extended | 0 | 98 / 2 | $0.91 | no stocked route at 5 per format | not checked | keep-preorder | — |
-| 4 | RC1210FR-07499RL | R15, R16 | 2 | C728384 | Extended | 45 | 700 / 10 | $0.90 | no stocked route at 5 per format | not checked | replace-candidate | AC1210FR-07499RL C230259 |
-| 5 | APHHS1005QWF/D | D9, D14, D19 | 3 | — | — | — | — / — | — | no stocked route at 5 per format | not checked | replace-candidate | XL-1005UWC C20613596 |
-| 6 | BAS16GW-QX | D5, D6, D7, D8, D10, D11, D12, D13, D15, D16, D17, D18 | 12 | — | — | — | — / — | — | no stocked route at 5 per format | Nexperia OPN state RFS | replace-candidate | 1N4148W C81598 |
-| 7 | WQP518MA | J1, J2, J3 | 3 | — | — | — | — / — | — | no stocked route at 5 per format | not checked | consign | — |
-| 8 | OPA4197IPWR | U1, U2, U3 | 3 | C2057327 | Extended | 365 | 1 / 0 | $26.71 | stocked, Extended | ACTIVE | replace-candidate | OPA4197IDR C2058532 |
-| 9 | TMUX7412FRRPR | U5 | 1 | C2982617 | Extended | 97 | 1 / 0 | $7.24 | stocked, Extended | ACTIVE | keep | — |
-| 10 | REF5050AIDGKR | U6 | 1 | C194571 | Extended | 315 | 1 / 0 | $1.88 | stocked, Extended | ACTIVE | keep | — |
-| 11 | ACASN1002U1002P1AT | RN1 | 1 | C1731904 | Extended | 695 | 1 / 0 | $1.56 | stocked, Extended | not checked | keep | — |
-| 12 | C0603C102J5GACTU | C6 | 1 | C2181873 | Extended | 676 | 179 / 6 | $0.90 | stocked, Extended | not checked | replace-candidate | — |
-| 13 | BAV199-7-F | D3, D4 | 2 | C155248 | Extended | 15470 | 1 / 5 | $0.29 | stocked, Extended | not checked | keep | — |
-| 14 | LM393BIPWR | U4 | 1 | C2869777 | Extended | 2366 | 1 / 2 | $0.23 | stocked, Extended | ACTIVE | keep | — |
-| 15 | APG1005SEC/E-T | D20 | 1 | C5360599 | Extended | 428 | 1 / 0 | $0.21 | stocked, Extended | not checked | keep | — |
-| 16 | SS14-E3/61T | D1, D2 | 2 | C47460 | Extended | 40679 | 1 / 4 | $0.20 | stocked, Extended | not checked | keep | — |
-| 17 | CL31B475KBHNNNE | C3 | 1 | C51205 | Extended | 166881 | 1 / 8 | $0.10 | stocked, Extended | not checked | keep | — |
-| 18 | GRM188R71H104KA93D | C7, C8, C11, C12, C15, C16, C19, C20, C21, C22 | 10 | C77055 | Extended | 2343618 | 1 / 6 | $0.09 | stocked, Extended | plannedDiscontinue | replace-candidate | CC0603KRX7R9BB104 C14663 |
-| 19 | PZ254V-12-10P | J4 | 1 | C492422 | Extended | 139101 | 1 / 0 | $0.06 | stocked, Extended | not checked | keep | — |
-| 20 | RC0603FR-07100KL | R4, R7, R9, R19, R20, R22, R23, R25, R26, R28, R29 | 11 | C14675 | Extended | 10340576 | 1 / 10 | $0.02 | stocked, Extended | not checked | keep | — |
+| 2 | FRC32C2B2R2JTP | R1, R2 | 2 | C4148360 | Extended | 0 | 98 / 2 | $0.91 | no stocked route at 5 per format | not checked | keep-preorder | — |
+| 3 | APHHS1005QWF/D | D9, D14, D19 | 3 | — | — | — | — / — | — | no stocked route at 5 per format | not checked | replace-candidate | XL-1005UWC C20613596 |
+| 4 | WQP518MA | J1, J2, J3 | 3 | — | — | — | — / — | — | no stocked route at 5 per format | not checked | consign | — |
+| 5 | OPA4197IPWR | U1, U2, U3 | 3 | C2057327 | Extended | 365 | 1 / 0 | $26.71 | stocked, Extended | ACTIVE | replace-candidate | OPA4197IDR C2058532 |
+| 6 | TMUX7412FRRPR | U5 | 1 | C2982617 | Extended | 97 | 1 / 0 | $7.24 | stocked, Extended | ACTIVE | keep | — |
+| 7 | PTV09A-4025F-B103 | RV1, RV2 | 2 | C7262626 | Extended | 119 | 1 / 0 | $3.05 | stocked, Extended | not checked | keep | — |
+| 8 | REF5050AIDGKR | U6 | 1 | C194571 | Extended | 315 | 1 / 0 | $1.88 | stocked, Extended | ACTIVE | keep | — |
+| 9 | ACASN1002U1002P1AT | RN1 | 1 | C1731904 | Extended | 695 | 1 / 0 | $1.56 | stocked, Extended | not checked | keep | — |
+| 10 | C0603C102J5GACTU | C6 | 1 | C2181873 | Extended | 676 | 179 / 6 | $0.90 | stocked, Extended | not checked | replace-candidate | — |
+| 11 | BAV199-7-F | D3, D4 | 2 | C155248 | Extended | 15470 | 1 / 5 | $0.29 | stocked, Extended | not checked | keep | — |
+| 12 | LM393BIPWR | U4 | 1 | C2869777 | Extended | 2366 | 1 / 2 | $0.23 | stocked, Extended | ACTIVE | keep | — |
+| 13 | APG1005SEC/E-T | D20 | 1 | C5360599 | Extended | 428 | 1 / 0 | $0.21 | stocked, Extended | not checked | keep | — |
+| 14 | SS14-E3/61T | D1, D2 | 2 | C47460 | Extended | 40679 | 1 / 4 | $0.20 | stocked, Extended | not checked | keep | — |
+| 15 | CL31B475KBHNNNE | C3 | 1 | C51205 | Extended | 166881 | 1 / 8 | $0.10 | stocked, Extended | not checked | keep | — |
+| 16 | GRM188R71H104KA93D | C7, C8, C11, C12, C15, C16, C19, C20, C21, C22 | 10 | C77055 | Extended | 2343618 | 1 / 6 | $0.09 | stocked, Extended | plannedDiscontinue | replace-candidate | CC0603KRX7R9BB104 C14663 |
+| 17 | AC1210FR-07499RL | R15, R16 | 2 | C230259 | Extended | 4943 | 1 / 8 | $0.07 | stocked, Extended | not checked | keep | — |
+| 18 | PZ254V-12-10P | J4 | 1 | C492422 | Extended | 139101 | 1 / 0 | $0.06 | stocked, Extended | not checked | keep | — |
+| 19 | RT0603BRD07100KL | R28, R29 | 2 | C122538 | Extended | 744861 | 1 / 8 | $0.05 | stocked, Extended | not checked | keep | — |
+| 20 | RC0603FR-07100KL | R4, R7, R9, R19, R20, R22, R23, R25, R26 | 9 | C14675 | Extended | 10340576 | 1 / 10 | $0.02 | stocked, Extended | not checked | keep | — |
 | 21 | RC0603FR-071R2L | R6 | 1 | C137771 | Extended | 9955 | 1 / 10 | $0.01 | stocked, Extended | not checked | keep | — |
 | 22 | RC0603FR-074K7L | R21, R24, R27 | 3 | C99782 | Extended | 8724952 | 1 / 10 | $0.01 | stocked, Extended | not checked | keep | — |
 | 23 | CC0603JRNPO9BN100 | C23, C24, C25 | 3 | C106245 | Extended | 1424209 | 1 / 10 | $0.01 | stocked, Extended | not checked | keep | — |
@@ -125,7 +122,8 @@ Ranked by sourcing tier (no stocked route at 5 per format, stock short at 25 per
 | 29 | RC0603FR-071ML | R18 | 1 | C105578 | Extended | 3189667 | 1 / 10 | $0.00 | stocked, Extended | not checked | keep | — |
 | 30 | RC0603FR-0722K1L | R30 | 1 | C137768 | Extended | 128362 | 1 / 10 | $0.00 | stocked, Extended | not checked | keep | — |
 | 31 | CL31A106KBHNNNE | C1, C2, C5 | 3 | C13585 | Basic | 3350223 | 1 / 4 | $0.23 | stocked, Basic | not checked | keep | — |
-| 32 | CL10A105KB8NNNC | C4, C9, C10, C13, C14, C17, C18 | 7 | C15849 | Basic | 12874891 | 1 / 10 | $0.07 | stocked, Basic | not checked | keep | — |
+| 32 | 1N4148W | D5, D6, D7, D8, D10, D11, D12, D13, D15, D16, D17, D18 | 12 | C81598 | Basic | 2981524 | 1 / 14 | $0.16 | stocked, Basic | not checked | keep | — |
+| 33 | CL10A105KB8NNNC | C4, C9, C10, C13, C14, C17, C18 | 7 | C15849 | Basic | 12874891 | 1 / 10 | $0.07 | stocked, Basic | not checked | keep | — |
 
 ## Candidate verdicts
 
@@ -134,15 +132,6 @@ Ranked by sourcing tier (no stocked route at 5 per format, stock short at 25 per
 Stock 0 with LCSC pre-order flagged; MOQ 11. No stocked 100 kOhm array with 0.05 % matching was found; every 100 kOhm ACAS variant, MORNTA1003QT5 and Susumu RM2012B 100k pairs read stock 0. LT5400 exists only at 10 kOhm / 1k-9k (stock 20 or less) and would change the 100 kOhm input impedance. Discrete 0.1 % parts (RT0603BRD07100KL, RT0603BRB07100KL) give an opposing ratio term of about 87 mV against the 35.04 mV allocation, and 0.05 % discretes (RT0603W*) read stock 0.
 
 
-### PTV09A-4020F-B103 (RV1, RV2)
-
-Stock 8 against 2 per board.
-
-- **PTV09A-4025F-B103** (Bourns; C7262626 PTV09A-4025F-B103 stock 119, Extended, MOQ 1): MECHANICAL CANDIDATE: identical except a 25 mm flat shaft (5 mm longer). Same land, body, taper, resistance and travel.
-  - A16: Knob seat, shaft protrusion above both panels and 1U RV1/RV2 tab trimming with the longer shaft.
-- **PTV09A-4020U-B103** (Bourns; C5357831 PTV09A-4020U-B103 stock 123, Extended, MOQ 1): ALTERNATE: identical except a 40-tooth knurled insulated shaft; needs a different knob.
-  - A16: Knob selection for a 40-tooth knurl.
-
 ### FRC32C2B2R2JTP (R1, R2)
 
 Stock 0 with LCSC pre-order flagged; MOQ 98. No stocked chip fusible resistor is listed (FRC32C2B family all stock 0). An ordinary 2.2 Ohm thick-film part is not equivalent.
@@ -150,13 +139,6 @@ Stock 0 with LCSC pre-order flagged; MOQ 98. No stocked chip fusible resistor is
 - **0466.250NRHF + RC1206FR-072R2L** (Littelfuse + YAGEO; C83557 0466.250NRHF stock 23172, Extended, MOQ 1; C137327 RC1206FR-072R2L stock 65275, Extended, MOQ 1): FALLBACK ARCHITECTURE, NOT A SUBSTITUTE: a 250 mA fast chip fuse in series with a 2.2 Ohm resistor needs an extra land per rail and new evidence (fuse cold resistance, I2t versus the 223-273 mA inrush, no opening during the 60 mA 60 s fault). Data sheets not retained this round.
   - A15: Fault energy, inrush I2t and rail headroom with the fuse resistance added.
   - A18: Space for two extra 1206 lands.
-
-### RC1210FR-07499RL (R15, R16)
-
-Stock 45 with a JLCPCB minimum purchase of 700, so the listing cannot supply even one order.
-
-- **AC1210FR-07499RL** (YAGEO; C230259 AC1210FR-07499RL stock 4943, Extended, MOQ 1): CANDIDATE: same maker, value, tolerance, TCR, 1/2 W and 200 V as the catalogue row; stock about 4.9 k with MOQ 1. Its own AC-series data sheet (pulse curve) must be retained.
-  - A15: Compare the AC1210 single-pulse rating with the 12.6 V short (about 81 mW each) and the opposite-output fault; keep 1/2 W at 70 C.
 
 ### APHHS1005QWF/D (D9, D14, D19)
 
@@ -167,15 +149,6 @@ No JLCPCB/LCSC listing; three per board need global sourcing or consignment.
   - A16: Light-guide and bore stack with a 0.4 mm body.
   - A17/A18: Land review against the 0.3 x 0.55 / 0.5 gap recommendation (tombstoning).
   - bench: Visibility, monotonic brightness and colour at 0.1-1 mA beside the Kingbright red D20.
-
-### BAS16GW-QX (D5, D6, D7, D8, D10, D11, D12, D13, D15, D16, D17, D18)
-
-No JLCPCB/LCSC listing for the exact automotive OPN; 12 placements per board need global sourcing or consignment.
-
-- **1N4148W** (Semtech Electronics (LCSC brand ST(Semtech)); C81598 1N4148W stock 2981524, Basic, MOQ 1): RECOMMENDED: Basic library, stock above 2.9 M. Same SOD-123 land and pin 1 cathode. VF max at 1 mA equals BAS16GW (0.715 V); IR 25 nA at 20 V; CT 2 pF max vs 1.5 pF. Lamp current is set by V_HALF/4.7 kOhm through the sense resistor, not by the diodes.
-  - A15: Lamp bench vectors with the bridge model swapped: polarity mismatch <= 15 %, zero <= 10 µA, U3B-D loop stability with 2 pF per diode, and crossover glitch coupling to the jack <= 2 mV DC / 25 µVrms. Do not use for the BAV199 clamps.
-- **BAS16GWX** (Nexperia; C179340 BAS16GWX stock 6571, Extended, MOQ 1): ALTERNATE: same Nexperia BAS16GW data sheet and limits as the fitted part; Extended library, stock about 6.5 k (enough for 25 boards per format only once). The suffix decode is not in the retained document.
-  - A15: Identity only; electrical rows equal the fitted BAS16GW-QX.
 
 ### WQP518MA (J1, J2, J3)
 
@@ -189,8 +162,15 @@ Largest cost line: three TSSOP-14 quads per board at C2057327 (stock 365), Exten
 - **OPA4197IDR** (Texas Instruments; C2058532 OPA4197IDR stock 4175, Extended, MOQ 1): ENGINEERING CANDIDATE: same die and data sheet, so offset, noise, GBW, slew, drive and model are unchanged and IB over temperature improves (±5 nA vs the ±15 nA PW row). Requires the SOIC-14 land (8.65 x 3.9 mm body, 6.0 mm lead span) in place of TSSOP-14 on both boards.
   - A18: Placement feasibility of three SOIC-14 bodies on the 70 x 21.6 mm 1U card and the 19.2 mm wide 3U card, with bypass routing at least as short as the TSSOP layout.
   - A15: None beyond the existing model; same OPA4197 macromodel.
-- **OPA4991IPWR** (Texas Instruments; C2873620 OPA4991IPWR stock 3445, Extended, MOQ 1): CANDIDATE FOR U3 ONLY: same TSSOP-14 land and pin map; offset arithmetic stays inside the 6 mV amplifier allocation only when U1 and U2 remain OPA4197 (see opamp_study).
+- **OPA4991IPWR** (Texas Instruments; C2873620 OPA4991IPWR stock 3445, Extended, MOQ 1): REJECTED BY A15 (#37): OPA4991 at U3 gives 23.9 deg phase margin in the U3 loops (gate 50 deg). CANDIDATE FOR U3 ONLY: same TSSOP-14 land and pin map; offset arithmetic stays inside the 6 mV amplifier allocation only when U1 and U2 remain OPA4197 (see opamp_study).
   - A15: Run the full OPA4991 vendor-model suite for U3: OUT_AMP Kelvin loop with R17/R18/C6 and 10 nF load (phase margin >= 50 deg, overshoot <= 15 %), clip/overload recovery within 20 mV in 1 ms, 9 V 1 kHz THD+N, input transition region (V+)-2..(V+)-1 V at the low 10.86 V rail, and lamp-driver bridge crossover on U3B-D including lamp switching shifting jack DC <= 2 mV.
+
+### PTV09A-4025F-B103 (RV1, RV2)
+
+A17 (#39) adopted PTV09A-4025F-B103 C7262626 (25 mm F shaft, same land) after the A16 knob-seat review; PTV09A-4020F-B103 had stock 8.
+
+- **PTV09A-4020U-B103** (Bourns; C5357831 PTV09A-4020U-B103 stock 123, Extended, MOQ 1): ALTERNATE: identical except a 40-tooth knurled insulated shaft; needs a different knob.
+  - A16: Knob selection for a 40-tooth knurl.
 
 ### C0603C102J5GACTU (C6)
 
@@ -205,3 +185,15 @@ Stocked and cheap today; lifecycle risk only.
 
 - **CC0603KRX7R9BB104** (YAGEO; C14663 CC0603KRX7R9BB104 stock 29588342, Basic, MOQ 1): RECOMMENDED: Basic library, stock about 29.6 M, 100 nF 50 V X7R ±10 % 0603, same land. All ten positions are supply decoupling, not filter or timing roles.
   - A15: Use 70 % effective capacitance at 12 V bias in the startup and inrush runs until a YAGEO DC-bias curve is retained.
+
+### AC1210FR-07499RL (R15, R16)
+
+A17 (#39) adopted AC1210FR-07499RL C230259 after the A15 pulse-rating comparison; RC1210FR-07499RL had stock 45 against MOQ 700.
+
+
+### 1N4148W (D5, D6, D7, D8, D10, D11, D12, D13, D15, D16, D17, D18)
+
+A17 (#39) adopted 1N4148W C81598 (Basic) in place of BAS16GW-QX, which had no JLCPCB/LCSC listing. BAS16GWX stays the documented fallback.
+
+- **BAS16GWX** (Nexperia; C179340 BAS16GWX stock 6571, Extended, MOQ 1): ALTERNATE: same Nexperia BAS16GW data sheet and limits as the fitted part; Extended library, stock about 6.5 k (enough for 25 boards per format only once). The suffix decode is not in the retained document.
+  - A15: Identity only; electrical rows equal the fitted BAS16GW-QX.

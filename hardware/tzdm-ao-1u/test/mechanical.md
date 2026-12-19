@@ -166,7 +166,7 @@ Fidelity per part (receipts in `circuit/cad-receipts/geom-*.receipt.json`; none 
 
 | Part | Fidelity | Dimensional source | What is modelled |
 | --- | --- | --- | --- |
-| RV1, RV2 PTV09A-4020F-B103 | derived | Bourns PTV09 01/25, PDF index 1, PTV09A-4 side and rear views, F-type table | Housing 10.0 wide, axis 5.5 below its top, 6.8 deep; 1.2 front plate/lugs; Ø6 shaft to L = 20 with a 7 mm flat to 4.5 |
+| RV1, RV2 PTV09A-4025F-B103 (25 mm F shaft, 12 mm flat) | derived | Bourns PTV09 01/25, PDF index 1, PTV09A-4 side and rear views, F-type table | Housing 10.0 wide, axis 5.5 below its top, 6.8 deep; 1.2 front plate/lugs; Ø6 shaft to L = 20 with a 7 mm flat to 4.5 |
 | J1–J3 WQP518MA | derived | Qingpu WQP-WQP518MA VER 1 (LCSC mirror), PDF index 0 | Body 9 × 10.5 (axis 6 from the top, 4.5 from the bottom), 9 deep; 1.0 collar; M6 bushing to 5.5; sleeve tab 0.8 × 1.5 |
 | J4 PZ254V-12-10P | derived | XFCN PZ254V-12-XX drawing rev A1 (LCSC mirror) | Insulator 12.7 × 5.0 × 2.5; 0.64 pins 6.0 above it and 3.0 tails below the seating face |
 | D9, D14, D19 APHHS1005QWF/D; D20 APG1005SEC/E-T | derived | Kingbright DSAK0125 V.10B / DSAM9600 V.10A, package dimensions | 1.0 × 0.5 × 0.5 (white), × 0.2 (red) |

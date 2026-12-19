@@ -182,6 +182,20 @@
       "verdict": "NEEDS BENCH",
       "depends_on": [],
       "expression": ""
+    },
+    {
+      "fact_id": "fact-bas16gw-qx-rejection",
+      "record_id": "rec-bas16gw-qx",
+      "source_id": "src-bas16gw-qx-project",
+      "class": "PROJECT_STATE",
+      "value": "Rejected for the light bridges; replaced by Semtech 1N4148W C81598 (line-1n4148w) in A17 (Takazudo/tzdm-ao#39) because BAS16GW-QX has no JLCPCB/LCSC listing (A14 #36). Kept as preserved evidence; no fitted placements. BAS16GWX C179340 remains the documented fallback.",
+      "unit": "NONE",
+      "conditions": "Project selection decision; A14 sourcing table row BAS16GW-QX (doc research/a14-sourcing-cost.mdx).",
+      "locator": "Section A17 selection table row for this record (issue #39)",
+      "provenance": "PROJECT-CHOICE",
+      "verdict": "NOT APPLICABLE",
+      "depends_on": [],
+      "expression": ""
     }
   ]
 }

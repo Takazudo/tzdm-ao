@@ -4,7 +4,7 @@
  "catalogue_utc": "2026-12-19T09:36:57+00:00",
  "fee_page_updated": "Oct 22, 2026",
  "fee_page_sha256": "d0c736a1c3f8c0b2ab993d2d90994190dcbd7c1d3a07c94cace73902b543bfc2",
- "status": "A14 planning study. Candidates are not adopted; A17 owns every circuit, inventory and owner-bundle change. Not a quotation, order or fabrication authorization.",
+ "status": "A14 planning study, updated by A17 (#39): adopted lines are current BOM lines; remaining candidates are not adopted. Not a quotation, order or fabrication authorization.",
  "fees": {
   "setup_double": 51.12,
   "panel_double_per_extra_design": 51.12,
@@ -132,14 +132,19 @@
     "qty": 3
    },
    {
-    "mpn": "BAS16GW-QX",
-    "lcsc": null,
-    "qty": 12
-   },
-   {
     "mpn": "WQP518MA",
     "lcsc": null,
     "qty": 3
+   },
+   {
+    "mpn": "1N4148W",
+    "lcsc": "C81598",
+    "qty": 12
+   },
+   {
+    "mpn": "AC1210FR-07499RL",
+    "lcsc": "C230259",
+    "qty": 2
    },
    {
     "mpn": "ACASA1003U1003P1AT",
@@ -214,7 +219,7 @@
    {
     "mpn": "RC0603FR-07100KL",
     "lcsc": "C14675",
-    "qty": 11
+    "qty": 9
    },
    {
     "mpn": "RC0603FR-07100RL",
@@ -257,14 +262,14 @@
     "qty": 3
    },
    {
-    "mpn": "RC1210FR-07499RL",
-    "lcsc": "C728384",
-    "qty": 2
-   },
-   {
     "mpn": "REF5050AIDGKR",
     "lcsc": "C194571",
     "qty": 1
+   },
+   {
+    "mpn": "RT0603BRD07100KL",
+    "lcsc": "C122538",
+    "qty": 2
    },
    {
     "mpn": "SS14-E3/61T",
@@ -277,8 +282,8 @@
     "qty": 1
    },
    {
-    "mpn": "PTV09A-4020F-B103",
-    "lcsc": "C5848782",
+    "mpn": "PTV09A-4025F-B103",
+    "lcsc": "C7262626",
     "qty": 2
    },
    {
@@ -295,15 +300,19 @@
     "replaces": "APHHS1005QWF/D"
    },
    {
-    "mpn": "1N4148W",
-    "lcsc": "C81598",
-    "qty": 12,
-    "replaces": "BAS16GW-QX"
-   },
-   {
     "mpn": "WQP518MA",
     "lcsc": null,
     "qty": 3
+   },
+   {
+    "mpn": "1N4148W",
+    "lcsc": "C81598",
+    "qty": 12
+   },
+   {
+    "mpn": "AC1210FR-07499RL",
+    "lcsc": "C230259",
+    "qty": 2
    },
    {
     "mpn": "ACASA1003U1003P1AT",
@@ -374,7 +383,7 @@
    {
     "mpn": "RC0603FR-07100KL",
     "lcsc": "C14675",
-    "qty": 11
+    "qty": 9
    },
    {
     "mpn": "RC0603FR-07100RL",
@@ -417,15 +426,14 @@
     "qty": 3
    },
    {
-    "mpn": "AC1210FR-07499RL",
-    "lcsc": "C230259",
-    "qty": 2,
-    "replaces": "RC1210FR-07499RL"
-   },
-   {
     "mpn": "REF5050AIDGKR",
     "lcsc": "C194571",
     "qty": 1
+   },
+   {
+    "mpn": "RT0603BRD07100KL",
+    "lcsc": "C122538",
+    "qty": 2
    },
    {
     "mpn": "SS14-E3/61T",
@@ -440,8 +448,7 @@
    {
     "mpn": "PTV09A-4025F-B103",
     "lcsc": "C7262626",
-    "qty": 2,
-    "replaces": "PTV09A-4020F-B103"
+    "qty": 2
    },
    {
     "mpn": "PZ254V-12-10P",
@@ -451,12 +458,7 @@
    {
     "mpn": "OPA4197IPWR",
     "lcsc": "C2057327",
-    "qty": 2
-   },
-   {
-    "mpn": "OPA4991IPWR",
-    "lcsc": "C2873620",
-    "qty": 1
+    "qty": 3
    }
   ],
   "proposed+SOIC": [
@@ -467,15 +469,19 @@
     "replaces": "APHHS1005QWF/D"
    },
    {
-    "mpn": "1N4148W",
-    "lcsc": "C81598",
-    "qty": 12,
-    "replaces": "BAS16GW-QX"
-   },
-   {
     "mpn": "WQP518MA",
     "lcsc": null,
     "qty": 3
+   },
+   {
+    "mpn": "1N4148W",
+    "lcsc": "C81598",
+    "qty": 12
+   },
+   {
+    "mpn": "AC1210FR-07499RL",
+    "lcsc": "C230259",
+    "qty": 2
    },
    {
     "mpn": "ACASA1003U1003P1AT",
@@ -546,7 +552,7 @@
    {
     "mpn": "RC0603FR-07100KL",
     "lcsc": "C14675",
-    "qty": 11
+    "qty": 9
    },
    {
     "mpn": "RC0603FR-07100RL",
@@ -589,15 +595,14 @@
     "qty": 3
    },
    {
-    "mpn": "AC1210FR-07499RL",
-    "lcsc": "C230259",
-    "qty": 2,
-    "replaces": "RC1210FR-07499RL"
-   },
-   {
     "mpn": "REF5050AIDGKR",
     "lcsc": "C194571",
     "qty": 1
+   },
+   {
+    "mpn": "RT0603BRD07100KL",
+    "lcsc": "C122538",
+    "qty": 2
    },
    {
     "mpn": "SS14-E3/61T",
@@ -612,8 +617,7 @@
    {
     "mpn": "PTV09A-4025F-B103",
     "lcsc": "C7262626",
-    "qty": 2,
-    "replaces": "PTV09A-4020F-B103"
+    "qty": 2
    },
    {
     "mpn": "PZ254V-12-10P",
@@ -649,17 +653,30 @@
     },
     {
      "basis": "unavailable",
-     "need": 72,
-     "cost": null,
-     "mpn": "BAS16GW-QX",
-     "lcsc": null
-    },
-    {
-     "basis": "unavailable",
      "need": 18,
      "cost": null,
      "mpn": "WQP518MA",
      "lcsc": null
+    },
+    {
+     "basis": "confirmed",
+     "need": 72,
+     "purchase": 86,
+     "unit": 0.0122,
+     "cost": 1.0492,
+     "stock": 2981524,
+     "mpn": "1N4148W",
+     "lcsc": "C81598"
+    },
+    {
+     "basis": "confirmed",
+     "need": 12,
+     "purchase": 20,
+     "unit": 0.0235,
+     "cost": 0.47,
+     "stock": 4943,
+     "mpn": "AC1210FR-07499RL",
+     "lcsc": "C230259"
     },
     {
      "basis": "listed, not stocked",
@@ -803,10 +820,10 @@
     },
     {
      "basis": "confirmed",
-     "need": 66,
-     "purchase": 76,
+     "need": 54,
+     "purchase": 64,
      "unit": 0.0018,
-     "cost": 0.1368,
+     "cost": 0.1152,
      "stock": 10340576,
      "mpn": "RC0603FR-07100KL",
      "lcsc": "C14675"
@@ -892,16 +909,6 @@
      "lcsc": "C99782"
     },
     {
-     "basis": "listed, not stocked",
-     "need": 12,
-     "purchase": 700,
-     "unit": 0.0129,
-     "cost": 9.03,
-     "stock": 45,
-     "mpn": "RC1210FR-07499RL",
-     "lcsc": "C728384"
-    },
-    {
      "basis": "confirmed",
      "need": 6,
      "purchase": 6,
@@ -910,6 +917,16 @@
      "stock": 315,
      "mpn": "REF5050AIDGKR",
      "lcsc": "C194571"
+    },
+    {
+     "basis": "confirmed",
+     "need": 12,
+     "purchase": 20,
+     "unit": 0.0196,
+     "cost": 0.392,
+     "stock": 744861,
+     "mpn": "RT0603BRD07100KL",
+     "lcsc": "C122538"
     },
     {
      "basis": "confirmed",
@@ -932,14 +949,14 @@
      "lcsc": "C2982617"
     },
     {
-     "basis": "listed, not stocked",
+     "basis": "confirmed",
      "need": 12,
      "purchase": 12,
-     "unit": 0.8418,
-     "cost": 10.1016,
-     "stock": 8,
-     "mpn": "PTV09A-4020F-B103",
-     "lcsc": "C5848782"
+     "unit": 1.5256,
+     "cost": 18.3072,
+     "stock": 119,
+     "mpn": "PTV09A-4025F-B103",
+     "lcsc": "C7262626"
     },
     {
      "basis": "confirmed",
@@ -952,8 +969,8 @@
      "lcsc": "C492422"
     }
    ],
-   "components_confirmed": 261.81,
-   "components_listed_not_stocked": 38.91,
+   "components_confirmed": 282.01,
+   "components_listed_not_stocked": 19.78,
    "fees": [
     {
      "item": "Setup, double-side Standard PCBA",
@@ -971,8 +988,8 @@
      "basis": "confirmed"
     },
     {
-     "item": "Feeder loading, 29 SMT lines",
-     "usd": 44.37,
+     "item": "Feeder loading, 30 SMT lines",
+     "usd": 45.9,
      "basis": "confirmed"
     },
     {
@@ -1006,19 +1023,16 @@
      "basis": "confirmed"
     }
    ],
-   "fees_confirmed": 131.12,
+   "fees_confirmed": 132.65,
    "fixture_conditional": 16.42,
-   "known_total": 392.93,
-   "upper_known_total": 448.26,
-   "per_target_board_known": 78.59,
+   "known_total": 414.65,
+   "upper_known_total": 450.86,
+   "per_target_board_known": 82.93,
    "unavailable": [
     "APHHS1005QWF/D (no JLCPCB listing; 18 pcs)",
-    "BAS16GW-QX (no JLCPCB listing; 72 pcs)",
     "WQP518MA (no JLCPCB listing; 18 pcs)",
     "ACASA1003U1003P1AT (stock 0 < purchase 12; listed $10.67)",
     "FRC32C2B2R2JTP (stock 0 < purchase 98; listed $9.11)",
-    "RC1210FR-07499RL (stock 45 < purchase 700; listed $9.03)",
-    "PTV09A-4020F-B103 (stock 8 < purchase 12; listed $10.10)",
     "PCB fabrication, 4-layer 0.8 mm boards in arrays: needs the JLCPCB instant quote, which this round does not request",
     "Front panels (1.6 mm FR-4, no copper): needs the JLCPCB instant quote, which this round does not request",
     "Global-sourcing or consigned parts without a stocked JLCPCB listing: no listed price for the exact part",
@@ -1046,17 +1060,30 @@
     },
     {
      "basis": "unavailable",
-     "need": 60,
-     "cost": null,
-     "mpn": "BAS16GW-QX",
-     "lcsc": null
-    },
-    {
-     "basis": "unavailable",
      "need": 15,
      "cost": null,
      "mpn": "WQP518MA",
      "lcsc": null
+    },
+    {
+     "basis": "confirmed",
+     "need": 60,
+     "purchase": 74,
+     "unit": 0.0122,
+     "cost": 0.9028,
+     "stock": 2981524,
+     "mpn": "1N4148W",
+     "lcsc": "C81598"
+    },
+    {
+     "basis": "confirmed",
+     "need": 10,
+     "purchase": 18,
+     "unit": 0.0235,
+     "cost": 0.423,
+     "stock": 4943,
+     "mpn": "AC1210FR-07499RL",
+     "lcsc": "C230259"
     },
     {
      "basis": "listed, not stocked",
@@ -1200,10 +1227,10 @@
     },
     {
      "basis": "confirmed",
-     "need": 55,
-     "purchase": 65,
+     "need": 45,
+     "purchase": 55,
      "unit": 0.0018,
-     "cost": 0.117,
+     "cost": 0.099,
      "stock": 10340576,
      "mpn": "RC0603FR-07100KL",
      "lcsc": "C14675"
@@ -1289,16 +1316,6 @@
      "lcsc": "C99782"
     },
     {
-     "basis": "listed, not stocked",
-     "need": 10,
-     "purchase": 700,
-     "unit": 0.0129,
-     "cost": 9.03,
-     "stock": 45,
-     "mpn": "RC1210FR-07499RL",
-     "lcsc": "C728384"
-    },
-    {
      "basis": "confirmed",
      "need": 5,
      "purchase": 5,
@@ -1307,6 +1324,16 @@
      "stock": 315,
      "mpn": "REF5050AIDGKR",
      "lcsc": "C194571"
+    },
+    {
+     "basis": "confirmed",
+     "need": 10,
+     "purchase": 18,
+     "unit": 0.0196,
+     "cost": 0.3528,
+     "stock": 744861,
+     "mpn": "RT0603BRD07100KL",
+     "lcsc": "C122538"
     },
     {
      "basis": "confirmed",
@@ -1329,14 +1356,14 @@
      "lcsc": "C2982617"
     },
     {
-     "basis": "listed, not stocked",
+     "basis": "confirmed",
      "need": 10,
      "purchase": 10,
-     "unit": 0.8418,
-     "cost": 8.418,
-     "stock": 8,
-     "mpn": "PTV09A-4020F-B103",
-     "lcsc": "C5848782"
+     "unit": 1.5256,
+     "cost": 15.256,
+     "stock": 119,
+     "mpn": "PTV09A-4025F-B103",
+     "lcsc": "C7262626"
     },
     {
      "basis": "confirmed",
@@ -1349,8 +1376,8 @@
      "lcsc": "C492422"
     }
    ],
-   "components_confirmed": 220.09,
-   "components_listed_not_stocked": 36.34,
+   "components_confirmed": 237.01,
+   "components_listed_not_stocked": 18.89,
    "fees": [
     {
      "item": "Setup, double-side Standard PCBA",
@@ -1368,8 +1395,8 @@
      "basis": "confirmed"
     },
     {
-     "item": "Feeder loading, 29 SMT lines",
-     "usd": 44.37,
+     "item": "Feeder loading, 30 SMT lines",
+     "usd": 45.9,
      "basis": "confirmed"
     },
     {
@@ -1403,19 +1430,16 @@
      "basis": "confirmed"
     }
    ],
-   "fees_confirmed": 128.6,
+   "fees_confirmed": 130.13,
    "fixture_conditional": 16.42,
-   "known_total": 348.69,
-   "upper_known_total": 401.45,
-   "per_target_board_known": 69.74,
+   "known_total": 367.14,
+   "upper_known_total": 402.45,
+   "per_target_board_known": 73.43,
    "unavailable": [
     "APHHS1005QWF/D (no JLCPCB listing; 15 pcs)",
-    "BAS16GW-QX (no JLCPCB listing; 60 pcs)",
     "WQP518MA (no JLCPCB listing; 15 pcs)",
     "ACASA1003U1003P1AT (stock 0 < purchase 11; listed $9.78)",
     "FRC32C2B2R2JTP (stock 0 < purchase 98; listed $9.11)",
-    "RC1210FR-07499RL (stock 45 < purchase 700; listed $9.03)",
-    "PTV09A-4020F-B103 (stock 8 < purchase 10; listed $8.42)",
     "PCB fabrication, 4-layer 0.8 mm boards in arrays: needs the JLCPCB instant quote, which this round does not request",
     "Front panels (1.6 mm FR-4, no copper): needs the JLCPCB instant quote, which this round does not request",
     "Global-sourcing or consigned parts without a stocked JLCPCB listing: no listed price for the exact part",
@@ -1446,17 +1470,30 @@
     },
     {
      "basis": "unavailable",
-     "need": 132,
-     "cost": null,
-     "mpn": "BAS16GW-QX",
-     "lcsc": null
-    },
-    {
-     "basis": "unavailable",
      "need": 33,
      "cost": null,
      "mpn": "WQP518MA",
      "lcsc": null
+    },
+    {
+     "basis": "confirmed",
+     "need": 132,
+     "purchase": 146,
+     "unit": 0.0122,
+     "cost": 1.7812,
+     "stock": 2981524,
+     "mpn": "1N4148W",
+     "lcsc": "C81598"
+    },
+    {
+     "basis": "confirmed",
+     "need": 22,
+     "purchase": 30,
+     "unit": 0.0235,
+     "cost": 0.705,
+     "stock": 4943,
+     "mpn": "AC1210FR-07499RL",
+     "lcsc": "C230259"
     },
     {
      "basis": "listed, not stocked",
@@ -1600,10 +1637,10 @@
     },
     {
      "basis": "confirmed",
-     "need": 121,
-     "purchase": 131,
+     "need": 99,
+     "purchase": 109,
      "unit": 0.0018,
-     "cost": 0.2358,
+     "cost": 0.1962,
      "stock": 10340576,
      "mpn": "RC0603FR-07100KL",
      "lcsc": "C14675"
@@ -1689,16 +1726,6 @@
      "lcsc": "C99782"
     },
     {
-     "basis": "listed, not stocked",
-     "need": 22,
-     "purchase": 700,
-     "unit": 0.0129,
-     "cost": 9.03,
-     "stock": 45,
-     "mpn": "RC1210FR-07499RL",
-     "lcsc": "C728384"
-    },
-    {
      "basis": "confirmed",
      "need": 11,
      "purchase": 11,
@@ -1707,6 +1734,16 @@
      "stock": 315,
      "mpn": "REF5050AIDGKR",
      "lcsc": "C194571"
+    },
+    {
+     "basis": "confirmed",
+     "need": 22,
+     "purchase": 30,
+     "unit": 0.0196,
+     "cost": 0.588,
+     "stock": 744861,
+     "mpn": "RT0603BRD07100KL",
+     "lcsc": "C122538"
     },
     {
      "basis": "confirmed",
@@ -1729,14 +1766,14 @@
      "lcsc": "C2982617"
     },
     {
-     "basis": "listed, not stocked",
+     "basis": "confirmed",
      "need": 22,
      "purchase": 22,
-     "unit": 0.8418,
-     "cost": 18.5196,
-     "stock": 8,
-     "mpn": "PTV09A-4020F-B103",
-     "lcsc": "C5848782"
+     "unit": 1.5256,
+     "cost": 33.5632,
+     "stock": 119,
+     "mpn": "PTV09A-4025F-B103",
+     "lcsc": "C7262626"
     },
     {
      "basis": "confirmed",
@@ -1749,8 +1786,8 @@
      "lcsc": "C492422"
     }
    ],
-   "components_confirmed": 437.45,
-   "components_listed_not_stocked": 56.22,
+   "components_confirmed": 474.05,
+   "components_listed_not_stocked": 28.67,
    "fees": [
     {
      "item": "Setup, double-side Standard PCBA",
@@ -1768,8 +1805,8 @@
      "basis": "confirmed"
     },
     {
-     "item": "Feeder loading, 29 SMT lines",
-     "usd": 44.37,
+     "item": "Feeder loading, 30 SMT lines",
+     "usd": 45.9,
      "basis": "confirmed"
     },
     {
@@ -1803,19 +1840,16 @@
      "basis": "confirmed"
     }
    ],
-   "fees_confirmed": 185.82,
+   "fees_confirmed": 187.35,
    "fixture_conditional": 16.42,
-   "known_total": 623.27,
-   "upper_known_total": 695.91,
-   "per_target_board_known": 62.33,
+   "known_total": 661.4,
+   "upper_known_total": 706.49,
+   "per_target_board_known": 66.14,
    "unavailable": [
     "APHHS1005QWF/D (no JLCPCB listing; 33 pcs)",
-    "BAS16GW-QX (no JLCPCB listing; 132 pcs)",
     "WQP518MA (no JLCPCB listing; 33 pcs)",
     "ACASA1003U1003P1AT (stock 0 < purchase 22; listed $19.56)",
     "FRC32C2B2R2JTP (stock 0 < purchase 98; listed $9.11)",
-    "RC1210FR-07499RL (stock 45 < purchase 700; listed $9.03)",
-    "PTV09A-4020F-B103 (stock 8 < purchase 22; listed $18.52)",
     "PCB fabrication, 4-layer 0.8 mm boards in arrays: needs the JLCPCB instant quote, which this round does not request",
     "Front panels (1.6 mm FR-4, no copper): needs the JLCPCB instant quote, which this round does not request",
     "Global-sourcing or consigned parts without a stocked JLCPCB listing: no listed price for the exact part",
@@ -1844,17 +1878,30 @@
     },
     {
      "basis": "unavailable",
-     "need": 324,
-     "cost": null,
-     "mpn": "BAS16GW-QX",
-     "lcsc": null
-    },
-    {
-     "basis": "unavailable",
      "need": 81,
      "cost": null,
      "mpn": "WQP518MA",
      "lcsc": null
+    },
+    {
+     "basis": "confirmed",
+     "need": 324,
+     "purchase": 338,
+     "unit": 0.0122,
+     "cost": 4.1236,
+     "stock": 2981524,
+     "mpn": "1N4148W",
+     "lcsc": "C81598"
+    },
+    {
+     "basis": "confirmed",
+     "need": 54,
+     "purchase": 62,
+     "unit": 0.0235,
+     "cost": 1.457,
+     "stock": 4943,
+     "mpn": "AC1210FR-07499RL",
+     "lcsc": "C230259"
     },
     {
      "basis": "listed, not stocked",
@@ -1998,10 +2045,10 @@
     },
     {
      "basis": "confirmed",
-     "need": 297,
-     "purchase": 307,
+     "need": 243,
+     "purchase": 253,
      "unit": 0.0018,
-     "cost": 0.5526,
+     "cost": 0.4554,
      "stock": 10340576,
      "mpn": "RC0603FR-07100KL",
      "lcsc": "C14675"
@@ -2087,16 +2134,6 @@
      "lcsc": "C99782"
     },
     {
-     "basis": "listed, not stocked",
-     "need": 54,
-     "purchase": 700,
-     "unit": 0.0129,
-     "cost": 9.03,
-     "stock": 45,
-     "mpn": "RC1210FR-07499RL",
-     "lcsc": "C728384"
-    },
-    {
      "basis": "confirmed",
      "need": 27,
      "purchase": 27,
@@ -2105,6 +2142,16 @@
      "stock": 315,
      "mpn": "REF5050AIDGKR",
      "lcsc": "C194571"
+    },
+    {
+     "basis": "confirmed",
+     "need": 54,
+     "purchase": 62,
+     "unit": 0.0196,
+     "cost": 1.2152,
+     "stock": 744861,
+     "mpn": "RT0603BRD07100KL",
+     "lcsc": "C122538"
     },
     {
      "basis": "confirmed",
@@ -2127,14 +2174,14 @@
      "lcsc": "C2982617"
     },
     {
-     "basis": "listed, not stocked",
+     "basis": "confirmed",
      "need": 54,
      "purchase": 54,
-     "unit": 0.7392,
-     "cost": 39.9168,
-     "stock": 8,
-     "mpn": "PTV09A-4020F-B103",
-     "lcsc": "C5848782"
+     "unit": 1.3807,
+     "cost": 74.5578,
+     "stock": 119,
+     "mpn": "PTV09A-4025F-B103",
+     "lcsc": "C7262626"
     },
     {
      "basis": "confirmed",
@@ -2147,8 +2194,8 @@
      "lcsc": "C492422"
     }
    ],
-   "components_confirmed": 1054.74,
-   "components_listed_not_stocked": 106.07,
+   "components_confirmed": 1135.99,
+   "components_listed_not_stocked": 57.12,
    "fees": [
     {
      "item": "Setup, double-side Standard PCBA",
@@ -2166,8 +2213,8 @@
      "basis": "confirmed"
     },
     {
-     "item": "Feeder loading, 29 SMT lines",
-     "usd": 44.37,
+     "item": "Feeder loading, 30 SMT lines",
+     "usd": 45.9,
      "basis": "confirmed"
     },
     {
@@ -2201,19 +2248,16 @@
      "basis": "confirmed"
     }
    ],
-   "fees_confirmed": 161.92,
+   "fees_confirmed": 163.45,
    "fixture_conditional": 16.42,
-   "known_total": 1216.65,
-   "upper_known_total": 1339.14,
-   "per_target_board_known": 48.67,
+   "known_total": 1299.44,
+   "upper_known_total": 1372.98,
+   "per_target_board_known": 51.98,
    "unavailable": [
     "APHHS1005QWF/D (no JLCPCB listing; 81 pcs)",
-    "BAS16GW-QX (no JLCPCB listing; 324 pcs)",
     "WQP518MA (no JLCPCB listing; 81 pcs)",
     "ACASA1003U1003P1AT (stock 0 < purchase 54; listed $48.01)",
     "FRC32C2B2R2JTP (stock 0 < purchase 98; listed $9.11)",
-    "RC1210FR-07499RL (stock 45 < purchase 700; listed $9.03)",
-    "PTV09A-4020F-B103 (stock 8 < purchase 54; listed $39.92)",
     "PCB fabrication, 4-layer 0.8 mm boards in arrays: needs the JLCPCB instant quote, which this round does not request",
     "Front panels (1.6 mm FR-4, no copper): needs the JLCPCB instant quote, which this round does not request",
     "Global-sourcing or consigned parts without a stocked JLCPCB listing: no listed price for the exact part",
@@ -2241,17 +2285,30 @@
     },
     {
      "basis": "unavailable",
-     "need": 300,
-     "cost": null,
-     "mpn": "BAS16GW-QX",
-     "lcsc": null
-    },
-    {
-     "basis": "unavailable",
      "need": 75,
      "cost": null,
      "mpn": "WQP518MA",
      "lcsc": null
+    },
+    {
+     "basis": "confirmed",
+     "need": 300,
+     "purchase": 314,
+     "unit": 0.0122,
+     "cost": 3.8308,
+     "stock": 2981524,
+     "mpn": "1N4148W",
+     "lcsc": "C81598"
+    },
+    {
+     "basis": "confirmed",
+     "need": 50,
+     "purchase": 58,
+     "unit": 0.0235,
+     "cost": 1.363,
+     "stock": 4943,
+     "mpn": "AC1210FR-07499RL",
+     "lcsc": "C230259"
     },
     {
      "basis": "listed, not stocked",
@@ -2395,10 +2452,10 @@
     },
     {
      "basis": "confirmed",
-     "need": 275,
-     "purchase": 285,
+     "need": 225,
+     "purchase": 235,
      "unit": 0.0018,
-     "cost": 0.513,
+     "cost": 0.423,
      "stock": 10340576,
      "mpn": "RC0603FR-07100KL",
      "lcsc": "C14675"
@@ -2484,16 +2541,6 @@
      "lcsc": "C99782"
     },
     {
-     "basis": "listed, not stocked",
-     "need": 50,
-     "purchase": 700,
-     "unit": 0.0129,
-     "cost": 9.03,
-     "stock": 45,
-     "mpn": "RC1210FR-07499RL",
-     "lcsc": "C728384"
-    },
-    {
      "basis": "confirmed",
      "need": 25,
      "purchase": 25,
@@ -2502,6 +2549,16 @@
      "stock": 315,
      "mpn": "REF5050AIDGKR",
      "lcsc": "C194571"
+    },
+    {
+     "basis": "confirmed",
+     "need": 50,
+     "purchase": 58,
+     "unit": 0.0196,
+     "cost": 1.1368,
+     "stock": 744861,
+     "mpn": "RT0603BRD07100KL",
+     "lcsc": "C122538"
     },
     {
      "basis": "confirmed",
@@ -2524,14 +2581,14 @@
      "lcsc": "C2982617"
     },
     {
-     "basis": "listed, not stocked",
+     "basis": "confirmed",
      "need": 50,
      "purchase": 50,
-     "unit": 0.7392,
-     "cost": 36.96,
-     "stock": 8,
-     "mpn": "PTV09A-4020F-B103",
-     "lcsc": "C5848782"
+     "unit": 1.3807,
+     "cost": 69.035,
+     "stock": 119,
+     "mpn": "PTV09A-4025F-B103",
+     "lcsc": "C7262626"
     },
     {
      "basis": "confirmed",
@@ -2544,8 +2601,8 @@
      "lcsc": "C492422"
     }
    ],
-   "components_confirmed": 977.45,
-   "components_listed_not_stocked": 99.55,
+   "components_confirmed": 1052.72,
+   "components_listed_not_stocked": 53.56,
    "fees": [
     {
      "item": "Setup, double-side Standard PCBA",
@@ -2563,8 +2620,8 @@
      "basis": "confirmed"
     },
     {
-     "item": "Feeder loading, 29 SMT lines",
-     "usd": 44.37,
+     "item": "Feeder loading, 30 SMT lines",
+     "usd": 45.9,
      "basis": "confirmed"
     },
     {
@@ -2598,19 +2655,16 @@
      "basis": "confirmed"
     }
    ],
-   "fees_confirmed": 158.52,
+   "fees_confirmed": 160.05,
    "fixture_conditional": 16.42,
-   "known_total": 1135.97,
-   "upper_known_total": 1251.94,
-   "per_target_board_known": 45.44,
+   "known_total": 1212.77,
+   "upper_known_total": 1282.76,
+   "per_target_board_known": 48.51,
    "unavailable": [
     "APHHS1005QWF/D (no JLCPCB listing; 75 pcs)",
-    "BAS16GW-QX (no JLCPCB listing; 300 pcs)",
     "WQP518MA (no JLCPCB listing; 75 pcs)",
     "ACASA1003U1003P1AT (stock 0 < purchase 50; listed $44.45)",
     "FRC32C2B2R2JTP (stock 0 < purchase 98; listed $9.11)",
-    "RC1210FR-07499RL (stock 45 < purchase 700; listed $9.03)",
-    "PTV09A-4020F-B103 (stock 8 < purchase 50; listed $36.96)",
     "PCB fabrication, 4-layer 0.8 mm boards in arrays: needs the JLCPCB instant quote, which this round does not request",
     "Front panels (1.6 mm FR-4, no copper): needs the JLCPCB instant quote, which this round does not request",
     "Global-sourcing or consigned parts without a stocked JLCPCB listing: no listed price for the exact part",
@@ -2641,17 +2695,30 @@
     },
     {
      "basis": "unavailable",
-     "need": 624,
-     "cost": null,
-     "mpn": "BAS16GW-QX",
-     "lcsc": null
-    },
-    {
-     "basis": "unavailable",
      "need": 156,
      "cost": null,
      "mpn": "WQP518MA",
      "lcsc": null
+    },
+    {
+     "basis": "confirmed",
+     "need": 624,
+     "purchase": 638,
+     "unit": 0.0096,
+     "cost": 6.1248,
+     "stock": 2981524,
+     "mpn": "1N4148W",
+     "lcsc": "C81598"
+    },
+    {
+     "basis": "confirmed",
+     "need": 104,
+     "purchase": 112,
+     "unit": 0.0235,
+     "cost": 2.632,
+     "stock": 4943,
+     "mpn": "AC1210FR-07499RL",
+     "lcsc": "C230259"
     },
     {
      "basis": "listed, not stocked",
@@ -2795,10 +2862,10 @@
     },
     {
      "basis": "confirmed",
-     "need": 572,
-     "purchase": 582,
+     "need": 468,
+     "purchase": 478,
      "unit": 0.0018,
-     "cost": 1.0476,
+     "cost": 0.8604,
      "stock": 10340576,
      "mpn": "RC0603FR-07100KL",
      "lcsc": "C14675"
@@ -2882,16 +2949,6 @@
      "stock": 8724952,
      "mpn": "RC0603FR-074K7L",
      "lcsc": "C99782"
-    },
-    {
-     "basis": "listed, not stocked",
-     "need": 104,
-     "purchase": 700,
-     "unit": 0.0129,
-     "cost": 9.03,
-     "stock": 45,
-     "mpn": "RC1210FR-07499RL",
-     "lcsc": "C728384"
     },
     {
      "basis": "confirmed",
@@ -2902,2452 +2959,16 @@
      "stock": 315,
      "mpn": "REF5050AIDGKR",
      "lcsc": "C194571"
-    },
-    {
-     "basis": "confirmed",
-     "need": 104,
-     "purchase": 108,
-     "unit": 0.0567,
-     "cost": 6.1236,
-     "stock": 40679,
-     "mpn": "SS14-E3/61T",
-     "lcsc": "C47460"
-    },
-    {
-     "basis": "confirmed",
-     "need": 52,
-     "purchase": 52,
-     "unit": 6.8673,
-     "cost": 357.0996,
-     "stock": 97,
-     "mpn": "TMUX7412FRRPR",
-     "lcsc": "C2982617"
-    },
-    {
-     "basis": "listed, not stocked",
-     "need": 104,
-     "purchase": 104,
-     "unit": 0.6236,
-     "cost": 64.8544,
-     "stock": 8,
-     "mpn": "PTV09A-4020F-B103",
-     "lcsc": "C5848782"
-    },
-    {
-     "basis": "confirmed",
-     "need": 52,
-     "purchase": 52,
-     "unit": 0.0578,
-     "cost": 3.0056,
-     "stock": 139101,
-     "mpn": "PZ254V-12-10P",
-     "lcsc": "C492422"
-    }
-   ],
-   "components_confirmed": 1857.29,
-   "components_listed_not_stocked": 176.2,
-   "fees": [
-    {
-     "item": "Setup, double-side Standard PCBA",
-     "usd": 51.12,
-     "basis": "confirmed"
-    },
-    {
-     "item": "Panel fee for extra designs in one array",
-     "usd": 51.12,
-     "basis": "confirmed"
-    },
-    {
-     "item": "Stencil, double-side",
-     "usd": 16.42,
-     "basis": "confirmed"
-    },
-    {
-     "item": "Feeder loading, 29 SMT lines",
-     "usd": 44.37,
-     "basis": "confirmed"
-    },
-    {
-     "item": "SMT joints, 13156",
-     "usd": 21.05,
-     "basis": "confirmed"
-    },
-    {
-     "item": "Single-board SMT minimum",
-     "usd": 0.0,
-     "basis": "confirmed"
-    },
-    {
-     "item": "Manual THT joints, 1508",
-     "usd": 24.73,
-     "basis": "confirmed"
-    },
-    {
-     "item": "Hand-soldering labour",
-     "usd": 3.58,
-     "basis": "confirmed"
-    },
-    {
-     "item": "X-ray, 52 leadless parts",
-     "usd": 25.48,
-     "basis": "confirmed"
-    },
-    {
-     "item": "Packing",
-     "usd": 0.54,
-     "basis": "confirmed"
-    }
-   ],
-   "fees_confirmed": 238.41,
-   "fixture_conditional": 24.63,
-   "known_total": 2095.69,
-   "upper_known_total": 2296.52,
-   "per_target_board_known": 41.91,
-   "unavailable": [
-    "APHHS1005QWF/D (no JLCPCB listing; 156 pcs)",
-    "BAS16GW-QX (no JLCPCB listing; 624 pcs)",
-    "WQP518MA (no JLCPCB listing; 156 pcs)",
-    "ACASA1003U1003P1AT (stock 0 < purchase 104; listed $92.46)",
-    "FRC32C2B2R2JTP (stock 0 < purchase 106; listed $9.86)",
-    "RC1210FR-07499RL (stock 45 < purchase 700; listed $9.03)",
-    "PTV09A-4020F-B103 (stock 8 < purchase 104; listed $64.85)",
-    "PCB fabrication, 4-layer 0.8 mm boards in arrays: needs the JLCPCB instant quote, which this round does not request",
-    "Front panels (1.6 mm FR-4, no copper): needs the JLCPCB instant quote, which this round does not request",
-    "Global-sourcing or consigned parts without a stocked JLCPCB listing: no listed price for the exact part",
-    "Unowned mechanical items (knobs, jack nuts and washers, light guides, 3U standoff, panel screws): no part selected (sourcing.json unowned_mechanical)",
-    "Multi-design array PCB charges for combined procurement: needs a designed array and the instant quote"
-   ]
-  },
-  {
-   "tag": "proposed / tzdm-ao-1u / 5",
-   "formats": {
-    "tzdm-ao-1u": 5
-   },
-   "panels": {
-    "tzdm-ao-1u": 2
-   },
-   "boards_built": {
-    "tzdm-ao-1u": 6
-   },
-   "components": [
-    {
-     "basis": "confirmed",
-     "need": 18,
-     "purchase": 34,
-     "unit": 0.0113,
-     "cost": 0.3842,
-     "stock": 371723,
-     "mpn": "XL-1005UWC",
-     "lcsc": "C20613596"
-    },
-    {
-     "basis": "confirmed",
-     "need": 72,
-     "purchase": 86,
-     "unit": 0.0122,
-     "cost": 1.0492,
-     "stock": 2981524,
-     "mpn": "1N4148W",
-     "lcsc": "C81598"
-    },
-    {
-     "basis": "unavailable",
-     "need": 18,
-     "cost": null,
-     "mpn": "WQP518MA",
-     "lcsc": null
-    },
-    {
-     "basis": "listed, not stocked",
-     "need": 12,
-     "purchase": 12,
-     "unit": 0.889,
-     "cost": 10.668,
-     "stock": 0,
-     "mpn": "ACASA1003U1003P1AT",
-     "lcsc": "C1731054"
-    },
-    {
-     "basis": "confirmed",
-     "need": 6,
-     "purchase": 6,
-     "unit": 1.8447,
-     "cost": 11.0682,
-     "stock": 695,
-     "mpn": "ACASN1002U1002P1AT",
-     "lcsc": "C1731904"
-    },
-    {
-     "basis": "confirmed",
-     "need": 6,
-     "purchase": 6,
-     "unit": 0.2145,
-     "cost": 1.287,
-     "stock": 428,
-     "mpn": "APG1005SEC/E-T",
-     "lcsc": "C5360599"
-    },
-    {
-     "basis": "confirmed",
-     "need": 12,
-     "purchase": 17,
-     "unit": 0.1155,
-     "cost": 1.9635,
-     "stock": 15470,
-     "mpn": "BAV199-7-F",
-     "lcsc": "C155248"
-    },
-    {
-     "basis": "confirmed",
-     "need": 6,
-     "purchase": 179,
-     "unit": 0.0505,
-     "cost": 9.0395,
-     "stock": 676,
-     "mpn": "C0603C102J5GACTU",
-     "lcsc": "C2181873"
-    },
-    {
-     "basis": "confirmed",
-     "need": 18,
-     "purchase": 28,
-     "unit": 0.0028,
-     "cost": 0.0784,
-     "stock": 1424209,
-     "mpn": "CC0603JRNPO9BN100",
-     "lcsc": "C106245"
-    },
-    {
-     "basis": "confirmed",
-     "need": 6,
-     "purchase": 16,
-     "unit": 0.0036,
-     "cost": 0.0576,
-     "stock": 4409136,
-     "mpn": "CC0603JRNPO9BN220",
-     "lcsc": "C105620"
-    },
-    {
-     "basis": "confirmed",
-     "need": 42,
-     "purchase": 52,
-     "unit": 0.0087,
-     "cost": 0.4524,
-     "stock": 12874891,
-     "mpn": "CL10A105KB8NNNC",
-     "lcsc": "C15849"
-    },
-    {
-     "basis": "confirmed",
-     "need": 18,
-     "purchase": 22,
-     "unit": 0.0665,
-     "cost": 1.463,
-     "stock": 3350223,
-     "mpn": "CL31A106KBHNNNE",
-     "lcsc": "C13585"
-    },
-    {
-     "basis": "confirmed",
-     "need": 6,
-     "purchase": 14,
-     "unit": 0.0567,
-     "cost": 0.7938,
-     "stock": 166881,
-     "mpn": "CL31B475KBHNNNE",
-     "lcsc": "C51205"
-    },
-    {
-     "basis": "listed, not stocked",
-     "need": 12,
-     "purchase": 98,
-     "unit": 0.093,
-     "cost": 9.114,
-     "stock": 0,
-     "mpn": "FRC32C2B2R2JTP",
-     "lcsc": "C4148360"
-    },
-    {
-     "basis": "confirmed",
-     "need": 60,
-     "purchase": 75,
-     "unit": 0.0045,
-     "cost": 0.3375,
-     "stock": 29588342,
-     "mpn": "CC0603KRX7R9BB104",
-     "lcsc": "C14663"
-    },
-    {
-     "basis": "confirmed",
-     "need": 6,
-     "purchase": 8,
-     "unit": 0.1933,
-     "cost": 1.5464,
-     "stock": 2366,
-     "mpn": "LM393BIPWR",
-     "lcsc": "C2869777"
-    },
-    {
-     "basis": "confirmed",
-     "need": 66,
-     "purchase": 76,
-     "unit": 0.0018,
-     "cost": 0.1368,
-     "stock": 10340576,
-     "mpn": "RC0603FR-07100KL",
-     "lcsc": "C14675"
-    },
-    {
-     "basis": "confirmed",
-     "need": 6,
-     "purchase": 16,
-     "unit": 0.002,
-     "cost": 0.032,
-     "stock": 6170024,
-     "mpn": "RC0603FR-07100RL",
-     "lcsc": "C105588"
-    },
-    {
-     "basis": "confirmed",
-     "need": 6,
-     "purchase": 21,
-     "unit": 0.0017,
-     "cost": 0.0357,
-     "stock": 13220731,
-     "mpn": "RC0603FR-0710KL",
-     "lcsc": "C98220"
-    },
-    {
-     "basis": "confirmed",
-     "need": 12,
-     "purchase": 22,
-     "unit": 0.0017,
-     "cost": 0.0374,
-     "stock": 3292808,
-     "mpn": "RC0603FR-0710ML",
-     "lcsc": "C114606"
-    },
-    {
-     "basis": "confirmed",
-     "need": 30,
-     "purchase": 40,
-     "unit": 0.0018,
-     "cost": 0.072,
-     "stock": 10262624,
-     "mpn": "RC0603FR-071KL",
-     "lcsc": "C22548"
-    },
-    {
-     "basis": "confirmed",
-     "need": 6,
-     "purchase": 16,
-     "unit": 0.002,
-     "cost": 0.032,
-     "stock": 3189667,
-     "mpn": "RC0603FR-071ML",
-     "lcsc": "C105578"
-    },
-    {
-     "basis": "confirmed",
-     "need": 6,
-     "purchase": 16,
-     "unit": 0.0069,
-     "cost": 0.1104,
-     "stock": 9955,
-     "mpn": "RC0603FR-071R2L",
-     "lcsc": "C137771"
-    },
-    {
-     "basis": "confirmed",
-     "need": 6,
-     "purchase": 16,
-     "unit": 0.002,
-     "cost": 0.032,
-     "stock": 128362,
-     "mpn": "RC0603FR-0722K1L",
-     "lcsc": "C137768"
-    },
-    {
-     "basis": "confirmed",
-     "need": 18,
-     "purchase": 28,
-     "unit": 0.0031,
-     "cost": 0.0868,
-     "stock": 8724952,
-     "mpn": "RC0603FR-074K7L",
-     "lcsc": "C99782"
-    },
-    {
-     "basis": "confirmed",
-     "need": 12,
-     "purchase": 20,
-     "unit": 0.0235,
-     "cost": 0.47,
-     "stock": 4943,
-     "mpn": "AC1210FR-07499RL",
-     "lcsc": "C230259"
-    },
-    {
-     "basis": "confirmed",
-     "need": 6,
-     "purchase": 6,
-     "unit": 2.1393,
-     "cost": 12.8358,
-     "stock": 315,
-     "mpn": "REF5050AIDGKR",
-     "lcsc": "C194571"
-    },
-    {
-     "basis": "confirmed",
-     "need": 12,
-     "purchase": 16,
-     "unit": 0.0842,
-     "cost": 1.3472,
-     "stock": 40679,
-     "mpn": "SS14-E3/61T",
-     "lcsc": "C47460"
-    },
-    {
-     "basis": "confirmed",
-     "need": 6,
-     "purchase": 6,
-     "unit": 7.8083,
-     "cost": 46.8498,
-     "stock": 97,
-     "mpn": "TMUX7412FRRPR",
-     "lcsc": "C2982617"
-    },
-    {
-     "basis": "confirmed",
-     "need": 12,
-     "purchase": 12,
-     "unit": 1.5256,
-     "cost": 18.3072,
-     "stock": 119,
-     "mpn": "PTV09A-4025F-B103",
-     "lcsc": "C7262626"
-    },
-    {
-     "basis": "confirmed",
-     "need": 6,
-     "purchase": 6,
-     "unit": 0.0578,
-     "cost": 0.3468,
-     "stock": 139101,
-     "mpn": "PZ254V-12-10P",
-     "lcsc": "C492422"
-    },
-    {
-     "basis": "confirmed",
-     "need": 12,
-     "purchase": 12,
-     "unit": 9.5292,
-     "cost": 114.3504,
-     "stock": 365,
-     "mpn": "OPA4197IPWR",
-     "lcsc": "C2057327"
-    },
-    {
-     "basis": "confirmed",
-     "need": 6,
-     "purchase": 6,
-     "unit": 1.1918,
-     "cost": 7.1508,
-     "stock": 3445,
-     "mpn": "OPA4991IPWR",
-     "lcsc": "C2873620"
-    }
-   ],
-   "components_confirmed": 231.75,
-   "components_listed_not_stocked": 19.78,
-   "fees": [
-    {
-     "item": "Setup, double-side Standard PCBA",
-     "usd": 51.12,
-     "basis": "confirmed"
-    },
-    {
-     "item": "Panel fee for extra designs in one array",
-     "usd": 0.0,
-     "basis": "confirmed"
-    },
-    {
-     "item": "Stencil, double-side",
-     "usd": 16.42,
-     "basis": "confirmed"
-    },
-    {
-     "item": "Feeder loading, 30 SMT lines",
-     "usd": 45.9,
-     "basis": "confirmed"
-    },
-    {
-     "item": "SMT joints, 1518",
-     "usd": 2.43,
-     "basis": "confirmed"
-    },
-    {
-     "item": "Single-board SMT minimum",
-     "usd": 0.0,
-     "basis": "confirmed"
-    },
-    {
-     "item": "Manual THT joints, 174",
-     "usd": 2.85,
-     "basis": "confirmed"
-    },
-    {
-     "item": "Hand-soldering labour",
-     "usd": 3.58,
-     "basis": "confirmed"
-    },
-    {
-     "item": "X-ray, 6 leadless parts",
-     "usd": 9.84,
-     "basis": "confirmed"
-    },
-    {
-     "item": "Packing",
-     "usd": 0.5,
-     "basis": "confirmed"
-    }
-   ],
-   "fees_confirmed": 132.65,
-   "fixture_conditional": 16.42,
-   "known_total": 364.4,
-   "upper_known_total": 400.6,
-   "per_target_board_known": 72.88,
-   "unavailable": [
-    "WQP518MA (no JLCPCB listing; 18 pcs)",
-    "ACASA1003U1003P1AT (stock 0 < purchase 12; listed $10.67)",
-    "FRC32C2B2R2JTP (stock 0 < purchase 98; listed $9.11)",
-    "PCB fabrication, 4-layer 0.8 mm boards in arrays: needs the JLCPCB instant quote, which this round does not request",
-    "Front panels (1.6 mm FR-4, no copper): needs the JLCPCB instant quote, which this round does not request",
-    "Global-sourcing or consigned parts without a stocked JLCPCB listing: no listed price for the exact part",
-    "Unowned mechanical items (knobs, jack nuts and washers, light guides, 3U standoff, panel screws): no part selected (sourcing.json unowned_mechanical)"
-   ]
-  },
-  {
-   "tag": "proposed / tzdm-ao-3u / 5",
-   "formats": {
-    "tzdm-ao-3u": 5
-   },
-   "panels": {
-    "tzdm-ao-3u": 1
-   },
-   "boards_built": {
-    "tzdm-ao-3u": 5
-   },
-   "components": [
-    {
-     "basis": "confirmed",
-     "need": 15,
-     "purchase": 31,
-     "unit": 0.0113,
-     "cost": 0.3503,
-     "stock": 371723,
-     "mpn": "XL-1005UWC",
-     "lcsc": "C20613596"
-    },
-    {
-     "basis": "confirmed",
-     "need": 60,
-     "purchase": 74,
-     "unit": 0.0122,
-     "cost": 0.9028,
-     "stock": 2981524,
-     "mpn": "1N4148W",
-     "lcsc": "C81598"
-    },
-    {
-     "basis": "unavailable",
-     "need": 15,
-     "cost": null,
-     "mpn": "WQP518MA",
-     "lcsc": null
-    },
-    {
-     "basis": "listed, not stocked",
-     "need": 10,
-     "purchase": 11,
-     "unit": 0.889,
-     "cost": 9.779,
-     "stock": 0,
-     "mpn": "ACASA1003U1003P1AT",
-     "lcsc": "C1731054"
-    },
-    {
-     "basis": "confirmed",
-     "need": 5,
-     "purchase": 5,
-     "unit": 1.8447,
-     "cost": 9.2235,
-     "stock": 695,
-     "mpn": "ACASN1002U1002P1AT",
-     "lcsc": "C1731904"
-    },
-    {
-     "basis": "confirmed",
-     "need": 5,
-     "purchase": 5,
-     "unit": 0.2145,
-     "cost": 1.0725,
-     "stock": 428,
-     "mpn": "APG1005SEC/E-T",
-     "lcsc": "C5360599"
-    },
-    {
-     "basis": "confirmed",
-     "need": 10,
-     "purchase": 15,
-     "unit": 0.1155,
-     "cost": 1.7325,
-     "stock": 15470,
-     "mpn": "BAV199-7-F",
-     "lcsc": "C155248"
-    },
-    {
-     "basis": "confirmed",
-     "need": 5,
-     "purchase": 179,
-     "unit": 0.0505,
-     "cost": 9.0395,
-     "stock": 676,
-     "mpn": "C0603C102J5GACTU",
-     "lcsc": "C2181873"
-    },
-    {
-     "basis": "confirmed",
-     "need": 15,
-     "purchase": 25,
-     "unit": 0.0028,
-     "cost": 0.07,
-     "stock": 1424209,
-     "mpn": "CC0603JRNPO9BN100",
-     "lcsc": "C106245"
-    },
-    {
-     "basis": "confirmed",
-     "need": 5,
-     "purchase": 15,
-     "unit": 0.0036,
-     "cost": 0.054,
-     "stock": 4409136,
-     "mpn": "CC0603JRNPO9BN220",
-     "lcsc": "C105620"
-    },
-    {
-     "basis": "confirmed",
-     "need": 35,
-     "purchase": 45,
-     "unit": 0.0087,
-     "cost": 0.3915,
-     "stock": 12874891,
-     "mpn": "CL10A105KB8NNNC",
-     "lcsc": "C15849"
-    },
-    {
-     "basis": "confirmed",
-     "need": 15,
-     "purchase": 19,
-     "unit": 0.0665,
-     "cost": 1.2635,
-     "stock": 3350223,
-     "mpn": "CL31A106KBHNNNE",
-     "lcsc": "C13585"
-    },
-    {
-     "basis": "confirmed",
-     "need": 5,
-     "purchase": 13,
-     "unit": 0.0567,
-     "cost": 0.7371,
-     "stock": 166881,
-     "mpn": "CL31B475KBHNNNE",
-     "lcsc": "C51205"
-    },
-    {
-     "basis": "listed, not stocked",
-     "need": 10,
-     "purchase": 98,
-     "unit": 0.093,
-     "cost": 9.114,
-     "stock": 0,
-     "mpn": "FRC32C2B2R2JTP",
-     "lcsc": "C4148360"
-    },
-    {
-     "basis": "confirmed",
-     "need": 50,
-     "purchase": 65,
-     "unit": 0.0045,
-     "cost": 0.2925,
-     "stock": 29588342,
-     "mpn": "CC0603KRX7R9BB104",
-     "lcsc": "C14663"
-    },
-    {
-     "basis": "confirmed",
-     "need": 5,
-     "purchase": 7,
-     "unit": 0.1933,
-     "cost": 1.3531,
-     "stock": 2366,
-     "mpn": "LM393BIPWR",
-     "lcsc": "C2869777"
-    },
-    {
-     "basis": "confirmed",
-     "need": 55,
-     "purchase": 65,
-     "unit": 0.0018,
-     "cost": 0.117,
-     "stock": 10340576,
-     "mpn": "RC0603FR-07100KL",
-     "lcsc": "C14675"
-    },
-    {
-     "basis": "confirmed",
-     "need": 5,
-     "purchase": 15,
-     "unit": 0.002,
-     "cost": 0.03,
-     "stock": 6170024,
-     "mpn": "RC0603FR-07100RL",
-     "lcsc": "C105588"
-    },
-    {
-     "basis": "confirmed",
-     "need": 5,
-     "purchase": 20,
-     "unit": 0.0017,
-     "cost": 0.034,
-     "stock": 13220731,
-     "mpn": "RC0603FR-0710KL",
-     "lcsc": "C98220"
-    },
-    {
-     "basis": "confirmed",
-     "need": 10,
-     "purchase": 20,
-     "unit": 0.0017,
-     "cost": 0.034,
-     "stock": 3292808,
-     "mpn": "RC0603FR-0710ML",
-     "lcsc": "C114606"
-    },
-    {
-     "basis": "confirmed",
-     "need": 25,
-     "purchase": 35,
-     "unit": 0.0018,
-     "cost": 0.063,
-     "stock": 10262624,
-     "mpn": "RC0603FR-071KL",
-     "lcsc": "C22548"
-    },
-    {
-     "basis": "confirmed",
-     "need": 5,
-     "purchase": 15,
-     "unit": 0.002,
-     "cost": 0.03,
-     "stock": 3189667,
-     "mpn": "RC0603FR-071ML",
-     "lcsc": "C105578"
-    },
-    {
-     "basis": "confirmed",
-     "need": 5,
-     "purchase": 15,
-     "unit": 0.0069,
-     "cost": 0.1035,
-     "stock": 9955,
-     "mpn": "RC0603FR-071R2L",
-     "lcsc": "C137771"
-    },
-    {
-     "basis": "confirmed",
-     "need": 5,
-     "purchase": 15,
-     "unit": 0.002,
-     "cost": 0.03,
-     "stock": 128362,
-     "mpn": "RC0603FR-0722K1L",
-     "lcsc": "C137768"
-    },
-    {
-     "basis": "confirmed",
-     "need": 15,
-     "purchase": 25,
-     "unit": 0.0031,
-     "cost": 0.0775,
-     "stock": 8724952,
-     "mpn": "RC0603FR-074K7L",
-     "lcsc": "C99782"
-    },
-    {
-     "basis": "confirmed",
-     "need": 10,
-     "purchase": 18,
-     "unit": 0.0235,
-     "cost": 0.423,
-     "stock": 4943,
-     "mpn": "AC1210FR-07499RL",
-     "lcsc": "C230259"
-    },
-    {
-     "basis": "confirmed",
-     "need": 5,
-     "purchase": 5,
-     "unit": 2.1393,
-     "cost": 10.6965,
-     "stock": 315,
-     "mpn": "REF5050AIDGKR",
-     "lcsc": "C194571"
-    },
-    {
-     "basis": "confirmed",
-     "need": 10,
-     "purchase": 14,
-     "unit": 0.0842,
-     "cost": 1.1788,
-     "stock": 40679,
-     "mpn": "SS14-E3/61T",
-     "lcsc": "C47460"
-    },
-    {
-     "basis": "confirmed",
-     "need": 5,
-     "purchase": 5,
-     "unit": 7.8083,
-     "cost": 39.0415,
-     "stock": 97,
-     "mpn": "TMUX7412FRRPR",
-     "lcsc": "C2982617"
-    },
-    {
-     "basis": "confirmed",
-     "need": 10,
-     "purchase": 10,
-     "unit": 1.5256,
-     "cost": 15.256,
-     "stock": 119,
-     "mpn": "PTV09A-4025F-B103",
-     "lcsc": "C7262626"
-    },
-    {
-     "basis": "confirmed",
-     "need": 5,
-     "purchase": 5,
-     "unit": 0.0578,
-     "cost": 0.289,
-     "stock": 139101,
-     "mpn": "PZ254V-12-10P",
-     "lcsc": "C492422"
-    },
-    {
-     "basis": "confirmed",
-     "need": 10,
-     "purchase": 10,
-     "unit": 9.5292,
-     "cost": 95.292,
-     "stock": 365,
-     "mpn": "OPA4197IPWR",
-     "lcsc": "C2057327"
-    },
-    {
-     "basis": "confirmed",
-     "need": 5,
-     "purchase": 5,
-     "unit": 1.1918,
-     "cost": 5.959,
-     "stock": 3445,
-     "mpn": "OPA4991IPWR",
-     "lcsc": "C2873620"
-    }
-   ],
-   "components_confirmed": 195.14,
-   "components_listed_not_stocked": 18.89,
-   "fees": [
-    {
-     "item": "Setup, double-side Standard PCBA",
-     "usd": 51.12,
-     "basis": "confirmed"
-    },
-    {
-     "item": "Panel fee for extra designs in one array",
-     "usd": 0.0,
-     "basis": "confirmed"
-    },
-    {
-     "item": "Stencil, double-side",
-     "usd": 16.42,
-     "basis": "confirmed"
-    },
-    {
-     "item": "Feeder loading, 30 SMT lines",
-     "usd": 45.9,
-     "basis": "confirmed"
-    },
-    {
-     "item": "SMT joints, 1265",
-     "usd": 2.02,
-     "basis": "confirmed"
-    },
-    {
-     "item": "Single-board SMT minimum",
-     "usd": 0.0,
-     "basis": "confirmed"
-    },
-    {
-     "item": "Manual THT joints, 145",
-     "usd": 2.38,
-     "basis": "confirmed"
-    },
-    {
-     "item": "Hand-soldering labour",
-     "usd": 3.58,
-     "basis": "confirmed"
-    },
-    {
-     "item": "X-ray, 5 leadless parts",
-     "usd": 8.2,
-     "basis": "confirmed"
-    },
-    {
-     "item": "Packing",
-     "usd": 0.5,
-     "basis": "confirmed"
-    }
-   ],
-   "fees_confirmed": 130.13,
-   "fixture_conditional": 16.42,
-   "known_total": 325.26,
-   "upper_known_total": 360.58,
-   "per_target_board_known": 65.05,
-   "unavailable": [
-    "WQP518MA (no JLCPCB listing; 15 pcs)",
-    "ACASA1003U1003P1AT (stock 0 < purchase 11; listed $9.78)",
-    "FRC32C2B2R2JTP (stock 0 < purchase 98; listed $9.11)",
-    "PCB fabrication, 4-layer 0.8 mm boards in arrays: needs the JLCPCB instant quote, which this round does not request",
-    "Front panels (1.6 mm FR-4, no copper): needs the JLCPCB instant quote, which this round does not request",
-    "Global-sourcing or consigned parts without a stocked JLCPCB listing: no listed price for the exact part",
-    "Unowned mechanical items (knobs, jack nuts and washers, light guides, 3U standoff, panel screws): no part selected (sourcing.json unowned_mechanical)"
-   ]
-  },
-  {
-   "tag": "proposed / combined / 5",
-   "formats": {
-    "tzdm-ao-1u": 5,
-    "tzdm-ao-3u": 5
-   },
-   "panels": {
-    "tzdm-ao-1u": 2,
-    "tzdm-ao-3u": 1
-   },
-   "boards_built": {
-    "tzdm-ao-1u": 6,
-    "tzdm-ao-3u": 5
-   },
-   "components": [
-    {
-     "basis": "confirmed",
-     "need": 33,
-     "purchase": 49,
-     "unit": 0.0113,
-     "cost": 0.5537,
-     "stock": 371723,
-     "mpn": "XL-1005UWC",
-     "lcsc": "C20613596"
-    },
-    {
-     "basis": "confirmed",
-     "need": 132,
-     "purchase": 146,
-     "unit": 0.0122,
-     "cost": 1.7812,
-     "stock": 2981524,
-     "mpn": "1N4148W",
-     "lcsc": "C81598"
-    },
-    {
-     "basis": "unavailable",
-     "need": 33,
-     "cost": null,
-     "mpn": "WQP518MA",
-     "lcsc": null
-    },
-    {
-     "basis": "listed, not stocked",
-     "need": 22,
-     "purchase": 22,
-     "unit": 0.889,
-     "cost": 19.558,
-     "stock": 0,
-     "mpn": "ACASA1003U1003P1AT",
-     "lcsc": "C1731054"
-    },
-    {
-     "basis": "confirmed",
-     "need": 11,
-     "purchase": 11,
-     "unit": 1.5598,
-     "cost": 17.1578,
-     "stock": 695,
-     "mpn": "ACASN1002U1002P1AT",
-     "lcsc": "C1731904"
-    },
-    {
-     "basis": "confirmed",
-     "need": 11,
-     "purchase": 11,
-     "unit": 0.2145,
-     "cost": 2.3595,
-     "stock": 428,
-     "mpn": "APG1005SEC/E-T",
-     "lcsc": "C5360599"
-    },
-    {
-     "basis": "confirmed",
-     "need": 22,
-     "purchase": 27,
-     "unit": 0.1155,
-     "cost": 3.1185,
-     "stock": 15470,
-     "mpn": "BAV199-7-F",
-     "lcsc": "C155248"
-    },
-    {
-     "basis": "confirmed",
-     "need": 11,
-     "purchase": 179,
-     "unit": 0.0505,
-     "cost": 9.0395,
-     "stock": 676,
-     "mpn": "C0603C102J5GACTU",
-     "lcsc": "C2181873"
-    },
-    {
-     "basis": "confirmed",
-     "need": 33,
-     "purchase": 43,
-     "unit": 0.0028,
-     "cost": 0.1204,
-     "stock": 1424209,
-     "mpn": "CC0603JRNPO9BN100",
-     "lcsc": "C106245"
-    },
-    {
-     "basis": "confirmed",
-     "need": 11,
-     "purchase": 21,
-     "unit": 0.0036,
-     "cost": 0.0756,
-     "stock": 4409136,
-     "mpn": "CC0603JRNPO9BN220",
-     "lcsc": "C105620"
-    },
-    {
-     "basis": "confirmed",
-     "need": 77,
-     "purchase": 87,
-     "unit": 0.0087,
-     "cost": 0.7569,
-     "stock": 12874891,
-     "mpn": "CL10A105KB8NNNC",
-     "lcsc": "C15849"
-    },
-    {
-     "basis": "confirmed",
-     "need": 33,
-     "purchase": 37,
-     "unit": 0.0665,
-     "cost": 2.4605,
-     "stock": 3350223,
-     "mpn": "CL31A106KBHNNNE",
-     "lcsc": "C13585"
-    },
-    {
-     "basis": "confirmed",
-     "need": 11,
-     "purchase": 19,
-     "unit": 0.0567,
-     "cost": 1.0773,
-     "stock": 166881,
-     "mpn": "CL31B475KBHNNNE",
-     "lcsc": "C51205"
-    },
-    {
-     "basis": "listed, not stocked",
-     "need": 22,
-     "purchase": 98,
-     "unit": 0.093,
-     "cost": 9.114,
-     "stock": 0,
-     "mpn": "FRC32C2B2R2JTP",
-     "lcsc": "C4148360"
-    },
-    {
-     "basis": "confirmed",
-     "need": 110,
-     "purchase": 125,
-     "unit": 0.0045,
-     "cost": 0.5625,
-     "stock": 29588342,
-     "mpn": "CC0603KRX7R9BB104",
-     "lcsc": "C14663"
-    },
-    {
-     "basis": "confirmed",
-     "need": 11,
-     "purchase": 13,
-     "unit": 0.1933,
-     "cost": 2.5129,
-     "stock": 2366,
-     "mpn": "LM393BIPWR",
-     "lcsc": "C2869777"
-    },
-    {
-     "basis": "confirmed",
-     "need": 121,
-     "purchase": 131,
-     "unit": 0.0018,
-     "cost": 0.2358,
-     "stock": 10340576,
-     "mpn": "RC0603FR-07100KL",
-     "lcsc": "C14675"
-    },
-    {
-     "basis": "confirmed",
-     "need": 11,
-     "purchase": 21,
-     "unit": 0.002,
-     "cost": 0.042,
-     "stock": 6170024,
-     "mpn": "RC0603FR-07100RL",
-     "lcsc": "C105588"
-    },
-    {
-     "basis": "confirmed",
-     "need": 11,
-     "purchase": 26,
-     "unit": 0.0017,
-     "cost": 0.0442,
-     "stock": 13220731,
-     "mpn": "RC0603FR-0710KL",
-     "lcsc": "C98220"
-    },
-    {
-     "basis": "confirmed",
-     "need": 22,
-     "purchase": 32,
-     "unit": 0.0017,
-     "cost": 0.0544,
-     "stock": 3292808,
-     "mpn": "RC0603FR-0710ML",
-     "lcsc": "C114606"
-    },
-    {
-     "basis": "confirmed",
-     "need": 55,
-     "purchase": 65,
-     "unit": 0.0018,
-     "cost": 0.117,
-     "stock": 10262624,
-     "mpn": "RC0603FR-071KL",
-     "lcsc": "C22548"
-    },
-    {
-     "basis": "confirmed",
-     "need": 11,
-     "purchase": 21,
-     "unit": 0.002,
-     "cost": 0.042,
-     "stock": 3189667,
-     "mpn": "RC0603FR-071ML",
-     "lcsc": "C105578"
-    },
-    {
-     "basis": "confirmed",
-     "need": 11,
-     "purchase": 21,
-     "unit": 0.0069,
-     "cost": 0.1449,
-     "stock": 9955,
-     "mpn": "RC0603FR-071R2L",
-     "lcsc": "C137771"
-    },
-    {
-     "basis": "confirmed",
-     "need": 11,
-     "purchase": 21,
-     "unit": 0.002,
-     "cost": 0.042,
-     "stock": 128362,
-     "mpn": "RC0603FR-0722K1L",
-     "lcsc": "C137768"
-    },
-    {
-     "basis": "confirmed",
-     "need": 33,
-     "purchase": 43,
-     "unit": 0.0031,
-     "cost": 0.1333,
-     "stock": 8724952,
-     "mpn": "RC0603FR-074K7L",
-     "lcsc": "C99782"
-    },
-    {
-     "basis": "confirmed",
-     "need": 22,
-     "purchase": 30,
-     "unit": 0.0235,
-     "cost": 0.705,
-     "stock": 4943,
-     "mpn": "AC1210FR-07499RL",
-     "lcsc": "C230259"
-    },
-    {
-     "basis": "confirmed",
-     "need": 11,
-     "purchase": 11,
-     "unit": 1.8772,
-     "cost": 20.6492,
-     "stock": 315,
-     "mpn": "REF5050AIDGKR",
-     "lcsc": "C194571"
-    },
-    {
-     "basis": "confirmed",
-     "need": 22,
-     "purchase": 26,
-     "unit": 0.0842,
-     "cost": 2.1892,
-     "stock": 40679,
-     "mpn": "SS14-E3/61T",
-     "lcsc": "C47460"
-    },
-    {
-     "basis": "confirmed",
-     "need": 11,
-     "purchase": 11,
-     "unit": 7.2352,
-     "cost": 79.5872,
-     "stock": 97,
-     "mpn": "TMUX7412FRRPR",
-     "lcsc": "C2982617"
-    },
-    {
-     "basis": "confirmed",
-     "need": 22,
-     "purchase": 22,
-     "unit": 1.5256,
-     "cost": 33.5632,
-     "stock": 119,
-     "mpn": "PTV09A-4025F-B103",
-     "lcsc": "C7262626"
-    },
-    {
-     "basis": "confirmed",
-     "need": 11,
-     "purchase": 11,
-     "unit": 0.0578,
-     "cost": 0.6358,
-     "stock": 139101,
-     "mpn": "PZ254V-12-10P",
-     "lcsc": "C492422"
-    },
-    {
-     "basis": "confirmed",
-     "need": 22,
-     "purchase": 22,
-     "unit": 9.5292,
-     "cost": 209.6424,
-     "stock": 365,
-     "mpn": "OPA4197IPWR",
-     "lcsc": "C2057327"
-    },
-    {
-     "basis": "confirmed",
-     "need": 11,
-     "purchase": 11,
-     "unit": 1.0029,
-     "cost": 11.0319,
-     "stock": 3445,
-     "mpn": "OPA4991IPWR",
-     "lcsc": "C2873620"
-    }
-   ],
-   "components_confirmed": 400.44,
-   "components_listed_not_stocked": 28.67,
-   "fees": [
-    {
-     "item": "Setup, double-side Standard PCBA",
-     "usd": 51.12,
-     "basis": "confirmed"
-    },
-    {
-     "item": "Panel fee for extra designs in one array",
-     "usd": 51.12,
-     "basis": "confirmed"
-    },
-    {
-     "item": "Stencil, double-side",
-     "usd": 16.42,
-     "basis": "confirmed"
-    },
-    {
-     "item": "Feeder loading, 30 SMT lines",
-     "usd": 45.9,
-     "basis": "confirmed"
-    },
-    {
-     "item": "SMT joints, 2783",
-     "usd": 4.45,
-     "basis": "confirmed"
-    },
-    {
-     "item": "Single-board SMT minimum",
-     "usd": 0.0,
-     "basis": "confirmed"
-    },
-    {
-     "item": "Manual THT joints, 319",
-     "usd": 5.23,
-     "basis": "confirmed"
-    },
-    {
-     "item": "Hand-soldering labour",
-     "usd": 3.58,
-     "basis": "confirmed"
-    },
-    {
-     "item": "X-ray, 11 leadless parts",
-     "usd": 9.02,
-     "basis": "confirmed"
-    },
-    {
-     "item": "Packing",
-     "usd": 0.51,
-     "basis": "confirmed"
-    }
-   ],
-   "fees_confirmed": 187.35,
-   "fixture_conditional": 16.42,
-   "known_total": 587.79,
-   "upper_known_total": 632.88,
-   "per_target_board_known": 58.78,
-   "unavailable": [
-    "WQP518MA (no JLCPCB listing; 33 pcs)",
-    "ACASA1003U1003P1AT (stock 0 < purchase 22; listed $19.56)",
-    "FRC32C2B2R2JTP (stock 0 < purchase 98; listed $9.11)",
-    "PCB fabrication, 4-layer 0.8 mm boards in arrays: needs the JLCPCB instant quote, which this round does not request",
-    "Front panels (1.6 mm FR-4, no copper): needs the JLCPCB instant quote, which this round does not request",
-    "Global-sourcing or consigned parts without a stocked JLCPCB listing: no listed price for the exact part",
-    "Unowned mechanical items (knobs, jack nuts and washers, light guides, 3U standoff, panel screws): no part selected (sourcing.json unowned_mechanical)",
-    "Multi-design array PCB charges for combined procurement: needs a designed array and the instant quote"
-   ]
-  },
-  {
-   "tag": "proposed / tzdm-ao-1u / 25",
-   "formats": {
-    "tzdm-ao-1u": 25
-   },
-   "panels": {
-    "tzdm-ao-1u": 9
-   },
-   "boards_built": {
-    "tzdm-ao-1u": 27
-   },
-   "components": [
-    {
-     "basis": "confirmed",
-     "need": 81,
-     "purchase": 97,
-     "unit": 0.0113,
-     "cost": 1.0961,
-     "stock": 371723,
-     "mpn": "XL-1005UWC",
-     "lcsc": "C20613596"
-    },
-    {
-     "basis": "confirmed",
-     "need": 324,
-     "purchase": 338,
-     "unit": 0.0122,
-     "cost": 4.1236,
-     "stock": 2981524,
-     "mpn": "1N4148W",
-     "lcsc": "C81598"
-    },
-    {
-     "basis": "unavailable",
-     "need": 81,
-     "cost": null,
-     "mpn": "WQP518MA",
-     "lcsc": null
-    },
-    {
-     "basis": "listed, not stocked",
-     "need": 54,
-     "purchase": 54,
-     "unit": 0.889,
-     "cost": 48.006,
-     "stock": 0,
-     "mpn": "ACASA1003U1003P1AT",
-     "lcsc": "C1731054"
-    },
-    {
-     "basis": "confirmed",
-     "need": 27,
-     "purchase": 27,
-     "unit": 1.5598,
-     "cost": 42.1146,
-     "stock": 695,
-     "mpn": "ACASN1002U1002P1AT",
-     "lcsc": "C1731904"
-    },
-    {
-     "basis": "confirmed",
-     "need": 27,
-     "purchase": 27,
-     "unit": 0.2145,
-     "cost": 5.7915,
-     "stock": 428,
-     "mpn": "APG1005SEC/E-T",
-     "lcsc": "C5360599"
-    },
-    {
-     "basis": "confirmed",
-     "need": 54,
-     "purchase": 59,
-     "unit": 0.0951,
-     "cost": 5.6109,
-     "stock": 15470,
-     "mpn": "BAV199-7-F",
-     "lcsc": "C155248"
-    },
-    {
-     "basis": "confirmed",
-     "need": 27,
-     "purchase": 179,
-     "unit": 0.0505,
-     "cost": 9.0395,
-     "stock": 676,
-     "mpn": "C0603C102J5GACTU",
-     "lcsc": "C2181873"
-    },
-    {
-     "basis": "confirmed",
-     "need": 81,
-     "purchase": 91,
-     "unit": 0.0028,
-     "cost": 0.2548,
-     "stock": 1424209,
-     "mpn": "CC0603JRNPO9BN100",
-     "lcsc": "C106245"
-    },
-    {
-     "basis": "confirmed",
-     "need": 27,
-     "purchase": 37,
-     "unit": 0.0036,
-     "cost": 0.1332,
-     "stock": 4409136,
-     "mpn": "CC0603JRNPO9BN220",
-     "lcsc": "C105620"
-    },
-    {
-     "basis": "confirmed",
-     "need": 189,
-     "purchase": 199,
-     "unit": 0.0087,
-     "cost": 1.7313,
-     "stock": 12874891,
-     "mpn": "CL10A105KB8NNNC",
-     "lcsc": "C15849"
-    },
-    {
-     "basis": "confirmed",
-     "need": 81,
-     "purchase": 85,
-     "unit": 0.0665,
-     "cost": 5.6525,
-     "stock": 3350223,
-     "mpn": "CL31A106KBHNNNE",
-     "lcsc": "C13585"
-    },
-    {
-     "basis": "confirmed",
-     "need": 27,
-     "purchase": 35,
-     "unit": 0.0567,
-     "cost": 1.9845,
-     "stock": 166881,
-     "mpn": "CL31B475KBHNNNE",
-     "lcsc": "C51205"
-    },
-    {
-     "basis": "listed, not stocked",
-     "need": 54,
-     "purchase": 98,
-     "unit": 0.093,
-     "cost": 9.114,
-     "stock": 0,
-     "mpn": "FRC32C2B2R2JTP",
-     "lcsc": "C4148360"
-    },
-    {
-     "basis": "confirmed",
-     "need": 270,
-     "purchase": 285,
-     "unit": 0.0045,
-     "cost": 1.2825,
-     "stock": 29588342,
-     "mpn": "CC0603KRX7R9BB104",
-     "lcsc": "C14663"
-    },
-    {
-     "basis": "confirmed",
-     "need": 27,
-     "purchase": 29,
-     "unit": 0.1933,
-     "cost": 5.6057,
-     "stock": 2366,
-     "mpn": "LM393BIPWR",
-     "lcsc": "C2869777"
-    },
-    {
-     "basis": "confirmed",
-     "need": 297,
-     "purchase": 307,
-     "unit": 0.0018,
-     "cost": 0.5526,
-     "stock": 10340576,
-     "mpn": "RC0603FR-07100KL",
-     "lcsc": "C14675"
-    },
-    {
-     "basis": "confirmed",
-     "need": 27,
-     "purchase": 37,
-     "unit": 0.002,
-     "cost": 0.074,
-     "stock": 6170024,
-     "mpn": "RC0603FR-07100RL",
-     "lcsc": "C105588"
-    },
-    {
-     "basis": "confirmed",
-     "need": 27,
-     "purchase": 42,
-     "unit": 0.0017,
-     "cost": 0.0714,
-     "stock": 13220731,
-     "mpn": "RC0603FR-0710KL",
-     "lcsc": "C98220"
-    },
-    {
-     "basis": "confirmed",
-     "need": 54,
-     "purchase": 64,
-     "unit": 0.0017,
-     "cost": 0.1088,
-     "stock": 3292808,
-     "mpn": "RC0603FR-0710ML",
-     "lcsc": "C114606"
-    },
-    {
-     "basis": "confirmed",
-     "need": 135,
-     "purchase": 145,
-     "unit": 0.0018,
-     "cost": 0.261,
-     "stock": 10262624,
-     "mpn": "RC0603FR-071KL",
-     "lcsc": "C22548"
-    },
-    {
-     "basis": "confirmed",
-     "need": 27,
-     "purchase": 37,
-     "unit": 0.002,
-     "cost": 0.074,
-     "stock": 3189667,
-     "mpn": "RC0603FR-071ML",
-     "lcsc": "C105578"
-    },
-    {
-     "basis": "confirmed",
-     "need": 27,
-     "purchase": 37,
-     "unit": 0.0069,
-     "cost": 0.2553,
-     "stock": 9955,
-     "mpn": "RC0603FR-071R2L",
-     "lcsc": "C137771"
-    },
-    {
-     "basis": "confirmed",
-     "need": 27,
-     "purchase": 37,
-     "unit": 0.002,
-     "cost": 0.074,
-     "stock": 128362,
-     "mpn": "RC0603FR-0722K1L",
-     "lcsc": "C137768"
-    },
-    {
-     "basis": "confirmed",
-     "need": 81,
-     "purchase": 91,
-     "unit": 0.0031,
-     "cost": 0.2821,
-     "stock": 8724952,
-     "mpn": "RC0603FR-074K7L",
-     "lcsc": "C99782"
-    },
-    {
-     "basis": "confirmed",
-     "need": 54,
-     "purchase": 62,
-     "unit": 0.0235,
-     "cost": 1.457,
-     "stock": 4943,
-     "mpn": "AC1210FR-07499RL",
-     "lcsc": "C230259"
-    },
-    {
-     "basis": "confirmed",
-     "need": 27,
-     "purchase": 27,
-     "unit": 1.8772,
-     "cost": 50.6844,
-     "stock": 315,
-     "mpn": "REF5050AIDGKR",
-     "lcsc": "C194571"
-    },
-    {
-     "basis": "confirmed",
-     "need": 54,
-     "purchase": 58,
-     "unit": 0.0658,
-     "cost": 3.8164,
-     "stock": 40679,
-     "mpn": "SS14-E3/61T",
-     "lcsc": "C47460"
-    },
-    {
-     "basis": "confirmed",
-     "need": 27,
-     "purchase": 27,
-     "unit": 7.2352,
-     "cost": 195.3504,
-     "stock": 97,
-     "mpn": "TMUX7412FRRPR",
-     "lcsc": "C2982617"
-    },
-    {
-     "basis": "confirmed",
-     "need": 54,
-     "purchase": 54,
-     "unit": 1.3807,
-     "cost": 74.5578,
-     "stock": 119,
-     "mpn": "PTV09A-4025F-B103",
-     "lcsc": "C7262626"
-    },
-    {
-     "basis": "confirmed",
-     "need": 27,
-     "purchase": 27,
-     "unit": 0.0578,
-     "cost": 1.5606,
-     "stock": 139101,
-     "mpn": "PZ254V-12-10P",
-     "lcsc": "C492422"
-    },
-    {
-     "basis": "confirmed",
-     "need": 54,
-     "purchase": 54,
-     "unit": 8.904,
-     "cost": 480.816,
-     "stock": 365,
-     "mpn": "OPA4197IPWR",
-     "lcsc": "C2057327"
-    },
-    {
-     "basis": "confirmed",
-     "need": 27,
-     "purchase": 27,
-     "unit": 1.0029,
-     "cost": 27.0783,
-     "stock": 3445,
-     "mpn": "OPA4991IPWR",
-     "lcsc": "C2873620"
-    }
-   ],
-   "components_confirmed": 921.49,
-   "components_listed_not_stocked": 57.12,
-   "fees": [
-    {
-     "item": "Setup, double-side Standard PCBA",
-     "usd": 51.12,
-     "basis": "confirmed"
-    },
-    {
-     "item": "Panel fee for extra designs in one array",
-     "usd": 0.0,
-     "basis": "confirmed"
-    },
-    {
-     "item": "Stencil, double-side",
-     "usd": 16.42,
-     "basis": "confirmed"
-    },
-    {
-     "item": "Feeder loading, 30 SMT lines",
-     "usd": 45.9,
-     "basis": "confirmed"
-    },
-    {
-     "item": "SMT joints, 6831",
-     "usd": 10.93,
-     "basis": "confirmed"
-    },
-    {
-     "item": "Single-board SMT minimum",
-     "usd": 0.0,
-     "basis": "confirmed"
-    },
-    {
-     "item": "Manual THT joints, 783",
-     "usd": 12.84,
-     "basis": "confirmed"
-    },
-    {
-     "item": "Hand-soldering labour",
-     "usd": 3.58,
-     "basis": "confirmed"
-    },
-    {
-     "item": "X-ray, 27 leadless parts",
-     "usd": 22.14,
-     "basis": "confirmed"
-    },
-    {
-     "item": "Packing",
-     "usd": 0.51,
-     "basis": "confirmed"
-    }
-   ],
-   "fees_confirmed": 163.45,
-   "fixture_conditional": 16.42,
-   "known_total": 1084.94,
-   "upper_known_total": 1158.48,
-   "per_target_board_known": 43.4,
-   "unavailable": [
-    "WQP518MA (no JLCPCB listing; 81 pcs)",
-    "ACASA1003U1003P1AT (stock 0 < purchase 54; listed $48.01)",
-    "FRC32C2B2R2JTP (stock 0 < purchase 98; listed $9.11)",
-    "PCB fabrication, 4-layer 0.8 mm boards in arrays: needs the JLCPCB instant quote, which this round does not request",
-    "Front panels (1.6 mm FR-4, no copper): needs the JLCPCB instant quote, which this round does not request",
-    "Global-sourcing or consigned parts without a stocked JLCPCB listing: no listed price for the exact part",
-    "Unowned mechanical items (knobs, jack nuts and washers, light guides, 3U standoff, panel screws): no part selected (sourcing.json unowned_mechanical)"
-   ]
-  },
-  {
-   "tag": "proposed / tzdm-ao-3u / 25",
-   "formats": {
-    "tzdm-ao-3u": 25
-   },
-   "panels": {
-    "tzdm-ao-3u": 5
-   },
-   "boards_built": {
-    "tzdm-ao-3u": 25
-   },
-   "components": [
-    {
-     "basis": "confirmed",
-     "need": 75,
-     "purchase": 91,
-     "unit": 0.0113,
-     "cost": 1.0283,
-     "stock": 371723,
-     "mpn": "XL-1005UWC",
-     "lcsc": "C20613596"
-    },
-    {
-     "basis": "confirmed",
-     "need": 300,
-     "purchase": 314,
-     "unit": 0.0122,
-     "cost": 3.8308,
-     "stock": 2981524,
-     "mpn": "1N4148W",
-     "lcsc": "C81598"
-    },
-    {
-     "basis": "unavailable",
-     "need": 75,
-     "cost": null,
-     "mpn": "WQP518MA",
-     "lcsc": null
-    },
-    {
-     "basis": "listed, not stocked",
-     "need": 50,
-     "purchase": 50,
-     "unit": 0.889,
-     "cost": 44.45,
-     "stock": 0,
-     "mpn": "ACASA1003U1003P1AT",
-     "lcsc": "C1731054"
-    },
-    {
-     "basis": "confirmed",
-     "need": 25,
-     "purchase": 25,
-     "unit": 1.5598,
-     "cost": 38.995,
-     "stock": 695,
-     "mpn": "ACASN1002U1002P1AT",
-     "lcsc": "C1731904"
-    },
-    {
-     "basis": "confirmed",
-     "need": 25,
-     "purchase": 25,
-     "unit": 0.2145,
-     "cost": 5.3625,
-     "stock": 428,
-     "mpn": "APG1005SEC/E-T",
-     "lcsc": "C5360599"
-    },
-    {
-     "basis": "confirmed",
-     "need": 50,
-     "purchase": 55,
-     "unit": 0.0951,
-     "cost": 5.2305,
-     "stock": 15470,
-     "mpn": "BAV199-7-F",
-     "lcsc": "C155248"
-    },
-    {
-     "basis": "confirmed",
-     "need": 25,
-     "purchase": 179,
-     "unit": 0.0505,
-     "cost": 9.0395,
-     "stock": 676,
-     "mpn": "C0603C102J5GACTU",
-     "lcsc": "C2181873"
-    },
-    {
-     "basis": "confirmed",
-     "need": 75,
-     "purchase": 85,
-     "unit": 0.0028,
-     "cost": 0.238,
-     "stock": 1424209,
-     "mpn": "CC0603JRNPO9BN100",
-     "lcsc": "C106245"
-    },
-    {
-     "basis": "confirmed",
-     "need": 25,
-     "purchase": 35,
-     "unit": 0.0036,
-     "cost": 0.126,
-     "stock": 4409136,
-     "mpn": "CC0603JRNPO9BN220",
-     "lcsc": "C105620"
-    },
-    {
-     "basis": "confirmed",
-     "need": 175,
-     "purchase": 185,
-     "unit": 0.0087,
-     "cost": 1.6095,
-     "stock": 12874891,
-     "mpn": "CL10A105KB8NNNC",
-     "lcsc": "C15849"
-    },
-    {
-     "basis": "confirmed",
-     "need": 75,
-     "purchase": 79,
-     "unit": 0.0665,
-     "cost": 5.2535,
-     "stock": 3350223,
-     "mpn": "CL31A106KBHNNNE",
-     "lcsc": "C13585"
-    },
-    {
-     "basis": "confirmed",
-     "need": 25,
-     "purchase": 33,
-     "unit": 0.0567,
-     "cost": 1.8711,
-     "stock": 166881,
-     "mpn": "CL31B475KBHNNNE",
-     "lcsc": "C51205"
-    },
-    {
-     "basis": "listed, not stocked",
-     "need": 50,
-     "purchase": 98,
-     "unit": 0.093,
-     "cost": 9.114,
-     "stock": 0,
-     "mpn": "FRC32C2B2R2JTP",
-     "lcsc": "C4148360"
-    },
-    {
-     "basis": "confirmed",
-     "need": 250,
-     "purchase": 265,
-     "unit": 0.0045,
-     "cost": 1.1925,
-     "stock": 29588342,
-     "mpn": "CC0603KRX7R9BB104",
-     "lcsc": "C14663"
-    },
-    {
-     "basis": "confirmed",
-     "need": 25,
-     "purchase": 27,
-     "unit": 0.1933,
-     "cost": 5.2191,
-     "stock": 2366,
-     "mpn": "LM393BIPWR",
-     "lcsc": "C2869777"
-    },
-    {
-     "basis": "confirmed",
-     "need": 275,
-     "purchase": 285,
-     "unit": 0.0018,
-     "cost": 0.513,
-     "stock": 10340576,
-     "mpn": "RC0603FR-07100KL",
-     "lcsc": "C14675"
-    },
-    {
-     "basis": "confirmed",
-     "need": 25,
-     "purchase": 35,
-     "unit": 0.002,
-     "cost": 0.07,
-     "stock": 6170024,
-     "mpn": "RC0603FR-07100RL",
-     "lcsc": "C105588"
-    },
-    {
-     "basis": "confirmed",
-     "need": 25,
-     "purchase": 40,
-     "unit": 0.0017,
-     "cost": 0.068,
-     "stock": 13220731,
-     "mpn": "RC0603FR-0710KL",
-     "lcsc": "C98220"
-    },
-    {
-     "basis": "confirmed",
-     "need": 50,
-     "purchase": 60,
-     "unit": 0.0017,
-     "cost": 0.102,
-     "stock": 3292808,
-     "mpn": "RC0603FR-0710ML",
-     "lcsc": "C114606"
-    },
-    {
-     "basis": "confirmed",
-     "need": 125,
-     "purchase": 135,
-     "unit": 0.0018,
-     "cost": 0.243,
-     "stock": 10262624,
-     "mpn": "RC0603FR-071KL",
-     "lcsc": "C22548"
-    },
-    {
-     "basis": "confirmed",
-     "need": 25,
-     "purchase": 35,
-     "unit": 0.002,
-     "cost": 0.07,
-     "stock": 3189667,
-     "mpn": "RC0603FR-071ML",
-     "lcsc": "C105578"
-    },
-    {
-     "basis": "confirmed",
-     "need": 25,
-     "purchase": 35,
-     "unit": 0.0069,
-     "cost": 0.2415,
-     "stock": 9955,
-     "mpn": "RC0603FR-071R2L",
-     "lcsc": "C137771"
-    },
-    {
-     "basis": "confirmed",
-     "need": 25,
-     "purchase": 35,
-     "unit": 0.002,
-     "cost": 0.07,
-     "stock": 128362,
-     "mpn": "RC0603FR-0722K1L",
-     "lcsc": "C137768"
-    },
-    {
-     "basis": "confirmed",
-     "need": 75,
-     "purchase": 85,
-     "unit": 0.0031,
-     "cost": 0.2635,
-     "stock": 8724952,
-     "mpn": "RC0603FR-074K7L",
-     "lcsc": "C99782"
-    },
-    {
-     "basis": "confirmed",
-     "need": 50,
-     "purchase": 58,
-     "unit": 0.0235,
-     "cost": 1.363,
-     "stock": 4943,
-     "mpn": "AC1210FR-07499RL",
-     "lcsc": "C230259"
-    },
-    {
-     "basis": "confirmed",
-     "need": 25,
-     "purchase": 25,
-     "unit": 1.8772,
-     "cost": 46.93,
-     "stock": 315,
-     "mpn": "REF5050AIDGKR",
-     "lcsc": "C194571"
-    },
-    {
-     "basis": "confirmed",
-     "need": 50,
-     "purchase": 54,
-     "unit": 0.0658,
-     "cost": 3.5532,
-     "stock": 40679,
-     "mpn": "SS14-E3/61T",
-     "lcsc": "C47460"
-    },
-    {
-     "basis": "confirmed",
-     "need": 25,
-     "purchase": 25,
-     "unit": 7.2352,
-     "cost": 180.88,
-     "stock": 97,
-     "mpn": "TMUX7412FRRPR",
-     "lcsc": "C2982617"
-    },
-    {
-     "basis": "confirmed",
-     "need": 50,
-     "purchase": 50,
-     "unit": 1.3807,
-     "cost": 69.035,
-     "stock": 119,
-     "mpn": "PTV09A-4025F-B103",
-     "lcsc": "C7262626"
-    },
-    {
-     "basis": "confirmed",
-     "need": 25,
-     "purchase": 25,
-     "unit": 0.0578,
-     "cost": 1.445,
-     "stock": 139101,
-     "mpn": "PZ254V-12-10P",
-     "lcsc": "C492422"
-    },
-    {
-     "basis": "confirmed",
-     "need": 50,
-     "purchase": 50,
-     "unit": 8.904,
-     "cost": 445.2,
-     "stock": 365,
-     "mpn": "OPA4197IPWR",
-     "lcsc": "C2057327"
-    },
-    {
-     "basis": "confirmed",
-     "need": 25,
-     "purchase": 25,
-     "unit": 1.0029,
-     "cost": 25.0725,
-     "stock": 3445,
-     "mpn": "OPA4991IPWR",
-     "lcsc": "C2873620"
-    }
-   ],
-   "components_confirmed": 854.12,
-   "components_listed_not_stocked": 53.56,
-   "fees": [
-    {
-     "item": "Setup, double-side Standard PCBA",
-     "usd": 51.12,
-     "basis": "confirmed"
-    },
-    {
-     "item": "Panel fee for extra designs in one array",
-     "usd": 0.0,
-     "basis": "confirmed"
-    },
-    {
-     "item": "Stencil, double-side",
-     "usd": 16.42,
-     "basis": "confirmed"
-    },
-    {
-     "item": "Feeder loading, 30 SMT lines",
-     "usd": 45.9,
-     "basis": "confirmed"
-    },
-    {
-     "item": "SMT joints, 6325",
-     "usd": 10.12,
-     "basis": "confirmed"
-    },
-    {
-     "item": "Single-board SMT minimum",
-     "usd": 0.0,
-     "basis": "confirmed"
-    },
-    {
-     "item": "Manual THT joints, 725",
-     "usd": 11.89,
-     "basis": "confirmed"
-    },
-    {
-     "item": "Hand-soldering labour",
-     "usd": 3.58,
-     "basis": "confirmed"
-    },
-    {
-     "item": "X-ray, 25 leadless parts",
-     "usd": 20.5,
-     "basis": "confirmed"
-    },
-    {
-     "item": "Packing",
-     "usd": 0.52,
-     "basis": "confirmed"
-    }
-   ],
-   "fees_confirmed": 160.05,
-   "fixture_conditional": 16.42,
-   "known_total": 1014.17,
-   "upper_known_total": 1084.15,
-   "per_target_board_known": 40.57,
-   "unavailable": [
-    "WQP518MA (no JLCPCB listing; 75 pcs)",
-    "ACASA1003U1003P1AT (stock 0 < purchase 50; listed $44.45)",
-    "FRC32C2B2R2JTP (stock 0 < purchase 98; listed $9.11)",
-    "PCB fabrication, 4-layer 0.8 mm boards in arrays: needs the JLCPCB instant quote, which this round does not request",
-    "Front panels (1.6 mm FR-4, no copper): needs the JLCPCB instant quote, which this round does not request",
-    "Global-sourcing or consigned parts without a stocked JLCPCB listing: no listed price for the exact part",
-    "Unowned mechanical items (knobs, jack nuts and washers, light guides, 3U standoff, panel screws): no part selected (sourcing.json unowned_mechanical)"
-   ]
-  },
-  {
-   "tag": "proposed / combined / 25",
-   "formats": {
-    "tzdm-ao-1u": 25,
-    "tzdm-ao-3u": 25
-   },
-   "panels": {
-    "tzdm-ao-1u": 9,
-    "tzdm-ao-3u": 5
-   },
-   "boards_built": {
-    "tzdm-ao-1u": 27,
-    "tzdm-ao-3u": 25
-   },
-   "components": [
-    {
-     "basis": "confirmed",
-     "need": 156,
-     "purchase": 172,
-     "unit": 0.0113,
-     "cost": 1.9436,
-     "stock": 371723,
-     "mpn": "XL-1005UWC",
-     "lcsc": "C20613596"
-    },
-    {
-     "basis": "confirmed",
-     "need": 624,
-     "purchase": 638,
-     "unit": 0.0096,
-     "cost": 6.1248,
-     "stock": 2981524,
-     "mpn": "1N4148W",
-     "lcsc": "C81598"
-    },
-    {
-     "basis": "unavailable",
-     "need": 156,
-     "cost": null,
-     "mpn": "WQP518MA",
-     "lcsc": null
-    },
-    {
-     "basis": "listed, not stocked",
-     "need": 104,
-     "purchase": 104,
-     "unit": 0.889,
-     "cost": 92.456,
-     "stock": 0,
-     "mpn": "ACASA1003U1003P1AT",
-     "lcsc": "C1731054"
-    },
-    {
-     "basis": "confirmed",
-     "need": 52,
-     "purchase": 52,
-     "unit": 1.3823,
-     "cost": 71.8796,
-     "stock": 695,
-     "mpn": "ACASN1002U1002P1AT",
-     "lcsc": "C1731904"
-    },
-    {
-     "basis": "confirmed",
-     "need": 52,
-     "purchase": 52,
-     "unit": 0.1682,
-     "cost": 8.7464,
-     "stock": 428,
-     "mpn": "APG1005SEC/E-T",
-     "lcsc": "C5360599"
-    },
-    {
-     "basis": "confirmed",
-     "need": 104,
-     "purchase": 109,
-     "unit": 0.0951,
-     "cost": 10.3659,
-     "stock": 15470,
-     "mpn": "BAV199-7-F",
-     "lcsc": "C155248"
-    },
-    {
-     "basis": "confirmed",
-     "need": 52,
-     "purchase": 179,
-     "unit": 0.0505,
-     "cost": 9.0395,
-     "stock": 676,
-     "mpn": "C0603C102J5GACTU",
-     "lcsc": "C2181873"
-    },
-    {
-     "basis": "confirmed",
-     "need": 156,
-     "purchase": 166,
-     "unit": 0.0028,
-     "cost": 0.4648,
-     "stock": 1424209,
-     "mpn": "CC0603JRNPO9BN100",
-     "lcsc": "C106245"
-    },
-    {
-     "basis": "confirmed",
-     "need": 52,
-     "purchase": 62,
-     "unit": 0.0036,
-     "cost": 0.2232,
-     "stock": 4409136,
-     "mpn": "CC0603JRNPO9BN220",
-     "lcsc": "C105620"
-    },
-    {
-     "basis": "confirmed",
-     "need": 364,
-     "purchase": 374,
-     "unit": 0.0087,
-     "cost": 3.2538,
-     "stock": 12874891,
-     "mpn": "CL10A105KB8NNNC",
-     "lcsc": "C15849"
-    },
-    {
-     "basis": "confirmed",
-     "need": 156,
-     "purchase": 160,
-     "unit": 0.0543,
-     "cost": 8.688,
-     "stock": 3350223,
-     "mpn": "CL31A106KBHNNNE",
-     "lcsc": "C13585"
-    },
-    {
-     "basis": "confirmed",
-     "need": 52,
-     "purchase": 60,
-     "unit": 0.0567,
-     "cost": 3.402,
-     "stock": 166881,
-     "mpn": "CL31B475KBHNNNE",
-     "lcsc": "C51205"
-    },
-    {
-     "basis": "listed, not stocked",
-     "need": 104,
-     "purchase": 106,
-     "unit": 0.093,
-     "cost": 9.858,
-     "stock": 0,
-     "mpn": "FRC32C2B2R2JTP",
-     "lcsc": "C4148360"
-    },
-    {
-     "basis": "confirmed",
-     "need": 520,
-     "purchase": 535,
-     "unit": 0.0045,
-     "cost": 2.4075,
-     "stock": 29588342,
-     "mpn": "CC0603KRX7R9BB104",
-     "lcsc": "C14663"
-    },
-    {
-     "basis": "confirmed",
-     "need": 52,
-     "purchase": 54,
-     "unit": 0.151,
-     "cost": 8.154,
-     "stock": 2366,
-     "mpn": "LM393BIPWR",
-     "lcsc": "C2869777"
-    },
-    {
-     "basis": "confirmed",
-     "need": 572,
-     "purchase": 582,
-     "unit": 0.0018,
-     "cost": 1.0476,
-     "stock": 10340576,
-     "mpn": "RC0603FR-07100KL",
-     "lcsc": "C14675"
-    },
-    {
-     "basis": "confirmed",
-     "need": 52,
-     "purchase": 62,
-     "unit": 0.002,
-     "cost": 0.124,
-     "stock": 6170024,
-     "mpn": "RC0603FR-07100RL",
-     "lcsc": "C105588"
-    },
-    {
-     "basis": "confirmed",
-     "need": 52,
-     "purchase": 67,
-     "unit": 0.0017,
-     "cost": 0.1139,
-     "stock": 13220731,
-     "mpn": "RC0603FR-0710KL",
-     "lcsc": "C98220"
-    },
-    {
-     "basis": "confirmed",
-     "need": 104,
-     "purchase": 114,
-     "unit": 0.0017,
-     "cost": 0.1938,
-     "stock": 3292808,
-     "mpn": "RC0603FR-0710ML",
-     "lcsc": "C114606"
-    },
-    {
-     "basis": "confirmed",
-     "need": 260,
-     "purchase": 270,
-     "unit": 0.0018,
-     "cost": 0.486,
-     "stock": 10262624,
-     "mpn": "RC0603FR-071KL",
-     "lcsc": "C22548"
-    },
-    {
-     "basis": "confirmed",
-     "need": 52,
-     "purchase": 62,
-     "unit": 0.002,
-     "cost": 0.124,
-     "stock": 3189667,
-     "mpn": "RC0603FR-071ML",
-     "lcsc": "C105578"
-    },
-    {
-     "basis": "confirmed",
-     "need": 52,
-     "purchase": 62,
-     "unit": 0.0069,
-     "cost": 0.4278,
-     "stock": 9955,
-     "mpn": "RC0603FR-071R2L",
-     "lcsc": "C137771"
-    },
-    {
-     "basis": "confirmed",
-     "need": 52,
-     "purchase": 62,
-     "unit": 0.002,
-     "cost": 0.124,
-     "stock": 128362,
-     "mpn": "RC0603FR-0722K1L",
-     "lcsc": "C137768"
-    },
-    {
-     "basis": "confirmed",
-     "need": 156,
-     "purchase": 166,
-     "unit": 0.0031,
-     "cost": 0.5146,
-     "stock": 8724952,
-     "mpn": "RC0603FR-074K7L",
-     "lcsc": "C99782"
     },
     {
      "basis": "confirmed",
      "need": 104,
      "purchase": 112,
-     "unit": 0.0235,
-     "cost": 2.632,
-     "stock": 4943,
-     "mpn": "AC1210FR-07499RL",
-     "lcsc": "C230259"
-    },
-    {
-     "basis": "confirmed",
-     "need": 52,
-     "purchase": 52,
-     "unit": 1.734,
-     "cost": 90.168,
-     "stock": 315,
-     "mpn": "REF5050AIDGKR",
-     "lcsc": "C194571"
+     "unit": 0.0196,
+     "cost": 2.1952,
+     "stock": 744861,
+     "mpn": "RT0603BRD07100KL",
+     "lcsc": "C122538"
     },
     {
      "basis": "confirmed",
@@ -5388,29 +3009,9 @@
      "stock": 139101,
      "mpn": "PZ254V-12-10P",
      "lcsc": "C492422"
-    },
-    {
-     "basis": "confirmed",
-     "need": 104,
-     "purchase": 104,
-     "unit": 8.1339,
-     "cost": 845.9256,
-     "stock": 365,
-     "mpn": "OPA4197IPWR",
-     "lcsc": "C2057327"
-    },
-    {
-     "basis": "confirmed",
-     "need": 52,
-     "purchase": 52,
-     "unit": 0.9004,
-     "cost": 46.8208,
-     "stock": 3445,
-     "mpn": "OPA4991IPWR",
-     "lcsc": "C2873620"
     }
    ],
-   "components_confirmed": 1616.29,
+   "components_confirmed": 1994.71,
    "components_listed_not_stocked": 102.31,
    "fees": [
     {
@@ -5466,10 +3067,11 @@
    ],
    "fees_confirmed": 239.94,
    "fixture_conditional": 24.63,
-   "known_total": 1856.22,
-   "upper_known_total": 1983.17,
-   "per_target_board_known": 37.12,
+   "known_total": 2234.65,
+   "upper_known_total": 2361.59,
+   "per_target_board_known": 44.69,
    "unavailable": [
+    "APHHS1005QWF/D (no JLCPCB listing; 156 pcs)",
     "WQP518MA (no JLCPCB listing; 156 pcs)",
     "ACASA1003U1003P1AT (stock 0 < purchase 104; listed $92.46)",
     "FRC32C2B2R2JTP (stock 0 < purchase 106; listed $9.86)",
@@ -5481,7 +3083,7 @@
    ]
   },
   {
-   "tag": "proposed+SOIC / tzdm-ao-1u / 5",
+   "tag": "proposed / tzdm-ao-1u / 5",
    "formats": {
     "tzdm-ao-1u": 5
    },
@@ -5503,6 +3105,13 @@
      "lcsc": "C20613596"
     },
     {
+     "basis": "unavailable",
+     "need": 18,
+     "cost": null,
+     "mpn": "WQP518MA",
+     "lcsc": null
+    },
+    {
      "basis": "confirmed",
      "need": 72,
      "purchase": 86,
@@ -5513,11 +3122,14 @@
      "lcsc": "C81598"
     },
     {
-     "basis": "unavailable",
-     "need": 18,
-     "cost": null,
-     "mpn": "WQP518MA",
-     "lcsc": null
+     "basis": "confirmed",
+     "need": 12,
+     "purchase": 20,
+     "unit": 0.0235,
+     "cost": 0.47,
+     "stock": 4943,
+     "mpn": "AC1210FR-07499RL",
+     "lcsc": "C230259"
     },
     {
      "basis": "listed, not stocked",
@@ -5651,10 +3263,10 @@
     },
     {
      "basis": "confirmed",
-     "need": 66,
-     "purchase": 76,
+     "need": 54,
+     "purchase": 64,
      "unit": 0.0018,
-     "cost": 0.1368,
+     "cost": 0.1152,
      "stock": 10340576,
      "mpn": "RC0603FR-07100KL",
      "lcsc": "C14675"
@@ -5741,16 +3353,6 @@
     },
     {
      "basis": "confirmed",
-     "need": 12,
-     "purchase": 20,
-     "unit": 0.0235,
-     "cost": 0.47,
-     "stock": 4943,
-     "mpn": "AC1210FR-07499RL",
-     "lcsc": "C230259"
-    },
-    {
-     "basis": "confirmed",
      "need": 6,
      "purchase": 6,
      "unit": 2.1393,
@@ -5758,6 +3360,16 @@
      "stock": 315,
      "mpn": "REF5050AIDGKR",
      "lcsc": "C194571"
+    },
+    {
+     "basis": "confirmed",
+     "need": 12,
+     "purchase": 20,
+     "unit": 0.0196,
+     "cost": 0.392,
+     "stock": 744861,
+     "mpn": "RT0603BRD07100KL",
+     "lcsc": "C122538"
     },
     {
      "basis": "confirmed",
@@ -5803,14 +3415,14 @@
      "basis": "confirmed",
      "need": 18,
      "purchase": 18,
-     "unit": 2.7987,
-     "cost": 50.3766,
-     "stock": 4175,
-     "mpn": "OPA4197IDR",
-     "lcsc": "C2058532"
+     "unit": 9.5292,
+     "cost": 171.5256,
+     "stock": 365,
+     "mpn": "OPA4197IPWR",
+     "lcsc": "C2057327"
     }
    ],
-   "components_confirmed": 160.63,
+   "components_confirmed": 282.15,
    "components_listed_not_stocked": 19.78,
    "fees": [
     {
@@ -5829,8 +3441,8 @@
      "basis": "confirmed"
     },
     {
-     "item": "Feeder loading, 29 SMT lines",
-     "usd": 44.37,
+     "item": "Feeder loading, 30 SMT lines",
+     "usd": 45.9,
      "basis": "confirmed"
     },
     {
@@ -5864,11 +3476,11 @@
      "basis": "confirmed"
     }
    ],
-   "fees_confirmed": 131.12,
+   "fees_confirmed": 132.65,
    "fixture_conditional": 16.42,
-   "known_total": 291.74,
-   "upper_known_total": 327.95,
-   "per_target_board_known": 58.35,
+   "known_total": 414.79,
+   "upper_known_total": 451.0,
+   "per_target_board_known": 82.96,
    "unavailable": [
     "WQP518MA (no JLCPCB listing; 18 pcs)",
     "ACASA1003U1003P1AT (stock 0 < purchase 12; listed $10.67)",
@@ -5880,7 +3492,7 @@
    ]
   },
   {
-   "tag": "proposed+SOIC / tzdm-ao-3u / 5",
+   "tag": "proposed / tzdm-ao-3u / 5",
    "formats": {
     "tzdm-ao-3u": 5
    },
@@ -5902,6 +3514,13 @@
      "lcsc": "C20613596"
     },
     {
+     "basis": "unavailable",
+     "need": 15,
+     "cost": null,
+     "mpn": "WQP518MA",
+     "lcsc": null
+    },
+    {
      "basis": "confirmed",
      "need": 60,
      "purchase": 74,
@@ -5912,11 +3531,14 @@
      "lcsc": "C81598"
     },
     {
-     "basis": "unavailable",
-     "need": 15,
-     "cost": null,
-     "mpn": "WQP518MA",
-     "lcsc": null
+     "basis": "confirmed",
+     "need": 10,
+     "purchase": 18,
+     "unit": 0.0235,
+     "cost": 0.423,
+     "stock": 4943,
+     "mpn": "AC1210FR-07499RL",
+     "lcsc": "C230259"
     },
     {
      "basis": "listed, not stocked",
@@ -6050,10 +3672,10 @@
     },
     {
      "basis": "confirmed",
-     "need": 55,
-     "purchase": 65,
+     "need": 45,
+     "purchase": 55,
      "unit": 0.0018,
-     "cost": 0.117,
+     "cost": 0.099,
      "stock": 10340576,
      "mpn": "RC0603FR-07100KL",
      "lcsc": "C14675"
@@ -6140,16 +3762,6 @@
     },
     {
      "basis": "confirmed",
-     "need": 10,
-     "purchase": 18,
-     "unit": 0.0235,
-     "cost": 0.423,
-     "stock": 4943,
-     "mpn": "AC1210FR-07499RL",
-     "lcsc": "C230259"
-    },
-    {
-     "basis": "confirmed",
      "need": 5,
      "purchase": 5,
      "unit": 2.1393,
@@ -6157,6 +3769,16 @@
      "stock": 315,
      "mpn": "REF5050AIDGKR",
      "lcsc": "C194571"
+    },
+    {
+     "basis": "confirmed",
+     "need": 10,
+     "purchase": 18,
+     "unit": 0.0196,
+     "cost": 0.3528,
+     "stock": 744861,
+     "mpn": "RT0603BRD07100KL",
+     "lcsc": "C122538"
     },
     {
      "basis": "confirmed",
@@ -6202,14 +3824,14 @@
      "basis": "confirmed",
      "need": 15,
      "purchase": 15,
-     "unit": 2.7987,
-     "cost": 41.9805,
-     "stock": 4175,
-     "mpn": "OPA4197IDR",
-     "lcsc": "C2058532"
+     "unit": 9.5292,
+     "cost": 142.938,
+     "stock": 365,
+     "mpn": "OPA4197IPWR",
+     "lcsc": "C2057327"
     }
    ],
-   "components_confirmed": 135.87,
+   "components_confirmed": 237.16,
    "components_listed_not_stocked": 18.89,
    "fees": [
     {
@@ -6228,8 +3850,8 @@
      "basis": "confirmed"
     },
     {
-     "item": "Feeder loading, 29 SMT lines",
-     "usd": 44.37,
+     "item": "Feeder loading, 30 SMT lines",
+     "usd": 45.9,
      "basis": "confirmed"
     },
     {
@@ -6263,11 +3885,11 @@
      "basis": "confirmed"
     }
    ],
-   "fees_confirmed": 128.6,
+   "fees_confirmed": 130.13,
    "fixture_conditional": 16.42,
-   "known_total": 264.46,
-   "upper_known_total": 299.78,
-   "per_target_board_known": 52.89,
+   "known_total": 367.29,
+   "upper_known_total": 402.6,
+   "per_target_board_known": 73.46,
    "unavailable": [
     "WQP518MA (no JLCPCB listing; 15 pcs)",
     "ACASA1003U1003P1AT (stock 0 < purchase 11; listed $9.78)",
@@ -6279,7 +3901,7 @@
    ]
   },
   {
-   "tag": "proposed+SOIC / combined / 5",
+   "tag": "proposed / combined / 5",
    "formats": {
     "tzdm-ao-1u": 5,
     "tzdm-ao-3u": 5
@@ -6304,6 +3926,13 @@
      "lcsc": "C20613596"
     },
     {
+     "basis": "unavailable",
+     "need": 33,
+     "cost": null,
+     "mpn": "WQP518MA",
+     "lcsc": null
+    },
+    {
      "basis": "confirmed",
      "need": 132,
      "purchase": 146,
@@ -6314,11 +3943,14 @@
      "lcsc": "C81598"
     },
     {
-     "basis": "unavailable",
-     "need": 33,
-     "cost": null,
-     "mpn": "WQP518MA",
-     "lcsc": null
+     "basis": "confirmed",
+     "need": 22,
+     "purchase": 30,
+     "unit": 0.0235,
+     "cost": 0.705,
+     "stock": 4943,
+     "mpn": "AC1210FR-07499RL",
+     "lcsc": "C230259"
     },
     {
      "basis": "listed, not stocked",
@@ -6452,10 +4084,10 @@
     },
     {
      "basis": "confirmed",
-     "need": 121,
-     "purchase": 131,
+     "need": 99,
+     "purchase": 109,
      "unit": 0.0018,
-     "cost": 0.2358,
+     "cost": 0.1962,
      "stock": 10340576,
      "mpn": "RC0603FR-07100KL",
      "lcsc": "C14675"
@@ -6542,16 +4174,6 @@
     },
     {
      "basis": "confirmed",
-     "need": 22,
-     "purchase": 30,
-     "unit": 0.0235,
-     "cost": 0.705,
-     "stock": 4943,
-     "mpn": "AC1210FR-07499RL",
-     "lcsc": "C230259"
-    },
-    {
-     "basis": "confirmed",
      "need": 11,
      "purchase": 11,
      "unit": 1.8772,
@@ -6559,6 +4181,16 @@
      "stock": 315,
      "mpn": "REF5050AIDGKR",
      "lcsc": "C194571"
+    },
+    {
+     "basis": "confirmed",
+     "need": 22,
+     "purchase": 30,
+     "unit": 0.0196,
+     "cost": 0.588,
+     "stock": 744861,
+     "mpn": "RT0603BRD07100KL",
+     "lcsc": "C122538"
     },
     {
      "basis": "confirmed",
@@ -6604,14 +4236,14 @@
      "basis": "confirmed",
      "need": 33,
      "purchase": 33,
-     "unit": 2.5187,
-     "cost": 83.1171,
-     "stock": 4175,
-     "mpn": "OPA4197IDR",
-     "lcsc": "C2058532"
+     "unit": 8.904,
+     "cost": 293.832,
+     "stock": 365,
+     "mpn": "OPA4197IPWR",
+     "lcsc": "C2057327"
     }
    ],
-   "components_confirmed": 262.88,
+   "components_confirmed": 474.14,
    "components_listed_not_stocked": 28.67,
    "fees": [
     {
@@ -6630,8 +4262,8 @@
      "basis": "confirmed"
     },
     {
-     "item": "Feeder loading, 29 SMT lines",
-     "usd": 44.37,
+     "item": "Feeder loading, 30 SMT lines",
+     "usd": 45.9,
      "basis": "confirmed"
     },
     {
@@ -6665,11 +4297,11 @@
      "basis": "confirmed"
     }
    ],
-   "fees_confirmed": 185.82,
+   "fees_confirmed": 187.35,
    "fixture_conditional": 16.42,
-   "known_total": 448.7,
-   "upper_known_total": 493.79,
-   "per_target_board_known": 44.87,
+   "known_total": 661.49,
+   "upper_known_total": 706.59,
+   "per_target_board_known": 66.15,
    "unavailable": [
     "WQP518MA (no JLCPCB listing; 33 pcs)",
     "ACASA1003U1003P1AT (stock 0 < purchase 22; listed $19.56)",
@@ -6682,7 +4314,7 @@
    ]
   },
   {
-   "tag": "proposed+SOIC / tzdm-ao-1u / 25",
+   "tag": "proposed / tzdm-ao-1u / 25",
    "formats": {
     "tzdm-ao-1u": 25
    },
@@ -6704,6 +4336,13 @@
      "lcsc": "C20613596"
     },
     {
+     "basis": "unavailable",
+     "need": 81,
+     "cost": null,
+     "mpn": "WQP518MA",
+     "lcsc": null
+    },
+    {
      "basis": "confirmed",
      "need": 324,
      "purchase": 338,
@@ -6714,11 +4353,14 @@
      "lcsc": "C81598"
     },
     {
-     "basis": "unavailable",
-     "need": 81,
-     "cost": null,
-     "mpn": "WQP518MA",
-     "lcsc": null
+     "basis": "confirmed",
+     "need": 54,
+     "purchase": 62,
+     "unit": 0.0235,
+     "cost": 1.457,
+     "stock": 4943,
+     "mpn": "AC1210FR-07499RL",
+     "lcsc": "C230259"
     },
     {
      "basis": "listed, not stocked",
@@ -6852,10 +4494,10 @@
     },
     {
      "basis": "confirmed",
-     "need": 297,
-     "purchase": 307,
+     "need": 243,
+     "purchase": 253,
      "unit": 0.0018,
-     "cost": 0.5526,
+     "cost": 0.4554,
      "stock": 10340576,
      "mpn": "RC0603FR-07100KL",
      "lcsc": "C14675"
@@ -6942,16 +4584,6 @@
     },
     {
      "basis": "confirmed",
-     "need": 54,
-     "purchase": 62,
-     "unit": 0.0235,
-     "cost": 1.457,
-     "stock": 4943,
-     "mpn": "AC1210FR-07499RL",
-     "lcsc": "C230259"
-    },
-    {
-     "basis": "confirmed",
      "need": 27,
      "purchase": 27,
      "unit": 1.8772,
@@ -6959,6 +4591,16 @@
      "stock": 315,
      "mpn": "REF5050AIDGKR",
      "lcsc": "C194571"
+    },
+    {
+     "basis": "confirmed",
+     "need": 54,
+     "purchase": 62,
+     "unit": 0.0196,
+     "cost": 1.2152,
+     "stock": 744861,
+     "mpn": "RT0603BRD07100KL",
+     "lcsc": "C122538"
     },
     {
      "basis": "confirmed",
@@ -7004,14 +4646,14 @@
      "basis": "confirmed",
      "need": 81,
      "purchase": 81,
-     "unit": 2.5187,
-     "cost": 204.0147,
-     "stock": 4175,
-     "mpn": "OPA4197IDR",
-     "lcsc": "C2058532"
+     "unit": 8.904,
+     "cost": 721.224,
+     "stock": 365,
+     "mpn": "OPA4197IPWR",
+     "lcsc": "C2057327"
     }
    ],
-   "components_confirmed": 617.62,
+   "components_confirmed": 1135.94,
    "components_listed_not_stocked": 57.12,
    "fees": [
     {
@@ -7030,8 +4672,8 @@
      "basis": "confirmed"
     },
     {
-     "item": "Feeder loading, 29 SMT lines",
-     "usd": 44.37,
+     "item": "Feeder loading, 30 SMT lines",
+     "usd": 45.9,
      "basis": "confirmed"
     },
     {
@@ -7065,11 +4707,11 @@
      "basis": "confirmed"
     }
    ],
-   "fees_confirmed": 161.92,
+   "fees_confirmed": 163.45,
    "fixture_conditional": 16.42,
-   "known_total": 779.53,
-   "upper_known_total": 853.07,
-   "per_target_board_known": 31.18,
+   "known_total": 1299.39,
+   "upper_known_total": 1372.93,
+   "per_target_board_known": 51.98,
    "unavailable": [
     "WQP518MA (no JLCPCB listing; 81 pcs)",
     "ACASA1003U1003P1AT (stock 0 < purchase 54; listed $48.01)",
@@ -7081,7 +4723,7 @@
    ]
   },
   {
-   "tag": "proposed+SOIC / tzdm-ao-3u / 25",
+   "tag": "proposed / tzdm-ao-3u / 25",
    "formats": {
     "tzdm-ao-3u": 25
    },
@@ -7103,6 +4745,13 @@
      "lcsc": "C20613596"
     },
     {
+     "basis": "unavailable",
+     "need": 75,
+     "cost": null,
+     "mpn": "WQP518MA",
+     "lcsc": null
+    },
+    {
      "basis": "confirmed",
      "need": 300,
      "purchase": 314,
@@ -7113,11 +4762,14 @@
      "lcsc": "C81598"
     },
     {
-     "basis": "unavailable",
-     "need": 75,
-     "cost": null,
-     "mpn": "WQP518MA",
-     "lcsc": null
+     "basis": "confirmed",
+     "need": 50,
+     "purchase": 58,
+     "unit": 0.0235,
+     "cost": 1.363,
+     "stock": 4943,
+     "mpn": "AC1210FR-07499RL",
+     "lcsc": "C230259"
     },
     {
      "basis": "listed, not stocked",
@@ -7251,10 +4903,10 @@
     },
     {
      "basis": "confirmed",
-     "need": 275,
-     "purchase": 285,
+     "need": 225,
+     "purchase": 235,
      "unit": 0.0018,
-     "cost": 0.513,
+     "cost": 0.423,
      "stock": 10340576,
      "mpn": "RC0603FR-07100KL",
      "lcsc": "C14675"
@@ -7341,16 +4993,6 @@
     },
     {
      "basis": "confirmed",
-     "need": 50,
-     "purchase": 58,
-     "unit": 0.0235,
-     "cost": 1.363,
-     "stock": 4943,
-     "mpn": "AC1210FR-07499RL",
-     "lcsc": "C230259"
-    },
-    {
-     "basis": "confirmed",
      "need": 25,
      "purchase": 25,
      "unit": 1.8772,
@@ -7358,6 +5000,16 @@
      "stock": 315,
      "mpn": "REF5050AIDGKR",
      "lcsc": "C194571"
+    },
+    {
+     "basis": "confirmed",
+     "need": 50,
+     "purchase": 58,
+     "unit": 0.0196,
+     "cost": 1.1368,
+     "stock": 744861,
+     "mpn": "RT0603BRD07100KL",
+     "lcsc": "C122538"
     },
     {
      "basis": "confirmed",
@@ -7403,14 +5055,14 @@
      "basis": "confirmed",
      "need": 75,
      "purchase": 75,
-     "unit": 2.5187,
-     "cost": 188.9025,
-     "stock": 4175,
-     "mpn": "OPA4197IDR",
-     "lcsc": "C2058532"
+     "unit": 8.904,
+     "cost": 667.8,
+     "stock": 365,
+     "mpn": "OPA4197IPWR",
+     "lcsc": "C2057327"
     }
    ],
-   "components_confirmed": 572.75,
+   "components_confirmed": 1052.69,
    "components_listed_not_stocked": 53.56,
    "fees": [
     {
@@ -7429,8 +5081,8 @@
      "basis": "confirmed"
     },
     {
-     "item": "Feeder loading, 29 SMT lines",
-     "usd": 44.37,
+     "item": "Feeder loading, 30 SMT lines",
+     "usd": 45.9,
      "basis": "confirmed"
     },
     {
@@ -7464,11 +5116,11 @@
      "basis": "confirmed"
     }
    ],
-   "fees_confirmed": 158.52,
+   "fees_confirmed": 160.05,
    "fixture_conditional": 16.42,
-   "known_total": 731.27,
-   "upper_known_total": 801.25,
-   "per_target_board_known": 29.25,
+   "known_total": 1212.74,
+   "upper_known_total": 1282.72,
+   "per_target_board_known": 48.51,
    "unavailable": [
     "WQP518MA (no JLCPCB listing; 75 pcs)",
     "ACASA1003U1003P1AT (stock 0 < purchase 50; listed $44.45)",
@@ -7480,7 +5132,7 @@
    ]
   },
   {
-   "tag": "proposed+SOIC / combined / 25",
+   "tag": "proposed / combined / 25",
    "formats": {
     "tzdm-ao-1u": 25,
     "tzdm-ao-3u": 25
@@ -7505,6 +5157,13 @@
      "lcsc": "C20613596"
     },
     {
+     "basis": "unavailable",
+     "need": 156,
+     "cost": null,
+     "mpn": "WQP518MA",
+     "lcsc": null
+    },
+    {
      "basis": "confirmed",
      "need": 624,
      "purchase": 638,
@@ -7515,11 +5174,14 @@
      "lcsc": "C81598"
     },
     {
-     "basis": "unavailable",
-     "need": 156,
-     "cost": null,
-     "mpn": "WQP518MA",
-     "lcsc": null
+     "basis": "confirmed",
+     "need": 104,
+     "purchase": 112,
+     "unit": 0.0235,
+     "cost": 2.632,
+     "stock": 4943,
+     "mpn": "AC1210FR-07499RL",
+     "lcsc": "C230259"
     },
     {
      "basis": "listed, not stocked",
@@ -7653,10 +5315,10 @@
     },
     {
      "basis": "confirmed",
-     "need": 572,
-     "purchase": 582,
+     "need": 468,
+     "purchase": 478,
      "unit": 0.0018,
-     "cost": 1.0476,
+     "cost": 0.8604,
      "stock": 10340576,
      "mpn": "RC0603FR-07100KL",
      "lcsc": "C14675"
@@ -7743,6 +5405,2238 @@
     },
     {
      "basis": "confirmed",
+     "need": 52,
+     "purchase": 52,
+     "unit": 1.734,
+     "cost": 90.168,
+     "stock": 315,
+     "mpn": "REF5050AIDGKR",
+     "lcsc": "C194571"
+    },
+    {
+     "basis": "confirmed",
+     "need": 104,
+     "purchase": 112,
+     "unit": 0.0196,
+     "cost": 2.1952,
+     "stock": 744861,
+     "mpn": "RT0603BRD07100KL",
+     "lcsc": "C122538"
+    },
+    {
+     "basis": "confirmed",
+     "need": 104,
+     "purchase": 108,
+     "unit": 0.0567,
+     "cost": 6.1236,
+     "stock": 40679,
+     "mpn": "SS14-E3/61T",
+     "lcsc": "C47460"
+    },
+    {
+     "basis": "confirmed",
+     "need": 52,
+     "purchase": 52,
+     "unit": 6.8673,
+     "cost": 357.0996,
+     "stock": 97,
+     "mpn": "TMUX7412FRRPR",
+     "lcsc": "C2982617"
+    },
+    {
+     "basis": "confirmed",
+     "need": 104,
+     "purchase": 104,
+     "unit": 1.2179,
+     "cost": 126.6616,
+     "stock": 119,
+     "mpn": "PTV09A-4025F-B103",
+     "lcsc": "C7262626"
+    },
+    {
+     "basis": "confirmed",
+     "need": 52,
+     "purchase": 52,
+     "unit": 0.0578,
+     "cost": 3.0056,
+     "stock": 139101,
+     "mpn": "PZ254V-12-10P",
+     "lcsc": "C492422"
+    },
+    {
+     "basis": "confirmed",
+     "need": 156,
+     "purchase": 156,
+     "unit": 8.1339,
+     "cost": 1268.8884,
+     "stock": 365,
+     "mpn": "OPA4197IPWR",
+     "lcsc": "C2057327"
+    }
+   ],
+   "components_confirmed": 1994.44,
+   "components_listed_not_stocked": 102.31,
+   "fees": [
+    {
+     "item": "Setup, double-side Standard PCBA",
+     "usd": 51.12,
+     "basis": "confirmed"
+    },
+    {
+     "item": "Panel fee for extra designs in one array",
+     "usd": 51.12,
+     "basis": "confirmed"
+    },
+    {
+     "item": "Stencil, double-side",
+     "usd": 16.42,
+     "basis": "confirmed"
+    },
+    {
+     "item": "Feeder loading, 30 SMT lines",
+     "usd": 45.9,
+     "basis": "confirmed"
+    },
+    {
+     "item": "SMT joints, 13156",
+     "usd": 21.05,
+     "basis": "confirmed"
+    },
+    {
+     "item": "Single-board SMT minimum",
+     "usd": 0.0,
+     "basis": "confirmed"
+    },
+    {
+     "item": "Manual THT joints, 1508",
+     "usd": 24.73,
+     "basis": "confirmed"
+    },
+    {
+     "item": "Hand-soldering labour",
+     "usd": 3.58,
+     "basis": "confirmed"
+    },
+    {
+     "item": "X-ray, 52 leadless parts",
+     "usd": 25.48,
+     "basis": "confirmed"
+    },
+    {
+     "item": "Packing",
+     "usd": 0.54,
+     "basis": "confirmed"
+    }
+   ],
+   "fees_confirmed": 239.94,
+   "fixture_conditional": 24.63,
+   "known_total": 2234.37,
+   "upper_known_total": 2361.32,
+   "per_target_board_known": 44.69,
+   "unavailable": [
+    "WQP518MA (no JLCPCB listing; 156 pcs)",
+    "ACASA1003U1003P1AT (stock 0 < purchase 104; listed $92.46)",
+    "FRC32C2B2R2JTP (stock 0 < purchase 106; listed $9.86)",
+    "PCB fabrication, 4-layer 0.8 mm boards in arrays: needs the JLCPCB instant quote, which this round does not request",
+    "Front panels (1.6 mm FR-4, no copper): needs the JLCPCB instant quote, which this round does not request",
+    "Global-sourcing or consigned parts without a stocked JLCPCB listing: no listed price for the exact part",
+    "Unowned mechanical items (knobs, jack nuts and washers, light guides, 3U standoff, panel screws): no part selected (sourcing.json unowned_mechanical)",
+    "Multi-design array PCB charges for combined procurement: needs a designed array and the instant quote"
+   ]
+  },
+  {
+   "tag": "proposed+SOIC / tzdm-ao-1u / 5",
+   "formats": {
+    "tzdm-ao-1u": 5
+   },
+   "panels": {
+    "tzdm-ao-1u": 2
+   },
+   "boards_built": {
+    "tzdm-ao-1u": 6
+   },
+   "components": [
+    {
+     "basis": "confirmed",
+     "need": 18,
+     "purchase": 34,
+     "unit": 0.0113,
+     "cost": 0.3842,
+     "stock": 371723,
+     "mpn": "XL-1005UWC",
+     "lcsc": "C20613596"
+    },
+    {
+     "basis": "unavailable",
+     "need": 18,
+     "cost": null,
+     "mpn": "WQP518MA",
+     "lcsc": null
+    },
+    {
+     "basis": "confirmed",
+     "need": 72,
+     "purchase": 86,
+     "unit": 0.0122,
+     "cost": 1.0492,
+     "stock": 2981524,
+     "mpn": "1N4148W",
+     "lcsc": "C81598"
+    },
+    {
+     "basis": "confirmed",
+     "need": 12,
+     "purchase": 20,
+     "unit": 0.0235,
+     "cost": 0.47,
+     "stock": 4943,
+     "mpn": "AC1210FR-07499RL",
+     "lcsc": "C230259"
+    },
+    {
+     "basis": "listed, not stocked",
+     "need": 12,
+     "purchase": 12,
+     "unit": 0.889,
+     "cost": 10.668,
+     "stock": 0,
+     "mpn": "ACASA1003U1003P1AT",
+     "lcsc": "C1731054"
+    },
+    {
+     "basis": "confirmed",
+     "need": 6,
+     "purchase": 6,
+     "unit": 1.8447,
+     "cost": 11.0682,
+     "stock": 695,
+     "mpn": "ACASN1002U1002P1AT",
+     "lcsc": "C1731904"
+    },
+    {
+     "basis": "confirmed",
+     "need": 6,
+     "purchase": 6,
+     "unit": 0.2145,
+     "cost": 1.287,
+     "stock": 428,
+     "mpn": "APG1005SEC/E-T",
+     "lcsc": "C5360599"
+    },
+    {
+     "basis": "confirmed",
+     "need": 12,
+     "purchase": 17,
+     "unit": 0.1155,
+     "cost": 1.9635,
+     "stock": 15470,
+     "mpn": "BAV199-7-F",
+     "lcsc": "C155248"
+    },
+    {
+     "basis": "confirmed",
+     "need": 6,
+     "purchase": 179,
+     "unit": 0.0505,
+     "cost": 9.0395,
+     "stock": 676,
+     "mpn": "C0603C102J5GACTU",
+     "lcsc": "C2181873"
+    },
+    {
+     "basis": "confirmed",
+     "need": 18,
+     "purchase": 28,
+     "unit": 0.0028,
+     "cost": 0.0784,
+     "stock": 1424209,
+     "mpn": "CC0603JRNPO9BN100",
+     "lcsc": "C106245"
+    },
+    {
+     "basis": "confirmed",
+     "need": 6,
+     "purchase": 16,
+     "unit": 0.0036,
+     "cost": 0.0576,
+     "stock": 4409136,
+     "mpn": "CC0603JRNPO9BN220",
+     "lcsc": "C105620"
+    },
+    {
+     "basis": "confirmed",
+     "need": 42,
+     "purchase": 52,
+     "unit": 0.0087,
+     "cost": 0.4524,
+     "stock": 12874891,
+     "mpn": "CL10A105KB8NNNC",
+     "lcsc": "C15849"
+    },
+    {
+     "basis": "confirmed",
+     "need": 18,
+     "purchase": 22,
+     "unit": 0.0665,
+     "cost": 1.463,
+     "stock": 3350223,
+     "mpn": "CL31A106KBHNNNE",
+     "lcsc": "C13585"
+    },
+    {
+     "basis": "confirmed",
+     "need": 6,
+     "purchase": 14,
+     "unit": 0.0567,
+     "cost": 0.7938,
+     "stock": 166881,
+     "mpn": "CL31B475KBHNNNE",
+     "lcsc": "C51205"
+    },
+    {
+     "basis": "listed, not stocked",
+     "need": 12,
+     "purchase": 98,
+     "unit": 0.093,
+     "cost": 9.114,
+     "stock": 0,
+     "mpn": "FRC32C2B2R2JTP",
+     "lcsc": "C4148360"
+    },
+    {
+     "basis": "confirmed",
+     "need": 60,
+     "purchase": 75,
+     "unit": 0.0045,
+     "cost": 0.3375,
+     "stock": 29588342,
+     "mpn": "CC0603KRX7R9BB104",
+     "lcsc": "C14663"
+    },
+    {
+     "basis": "confirmed",
+     "need": 6,
+     "purchase": 8,
+     "unit": 0.1933,
+     "cost": 1.5464,
+     "stock": 2366,
+     "mpn": "LM393BIPWR",
+     "lcsc": "C2869777"
+    },
+    {
+     "basis": "confirmed",
+     "need": 54,
+     "purchase": 64,
+     "unit": 0.0018,
+     "cost": 0.1152,
+     "stock": 10340576,
+     "mpn": "RC0603FR-07100KL",
+     "lcsc": "C14675"
+    },
+    {
+     "basis": "confirmed",
+     "need": 6,
+     "purchase": 16,
+     "unit": 0.002,
+     "cost": 0.032,
+     "stock": 6170024,
+     "mpn": "RC0603FR-07100RL",
+     "lcsc": "C105588"
+    },
+    {
+     "basis": "confirmed",
+     "need": 6,
+     "purchase": 21,
+     "unit": 0.0017,
+     "cost": 0.0357,
+     "stock": 13220731,
+     "mpn": "RC0603FR-0710KL",
+     "lcsc": "C98220"
+    },
+    {
+     "basis": "confirmed",
+     "need": 12,
+     "purchase": 22,
+     "unit": 0.0017,
+     "cost": 0.0374,
+     "stock": 3292808,
+     "mpn": "RC0603FR-0710ML",
+     "lcsc": "C114606"
+    },
+    {
+     "basis": "confirmed",
+     "need": 30,
+     "purchase": 40,
+     "unit": 0.0018,
+     "cost": 0.072,
+     "stock": 10262624,
+     "mpn": "RC0603FR-071KL",
+     "lcsc": "C22548"
+    },
+    {
+     "basis": "confirmed",
+     "need": 6,
+     "purchase": 16,
+     "unit": 0.002,
+     "cost": 0.032,
+     "stock": 3189667,
+     "mpn": "RC0603FR-071ML",
+     "lcsc": "C105578"
+    },
+    {
+     "basis": "confirmed",
+     "need": 6,
+     "purchase": 16,
+     "unit": 0.0069,
+     "cost": 0.1104,
+     "stock": 9955,
+     "mpn": "RC0603FR-071R2L",
+     "lcsc": "C137771"
+    },
+    {
+     "basis": "confirmed",
+     "need": 6,
+     "purchase": 16,
+     "unit": 0.002,
+     "cost": 0.032,
+     "stock": 128362,
+     "mpn": "RC0603FR-0722K1L",
+     "lcsc": "C137768"
+    },
+    {
+     "basis": "confirmed",
+     "need": 18,
+     "purchase": 28,
+     "unit": 0.0031,
+     "cost": 0.0868,
+     "stock": 8724952,
+     "mpn": "RC0603FR-074K7L",
+     "lcsc": "C99782"
+    },
+    {
+     "basis": "confirmed",
+     "need": 6,
+     "purchase": 6,
+     "unit": 2.1393,
+     "cost": 12.8358,
+     "stock": 315,
+     "mpn": "REF5050AIDGKR",
+     "lcsc": "C194571"
+    },
+    {
+     "basis": "confirmed",
+     "need": 12,
+     "purchase": 20,
+     "unit": 0.0196,
+     "cost": 0.392,
+     "stock": 744861,
+     "mpn": "RT0603BRD07100KL",
+     "lcsc": "C122538"
+    },
+    {
+     "basis": "confirmed",
+     "need": 12,
+     "purchase": 16,
+     "unit": 0.0842,
+     "cost": 1.3472,
+     "stock": 40679,
+     "mpn": "SS14-E3/61T",
+     "lcsc": "C47460"
+    },
+    {
+     "basis": "confirmed",
+     "need": 6,
+     "purchase": 6,
+     "unit": 7.8083,
+     "cost": 46.8498,
+     "stock": 97,
+     "mpn": "TMUX7412FRRPR",
+     "lcsc": "C2982617"
+    },
+    {
+     "basis": "confirmed",
+     "need": 12,
+     "purchase": 12,
+     "unit": 1.5256,
+     "cost": 18.3072,
+     "stock": 119,
+     "mpn": "PTV09A-4025F-B103",
+     "lcsc": "C7262626"
+    },
+    {
+     "basis": "confirmed",
+     "need": 6,
+     "purchase": 6,
+     "unit": 0.0578,
+     "cost": 0.3468,
+     "stock": 139101,
+     "mpn": "PZ254V-12-10P",
+     "lcsc": "C492422"
+    },
+    {
+     "basis": "confirmed",
+     "need": 18,
+     "purchase": 18,
+     "unit": 2.7987,
+     "cost": 50.3766,
+     "stock": 4175,
+     "mpn": "OPA4197IDR",
+     "lcsc": "C2058532"
+    }
+   ],
+   "components_confirmed": 161.0,
+   "components_listed_not_stocked": 19.78,
+   "fees": [
+    {
+     "item": "Setup, double-side Standard PCBA",
+     "usd": 51.12,
+     "basis": "confirmed"
+    },
+    {
+     "item": "Panel fee for extra designs in one array",
+     "usd": 0.0,
+     "basis": "confirmed"
+    },
+    {
+     "item": "Stencil, double-side",
+     "usd": 16.42,
+     "basis": "confirmed"
+    },
+    {
+     "item": "Feeder loading, 30 SMT lines",
+     "usd": 45.9,
+     "basis": "confirmed"
+    },
+    {
+     "item": "SMT joints, 1518",
+     "usd": 2.43,
+     "basis": "confirmed"
+    },
+    {
+     "item": "Single-board SMT minimum",
+     "usd": 0.0,
+     "basis": "confirmed"
+    },
+    {
+     "item": "Manual THT joints, 174",
+     "usd": 2.85,
+     "basis": "confirmed"
+    },
+    {
+     "item": "Hand-soldering labour",
+     "usd": 3.58,
+     "basis": "confirmed"
+    },
+    {
+     "item": "X-ray, 6 leadless parts",
+     "usd": 9.84,
+     "basis": "confirmed"
+    },
+    {
+     "item": "Packing",
+     "usd": 0.5,
+     "basis": "confirmed"
+    }
+   ],
+   "fees_confirmed": 132.65,
+   "fixture_conditional": 16.42,
+   "known_total": 293.65,
+   "upper_known_total": 329.85,
+   "per_target_board_known": 58.73,
+   "unavailable": [
+    "WQP518MA (no JLCPCB listing; 18 pcs)",
+    "ACASA1003U1003P1AT (stock 0 < purchase 12; listed $10.67)",
+    "FRC32C2B2R2JTP (stock 0 < purchase 98; listed $9.11)",
+    "PCB fabrication, 4-layer 0.8 mm boards in arrays: needs the JLCPCB instant quote, which this round does not request",
+    "Front panels (1.6 mm FR-4, no copper): needs the JLCPCB instant quote, which this round does not request",
+    "Global-sourcing or consigned parts without a stocked JLCPCB listing: no listed price for the exact part",
+    "Unowned mechanical items (knobs, jack nuts and washers, light guides, 3U standoff, panel screws): no part selected (sourcing.json unowned_mechanical)"
+   ]
+  },
+  {
+   "tag": "proposed+SOIC / tzdm-ao-3u / 5",
+   "formats": {
+    "tzdm-ao-3u": 5
+   },
+   "panels": {
+    "tzdm-ao-3u": 1
+   },
+   "boards_built": {
+    "tzdm-ao-3u": 5
+   },
+   "components": [
+    {
+     "basis": "confirmed",
+     "need": 15,
+     "purchase": 31,
+     "unit": 0.0113,
+     "cost": 0.3503,
+     "stock": 371723,
+     "mpn": "XL-1005UWC",
+     "lcsc": "C20613596"
+    },
+    {
+     "basis": "unavailable",
+     "need": 15,
+     "cost": null,
+     "mpn": "WQP518MA",
+     "lcsc": null
+    },
+    {
+     "basis": "confirmed",
+     "need": 60,
+     "purchase": 74,
+     "unit": 0.0122,
+     "cost": 0.9028,
+     "stock": 2981524,
+     "mpn": "1N4148W",
+     "lcsc": "C81598"
+    },
+    {
+     "basis": "confirmed",
+     "need": 10,
+     "purchase": 18,
+     "unit": 0.0235,
+     "cost": 0.423,
+     "stock": 4943,
+     "mpn": "AC1210FR-07499RL",
+     "lcsc": "C230259"
+    },
+    {
+     "basis": "listed, not stocked",
+     "need": 10,
+     "purchase": 11,
+     "unit": 0.889,
+     "cost": 9.779,
+     "stock": 0,
+     "mpn": "ACASA1003U1003P1AT",
+     "lcsc": "C1731054"
+    },
+    {
+     "basis": "confirmed",
+     "need": 5,
+     "purchase": 5,
+     "unit": 1.8447,
+     "cost": 9.2235,
+     "stock": 695,
+     "mpn": "ACASN1002U1002P1AT",
+     "lcsc": "C1731904"
+    },
+    {
+     "basis": "confirmed",
+     "need": 5,
+     "purchase": 5,
+     "unit": 0.2145,
+     "cost": 1.0725,
+     "stock": 428,
+     "mpn": "APG1005SEC/E-T",
+     "lcsc": "C5360599"
+    },
+    {
+     "basis": "confirmed",
+     "need": 10,
+     "purchase": 15,
+     "unit": 0.1155,
+     "cost": 1.7325,
+     "stock": 15470,
+     "mpn": "BAV199-7-F",
+     "lcsc": "C155248"
+    },
+    {
+     "basis": "confirmed",
+     "need": 5,
+     "purchase": 179,
+     "unit": 0.0505,
+     "cost": 9.0395,
+     "stock": 676,
+     "mpn": "C0603C102J5GACTU",
+     "lcsc": "C2181873"
+    },
+    {
+     "basis": "confirmed",
+     "need": 15,
+     "purchase": 25,
+     "unit": 0.0028,
+     "cost": 0.07,
+     "stock": 1424209,
+     "mpn": "CC0603JRNPO9BN100",
+     "lcsc": "C106245"
+    },
+    {
+     "basis": "confirmed",
+     "need": 5,
+     "purchase": 15,
+     "unit": 0.0036,
+     "cost": 0.054,
+     "stock": 4409136,
+     "mpn": "CC0603JRNPO9BN220",
+     "lcsc": "C105620"
+    },
+    {
+     "basis": "confirmed",
+     "need": 35,
+     "purchase": 45,
+     "unit": 0.0087,
+     "cost": 0.3915,
+     "stock": 12874891,
+     "mpn": "CL10A105KB8NNNC",
+     "lcsc": "C15849"
+    },
+    {
+     "basis": "confirmed",
+     "need": 15,
+     "purchase": 19,
+     "unit": 0.0665,
+     "cost": 1.2635,
+     "stock": 3350223,
+     "mpn": "CL31A106KBHNNNE",
+     "lcsc": "C13585"
+    },
+    {
+     "basis": "confirmed",
+     "need": 5,
+     "purchase": 13,
+     "unit": 0.0567,
+     "cost": 0.7371,
+     "stock": 166881,
+     "mpn": "CL31B475KBHNNNE",
+     "lcsc": "C51205"
+    },
+    {
+     "basis": "listed, not stocked",
+     "need": 10,
+     "purchase": 98,
+     "unit": 0.093,
+     "cost": 9.114,
+     "stock": 0,
+     "mpn": "FRC32C2B2R2JTP",
+     "lcsc": "C4148360"
+    },
+    {
+     "basis": "confirmed",
+     "need": 50,
+     "purchase": 65,
+     "unit": 0.0045,
+     "cost": 0.2925,
+     "stock": 29588342,
+     "mpn": "CC0603KRX7R9BB104",
+     "lcsc": "C14663"
+    },
+    {
+     "basis": "confirmed",
+     "need": 5,
+     "purchase": 7,
+     "unit": 0.1933,
+     "cost": 1.3531,
+     "stock": 2366,
+     "mpn": "LM393BIPWR",
+     "lcsc": "C2869777"
+    },
+    {
+     "basis": "confirmed",
+     "need": 45,
+     "purchase": 55,
+     "unit": 0.0018,
+     "cost": 0.099,
+     "stock": 10340576,
+     "mpn": "RC0603FR-07100KL",
+     "lcsc": "C14675"
+    },
+    {
+     "basis": "confirmed",
+     "need": 5,
+     "purchase": 15,
+     "unit": 0.002,
+     "cost": 0.03,
+     "stock": 6170024,
+     "mpn": "RC0603FR-07100RL",
+     "lcsc": "C105588"
+    },
+    {
+     "basis": "confirmed",
+     "need": 5,
+     "purchase": 20,
+     "unit": 0.0017,
+     "cost": 0.034,
+     "stock": 13220731,
+     "mpn": "RC0603FR-0710KL",
+     "lcsc": "C98220"
+    },
+    {
+     "basis": "confirmed",
+     "need": 10,
+     "purchase": 20,
+     "unit": 0.0017,
+     "cost": 0.034,
+     "stock": 3292808,
+     "mpn": "RC0603FR-0710ML",
+     "lcsc": "C114606"
+    },
+    {
+     "basis": "confirmed",
+     "need": 25,
+     "purchase": 35,
+     "unit": 0.0018,
+     "cost": 0.063,
+     "stock": 10262624,
+     "mpn": "RC0603FR-071KL",
+     "lcsc": "C22548"
+    },
+    {
+     "basis": "confirmed",
+     "need": 5,
+     "purchase": 15,
+     "unit": 0.002,
+     "cost": 0.03,
+     "stock": 3189667,
+     "mpn": "RC0603FR-071ML",
+     "lcsc": "C105578"
+    },
+    {
+     "basis": "confirmed",
+     "need": 5,
+     "purchase": 15,
+     "unit": 0.0069,
+     "cost": 0.1035,
+     "stock": 9955,
+     "mpn": "RC0603FR-071R2L",
+     "lcsc": "C137771"
+    },
+    {
+     "basis": "confirmed",
+     "need": 5,
+     "purchase": 15,
+     "unit": 0.002,
+     "cost": 0.03,
+     "stock": 128362,
+     "mpn": "RC0603FR-0722K1L",
+     "lcsc": "C137768"
+    },
+    {
+     "basis": "confirmed",
+     "need": 15,
+     "purchase": 25,
+     "unit": 0.0031,
+     "cost": 0.0775,
+     "stock": 8724952,
+     "mpn": "RC0603FR-074K7L",
+     "lcsc": "C99782"
+    },
+    {
+     "basis": "confirmed",
+     "need": 5,
+     "purchase": 5,
+     "unit": 2.1393,
+     "cost": 10.6965,
+     "stock": 315,
+     "mpn": "REF5050AIDGKR",
+     "lcsc": "C194571"
+    },
+    {
+     "basis": "confirmed",
+     "need": 10,
+     "purchase": 18,
+     "unit": 0.0196,
+     "cost": 0.3528,
+     "stock": 744861,
+     "mpn": "RT0603BRD07100KL",
+     "lcsc": "C122538"
+    },
+    {
+     "basis": "confirmed",
+     "need": 10,
+     "purchase": 14,
+     "unit": 0.0842,
+     "cost": 1.1788,
+     "stock": 40679,
+     "mpn": "SS14-E3/61T",
+     "lcsc": "C47460"
+    },
+    {
+     "basis": "confirmed",
+     "need": 5,
+     "purchase": 5,
+     "unit": 7.8083,
+     "cost": 39.0415,
+     "stock": 97,
+     "mpn": "TMUX7412FRRPR",
+     "lcsc": "C2982617"
+    },
+    {
+     "basis": "confirmed",
+     "need": 10,
+     "purchase": 10,
+     "unit": 1.5256,
+     "cost": 15.256,
+     "stock": 119,
+     "mpn": "PTV09A-4025F-B103",
+     "lcsc": "C7262626"
+    },
+    {
+     "basis": "confirmed",
+     "need": 5,
+     "purchase": 5,
+     "unit": 0.0578,
+     "cost": 0.289,
+     "stock": 139101,
+     "mpn": "PZ254V-12-10P",
+     "lcsc": "C492422"
+    },
+    {
+     "basis": "confirmed",
+     "need": 15,
+     "purchase": 15,
+     "unit": 2.7987,
+     "cost": 41.9805,
+     "stock": 4175,
+     "mpn": "OPA4197IDR",
+     "lcsc": "C2058532"
+    }
+   ],
+   "components_confirmed": 136.2,
+   "components_listed_not_stocked": 18.89,
+   "fees": [
+    {
+     "item": "Setup, double-side Standard PCBA",
+     "usd": 51.12,
+     "basis": "confirmed"
+    },
+    {
+     "item": "Panel fee for extra designs in one array",
+     "usd": 0.0,
+     "basis": "confirmed"
+    },
+    {
+     "item": "Stencil, double-side",
+     "usd": 16.42,
+     "basis": "confirmed"
+    },
+    {
+     "item": "Feeder loading, 30 SMT lines",
+     "usd": 45.9,
+     "basis": "confirmed"
+    },
+    {
+     "item": "SMT joints, 1265",
+     "usd": 2.02,
+     "basis": "confirmed"
+    },
+    {
+     "item": "Single-board SMT minimum",
+     "usd": 0.0,
+     "basis": "confirmed"
+    },
+    {
+     "item": "Manual THT joints, 145",
+     "usd": 2.38,
+     "basis": "confirmed"
+    },
+    {
+     "item": "Hand-soldering labour",
+     "usd": 3.58,
+     "basis": "confirmed"
+    },
+    {
+     "item": "X-ray, 5 leadless parts",
+     "usd": 8.2,
+     "basis": "confirmed"
+    },
+    {
+     "item": "Packing",
+     "usd": 0.5,
+     "basis": "confirmed"
+    }
+   ],
+   "fees_confirmed": 130.13,
+   "fixture_conditional": 16.42,
+   "known_total": 266.33,
+   "upper_known_total": 301.64,
+   "per_target_board_known": 53.27,
+   "unavailable": [
+    "WQP518MA (no JLCPCB listing; 15 pcs)",
+    "ACASA1003U1003P1AT (stock 0 < purchase 11; listed $9.78)",
+    "FRC32C2B2R2JTP (stock 0 < purchase 98; listed $9.11)",
+    "PCB fabrication, 4-layer 0.8 mm boards in arrays: needs the JLCPCB instant quote, which this round does not request",
+    "Front panels (1.6 mm FR-4, no copper): needs the JLCPCB instant quote, which this round does not request",
+    "Global-sourcing or consigned parts without a stocked JLCPCB listing: no listed price for the exact part",
+    "Unowned mechanical items (knobs, jack nuts and washers, light guides, 3U standoff, panel screws): no part selected (sourcing.json unowned_mechanical)"
+   ]
+  },
+  {
+   "tag": "proposed+SOIC / combined / 5",
+   "formats": {
+    "tzdm-ao-1u": 5,
+    "tzdm-ao-3u": 5
+   },
+   "panels": {
+    "tzdm-ao-1u": 2,
+    "tzdm-ao-3u": 1
+   },
+   "boards_built": {
+    "tzdm-ao-1u": 6,
+    "tzdm-ao-3u": 5
+   },
+   "components": [
+    {
+     "basis": "confirmed",
+     "need": 33,
+     "purchase": 49,
+     "unit": 0.0113,
+     "cost": 0.5537,
+     "stock": 371723,
+     "mpn": "XL-1005UWC",
+     "lcsc": "C20613596"
+    },
+    {
+     "basis": "unavailable",
+     "need": 33,
+     "cost": null,
+     "mpn": "WQP518MA",
+     "lcsc": null
+    },
+    {
+     "basis": "confirmed",
+     "need": 132,
+     "purchase": 146,
+     "unit": 0.0122,
+     "cost": 1.7812,
+     "stock": 2981524,
+     "mpn": "1N4148W",
+     "lcsc": "C81598"
+    },
+    {
+     "basis": "confirmed",
+     "need": 22,
+     "purchase": 30,
+     "unit": 0.0235,
+     "cost": 0.705,
+     "stock": 4943,
+     "mpn": "AC1210FR-07499RL",
+     "lcsc": "C230259"
+    },
+    {
+     "basis": "listed, not stocked",
+     "need": 22,
+     "purchase": 22,
+     "unit": 0.889,
+     "cost": 19.558,
+     "stock": 0,
+     "mpn": "ACASA1003U1003P1AT",
+     "lcsc": "C1731054"
+    },
+    {
+     "basis": "confirmed",
+     "need": 11,
+     "purchase": 11,
+     "unit": 1.5598,
+     "cost": 17.1578,
+     "stock": 695,
+     "mpn": "ACASN1002U1002P1AT",
+     "lcsc": "C1731904"
+    },
+    {
+     "basis": "confirmed",
+     "need": 11,
+     "purchase": 11,
+     "unit": 0.2145,
+     "cost": 2.3595,
+     "stock": 428,
+     "mpn": "APG1005SEC/E-T",
+     "lcsc": "C5360599"
+    },
+    {
+     "basis": "confirmed",
+     "need": 22,
+     "purchase": 27,
+     "unit": 0.1155,
+     "cost": 3.1185,
+     "stock": 15470,
+     "mpn": "BAV199-7-F",
+     "lcsc": "C155248"
+    },
+    {
+     "basis": "confirmed",
+     "need": 11,
+     "purchase": 179,
+     "unit": 0.0505,
+     "cost": 9.0395,
+     "stock": 676,
+     "mpn": "C0603C102J5GACTU",
+     "lcsc": "C2181873"
+    },
+    {
+     "basis": "confirmed",
+     "need": 33,
+     "purchase": 43,
+     "unit": 0.0028,
+     "cost": 0.1204,
+     "stock": 1424209,
+     "mpn": "CC0603JRNPO9BN100",
+     "lcsc": "C106245"
+    },
+    {
+     "basis": "confirmed",
+     "need": 11,
+     "purchase": 21,
+     "unit": 0.0036,
+     "cost": 0.0756,
+     "stock": 4409136,
+     "mpn": "CC0603JRNPO9BN220",
+     "lcsc": "C105620"
+    },
+    {
+     "basis": "confirmed",
+     "need": 77,
+     "purchase": 87,
+     "unit": 0.0087,
+     "cost": 0.7569,
+     "stock": 12874891,
+     "mpn": "CL10A105KB8NNNC",
+     "lcsc": "C15849"
+    },
+    {
+     "basis": "confirmed",
+     "need": 33,
+     "purchase": 37,
+     "unit": 0.0665,
+     "cost": 2.4605,
+     "stock": 3350223,
+     "mpn": "CL31A106KBHNNNE",
+     "lcsc": "C13585"
+    },
+    {
+     "basis": "confirmed",
+     "need": 11,
+     "purchase": 19,
+     "unit": 0.0567,
+     "cost": 1.0773,
+     "stock": 166881,
+     "mpn": "CL31B475KBHNNNE",
+     "lcsc": "C51205"
+    },
+    {
+     "basis": "listed, not stocked",
+     "need": 22,
+     "purchase": 98,
+     "unit": 0.093,
+     "cost": 9.114,
+     "stock": 0,
+     "mpn": "FRC32C2B2R2JTP",
+     "lcsc": "C4148360"
+    },
+    {
+     "basis": "confirmed",
+     "need": 110,
+     "purchase": 125,
+     "unit": 0.0045,
+     "cost": 0.5625,
+     "stock": 29588342,
+     "mpn": "CC0603KRX7R9BB104",
+     "lcsc": "C14663"
+    },
+    {
+     "basis": "confirmed",
+     "need": 11,
+     "purchase": 13,
+     "unit": 0.1933,
+     "cost": 2.5129,
+     "stock": 2366,
+     "mpn": "LM393BIPWR",
+     "lcsc": "C2869777"
+    },
+    {
+     "basis": "confirmed",
+     "need": 99,
+     "purchase": 109,
+     "unit": 0.0018,
+     "cost": 0.1962,
+     "stock": 10340576,
+     "mpn": "RC0603FR-07100KL",
+     "lcsc": "C14675"
+    },
+    {
+     "basis": "confirmed",
+     "need": 11,
+     "purchase": 21,
+     "unit": 0.002,
+     "cost": 0.042,
+     "stock": 6170024,
+     "mpn": "RC0603FR-07100RL",
+     "lcsc": "C105588"
+    },
+    {
+     "basis": "confirmed",
+     "need": 11,
+     "purchase": 26,
+     "unit": 0.0017,
+     "cost": 0.0442,
+     "stock": 13220731,
+     "mpn": "RC0603FR-0710KL",
+     "lcsc": "C98220"
+    },
+    {
+     "basis": "confirmed",
+     "need": 22,
+     "purchase": 32,
+     "unit": 0.0017,
+     "cost": 0.0544,
+     "stock": 3292808,
+     "mpn": "RC0603FR-0710ML",
+     "lcsc": "C114606"
+    },
+    {
+     "basis": "confirmed",
+     "need": 55,
+     "purchase": 65,
+     "unit": 0.0018,
+     "cost": 0.117,
+     "stock": 10262624,
+     "mpn": "RC0603FR-071KL",
+     "lcsc": "C22548"
+    },
+    {
+     "basis": "confirmed",
+     "need": 11,
+     "purchase": 21,
+     "unit": 0.002,
+     "cost": 0.042,
+     "stock": 3189667,
+     "mpn": "RC0603FR-071ML",
+     "lcsc": "C105578"
+    },
+    {
+     "basis": "confirmed",
+     "need": 11,
+     "purchase": 21,
+     "unit": 0.0069,
+     "cost": 0.1449,
+     "stock": 9955,
+     "mpn": "RC0603FR-071R2L",
+     "lcsc": "C137771"
+    },
+    {
+     "basis": "confirmed",
+     "need": 11,
+     "purchase": 21,
+     "unit": 0.002,
+     "cost": 0.042,
+     "stock": 128362,
+     "mpn": "RC0603FR-0722K1L",
+     "lcsc": "C137768"
+    },
+    {
+     "basis": "confirmed",
+     "need": 33,
+     "purchase": 43,
+     "unit": 0.0031,
+     "cost": 0.1333,
+     "stock": 8724952,
+     "mpn": "RC0603FR-074K7L",
+     "lcsc": "C99782"
+    },
+    {
+     "basis": "confirmed",
+     "need": 11,
+     "purchase": 11,
+     "unit": 1.8772,
+     "cost": 20.6492,
+     "stock": 315,
+     "mpn": "REF5050AIDGKR",
+     "lcsc": "C194571"
+    },
+    {
+     "basis": "confirmed",
+     "need": 22,
+     "purchase": 30,
+     "unit": 0.0196,
+     "cost": 0.588,
+     "stock": 744861,
+     "mpn": "RT0603BRD07100KL",
+     "lcsc": "C122538"
+    },
+    {
+     "basis": "confirmed",
+     "need": 22,
+     "purchase": 26,
+     "unit": 0.0842,
+     "cost": 2.1892,
+     "stock": 40679,
+     "mpn": "SS14-E3/61T",
+     "lcsc": "C47460"
+    },
+    {
+     "basis": "confirmed",
+     "need": 11,
+     "purchase": 11,
+     "unit": 7.2352,
+     "cost": 79.5872,
+     "stock": 97,
+     "mpn": "TMUX7412FRRPR",
+     "lcsc": "C2982617"
+    },
+    {
+     "basis": "confirmed",
+     "need": 22,
+     "purchase": 22,
+     "unit": 1.5256,
+     "cost": 33.5632,
+     "stock": 119,
+     "mpn": "PTV09A-4025F-B103",
+     "lcsc": "C7262626"
+    },
+    {
+     "basis": "confirmed",
+     "need": 11,
+     "purchase": 11,
+     "unit": 0.0578,
+     "cost": 0.6358,
+     "stock": 139101,
+     "mpn": "PZ254V-12-10P",
+     "lcsc": "C492422"
+    },
+    {
+     "basis": "confirmed",
+     "need": 33,
+     "purchase": 33,
+     "unit": 2.5187,
+     "cost": 83.1171,
+     "stock": 4175,
+     "mpn": "OPA4197IDR",
+     "lcsc": "C2058532"
+    }
+   ],
+   "components_confirmed": 263.43,
+   "components_listed_not_stocked": 28.67,
+   "fees": [
+    {
+     "item": "Setup, double-side Standard PCBA",
+     "usd": 51.12,
+     "basis": "confirmed"
+    },
+    {
+     "item": "Panel fee for extra designs in one array",
+     "usd": 51.12,
+     "basis": "confirmed"
+    },
+    {
+     "item": "Stencil, double-side",
+     "usd": 16.42,
+     "basis": "confirmed"
+    },
+    {
+     "item": "Feeder loading, 30 SMT lines",
+     "usd": 45.9,
+     "basis": "confirmed"
+    },
+    {
+     "item": "SMT joints, 2783",
+     "usd": 4.45,
+     "basis": "confirmed"
+    },
+    {
+     "item": "Single-board SMT minimum",
+     "usd": 0.0,
+     "basis": "confirmed"
+    },
+    {
+     "item": "Manual THT joints, 319",
+     "usd": 5.23,
+     "basis": "confirmed"
+    },
+    {
+     "item": "Hand-soldering labour",
+     "usd": 3.58,
+     "basis": "confirmed"
+    },
+    {
+     "item": "X-ray, 11 leadless parts",
+     "usd": 9.02,
+     "basis": "confirmed"
+    },
+    {
+     "item": "Packing",
+     "usd": 0.51,
+     "basis": "confirmed"
+    }
+   ],
+   "fees_confirmed": 187.35,
+   "fixture_conditional": 16.42,
+   "known_total": 450.78,
+   "upper_known_total": 495.87,
+   "per_target_board_known": 45.08,
+   "unavailable": [
+    "WQP518MA (no JLCPCB listing; 33 pcs)",
+    "ACASA1003U1003P1AT (stock 0 < purchase 22; listed $19.56)",
+    "FRC32C2B2R2JTP (stock 0 < purchase 98; listed $9.11)",
+    "PCB fabrication, 4-layer 0.8 mm boards in arrays: needs the JLCPCB instant quote, which this round does not request",
+    "Front panels (1.6 mm FR-4, no copper): needs the JLCPCB instant quote, which this round does not request",
+    "Global-sourcing or consigned parts without a stocked JLCPCB listing: no listed price for the exact part",
+    "Unowned mechanical items (knobs, jack nuts and washers, light guides, 3U standoff, panel screws): no part selected (sourcing.json unowned_mechanical)",
+    "Multi-design array PCB charges for combined procurement: needs a designed array and the instant quote"
+   ]
+  },
+  {
+   "tag": "proposed+SOIC / tzdm-ao-1u / 25",
+   "formats": {
+    "tzdm-ao-1u": 25
+   },
+   "panels": {
+    "tzdm-ao-1u": 9
+   },
+   "boards_built": {
+    "tzdm-ao-1u": 27
+   },
+   "components": [
+    {
+     "basis": "confirmed",
+     "need": 81,
+     "purchase": 97,
+     "unit": 0.0113,
+     "cost": 1.0961,
+     "stock": 371723,
+     "mpn": "XL-1005UWC",
+     "lcsc": "C20613596"
+    },
+    {
+     "basis": "unavailable",
+     "need": 81,
+     "cost": null,
+     "mpn": "WQP518MA",
+     "lcsc": null
+    },
+    {
+     "basis": "confirmed",
+     "need": 324,
+     "purchase": 338,
+     "unit": 0.0122,
+     "cost": 4.1236,
+     "stock": 2981524,
+     "mpn": "1N4148W",
+     "lcsc": "C81598"
+    },
+    {
+     "basis": "confirmed",
+     "need": 54,
+     "purchase": 62,
+     "unit": 0.0235,
+     "cost": 1.457,
+     "stock": 4943,
+     "mpn": "AC1210FR-07499RL",
+     "lcsc": "C230259"
+    },
+    {
+     "basis": "listed, not stocked",
+     "need": 54,
+     "purchase": 54,
+     "unit": 0.889,
+     "cost": 48.006,
+     "stock": 0,
+     "mpn": "ACASA1003U1003P1AT",
+     "lcsc": "C1731054"
+    },
+    {
+     "basis": "confirmed",
+     "need": 27,
+     "purchase": 27,
+     "unit": 1.5598,
+     "cost": 42.1146,
+     "stock": 695,
+     "mpn": "ACASN1002U1002P1AT",
+     "lcsc": "C1731904"
+    },
+    {
+     "basis": "confirmed",
+     "need": 27,
+     "purchase": 27,
+     "unit": 0.2145,
+     "cost": 5.7915,
+     "stock": 428,
+     "mpn": "APG1005SEC/E-T",
+     "lcsc": "C5360599"
+    },
+    {
+     "basis": "confirmed",
+     "need": 54,
+     "purchase": 59,
+     "unit": 0.0951,
+     "cost": 5.6109,
+     "stock": 15470,
+     "mpn": "BAV199-7-F",
+     "lcsc": "C155248"
+    },
+    {
+     "basis": "confirmed",
+     "need": 27,
+     "purchase": 179,
+     "unit": 0.0505,
+     "cost": 9.0395,
+     "stock": 676,
+     "mpn": "C0603C102J5GACTU",
+     "lcsc": "C2181873"
+    },
+    {
+     "basis": "confirmed",
+     "need": 81,
+     "purchase": 91,
+     "unit": 0.0028,
+     "cost": 0.2548,
+     "stock": 1424209,
+     "mpn": "CC0603JRNPO9BN100",
+     "lcsc": "C106245"
+    },
+    {
+     "basis": "confirmed",
+     "need": 27,
+     "purchase": 37,
+     "unit": 0.0036,
+     "cost": 0.1332,
+     "stock": 4409136,
+     "mpn": "CC0603JRNPO9BN220",
+     "lcsc": "C105620"
+    },
+    {
+     "basis": "confirmed",
+     "need": 189,
+     "purchase": 199,
+     "unit": 0.0087,
+     "cost": 1.7313,
+     "stock": 12874891,
+     "mpn": "CL10A105KB8NNNC",
+     "lcsc": "C15849"
+    },
+    {
+     "basis": "confirmed",
+     "need": 81,
+     "purchase": 85,
+     "unit": 0.0665,
+     "cost": 5.6525,
+     "stock": 3350223,
+     "mpn": "CL31A106KBHNNNE",
+     "lcsc": "C13585"
+    },
+    {
+     "basis": "confirmed",
+     "need": 27,
+     "purchase": 35,
+     "unit": 0.0567,
+     "cost": 1.9845,
+     "stock": 166881,
+     "mpn": "CL31B475KBHNNNE",
+     "lcsc": "C51205"
+    },
+    {
+     "basis": "listed, not stocked",
+     "need": 54,
+     "purchase": 98,
+     "unit": 0.093,
+     "cost": 9.114,
+     "stock": 0,
+     "mpn": "FRC32C2B2R2JTP",
+     "lcsc": "C4148360"
+    },
+    {
+     "basis": "confirmed",
+     "need": 270,
+     "purchase": 285,
+     "unit": 0.0045,
+     "cost": 1.2825,
+     "stock": 29588342,
+     "mpn": "CC0603KRX7R9BB104",
+     "lcsc": "C14663"
+    },
+    {
+     "basis": "confirmed",
+     "need": 27,
+     "purchase": 29,
+     "unit": 0.1933,
+     "cost": 5.6057,
+     "stock": 2366,
+     "mpn": "LM393BIPWR",
+     "lcsc": "C2869777"
+    },
+    {
+     "basis": "confirmed",
+     "need": 243,
+     "purchase": 253,
+     "unit": 0.0018,
+     "cost": 0.4554,
+     "stock": 10340576,
+     "mpn": "RC0603FR-07100KL",
+     "lcsc": "C14675"
+    },
+    {
+     "basis": "confirmed",
+     "need": 27,
+     "purchase": 37,
+     "unit": 0.002,
+     "cost": 0.074,
+     "stock": 6170024,
+     "mpn": "RC0603FR-07100RL",
+     "lcsc": "C105588"
+    },
+    {
+     "basis": "confirmed",
+     "need": 27,
+     "purchase": 42,
+     "unit": 0.0017,
+     "cost": 0.0714,
+     "stock": 13220731,
+     "mpn": "RC0603FR-0710KL",
+     "lcsc": "C98220"
+    },
+    {
+     "basis": "confirmed",
+     "need": 54,
+     "purchase": 64,
+     "unit": 0.0017,
+     "cost": 0.1088,
+     "stock": 3292808,
+     "mpn": "RC0603FR-0710ML",
+     "lcsc": "C114606"
+    },
+    {
+     "basis": "confirmed",
+     "need": 135,
+     "purchase": 145,
+     "unit": 0.0018,
+     "cost": 0.261,
+     "stock": 10262624,
+     "mpn": "RC0603FR-071KL",
+     "lcsc": "C22548"
+    },
+    {
+     "basis": "confirmed",
+     "need": 27,
+     "purchase": 37,
+     "unit": 0.002,
+     "cost": 0.074,
+     "stock": 3189667,
+     "mpn": "RC0603FR-071ML",
+     "lcsc": "C105578"
+    },
+    {
+     "basis": "confirmed",
+     "need": 27,
+     "purchase": 37,
+     "unit": 0.0069,
+     "cost": 0.2553,
+     "stock": 9955,
+     "mpn": "RC0603FR-071R2L",
+     "lcsc": "C137771"
+    },
+    {
+     "basis": "confirmed",
+     "need": 27,
+     "purchase": 37,
+     "unit": 0.002,
+     "cost": 0.074,
+     "stock": 128362,
+     "mpn": "RC0603FR-0722K1L",
+     "lcsc": "C137768"
+    },
+    {
+     "basis": "confirmed",
+     "need": 81,
+     "purchase": 91,
+     "unit": 0.0031,
+     "cost": 0.2821,
+     "stock": 8724952,
+     "mpn": "RC0603FR-074K7L",
+     "lcsc": "C99782"
+    },
+    {
+     "basis": "confirmed",
+     "need": 27,
+     "purchase": 27,
+     "unit": 1.8772,
+     "cost": 50.6844,
+     "stock": 315,
+     "mpn": "REF5050AIDGKR",
+     "lcsc": "C194571"
+    },
+    {
+     "basis": "confirmed",
+     "need": 54,
+     "purchase": 62,
+     "unit": 0.0196,
+     "cost": 1.2152,
+     "stock": 744861,
+     "mpn": "RT0603BRD07100KL",
+     "lcsc": "C122538"
+    },
+    {
+     "basis": "confirmed",
+     "need": 54,
+     "purchase": 58,
+     "unit": 0.0658,
+     "cost": 3.8164,
+     "stock": 40679,
+     "mpn": "SS14-E3/61T",
+     "lcsc": "C47460"
+    },
+    {
+     "basis": "confirmed",
+     "need": 27,
+     "purchase": 27,
+     "unit": 7.2352,
+     "cost": 195.3504,
+     "stock": 97,
+     "mpn": "TMUX7412FRRPR",
+     "lcsc": "C2982617"
+    },
+    {
+     "basis": "confirmed",
+     "need": 54,
+     "purchase": 54,
+     "unit": 1.3807,
+     "cost": 74.5578,
+     "stock": 119,
+     "mpn": "PTV09A-4025F-B103",
+     "lcsc": "C7262626"
+    },
+    {
+     "basis": "confirmed",
+     "need": 27,
+     "purchase": 27,
+     "unit": 0.0578,
+     "cost": 1.5606,
+     "stock": 139101,
+     "mpn": "PZ254V-12-10P",
+     "lcsc": "C492422"
+    },
+    {
+     "basis": "confirmed",
+     "need": 81,
+     "purchase": 81,
+     "unit": 2.5187,
+     "cost": 204.0147,
+     "stock": 4175,
+     "mpn": "OPA4197IDR",
+     "lcsc": "C2058532"
+    }
+   ],
+   "components_confirmed": 618.73,
+   "components_listed_not_stocked": 57.12,
+   "fees": [
+    {
+     "item": "Setup, double-side Standard PCBA",
+     "usd": 51.12,
+     "basis": "confirmed"
+    },
+    {
+     "item": "Panel fee for extra designs in one array",
+     "usd": 0.0,
+     "basis": "confirmed"
+    },
+    {
+     "item": "Stencil, double-side",
+     "usd": 16.42,
+     "basis": "confirmed"
+    },
+    {
+     "item": "Feeder loading, 30 SMT lines",
+     "usd": 45.9,
+     "basis": "confirmed"
+    },
+    {
+     "item": "SMT joints, 6831",
+     "usd": 10.93,
+     "basis": "confirmed"
+    },
+    {
+     "item": "Single-board SMT minimum",
+     "usd": 0.0,
+     "basis": "confirmed"
+    },
+    {
+     "item": "Manual THT joints, 783",
+     "usd": 12.84,
+     "basis": "confirmed"
+    },
+    {
+     "item": "Hand-soldering labour",
+     "usd": 3.58,
+     "basis": "confirmed"
+    },
+    {
+     "item": "X-ray, 27 leadless parts",
+     "usd": 22.14,
+     "basis": "confirmed"
+    },
+    {
+     "item": "Packing",
+     "usd": 0.51,
+     "basis": "confirmed"
+    }
+   ],
+   "fees_confirmed": 163.45,
+   "fixture_conditional": 16.42,
+   "known_total": 782.18,
+   "upper_known_total": 855.72,
+   "per_target_board_known": 31.29,
+   "unavailable": [
+    "WQP518MA (no JLCPCB listing; 81 pcs)",
+    "ACASA1003U1003P1AT (stock 0 < purchase 54; listed $48.01)",
+    "FRC32C2B2R2JTP (stock 0 < purchase 98; listed $9.11)",
+    "PCB fabrication, 4-layer 0.8 mm boards in arrays: needs the JLCPCB instant quote, which this round does not request",
+    "Front panels (1.6 mm FR-4, no copper): needs the JLCPCB instant quote, which this round does not request",
+    "Global-sourcing or consigned parts without a stocked JLCPCB listing: no listed price for the exact part",
+    "Unowned mechanical items (knobs, jack nuts and washers, light guides, 3U standoff, panel screws): no part selected (sourcing.json unowned_mechanical)"
+   ]
+  },
+  {
+   "tag": "proposed+SOIC / tzdm-ao-3u / 25",
+   "formats": {
+    "tzdm-ao-3u": 25
+   },
+   "panels": {
+    "tzdm-ao-3u": 5
+   },
+   "boards_built": {
+    "tzdm-ao-3u": 25
+   },
+   "components": [
+    {
+     "basis": "confirmed",
+     "need": 75,
+     "purchase": 91,
+     "unit": 0.0113,
+     "cost": 1.0283,
+     "stock": 371723,
+     "mpn": "XL-1005UWC",
+     "lcsc": "C20613596"
+    },
+    {
+     "basis": "unavailable",
+     "need": 75,
+     "cost": null,
+     "mpn": "WQP518MA",
+     "lcsc": null
+    },
+    {
+     "basis": "confirmed",
+     "need": 300,
+     "purchase": 314,
+     "unit": 0.0122,
+     "cost": 3.8308,
+     "stock": 2981524,
+     "mpn": "1N4148W",
+     "lcsc": "C81598"
+    },
+    {
+     "basis": "confirmed",
+     "need": 50,
+     "purchase": 58,
+     "unit": 0.0235,
+     "cost": 1.363,
+     "stock": 4943,
+     "mpn": "AC1210FR-07499RL",
+     "lcsc": "C230259"
+    },
+    {
+     "basis": "listed, not stocked",
+     "need": 50,
+     "purchase": 50,
+     "unit": 0.889,
+     "cost": 44.45,
+     "stock": 0,
+     "mpn": "ACASA1003U1003P1AT",
+     "lcsc": "C1731054"
+    },
+    {
+     "basis": "confirmed",
+     "need": 25,
+     "purchase": 25,
+     "unit": 1.5598,
+     "cost": 38.995,
+     "stock": 695,
+     "mpn": "ACASN1002U1002P1AT",
+     "lcsc": "C1731904"
+    },
+    {
+     "basis": "confirmed",
+     "need": 25,
+     "purchase": 25,
+     "unit": 0.2145,
+     "cost": 5.3625,
+     "stock": 428,
+     "mpn": "APG1005SEC/E-T",
+     "lcsc": "C5360599"
+    },
+    {
+     "basis": "confirmed",
+     "need": 50,
+     "purchase": 55,
+     "unit": 0.0951,
+     "cost": 5.2305,
+     "stock": 15470,
+     "mpn": "BAV199-7-F",
+     "lcsc": "C155248"
+    },
+    {
+     "basis": "confirmed",
+     "need": 25,
+     "purchase": 179,
+     "unit": 0.0505,
+     "cost": 9.0395,
+     "stock": 676,
+     "mpn": "C0603C102J5GACTU",
+     "lcsc": "C2181873"
+    },
+    {
+     "basis": "confirmed",
+     "need": 75,
+     "purchase": 85,
+     "unit": 0.0028,
+     "cost": 0.238,
+     "stock": 1424209,
+     "mpn": "CC0603JRNPO9BN100",
+     "lcsc": "C106245"
+    },
+    {
+     "basis": "confirmed",
+     "need": 25,
+     "purchase": 35,
+     "unit": 0.0036,
+     "cost": 0.126,
+     "stock": 4409136,
+     "mpn": "CC0603JRNPO9BN220",
+     "lcsc": "C105620"
+    },
+    {
+     "basis": "confirmed",
+     "need": 175,
+     "purchase": 185,
+     "unit": 0.0087,
+     "cost": 1.6095,
+     "stock": 12874891,
+     "mpn": "CL10A105KB8NNNC",
+     "lcsc": "C15849"
+    },
+    {
+     "basis": "confirmed",
+     "need": 75,
+     "purchase": 79,
+     "unit": 0.0665,
+     "cost": 5.2535,
+     "stock": 3350223,
+     "mpn": "CL31A106KBHNNNE",
+     "lcsc": "C13585"
+    },
+    {
+     "basis": "confirmed",
+     "need": 25,
+     "purchase": 33,
+     "unit": 0.0567,
+     "cost": 1.8711,
+     "stock": 166881,
+     "mpn": "CL31B475KBHNNNE",
+     "lcsc": "C51205"
+    },
+    {
+     "basis": "listed, not stocked",
+     "need": 50,
+     "purchase": 98,
+     "unit": 0.093,
+     "cost": 9.114,
+     "stock": 0,
+     "mpn": "FRC32C2B2R2JTP",
+     "lcsc": "C4148360"
+    },
+    {
+     "basis": "confirmed",
+     "need": 250,
+     "purchase": 265,
+     "unit": 0.0045,
+     "cost": 1.1925,
+     "stock": 29588342,
+     "mpn": "CC0603KRX7R9BB104",
+     "lcsc": "C14663"
+    },
+    {
+     "basis": "confirmed",
+     "need": 25,
+     "purchase": 27,
+     "unit": 0.1933,
+     "cost": 5.2191,
+     "stock": 2366,
+     "mpn": "LM393BIPWR",
+     "lcsc": "C2869777"
+    },
+    {
+     "basis": "confirmed",
+     "need": 225,
+     "purchase": 235,
+     "unit": 0.0018,
+     "cost": 0.423,
+     "stock": 10340576,
+     "mpn": "RC0603FR-07100KL",
+     "lcsc": "C14675"
+    },
+    {
+     "basis": "confirmed",
+     "need": 25,
+     "purchase": 35,
+     "unit": 0.002,
+     "cost": 0.07,
+     "stock": 6170024,
+     "mpn": "RC0603FR-07100RL",
+     "lcsc": "C105588"
+    },
+    {
+     "basis": "confirmed",
+     "need": 25,
+     "purchase": 40,
+     "unit": 0.0017,
+     "cost": 0.068,
+     "stock": 13220731,
+     "mpn": "RC0603FR-0710KL",
+     "lcsc": "C98220"
+    },
+    {
+     "basis": "confirmed",
+     "need": 50,
+     "purchase": 60,
+     "unit": 0.0017,
+     "cost": 0.102,
+     "stock": 3292808,
+     "mpn": "RC0603FR-0710ML",
+     "lcsc": "C114606"
+    },
+    {
+     "basis": "confirmed",
+     "need": 125,
+     "purchase": 135,
+     "unit": 0.0018,
+     "cost": 0.243,
+     "stock": 10262624,
+     "mpn": "RC0603FR-071KL",
+     "lcsc": "C22548"
+    },
+    {
+     "basis": "confirmed",
+     "need": 25,
+     "purchase": 35,
+     "unit": 0.002,
+     "cost": 0.07,
+     "stock": 3189667,
+     "mpn": "RC0603FR-071ML",
+     "lcsc": "C105578"
+    },
+    {
+     "basis": "confirmed",
+     "need": 25,
+     "purchase": 35,
+     "unit": 0.0069,
+     "cost": 0.2415,
+     "stock": 9955,
+     "mpn": "RC0603FR-071R2L",
+     "lcsc": "C137771"
+    },
+    {
+     "basis": "confirmed",
+     "need": 25,
+     "purchase": 35,
+     "unit": 0.002,
+     "cost": 0.07,
+     "stock": 128362,
+     "mpn": "RC0603FR-0722K1L",
+     "lcsc": "C137768"
+    },
+    {
+     "basis": "confirmed",
+     "need": 75,
+     "purchase": 85,
+     "unit": 0.0031,
+     "cost": 0.2635,
+     "stock": 8724952,
+     "mpn": "RC0603FR-074K7L",
+     "lcsc": "C99782"
+    },
+    {
+     "basis": "confirmed",
+     "need": 25,
+     "purchase": 25,
+     "unit": 1.8772,
+     "cost": 46.93,
+     "stock": 315,
+     "mpn": "REF5050AIDGKR",
+     "lcsc": "C194571"
+    },
+    {
+     "basis": "confirmed",
+     "need": 50,
+     "purchase": 58,
+     "unit": 0.0196,
+     "cost": 1.1368,
+     "stock": 744861,
+     "mpn": "RT0603BRD07100KL",
+     "lcsc": "C122538"
+    },
+    {
+     "basis": "confirmed",
+     "need": 50,
+     "purchase": 54,
+     "unit": 0.0658,
+     "cost": 3.5532,
+     "stock": 40679,
+     "mpn": "SS14-E3/61T",
+     "lcsc": "C47460"
+    },
+    {
+     "basis": "confirmed",
+     "need": 25,
+     "purchase": 25,
+     "unit": 7.2352,
+     "cost": 180.88,
+     "stock": 97,
+     "mpn": "TMUX7412FRRPR",
+     "lcsc": "C2982617"
+    },
+    {
+     "basis": "confirmed",
+     "need": 50,
+     "purchase": 50,
+     "unit": 1.3807,
+     "cost": 69.035,
+     "stock": 119,
+     "mpn": "PTV09A-4025F-B103",
+     "lcsc": "C7262626"
+    },
+    {
+     "basis": "confirmed",
+     "need": 25,
+     "purchase": 25,
+     "unit": 0.0578,
+     "cost": 1.445,
+     "stock": 139101,
+     "mpn": "PZ254V-12-10P",
+     "lcsc": "C492422"
+    },
+    {
+     "basis": "confirmed",
+     "need": 75,
+     "purchase": 75,
+     "unit": 2.5187,
+     "cost": 188.9025,
+     "stock": 4175,
+     "mpn": "OPA4197IDR",
+     "lcsc": "C2058532"
+    }
+   ],
+   "components_confirmed": 573.79,
+   "components_listed_not_stocked": 53.56,
+   "fees": [
+    {
+     "item": "Setup, double-side Standard PCBA",
+     "usd": 51.12,
+     "basis": "confirmed"
+    },
+    {
+     "item": "Panel fee for extra designs in one array",
+     "usd": 0.0,
+     "basis": "confirmed"
+    },
+    {
+     "item": "Stencil, double-side",
+     "usd": 16.42,
+     "basis": "confirmed"
+    },
+    {
+     "item": "Feeder loading, 30 SMT lines",
+     "usd": 45.9,
+     "basis": "confirmed"
+    },
+    {
+     "item": "SMT joints, 6325",
+     "usd": 10.12,
+     "basis": "confirmed"
+    },
+    {
+     "item": "Single-board SMT minimum",
+     "usd": 0.0,
+     "basis": "confirmed"
+    },
+    {
+     "item": "Manual THT joints, 725",
+     "usd": 11.89,
+     "basis": "confirmed"
+    },
+    {
+     "item": "Hand-soldering labour",
+     "usd": 3.58,
+     "basis": "confirmed"
+    },
+    {
+     "item": "X-ray, 25 leadless parts",
+     "usd": 20.5,
+     "basis": "confirmed"
+    },
+    {
+     "item": "Packing",
+     "usd": 0.52,
+     "basis": "confirmed"
+    }
+   ],
+   "fees_confirmed": 160.05,
+   "fixture_conditional": 16.42,
+   "known_total": 733.84,
+   "upper_known_total": 803.83,
+   "per_target_board_known": 29.35,
+   "unavailable": [
+    "WQP518MA (no JLCPCB listing; 75 pcs)",
+    "ACASA1003U1003P1AT (stock 0 < purchase 50; listed $44.45)",
+    "FRC32C2B2R2JTP (stock 0 < purchase 98; listed $9.11)",
+    "PCB fabrication, 4-layer 0.8 mm boards in arrays: needs the JLCPCB instant quote, which this round does not request",
+    "Front panels (1.6 mm FR-4, no copper): needs the JLCPCB instant quote, which this round does not request",
+    "Global-sourcing or consigned parts without a stocked JLCPCB listing: no listed price for the exact part",
+    "Unowned mechanical items (knobs, jack nuts and washers, light guides, 3U standoff, panel screws): no part selected (sourcing.json unowned_mechanical)"
+   ]
+  },
+  {
+   "tag": "proposed+SOIC / combined / 25",
+   "formats": {
+    "tzdm-ao-1u": 25,
+    "tzdm-ao-3u": 25
+   },
+   "panels": {
+    "tzdm-ao-1u": 9,
+    "tzdm-ao-3u": 5
+   },
+   "boards_built": {
+    "tzdm-ao-1u": 27,
+    "tzdm-ao-3u": 25
+   },
+   "components": [
+    {
+     "basis": "confirmed",
+     "need": 156,
+     "purchase": 172,
+     "unit": 0.0113,
+     "cost": 1.9436,
+     "stock": 371723,
+     "mpn": "XL-1005UWC",
+     "lcsc": "C20613596"
+    },
+    {
+     "basis": "unavailable",
+     "need": 156,
+     "cost": null,
+     "mpn": "WQP518MA",
+     "lcsc": null
+    },
+    {
+     "basis": "confirmed",
+     "need": 624,
+     "purchase": 638,
+     "unit": 0.0096,
+     "cost": 6.1248,
+     "stock": 2981524,
+     "mpn": "1N4148W",
+     "lcsc": "C81598"
+    },
+    {
+     "basis": "confirmed",
      "need": 104,
      "purchase": 112,
      "unit": 0.0235,
@@ -7750,6 +7644,226 @@
      "stock": 4943,
      "mpn": "AC1210FR-07499RL",
      "lcsc": "C230259"
+    },
+    {
+     "basis": "listed, not stocked",
+     "need": 104,
+     "purchase": 104,
+     "unit": 0.889,
+     "cost": 92.456,
+     "stock": 0,
+     "mpn": "ACASA1003U1003P1AT",
+     "lcsc": "C1731054"
+    },
+    {
+     "basis": "confirmed",
+     "need": 52,
+     "purchase": 52,
+     "unit": 1.3823,
+     "cost": 71.8796,
+     "stock": 695,
+     "mpn": "ACASN1002U1002P1AT",
+     "lcsc": "C1731904"
+    },
+    {
+     "basis": "confirmed",
+     "need": 52,
+     "purchase": 52,
+     "unit": 0.1682,
+     "cost": 8.7464,
+     "stock": 428,
+     "mpn": "APG1005SEC/E-T",
+     "lcsc": "C5360599"
+    },
+    {
+     "basis": "confirmed",
+     "need": 104,
+     "purchase": 109,
+     "unit": 0.0951,
+     "cost": 10.3659,
+     "stock": 15470,
+     "mpn": "BAV199-7-F",
+     "lcsc": "C155248"
+    },
+    {
+     "basis": "confirmed",
+     "need": 52,
+     "purchase": 179,
+     "unit": 0.0505,
+     "cost": 9.0395,
+     "stock": 676,
+     "mpn": "C0603C102J5GACTU",
+     "lcsc": "C2181873"
+    },
+    {
+     "basis": "confirmed",
+     "need": 156,
+     "purchase": 166,
+     "unit": 0.0028,
+     "cost": 0.4648,
+     "stock": 1424209,
+     "mpn": "CC0603JRNPO9BN100",
+     "lcsc": "C106245"
+    },
+    {
+     "basis": "confirmed",
+     "need": 52,
+     "purchase": 62,
+     "unit": 0.0036,
+     "cost": 0.2232,
+     "stock": 4409136,
+     "mpn": "CC0603JRNPO9BN220",
+     "lcsc": "C105620"
+    },
+    {
+     "basis": "confirmed",
+     "need": 364,
+     "purchase": 374,
+     "unit": 0.0087,
+     "cost": 3.2538,
+     "stock": 12874891,
+     "mpn": "CL10A105KB8NNNC",
+     "lcsc": "C15849"
+    },
+    {
+     "basis": "confirmed",
+     "need": 156,
+     "purchase": 160,
+     "unit": 0.0543,
+     "cost": 8.688,
+     "stock": 3350223,
+     "mpn": "CL31A106KBHNNNE",
+     "lcsc": "C13585"
+    },
+    {
+     "basis": "confirmed",
+     "need": 52,
+     "purchase": 60,
+     "unit": 0.0567,
+     "cost": 3.402,
+     "stock": 166881,
+     "mpn": "CL31B475KBHNNNE",
+     "lcsc": "C51205"
+    },
+    {
+     "basis": "listed, not stocked",
+     "need": 104,
+     "purchase": 106,
+     "unit": 0.093,
+     "cost": 9.858,
+     "stock": 0,
+     "mpn": "FRC32C2B2R2JTP",
+     "lcsc": "C4148360"
+    },
+    {
+     "basis": "confirmed",
+     "need": 520,
+     "purchase": 535,
+     "unit": 0.0045,
+     "cost": 2.4075,
+     "stock": 29588342,
+     "mpn": "CC0603KRX7R9BB104",
+     "lcsc": "C14663"
+    },
+    {
+     "basis": "confirmed",
+     "need": 52,
+     "purchase": 54,
+     "unit": 0.151,
+     "cost": 8.154,
+     "stock": 2366,
+     "mpn": "LM393BIPWR",
+     "lcsc": "C2869777"
+    },
+    {
+     "basis": "confirmed",
+     "need": 468,
+     "purchase": 478,
+     "unit": 0.0018,
+     "cost": 0.8604,
+     "stock": 10340576,
+     "mpn": "RC0603FR-07100KL",
+     "lcsc": "C14675"
+    },
+    {
+     "basis": "confirmed",
+     "need": 52,
+     "purchase": 62,
+     "unit": 0.002,
+     "cost": 0.124,
+     "stock": 6170024,
+     "mpn": "RC0603FR-07100RL",
+     "lcsc": "C105588"
+    },
+    {
+     "basis": "confirmed",
+     "need": 52,
+     "purchase": 67,
+     "unit": 0.0017,
+     "cost": 0.1139,
+     "stock": 13220731,
+     "mpn": "RC0603FR-0710KL",
+     "lcsc": "C98220"
+    },
+    {
+     "basis": "confirmed",
+     "need": 104,
+     "purchase": 114,
+     "unit": 0.0017,
+     "cost": 0.1938,
+     "stock": 3292808,
+     "mpn": "RC0603FR-0710ML",
+     "lcsc": "C114606"
+    },
+    {
+     "basis": "confirmed",
+     "need": 260,
+     "purchase": 270,
+     "unit": 0.0018,
+     "cost": 0.486,
+     "stock": 10262624,
+     "mpn": "RC0603FR-071KL",
+     "lcsc": "C22548"
+    },
+    {
+     "basis": "confirmed",
+     "need": 52,
+     "purchase": 62,
+     "unit": 0.002,
+     "cost": 0.124,
+     "stock": 3189667,
+     "mpn": "RC0603FR-071ML",
+     "lcsc": "C105578"
+    },
+    {
+     "basis": "confirmed",
+     "need": 52,
+     "purchase": 62,
+     "unit": 0.0069,
+     "cost": 0.4278,
+     "stock": 9955,
+     "mpn": "RC0603FR-071R2L",
+     "lcsc": "C137771"
+    },
+    {
+     "basis": "confirmed",
+     "need": 52,
+     "purchase": 62,
+     "unit": 0.002,
+     "cost": 0.124,
+     "stock": 128362,
+     "mpn": "RC0603FR-0722K1L",
+     "lcsc": "C137768"
+    },
+    {
+     "basis": "confirmed",
+     "need": 156,
+     "purchase": 166,
+     "unit": 0.0031,
+     "cost": 0.5146,
+     "stock": 8724952,
+     "mpn": "RC0603FR-074K7L",
+     "lcsc": "C99782"
     },
     {
      "basis": "confirmed",
@@ -7760,6 +7874,16 @@
      "stock": 315,
      "mpn": "REF5050AIDGKR",
      "lcsc": "C194571"
+    },
+    {
+     "basis": "confirmed",
+     "need": 104,
+     "purchase": 112,
+     "unit": 0.0196,
+     "cost": 2.1952,
+     "stock": 744861,
+     "mpn": "RT0603BRD07100KL",
+     "lcsc": "C122538"
     },
     {
      "basis": "confirmed",
@@ -7812,7 +7936,7 @@
      "lcsc": "C2058532"
     }
    ],
-   "components_confirmed": 1071.5,
+   "components_confirmed": 1073.51,
    "components_listed_not_stocked": 102.31,
    "fees": [
     {
@@ -7831,8 +7955,8 @@
      "basis": "confirmed"
     },
     {
-     "item": "Feeder loading, 29 SMT lines",
-     "usd": 44.37,
+     "item": "Feeder loading, 30 SMT lines",
+     "usd": 45.9,
      "basis": "confirmed"
     },
     {
@@ -7866,11 +7990,11 @@
      "basis": "confirmed"
     }
    ],
-   "fees_confirmed": 238.41,
+   "fees_confirmed": 239.94,
    "fixture_conditional": 24.63,
-   "known_total": 1309.9,
-   "upper_known_total": 1436.85,
-   "per_target_board_known": 26.2,
+   "known_total": 1313.44,
+   "upper_known_total": 1440.39,
+   "per_target_board_known": 26.27,
    "unavailable": [
     "WQP518MA (no JLCPCB listing; 156 pcs)",
     "ACASA1003U1003P1AT (stock 0 < purchase 104; listed $92.46)",
@@ -8076,126 +8200,6 @@
    "rank": 1
   },
   {
-   "line_id": "line-ptv09a-4020f-b103",
-   "mpn": "PTV09A-4020F-B103",
-   "manufacturer": "Bourns",
-   "refs": [
-    "RV1",
-    "RV2"
-   ],
-   "qty_per_board": 2,
-   "mount": "THT",
-   "role": "RV1 ATTEN, RV2 OFFSET panel potentiometers (THT, 5 joints each)",
-   "package": "Plugin-3P",
-   "lcsc": "C5848782",
-   "identity": "catalogue model equals MPN; inventory VERIFIED",
-   "datasheet": {
-    "owner_skill": "component-bourns-ptv09a-4020f-b103",
-    "source_state": "AVAILABLE",
-    "manufacturer_sources": [
-     {
-      "source_id": "src-ptv09a-4020f-b103-ds",
-      "title": "PTV09 Series - 9 mm Potentiometer",
-      "availability": "AVAILABLE",
-      "sha256": "411cdb6a62e61f9c5bc2df76ed64ee21d7bcfbee035c1ba36beff08c43f28558"
-     }
-    ]
-   },
-   "library": "Extended",
-   "stock": 8,
-   "moq": 1,
-   "attrition": 0,
-   "tiers_usd": [
-    [
-     1,
-     9,
-     1.029
-    ],
-    [
-     10,
-     29,
-     0.8418
-    ],
-    [
-     30,
-     99,
-     0.7392
-    ],
-    [
-     100,
-     499,
-     0.6236
-    ],
-    [
-     500,
-     999,
-     0.5731
-    ],
-    [
-     1000,
-     -1,
-     0.5503
-    ]
-   ],
-   "route_5": "listed, not stocked",
-   "route_25": "listed, not stocked",
-   "cost_per_board_5": 1.6836,
-   "lifecycle": {
-    "status": "not checked",
-    "basis": "no manufacturer lifecycle source retrieved"
-   },
-   "action": "replace-candidate",
-   "note": "Stock 8 against 2 per board.",
-   "candidates": [
-    {
-     "mpn": "PTV09A-4025F-B103",
-     "manufacturer": "Bourns",
-     "lcsc": "C7262626",
-     "positions": "RV1, RV2",
-     "footprint_change": false,
-     "verdict": "MECHANICAL CANDIDATE: identical except a 25 mm flat shaft (5 mm longer). Same land, body, taper, resistance and travel.",
-     "requires": {
-      "A16": "Knob seat, shaft protrusion above both panels and 1U RV1/RV2 tab trimming with the longer shaft."
-     },
-     "recommended": true,
-     "catalogue": [
-      {
-       "code": "C7262626",
-       "model": "PTV09A-4025F-B103",
-       "stock": 119,
-       "library": "expand",
-       "min_purchase": 1,
-       "loss_number": 0
-      }
-     ]
-    },
-    {
-     "mpn": "PTV09A-4020U-B103",
-     "manufacturer": "Bourns",
-     "lcsc": "C5357831",
-     "positions": "RV1, RV2",
-     "footprint_change": false,
-     "verdict": "ALTERNATE: identical except a 40-tooth knurled insulated shaft; needs a different knob.",
-     "requires": {
-      "A16": "Knob selection for a 40-tooth knurl."
-     },
-     "recommended": false,
-     "catalogue": [
-      {
-       "code": "C5357831",
-       "model": "PTV09A-4020U-B103",
-       "stock": 123,
-       "library": "expand",
-       "min_purchase": 1,
-       "loss_number": 0
-      }
-     ]
-    }
-   ],
-   "tier": 0,
-   "rank": 2
-  },
-  {
    "line_id": "line-frc32c2b2r2jtp",
    "mpn": "FRC32C2B2R2JTP",
    "manufacturer": "Kamaya Electric",
@@ -8300,105 +8304,7 @@
     }
    ],
    "tier": 0,
-   "rank": 3
-  },
-  {
-   "line_id": "line-rc1210fr-07499rl",
-   "mpn": "RC1210FR-07499RL",
-   "manufacturer": "YAGEO",
-   "refs": [
-    "R15",
-    "R16"
-   ],
-   "qty_per_board": 2,
-   "mount": "SMT",
-   "role": "R15, R16: series output isolation (998 Ohm total), output fault pulse path",
-   "package": "1210",
-   "lcsc": "C728384",
-   "identity": "catalogue model equals MPN; inventory VERIFIED",
-   "datasheet": {
-    "owner_skill": "component-yageo-rc-l-resistors",
-    "source_state": "AVAILABLE",
-    "manufacturer_sources": [
-     {
-      "source_id": "src-rc1210fr-07499rl-ds",
-      "title": "YAGEO data sheet: General purpose chip resistors RC_L series, sizes 0075 to 2512",
-      "availability": "AVAILABLE",
-      "sha256": "7b6f0ae72708ca4b38126f84b5407a3e970a94cb60bc1a0afdaeb25a23d839bb"
-     }
-    ]
-   },
-   "library": "Extended",
-   "stock": 45,
-   "moq": 700,
-   "attrition": 10,
-   "tiers_usd": [
-    [
-     1,
-     499,
-     0.016
-    ],
-    [
-     500,
-     1499,
-     0.0129
-    ],
-    [
-     1500,
-     4999,
-     0.0112
-    ],
-    [
-     5000,
-     24999,
-     0.0102
-    ],
-    [
-     25000,
-     49999,
-     0.0093
-    ],
-    [
-     50000,
-     -1,
-     0.0088
-    ]
-   ],
-   "route_5": "listed, not stocked",
-   "route_25": "listed, not stocked",
-   "cost_per_board_5": 0.903,
-   "lifecycle": {
-    "status": "not checked",
-    "basis": "no manufacturer lifecycle source retrieved"
-   },
-   "action": "replace-candidate",
-   "note": "Stock 45 with a JLCPCB minimum purchase of 700, so the listing cannot supply even one order.",
-   "candidates": [
-    {
-     "mpn": "AC1210FR-07499RL",
-     "manufacturer": "YAGEO",
-     "lcsc": "C230259",
-     "positions": "R15, R16",
-     "footprint_change": false,
-     "verdict": "CANDIDATE: same maker, value, tolerance, TCR, 1/2 W and 200 V as the catalogue row; stock about 4.9 k with MOQ 1. Its own AC-series data sheet (pulse curve) must be retained.",
-     "requires": {
-      "A15": "Compare the AC1210 single-pulse rating with the 12.6 V short (about 81 mW each) and the opposite-output fault; keep 1/2 W at 70 C."
-     },
-     "recommended": true,
-     "catalogue": [
-      {
-       "code": "C230259",
-       "model": "AC1210FR-07499RL",
-       "stock": 4943,
-       "library": "expand",
-       "min_purchase": 1,
-       "loss_number": 8
-      }
-     ]
-    }
-   ],
-   "tier": 0,
-   "rank": 4
+   "rank": 2
   },
   {
    "line_id": "line-aphhs1005qwf-d",
@@ -8469,112 +8375,7 @@
     }
    ],
    "tier": 0,
-   "rank": 5
-  },
-  {
-   "line_id": "line-bas16gw-qx",
-   "mpn": "BAS16GW-QX",
-   "manufacturer": "Nexperia",
-   "refs": [
-    "D5",
-    "D6",
-    "D7",
-    "D8",
-    "D10",
-    "D11",
-    "D12",
-    "D13",
-    "D15",
-    "D16",
-    "D17",
-    "D18"
-   ],
-   "qty_per_board": 12,
-   "mount": "SMT",
-   "role": "D5-D8, D10-D13, D15-D18: magnitude-lamp precision bridges in U3B-D feedback (0.5-1 mA)",
-   "package": null,
-   "lcsc": null,
-   "identity": "no catalogue row for the exact MPN; inventory VERIFIED",
-   "datasheet": {
-    "owner_skill": "component-nexperia-bas16gw-qx",
-    "source_state": "AVAILABLE",
-    "manufacturer_sources": [
-     {
-      "source_id": "src-bas16gw-qx-ds",
-      "title": "BAS16GW-Q High-speed switching diode",
-      "availability": "AVAILABLE",
-      "sha256": "36b9d598de374dbdcc666f0516477d958e02471b323842704249e0e447e2be6b"
-     },
-     {
-      "source_id": "src-bas16gw-qx-opn",
-      "title": "Nexperia chemical content page BAS16GW-Q",
-      "availability": "AVAILABLE",
-      "sha256": "8cd1f913a81488831185205df86676af7b46f8bc6ea90cb015b3be1660eda073"
-     }
-    ]
-   },
-   "library": null,
-   "stock": null,
-   "moq": null,
-   "attrition": null,
-   "tiers_usd": [],
-   "route_5": "unavailable",
-   "route_25": "unavailable",
-   "cost_per_board_5": null,
-   "lifecycle": {
-    "status": "Nexperia OPN state RFS (owner bundle)",
-    "basis": "owner bundle"
-   },
-   "action": "replace-candidate",
-   "note": "No JLCPCB/LCSC listing for the exact automotive OPN; 12 placements per board need global sourcing or consignment.",
-   "candidates": [
-    {
-     "mpn": "1N4148W",
-     "manufacturer": "Semtech Electronics (LCSC brand ST(Semtech))",
-     "lcsc": "C81598",
-     "positions": "all 12 bridge diodes",
-     "footprint_change": false,
-     "verdict": "RECOMMENDED: Basic library, stock above 2.9 M. Same SOD-123 land and pin 1 cathode. VF max at 1 mA equals BAS16GW (0.715 V); IR 25 nA at 20 V; CT 2 pF max vs 1.5 pF. Lamp current is set by V_HALF/4.7 kOhm through the sense resistor, not by the diodes.",
-     "requires": {
-      "A15": "Lamp bench vectors with the bridge model swapped: polarity mismatch <= 15 %, zero <= 10 µA, U3B-D loop stability with 2 pF per diode, and crossover glitch coupling to the jack <= 2 mV DC / 25 µVrms. Do not use for the BAV199 clamps."
-     },
-     "recommended": true,
-     "catalogue": [
-      {
-       "code": "C81598",
-       "model": "1N4148W",
-       "stock": 2981524,
-       "library": "base",
-       "min_purchase": 1,
-       "loss_number": 14
-      }
-     ]
-    },
-    {
-     "mpn": "BAS16GWX",
-     "manufacturer": "Nexperia",
-     "lcsc": "C179340",
-     "positions": "all 12 bridge diodes",
-     "footprint_change": false,
-     "verdict": "ALTERNATE: same Nexperia BAS16GW data sheet and limits as the fitted part; Extended library, stock about 6.5 k (enough for 25 boards per format only once). The suffix decode is not in the retained document.",
-     "requires": {
-      "A15": "Identity only; electrical rows equal the fitted BAS16GW-QX."
-     },
-     "recommended": false,
-     "catalogue": [
-      {
-       "code": "C179340",
-       "model": "BAS16GWX",
-       "stock": 6571,
-       "library": "expand",
-       "min_purchase": 1,
-       "loss_number": 4
-      }
-     ]
-    }
-   ],
-   "tier": 0,
-   "rank": 6
+   "rank": 3
   },
   {
    "line_id": "line-wqp518ma",
@@ -8619,7 +8420,7 @@
    "note": "Only JLCPCB Assembly consignment codes and LCSC C53058333 (WQP-WQP518MA, stock 0, pre-sale) are listed; no stocked mechanically compatible 3.5 mm vertical jack was found (PJ-398A-5A C707238 is SMD and different). Fitted-lot coupon and physical holds stay.",
    "candidates": [],
    "tier": 0,
-   "rank": 7
+   "rank": 4
   },
   {
    "line_id": "line-opa4197ipwr",
@@ -8723,11 +8524,11 @@
      "lcsc": "C2873620",
      "positions": "U3 only (configuration A)",
      "footprint_change": false,
-     "verdict": "CANDIDATE FOR U3 ONLY: same TSSOP-14 land and pin map; offset arithmetic stays inside the 6 mV amplifier allocation only when U1 and U2 remain OPA4197 (see opamp_study).",
+     "verdict": "REJECTED BY A15 (#37): OPA4991 at U3 gives 23.9 deg phase margin in the U3 loops (gate 50 deg). CANDIDATE FOR U3 ONLY: same TSSOP-14 land and pin map; offset arithmetic stays inside the 6 mV amplifier allocation only when U1 and U2 remain OPA4197 (see opamp_study).",
      "requires": {
       "A15": "Run the full OPA4991 vendor-model suite for U3: OUT_AMP Kelvin loop with R17/R18/C6 and 10 nF load (phase margin >= 50 deg, overshoot <= 15 %), clip/overload recovery within 20 mV in 1 ms, 9 V 1 kHz THD+N, input transition region (V+)-2..(V+)-1 V at the low 10.86 V rail, and lamp-driver bridge crossover on U3B-D including lamp switching shifting jack DC <= 2 mV."
      },
-     "recommended": true,
+     "recommended": false,
      "catalogue": [
       {
        "code": "C2873620",
@@ -8741,7 +8542,7 @@
     }
    ],
    "tier": 2,
-   "rank": 8
+   "rank": 5
   },
   {
    "line_id": "line-tmux7412frrpr",
@@ -8815,7 +8616,105 @@
    "note": null,
    "candidates": [],
    "tier": 2,
-   "rank": 9
+   "rank": 6
+  },
+  {
+   "line_id": "line-ptv09a-4025f-b103",
+   "mpn": "PTV09A-4025F-B103",
+   "manufacturer": "Bourns",
+   "refs": [
+    "RV1",
+    "RV2"
+   ],
+   "qty_per_board": 2,
+   "mount": "THT",
+   "role": "RV1 ATTEN, RV2 OFFSET panel potentiometers (THT, 5 joints each)",
+   "package": "Plugin",
+   "lcsc": "C7262626",
+   "identity": "catalogue model equals MPN; inventory VERIFIED",
+   "datasheet": {
+    "owner_skill": "component-bourns-ptv09a-4025f-b103",
+    "source_state": "AVAILABLE",
+    "manufacturer_sources": [
+     {
+      "source_id": "src-ptv09a-4025f-b103-ds",
+      "title": "PTV09 Series - 9 mm Potentiometer",
+      "availability": "AVAILABLE",
+      "sha256": "411cdb6a62e61f9c5bc2df76ed64ee21d7bcfbee035c1ba36beff08c43f28558"
+     }
+    ]
+   },
+   "library": "Extended",
+   "stock": 119,
+   "moq": 1,
+   "attrition": 0,
+   "tiers_usd": [
+    [
+     1,
+     9,
+     1.7877
+    ],
+    [
+     10,
+     29,
+     1.5256
+    ],
+    [
+     30,
+     99,
+     1.3807
+    ],
+    [
+     100,
+     499,
+     1.2179
+    ],
+    [
+     500,
+     999,
+     1.1462
+    ],
+    [
+     1000,
+     -1,
+     1.1137
+    ]
+   ],
+   "route_5": "confirmed",
+   "route_25": "confirmed",
+   "cost_per_board_5": 3.0512,
+   "lifecycle": {
+    "status": "not checked",
+    "basis": "no manufacturer lifecycle source retrieved"
+   },
+   "action": "keep",
+   "note": "A17 (#39) adopted PTV09A-4025F-B103 C7262626 (25 mm F shaft, same land) after the A16 knob-seat review; PTV09A-4020F-B103 had stock 8.",
+   "candidates": [
+    {
+     "mpn": "PTV09A-4020U-B103",
+     "manufacturer": "Bourns",
+     "lcsc": "C5357831",
+     "positions": "RV1, RV2",
+     "footprint_change": false,
+     "verdict": "ALTERNATE: identical except a 40-tooth knurled insulated shaft; needs a different knob.",
+     "requires": {
+      "A16": "Knob selection for a 40-tooth knurl."
+     },
+     "recommended": false,
+     "catalogue": [
+      {
+       "code": "C5357831",
+       "model": "PTV09A-4020U-B103",
+       "stock": 123,
+       "library": "expand",
+       "min_purchase": 1,
+       "loss_number": 0
+      }
+     ]
+    }
+   ],
+   "tier": 2,
+   "rank": 7
   },
   {
    "line_id": "line-ref5050aidgkr",
@@ -8889,7 +8788,7 @@
    "note": null,
    "candidates": [],
    "tier": 2,
-   "rank": 10
+   "rank": 8
   },
   {
    "line_id": "line-acasn1002u1002p1at",
@@ -8963,7 +8862,7 @@
    "note": null,
    "candidates": [],
    "tier": 2,
-   "rank": 11
+   "rank": 9
   },
   {
    "line_id": "line-c0603c102j5gactu",
@@ -9060,7 +8959,7 @@
     }
    ],
    "tier": 2,
-   "rank": 12
+   "rank": 10
   },
   {
    "line_id": "line-bav199-7-f",
@@ -9141,7 +9040,7 @@
    "note": null,
    "candidates": [],
    "tier": 2,
-   "rank": 13
+   "rank": 11
   },
   {
    "line_id": "line-lm393bipwr",
@@ -9215,7 +9114,7 @@
    "note": null,
    "candidates": [],
    "tier": 2,
-   "rank": 14
+   "rank": 12
   },
   {
    "line_id": "line-apg1005sec-e-t",
@@ -9289,7 +9188,7 @@
    "note": null,
    "candidates": [],
    "tier": 2,
-   "rank": 15
+   "rank": 13
   },
   {
    "line_id": "line-ss14-e3-61t",
@@ -9364,7 +9263,7 @@
    "note": null,
    "candidates": [],
    "tier": 2,
-   "rank": 16
+   "rank": 14
   },
   {
    "line_id": "line-cl31b475kbhnnne",
@@ -9444,7 +9343,7 @@
    "note": null,
    "candidates": [],
    "tier": 2,
-   "rank": 17
+   "rank": 15
   },
   {
    "line_id": "line-grm188r71h104ka93d",
@@ -9556,7 +9455,88 @@
     }
    ],
    "tier": 2,
-   "rank": 18
+   "rank": 16
+  },
+  {
+   "line_id": "line-ac1210fr-07499rl",
+   "mpn": "AC1210FR-07499RL",
+   "manufacturer": "YAGEO",
+   "refs": [
+    "R15",
+    "R16"
+   ],
+   "qty_per_board": 2,
+   "mount": "SMT",
+   "role": "R15, R16: series output isolation (998 Ohm total), output fault pulse path",
+   "package": "1210",
+   "lcsc": "C230259",
+   "identity": "catalogue model equals MPN; inventory VERIFIED",
+   "datasheet": {
+    "owner_skill": "component-yageo-ac1210fr-07499rl",
+    "source_state": "AVAILABLE",
+    "manufacturer_sources": [
+     {
+      "source_id": "src-ac1210fr-07499rl-ds",
+      "title": "YAGEO data sheet: Thick film chip resistors, automotive grade, AC series 0201 to 2512",
+      "availability": "AVAILABLE",
+      "sha256": "dc6648aefe53a86640b032859cd1f6c2ad1e32b74cf0f795b41a0c3a654ed70c"
+     },
+     {
+      "source_id": "src-ac1210fr-07499rl-specsheet",
+      "title": "YAGEO specsheet AC1210FR-07499RL",
+      "availability": "AVAILABLE",
+      "sha256": "41dc1a391c20f60c04a0fcd8ab45604bffee523f794ac71713dad63902edaea6"
+     }
+    ]
+   },
+   "library": "Extended",
+   "stock": 4943,
+   "moq": 1,
+   "attrition": 8,
+   "tiers_usd": [
+    [
+     1,
+     199,
+     0.0235
+    ],
+    [
+     200,
+     599,
+     0.0181
+    ],
+    [
+     600,
+     4999,
+     0.0151
+    ],
+    [
+     5000,
+     9999,
+     0.0133
+    ],
+    [
+     10000,
+     19999,
+     0.0118
+    ],
+    [
+     20000,
+     -1,
+     0.0109
+    ]
+   ],
+   "route_5": "confirmed",
+   "route_25": "confirmed",
+   "cost_per_board_5": 0.0658,
+   "lifecycle": {
+    "status": "not checked",
+    "basis": "no manufacturer lifecycle source retrieved"
+   },
+   "action": "keep",
+   "note": "A17 (#39) adopted AC1210FR-07499RL C230259 after the A15 pulse-rating comparison; RC1210FR-07499RL had stock 45 against MOQ 700.",
+   "candidates": [],
+   "tier": 2,
+   "rank": 17
   },
   {
    "line_id": "line-pz254v-12-10p",
@@ -9630,6 +9610,87 @@
    "note": null,
    "candidates": [],
    "tier": 2,
+   "rank": 18
+  },
+  {
+   "line_id": "line-rt0603brd07100kl",
+   "mpn": "RT0603BRD07100KL",
+   "manufacturer": "YAGEO",
+   "refs": [
+    "R28",
+    "R29"
+   ],
+   "qty_per_board": 2,
+   "mount": "SMT",
+   "role": null,
+   "package": "0603",
+   "lcsc": "C122538",
+   "identity": "catalogue model equals MPN; inventory VERIFIED",
+   "datasheet": {
+    "owner_skill": "component-yageo-rt0603brd07100kl",
+    "source_state": "AVAILABLE",
+    "manufacturer_sources": [
+     {
+      "source_id": "src-rt0603brd07100kl-ds",
+      "title": "YAGEO data sheet: Thin film chip resistors, high precision - high stability, RT series 0.01% to 1%, TCR 5 to 50",
+      "availability": "AVAILABLE",
+      "sha256": "00a9148c2958122200e8a93292e389392a795adcfe40562d6ca4f690d1e5d7d1"
+     },
+     {
+      "source_id": "src-rt0603brd07100kl-specsheet",
+      "title": "YAGEO specsheet RT0603BRD07100KL",
+      "availability": "AVAILABLE",
+      "sha256": "8c80e4bdf6afef9dab1883a180ff681b599145654855a11d7310cf8294327a73"
+     }
+    ]
+   },
+   "library": "Extended",
+   "stock": 744861,
+   "moq": 1,
+   "attrition": 8,
+   "tiers_usd": [
+    [
+     1,
+     199,
+     0.0196
+    ],
+    [
+     200,
+     599,
+     0.0147
+    ],
+    [
+     600,
+     4999,
+     0.0125
+    ],
+    [
+     5000,
+     9999,
+     0.01
+    ],
+    [
+     10000,
+     19999,
+     0.0094
+    ],
+    [
+     20000,
+     -1,
+     0.0089
+    ]
+   ],
+   "route_5": "confirmed",
+   "route_25": "confirmed",
+   "cost_per_board_5": 0.0549,
+   "lifecycle": {
+    "status": "not checked",
+    "basis": "no manufacturer lifecycle source retrieved"
+   },
+   "action": "keep",
+   "note": null,
+   "candidates": [],
+   "tier": 2,
    "rank": 19
   },
   {
@@ -9645,11 +9706,9 @@
     "R22",
     "R23",
     "R25",
-    "R26",
-    "R28",
-    "R29"
+    "R26"
    ],
-   "qty_per_board": 11,
+   "qty_per_board": 9,
    "mount": "SMT",
    "role": null,
    "package": "0603",
@@ -9705,7 +9764,7 @@
    ],
    "route_5": "confirmed",
    "route_25": "confirmed",
-   "cost_per_board_5": 0.0216,
+   "cost_per_board_5": 0.018,
    "lifecycle": {
     "status": "not checked",
     "basis": "no manufacturer lifecycle source retrieved"
@@ -10548,6 +10607,114 @@
    "rank": 31
   },
   {
+   "line_id": "line-1n4148w",
+   "mpn": "1N4148W",
+   "manufacturer": "Semtech Electronics Ltd.",
+   "refs": [
+    "D5",
+    "D6",
+    "D7",
+    "D8",
+    "D10",
+    "D11",
+    "D12",
+    "D13",
+    "D15",
+    "D16",
+    "D17",
+    "D18"
+   ],
+   "qty_per_board": 12,
+   "mount": "SMT",
+   "role": "D5-D8, D10-D13, D15-D18: magnitude-lamp precision bridges in U3B-D feedback (0.5-1 mA)",
+   "package": "SOD-123",
+   "lcsc": "C81598",
+   "identity": "catalogue model equals MPN; inventory UNRESOLVED",
+   "datasheet": {
+    "owner_skill": "component-st-semtech-1n4148w",
+    "source_state": "SOURCE UNAVAILABLE",
+    "manufacturer_sources": [
+     {
+      "source_id": "src-1n4148w-c81598-primary-unavailable",
+      "title": "1N4148W manufacturer-hosted data sheet",
+      "availability": "SOURCE UNAVAILABLE",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+     }
+    ]
+   },
+   "library": "Basic",
+   "stock": 2981524,
+   "moq": 1,
+   "attrition": 14,
+   "tiers_usd": [
+    [
+     1,
+     499,
+     0.0122
+    ],
+    [
+     500,
+     2999,
+     0.0096
+    ],
+    [
+     3000,
+     5999,
+     0.0074
+    ],
+    [
+     6000,
+     23999,
+     0.0065
+    ],
+    [
+     24000,
+     50999,
+     0.0062
+    ],
+    [
+     51000,
+     -1,
+     0.006
+    ]
+   ],
+   "route_5": "confirmed",
+   "route_25": "confirmed",
+   "cost_per_board_5": 0.1635,
+   "lifecycle": {
+    "status": "not checked",
+    "basis": "no manufacturer lifecycle source retrieved (Semtech Electronics source unavailable; LCSC-hosted data sheet only)"
+   },
+   "action": "keep",
+   "note": "A17 (#39) adopted 1N4148W C81598 (Basic) in place of BAS16GW-QX, which had no JLCPCB/LCSC listing. BAS16GWX stays the documented fallback.",
+   "candidates": [
+    {
+     "mpn": "BAS16GWX",
+     "manufacturer": "Nexperia",
+     "lcsc": "C179340",
+     "positions": "all 12 bridge diodes",
+     "footprint_change": false,
+     "verdict": "ALTERNATE: same Nexperia BAS16GW data sheet and limits as the fitted part; Extended library, stock about 6.5 k (enough for 25 boards per format only once). The suffix decode is not in the retained document.",
+     "requires": {
+      "A15": "Identity only; electrical rows equal the fitted BAS16GW-QX."
+     },
+     "recommended": false,
+     "catalogue": [
+      {
+       "code": "C179340",
+       "model": "BAS16GWX",
+       "stock": 6571,
+       "library": "expand",
+       "min_purchase": 1,
+       "loss_number": 4
+      }
+     ]
+    }
+   ],
+   "tier": 3,
+   "rank": 32
+  },
+  {
    "line_id": "line-cl10a105kb8nnnc",
    "mpn": "CL10A105KB8NNNC",
    "manufacturer": "Samsung Electro-Mechanics",
@@ -10631,7 +10798,7 @@
    "note": null,
    "candidates": [],
    "tier": 3,
-   "rank": 32
+   "rank": 33
   }
  ],
  "assumptions": {

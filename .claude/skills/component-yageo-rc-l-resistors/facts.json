@@ -1511,6 +1511,20 @@
       "verdict": "CONFIRMED - distributor identity only",
       "depends_on": [],
       "expression": ""
+    },
+    {
+      "fact_id": "fact-rc1210fr-07499rl-rejection",
+      "record_id": "rec-rc1210fr-07499rl",
+      "source_id": "src-rc1210fr-07499rl-jlcpcb",
+      "class": "PROJECT_STATE",
+      "value": "Rejected for R15/R16; replaced by YAGEO AC1210FR-07499RL C230259 (line-ac1210fr-07499rl) in A17 (Takazudo/tzdm-ao#39) because the JLCPCB minimum purchase of 700 exceeded stock 45 (A14 #36). Kept as preserved evidence; no fitted placements.",
+      "unit": "NONE",
+      "conditions": "Project selection decision; A14 sourcing table row RC1210FR-07499RL.",
+      "locator": "Section A17 selection table row for this record (issue #39)",
+      "provenance": "PROJECT-CHOICE",
+      "verdict": "NOT APPLICABLE",
+      "depends_on": [],
+      "expression": ""
     }
   ]
 }

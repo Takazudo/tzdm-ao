@@ -158,8 +158,8 @@ def mc_draw(rng):
         tp = rng.uniform(-circuit.ARRAY_ABS_TCR - min(t.values()), circuit.ARRAY_ABS_TCR - max(t.values()))
         for n in names:
             dev[n], tcr[n] = d[n] + mp, t[n] + tp
-    for e in sorted((e for e in m.elems if e[0] == 'R' and e[5] == 'general'), key=lambda e: e[1]):
-        dev[e[1]] = rng.uniform(-0.01, 0.01)
+    for e in sorted((e for e in m.elems if e[0] == 'R' and e[5] in ('general', 'precision')), key=lambda e: e[1]):
+        dev[e[1]] = rng.uniform(-circuit.TOL[e[5]], circuit.TOL[e[5]])
     return {'dev': dev, 'tcr': tcr, 'vos': {u: rng.uniform(-1e-4, 1e-4) for u in OPAS},
             'pot': {'RV1': rng.uniform(8e3, 12e3), 'RV2': rng.uniform(8e3, 12e3)},
             'ron': rng.uniform(8.3, 25.0), 'lks': rng.uniform(0.0, LKS_MAX), 'ilk_sw': rng.uniform(-2e-9, 2e-9),

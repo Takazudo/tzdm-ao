@@ -439,7 +439,7 @@ def build() -> tuple[dict, str]:
     base = current_items(src)
     if next(i for i in base if i['line_id'] == OPAMP_LINE)['qty'] != len(op['configs']['Baseline']):
         fail('op-amp position count differs from the BOM')
-    boms = {'current': base, 'proposed': with_opamps(proposed(base, policy), op['configs']['A'], op['parts']),
+    boms = {'current': base, 'proposed': with_opamps(proposed(base, policy), op['configs']['Baseline'], op['parts']),
             'proposed+SOIC': with_opamps(proposed(base, policy), op['configs']['D'], op['parts'])}
     data = {'schema_version': 1, 'generator': 'verification/sourcing/cost.py', 'catalogue_utc': cat['retrieved_utc'],
             'fee_page_updated': cat['fees']['last_updated'], 'fee_page_sha256': cat['fees']['sha256'],

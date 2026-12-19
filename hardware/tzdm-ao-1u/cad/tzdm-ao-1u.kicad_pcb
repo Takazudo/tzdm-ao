@@ -1218,7 +1218,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C5848782"
+		(property "LCSC" "C7262626"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -1229,7 +1229,7 @@
 				)
 			)
 		)
-		(property "MPN" "PTV09A-4020F-B103"
+		(property "MPN" "PTV09A-4025F-B103"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -3437,7 +3437,7 @@
 				)
 			)
 		)
-		(property "Value" "BAS16GW-QX"
+		(property "Value" "1N4148W"
 			(at 0 2.1 0)
 			(layer "F.Fab")
 			(uuid "8f311d7d-1690-5109-adbc-2e38fd0eedcf")
@@ -3496,7 +3496,7 @@
 				)
 			)
 		)
-		(property "LCSC" ""
+		(property "LCSC" "C81598"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -3507,7 +3507,7 @@
 				)
 			)
 		)
-		(property "MPN" "BAS16GW-QX"
+		(property "MPN" "1N4148W"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -3518,7 +3518,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Nexperia"
+		(property "Manufacturer" "Semtech Electronics Ltd."
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -4056,7 +4056,7 @@
 				)
 			)
 		)
-		(property "Value" "BAS16GW-QX"
+		(property "Value" "1N4148W"
 			(at 0 2.1 0)
 			(layer "F.Fab")
 			(uuid "d944a32c-b931-5c91-9dae-4b74c9bed83a")
@@ -4115,7 +4115,7 @@
 				)
 			)
 		)
-		(property "LCSC" ""
+		(property "LCSC" "C81598"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -4126,7 +4126,7 @@
 				)
 			)
 		)
-		(property "MPN" "BAS16GW-QX"
+		(property "MPN" "1N4148W"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -4137,7 +4137,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Nexperia"
+		(property "Manufacturer" "Semtech Electronics Ltd."
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -4921,7 +4921,7 @@
 				)
 			)
 		)
-		(property "Value" "BAS16GW-QX"
+		(property "Value" "1N4148W"
 			(at 0 2.1 0)
 			(layer "F.Fab")
 			(uuid "c7c81b34-d661-5f88-8df6-c5b2f41e8aac")
@@ -4980,7 +4980,7 @@
 				)
 			)
 		)
-		(property "LCSC" ""
+		(property "LCSC" "C81598"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -4991,7 +4991,7 @@
 				)
 			)
 		)
-		(property "MPN" "BAS16GW-QX"
+		(property "MPN" "1N4148W"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -5002,7 +5002,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Nexperia"
+		(property "Manufacturer" "Semtech Electronics Ltd."
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -5520,7 +5520,7 @@
 				)
 			)
 		)
-		(property "Value" "BAS16GW-QX"
+		(property "Value" "1N4148W"
 			(at 0 2.1 180)
 			(layer "F.Fab")
 			(uuid "cec8dfee-5c38-508c-9974-57578a250d46")
@@ -5579,7 +5579,7 @@
 				)
 			)
 		)
-		(property "LCSC" ""
+		(property "LCSC" "C81598"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -5590,7 +5590,7 @@
 				)
 			)
 		)
-		(property "MPN" "BAS16GW-QX"
+		(property "MPN" "1N4148W"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -5601,7 +5601,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Nexperia"
+		(property "Manufacturer" "Semtech Electronics Ltd."
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -6618,7 +6618,7 @@
 				)
 			)
 		)
-		(property "Value" "BAS16GW-QX"
+		(property "Value" "1N4148W"
 			(at 0 2.1 270)
 			(layer "F.Fab")
 			(uuid "b18d8817-872b-58ea-b33f-ea2d7988bdef")
@@ -6677,7 +6677,7 @@
 				)
 			)
 		)
-		(property "LCSC" ""
+		(property "LCSC" "C81598"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -6688,7 +6688,7 @@
 				)
 			)
 		)
-		(property "MPN" "BAS16GW-QX"
+		(property "MPN" "1N4148W"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -6699,7 +6699,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Nexperia"
+		(property "Manufacturer" "Semtech Electronics Ltd."
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -7235,7 +7235,7 @@
 				)
 			)
 		)
-		(property "Value" "BAS16GW-QX"
+		(property "Value" "1N4148W"
 			(at 0 2.1 90)
 			(layer "F.Fab")
 			(uuid "3df70766-1d3d-5000-baec-158c6b0634f2")
@@ -7294,7 +7294,7 @@
 				)
 			)
 		)
-		(property "LCSC" ""
+		(property "LCSC" "C81598"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -7305,7 +7305,7 @@
 				)
 			)
 		)
-		(property "MPN" "BAS16GW-QX"
+		(property "MPN" "1N4148W"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -7316,7 +7316,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Nexperia"
+		(property "Manufacturer" "Semtech Electronics Ltd."
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -7604,7 +7604,7 @@
 				)
 			)
 		)
-		(property "Value" "100k 1%"
+		(property "Value" "100k 0.1%"
 			(at 0 1.43 0)
 			(layer "F.Fab")
 			(uuid "3d2607a7-e346-5047-ab22-84ed04aa72d5")
@@ -7671,7 +7671,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C14675"
+		(property "LCSC" "C122538"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -7682,7 +7682,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-07100KL"
+		(property "MPN" "RT0603BRD07100KL"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -7715,7 +7715,7 @@
 				)
 			)
 		)
-		(property "Part" "R100K_1"
+		(property "Part" "R100K_01"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -8350,7 +8350,7 @@
 				)
 			)
 		)
-		(property "Value" "BAS16GW-QX"
+		(property "Value" "1N4148W"
 			(at 0 2.1 180)
 			(layer "F.Fab")
 			(uuid "8116aedd-ce98-50c6-a974-308f4239d048")
@@ -8409,7 +8409,7 @@
 				)
 			)
 		)
-		(property "LCSC" ""
+		(property "LCSC" "C81598"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -8420,7 +8420,7 @@
 				)
 			)
 		)
-		(property "MPN" "BAS16GW-QX"
+		(property "MPN" "1N4148W"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -8431,7 +8431,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Nexperia"
+		(property "Manufacturer" "Semtech Electronics Ltd."
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -8718,7 +8718,7 @@
 				)
 			)
 		)
-		(property "Value" "BAS16GW-QX"
+		(property "Value" "1N4148W"
 			(at 0 2.1 90)
 			(layer "F.Fab")
 			(uuid "9e1c24d5-f49e-5afd-b2f0-f35667af5305")
@@ -8777,7 +8777,7 @@
 				)
 			)
 		)
-		(property "LCSC" ""
+		(property "LCSC" "C81598"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -8788,7 +8788,7 @@
 				)
 			)
 		)
-		(property "MPN" "BAS16GW-QX"
+		(property "MPN" "1N4148W"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -8799,7 +8799,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Nexperia"
+		(property "Manufacturer" "Semtech Electronics Ltd."
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -9621,7 +9621,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C5848782"
+		(property "LCSC" "C7262626"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -9632,7 +9632,7 @@
 				)
 			)
 		)
-		(property "MPN" "PTV09A-4020F-B103"
+		(property "MPN" "PTV09A-4025F-B103"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -12239,7 +12239,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "BAS16GW-QX"
+		(property "Value" "1N4148W"
 			(at 0 -2.1 0)
 			(layer "B.Fab")
 			(uuid "538e01ef-0a02-5250-8ef2-b663a6a907e6")
@@ -12301,7 +12301,7 @@
 				)
 			)
 		)
-		(property "LCSC" ""
+		(property "LCSC" "C81598"
 			(at 0 0 0)
 			(layer "B.SilkS")
 			(hide yes)
@@ -12312,7 +12312,7 @@
 				)
 			)
 		)
-		(property "MPN" "BAS16GW-QX"
+		(property "MPN" "1N4148W"
 			(at 0 0 0)
 			(layer "B.SilkS")
 			(hide yes)
@@ -12323,7 +12323,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Nexperia"
+		(property "Manufacturer" "Semtech Electronics Ltd."
 			(at 0 0 0)
 			(layer "B.SilkS")
 			(hide yes)
@@ -14089,7 +14089,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "BAS16GW-QX"
+		(property "Value" "1N4148W"
 			(at 0 -2.1 180)
 			(layer "B.Fab")
 			(uuid "211e73b1-f419-5b2c-9db6-cd49ac4ada99")
@@ -14151,7 +14151,7 @@
 				)
 			)
 		)
-		(property "LCSC" ""
+		(property "LCSC" "C81598"
 			(at 0 0 0)
 			(layer "B.SilkS")
 			(hide yes)
@@ -14162,7 +14162,7 @@
 				)
 			)
 		)
-		(property "MPN" "BAS16GW-QX"
+		(property "MPN" "1N4148W"
 			(at 0 0 0)
 			(layer "B.SilkS")
 			(hide yes)
@@ -14173,7 +14173,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Nexperia"
+		(property "Manufacturer" "Semtech Electronics Ltd."
 			(at 0 0 0)
 			(layer "B.SilkS")
 			(hide yes)
@@ -15775,7 +15775,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "BAS16GW-QX"
+		(property "Value" "1N4148W"
 			(at 0 -2.1 180)
 			(layer "B.Fab")
 			(uuid "5c8d6a2a-1123-5996-aa03-06b8b1e35af9")
@@ -15837,7 +15837,7 @@
 				)
 			)
 		)
-		(property "LCSC" ""
+		(property "LCSC" "C81598"
 			(at 0 0 0)
 			(layer "B.SilkS")
 			(hide yes)
@@ -15848,7 +15848,7 @@
 				)
 			)
 		)
-		(property "MPN" "BAS16GW-QX"
+		(property "MPN" "1N4148W"
 			(at 0 0 0)
 			(layer "B.SilkS")
 			(hide yes)
@@ -15859,7 +15859,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Nexperia"
+		(property "Manufacturer" "Semtech Electronics Ltd."
 			(at 0 0 0)
 			(layer "B.SilkS")
 			(hide yes)
@@ -20349,7 +20349,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "BAS16GW-QX"
+		(property "Value" "1N4148W"
 			(at 0 -2.1 90)
 			(layer "B.Fab")
 			(uuid "4017e895-cb50-53fd-a150-f8b5a09cf468")
@@ -20411,7 +20411,7 @@
 				)
 			)
 		)
-		(property "LCSC" ""
+		(property "LCSC" "C81598"
 			(at 0 0 0)
 			(layer "B.SilkS")
 			(hide yes)
@@ -20422,7 +20422,7 @@
 				)
 			)
 		)
-		(property "MPN" "BAS16GW-QX"
+		(property "MPN" "1N4148W"
 			(at 0 0 0)
 			(layer "B.SilkS")
 			(hide yes)
@@ -20433,7 +20433,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Nexperia"
+		(property "Manufacturer" "Semtech Electronics Ltd."
 			(at 0 0 0)
 			(layer "B.SilkS")
 			(hide yes)
@@ -22005,7 +22005,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C728384"
+		(property "LCSC" "C230259"
 			(at 0 0 0)
 			(layer "B.SilkS")
 			(hide yes)
@@ -22016,7 +22016,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC1210FR-07499RL"
+		(property "MPN" "AC1210FR-07499RL"
 			(at 0 0 0)
 			(layer "B.SilkS")
 			(hide yes)
@@ -22898,7 +22898,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "100k 1%"
+		(property "Value" "100k 0.1%"
 			(at 0 -1.43 180)
 			(layer "B.Fab")
 			(uuid "56ced79a-fb21-55bd-8f40-57d5a7a1d255")
@@ -22969,7 +22969,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C14675"
+		(property "LCSC" "C122538"
 			(at 0 0 0)
 			(layer "B.SilkS")
 			(hide yes)
@@ -22980,7 +22980,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-07100KL"
+		(property "MPN" "RT0603BRD07100KL"
 			(at 0 0 0)
 			(layer "B.SilkS")
 			(hide yes)
@@ -23013,7 +23013,7 @@
 				)
 			)
 		)
-		(property "Part" "R100K_1"
+		(property "Part" "R100K_01"
 			(at 0 0 0)
 			(layer "B.SilkS")
 			(hide yes)
@@ -25747,7 +25747,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C728384"
+		(property "LCSC" "C230259"
 			(at 0 0 0)
 			(layer "B.SilkS")
 			(hide yes)
@@ -25758,7 +25758,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC1210FR-07499RL"
+		(property "MPN" "AC1210FR-07499RL"
 			(at 0 0 0)
 			(layer "B.SilkS")
 			(hide yes)

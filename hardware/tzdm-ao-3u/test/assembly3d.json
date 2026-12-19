@@ -67,7 +67,7 @@
   "bare_governed_by": "J4.pin-1",
   "bare_worst": 18.9,
   "bare_worst_governed_by": "J4.pin-1",
-  "front_tip": -11.0,
+  "front_tip": -16.0,
   "installed": 38.0,
   "installed_governed_by": "J4.cable-bend",
   "installed_worst": 41.3,
@@ -89,8 +89,8 @@
   "Passive, diode and IC bodies are courtyard envelopes; light guides, knobs, the front M3 screw and plugs are not modelled."
  ],
  "inputs": {
-  "board_sha256": "547b38b2ac2be38a916956ec95632ffff3a4cb05667ba23ffa28d90cefb8c41a",
-  "geometry_sha256": "131f3f7c5875fe538178b39eca38824927cf3961d111b145c8280cae15ceccf0",
+  "board_sha256": "08af3fb607e9367ee9276ec1ee7321f1a4a60674890e8fab13de34326e94d9c3",
+  "geometry_sha256": "3c4b89149b6ff7e2b5d8e7de6df315b212401d39acd85ebabba183db8e698f4e",
   "panel_sha256": "f5715e5c34ae6f883f424eb896a4c1a16bcab98136845c88ba50807cbdc3a53f",
   "source_sha256": "fa7e6c0fd545679d64516e0d3eeaac1175125192a90d6d0b6c81b7a02a64c944"
  },
@@ -339,7 +339,7 @@
     "D19"
    ]
   },
-  "geom-ptv09a-4020f-b103": {
+  "geom-ptv09a-4025f-b103": {
    "fidelity": "derived+envelope",
    "refs": [
     "RV1",
@@ -470,18 +470,18 @@
    "body_front_to_panel_rear_worst": 0.2,
    "flat_start_beyond_panel_front": 2.4,
    "flat_start_beyond_panel_front_worst": 1.44,
-   "knob_engagement_max": 7.0,
-   "shaft_beyond_panel_front": 9.4,
-   "shaft_beyond_panel_front_worst": 8.44
+   "knob_engagement_max": 12.0,
+   "shaft_beyond_panel_front": 14.4,
+   "shaft_beyond_panel_front_worst": 13.44
   },
   "RV2": {
    "body_front_to_panel_rear": 1.0,
    "body_front_to_panel_rear_worst": 0.2,
    "flat_start_beyond_panel_front": 2.4,
    "flat_start_beyond_panel_front_worst": 1.44,
-   "knob_engagement_max": 7.0,
-   "shaft_beyond_panel_front": 9.4,
-   "shaft_beyond_panel_front_worst": 8.44
+   "knob_engagement_max": 12.0,
+   "shaft_beyond_panel_front": 14.4,
+   "shaft_beyond_panel_front_worst": 13.44
   }
  },
  "self_test": {
@@ -502,7 +502,7 @@
   },
   "pot shaft 6 mm shorter": {
    "expected": "projection:",
-   "first": "projection: RV1 free shaft 2.440 leaves less than the flat for the knob",
+   "first": "projection: RV1 free shaft 7.440 leaves less than the flat for the knob",
    "rejected": true
   },
   "rear part beside the J4 plug": {

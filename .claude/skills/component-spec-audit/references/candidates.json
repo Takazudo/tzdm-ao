@@ -68,48 +68,6 @@
       "rejection_reason": "Not a board part: named commercial 10-to-16 Eurorack cable for installation documentation; its socket geometry is unpublished, so fit is analysed with the Wurth envelope. No placement, no order."
     },
     {
-      "candidate_id": "candidate-1n4148w-c81598",
-      "owner_skill": "component-st-semtech-1n4148w",
-      "mpn": "1N4148W",
-      "manufacturer": "Semtech Electronics Ltd.",
-      "lcsc": "C81598",
-      "package": "SOD-123",
-      "function": "indicator bridge switching diode candidate (D5-D8, D10-D13, D15-D18)",
-      "status": "CANDIDATE",
-      "replaces_line_ids": [
-        "line-bas16gw-qx"
-      ],
-      "note": "Audited A17 candidate (issue #39); not adopted, no placements."
-    },
-    {
-      "candidate_id": "candidate-ac1210fr-07499rl",
-      "owner_skill": "component-yageo-ac1210fr-07499rl",
-      "mpn": "AC1210FR-07499RL",
-      "manufacturer": "YAGEO",
-      "lcsc": "C230259",
-      "package": "1210",
-      "function": "output isolation resistor candidate (R15, R16)",
-      "status": "CANDIDATE",
-      "replaces_line_ids": [
-        "line-rc1210fr-07499rl"
-      ],
-      "note": "Audited A17 candidate (issue #39); not adopted, no placements."
-    },
-    {
-      "candidate_id": "candidate-ptv09a-4025f-b103",
-      "owner_skill": "component-bourns-ptv09a-4025f-b103",
-      "mpn": "PTV09A-4025F-B103",
-      "manufacturer": "Bourns",
-      "lcsc": "C7262626",
-      "package": "PTV09A-4 horizontal/rear mount, 25 mm F shaft",
-      "function": "panel potentiometer candidate (RV1, RV2)",
-      "status": "CANDIDATE",
-      "replaces_line_ids": [
-        "line-ptv09a-4020f-b103"
-      ],
-      "note": "Audited A17 candidate (issue #39); not adopted, no placements."
-    },
-    {
       "candidate_id": "candidate-xl-1005uwc-c20613596",
       "owner_skill": "component-xinglight-xl-1005uwc",
       "mpn": "XL-1005UWC",
@@ -121,17 +79,6 @@
       "replaces_line_ids": [
         "line-aphhs1005qwf-d"
       ],
-      "note": "Audited A17 candidate (issue #39); not adopted, no placements."
-    },
-    {
-      "candidate_id": "candidate-rt0603brd07100kl",
-      "owner_skill": "component-yageo-rt0603brd07100kl",
-      "mpn": "RT0603BRD07100KL",
-      "manufacturer": "YAGEO",
-      "lcsc": "C122538",
-      "package": "0603",
-      "function": "CLIP divider precision resistor candidate (R28, R29)",
-      "status": "CANDIDATE",
       "note": "Audited A17 candidate (issue #39); not adopted, no placements."
     },
     {
@@ -147,6 +94,39 @@
         "line-opa4197ipwr"
       ],
       "note": "Audited A17 candidate (issue #39); not adopted, no placements."
+    },
+    {
+      "candidate_id": "candidate-bas16gw-qx",
+      "owner_skill": "component-nexperia-bas16gw-qx",
+      "mpn": "BAS16GW-QX",
+      "manufacturer": "Nexperia",
+      "lcsc": "",
+      "package": "SOD123",
+      "function": "light bridge switching diode",
+      "status": "REJECTED",
+      "rejection_reason": "Superseded at the light bridges by 1N4148W C81598 (A17, issue #39): BAS16GW-QX has no JLCPCB listing (A14 #36); A15 #37 accepted 1N4148W by data-sheet comparison and A17 re-ran the simulation with a fitted 1N4148W model. Evidence kept; no placement."
+    },
+    {
+      "candidate_id": "candidate-rc1210fr-07499rl",
+      "owner_skill": "component-yageo-rc-l-resistors",
+      "mpn": "RC1210FR-07499RL",
+      "manufacturer": "YAGEO",
+      "lcsc": "C728384",
+      "package": "R1210",
+      "function": "499 Ohm 1% 1210 output isolation",
+      "status": "REJECTED",
+      "rejection_reason": "Superseded at R15/R16 by AC1210FR-07499RL C230259 (A17, issue #39): JLCPCB minimum purchase 700 against stock 45 (A14 #36). Evidence kept; no placement."
+    },
+    {
+      "candidate_id": "candidate-ptv09a-4020f-b103",
+      "owner_skill": "component-bourns-ptv09a-4020f-b103",
+      "mpn": "PTV09A-4020F-B103",
+      "manufacturer": "Bourns",
+      "lcsc": "C5848782",
+      "package": "PTV09A-4 horizontal/rear mount, bushingless, 20 mm flat shaft",
+      "function": "10k linear panel pot",
+      "status": "REJECTED",
+      "rejection_reason": "Superseded at RV1/RV2 by PTV09A-4025F-B103 C7262626 (A17, issue #39): stock 8 against 2 per board (A14 #36); same body and land, 25 mm shaft fits both panels (A16 #38). Evidence kept; no placement."
     }
   ]
 }

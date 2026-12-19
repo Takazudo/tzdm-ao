@@ -1,26 +1,14 @@
 {
  "baseline": {
   "bom_cpl": {
-   "bom_lines": 32,
+   "bom_lines": 33,
    "bom_parts": 91,
    "cpl_bottom": 61,
    "cpl_rows": 91,
    "cpl_top": 30,
    "no_lcsc": [
-    "D10",
-    "D11",
-    "D12",
-    "D13",
     "D14",
-    "D15",
-    "D16",
-    "D17",
-    "D18",
     "D19",
-    "D5",
-    "D6",
-    "D7",
-    "D8",
     "D9",
     "J1",
     "J2",
@@ -1030,7 +1018,7 @@
    "via_count": 150,
    "zones": [
     {
-     "filled_mm2": 377.5,
+     "filled_mm2": 377.6,
      "layer": "In1.Cu",
      "net": "VCC",
      "pieces": 5

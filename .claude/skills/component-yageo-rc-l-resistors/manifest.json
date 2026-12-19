@@ -256,7 +256,7 @@
     },
     {
       "record_id": "rec-rc1210fr-07499rl",
-      "line_id": "line-rc1210fr-07499rl",
+      "line_id": null,
       "kind": "standalone",
       "parent_record_id": null,
       "mpn": "RC1210FR-07499RL",
@@ -280,12 +280,14 @@
         "fact-rc1210fr-07499rl-rcwv-squared",
         "fact-rc1210fr-07499rl-lcsc-identity",
         "fact-rc1210fr-07499rl-short-dissipation",
-        "fact-rc1210fr-07499rl-short-utilisation"
+        "fact-rc1210fr-07499rl-short-utilisation",
+        "fact-rc1210fr-07499rl-rejection"
       ],
       "interaction_ids": [],
       "open_domains": [
         "short-fault"
-      ]
+      ],
+      "candidate_id": "candidate-rc1210fr-07499rl"
     }
   ]
 }

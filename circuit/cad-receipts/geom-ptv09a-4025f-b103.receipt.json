@@ -1,10 +1,10 @@
 {
   "receipt_version": 1,
   "identity": {
-    "asset_id": "geom-ptv09a-4020f-b103",
-    "record_id": "rec-ptv09a-4020f-b103",
+    "asset_id": "geom-ptv09a-4025f-b103",
+    "record_id": "rec-ptv09a-4025f-b103",
     "manufacturer": null,
-    "mpn": "PTV09A-4020F-B103",
+    "mpn": "PTV09A-4025F-B103",
     "package": "PTV09A-4020F",
     "variant_notes": "Parametric assembly geometry for fit checks; not vendor CAD"
   },
@@ -34,7 +34,7 @@
   "derivation": {
     "derived": true,
     "input_sha256": {
-      "src-ptv09a-4020f-b103-ds": "411cdb6a62e61f9c5bc2df76ed64ee21d7bcfbee035c1ba36beff08c43f28558",
+      "src-ptv09a-4025f-b103-ds": "411cdb6a62e61f9c5bc2df76ed64ee21d7bcfbee035c1ba36beff08c43f28558",
       "hardware/shared/lib/tzdm-ao.pretty/PTV09A-4020F.kicad_mod": "9324b29af3017666dadf5e30a4cedaf5b473bbdb20fc9f7bc956575b13713a90"
     },
     "tool": "hardware/shared/gen/model_geometry.py model_features()",
@@ -83,9 +83,9 @@
         "status": "dimensioned"
       },
       "shaft_L": {
-        "value": 20.0,
+        "value": 25.0,
         "source": "ptv09",
-        "locator": "side view L +/-0.5 from the L datum; F-Type table L = 20",
+        "locator": "side view L +/-0.5 from the L datum; F-Type table L = 25",
         "status": "dimensioned"
       },
       "shaft_L_tol": {
@@ -95,9 +95,9 @@
         "status": "dimensioned"
       },
       "flat_len": {
-        "value": 7.0,
+        "value": 12.0,
         "source": "ptv09",
-        "locator": "F-Type table F = 7 for L = 20",
+        "locator": "F-Type table F = 12 for L = 25",
         "status": "dimensioned"
       },
       "flat_keep": {
@@ -126,7 +126,7 @@
       }
     },
     "output_sha256": {
-      "features (canonical JSON)": "c05d5e9a62007180b8752049fffb7dc6dbaeadfc4cadd30e020122355df09b4a"
+      "features (canonical JSON)": "9e5b5d060b22ae0d7ff5b63f09a174a07ce412f7caf6cdb16e1d4037b2066f97"
     },
     "features": [
       {
@@ -165,7 +165,7 @@
         "shape": "dshaft",
         "h": [
           13.0,
-          20.0
+          25.0
         ],
         "note": "flat orientation illustrative (follows the wiper position)"
       },
