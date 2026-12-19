@@ -3298,7 +3298,7 @@
       {
        "end": "pin-1 end",
        "occupied_by": [
-        "TP3",
+        "TP2",
         "TP4"
        ],
        "on_card": true,
@@ -3312,8 +3312,8 @@
       {
        "end": "pin-9 end",
        "occupied_by": [
-        "C3",
-        "TP2"
+        "C4",
+        "TP3"
        ],
        "on_card": true,
        "zone": [
@@ -3610,6 +3610,15 @@
      114.745
     ],
     "rear_silk_near_j4": [
+     {
+      "at": [
+       148.15,
+       128.725
+      ],
+      "distance_to_pin1": 12.422,
+      "layer": "B.SilkS",
+      "text": "tzdm ao-1u"
+     },
      {
       "at": [
        145.15,
