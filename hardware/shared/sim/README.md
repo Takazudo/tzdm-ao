@@ -224,7 +224,8 @@ item 2 (R7/R9 RT0805BRD07101KL) and re-recorded both runs; no gate changed statu
 R7/R9 at their 0.1 % limit and 25 ppm/K (`rt_terms`) passes with +6.88 ppm margin, as A15 predicted; `general1` holds
 R7/R9 nominal (+9.65 ppm). The A18 change to `a15.py` touches only the gain study, which alone was re-run; the other
 study rows come from the same netlist with the previous script. The table below keeps the A15 values that justified
-the part. One retired-divider clip corner (RC0603FR 1 % at 12.0/12.0 V, T50, pol +1, trip high) stalled ngspice past the one-hour cap and is
+the part. A19 re-recorded the full run and every A15 study with the current scripts (only the fidelity label in
+`run.py` changed); every row and gate reproduced exactly. One retired-divider clip corner (RC0603FR 1 % at 12.0/12.0 V, T50, pol +1, trip high) stalled ngspice past the one-hour cap and is
 NOT RUN; that comparison case already FAILs, and the fitted RT0603 divider passes at 9.965–10.049 V. Item 3 remains an
 open decision.
 

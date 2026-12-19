@@ -9,11 +9,11 @@
   "circuit.py": "5da49502164d942ca5be7225ddf973509eef438424d92ac06b320285a358960b",
   "limiter.py": "3b65af1e4dba5a93c9f9035b6eee8ef3a5ec303c7778dbb2515a291301afc649",
   "netlist.py": "3bd453fab65e316ec7f596d4115a22af95ecf72f47fe09d17485b6d43996ef39",
-  "run.py": "f6434ecddc0d52426bdb40a970671312eea7bd42b43a0e7fa14efcf9eb2629e1"
+  "run.py": "d4da6b23f190b60bc4e56ddb40deed29c775f1cd4e6728767eba1d5349597bd4"
  },
  "rows": {
   "candidates": {
-   "seconds": 590.9,
+   "seconds": 433.1,
    "rows": [
     {
      "study": "candidates",
@@ -89,7 +89,7 @@
    ]
   },
   "softstart": {
-   "seconds": 190.0,
+   "seconds": 161.3,
    "rows": [
     {
      "study": "softstart",
@@ -130,7 +130,7 @@
    ]
   },
   "reference": {
-   "seconds": 24.9,
+   "seconds": 22.7,
    "rows": [
     {
      "study": "reference",
@@ -152,7 +152,7 @@
    ]
   },
   "gain": {
-   "seconds": 33.9,
+   "seconds": 30.1,
    "rows": [
     {
      "study": "gain",
@@ -196,7 +196,7 @@
    ]
   },
   "clip": {
-   "seconds": 3658.2,
+   "seconds": 3665.9,
    "rows": [
     {
      "study": "clip",
@@ -221,7 +221,7 @@
    ]
   },
   "inrush": {
-   "seconds": 78.8,
+   "seconds": 73.5,
    "rows": [
     {
      "study": "inrush",
@@ -248,7 +248,7 @@
    ]
   },
   "faults": {
-   "seconds": 28.4,
+   "seconds": 23.7,
    "rows": [
     {
      "study": "faults",
