@@ -40,7 +40,7 @@ CLASSES = ('basic', 'extended', 'global-sourcing', 'consignment', 'unavailable',
 # Mechanical items the documents call for that have no inventory line or owner record. No MPN is
 # chosen for any of them; quantities are only those the cited document states.
 UNOWNED = [
-    {'item': 'Knob for PTV09A 20 mm flat shaft', 'per_board': {'tzdm-ao-1u': 2, 'tzdm-ao-3u': 2},
+    {'item': 'Knob for PTV09A 25 mm F shaft (12 mm flat)', 'per_board': {'tzdm-ao-1u': 2, 'tzdm-ao-3u': 2},
      'basis': 'one per RV1/RV2; hardware/tzdm-ao-1u/test/mechanical.md (Pot shaft row), width-study.md (Ø10 knob trial)'},
     {'item': 'WQP518MA panel nut', 'per_board': {'tzdm-ao-1u': 3, 'tzdm-ao-3u': 3},
      'basis': 'one per J1-J3; nut is the board support (hardware/tzdm-ao-1u/test/mechanical.md, hardware/tzdm-ao-3u/cad/MECHANICAL.md); whether the jack ships with it is UNSOURCED'},

@@ -76,7 +76,7 @@ Before is the part, mount and joints recorded at the baseline commit; it is hist
 
 | Item | Per board | Basis |
 | --- | --- | --- |
-| Knob for PTV09A 20 mm flat shaft | tzdm-ao-1u: 2, tzdm-ao-3u: 2 | one per RV1/RV2; hardware/tzdm-ao-1u/test/mechanical.md (Pot shaft row), width-study.md (Ø10 knob trial) |
+| Knob for PTV09A 25 mm F shaft (12 mm flat) | tzdm-ao-1u: 2, tzdm-ao-3u: 2 | one per RV1/RV2; hardware/tzdm-ao-1u/test/mechanical.md (Pot shaft row), width-study.md (Ø10 knob trial) |
 | WQP518MA panel nut | tzdm-ao-1u: 3, tzdm-ao-3u: 3 | one per J1-J3; nut is the board support (hardware/tzdm-ao-1u/test/mechanical.md, hardware/tzdm-ao-3u/cad/MECHANICAL.md); whether the jack ships with it is UNSOURCED |
 | WQP518MA washer | tzdm-ao-1u: 3, tzdm-ao-3u: 3 | 0.3 mm washer is a trial value in both stack calculations; part UNSOURCED |
 | Light guide for 0402 lamp | tzdm-ao-1u: 4, tzdm-ao-3u: 4 | one per D9/D14/D19/D20 bore; part, retention and colour open (hardware/tzdm-ao-1u/test/mechanical.md); guides are optional pending the visibility bench |
