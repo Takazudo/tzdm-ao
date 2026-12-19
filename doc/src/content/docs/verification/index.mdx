@@ -31,6 +31,23 @@ The full ngspice run of the shared schematic uses TI vendor models for OPA4197, 
 
 REPORT rows record stress and author-decision values without a limit; they never count as PASS. The inrush hold is described on [next actions](/docs/project/next-actions/). [Full results and model receipts](https://github.com/Takazudo/tzdm-ao/blob/87fd1db394203742eb94a089134e1973b212f10a/hardware/shared/sim/README.md)
 
+## Corner studies (A15): gain and clip fail at the prescribed corners
+
+These studies apply the A2 corners that the gate run above leaves nominal. They are model results, not measurements.
+
+| Study | Limit | Worst | Status |
+| --- | --- | --- | --- |
+| Gain with every general resistor at its adverse 1 % | within 0.005 V/V | 0.0050128 (12.8 ppm over) | FAIL |
+| Gain as recorded, general resistors nominal | within 0.005 V/V | 0.004999964 (0.036 ppm inside) | PASS |
+| Clip onset, fitted 1 % R28/R29, LM393B 4 mV and 50 nA | 9.90–10.10 V | 9.858–10.160 V | FAIL |
+| Clip onset with RT0603BRD07100KL 0.1 % | 9.90–10.10 V | 9.965–10.049 V | PASS |
+| REF5/REFN5 with the standard-grade REF5050 | within 12 mV | 11.83 mV | PASS |
+| Inrush with the retuned AO3401A/AO3400A soft-start, every rise | ≤ 150 mA | 111 mA | PASS (option, not fitted) |
+| Unpowered isolation | ≤ 10 µA per tip | no powered-off switch model | NOT RUN |
+
+The gain margin of the recorded row is 0.037 ppm of unity gain, not 37 ppm. Proposed fixes and the fault, inrush
+and candidate-part results are in the [A15 corner studies](https://github.com/Takazudo/tzdm-ao/blob/main/hardware/shared/sim/README.md#a15-corner-studies-issue-37).
+
 ## Board gates pass on both variants
 
 | Check | tzdm-ao-1u | tzdm-ao-3u |

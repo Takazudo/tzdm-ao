@@ -115,10 +115,16 @@ rail loss, missing wiper and open sense are NOT RUN.
 
 ## Recorded results
 
-`results/` holds the full run (`--jobs 2`, 2861 s) of commit 88af369 on base 973a0b8 (arrays RN1–RN3, Kamaya fusible
-R1/R2, CL31B475 C3, compensation capacitors C23–C26, 1 kΩ clamp series and BAV199 clamps); `summary.json` lists the
-script hashes, the connectivity hash `0c76e48b…` and 35 solver fallbacks (`retries.log`). The previous recorded run
-(schematic of cbb135e, BAT54S clamps, discrete 0.05 % resistors) is kept unchanged in `results/history/cbb135e/`.
+`results/` holds the full run (`--jobs 2`, 2087 s) of `main` 84be0fb (A15, issue #37), after the J4 migration to the
+10-pin XFCN PZ254V-12-10P: KiCad 10.0.9, ngspice-42. Both variants export identical connectivity with hash `063fccaa…`
+(`summary.json`), against `0c76e48b…` for the earlier record. Every gate file is byte-identical to that record; only
+`summary.json` (connectivity hash, script hashes) differs, and `retries.log` lists the same 35 solver fallbacks. J4
+is three rail sources in the fixture either way, so the migration changes connectivity but not the circuit the gates
+see. `scripts_sha256` also lists `a15.py` and `a15_analytic.py` as they stood when the run started; `run.py` does not
+import them. The earlier record (commit 88af369 on base 973a0b8: arrays RN1–RN3, Kamaya fusible R1/R2, CL31B475 C3,
+compensation capacitors C23–C26, 1 kΩ clamp series and BAV199 clamps; 2861 s) is kept in `results/history/88af369/`,
+and the one before it (schematic of cbb135e, BAT54S clamps, discrete 0.05 % resistors) in `results/history/cbb135e/`.
+The A15 corner studies are in `results/a15/` (see [A15 corner studies](#a15-corner-studies-issue-37)).
 
 | Gate | Limit | Worst value | Worst vector | Status |
 | --- | --- | --- | --- | --- |
@@ -168,11 +174,14 @@ Model fidelity per row is in `gates.csv`; THD+N and noise rows name their model 
 
 ### Margins worth knowing
 
-The gain row sits 37 ppm inside its limit. Its corner places each array pair at the data-sheet matching extreme
-(0.05 % each way about the medial axis, i.e. 0.1 % ratio) with 10 ppm/K differential tracking over 25 K in all three
-stages, plus the 125 Ω source-and-switch loss into the 100 kΩ termination. Any unmodelled ratio error of order
-40 ppm (pot end resistance, board leakage, load-life drift: the ACAS 1000 h relative drift is up to 0.05 %) moves
-it over the limit. This is an allocation question for A2, not a simulation defect.
+The gain row sits **0.037 ppm** (unity-relative: 0.005 − 0.004999963 V/V) inside its limit, not 37 ppm. Its corner
+places each array element at the data-sheet matching extreme (0.05 % each way about the medial axis, i.e. 0.1 % per
+ratio) with opposing 5 ppm/K tracking over 25 K (10 ppm/K differential) in all three stages, plus the 125 Ω
+source-and-switch loss into the 100 kΩ termination. Those terms alone use the limit to within about 13 ppm
+(`a15_analytic.gain_stack`); the Kelvin path (R18's current through R17 and the sense switch) and leakage use the
+rest. Every general (1 %) resistor stays nominal in that corner, although LIMITS.md prescribes ±1 %: with them at their
+adverse tolerance the corner fails by 12.8 ppm (A15 below). Unmodelled ratio errors (pot end resistance, board leakage,
+the ACAS 1000 h relative drift of up to 0.05 %) add to that.
 
 ### Inrush: a decision for the author
 
@@ -206,6 +215,111 @@ about 25 µA). This needs a bench measurement.
 
 ### Candidate fix proposals
 
-No spec.py change is proposed for the signal path: every signal gate passes. The only FAIL rows are the inrush rows,
-which depend on the unstated J4 rise time; the limiter table above is the evaluated option if the author chooses a
-fast rise. Its MOSFETs are generic models, so a spec.py patch would first need exact parts with owner bundles.
+The A15 studies below turn up three signal-path failures under the prescribed corners and one supply decision. They
+are proposals for A17 (issue #39); `spec.py` is not changed here.
+
+1. R28/R29 (clip half divider): RC0603FR-07100KL → YAGEO RT0603BRD07100KL (LCSC C122538, 0.1 %, 25 ppm/K). Clip
+   onset 9.858–10.160 V FAIL becomes 9.965–10.049 V PASS.
+2. R7/R9 (IN and CV 100 kΩ terminations): a 0.1 %, 25 ppm/K part at 101 kΩ restores the gain row with 6.9 ppm
+   margin; 100 kΩ at 0.1 % still fails by 5.4 ppm. The value shift compensates the 125 Ω source-and-switch loss.
+   The exact orderable part is for A14/A17 sourcing.
+3. J4 rise time or soft-start: either fix the J4 rise at ≥2 ms in the specification, or adopt the retuned
+   AO3401A/AO3400A soft-start (A15 table) as a separate architecture change.
+4. Simulation constants (`circuit.py`): use the standard-grade REF5050 (0.1 %, 8 ppm/K), the OPA4197 offset drift and
+   the 4 mV full-temperature LM393B offset in the recorded gates.
+
+## A15 corner studies (issue #37)
+
+`a15.py` runs the corner studies on the same exported netlist and benches as `run.py`; `a15_analytic.py` holds the
+data-sheet arithmetic. Results are in `results/a15/` (`a15-summary.json` carries the connectivity hash and script
+hashes). `hardware/shared/test/test_a15_corners.py` regresses the clip window, the gain stack, the TMUX
+orientation, capacitor bias and result freshness.
+
+```sh
+python3 hardware/shared/sim/a15.py --out /tmp/a15 --jobs 2 --record   # all studies, about 25 min
+python3 hardware/shared/sim/a15.py --out /tmp/a15 --studies clip,gain  # a subset
+python3 hardware/shared/sim/a15_analytic.py                            # arithmetic only, no simulator
+python3 hardware/shared/test/test_a15_corners.py
+```
+
+### Gain fails by 12.8 ppm with general resistors at ±1 %
+
+| Case | Worst gain error (limit 0.005 V/V) | Margin | Status |
+| --- | --- | --- | --- |
+| Recorded corner, general resistors nominal | 0.004999964 | +0.036 ppm | PASS |
+| Plus every general signal resistor at its adverse 1 % | 0.005012840 | −12.84 ppm | FAIL |
+| R7/R9 100 kΩ 0.1 % 25 ppm/K, others adverse 1 % | 0.005005442 | −5.44 ppm | FAIL |
+| R7/R9 101 kΩ 0.1 % 25 ppm/K, others adverse 1 % | 0.004993124 | +6.88 ppm | PASS |
+
+Corner: g = −1, arrays at opposing extremes, 11.4/11.4 V, 50 °C, pot 8 kΩ, 125 Ω source-and-switch per path,
+maximum clamp leakage. Sensitivity per 1 % (`a15-gain-sensitivity.csv`): R7 and R9 ±12.5 ppm, R11/R12 ±2 ppm at
+g = +1, R15/R16 0.06 ppm, R17 0.10 ppm, R18 0.13 ppm. `a15_analytic.gain_stack` reproduces the array-only stack
+within about 13 ppm of the limit. RN2/RN3 grade U reach 0.0625 % per element over 0–50 °C, an A2 ratio term of
+43.82 mV against the 35.04 mV allocation (1.82 mV over the 100 mV total; see `project/a2/A15-NOTES.md`).
+
+### Reference passes with the standard-grade REF5050
+
+The fitted REF5050AIDGKR is standard grade (0.1 %, 8 ppm/K); the recorded gates used high-grade limits. With
+standard-grade limits plus OPA4197 offset drift, REF5/REFN5 worst is 11.83 mV against 12 mV (PASS) at 12.6/12.6 V,
+50 °C, corner −, FF 70 Ω. Manual endpoints/centre: 26.09/3.90 mV against 35/15 mV (PASS).
+
+### Clip onset fails with the fitted 1 % divider
+
+LM393B offset 4 mV over temperature (SLCS005AH), input bias up to 50 nA injected into the divider node, both
+polarities, rails 12/12 V and unequal 11.4/12.6 V both ways, 0 and 50 °C, reference at its standard-grade
+extremes, divider at its tolerance-and-drift extremes; onset and release are both recorded (hysteresis):
+
+| R28/R29 | Onset span | Status |
+| --- | --- | --- |
+| RC0603FR-07100KL, 1 %, 100 ppm/K (fitted) | 9.858–10.160 V | FAIL |
+| RT0603BRD07100KL, 0.1 %, 25 ppm/K (C122538) | 9.965–10.049 V | PASS |
+
+### Faults are bounded in the model; unpowered isolation stays NOT RUN
+
+| Fault | Result | Status |
+| --- | --- | --- |
+| J3 forced +10 V / −10 V through 1 kΩ, output commanded to the opposite 5 V | tip 10.3 mA, rail ≤18.4 mA (≤60 mA) | REPORT |
+| Kelvin sense open (R17 at OUT_SENSE) | output shifts about 450 mV at 5 V (R18 closes the loop locally); rail ≤8.6 mA | REPORT |
+| RV1 wiper open | gain goes to −1 (−10 V shift at g = +1, IN 5 V); rail ≤8.1 mA | REPORT |
+| RV2 wiper open | manual offset goes to 0 (−5 V shift at M = +5) | REPORT |
+| VEE or VCC at 0 V | outputs within ±34 mV; the TMUX substitute treats a missing rail as off, so this is model-limited | REPORT |
+| Unpowered isolation ≤10 µA per tip | no powered-off TMUX model; SCDS404B gives only ±125 µA typical at ±60 V | NOT RUN |
+
+TMUX7412F orientation from `spec.py`: every jack tip is on a source pin (S1 IN_TIP, S2 OFFSET_TIP, S3/S4 OUT_TIP) and
+every protected internal node on a drain pin (D1 IN_PROT, D2 CV_PROT, D3 OUT_DRV, D4 OUT_SENSE), so the fault-protected
+source terminal faces the jack as intended.
+
+### Inrush depends on the J4 rise; supply impedance helps little
+
+| J4 rise | Peak per rail, typical bias / no derating | Status |
+| --- | --- | --- |
+| 1 µs, ideal source | 5.30 A | FAIL |
+| 1 µs, 1 µH + 0.3 Ω supply and ribbon | about 4.58 A | FAIL |
+| 1 ms | 224 / 277 mA | FAIL |
+| 1.5 ms | 152 / 193 mA | FAIL |
+| 2 ms | 115 / 152 mA | PASS / FAIL |
+| 5 ms | 48 / 76 mA | PASS |
+
+Unequal and missing rails give the same per-rail peaks (the supply bench loads are ground-referenced, so cross-rail
+paths through the amplifiers are not represented). Reconnecting after a 1/10/100 ms dropout with a 1 µs edge peaks at
+1.41/4.08/4.64 A. The reference branch (REF5050, U1C/U1D, C3–C5) draws 29.1 mA on VCC and 3.5 mA on VEE while starting
+from 3 V over 1 ms, which adds to the supply-bench figures. C1/C2 are about 3.2 µF typical at 12.6 V (2.4 µF low
+estimate); C5 is about 7.3 µF at 5 V, inside the REF5050 1–50 µF output range.
+
+### Soft-start with real parts is feasible after retuning (not adopted)
+
+AO3401A (P-channel, +12 V) and AO3400A (N-channel, −12 V) after each SS14, as datasheet-fitted level-1 models at
+VGS(th) minimum, typical and maximum, J4 rises of 1 µs, 100 µs, 1 ms and 10 ms, capacitors at typical bias and
+C0 × 1.1:
+
+| Gate network (G–S, G–D, gate bias) | Rows passing | Worst peak | FET energy / peak power | Max \|VGS\| | Ramp | Drop at 40 mA |
+| --- | --- | --- | --- | --- | --- | --- |
+| 220 nF, 22 nF, 100 kΩ (generic, from `limiter.py`) | 12 of 24 | 515 mA | 1.62 mJ / 4.31 W | 6.15 V | ≤9.3 ms | 0.370 V |
+| 470 nF, 10 nF, 220 kΩ (retuned) | 24 of 24 | 111 mA | 1.70 mJ / 0.72 W | 5.79 V | ≤20.9 ms | 0.370 V |
+
+The present entry drops 0.369 V against the 0.538 V budget. The generic network fails with real low-threshold
+parts because its capacitive divider lifts the gate to about 1.15 V at the edge. AO3401A SOA (10 ms line about
+0.4–0.5 A at 10 V) and its transient thermal impedance (about 2.4 K rise) cover the ramp, read from typical
+curves. These parts have no owner bundle yet; this is an architecture option for the author, not a fitted change.
+
+### A14 candidates
