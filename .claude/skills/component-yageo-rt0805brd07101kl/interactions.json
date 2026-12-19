@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "interactions": [
+    {
+      "interaction_id": "int-rt0805brd07101kl-input-terminations",
+      "record_ids": [
+        "rec-rt0805brd07101kl"
+      ],
+      "fact_ids": [
+        "fact-rt0805brd07101kl-tolerance-tcr",
+        "fact-rt0805brd07101kl-stability"
+      ],
+      "conditions": "R7/R9 terminate IN and CV against the source and TMUX7412F switch resistance (about 125 Ohm with a 100 Ohm source); 101 kOhm restores the unity gain/CV row under the A2.1 corners (A15 rt101k_terms, 6.9 ppm margin). Long-term drift (life test limit 0.5 %) exceeds that margin and is not in the A2.1 corner set.",
+      "verdict": "NEEDS BENCH"
+    }
+  ]
+}

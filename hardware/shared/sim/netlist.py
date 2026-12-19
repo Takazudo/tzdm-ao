@@ -119,7 +119,7 @@ def number(value: str) -> float:
 R_CLASSES = (
     (r'RC0603FR-07[0-9RKM]+L', r'[0-9.]+[kM]? 1%', 'general'),
     (r'AC1210FR-07[0-9RKM]+L', r'[0-9.]+[kM]? 1% 1210', 'general'),
-    (r'RT0603BRD07[0-9RKM]+L', r'[0-9.]+[kM]? 0\.1%', 'precision'),
+    (r'RT0(?:603|805)BRD07[0-9RKM]+L', r'[0-9.]+[kM]? 0\.1%', 'precision'),
     (r'FRC32C2B2R2JTP', r'2\.2 5% fusible', 'fusible'),
 )
 # Matched thin-film arrays (owner bundle component-vishay-acas-at-arrays, pin-map and facts
@@ -212,8 +212,8 @@ def classify(comps: dict[str, Comp]):
             elems.append(('CLAMP2', ref, n['1'], n['3'], n['2'], 'BAV199_LEAK'))
         elif s == '1N4148W' and c.mpn == '1N4148W':
             elems.append(('DL', ref, n['2'], n['1'], 'W1N4148W_LEAK'))
-        elif s == 'APHHS1005QWF-D' and c.mpn == 'APHHS1005QWF/D':
-            elems.append(('LED', ref, n['2'], n['1'], 'D_APHHS1005QWF_D'))
+        elif s == 'XL-1005UWC' and c.mpn == 'XL-1005UWC':
+            elems.append(('LED', ref, n['2'], n['1'], 'D_XL1005UWC_BOUND33'))
         elif s == 'APG1005SEC-E-T' and c.mpn == 'APG1005SEC/E-T':
             elems.append(('LED', ref, n['2'], n['1'], 'D_APG1005SEC_E_T'))
         elif s == 'OPA4197IPWR':

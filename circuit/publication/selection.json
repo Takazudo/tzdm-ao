@@ -23,7 +23,6 @@
     "rec-ref5050aidgkr",
     "rec-tmux7412frrpr",
     "rec-ss14-e3-61t",
-    "rec-aphhs1005qwf-d",
     "rec-apg1005sec-e-t",
     "rec-wqp518ma",
     "rec-pz254v-12-10p",
@@ -33,7 +32,9 @@
     "rec-semtech-1n4148w-c81598",
     "rec-ac1210fr-07499rl",
     "rec-ptv09a-4025f-b103",
-    "rec-rt0603brd07100kl"
+    "rec-rt0603brd07100kl",
+    "rec-xl-1005uwc-c20613596",
+    "rec-rt0805brd07101kl"
   ],
   "sourceIds": [
     "src-acasa1003u1003p1at-a2-limits",
@@ -88,8 +89,6 @@
     "src-ss14-e3-61t-ds",
     "src-ss14-e3-61t-project",
     "src-ss14-e3-61t-lcsc",
-    "src-aphhs1005qwf-d-ds",
-    "src-aphhs1005qwf-d-project",
     "src-apg1005sec-e-t-ds",
     "src-apg1005sec-e-t-project",
     "src-apg1005sec-e-t-lcsc",
@@ -140,7 +139,17 @@
     "src-rt0603brd07100kl-specsheet",
     "src-rt0603brd07100kl-jlcpcb",
     "src-rt0603brd07100kl-a14-catalog",
-    "src-rt0603brd07100kl-project"
+    "src-rt0603brd07100kl-project",
+    "src-xl-1005uwc-c20613596-ds",
+    "src-xl-1005uwc-c20613596-primary-unavailable",
+    "src-xl-1005uwc-c20613596-jlcpcb",
+    "src-xl-1005uwc-c20613596-a14-catalog",
+    "src-xl-1005uwc-c20613596-project",
+    "src-rt0805brd07101kl-ds",
+    "src-rt0805brd07101kl-specsheet",
+    "src-rt0805brd07101kl-jlcpcb",
+    "src-rt0805brd07101kl-catalog",
+    "src-rt0805brd07101kl-project"
   ],
   "linkableSourceIds": [
     "src-acasa1003u1003p1at-ds",
@@ -177,8 +186,6 @@
     "src-ss14-e3-61t-ds",
     "src-ss14-e3-61t-project",
     "src-ss14-e3-61t-lcsc",
-    "src-aphhs1005qwf-d-ds",
-    "src-aphhs1005qwf-d-project",
     "src-apg1005sec-e-t-ds",
     "src-apg1005sec-e-t-project",
     "src-apg1005sec-e-t-lcsc",
@@ -211,7 +218,12 @@
     "src-ptv09a-4025f-b103-project",
     "src-rt0603brd07100kl-ds",
     "src-rt0603brd07100kl-specsheet",
-    "src-rt0603brd07100kl-project"
+    "src-rt0603brd07100kl-project",
+    "src-xl-1005uwc-c20613596-ds",
+    "src-xl-1005uwc-c20613596-project",
+    "src-rt0805brd07101kl-ds",
+    "src-rt0805brd07101kl-specsheet",
+    "src-rt0805brd07101kl-project"
   ],
   "documentSelections": [
     {
@@ -320,11 +332,6 @@
       "documentKind": "datasheet"
     },
     {
-      "recordId": "rec-aphhs1005qwf-d",
-      "sourceId": "src-aphhs1005qwf-d-ds",
-      "documentKind": "datasheet"
-    },
-    {
       "recordId": "rec-apg1005sec-e-t",
       "sourceId": "src-apg1005sec-e-t-ds",
       "documentKind": "datasheet"
@@ -373,6 +380,16 @@
       "recordId": "rec-rt0603brd07100kl",
       "sourceId": "src-rt0603brd07100kl-ds",
       "documentKind": "datasheet"
+    },
+    {
+      "recordId": "rec-xl-1005uwc-c20613596",
+      "sourceId": "src-xl-1005uwc-c20613596-ds",
+      "documentKind": "datasheet"
+    },
+    {
+      "recordId": "rec-rt0805brd07101kl",
+      "sourceId": "src-rt0805brd07101kl-ds",
+      "documentKind": "datasheet"
     }
   ],
   "documentExceptions": [
@@ -382,8 +399,8 @@
     }
   ],
   "expect": {
-    "records": 33,
-    "sources": 105,
+    "records": 34,
+    "sources": 113,
     "integrationRules": 0,
     "packages": 0
   }

@@ -14,6 +14,8 @@
 .model D_BAV199_MAXVF D (IS=3.7745e-14 N=1.46 RS=1.08 EG=1.11 XTI=3 CJO=1.6p M=0.3 TT=1u BV=85 IBV=100u)
 * D_SS14_TYP: Vishay SS14 typical Fig. 3 approximate readings; 3 points, rms residual 2.1 mV
 .model D_SS14_TYP D (IS=3.1177e-07 N=1.00 RS=0.07 EG=0.69 XTI=2 CJO=200p M=0.5 TT=10n BV=40 IBV=0.2m)
+* D_XL1005UWC_BOUND33: XL-1005UWC bounding model, VF 3.3 V at 0.53 mA (pessimistic for driver headroom)
+.model D_XL1005UWC_BOUND33 D (IS=3.053e-13 N=6 RS=10 EG=2.8 XTI=3 CJO=20p BV=9 IBV=1u)
 .subckt BAT54_LEAK a k params: lks=1
 D1 a k D_BAT54_MAXVF
 BLK k a I={lks*(0.3u+0.05u*0.5*(v(k,a)+sqrt(v(k,a)*v(k,a)+1e-4)))*exp(0.0652*(temper-25))*tanh(v(k,a)/0.05)}

@@ -12,14 +12,14 @@
           "name": "K",
           "footprint_pad": "1",
           "function": "cathode",
-          "net": "D9: LIN_N; D14: LCV_N; D19: LOUT_N"
+          "net": "historical (retired in A18, #40; no current placement): D9: LIN_N; D14: LCV_N; D19: LOUT_N"
         },
         {
           "symbol_pin": "2",
           "name": "A",
           "footprint_pad": "2",
           "function": "anode",
-          "net": "D9: LIN_P; D14: LCV_P; D19: LOUT_P"
+          "net": "historical (retired in A18, #40; no current placement): D9: LIN_P; D14: LCV_P; D19: LOUT_P"
         }
       ],
       "reviewed_by": "not independently reviewed; prepared by evidence worker E2 from datasheet and kicad-cli netlist export"

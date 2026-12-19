@@ -94,6 +94,11 @@ def lib():
         isat, n, rs, rms = fit(pts)
         lines.append(f'* {name}: {note}; {len(pts)} points, rms residual {rms*1000:.1f} mV')
         lines.append(f'.model {name} D (IS={isat:.4e} N={n:.2f} RS={rs:.2f} {extra})')
+    # XINGLIGHT XL-1005UWC (A18): the data sheet tabulates VF 2.6-3.3 V at 20 mA only, with no curve near the 0.53 mA
+    # lamp current (owner bundle component-xinglight-xl-1005uwc). Bounding model, not a fit: VF = 3.3 V at 0.53 mA,
+    # N = 6 for a soft knee, the same bound A15 used for the candidate (a15.py LED_BOUND).
+    lines.append('* D_XL1005UWC_BOUND33: XL-1005UWC bounding model, VF 3.3 V at 0.53 mA (pessimistic for driver headroom)')
+    lines.append('.model D_XL1005UWC_BOUND33 D (IS={:.4g} N=6 RS=10 EG=2.8 XTI=3 CJO=20p BV=9 IBV=1u)'.format(0.53e-3 / math.exp(3.3 / (6 * 0.025852))))
     # BAT54 reverse leakage: typical Fig. 2 readings (25 C 0.3 uA @1 V .. ~1.75 uA @30 V, x~50 per 60 K) scaled by
     # LKS so that LKS=1 is typical and LKS=1.29 meets Table 7's 2 uA @25 V maximum at 25 C. Over-temperature
     # maxima are not published; LKS corners are study assumptions.

@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "skill": "component-yageo-rt0805brd07101kl",
+  "records": [
+    {
+      "record_id": "rec-rt0805brd07101kl",
+      "line_id": "line-rt0805brd07101kl",
+      "kind": "standalone",
+      "parent_record_id": null,
+      "mpn": "RT0805BRD07101KL",
+      "manufacturer": "YAGEO",
+      "lcsc": "C7302896",
+      "package": "0805",
+      "source_ids": [
+        "src-rt0805brd07101kl-ds",
+        "src-rt0805brd07101kl-specsheet",
+        "src-rt0805brd07101kl-jlcpcb",
+        "src-rt0805brd07101kl-catalog",
+        "src-rt0805brd07101kl-project"
+      ],
+      "fact_ids": [
+        "fact-rt0805brd07101kl-manufacturer",
+        "fact-rt0805brd07101kl-orderable-identity",
+        "fact-rt0805brd07101kl-ratings",
+        "fact-rt0805brd07101kl-tolerance-tcr",
+        "fact-rt0805brd07101kl-stability",
+        "fact-rt0805brd07101kl-dimensions",
+        "fact-rt0805brd07101kl-lcsc-identity",
+        "fact-rt0805brd07101kl-procurement",
+        "fact-rt0805brd07101kl-selection",
+        "fact-rt0805brd07101kl-mechanical-fit"
+      ],
+      "interaction_ids": [
+        "int-rt0805brd07101kl-input-terminations"
+      ],
+      "open_domains": [
+        "procurement",
+        "mechanical fit"
+      ]
+    }
+  ]
+}

@@ -22,7 +22,6 @@ OUT = Path(__file__).with_name('observations.json')
 SEARCH = 'https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList'
 # Extra search keywords for lines without a verified listing; the MPN itself is always searched.
 EXTRA = {
-    'line-aphhs1005qwf-d': ['APHHS1005QWF', 'APHHS1005QWF-D'],
     'line-wqp518ma': ['WQP-WQP518MA'],
 }
 

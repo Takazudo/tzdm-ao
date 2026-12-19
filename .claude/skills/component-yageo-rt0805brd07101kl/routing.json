@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "routes": [
+    {
+      "route_id": "route-rt0805brd07101kl",
+      "record_id": "rec-rt0805brd07101kl",
+      "aliases": {
+        "mpn": [
+          "RT0805BRD07101KL"
+        ],
+        "lcsc": [
+          "C7302896"
+        ],
+        "manufacturer": [
+          "YAGEO"
+        ],
+        "function": [
+          "IN and CV termination precision resistor"
+        ]
+      },
+      "positive": [
+        "check RT0805BRD07101KL pinout",
+        "IN and CV termination precision resistor RT0805BRD07101KL"
+      ],
+      "negative": [
+        "check unrelated part ZZ9999 pinout"
+      ]
+    }
+  ]
+}

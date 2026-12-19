@@ -18,7 +18,7 @@
        (pin passive line (at 5.08 -2.54 180) (length 2.54) (name "Tip-normal" (effects (font (size 1.27 1.27)))) (number "TN" (effects (font (size 1.27 1.27)))))
       )
      )
-  (symbol "APHHS1005QWF-D"
+  (symbol "XL-1005UWC"
           (in_bom yes)
           (on_board yes)
           (property
@@ -35,7 +35,10 @@
             (at 0 -5.08 0)
             (effects (font (size 1.27 1.27) ) )
           )
-          (property "Footprint" "tzdm-ao:LED0402-Kingbright-White"
+          (property "Description" "White LED 0402, pin 1 cathode" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+      (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+      (property "Value" "XL-1005UWC" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+      (property "Footprint" "tzdm-ao:LED0402-XL-1005UWC"
             (id 2)
             (at 0 -7.62 0)
             (effects (font (size 1.27 1.27) ) hide)
@@ -47,20 +50,20 @@
             (at 0 -10.16 0)
             (effects (font (size 1.27 1.27) ) hide)
           )
-          (property "LCSC" ""
+          (property "LCSC" "C20613596"
             (id 5)
             (at 0 -12.70 0)
             (effects (font (size 1.27 1.27) ) hide)
           )
-          (property "MPN" "APHHS1005QWF/D"
+          (property "MPN" "XL-1005UWC"
             (at 0 0 0)
             (effects (font (size 1.27 1.27)) (hide yes))
           )
-          (property "Manufacturer" "Kingbright"
+          (property "Manufacturer" "XINGLIGHT"
             (at 0 0 0)
             (effects (font (size 1.27 1.27)) (hide yes))
           )
-          (symbol "APHHS1005QWF-D_0_1"
+          (symbol "XL-1005UWC_0_1"
             (polyline
               (pts
                 (xy -3.81 3.30) (xy -2.79 2.79) (xy -3.30 2.29) (xy -3.81 3.30)
