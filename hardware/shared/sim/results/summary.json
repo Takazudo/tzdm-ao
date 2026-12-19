@@ -1,5 +1,5 @@
 {
- "netlist_connectivity_sha256": "0c76e48b9243cb87c082c8642294561a04f5ec3e6438c80146b3c1adacdf3757",
+ "netlist_connectivity_sha256": "063fccaa578ea7ff54cdc99caa7349d2e5fc7541cf3cc815688f4d02cc72384e",
  "vendor_models": [
   {
    "id": "SBOMA34",
@@ -48,11 +48,13 @@
   }
  ],
  "scripts_sha256": {
+  "a15.py": "e375b7f444dbb9dfc02174fd2b82f5d6b16f7b9e7ead214d818ec674a800e4b5",
+  "a15_analytic.py": "08770dd7508f2ebf29208bc24753678b38356f7a3b3220ea4116e77d2eb2292a",
   "bench.py": "e4c7ac91e4eec33330bb52f4e77a0e2913932f41c2da5b956190ad2a85763a2d",
   "benches.py": "c31f166f3110b78a8d94b17ffd0423eeb7480d3e01f165ba8461b53efa818592",
   "circuit.py": "a537f4fb858a9a057e13e538e198f1391fa849622ce88470392280b686154c33",
   "limiter.py": "3b65af1e4dba5a93c9f9035b6eee8ef3a5ec303c7778dbb2515a291301afc649",
-  "netlist.py": "ec2a5edcba08e155a6ccda5c21bf6a85edb0072d0133e071a6bf04241a1066f6",
+  "netlist.py": "33fc386bb58784219737fc11ddea1ce403b78ad222cf2a76e5efacbb4aa0da16",
   "run.py": "6cdab2963e0cd2ae89542b3430f476ff9b0030c0ae07acf7d485b9fac6950053",
   "fitted-diodes.lib": "3efd4ed2deda416e68c06c9319b51b4af891a6ed894b9bb658d6b3a230f40ae1",
   "tmux7412f-behavioral.lib": "c313b62e5fef21b1d0fac28b54674699c84329dd224ebbbe22b23315d0bd09e2"
