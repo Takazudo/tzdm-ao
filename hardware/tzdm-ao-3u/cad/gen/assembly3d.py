@@ -60,7 +60,9 @@ CFG = dict(
         'WQP518MA terminal sections and sleeve-tab bend not dimensioned (A7 hold); nut, washer and thread pitch UNSOURCED.',
         'gen/stack.py counts the jack thread beyond the panel front as 4.5 - 1.6 = 2.9; the drawing puts the 1.0 collar '
         'inside the 1.6 panel, so the model gives 3.9 and 1.0 more spare past the nut. Conservative, but the stack needs review.',
-        'Mated 2x5 IDC socket outline and height, cable bend volume and the M3 standoff are trials or envelopes.',
+        'Mated socket: Wurth 61201023021 drawing outline (17.38 x 6.0, key 1.0 x 3.70 on either side) with the strain-relief '
+        'height scaled (18.2 above the rear); the real cable socket and its key side are unchecked. Cable bend volume and the '
+        'M3 standoff are trials or envelopes. See hardware/shared/test/connector/j4-connector.json.',
         'Passive, diode and IC bodies are courtyard envelopes; light guides, knobs, the front M3 screw and plugs are not modelled.',
     ],
 )

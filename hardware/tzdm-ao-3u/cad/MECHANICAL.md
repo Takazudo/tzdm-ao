@@ -46,7 +46,7 @@ Assembly: JLCPCB Standard PCBA is required. It is the only two-sided service, an
 | Card B face Z | 9.8 | 10.2 |
 | THT lead tips (3.5 terminal) | 12.5 | 12.9 |
 | Bare electronics including the J4 header (2.5 insulator + 6.0 pins, ±0.2) | 18.3 | 18.9 |
-| Installed with a mated 10-pin IDC socket and bend volume (trial 12/10, worst 13/12) | 31.8 | 35.2 |
+| Installed with a mated 10-pin IDC socket and bend volume (Würth 61201023021 with strain relief 18.2/19.1, scaled; bend trial 10/12) | 38.0 | 41.3 |
 | Pot shaft beyond panel front (L 20 ±0.5) | 9.4 | 8.44 |
 | Jack thread beyond panel front (4.5 ±0.15) | 2.9 | 2.59 |
 | Thread spare after 0.3 washer and 1.8 nut (assumed) | 0.8 | 0.39 |
@@ -68,7 +68,7 @@ Rails: no Doepfer source gives rail lip dimensions. A2's 0.15 lip uncertainty is
 `/usr/bin/python3 hardware/tzdm-ao-3u/cad/gen/assembly3d.py` builds `cad/assembly/tzdm-ao-3u-assembly.glb` (card, panel and part models) and `cad/assembly/manifest.json` from the card and panel files it is given (`--board`, `--panel`). `--check` rebuilds in a temp directory and requires byte equality. The outputs live outside `cad/fab/` because `gen/fab.py` replaces that directory as a whole. `gen/build.sh` runs it last. The geometry and checks are shared with 1U in `hardware/shared/gen/model_geometry.py`; receipts are in `circuit/cad-receipts/geom-*.receipt.json`.
 
 - **Drawing-derived:** PTV09A housing, front plate and D-shaft; WQP518MA body, collar, M6 bushing and sleeve tab; the PZ254V-12-10P insulator, pins and tails; the 0402 LEDs. Their dimensions and sources are listed in `hardware/tzdm-ao-1u/test/mechanical.md`.
-- **Labelled envelopes:** every other part (courtyard × sourced or class height), through-card leads, the MH1 M3 standoff (Ø6.35 across corners, 9.0), trial jack nuts and washers, and the mated 10-pin IDC socket and bend volume.
+- **Labelled envelopes:** every other part (courtyard × sourced or class height), through-card leads, the MH1 M3 standoff (Ø6.35 across corners, 9.0), trial jack nuts and washers, the mated 10-pin IDC socket (Würth 61201023021 outline, key drawn on both sides, strain-relief height scaled) and the trial bend volume.
 
 | Check | Result |
 | --- | --- |
@@ -76,11 +76,11 @@ Rails: no Doepfer source gives rail lip dimensions. A2's 0.15 lip uncertainty is
 | Panel axes (pots, jacks, LEDs) | 0.000 offset (limit 0.05) |
 | Bore radial, nominal / worst | 0.40 / 0.075 jacks, 0.40 / 0.15 pots |
 | Light guide column (Ø1.8 trial, centred in the bore) | D9, D14 clear by 0.45. D19 and D20 overlap the **courtyard envelopes** of D16/D17 by up to 0.15; the bodies are not modelled, so this is a hold, not a collision |
-| J4 mated socket | no rear body within 1.0 at socket height; R2 lies under the socket outline at board level. The socket overhangs the card edge by 0.33 but stays 0.07 inside the panel face. J4 tails reach 2.2 in front of the card face, clear of the J1 body |
+| J4 mated socket | no rear body within 1.0 at socket height; R2 lies under the socket outline at board level. The 6.0 body overhangs the card edge by 0.13 and stays 0.27 inside the panel face. A key on the pin-1 column side projects 0.73 (1.18 worst) beyond the panel face into the neighbour's space at 12.3–19.2 behind the panel (`hardware/shared/test/connector/j4-connector.json`). J4 tails reach 2.2 in front of the card face, clear of the J1 body |
 | Pot shaft beyond the panel front, nominal / worst | 9.40 / 8.44; knob engagement 7.0 |
 | Jack bushing beyond the panel front | 3.9; thread past the trial nut 1.80 / 1.04 |
 | Pot body front to the panel rear | **1.00 / 0.20** (6.8 + 1.2 housing, assumed ±0.5: hold) |
-| Depth, bare / installed | 18.3 / 31.8 nominal, 18.9 / 35.2 worst (equal to the stack above) |
+| Depth, bare / installed | 18.3 / 38.0 nominal, 18.9 / 41.3 worst (equal to the stack above) |
 
 Negative cases, each rejected: jack shifted 0.3, pot shifted 0.5, LED shifted 0.3, panel moved 1.5 towards the card, a body in a light column, a rear body beside the J4 socket, an SMD under a pot, a pot shaft 6 mm shorter.
 
@@ -88,7 +88,7 @@ Holds:
 
 - **PTV09A depth.** The drawing's side view gives 6.8 + 1.2 lugs from the seating face. `check_board.py` and `stack.py` use the vertical "6.0 ± 0.5" as the depth (pot front 3.0 behind the panel). The model leaves 1.0 to the panel rear.
 - **Jack thread.** `stack.py` counts 4.5 − 1.6 = 2.9 of thread in front of the panel. The drawing puts the 1.0 collar inside the 1.6 panel, so 3.9 projects, and the spare past the nut is 1.0 larger than the table above. That is conservative, but the stack needs review.
-- Scaled or trial: PTV09A body bottom, front-plate height and lead tips; WQP518MA nut, washer and terminal sections; IDC socket size and mated height; bend volume; standoff size. The PZ254V drawing is an LCSC-hosted mirror, so its dimensions are NEEDS BENCH.
+- Scaled or trial: PTV09A body bottom, front-plate height and lead tips; WQP518MA nut, washer and terminal sections; IDC socket strain-relief height (scaled) and the real cable's socket; bend volume; standoff size. The PZ254V drawing is an LCSC-hosted mirror, so its dimensions are NEEDS BENCH.
 - The front M3 screw, knobs and light guides are not modelled.
 
 ## Open before release

@@ -1,0 +1,148 @@
+{
+  "schema_version": 1,
+  "coverage": [
+    {
+      "coverage_id": "cov-61201023021-exact-orderable-identity",
+      "record_id": "rec-61201023021",
+      "domain": "exact orderable identity",
+      "status": "OPEN",
+      "reason": "Only a distributor-hosted copy of the maker PDF was inspected.",
+      "fact_ids": [
+        "fact-61201023021-manufacturer",
+        "fact-61201023021-orderable-identity"
+      ],
+      "blocking_fact_ids": [
+        "fact-61201023021-orderable-identity"
+      ]
+    },
+    {
+      "coverage_id": "cov-61201023021-pinout",
+      "record_id": "rec-61201023021",
+      "domain": "pinout",
+      "status": "COVERED",
+      "reason": "Contact numbering on the drawing; bus map applied in the fault matrix.",
+      "fact_ids": [
+        "fact-61201023021-key-side"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-61201023021-electrical-limits",
+      "record_id": "rec-61201023021",
+      "domain": "electrical limits",
+      "status": "COVERED",
+      "reason": "Connector ratings retained (not a harness rating).",
+      "fact_ids": [
+        "fact-61201023021-ratings"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-61201023021-package-and-land",
+      "record_id": "rec-61201023021",
+      "domain": "package and land",
+      "status": "COVERED",
+      "reason": "Outline and key from the drawing; no land (cable part).",
+      "fact_ids": [
+        "fact-61201023021-body"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-61201023021-mechanical-fit",
+      "record_id": "rec-61201023021",
+      "domain": "mechanical fit",
+      "status": "OPEN",
+      "reason": "Offline geometry only; key-side and seating need a real cable.",
+      "fact_ids": [
+        "fact-61201023021-fit"
+      ],
+      "blocking_fact_ids": [
+        "fact-61201023021-fit"
+      ]
+    },
+    {
+      "coverage_id": "cov-61201023021-procurement",
+      "record_id": "rec-61201023021",
+      "domain": "procurement",
+      "status": "OPEN",
+      "reason": "External part, not checked.",
+      "fact_ids": [
+        "fact-61201023021-procurement"
+      ],
+      "blocking_fact_ids": [
+        "fact-61201023021-procurement"
+      ]
+    },
+    {
+      "coverage_id": "cov-61201023021-selection",
+      "record_id": "rec-61201023021",
+      "domain": "selection",
+      "status": "COVERED",
+      "reason": "Reference envelope candidate; no fitted placements.",
+      "fact_ids": [
+        "fact-61201023021-selection"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-a-100bm10-exact-orderable-identity",
+      "record_id": "rec-a-100bm10",
+      "domain": "exact orderable identity",
+      "status": "COVERED",
+      "reason": "Maker accessories page names A-100BM10.",
+      "fact_ids": [
+        "fact-a-100bm10-identity"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-a-100bm10-pinout",
+      "record_id": "rec-a-100bm10",
+      "domain": "pinout",
+      "status": "COVERED",
+      "reason": "Red wire -12 V, bottom.",
+      "fact_ids": [
+        "fact-a-100bm10-polarity"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-a-100bm10-package-and-land",
+      "record_id": "rec-a-100bm10",
+      "domain": "package and land",
+      "status": "OPEN",
+      "reason": "Socket geometry unpublished.",
+      "fact_ids": [
+        "fact-a-100bm10-socket-geometry"
+      ],
+      "blocking_fact_ids": [
+        "fact-a-100bm10-socket-geometry"
+      ]
+    },
+    {
+      "coverage_id": "cov-a-100bm10-mechanical-fit",
+      "record_id": "rec-a-100bm10",
+      "domain": "mechanical fit",
+      "status": "OPEN",
+      "reason": "Real cable not checked.",
+      "fact_ids": [
+        "fact-a-100bm10-fit"
+      ],
+      "blocking_fact_ids": [
+        "fact-a-100bm10-fit"
+      ]
+    },
+    {
+      "coverage_id": "cov-a-100bm10-selection",
+      "record_id": "rec-a-100bm10",
+      "domain": "selection",
+      "status": "COVERED",
+      "reason": "Named commercial cable; candidate only.",
+      "fact_ids": [
+        "fact-a-100bm10-selection"
+      ],
+      "blocking_fact_ids": []
+    }
+  ]
+}

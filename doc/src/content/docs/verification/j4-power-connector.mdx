@@ -1,0 +1,102 @@
+---
+title: "J4 power connector"
+description: "J4 pinout, the reference IDC socket and cable, keyed fit on both boards, the pin-contact fault matrix and power-off installation."
+sidebar_position: 2
+---
+
+Every result here is offline geometry or net bookkeeping on committed files. Nothing was assembled, mated or measured, and no energized misconnection test was run or is prescribed. The analysis is `hardware/shared/test/connector/j4_connector.py`; its report is `hardware/shared/test/connector/j4-connector.json`, and `--check` rebuilds and compares it.
+
+## J4 pinout matches the Eurorack bus on both boards
+
+The native PCB and the schematic netlist agree on both variants: pins 1–2 `NEG_RAW` (−12 V, red stripe), 3–8 `AGND`, 9–10 `POS_RAW` (+12 V). Pins 1–2 sit at the bottom edge of the installed module, so the stripe is down. D1 (A `POS_RAW`, K `POS_D`) and D2 (K `NEG_RAW`, A `NEG_D`) follow the header, then R1 and R2. The board nets match the Doepfer bus figure; the owner fact for that order stays `NEEDS BENCH` until a real cable is checked.
+
+| Pin | Net | Bus line |
+| --- | --- | --- |
+| 1, 2 | NEG_RAW | −12 V, red stripe |
+| 3–8 | AGND | GND |
+| 9, 10 | POS_RAW | +12 V |
+
+## The reference socket is the Würth 61201023021; the cable is the Doepfer A-100BM10
+
+The 15.4 × 6.4 mm trial socket is replaced by the Würth WR-BHD 61201023021, a 2×5 IDC socket with strain relief. From its drawing (rev 001.001, DIN ISO 2768-1m): length 17.38 ± 0.15 mm, width 6.0 mm, 7.0 mm over the 1.0 mm polarising key, key length 3.70 ± 0.15 mm, body height 6.9 mm. The strain-relief top is scaled from the drawing, not dimensioned, so the mated height of 18.2 mm above the board rear carries a ±0.9 mm project tolerance. The drawing was read from a distributor mirror because the Würth host refused the download, so its facts are `UNVERIFIED` provenance with verdict `NEEDS BENCH`.
+
+The Doepfer A-100BM10 (10-to-16 pin, 20 cm) is the named commercial cable. Doepfer publishes its polarity (red wire −12 V, pointing down) but not its socket make or outline; the Würth envelope stands in for it. Both are candidate records in `component-wurth-wr-bhd-idc-socket` with no placements and no LCSC code. They are external parts, not on either BOM.
+
+## Installed depth rises to 38.0 mm with a strain-relief socket
+
+| Height above the panel rear | Nominal | Worst |
+| --- | --- | --- |
+| Board rear | 9.8 mm | — |
+| Socket without strain relief | 19.2 mm | 19.85 mm (1U), 20.0 mm (3U) |
+| Socket with strain relief | 28.0 mm | 29.15 mm (1U), 29.3 mm (3U) |
+| Installed, with the 10 mm bend trial | 38.0 mm | 41.15 mm (1U), 41.3 mm (3U) |
+
+The earlier 31.8 mm figure assumed the trial socket. The bend allowance (10 ± 2 mm) is still a trial. Both 3D assemblies and stack drawings now use the Würth envelope.
+
+## 3U: an outward key sits 0.73 mm beyond the panel face
+
+J4's pin-1 column is 3.27 mm from the panel edge. The key side follows how the cable was crimped, not this board, so both sides were modelled.
+
+| Key faces | Key beyond the panel face | Body beyond the panel face |
+| --- | --- | --- |
+| Pin-1 column (outward) | 0.73 mm, 1.18 mm worst | −0.27 mm, −0.02 mm worst |
+| Pin-2 column (inward) | −0.27 mm, −0.02 mm worst | inside |
+
+The 4HP panel is 20.00 mm on a 20.32 mm allotment, so an outward key intrudes 0.41 mm (1.18 mm worst) into the neighbour's allotment, in the band 12.3–19.2 mm behind the panel. Whether it touches depends on how both panels sit in their rails. Verdict: `NEEDS BENCH`. In the worst case the socket body also overlaps the D1 courtyard envelope by 0.12 mm in plan and 0.24 mm in height (SMA 2.44 mm against a 2.3 mm socket face).
+
+## 1U: the RV1/RV2 tab trim stays, cut to 1.6 mm or shorter
+
+On the 14HP card the socket body clears the RV1.5 and RV2.4 tab pads by 0.5 mm (0.25 mm worst), but the key lands over one tab end in plan by 0.5 mm (0.95 mm worst), whichever way the key faces. Untrimmed, the tabs reach 3.0 mm past the rear and overlap the key height by 0.5 mm (0.8 mm worst). A 2.0 mm cut leaves 0.5 mm nominal and −0.1 mm worst with the ±0.3 mm trim tolerance trial. Cutting to 1.9 mm gives zero worst margin; 1.6 mm or shorter is recommended. The trim stays a manual, fixtured step. Verdict: `NEEDS BENCH`.
+
+## No J4 position or rotation clears either board
+
+A 0.25 mm grid scan moved J4 over each card, as placed and turned 90°, nominal and worst, against fixed parts, mounting-hole standoffs and other through-hole pads. It found 0 feasible positions in all four cases on both boards. On 3U, moving J4 inward by 1.2 mm or more puts its tails into the J1 body and the key over the J1 terminals; turning it is blocked by the LEDs and MH1.
+
+## Shrouded headers do not fit
+
+XFCN BH254VS-10P, BOOMELE 2.54-2*5P (C5665) and XUNPU IDC2.54-01-05PZS (C7501626) all have a 20.3 × 8.9 mm body by their owner records. Neither card has that footprint free of pot and jack pins, so the unshrouded PZ254V-12-10P stays.
+
+## Nonconductive end stops would limit a row slip to 0.8 mm, but their zones are occupied
+
+Two blocks 5.0 mm wide (the header insulator), 1.2 mm long and at least 5.5 mm high, with inner faces 0.25 mm beyond the worst socket length, would stop a one-row slip. They do not stop a column slip.
+
+| Board | Pin-1 end zone | Occupied by | Pin-9 end zone | Occupied by |
+| --- | --- | --- | --- | --- |
+| 1U | x 135.10–140.10, y 128.915–130.115 | TP3, TP4 | x 135.10–140.10, y 109.535–110.735 | C3, TP2 |
+| 3U | x 100.77–105.77, y 109.27–110.47 | free | x 100.77–105.77, y 89.89–91.09 | TP1, TP3 |
+
+Coordinates are KiCad board millimetres. Reserving these zones is a recommendation for the layout tasks; no board file was changed.
+
+## A one-row shift shorts a rail to ground ahead of D1/D2
+
+The matrix covers the 10-pin socket and a wrong-end 16-pin socket, row shifts −2 to +2, column shifts −1 to +1, turned 180° and mirrored crimps.
+
+| Socket | Correct | Correct, half contacts | Blocked | Bus short |
+| --- | --- | --- | --- | --- |
+| 10-pin | 2 | 4 | 6 | 48 |
+| 16-pin, wrong end | 2 | 4 | 6 | 60 |
+
+D1 and D2 block only a fully reversed socket: both are reverse-biased by 12 V. Any row shift lands a −12 V or +12 V contact on a J4 `AGND` pin, which joins that bus rail to ground through J4 copper before D1/D2 or R1/R2. The supply's own protection is the only limit. A column shift with the rows aligned keeps the right nets on half the contacts. The matrix is bookkeeping only: it states no currents and claims nothing about survival.
+
+## Marking: 3U lacks a stripe word at J4
+
+The 1U rear silkscreen has "+12 / GND / −12 STRIPE". The 3U rear has only "−12" by pin 1 and "+12" by pin 9. Add a "RED STRIPE" word or a bar beside pins 1–2 on 3U B.SilkS, and keep a pin-1 marker on both. This is a recommendation for the layout tasks.
+
+## Install the cable with the power off
+
+1. Switch the case supply off and unplug it.
+2. Find the red stripe on the cable; on the A-100BM10 it is the −12 V wire.
+3. Hold the module with the jacks up. Seat the 10-pin socket on J4 with the stripe at the bottom, on pins 1–2, next to the "−12" mark.
+4. Check by eye that all five rows engage and no pin is left outside the socket at either end.
+5. On 3U, check that the socket key does not press on the neighbouring module.
+6. Plug the 16-pin end into the bus board with its stripe matching the bus board's −12 V mark, then switch on.
+
+## Physical checks remain open
+
+| Item | Verdict |
+| --- | --- |
+| Real A-100BM10 socket outline, key side and seated height | `NEEDS BENCH` |
+| 3U key against a real neighbouring module in a rack | `NEEDS BENCH` |
+| 1U tab trim length and repeatability | `NEEDS BENCH` |
+| Cable bend volume behind each panel | `NEEDS BENCH` |
+| Würth drawing from the manufacturer host | `UNSOURCED` |

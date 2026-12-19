@@ -8,7 +8,8 @@
 Needs KiCad's python (pcbnew reads the board and panel) and trimesh. The part geometry, its sources and fidelity
 labels, the board/panel transforms and every check live in hardware/shared/gen/model_geometry.py; this file holds
 only the 1U constants. Drawing-derived models: PTV09A, WQP518MA, PZ254V-12-10P, both LEDs. Everything else is a
-labelled envelope (courtyard x sourced height); the mated IDC socket, cable bend, nuts and washers are trial envelopes.
+labelled envelope (courtyard x sourced height); the mated IDC socket is the Wurth 61201023021 envelope (strain-relief
+height scaled), and the cable bend, nuts and washers are trial envelopes.
 Units mm in the report; the GLB is in metres like KiCad's.
 """
 from pathlib import Path
@@ -54,7 +55,9 @@ CFG = dict(
         'scaled from line work, not dimensioned.',
         'WQP518MA terminal sections (A7 hold) and the sleeve-tab bend are not dimensioned: rear terminals are pad-copper envelopes.',
         'WQP518MA nut, washer and thread pitch are UNSOURCED: nuts and washers are A2 trial envelopes.',
-        'Mated 2x5 IDC socket outline and height, cable bend volume: trials or envelopes.',
+        'Mated socket: Wurth 61201023021 drawing outline (17.38 x 6.0, key 1.0 x 3.70 on either side) with the strain-relief '
+        'height scaled (18.2 above the rear); the real cable socket and its key side are unchecked; cable bend volume trial. '
+        'See hardware/shared/test/connector/j4-connector.json.',
         'PZ254V-12-10P insulator centred on the stock KiCad pin field (family placement), dimensions from the XFCN drawing.',
         'Passive, diode and IC bodies are courtyard envelopes with sourced or class heights (ENVELOPE_HEIGHT), not models.',
         'Light guides, knobs and the plug barrels are not modelled; no fit is proven by this model.',

@@ -26,9 +26,9 @@ The smallest part arrangement needs 51.90 mm with A2 allowances, 2.20 mm more th
 
 The viewer shows the merged assembly export: board and panel from KiCad, and each part as its courtyard extruded to a sourced height. Those envelopes are not manufacturer models; the shared pot and jack models are not dimensionally faithful, so they are left out. Board-only and panel-only exports add the silkscreen. Nothing is downloaded until you press **Load 3D model**. The viewer recomputes each file's SHA-256 and refuses one that differs from the hash pinned at build time. Without WebGL it shows the KiCad renders. [Open the larger viewer](/viewer/tzdm-ao-1u/)
 
-## Depth: 18.3 mm bare, 31.8 mm installed (nominal)
+## Depth: 18.3 mm bare, 38.0 mm installed (nominal)
 
-Worst case is 18.75 mm bare and 35.05 mm with a mated 10-pin IDC socket and its bend volume. The socket and bend figures are trials.
+Worst case is 18.75 mm bare and 41.15 mm with a mated Würth 61201023021 strain-relief socket and its bend volume. The strain-relief height is scaled from the drawing and the bend volume is a trial. The keyed socket needs the RV1/RV2 tab ends cut to 1.6 mm or shorter; see [J4 power connector](/docs/verification/j4-power-connector/).
 
 ## KiCad DRC: 0 violations, 0 unconnected, 0 parity issues
 

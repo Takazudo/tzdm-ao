@@ -32,7 +32,7 @@ Each rail draws up to 5.3 A for a 1 µs J4 rise against the 150 mA limit. The li
 | PTV09A housing depth conflict (drawing 6.8 + 1.2 mm vs 6.0 in the depth stacks) and scaled model dimensions are holds; models are previews, not fit proof | Each variant's `test/assembly3d.json` |
 | 3U references and protected inputs run long with little AGND behind them; fixing needs a 3U placement change | [1U routing comparison](https://github.com/Takazudo/tzdm-ao/blob/bf5ab5387e87f80efb1cd9c62c1345822eee1d04/hardware/tzdm-ao-1u/test/routing-compare.md) |
 | 1U re-pack around the new J4: 1 of 10 100 nF decouplers within 2.1 mm of its pin (6 before), signal over tight AGND 71 % (79 %); a placement pass should recover them | `hardware/tzdm-ao-1u/test/board-review.md` |
-| J4 is unshrouded: D1/D2 block a reversed cable, but a socket shifted by one row is not covered. The cable part and length have no owner record | `hardware/tzdm-ao-1u/test/mechanical.md` |
+| J4 is unshrouded: D1/D2 block a reversed cable, but a one-row shift joins a rail to AGND ahead of them. No position clears a shroud; end-stop zones are occupied by test pads and C3; the 3U outward key sits 0.73 mm beyond the panel face; 1U tab cut must be 1.6 mm or shorter. Real-cable fit: NEEDS BENCH | [J4 power connector](/docs/verification/j4-power-connector/) |
 
 ## Next: decide inrush, then measure
 
