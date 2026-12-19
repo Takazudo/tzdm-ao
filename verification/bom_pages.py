@@ -30,7 +30,7 @@ SKILLS = '.claude/skills'
 SOURCING = 'verification/sourcing/sourcing.json'
 OUT = 'doc/src/content/docs/project/{variant}/bom.mdx'
 # Inputs commit of the rev A10 (1U) / A5-r2 (3U) labels: the CSVs and reports linked below are the ones hashed on each page.
-PINNED = '0310bcffc7b76df937b34148797dbc64f8d9efc1'
+PINNED = '787306ec100164658aad59d4b0253626d09d9da0'
 REPO = f'https://github.com/Takazudo/tzdm-ao/blob/{PINNED}/'
 REPO_TREE = REPO.replace('/blob/', '/tree/')
 
