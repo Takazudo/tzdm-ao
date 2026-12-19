@@ -29,7 +29,7 @@ SELECTION = 'circuit/publication/selection.json'
 SKILLS = '.claude/skills'
 SOURCING = 'verification/sourcing/sourcing.json'
 OUT = 'doc/src/content/docs/project/{variant}/bom.mdx'
-# Inputs commit of the rev A10 (1U) / A5-r2 (3U) labels: the CSVs and reports linked below are the ones hashed on each page.
+# Inputs commit holding the current fab CSVs and sourcing (A18 refresh; the rev A18 labels left both unchanged): the CSVs and reports linked below are the ones hashed on each page.
 PINNED = '08d17512bd4bd73f7d449c56f6505840f445b40a'
 REPO = f'https://github.com/Takazudo/tzdm-ao/blob/{PINNED}/'
 REPO_TREE = REPO.replace('/blob/', '/tree/')

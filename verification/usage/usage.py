@@ -70,7 +70,8 @@ SNAPSHOTS = [
     # A19 merge of the A18 layout (#40) and revision labels (#41, PR #51): 1U silk "rev A18", 3U title block and
     # silk "A18" (U1 beside the jacks, re-routed; fitted R7/R9, R15/R16, R28/R29, 1N4148W bridges, XL-1005UWC lamps).
     dict(commit='7c3a1df1e626075ba38f662a31588cefcc2e9bf5',
-         script=None,
+         script=dict(sha256='9faeec9c0a4b813dbcc3cf87a7a332852319a279881fae2f66e48593e7fbd8d4',
+                     commit='b901c2b553c2fdae7edb80b4349ef6b8c02cb6e2'),
          variants=[dict(variant='tzdm-ao-1u', board='main', revision='a18', population='default',
                         label=('hardware/tzdm-ao-1u/cad/tzdm-ao-1u.kicad_pcb', '(gr_text "rev A18"')),
                    dict(variant='tzdm-ao-3u', board='card', revision='a18', population='default',
