@@ -1,11 +1,11 @@
 {
   "receipt_version": 1,
   "identity": {
-    "asset_id": "geom-aphhs1005qwf-d",
-    "record_id": "rec-aphhs1005qwf-d",
+    "asset_id": "geom-xl-1005uwc",
+    "record_id": "rec-xl-1005uwc-c20613596",
     "manufacturer": null,
-    "mpn": "APHHS1005QWF/D",
-    "package": "LED0402-Kingbright-White",
+    "mpn": "XL-1005UWC",
+    "package": "LED0402-XL-1005UWC",
     "variant_notes": "Parametric assembly geometry for fit checks; not vendor CAD"
   },
   "acquisition": {
@@ -28,39 +28,39 @@
     "class": "derived",
     "reason": "Parametric primitives built from the dimensions listed under derivation.parameters. Features marked envelope in the model are labelled bounding volumes, not part geometry. Parameters with status scaled, family or trial are not printed dimensions and are holds: none.",
     "evidence": [
-      "Kingbright APHHS1005QWF/D DSAK0125 V.10B: PDF index 0, Page 1 / 4: PACKAGE DIMENSIONS (1.0 x 0.5, height 0.5)"
+      "XINGLIGHT XL-1005UWC technical data sheet (LCSC-hosted mirror): package dimensions figure: 1.0 x 0.5 body, height 0.4"
     ]
   },
   "derivation": {
     "derived": true,
     "input_sha256": {
-      "src-aphhs1005qwf-d-ds": "025c18fdb1abd9cb727a24a04f44af8f609b492e7a55c62679ee665bbd09765c",
-      "hardware/shared/lib/tzdm-ao.pretty/LED0402-Kingbright-White.kicad_mod": "ef9b6c94deb3fc3373652149f57e2beeaedbff376fcca5051f2a66b62ad5c6c3"
+      "src-xl-1005uwc-c20613596-ds": "c549ed712b822f6e83634539a541e8b5e0bdbc52afd1d487ed2f19af7d0b19a1",
+      "hardware/shared/lib/tzdm-ao.pretty/LED0402-XL-1005UWC.kicad_mod": "27962ee300de8ed295285b1c8ea494b41c9ea1cec767e20957801b18fafc3922"
     },
     "tool": "hardware/shared/gen/model_geometry.py model_features()",
     "tool_version": "sha256 of the tool is recorded per assembly in the variant manifests",
     "parameters": {
       "l": {
         "value": 1.0,
-        "source": "aphhs",
+        "source": "xl1005",
         "locator": "1.0",
         "status": "dimensioned"
       },
       "w": {
         "value": 0.5,
-        "source": "aphhs",
+        "source": "xl1005",
         "locator": "0.5",
         "status": "dimensioned"
       },
       "h": {
-        "value": 0.5,
-        "source": "aphhs",
-        "locator": "height 0.5",
+        "value": 0.4,
+        "source": "xl1005",
+        "locator": "height 0.4",
         "status": "dimensioned"
       }
     },
     "output_sha256": {
-      "features (canonical JSON)": "a2ce7ce71007a32a4a5db023f3036ca385637f47cc7a6b11a85902f8fb87267c"
+      "features (canonical JSON)": "dd467c06919970990b7032df61c10449ace6d186b412077967e0f4a8c6d6003c"
     },
     "features": [
       {
@@ -69,7 +69,7 @@
         "shape": "rect",
         "h": [
           0,
-          0.5
+          0.4
         ],
         "note": ""
       }
@@ -77,7 +77,7 @@
   },
   "cad_use": {
     "symbol": null,
-    "footprint": "tzdm-ao:LED0402-Kingbright-White",
+    "footprint": "tzdm-ao:LED0402-XL-1005UWC",
     "model_path": null,
     "transform": {
       "offset": [

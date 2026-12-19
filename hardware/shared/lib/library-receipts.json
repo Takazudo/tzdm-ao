@@ -8,7 +8,7 @@
       "source_file_sha256": "0b51ff7f153d11413e8ff073426f4adfc92c5c9c3bc1356f6f97d0f0f0f34197"
     },
     {
-      "symbol": "APHHS1005QWF-D",
+      "symbol": "XL-1005UWC",
       "from": "osc:Kingbright_White_0402",
       "source_file_sha256": "0b51ff7f153d11413e8ff073426f4adfc92c5c9c3bc1356f6f97d0f0f0f34197"
     },
@@ -123,11 +123,16 @@
       ]
     },
     {
-      "footprint": "LED0402-Kingbright-White",
+      "footprint": "LED0402-XL-1005UWC",
       "from": "osc:LED0402-Kingbright-White",
       "source_sha256": "5fd510e04081eabe44d47fd8094a64ceec03e65a0b3b772237ce1d92be71b4c2",
       "models": [
         "${KIPRJMOD}/../../shared/lib/tzdm-ao.3dshapes/LED0402-Kingbright-White.wrl"
+      ],
+      "derived": [
+        "XINGLIGHT XL-1005UWC recommended land: 2 x 0.30 x 0.55 pads, centres 0.8 apart, 0.5 gap; pad 1 cathode",
+        "XINGLIGHT XL-1005UWC recommended land, pad 2 anode",
+        "value text follows the footprint name"
       ]
     },
     {
@@ -168,6 +173,14 @@
       "source_sha256": "7190ac4a00125b807e54129ef0d87d87f2a658eeb74d025a7028203419b09f23",
       "models": [
         "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+      ]
+    },
+    {
+      "footprint": "R_0805_2012Metric",
+      "from": "stock:Resistor_SMD.pretty/R_0805_2012Metric",
+      "source_sha256": "f050b6a50cc7e6f86291fb7aa8f87b0d02255e21cfbddf291cdccc87e5889794",
+      "models": [
+        "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
       ]
     },
     {

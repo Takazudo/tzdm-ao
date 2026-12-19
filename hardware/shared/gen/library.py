@@ -27,7 +27,8 @@ OSC_3D = 'footprints/kicad/zudo-osc-hole-field.3dshapes'
 # (new symbol name, source, source symbol name, property overrides)
 SYMBOLS = [
     ('WQP518MA', 'osc', 'WQP518MA', {'Footprint': f'{NAME}:Jack_3.5mm_QingPu_WQP518MA'}),
-    ('APHHS1005QWF-D', 'osc', 'Kingbright_White_0402', {'Footprint': f'{NAME}:LED0402-Kingbright-White', '_pin_type': 'passive'}),
+    # A18 (#40): XINGLIGHT XL-1005UWC replaces APHHS1005QWF/D; same pin 1 cathode, so the Kingbright white symbol is reused.
+    ('XL-1005UWC', 'osc', 'Kingbright_White_0402', {'Footprint': f'{NAME}:LED0402-XL-1005UWC', '_pin_type': 'passive', 'Value': 'XL-1005UWC', 'MPN': 'XL-1005UWC', 'Manufacturer': 'XINGLIGHT', 'LCSC': 'C20613596', 'Datasheet': '', 'Description': 'White LED 0402, pin 1 cathode'}),
     ('APG1005SEC-E-T', 'osc', 'Kingbright_Red_0402', {'Footprint': f'{NAME}:LED0402-Kingbright-Red', '_pin_type': 'passive'}),
     ('TMUX7412FRRPR', 'osc', 'TMUX7412FRRPR', {'Footprint': f'{NAME}:TI_RRP0016A', 'LCSC': ''}),
     # A17 (#39): PTV09A-4025F-B103 is the same PTV09A-4 body and land with a 25 mm F shaft (Bourns PTV09 data sheet).
@@ -65,6 +66,13 @@ FOOTPRINT_EDITS = {
          '(pad "5" thru_hole oval (at 5.3 0) (size 2.4 2.8) (drill oval 1.8 2.2)',
          'Bourns PTV09A-4 PCB layout: mounting-tab hole 1.8 x 2.2 slot'),
     ],
+    'LED0402-XL-1005UWC': [
+        ('(pad "1" smd rect (at -0.475 0) (size 0.65 0.5)', '(pad "1" smd rect (at -0.4 0) (size 0.3 0.55)',
+         'XINGLIGHT XL-1005UWC recommended land: 2 x 0.30 x 0.55 pads, centres 0.8 apart, 0.5 gap; pad 1 cathode'),
+        ('(pad "2" smd rect (at 0.475 0) (size 0.65 0.5)', '(pad "2" smd rect (at 0.4 0) (size 0.3 0.55)',
+         'XINGLIGHT XL-1005UWC recommended land, pad 2 anode'),
+        ('(fp_text value "LED0402-Kingbright-White"', '(fp_text value "LED0402-XL-1005UWC"', 'value text follows the footprint name'),
+    ],
     'PinHeader_2x05_P2.54mm_Vertical': [
         ('(start -1.77 -1.77)\n\t\t(end 4.32 11.93)',
          '(start -1.48 -1.52)\n\t\t(end 4.02 11.68)',
@@ -77,12 +85,13 @@ FOOTPRINTS = [
     ('TI_RRP0016A', 'osc', 'TI_RRP0016A'),
     ('PTV09A-4020F', 'osc', 'PTV09A-4020F'),
     ('Jack_3.5mm_QingPu_WQP518MA', 'osc', 'Jack_3.5mm_QingPu_WQP518MA'),
-    ('LED0402-Kingbright-White', 'osc', 'LED0402-Kingbright-White'),
+    ('LED0402-XL-1005UWC', 'osc', 'LED0402-Kingbright-White'),
     ('LED0402-Kingbright-Red', 'osc', 'LED0402-Kingbright-Red'),
     ('TSSOP-14_4.4x5mm_P0.65mm', 'osc', 'TSSOP-14_4.4x5mm_P0.65mm'),
     ('SOD-123', 'osc', 'SOD-123'),
     ('SOT-23', 'osc', 'SOT-23'),
     ('R_0603_1608Metric', 'stock', 'Resistor_SMD.pretty/R_0603_1608Metric'),
+    ('R_0805_2012Metric', 'stock', 'Resistor_SMD.pretty/R_0805_2012Metric'),
     ('C_0603_1608Metric', 'stock', 'Capacitor_SMD.pretty/C_0603_1608Metric'),
     ('TSSOP-8_4.4x3mm_P0.65mm', 'stock', 'Package_SO.pretty/TSSOP-8_4.4x3mm_P0.65mm'),
     ('MSOP-8_3x3mm_P0.65mm', 'stock', 'Package_SO.pretty/MSOP-8_3x3mm_P0.65mm'),

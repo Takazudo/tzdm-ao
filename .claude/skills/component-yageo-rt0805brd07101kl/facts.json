@@ -1,0 +1,171 @@
+{
+  "schema_version": 1,
+  "facts": [
+    {
+      "fact_id": "fact-rt0805brd07101kl-manufacturer",
+      "record_id": "rec-rt0805brd07101kl",
+      "source_id": "src-rt0805brd07101kl-specsheet",
+      "class": "PROJECT_STATE",
+      "value": "YAGEO",
+      "unit": "NONE",
+      "conditions": "Supplier field of the exact-part specsheet.",
+      "locator": "src-rt0805brd07101kl-specsheet General Information Supplier row",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-rt0805brd07101kl-orderable-identity",
+      "record_id": "rec-rt0805brd07101kl",
+      "source_id": "src-rt0805brd07101kl-specsheet",
+      "class": "PROJECT_STATE",
+      "value": {
+        "mpn": "RT0805BRD07101KL",
+        "decode": "RT 0805, B = 0.1%, R = paper reel, D = 25 ppm/C, 07 = 7 inch reel, 101K, L default"
+      },
+      "unit": "NONE",
+      "conditions": "Exact MPN titled specsheet; series ordering key on data sheet index 1.",
+      "locator": "src-rt0805brd07101kl-specsheet title block",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-rt0805brd07101kl-ratings",
+      "record_id": "rec-rt0805brd07101kl",
+      "source_id": "src-rt0805brd07101kl-ds",
+      "class": "RECOMMENDED_OPERATION",
+      "value": {
+        "power_W": 0.125,
+        "max_working_V": 150,
+        "max_overload_V": 300,
+        "temp_C": "-55..155"
+      },
+      "unit": "W / V / C",
+      "conditions": "RT0805; power at 70 C.",
+      "locator": "src-rt0805brd07101kl-ds Table 2 RT0805 row, physical PDF index 4, printed 5",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-rt0805brd07101kl-tolerance-tcr",
+      "record_id": "rec-rt0805brd07101kl",
+      "source_id": "src-rt0805brd07101kl-ds",
+      "class": "GUARANTEED_ELECTRICAL",
+      "value": {
+        "tolerance_pct": 0.1,
+        "tcr_ppm_per_C": 25,
+        "range": "RT0805 +/-25 ppm/C row at 0.1% covers 101 kOhm (1 Ohm-1.5 MOhm)"
+      },
+      "unit": "% / ppm/C",
+      "conditions": "RT0805 25 ppm/C row, 0.1% column; exact-part specsheet repeats 0.1% and -/+25 ppm/C.",
+      "locator": "src-rt0805brd07101kl-ds Table 2 RT0805 +/-25 ppm row, physical PDF index 4, printed 5",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-rt0805brd07101kl-stability",
+      "record_id": "rec-rt0805brd07101kl",
+      "source_id": "src-rt0805brd07101kl-ds",
+      "class": "GUARANTEED_ELECTRICAL",
+      "value": {
+        "life_1000h_70C_dR": "+/-(0.5% + 0.05 Ohm)",
+        "short_time_overload_dR": "+/-(0.5% + 0.05 Ohm)"
+      },
+      "unit": "NONE",
+      "conditions": "Qualification test limits; larger than the 0.1% initial tolerance.",
+      "locator": "src-rt0805brd07101kl-ds Tests and requirements, Life/Endurance and Short Time Overload rows, physical PDF index 6-7, printed 7-8",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-rt0805brd07101kl-dimensions",
+      "record_id": "rec-rt0805brd07101kl",
+      "source_id": "src-rt0805brd07101kl-ds",
+      "class": "PROJECT_STATE",
+      "value": {
+        "L": "2.00 +/-0.10",
+        "W": "1.25 +/-0.10",
+        "H": "0.50 +/-0.10",
+        "I1_I2": "0.35 +/-0.20",
+        "land": "tzdm-ao:R_0805_2012Metric (KiCad stock land, copied by library.py)"
+      },
+      "unit": "mm",
+      "conditions": "RT0805.",
+      "locator": "src-rt0805brd07101kl-ds Table 1 RT0805 row, physical PDF index 3, printed 4",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-rt0805brd07101kl-lcsc-identity",
+      "record_id": "rec-rt0805brd07101kl",
+      "source_id": "src-rt0805brd07101kl-jlcpcb",
+      "class": "PROJECT_STATE",
+      "value": {
+        "lcsc": "C7302896",
+        "manufacturer": "YAGEO",
+        "mpn": "RT0805BRD07101KL",
+        "variant": "JLCPCB part detail C7302896 titles RT0805BRD07101KL with brand YAGEO; dated 2026-12-19 observation, not an allocation."
+      },
+      "unit": "NONE",
+      "conditions": "Distributor identity only; not stock allocation or assembly acceptance.",
+      "locator": "src-rt0805brd07101kl-jlcpcb title block and meta description row",
+      "provenance": "DISTRIBUTOR-IDENTITY",
+      "verdict": "CONFIRMED - distributor identity only",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-rt0805brd07101kl-procurement",
+      "record_id": "rec-rt0805brd07101kl",
+      "source_id": "src-rt0805brd07101kl-catalog",
+      "class": "PROJECT_STATE",
+      "value": "JLCPCB Extended library, stock 2125 on 2026-12-19 (part detail page); two per board (R7, R9). Enough for 25 boards per format several times, but far below the 100k 0603 lines.",
+      "unit": "NONE",
+      "conditions": "Dated catalogue observation; not an allocation, quotation, cart or order.",
+      "locator": "src-rt0805brd07101kl-catalog row C7302896",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-rt0805brd07101kl-selection",
+      "record_id": "rec-rt0805brd07101kl",
+      "source_id": "src-rt0805brd07101kl-project",
+      "class": "PROJECT_STATE",
+      "value": "A18 (Takazudo/tzdm-ao#40) selection for the R7/R9 IN and CV terminations, replacing RC0603FR-07100KL there: A15 (#37) found the gain row fails by 12.8 ppm with 1 % terminations, by 5.4 ppm at 100 kOhm 0.1 %, and passes with 6.9 ppm margin at 101 kOhm 0.1 % 25 ppm/K. No stocked 0603 101 kOhm 0.1 % part was found.",
+      "unit": "NONE",
+      "conditions": "Project selection decision; value shift compensates the source-and-switch resistance.",
+      "locator": "Section A15 gain table row rt101k_terms (hardware/shared/sim/results/a15/a15-summary.json); issue #40",
+      "provenance": "PROJECT-CHOICE",
+      "verdict": "NOT APPLICABLE",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-rt0805brd07101kl-mechanical-fit",
+      "record_id": "rec-rt0805brd07101kl",
+      "source_id": "src-rt0805brd07101kl-project",
+      "class": "PROJECT_STATE",
+      "value": "0805 land placement and routing are A18 board work; not checked on an assembled board.",
+      "unit": "NONE",
+      "conditions": "Applies to tzdm-ao-1u and tzdm-ao-3u.",
+      "locator": "Section/table audit: no layout or assembled board with this candidate",
+      "provenance": "PROJECT-CHOICE",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    }
+  ]
+}

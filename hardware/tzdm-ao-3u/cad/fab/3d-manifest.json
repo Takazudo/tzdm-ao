@@ -5,8 +5,8 @@
    "--include-zones"
   ],
   "glb": "tzdm-ao-3u-card.glb",
-  "glb_bytes": 5330628,
-  "glb_sha256": "9bb97f3a6dac402dffea58081245e56c2eceb8c3dbd7a525109b9bd748e89b6a",
+  "glb_bytes": 4928720,
+  "glb_sha256": "3eedb3460c34cdd31d057a26f968f28c0c0c6e60a00d5298c026d0ea3ed2a9bd",
   "parts_without_3d_model": [
    "C1",
    "C10",
@@ -74,18 +74,18 @@
    "U6"
   ],
   "source": "tzdm-ao-3u.kicad_pcb",
-  "source_sha256": "08af3fb607e9367ee9276ec1ee7321f1a4a60674890e8fab13de34326e94d9c3",
+  "source_sha256": "4282e391f6fbbcd6938aceeb26f681adb14ffc762929bbf07a743381f0e8f4e5",
   "step": "tzdm-ao-3u-card.step",
-  "step_bytes": 6277838,
-  "step_sha256": "8cf14a2db75412555702177240f8aa50e3673883f6aebc98a9f01104d01fa4a5",
+  "step_bytes": 5824616,
+  "step_sha256": "6acc66a10aaf91b831ecb7c6d5c11c9d60b511e18c4a84dba7c93e5db56d1db5",
   "viewer_glb": "3d/tzdm-ao-3u-card-viewer.glb",
-  "viewer_glb_bytes": 3590120,
+  "viewer_glb_bytes": 3616696,
   "viewer_glb_options": [
    "--include-pads",
    "--include-soldermask",
    "--include-silkscreen"
   ],
-  "viewer_glb_sha256": "46e0b8088b578f0f46b14e7fcc115c388d11711707276a466b22b8b169ce6fae"
+  "viewer_glb_sha256": "1173ceae2ec91567a00d89abe6ef7c789b992ef029fc46e127e38315fdeb7d48"
  },
  "panel": {
   "full_options": [
@@ -94,7 +94,7 @@
   ],
   "glb": "tzdm-ao-3u-panel.glb",
   "glb_bytes": 47156,
-  "glb_sha256": "4bf3f183583a61492789ec019f60cba3cfce17d3e81114a3d69eb8434618faf3",
+  "glb_sha256": "942ad0e5b9252302c226cbae0917fc77556b15a7852fba77ddcee73ed7b6ce48",
   "parts_without_3d_model": [],
   "source": "tzdm-ao-3u-panel.kicad_pcb",
   "source_sha256": "f5715e5c34ae6f883f424eb896a4c1a16bcab98136845c88ba50807cbdc3a53f",
@@ -108,6 +108,6 @@
    "--include-soldermask",
    "--include-silkscreen"
   ],
-  "viewer_glb_sha256": "68aa15b9342873a0c5fbe62a65001f1aa222c9b73b24b8617aedc57e98eecad7"
+  "viewer_glb_sha256": "ab3e743a8d89a81d61a0f83239562a6d46d78130b5bb6646996c6250ee32566d"
  }
 }

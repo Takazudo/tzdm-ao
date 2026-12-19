@@ -1,25 +1,25 @@
 {
- "netlist_connectivity_sha256": "1282065aab7273deec0f862dcc0adad2827b7cc0d1c85a43126cf3e9dadbbf17",
+ "netlist_connectivity_sha256": "3a44fe05c6dfbd8df10e29dcfdc287b317a33d5c74bbdf1a06b17b2428a11761",
  "mode": "FULL",
  "scripts_sha256": {
-  "a15.py": "45459e3dc2f549bfe519e7b70ebf6a3585d7c81b24c9e46d24a5bcd8d09c4234",
+  "a15.py": "3a30bd52ee4e45d7d9fad0605d8ca37a6929d0a9f66b35878f25c2cffb51388d",
   "a15_analytic.py": "08770dd7508f2ebf29208bc24753678b38356f7a3b3220ea4116e77d2eb2292a",
   "bench.py": "e4c7ac91e4eec33330bb52f4e77a0e2913932f41c2da5b956190ad2a85763a2d",
   "benches.py": "c31f166f3110b78a8d94b17ffd0423eeb7480d3e01f165ba8461b53efa818592",
   "circuit.py": "5da49502164d942ca5be7225ddf973509eef438424d92ac06b320285a358960b",
   "limiter.py": "3b65af1e4dba5a93c9f9035b6eee8ef3a5ec303c7778dbb2515a291301afc649",
-  "netlist.py": "5a8d65b605a13036149151d09ab0a150e4aeec3496b0736f395870c65c6d1d93",
+  "netlist.py": "3bd453fab65e316ec7f596d4115a22af95ecf72f47fe09d17485b6d43996ef39",
   "run.py": "f6434ecddc0d52426bdb40a970671312eea7bd42b43a0e7fa14efcf9eb2629e1"
  },
  "rows": {
   "candidates": {
-   "seconds": 1440.2,
+   "seconds": 590.9,
    "rows": [
     {
      "study": "candidates",
      "case": "U3 = OPA4991: combined loaded error |S| <= 9 V at corner +- (Vos 850 uV)",
      "limit": "100 mV",
-     "worst_mV": 39.40020042239922,
+     "worst_mV": 39.310371027326596,
      "vector": "id 142 | U3=OPA4991 corner- vp12.6 vn12.6 T50",
      "status": "PASS",
      "not_run": 0
@@ -28,7 +28,7 @@
      "study": "candidates",
      "case": "U3=OPA4991: lamp currents at 11.4 V rails",
      "limit": "0.40-0.65 mA, <=15 %, <=10 uA, monotonic",
-     "worst": "5 V 0.527-0.535 mA, mismatch 0.01 %, zero 0.021 uA",
+     "worst": "5 V 0.527-0.535 mA, mismatch 0.01 %, zero 0.012 uA",
      "vector": "U3=OPA4991 lamps T50 corner+1 vp11.4 OUT-5 / U3=OPA4991 lamps T50 corner-1 vp11.4 OUT",
      "status": "PASS"
     },
@@ -36,7 +36,7 @@
      "study": "candidates",
      "case": "LED VF bound 3.3 V: lamp currents at 11.4 V rails",
      "limit": "0.40-0.65 mA, <=15 %, <=10 uA, monotonic",
-     "worst": "5 V 0.527-0.535 mA, mismatch 0.01 %, zero 0.000 uA",
+     "worst": "5 V 0.527-0.535 mA, mismatch 0.01 %, zero 0.011 uA",
      "vector": "LED VF bound 3.3 V lamps T50 corner+1 vp11.4 OUT-5 / LED VF bound 3.3 V lamps T50 corner-1 vp11.4 OUT",
      "status": "PASS"
     },
@@ -44,7 +44,7 @@
      "study": "candidates",
      "case": "baseline: lamp currents at 11.4 V rails",
      "limit": "0.40-0.65 mA, <=15 %, <=10 uA, monotonic",
-     "worst": "5 V 0.527-0.535 mA, mismatch 0.01 %, zero 0.007 uA",
+     "worst": "5 V 0.527-0.535 mA, mismatch 0.01 %, zero 0.011 uA",
      "vector": "baseline lamps T50 corner+1 vp11.4 OUT-5 / baseline lamps T50 corner-1 vp11.4 OUT",
      "status": "PASS"
     },
@@ -61,8 +61,8 @@
      "case": "U3 = OPA4991: overload +-15 V -> +-2 V",
      "limit": "20 mV in <=1 ms, hold 10 ms, CLIP",
      "worst": "14.3 us; tip -12.152 / 12.156 V",
-     "status": "NOT RUN",
-     "not_run": 2
+     "status": "PASS",
+     "not_run": 0
     },
     {
      "study": "candidates",
@@ -82,14 +82,14 @@
      "study": "candidates",
      "case": "U3 = OPA4991: loop stability U3A-U3D",
      "limit": "PM >= 50 deg, GM >= 8 dB",
-     "worst": "PM 24.0 deg (U3=OPA4991 U3B RL10000 CL2.2e-09 bias+5), GM 16.4 dB",
+     "worst": "PM 24.6 deg (U3=OPA4991 U3B RL10000 CL2.2e-09 bias+5), GM 16.4 dB",
      "status": "FAIL",
      "not_run": 0
     }
    ]
   },
   "softstart": {
-   "seconds": 117.2,
+   "seconds": 190.0,
    "rows": [
     {
      "study": "softstart",
@@ -130,7 +130,7 @@
    ]
   },
   "reference": {
-   "seconds": 17.9,
+   "seconds": 24.9,
    "rows": [
     {
      "study": "reference",
@@ -152,14 +152,14 @@
    ]
   },
   "gain": {
-   "seconds": 28.2,
+   "seconds": 33.9,
    "rows": [
     {
      "study": "gain",
      "case": "array",
      "limit": 0.005,
-     "worst_err": 0.004999963999999912,
-     "margin_ppm": 0.03600000008773668,
+     "worst_err": 0.004989995051733809,
+     "margin_ppm": 10.004948266191354,
      "vector": "g-1 | corner- vp11.4 vn11.4 T50 pot8000 | array corner only",
      "status": "PASS",
      "unsolved": 0
@@ -168,29 +168,19 @@
      "study": "gain",
      "case": "general1",
      "limit": 0.005,
-     "worst_err": 0.005012839915019995,
-     "margin_ppm": -12.839915019995269,
+     "worst_err": 0.004990352816133692,
+     "margin_ppm": 9.647183866308245,
      "vector": "g-1 | corner- vp11.4 vn11.4 T50 pot8000 | + general 1 % adverse",
-     "status": "FAIL",
+     "status": "PASS",
      "unsolved": 0
     },
     {
      "study": "gain",
      "case": "rt_terms",
      "limit": 0.005,
-     "worst_err": 0.005005442000000082,
-     "margin_ppm": -5.4420000000819995,
-     "vector": "g-1 | corner- vp11.4 vn11.4 T50 pot8000 | + general adverse, R7/R9 0.1 % 25 ppm/K",
-     "status": "FAIL",
-     "unsolved": 0
-    },
-    {
-     "study": "gain",
-     "case": "rt101k_terms",
-     "limit": 0.005,
-     "worst_err": 0.004993123727272342,
-     "margin_ppm": 6.876272727658443,
-     "vector": "g-1 | corner- vp11.4 vn11.4 T50 pot8000 | + general adverse, R7/R9 101k 0.1 % 25 ppm/K",
+     "worst_err": 0.0049931220000001275,
+     "margin_ppm": 6.87799999987259,
+     "vector": "g-1 | corner- vp11.4 vn11.4 T50 pot8000 | + general adverse, fitted R7/R9 101k 0.1 % 25 ppm/K adverse",
      "status": "PASS",
      "unsolved": 0
     },
@@ -198,40 +188,40 @@
      "study": "gain",
      "case": "reproduction",
      "limit": 0.005,
-     "worst_err": 0.004999963999999912,
-     "margin_ppm": 0.03600000008773668,
+     "worst_err": 0.004989995051733809,
+     "margin_ppm": 10.004948266191354,
      "vector": "g-1 | recorded worst corner (reproduction)",
      "status": "PASS"
     }
    ]
   },
   "clip": {
-   "seconds": 331.5,
+   "seconds": 3658.2,
    "rows": [
-    {
-     "study": "clip",
-     "case": "RT0603BRD07100KL 0.1 % 25 ppm/K",
-     "limit": "9.90-10.10 V",
-     "onset_min_V": 9.96545692,
-     "onset_max_V": 10.0493775,
-     "vector": "min RT0603BRD07100KL 0.1 % 25 ppm/K pol-1 vp11.4 vn12.6 T50 triplow; max RT0603BRD07100KL 0.1 % 25 ppm/K pol-1 vp12.6 vn11.4 T0 triphigh",
-     "status": "PASS",
-     "not_run": 0
-    },
     {
      "study": "clip",
      "case": "RC0603FR 1 % 100 ppm/K (present)",
      "limit": "9.90-10.10 V",
-     "onset_min_V": 9.858435,
-     "onset_max_V": 10.1599911,
-     "vector": "min RC0603FR 1 % 100 ppm/K (present) pol-1 vp12.6 vn11.4 T50 triplow; max RC0603FR 1 % 100 ppm/K (present) pol-1 vp12.0 vn12.0 T0 triphigh",
+     "onset_min_V": 9.85843211,
+     "onset_max_V": 10.159979,
+     "vector": "min RC0603FR 1 % 100 ppm/K (present) pol-1 vp11.4 vn12.6 T50 triplow; max RC0603FR 1 % 100 ppm/K (present) pol-1 vp11.4 vn12.6 T0 triphigh",
      "status": "FAIL",
+     "not_run": 1
+    },
+    {
+     "study": "clip",
+     "case": "RT0603BRD07100KL 0.1 % 25 ppm/K",
+     "limit": "9.90-10.10 V",
+     "onset_min_V": 9.96545128,
+     "onset_max_V": 10.04933,
+     "vector": "min RT0603BRD07100KL 0.1 % 25 ppm/K pol-1 vp11.4 vn12.6 T50 triplow; max RT0603BRD07100KL 0.1 % 25 ppm/K pol-1 vp12.0 vn12.0 T0 triphigh",
+     "status": "PASS",
      "not_run": 0
     }
    ]
   },
   "inrush": {
-   "seconds": 75.4,
+   "seconds": 78.8,
    "rows": [
     {
      "study": "inrush",
@@ -258,15 +248,15 @@
    ]
   },
   "faults": {
-   "seconds": 17.9,
+   "seconds": 28.4,
    "rows": [
     {
      "study": "faults",
      "case": "J3 forced +10 V via 1k, output commanded -5 V",
      "status": "REPORT",
-     "tip_current_mA": 10.2844215,
-     "icc_mA": 7.520716470000001,
-     "iee_mA": 18.2476057,
+     "tip_current_mA": 10.284421499999999,
+     "icc_mA": 7.52071754,
+     "iee_mA": 18.2476129,
      "fault_n_V": 5.002374
     },
     {
@@ -274,45 +264,45 @@
      "case": "J3 forced -10 V via 1k, output commanded +5 V",
      "status": "REPORT",
      "tip_current_mA": -10.287985400000002,
-     "icc_mA": 18.4123727,
-     "iee_mA": 7.3598806,
+     "icc_mA": 18.4123799,
+     "iee_mA": 7.359881670000001,
      "fault_n_V": 5.002374
     },
     {
      "study": "faults",
      "case": "Kelvin sense open (R17 at OUT_SENSE)",
      "status": "REPORT",
-     "max_out_tip_shift_mV": 451.4848447112909,
+     "max_out_tip_shift_mV": 451.48015227332115,
      "vector": "g=0.0 IN=0.0 M=-5.0",
-     "max_rail_mA": 8.55616208262508,
-     "max_abs_out_amp_V": 5.018993370012663
+     "max_rail_mA": 8.556188634863537,
+     "max_abs_out_amp_V": 5.01890306224152
     },
     {
      "study": "faults",
      "case": "RV1 wiper open",
      "status": "REPORT",
-     "max_out_tip_shift_mV": -9988.203060903392,
+     "max_out_tip_shift_mV": -9988.310050805787,
      "vector": "g=1.0 IN=5.0 M=0.0",
-     "max_rail_mA": 8.125530343760568,
+     "max_rail_mA": 8.125537829999999,
      "max_abs_out_amp_V": 5.504658750000001
     },
     {
      "study": "faults",
      "case": "RV2 wiper open",
      "status": "REPORT",
-     "max_out_tip_shift_mV": -5001.867706560517,
+     "max_out_tip_shift_mV": -5001.867706560667,
      "vector": "g=0.0 IN=0.0 M=5.0",
-     "max_rail_mA": 8.600398420000003,
-     "max_abs_out_amp_V": 5.496629618867784
+     "max_rail_mA": 8.60041099,
+     "max_abs_out_amp_V": 5.49668849
     },
     {
      "study": "faults",
      "case": "negative rail at 0 V (VEE = 0, REFN5 fixture 0 V)",
      "status": "REPORT",
-     "max_out_tip_shift_mV": 5032.610985437058,
+     "max_out_tip_shift_mV": 5032.610985436775,
      "vector": "g=0.0 IN=0.0 M=-5.0",
-     "max_rail_mA": 7.997513659999992,
-     "max_abs_out_amp_V": 0.03401748809999989
+     "max_rail_mA": 7.997519540000008,
+     "max_abs_out_amp_V": 0.03401748809999988
     },
     {
      "study": "faults",
@@ -321,17 +311,16 @@
      "max_out_tip_shift_mV": -5001.8811804286925,
      "vector": "g=0.0 IN=0.0 M=5.0",
      "max_rail_mA": 7.3200005500000005,
-     "max_abs_out_amp_V": 0.021413871400000003
+     "max_abs_out_amp_V": 0.0214138714
     }
    ]
   }
  },
  "gain_adverse_general": {
-  "R7": -0.01,
-  "R8": 0.01,
   "R15": 0.01,
   "R16": 0.01,
   "R17": 0.01,
-  "R18": -0.01
+  "R18": -0.01,
+  "R7 (fitted, 0.1 % limit)": -0.01
  }
 }

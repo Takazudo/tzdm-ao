@@ -50,6 +50,8 @@ SOURCES = {
     'apg': dict(source_id='src-apg1005sec-e-t-ds', document='Kingbright APG1005SEC/E-T DSAM9600 V.10A',
                 sha256='19570994f99319c3b602ab3d854b1cb9e6c15a34aa69879e84d9a10594b8c03e',
                 locator='PDF index 0, Page 1 / 4: PACKAGE DIMENSIONS (1.0 x 0.5, height 0.2)'),
+    'xl1005': dict(source_id='src-xl-1005uwc-c20613596-ds', document='XINGLIGHT XL-1005UWC technical data sheet (LCSC-hosted mirror)',
+                   sha256='c549ed712b822f6e83634539a541e8b5e0bdbc52afd1d487ed2f19af7d0b19a1', locator='package dimensions figure: 1.0 x 0.5 body, height 0.4'),
     'aphhs': dict(source_id='src-aphhs1005qwf-d-ds', document='Kingbright APHHS1005QWF/D DSAK0125 V.10B',
                   sha256='025c18fdb1abd9cb727a24a04f44af8f609b492e7a55c62679ee665bbd09765c',
                   locator='PDF index 0, Page 1 / 4: PACKAGE DIMENSIONS (1.0 x 0.5, height 0.5)'),
@@ -116,8 +118,8 @@ PARAMS = {
         'bend': (10.0, 'trial', 'A2 trial cable bend volume 10 (12 worst), kept from the earlier harness envelope', 'trial'),
         'bend_tol': (2.0, 'trial', 'A2 trial', 'trial'),
     },
-    'led-white': {'l': (1.0, 'aphhs', '1.0', 'dimensioned'), 'w': (0.5, 'aphhs', '0.5', 'dimensioned'),
-                  'h': (0.5, 'aphhs', 'height 0.5', 'dimensioned')},
+    'led-white': {'l': (1.0, 'xl1005', '1.0', 'dimensioned'), 'w': (0.5, 'xl1005', '0.5', 'dimensioned'),
+                  'h': (0.4, 'xl1005', 'height 0.4', 'dimensioned')},
     'led-red': {'l': (1.0, 'apg', '1.0', 'dimensioned'), 'w': (0.5, 'apg', '0.5', 'dimensioned'),
                 'h': (0.2, 'apg', 'height 0.2', 'dimensioned')},
     'hardware': {
@@ -132,6 +134,7 @@ PARAMS = {
 ENVELOPE_HEIGHT = {
     'C_0603_1608Metric': (0.95, 'Samsung/Murata 0603 1 uF X5R max thickness class 0.9 +0.05'),
     'R_0603_1608Metric': (0.55, 'Yageo RC0603 0.45 +0.10'),
+    'R_0805_2012Metric': (0.60, 'YAGEO RT0805 0.50 +/-0.10 (fact-rt0805brd07101kl-dimensions)'),
     'C_1206_3216Metric': (1.80, '1206 10 uF 50 V class max 1.8'),
     'R_1206_3216Metric': (0.70, '1206 thick-film resistor 0.55 +0.15'),
     'R_1210_3225Metric': (0.70, '1210 thick-film resistor 0.55 +0.15'),
@@ -157,8 +160,8 @@ MODELS = {
                                              mpn='PZ254V-12-10P + Wurth 61201023021 IDC socket envelope',
                                              params='pz254v-12-10p', fidelity='derived',
                                              sources=['xfcn', 'kicad-hdr', 'wurth', 'trial']),
-    'LED0402-Kingbright-White': dict(model_id='geom-aphhs1005qwf-d', record_id='rec-aphhs1005qwf-d',
-                                     mpn='APHHS1005QWF/D', params='led-white', fidelity='derived', sources=['aphhs']),
+    'LED0402-XL-1005UWC': dict(model_id='geom-xl-1005uwc', record_id='rec-xl-1005uwc-c20613596',
+                               mpn='XL-1005UWC', params='led-white', fidelity='derived', sources=['xl1005']),
     'LED0402-Kingbright-Red': dict(model_id='geom-apg1005sec-e-t', record_id='rec-apg1005sec-e-t',
                                    mpn='APG1005SEC/E-T', params='led-red', fidelity='derived', sources=['apg']),
 }
@@ -293,8 +296,8 @@ def model_features(fp, params=None):
         f.append(feat('cable-bend', ('rect', cx - sw, cy - sl, cx + sw, cy + sl), v(h, 'mated'), v(h, 'mated') + v(h, 'bend'),
                       'envelope', group='harness', ztol=v(h, 'mated_tol') + v(h, 'bend_tol'), note='A2 trial bend volume'))
         return f
-    if fp in ('LED0402-Kingbright-White', 'LED0402-Kingbright-Red'):
-        g = 'led-white' if 'White' in fp else 'led-red'
+    if fp in ('LED0402-XL-1005UWC', 'LED0402-Kingbright-Red'):
+        g = 'led-red' if 'Red' in fp else 'led-white'
         l, w = v(g, 'l') / 2, v(g, 'w') / 2
         return [feat('body', ('rect', -l, -w, l, w), 0, v(g, 'h'), 'derived')]
     return None
@@ -748,7 +751,7 @@ def self_test(asm):
 
 COLOURS = {
     ('derived', 'PTV'): [70, 92, 128, 255], ('derived', 'Jack'): [52, 52, 56, 255],
-    ('derived', 'PinHeader_2x05'): [40, 40, 44, 255], ('derived', 'LED0402-Kingbright-White'): [250, 250, 236, 255],
+    ('derived', 'PinHeader_2x05'): [40, 40, 44, 255], ('derived', 'LED0402-XL-1005UWC'): [250, 250, 236, 255],
     ('derived', 'LED0402-Kingbright-Red'): [214, 40, 40, 255], ('derived', 'metal'): [188, 190, 194, 255],
     ('envelope', None): [214, 168, 96, 255], ('envelope', 'harness'): [230, 214, 170, 255],
     ('envelope', 'hardware'): [150, 152, 156, 255],
@@ -802,7 +805,7 @@ def colour(part, f):
         return COLOURS[('envelope', f['group'] if f['group'] in ('harness', 'hardware') else None)]
     if f['name'] in ('collar', 'thread', 'shaft', 'shaft-flat') or f['name'].startswith(('pin-', 'tail-')):
         return COLOURS[('derived', 'metal')]
-    for key in ('LED0402-Kingbright-White', 'LED0402-Kingbright-Red', 'PTV', 'Jack', 'PinHeader_2x05'):
+    for key in ('LED0402-XL-1005UWC', 'LED0402-Kingbright-Red', 'PTV', 'Jack', 'PinHeader_2x05'):
         if part['fp'].startswith(key):
             return COLOURS[('derived', key)]
     return COLOURS[('envelope', None)]

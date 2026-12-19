@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "coverage": [
+    {
+      "coverage_id": "cov-rt0805brd07101kl-exact-orderable-identity",
+      "record_id": "rec-rt0805brd07101kl",
+      "domain": "exact orderable identity",
+      "status": "COVERED",
+      "reason": "Exact-part specsheet names RT0805BRD07101KL; JLCPCB page confirms C7302896.",
+      "fact_ids": [
+        "fact-rt0805brd07101kl-manufacturer",
+        "fact-rt0805brd07101kl-orderable-identity",
+        "fact-rt0805brd07101kl-lcsc-identity"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-rt0805brd07101kl-electrical-limits",
+      "record_id": "rec-rt0805brd07101kl",
+      "domain": "electrical limits",
+      "status": "COVERED",
+      "reason": "Power, voltage, tolerance, TCR and stability limits retained.",
+      "fact_ids": [
+        "fact-rt0805brd07101kl-ratings",
+        "fact-rt0805brd07101kl-tolerance-tcr",
+        "fact-rt0805brd07101kl-stability"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-rt0805brd07101kl-package-and-land",
+      "record_id": "rec-rt0805brd07101kl",
+      "domain": "package and land",
+      "status": "COVERED",
+      "reason": "RT0805 outline matches the KiCad 0805 land class.",
+      "fact_ids": [
+        "fact-rt0805brd07101kl-dimensions"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-rt0805brd07101kl-procurement",
+      "record_id": "rec-rt0805brd07101kl",
+      "domain": "procurement",
+      "status": "OPEN",
+      "reason": "Stock is a dated catalogue observation; no allocation (UNSOURCED).",
+      "fact_ids": [
+        "fact-rt0805brd07101kl-procurement"
+      ],
+      "blocking_fact_ids": [
+        "fact-rt0805brd07101kl-procurement"
+      ]
+    },
+    {
+      "coverage_id": "cov-rt0805brd07101kl-selection",
+      "record_id": "rec-rt0805brd07101kl",
+      "domain": "selection",
+      "status": "COVERED",
+      "reason": "Selected in A18 for R7/R9 from the A15 gain finding.",
+      "fact_ids": [
+        "fact-rt0805brd07101kl-selection"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-rt0805brd07101kl-mechanical-fit",
+      "record_id": "rec-rt0805brd07101kl",
+      "domain": "mechanical fit",
+      "status": "OPEN",
+      "reason": "No assembled board with this part exists.",
+      "fact_ids": [
+        "fact-rt0805brd07101kl-mechanical-fit"
+      ],
+      "blocking_fact_ids": [
+        "fact-rt0805brd07101kl-mechanical-fit"
+      ]
+    }
+  ]
+}

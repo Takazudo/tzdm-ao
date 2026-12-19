@@ -38,8 +38,8 @@
               "role": "assembly",
               "source": "hardware/tzdm-ao-1u/cad/fab/3d/tzdm-ao-1u-assembly.glb",
               "publish": "viewer/tzdm-ao-1u/tzdm-ao-1u-assembly.glb",
-              "sha256": "121561163dc182ca34f9f16681841dfc2c5f7c0b45562906727e27256b513d1b",
-              "bytes": 2904308,
+              "sha256": "c67c3b1db29cb802181e8af9812202c232df2f2ecfa01430a7ab0cb18ba5214d",
+              "bytes": 2914096,
               "entry": ["models", "tzdm-ao-1u-assembly.glb"],
               "fields": { "sha256": "sha256", "bytes": "bytes" },
               "sources": {
@@ -60,8 +60,8 @@
               "role": "board",
               "source": "hardware/tzdm-ao-1u/cad/fab/3d/tzdm-ao-1u-board.glb",
               "publish": "viewer/tzdm-ao-1u/tzdm-ao-1u-board.glb",
-              "sha256": "0d8df1bfc6213f48443d460c13d8d6e65d79a5ff3b04120af30f2fc876691d7a",
-              "bytes": 3363952,
+              "sha256": "a7775df86c540b4ee831de5ddd0e61f8a1ea1adb56f9ac3401e0b2976fb7caae",
+              "bytes": 3372320,
               "entry": ["models", "tzdm-ao-1u-board.glb"],
               "fields": { "sha256": "sha256", "bytes": "bytes" },
               "sources": { "source_sha256": "hardware/tzdm-ao-1u/cad/tzdm-ao-1u.kicad_pcb" }
@@ -99,7 +99,7 @@
         {
           "source": "hardware/tzdm-ao-1u/cad/fab/renders/board-front.png",
           "publish": "viewer/tzdm-ao-1u/board-front.png",
-          "sha256": "18979148db585f11280ffc0b4e23d3a4de627878b4442220e9d9328ca8e60608",
+          "sha256": "c82bbd696bdb00ffba65d0fb626581403f52ed92251bb07bfcebf86945b00412",
           "entry": ["renders", "board-front"],
           "width": 1568,
           "height": 536,
@@ -108,7 +108,7 @@
         {
           "source": "hardware/tzdm-ao-1u/cad/fab/renders/board-rear.png",
           "publish": "viewer/tzdm-ao-1u/board-rear.png",
-          "sha256": "43a52d4b8b249a2029f7fe08a9cc1c4804de96d7b51f2d8d32d9489efec55541",
+          "sha256": "8813a0d8c16c5c636a9ce168c890d3164367878a5fc345f61f63cf9f28c29ae8",
           "entry": ["renders", "board-rear"],
           "width": 1568,
           "height": 536,
@@ -149,8 +149,8 @@
               "role": "assembly",
               "source": "hardware/tzdm-ao-3u/cad/assembly/tzdm-ao-3u-assembly.glb",
               "publish": "viewer/tzdm-ao-3u/tzdm-ao-3u-assembly.glb",
-              "sha256": "0e7043355b6831046b5eddc38d115e7e1e612e6a20e0a74931bca0d2e11b49d9",
-              "bytes": 2774588,
+              "sha256": "1771a6e862a10e03811a917a7e871fdb7ff62eb8e2941f6c8d4a9efa802dfa6d",
+              "bytes": 2760148,
               "manifest": "hardware/tzdm-ao-3u/cad/assembly/manifest.json",
               "entry": ["assembly"],
               "fields": { "sha256": "sha256", "bytes": "bytes" },
@@ -172,8 +172,8 @@
               "role": "card",
               "source": "hardware/tzdm-ao-3u/cad/fab/3d/tzdm-ao-3u-card-viewer.glb",
               "publish": "viewer/tzdm-ao-3u/tzdm-ao-3u-card-viewer.glb",
-              "sha256": "46e0b8088b578f0f46b14e7fcc115c388d11711707276a466b22b8b169ce6fae",
-              "bytes": 3590120,
+              "sha256": "1173ceae2ec91567a00d89abe6ef7c789b992ef029fc46e127e38315fdeb7d48",
+              "bytes": 3616696,
               "entry": ["card"],
               "fields": { "sha256": "viewer_glb_sha256", "bytes": "viewer_glb_bytes", "name": "viewer_glb" },
               "sources": { "source_sha256": "hardware/tzdm-ao-3u/cad/tzdm-ao-3u.kicad_pcb" }
@@ -182,7 +182,7 @@
               "role": "panel",
               "source": "hardware/tzdm-ao-3u/cad/fab/3d/tzdm-ao-3u-panel-viewer.glb",
               "publish": "viewer/tzdm-ao-3u/tzdm-ao-3u-panel-viewer.glb",
-              "sha256": "68aa15b9342873a0c5fbe62a65001f1aa222c9b73b24b8617aedc57e98eecad7",
+              "sha256": "ab3e743a8d89a81d61a0f83239562a6d46d78130b5bb6646996c6250ee32566d",
               "bytes": 212108,
               "entry": ["panel"],
               "fields": { "sha256": "viewer_glb_sha256", "bytes": "viewer_glb_bytes", "name": "viewer_glb" },
@@ -195,7 +195,7 @@
         {
           "source": "hardware/tzdm-ao-3u/cad/fab/render/card-iso.png",
           "publish": "viewer/tzdm-ao-3u/card-iso.png",
-          "sha256": "5196b672b53f2e93cca8ce1163882ba2761ae85919b235119b64234ee2ced6fb",
+          "sha256": "72f850149beb77994971239dfd848248ef771a9643933fd79e937d8e29430488",
           "width": 1176,
           "height": 1176,
           "alt": "KiCad isometric render of the 4HP card front, with the shared WRL boxes for the pots and jacks."
@@ -211,7 +211,7 @@
         {
           "source": "hardware/tzdm-ao-3u/cad/fab/render/card-rear.png",
           "publish": "viewer/tzdm-ao-3u/card-rear.png",
-          "sha256": "be923b9d07e89a727e6017e4c8c24dd8db6f8ab2a75a5d324f57edb24c9dd5e9",
+          "sha256": "04e99231ce5119d4358dbf7a96a7f014fa2832feee687caf63b5c44719d29fa9",
           "width": 592,
           "height": 1568,
           "alt": "KiCad render of the card rear with the ICs and the J4 power header."

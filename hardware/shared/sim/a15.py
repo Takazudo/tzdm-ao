@@ -232,7 +232,9 @@ def gain_study(pool, out: Path, quick=False):
     # One-at-a-time sensitivity of every general signal-path resistor at +-1 % about the recorded worst corner.
     sens_jobs = [base]
     names = general_signal_resistors()
-    for r in names:
+    # The fitted input terminations (precision class since A18) get their own sensitivity, for their adverse sign only.
+    terms = [r for r in ('R7', 'R9') if r in {e[1] for e in run.model().sig_dc if e[0] == 'R'}]
+    for r in names + [t for t in terms if t not in names]:
         for d in (-0.01, 0.01):
             sens_jobs.append({'name': f'sens {r} {d:+.0%}', 'res': r, 'd': d,
                               'cond': corner_cond(**worst, extra_dev={r: d}), 'vectors': vecs})
@@ -246,7 +248,7 @@ def gain_study(pool, out: Path, quick=False):
                      'd_err_g-1_ppm': (r['err_g-1'] - b['err_g-1']) * 1e6, 'd_err_g+1_ppm': (r['err_g+1'] - b['err_g+1']) * 1e6,
                      'd_err_cv_ppm': (r['err_cv'] - b['err_cv']) * 1e6})
     # Adverse sign per resistor: the deviation that raises the worst-kind error most (ties -> no deviation).
-    for r in names:
+    for r in names + [t for t in terms if t not in names]:
         cands = [x for x in rows if x.get('resistor') == r]
         best = max(cands, key=lambda x: x['worst_err'])
         if best['worst_err'] - b['worst_err'] > 1e-9:
@@ -254,7 +256,7 @@ def gain_study(pool, out: Path, quick=False):
     write_csv(out / 'a15-gain-sensitivity.csv', rows)
     # Re-run the corner conditions of run.py (corner- and corner+, 0/50 C, 11.4/12.6 V, pot 8k/12k) with the
     # adverse general set, then with the RT0603BRD07100KL candidate on the input terminations.
-    terms = [r for r in ('R7', 'R9') if r in names]
+    term_adv = {k: adverse.pop(k) for k in terms if k in adverse and k not in names}
     conds = [(s, vp, vp, t, pot) for s in (-1, 1) for t in (0, 50) for vp in (11.4, 12.6) for pot in (8e3, 12e3)]
     if quick:
         conds = [(-1, 11.4, 11.4, 50, 8e3), (1, 12.6, 12.6, 0, 12e3)]
@@ -266,20 +268,18 @@ def gain_study(pool, out: Path, quick=False):
         adv = {k: v * sgn for k, v in adverse.items()}
         jobs.append({'name': f'{tag} | array corner only', 'set': 'array', 'cond': corner_cond(s, vp, vn, t, pot), 'vectors': vecs})
         jobs.append({'name': f'{tag} | + general 1 % adverse', 'set': 'general1', 'cond': corner_cond(s, vp, vn, t, pot, adv), 'vectors': vecs})
-        cand = {**adv, **{k: math.copysign(RT_TOL, adv[k]) for k in terms if k in adv}}
-        tcr = {k: RT_TCR * (1 if (adv.get(k, 0) > 0) == (t > 25) else -1) for k in terms}
-        jobs.append({'name': f'{tag} | + general adverse, R7/R9 0.1 % 25 ppm/K', 'set': 'rt_terms',
-                     'cond': corner_cond(s, vp, vn, t, pot, cand, tcr), 'vectors': vecs})
-        # Same part family at 101 kohm (E192): nominal +1 % keeps Zin inside 98-102 kohm and cuts the Rs+RON loss.
-        c101 = {**cand, **{k: (1.01 * (1 + cand[k]) - 1) for k in terms if k in cand}}
-        jobs.append({'name': f'{tag} | + general adverse, R7/R9 101k 0.1 % 25 ppm/K', 'set': 'rt101k_terms',
-                     'cond': corner_cond(s, vp, vn, t, pot, c101, tcr), 'vectors': vecs})
+        # A18: R7/R9 are the fitted RT0805BRD07101KL (101 kohm nominal in the netlist); put them at their 0.1 % limit
+        # and 25 ppm/K in the adverse direction on top of the general adverse set.
+        tadv = {k: math.copysign(RT_TOL, v * sgn) for k, v in term_adv.items()}
+        tcr = {k: RT_TCR * (1 if (tadv[k] > 0) == (t > 25) else -1) for k in tadv}
+        jobs.append({'name': f'{tag} | + general adverse, fitted R7/R9 101k 0.1 % 25 ppm/K adverse', 'set': 'rt_terms',
+                     'cond': corner_cond(s, vp, vn, t, pot, {**adv, **tadv}, tcr), 'vectors': vecs})
     jobs = run.attach_refs(pool, jobs)
     res = pmap(pool, gain_job, jobs)
     crows = [{**r, 'study': 'corner', 'set': j['set'], 'adverse': json.dumps(adverse)} for j, r in zip(jobs, res)]
     write_csv(out / 'a15-gain-corners.csv', crows)
     summ = []
-    for st in ('array', 'general1', 'rt_terms', 'rt101k_terms'):
+    for st in ('array', 'general1', 'rt_terms'):
         sel = [r for r in crows if r['set'] == st and not r.get('unsolved')]
         w = max(sel, key=lambda r: r['worst_err'])
         summ.append({'study': 'gain', 'case': st, 'limit': GAIN_LIMIT, 'worst_err': w['worst_err'],
@@ -287,7 +287,7 @@ def gain_study(pool, out: Path, quick=False):
                      'unsolved': sum(1 for r in crows if r['set'] == st and r.get('unsolved'))})
     summ.append({'study': 'gain', 'case': 'reproduction', 'limit': GAIN_LIMIT, 'worst_err': b['worst_err'],
                  'margin_ppm': b['margin_ppm'], 'vector': f"{b['worst_kind']} | {b['name']}", 'status': b['status']})
-    return summ, adverse
+    return summ, {**adverse, **{f'{k} (fitted, 0.1 % limit)': v for k, v in term_adv.items()}}
 
 
 # ---------------------------------------------------------------- clip

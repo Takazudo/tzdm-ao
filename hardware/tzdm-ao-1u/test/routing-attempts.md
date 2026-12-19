@@ -71,3 +71,55 @@ J4 became the PZ254V-12-10P 2×5 header between the RV1 and RV2 mounting tabs. T
 | j5 (1200 s), j6 (1800 s) | As j4 | 5 and 7 open after import; not used |
 
 Return-path and decoupling numbers fell with the re-pack (`board-review.md`).
+
+## A18 (issue #40): decoupler placement groups, routing `a18`
+
+**Adopted for review: routing `a18`, candidate A2** (`cad/layout.py` `ROUTINGS['a18']`, session `route/tzdm-ao-1u-a18.ses`). The board also takes the A17/A18 lands: R7/R9 on `R_0805_2012Metric` (RT0805BRD07101KL) and D9/D14/D19 on `LED0402-XL-1005UWC`. Same rules, clearances, keep-outs and 14HP outline; freerouting 2.1.0, `-mt 1`. Metrics: `a18-metrics.json` (bypass paths from `hardware/shared/test/routed_paths.py`, copper from `measure_routing.py`). Images: `cad/drawings/a18/` from `test/a18_views.py`.
+
+What `a18` adds to `a10`, all in `cad/gen_board.py` and `cad/route_board.py`:
+- Placement groups: right after the ICs, each 100 nF decoupler (and C3 at U6.2) takes the legal spot with the shortest stub to its supply pin. It sits on the IC's side, rail pad facing the pin tip, and the straight stub keeps power-class clearance from the IC's other pins and from THT keep-outs. When no such spot exists within 4 mm, the opposite side through one via is tried, then both within 6 mm. The stub and via areas become keep-outs for every later part, the refinement included. `route_board.py` draws the stubs locked before anything else.
+- OUT_SENSE (U5.5 to R17.1) is pre-routed on In1 along the first clear lane from the top edge.
+- SW_EN: U5 pins 6/7 and 14/15 are bridged in pairs and joined through two vias by one In1 track under the package. Without it, the best run left only SW_EN open.
+- The REF5050 output network (C5, R6, C4) is placed and locked at U6 straight after the groups.
+- `remove_covered` drops router segments lying wholly on a same-net segment, which KiCad reports as dangling.
+
+| Candidate / run | Change | Result |
+| --- | --- | --- |
+| A, runs 1–4 (25–60 min) | groups + stubs + OUT_SENSE lane | 9, 5, 3 and 9 open after import. The negotiated finisher cycled and ended with 8–11 open (U5 escape: SW_EN, IN_PROT, CV_PROT; references) |
+| A, run 5 | without C3 in the groups | finisher closed all; one LIN_P stub removal then split the net (not used) |
+| A, run 6 | U5 decouplers not scripted | 10 open after import (stopped) |
+| A1, run H2 | A + SW_EN bridge | **0 open after import**; routed, DRC 0. Rejected: the groups pushed C5/R6 away from U6, so REF_OUT grew 20.6 → 59 mm |
+| A2, runs J1–J3 | A1 + REF5050 output network locked at U6; refiner respects the stub keep-outs | J1 6 open (stopped); J2 routed (REF_OUT 28.3, C12 32.6 mm); **J3 routed (2 open, closed by the finisher), committed** |
+| A3, runs K1–K3 | A2 with U6 rotated 180° (output pins facing U1) + a reserved U5.3 ground via | 4, 12 and 7 open after import; plateau 6–17; the finisher did not close them. Not routed |
+| B (placement only) | every decoupler on the opposite side over its pin, one via each | **Not placeable**: D8 finds no legal position once ten front decouplers take the space under the pots and jacks |
+
+Strategy B could not be placed at all, so the comparison is A2 against the `a10` baseline. Group placement routes much less readily than `a10` did: one run in three completes, against the 1–2 open that `a10` j4 reached.
+
+### Before (750362a, `a10`) and after (A2)
+
+| Metric | Before | After |
+| --- | --- | --- |
+| Decoupler path mean (10 × 100 nF) | 6.12 mm | **4.16 mm** |
+| Within 2.1 mm / within 5 mm | 0 / 5 | **5 / 9** |
+| C7→U1.4, C8→U1.11 | 9.68 / 14.12 (1 via) | 2.10 / 2.10 |
+| C11→U2.4, C12→U2.11 | 2.53 / 11.68 (2 vias) | 2.02 / **21.66 (4 vias)** |
+| C15→U3.4, C16→U3.11 | 6.03 / 2.11 | 3.88 (1 via, C15 on F) / 2.15 |
+| C19→U4.8, C20→U4.4 | 4.84 / 2.14 | 2.14 / 2.14 |
+| C21→U5.11, C22→U5.2 | 5.10 (2 vias) / 3.01 (1 via) | 1.65 / 1.76 |
+| C3→U6.2 | 11.83 | **2.79** |
+| OUT_SENSE | 61.16 mm, 8 vias | **44.53 mm, 2 vias** |
+| OUT_TIP (both Kelvin legs) | 128.6 | 117.0 |
+| OUT_DRV | 59.4 | 5.8 |
+| OUT_FB | 15.0, 2 vias | 14.2, 0 vias |
+| ATTEN_SJ / INV_SJ / SUM_SJ | 12.6 (2 vias) / 11.8 / 16.1 | **17.7 (3 vias)** / 11.9 / 12.8 |
+| REF_OUT | 20.6 | **30.9** (92 % over tight AGND, was 71 %) |
+| CV_PROT / IN_PROT | 18.0 / 10.0 | **38.8** / 12.3 |
+| Signal length over tight AGND | 71.3 % | 72.7 % (pre-header 79.1 %) |
+| In2 AGND plane | 1 piece, 83.9 % | 1 piece, 84.1 %, no tracks |
+| Copper | 1808 mm, 139 vias | 1780 mm, 132 vias |
+
+Targets not met, with the reason:
+- C12 at U2.11: U2.11 points at the RV1 pins, and the front above it is the RV1 body, so no straight stub or through-via spot exists within 6 mm. The router's path is longer than before. Fixing it needs U2 rotated or moved, which re-packs the centre of the board.
+- Within 2.1 mm: five of ten. The TSSOP-8 pins (C19/C20) and U3.11 (C16) stop at 2.14–2.15 mm, because the 0.30 courtyard gap is kept. C15 sits on F with one via.
+- REF_OUT is 10 mm over the baseline. Its route length is set by the U6-to-U1 distance (about 21 mm straight). Turning U6 so its output faces U1 (A3) did not route. REF_OUT is the 10 µF-bypassed output of the R6/C5 filter, and U1.10 draws only bias current, so the extra length adds no DC error. It is now 92 % over tight AGND.
+- ATTEN_SJ (+5 mm, 3 vias) and CV_PROT (+21 mm) are longer. OUT_MID (R15 on F at U3, R16 on B at U5) now crosses the card, which is why OUT_DRV is short. All of it lies inside the Kelvin loop.

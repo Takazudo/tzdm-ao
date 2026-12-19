@@ -4,8 +4,7 @@
   "records": [
     {
       "record_id": "rec-xl-1005uwc-c20613596",
-      "line_id": null,
-      "candidate_id": "candidate-xl-1005uwc-c20613596",
+      "line_id": "line-xl-1005uwc",
       "kind": "standalone",
       "parent_record_id": null,
       "mpn": "XL-1005UWC",

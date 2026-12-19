@@ -119,105 +119,6 @@
                 )
               )
             )
-    (symbol "tzdm-ao:APHHS1005QWF-D"
-              (in_bom yes)
-              (on_board yes)
-              (property
-                "Reference"
-                "LED"
-                (id 0)
-                (at 0 5.08 0)
-                (effects (font (size 1.27 1.27) ) )
-              )
-              (property
-                "Value"
-                "Kingbright_White_0402"
-                (id 1)
-                (at 0 -5.08 0)
-                (effects (font (size 1.27 1.27) ) )
-              )
-              (property "Footprint" "tzdm-ao:LED0402-Kingbright-White"
-                (id 2)
-                (at 0 -7.62 0)
-                (effects (font (size 1.27 1.27) ) hide)
-              )
-              (property
-                "Datasheet"
-                "https://www.kingbrightusa.com/images/catalog/SPEC/APHHS1005QWF-D.pdf"
-                (id 3)
-                (at 0 -10.16 0)
-                (effects (font (size 1.27 1.27) ) hide)
-              )
-              (property "LCSC" ""
-                (id 5)
-                (at 0 -12.70 0)
-                (effects (font (size 1.27 1.27) ) hide)
-              )
-              (property "MPN" "APHHS1005QWF/D"
-                (at 0 0 0)
-                (effects (font (size 1.27 1.27)) (hide yes))
-              )
-              (property "Manufacturer" "Kingbright"
-                (at 0 0 0)
-                (effects (font (size 1.27 1.27)) (hide yes))
-              )
-              (symbol "APHHS1005QWF-D_0_1"
-                (polyline
-                  (pts
-                    (xy -3.81 3.30) (xy -2.79 2.79) (xy -3.30 2.29) (xy -3.81 3.30)
-                  )
-                  (stroke (width 0) (type default) (color 0 0 0 0))
-                  (fill (type background))
-                )
-                (polyline
-                  (pts
-                    (xy -2.79 4.32) (xy -1.78 3.81) (xy -2.29 3.30) (xy -2.79 4.32)
-                  )
-                  (stroke (width 0) (type default) (color 0 0 0 0))
-                  (fill (type background))
-                )
-                (polyline
-                  (pts
-                    (xy 1.27 -1.52) (xy -1.27 -0.00) (xy 1.27 1.78) (xy 1.27 -1.52)
-                  )
-                  (stroke (width 0) (type default) (color 0 0 0 0))
-                  (fill (type background))
-                )
-                (polyline
-                  (pts
-                    (xy -2.03 1.52) (xy -3.81 3.30)
-                  )
-                  (stroke (width 0) (type default) (color 0 0 0 0))
-                  (fill (type none))
-                )
-                (polyline
-                  (pts
-                    (xy -1.02 2.54) (xy -2.79 4.32)
-                  )
-                  (stroke (width 0) (type default) (color 0 0 0 0))
-                  (fill (type none))
-                )
-                (polyline
-                  (pts
-                    (xy -1.27 2.03) (xy -1.27 -2.03)
-                  )
-                  (stroke (width 0) (type default) (color 0 0 0 0))
-                  (fill (type none))
-                )
-                (pin passive line
-                  (at -5.08 -0.00 0)
-                  (length 3.81)
-                  (name "K" (effects (font (size 1.27 1.27))))
-                  (number "1" (effects (font (size 1.27 1.27))))
-                )
-                (pin passive line
-                  (at 5.08 -0.00 180)
-                  (length 3.81)
-                  (name "A" (effects (font (size 1.27 1.27))))
-                  (number "2" (effects (font (size 1.27 1.27))))
-                )
-              )
-            )
     (symbol "tzdm-ao:BAV199-7-F"
           (pin_names
             (hide yes)
@@ -2975,6 +2876,108 @@
            (pin passive line (at 5.08 -2.54 180) (length 2.54) (name "Tip-normal" (effects (font (size 1.27 1.27)))) (number "TN" (effects (font (size 1.27 1.27)))))
           )
          )
+    (symbol "tzdm-ao:XL-1005UWC"
+              (in_bom yes)
+              (on_board yes)
+              (property
+                "Reference"
+                "LED"
+                (id 0)
+                (at 0 5.08 0)
+                (effects (font (size 1.27 1.27) ) )
+              )
+              (property
+                "Value"
+                "Kingbright_White_0402"
+                (id 1)
+                (at 0 -5.08 0)
+                (effects (font (size 1.27 1.27) ) )
+              )
+              (property "Description" "White LED 0402, pin 1 cathode" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+          (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+          (property "Value" "XL-1005UWC" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+          (property "Footprint" "tzdm-ao:LED0402-XL-1005UWC"
+                (id 2)
+                (at 0 -7.62 0)
+                (effects (font (size 1.27 1.27) ) hide)
+              )
+              (property
+                "Datasheet"
+                "https://www.kingbrightusa.com/images/catalog/SPEC/APHHS1005QWF-D.pdf"
+                (id 3)
+                (at 0 -10.16 0)
+                (effects (font (size 1.27 1.27) ) hide)
+              )
+              (property "LCSC" "C20613596"
+                (id 5)
+                (at 0 -12.70 0)
+                (effects (font (size 1.27 1.27) ) hide)
+              )
+              (property "MPN" "XL-1005UWC"
+                (at 0 0 0)
+                (effects (font (size 1.27 1.27)) (hide yes))
+              )
+              (property "Manufacturer" "XINGLIGHT"
+                (at 0 0 0)
+                (effects (font (size 1.27 1.27)) (hide yes))
+              )
+              (symbol "XL-1005UWC_0_1"
+                (polyline
+                  (pts
+                    (xy -3.81 3.30) (xy -2.79 2.79) (xy -3.30 2.29) (xy -3.81 3.30)
+                  )
+                  (stroke (width 0) (type default) (color 0 0 0 0))
+                  (fill (type background))
+                )
+                (polyline
+                  (pts
+                    (xy -2.79 4.32) (xy -1.78 3.81) (xy -2.29 3.30) (xy -2.79 4.32)
+                  )
+                  (stroke (width 0) (type default) (color 0 0 0 0))
+                  (fill (type background))
+                )
+                (polyline
+                  (pts
+                    (xy 1.27 -1.52) (xy -1.27 -0.00) (xy 1.27 1.78) (xy 1.27 -1.52)
+                  )
+                  (stroke (width 0) (type default) (color 0 0 0 0))
+                  (fill (type background))
+                )
+                (polyline
+                  (pts
+                    (xy -2.03 1.52) (xy -3.81 3.30)
+                  )
+                  (stroke (width 0) (type default) (color 0 0 0 0))
+                  (fill (type none))
+                )
+                (polyline
+                  (pts
+                    (xy -1.02 2.54) (xy -2.79 4.32)
+                  )
+                  (stroke (width 0) (type default) (color 0 0 0 0))
+                  (fill (type none))
+                )
+                (polyline
+                  (pts
+                    (xy -1.27 2.03) (xy -1.27 -2.03)
+                  )
+                  (stroke (width 0) (type default) (color 0 0 0 0))
+                  (fill (type none))
+                )
+                (pin passive line
+                  (at -5.08 -0.00 0)
+                  (length 3.81)
+                  (name "K" (effects (font (size 1.27 1.27))))
+                  (number "1" (effects (font (size 1.27 1.27))))
+                )
+                (pin passive line
+                  (at 5.08 -0.00 180)
+                  (length 3.81)
+                  (name "A" (effects (font (size 1.27 1.27))))
+                  (number "2" (effects (font (size 1.27 1.27))))
+                )
+              )
+            )
   )
   (symbol (lib_id "tzdm-ao:WQP518MA") (at 30.48 30.48 0) (unit 1)
     (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
@@ -4419,17 +4422,17 @@
     (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
     (uuid "4e34f145-21af-55b8-99cc-3e8b51165af7")
     (property "Reference" "R7" (at 33.48 126.54 0) (effects (font (size 1.27 1.27))))
-    (property "Value" "100k 1%" (at 33.48 132.54 0) (effects (font (size 1.27 1.27))))
-    (property "Footprint" "tzdm-ao:R_0603_1608Metric" (at 30.48 129.54 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Value" "101k 0.1%" (at 33.48 132.54 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "tzdm-ao:R_0805_2012Metric" (at 30.48 129.54 0) (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Datasheet" "" (at 30.48 129.54 0) (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "MPN" "RC0603FR-07100KL" (at 30.48 129.54 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "MPN" "RT0805BRD07101KL" (at 30.48 129.54 0) (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Manufacturer" "YAGEO" (at 30.48 129.54 0) (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "LCSC" "C14675" (at 30.48 129.54 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "LCSC" "C7302896" (at 30.48 129.54 0) (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Block" "${SHEETNAME}" (at 30.48 129.54 0) (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Role" "IN input termination" (at 30.48 129.54 0) (effects (font (size 1.27 1.27)) (hide yes)))
     (property "PanelUid" "" (at 30.48 129.54 0) (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Island" "" (at 30.48 129.54 0) (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Part" "R100K_1" (at 30.48 129.54 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Part" "R101K_01" (at 30.48 129.54 0) (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Sensitive" "" (at 30.48 129.54 0) (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1" (uuid "f212e54d-2f30-5270-a737-36dde8c3b921"))
     (pin "2" (uuid "739d5376-52cc-5612-8222-cb2090b5a735"))
@@ -4507,17 +4510,17 @@
     (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
     (uuid "89cd78ec-9f4e-5205-b834-52d9204682f4")
     (property "Reference" "R9" (at 170.64 126.54 0) (effects (font (size 1.27 1.27))))
-    (property "Value" "100k 1%" (at 170.64 132.54 0) (effects (font (size 1.27 1.27))))
-    (property "Footprint" "tzdm-ao:R_0603_1608Metric" (at 167.64 129.54 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Value" "101k 0.1%" (at 170.64 132.54 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "tzdm-ao:R_0805_2012Metric" (at 167.64 129.54 0) (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Datasheet" "" (at 167.64 129.54 0) (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "MPN" "RC0603FR-07100KL" (at 167.64 129.54 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "MPN" "RT0805BRD07101KL" (at 167.64 129.54 0) (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Manufacturer" "YAGEO" (at 167.64 129.54 0) (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "LCSC" "C14675" (at 167.64 129.54 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "LCSC" "C7302896" (at 167.64 129.54 0) (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Block" "${SHEETNAME}" (at 167.64 129.54 0) (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Role" "OFFSET CV input termination" (at 167.64 129.54 0) (effects (font (size 1.27 1.27)) (hide yes)))
     (property "PanelUid" "" (at 167.64 129.54 0) (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Island" "" (at 167.64 129.54 0) (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Part" "R100K_1" (at 167.64 129.54 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Part" "R101K_01" (at 167.64 129.54 0) (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Sensitive" "" (at 167.64 129.54 0) (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1" (uuid "fd3cdfd9-c37b-5eec-84df-14796b51c584"))
     (pin "2" (uuid "b48daa0b-92ab-5f68-ab76-38f8f29ffb1f"))
@@ -5283,16 +5286,16 @@
   )
   (label "LIN_N" (at 619.76 162.56 0) (effects (font (size 1.27 1.27)) (justify right)) (uuid "36814810-38e9-5a69-b590-bbed4c062e0f"))
   (label "LIN_SNS" (at 629.92 162.56 180) (effects (font (size 1.27 1.27)) (justify left)) (uuid "b7833f02-b734-5925-831f-70a1dc4e959a"))
-  (symbol (lib_id "tzdm-ao:APHHS1005QWF-D") (at 670.56 162.56 0) (unit 1)
+  (symbol (lib_id "tzdm-ao:XL-1005UWC") (at 670.56 162.56 0) (unit 1)
     (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
     (uuid "f33add84-199e-5d2e-bf98-10d9a28d8944")
     (property "Reference" "D9" (at 673.56 159.56 0) (effects (font (size 1.27 1.27))))
-    (property "Value" "APHHS1005QWF/D" (at 673.56 165.56 0) (effects (font (size 1.27 1.27))))
-    (property "Footprint" "tzdm-ao:LED0402-Kingbright-White" (at 670.56 162.56 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Value" "XL-1005UWC" (at 673.56 165.56 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "tzdm-ao:LED0402-XL-1005UWC" (at 670.56 162.56 0) (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Datasheet" "" (at 670.56 162.56 0) (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "MPN" "APHHS1005QWF/D" (at 670.56 162.56 0) (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Manufacturer" "Kingbright" (at 670.56 162.56 0) (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "LCSC" "" (at 670.56 162.56 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "MPN" "XL-1005UWC" (at 670.56 162.56 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Manufacturer" "XINGLIGHT" (at 670.56 162.56 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "LCSC" "C20613596" (at 670.56 162.56 0) (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Block" "${SHEETNAME}" (at 670.56 162.56 0) (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Role" "IN magnitude light" (at 670.56 162.56 0) (effects (font (size 1.27 1.27)) (hide yes)))
     (property "PanelUid" "" (at 670.56 162.56 0) (effects (font (size 1.27 1.27)) (hide yes)))
@@ -5510,16 +5513,16 @@
   )
   (label "LCV_N" (at 254 195.58 0) (effects (font (size 1.27 1.27)) (justify right)) (uuid "1592375d-c48e-5f8a-8acc-768bf01b2872"))
   (label "LCV_SNS" (at 264.16 195.58 180) (effects (font (size 1.27 1.27)) (justify left)) (uuid "1ba3ed94-928d-500a-8b9b-8ede94308a15"))
-  (symbol (lib_id "tzdm-ao:APHHS1005QWF-D") (at 304.8 195.58 0) (unit 1)
+  (symbol (lib_id "tzdm-ao:XL-1005UWC") (at 304.8 195.58 0) (unit 1)
     (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
     (uuid "f2b9c0e9-59aa-5d71-8aba-6aeb6b9a3629")
     (property "Reference" "D14" (at 307.8 192.58 0) (effects (font (size 1.27 1.27))))
-    (property "Value" "APHHS1005QWF/D" (at 307.8 198.58 0) (effects (font (size 1.27 1.27))))
-    (property "Footprint" "tzdm-ao:LED0402-Kingbright-White" (at 304.8 195.58 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Value" "XL-1005UWC" (at 307.8 198.58 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "tzdm-ao:LED0402-XL-1005UWC" (at 304.8 195.58 0) (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Datasheet" "" (at 304.8 195.58 0) (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "MPN" "APHHS1005QWF/D" (at 304.8 195.58 0) (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Manufacturer" "Kingbright" (at 304.8 195.58 0) (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "LCSC" "" (at 304.8 195.58 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "MPN" "XL-1005UWC" (at 304.8 195.58 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Manufacturer" "XINGLIGHT" (at 304.8 195.58 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "LCSC" "C20613596" (at 304.8 195.58 0) (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Block" "${SHEETNAME}" (at 304.8 195.58 0) (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Role" "OFFSET CV magnitude light" (at 304.8 195.58 0) (effects (font (size 1.27 1.27)) (hide yes)))
     (property "PanelUid" "" (at 304.8 195.58 0) (effects (font (size 1.27 1.27)) (hide yes)))
@@ -5737,16 +5740,16 @@
   )
   (label "LOUT_N" (at 619.76 195.58 0) (effects (font (size 1.27 1.27)) (justify right)) (uuid "bc90ddfc-230f-5722-943f-0f0e71d148b4"))
   (label "LOUT_SNS" (at 629.92 195.58 180) (effects (font (size 1.27 1.27)) (justify left)) (uuid "be04acfd-80ab-5709-9164-60d9fb6711a7"))
-  (symbol (lib_id "tzdm-ao:APHHS1005QWF-D") (at 670.56 195.58 0) (unit 1)
+  (symbol (lib_id "tzdm-ao:XL-1005UWC") (at 670.56 195.58 0) (unit 1)
     (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
     (uuid "3e772e0f-30c0-58b9-b7bd-dee694bc5e58")
     (property "Reference" "D19" (at 673.56 192.58 0) (effects (font (size 1.27 1.27))))
-    (property "Value" "APHHS1005QWF/D" (at 673.56 198.58 0) (effects (font (size 1.27 1.27))))
-    (property "Footprint" "tzdm-ao:LED0402-Kingbright-White" (at 670.56 195.58 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Value" "XL-1005UWC" (at 673.56 198.58 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "tzdm-ao:LED0402-XL-1005UWC" (at 670.56 195.58 0) (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Datasheet" "" (at 670.56 195.58 0) (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "MPN" "APHHS1005QWF/D" (at 670.56 195.58 0) (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Manufacturer" "Kingbright" (at 670.56 195.58 0) (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "LCSC" "" (at 670.56 195.58 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "MPN" "XL-1005UWC" (at 670.56 195.58 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Manufacturer" "XINGLIGHT" (at 670.56 195.58 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "LCSC" "C20613596" (at 670.56 195.58 0) (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Block" "${SHEETNAME}" (at 670.56 195.58 0) (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Role" "OUT magnitude light" (at 670.56 195.58 0) (effects (font (size 1.27 1.27)) (hide yes)))
     (property "PanelUid" "" (at 670.56 195.58 0) (effects (font (size 1.27 1.27)) (hide yes)))

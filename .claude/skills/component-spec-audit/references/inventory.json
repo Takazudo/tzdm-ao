@@ -2,8 +2,8 @@
   "schema_version": 1,
   "generator_specs": [],
   "assertions": {
-    "orderable_lines": 33,
-    "fitted_lines": 33,
+    "orderable_lines": 34,
+    "fitted_lines": 34,
     "dnp_or_hand_fit_lines": 0,
     "fitted_placements": 182,
     "dnp_placements": 0
@@ -25,16 +25,6 @@
         {
           "board": "tzdm-ao-1u",
           "refdes": "R4",
-          "dnp": false
-        },
-        {
-          "board": "tzdm-ao-1u",
-          "refdes": "R7",
-          "dnp": false
-        },
-        {
-          "board": "tzdm-ao-1u",
-          "refdes": "R9",
           "dnp": false
         },
         {
@@ -70,16 +60,6 @@
         {
           "board": "tzdm-ao-3u",
           "refdes": "R4",
-          "dnp": false
-        },
-        {
-          "board": "tzdm-ao-3u",
-          "refdes": "R7",
-          "dnp": false
-        },
-        {
-          "board": "tzdm-ao-3u",
-          "refdes": "R9",
           "dnp": false
         },
         {
@@ -1181,50 +1161,6 @@
       ]
     },
     {
-      "line_id": "line-aphhs1005qwf-d",
-      "mpn": "APHHS1005QWF/D",
-      "manufacturer": "Kingbright",
-      "lcsc": "",
-      "package": "0402 (1.0 x 0.5 mm) SMD LED",
-      "dnp": false,
-      "owner_skill": "component-kingbright-aphhs1005qwf-d",
-      "identity_state": "VERIFIED",
-      "source_state": "AVAILABLE",
-      "function": "white indicator LED",
-      "placements": [
-        {
-          "board": "tzdm-ao-1u",
-          "refdes": "D9",
-          "dnp": false
-        },
-        {
-          "board": "tzdm-ao-1u",
-          "refdes": "D14",
-          "dnp": false
-        },
-        {
-          "board": "tzdm-ao-1u",
-          "refdes": "D19",
-          "dnp": false
-        },
-        {
-          "board": "tzdm-ao-3u",
-          "refdes": "D9",
-          "dnp": false
-        },
-        {
-          "board": "tzdm-ao-3u",
-          "refdes": "D14",
-          "dnp": false
-        },
-        {
-          "board": "tzdm-ao-3u",
-          "refdes": "D19",
-          "dnp": false
-        }
-      ]
-    },
-    {
       "line_id": "line-apg1005sec-e-t",
       "mpn": "APG1005SEC/E-T",
       "manufacturer": "Kingbright",
@@ -1598,6 +1534,104 @@
         {
           "board": "tzdm-ao-3u",
           "refdes": "R29",
+          "dnp": false
+        }
+      ]
+    },
+    {
+      "line_id": "line-xl-1005uwc",
+      "mpn": "XL-1005UWC",
+      "manufacturer": "XINGLIGHT",
+      "lcsc": "C20613596",
+      "package": "0402 (1.0 x 0.5 x 0.4 mm)",
+      "dnp": false,
+      "owner_skill": "component-xinglight-xl-1005uwc",
+      "identity_state": "UNRESOLVED",
+      "source_state": "SOURCE UNAVAILABLE",
+      "function": "white magnitude indicator LED 0402",
+      "suppliers": [
+        {
+          "supplier": "LCSC",
+          "order_code": "C20613596"
+        },
+        {
+          "supplier": "JLCPCB",
+          "order_code": "C20613596"
+        }
+      ],
+      "placements": [
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "D9",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "D14",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "D19",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "D9",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "D14",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "D19",
+          "dnp": false
+        }
+      ]
+    },
+    {
+      "line_id": "line-rt0805brd07101kl",
+      "mpn": "RT0805BRD07101KL",
+      "manufacturer": "YAGEO",
+      "lcsc": "C7302896",
+      "package": "0805",
+      "dnp": false,
+      "owner_skill": "component-yageo-rt0805brd07101kl",
+      "identity_state": "VERIFIED",
+      "source_state": "AVAILABLE",
+      "function": "101 kOhm 0.1% 25 ppm/K IN and CV termination resistor",
+      "suppliers": [
+        {
+          "supplier": "LCSC",
+          "order_code": "C7302896"
+        },
+        {
+          "supplier": "JLCPCB",
+          "order_code": "C7302896"
+        }
+      ],
+      "placements": [
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "R7",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "R9",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "R7",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "R9",
           "dnp": false
         }
       ]

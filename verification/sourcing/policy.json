@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "status": "A14 planning study, updated by A17 (#39): adopted lines are current BOM lines; remaining candidates are not adopted. Not a quotation, order or fabrication authorization.",
+ "status": "A14 planning study, updated by A17 (#39) and A18 (#40): adopted lines are current BOM lines; remaining candidates are not adopted. Not a quotation, order or fabrication authorization.",
  "evidence": {
   "opa4991": {
    "url": "https://www.ti.com/lit/ds/symlink/opa4991.pdf",
@@ -132,35 +132,15 @@
     }
    ]
   },
-  "line-aphhs1005qwf-d": {
+  "line-xl-1005uwc": {
    "role": "D9, D14, D19: white magnitude lamps across the bridges, about 0.53 mA at 5 V",
    "lifecycle": {
     "status": "not checked",
-    "basis": "no manufacturer lifecycle source retrieved"
+    "basis": "no manufacturer lifecycle source retrieved (XINGLIGHT data sheet is an LCSC-hosted mirror)"
    },
-   "action": "replace-candidate",
-   "note": "No JLCPCB/LCSC listing; three per board need global sourcing or consignment.",
-   "candidates": [
-    {
-     "mpn": "XL-1005UWC",
-     "manufacturer": "XINGLIGHT",
-     "lcsc": "C20613596",
-     "package": "0402 (1.0 x 0.5 x 0.4 mm)",
-     "positions": "D9, D14, D19",
-     "footprint_change": false,
-     "evidence": [
-      "xl1005uwc"
-     ],
-     "verdict": "CANDIDATE: stocked (about 370 k), pin 1 cathode like the Kingbright part. Body is 0.4 mm high (Kingbright 0.5 mm) and the recommended land has a 0.5 mm gap while the project land has a 0.3 mm gap. No low-current data.",
-     "requires": {
-      "A15": "Nothing electrical beyond VF headroom at the low rail (VF up to 3.3 V at 20 mA).",
-      "A16": "Light-guide and bore stack with a 0.4 mm body.",
-      "A17/A18": "Land review against the 0.3 x 0.55 / 0.5 gap recommendation (tombstoning).",
-      "bench": "Visibility, monotonic brightness and colour at 0.1-1 mA beside the Kingbright red D20."
-     },
-     "recommended": true
-    }
-   ]
+   "action": "keep",
+   "note": "A18 (#40) adopted XL-1005UWC C20613596 (stocked, new 0402 land) in place of APHHS1005QWF/D, which had no JLCPCB/LCSC listing. Visibility at about 0.5 mA is NEEDS BENCH for either part.",
+   "candidates": []
   },
   "line-acasa1003u1003p1at": {
    "role": "RN2, RN3: 100 kOhm x4 matched arrays setting attenuverter, summer and sign-restore ratios",

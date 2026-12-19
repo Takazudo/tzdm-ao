@@ -10,7 +10,7 @@ from core import Family, Instance, Part
 LIB = 'tzdm-ao'
 FP = {
     'R0603': f'{LIB}:R_0603_1608Metric', 'C0603': f'{LIB}:C_0603_1608Metric', 'C1206': f'{LIB}:C_1206_3216Metric',
-    'R1206': f'{LIB}:R_1206_3216Metric', 'R1210': f'{LIB}:R_1210_3225Metric', 'RA0606': f'{LIB}:R_Array_Convex_2x0606',
+    'R0805': f'{LIB}:R_0805_2012Metric', 'R1206': f'{LIB}:R_1206_3216Metric', 'R1210': f'{LIB}:R_1210_3225Metric', 'RA0606': f'{LIB}:R_Array_Convex_2x0606',
     'RA0612': f'{LIB}:R_Array_Convex_4x0612', 'SMA': f'{LIB}:D_SMA', 'HDR2x5': f'{LIB}:PinHeader_2x05_P2.54mm_Vertical',
     'TP': f'{LIB}:TestPoint_Pad_D1.5mm',
 }
@@ -32,6 +32,8 @@ PARTS = {
     'R499_1210': ('499 1% 1210', 'R1210', 'AC1210FR-07499RL', 'YAGEO', 'C230259'),
     # A17 (#39): A15 CLIP corner needs 0.1 % 25 ppm/K for the half divider (project/a2/A15-NOTES.md).
     'R100K_01': ('100k 0.1%', 'R0603', 'RT0603BRD07100KL', 'YAGEO', 'C122538'),
+    # A18 (#40): A15 gain row needs 101k 0.1 % 25 ppm/K terminations; no stocked 0603 part, so 0805.
+    'R101K_01': ('101k 0.1%', 'R0805', 'RT0805BRD07101KL', 'YAGEO', 'C7302896'),
     'C100N': ('100n 50V X7R', 'C0603', 'GRM188R71H104KA93D', 'Murata', 'C77055'),
     'C1U': ('1u 50V X5R', 'C0603', 'CL10A105KB8NNNC', 'Samsung Electro-Mechanics', 'C15849'),
     'C4U7': ('4.7u 50V X7R', 'C1206', 'CL31B475KBHNNNE', 'Samsung Electro-Mechanics', 'C51205'),
@@ -211,7 +213,7 @@ def build() -> Family:
     network('RN10K_P', [('REF5', 'REF_INV'), ('REF_INV', 'REFN5')], 'REFN5 inverter input and feedback')
 
     for prot, clamp, role in (('IN_PROT', 'IN_CLAMP', 'IN'), ('CV_PROT', 'CV_CLAMP', 'OFFSET CV')):
-        passive('R100K_1', prot, 'AGND', f'{role} input termination')
+        passive('R101K_01', prot, 'AGND', f'{role} input termination')
         passive('R1K_1', prot, clamp, f'{role} clamp series')
         single('D', 'BAV199-7-F', {'1': 'VEE', '2': 'VCC', '3': clamp}, f'{role} rail clamp', 'BAV199-7-F', f'{LIB}:SOT-23', 'BAV199-7-F', 'Diodes Incorporated')
 
@@ -241,7 +243,7 @@ def build() -> Family:
         passive('R4K7_1', f'{tag}_SNS', 'AGND', f'{role} light current sense')
         for k, a in ((f'{tag}_P', f'{tag}_DRV'), (f'{tag}_P', f'{tag}_SNS'), (f'{tag}_DRV', f'{tag}_N'), (f'{tag}_SNS', f'{tag}_N')):
             diode('1N4148W', k, a, f'{role} light bridge', f'{LIB}:SOD-123', '1N4148W', 'Semtech Electronics Ltd.', lcsc='C81598')
-        diode('APHHS1005QWF-D', f'{tag}_N', f'{tag}_P', f'{role} magnitude light', f'{LIB}:LED0402-Kingbright-White', 'APHHS1005QWF/D', 'Kingbright')
+        diode('XL-1005UWC', f'{tag}_N', f'{tag}_P', f'{role} magnitude light', f'{LIB}:LED0402-XL-1005UWC', 'XL-1005UWC', 'XINGLIGHT', lcsc='C20613596')
 
     passive('R100K_01', 'OUT_INTERNAL', 'CLIP_HALF', 'clip divider top')
     passive('R100K_01', 'CLIP_HALF', 'AGND', 'clip divider bottom')

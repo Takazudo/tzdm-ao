@@ -1,11 +1,11 @@
 {
  "schema_version": 1,
- "retrieved_utc": "2026-12-19T09:36:57+00:00",
+ "retrieved_utc": "2026-12-19T12:50:19+00:00",
  "search_endpoint": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList",
  "note": "Dated public catalogue rows and published assembly fees; not performance evidence, allocation, quotation or order.",
  "fees": {
   "url": "https://jlcpcb.com/help/article/40-pcb-assembly-price",
-  "sha256": "d0c736a1c3f8c0b2ab993d2d90994190dcbd7c1d3a07c94cace73902b543bfc2",
+  "sha256": "ea18da72fed51181f72eff5069bdfbbc8a75e0fefe9cf3e12fedba3d8d675665",
   "last_updated": "Oct 22, 2026",
   "table": [
    [
@@ -112,7 +112,7 @@
  },
  "capabilities": {
   "url": "https://jlcpcb.com/capabilities/pcb-assembly-capabilities",
-  "sha256": "c49513007e2c0aa0d961161df0b8f33b348dcd9959a82c6ce75fc4e92f4b23b4",
+  "sha256": "44b26788bb789b1149725c4489d225110bd489a6c5d87de38e72847550395aba",
   "rows": {
    "Assembly Types": {
     "economic": "Single sided placement (SMT/Thru-hole)",
@@ -155,12 +155,12 @@
  "lifecycle": {
   "OPA4197": {
    "url": "https://www.ti.com/product/OPA4197",
-   "sha256": "994ef882d168fd0c616a7d8f006cef1aa8de5aa99958b19b5b06803526a3c1c0",
+   "sha256": "b2fb00cba68a9559c59a19718d838cc89cc062389089ec91e03ac20daa4bdb45",
    "status": "ACTIVE"
   },
   "OPA4991": {
    "url": "https://www.ti.com/product/OPA4991",
-   "sha256": "806668d7acddbe98a50b87e9860ecbd9b081bc642a5be956e6d4e195db0f8ff1",
+   "sha256": "218970f74747fdbacc331d51db0180bafc9f4f3a8496306a3ced81f49a24c4b5",
    "status": "ACTIVE"
   },
   "TMUX7412F": {
@@ -170,19 +170,19 @@
   },
   "REF5050": {
    "url": "https://www.ti.com/product/REF5050",
-   "sha256": "336fca77fba41f92ce72a3058c4a028ea08f54d083f3236525204162ab0791b0",
+   "sha256": "38f92c64230c18068dd76454ef31bfa47d317ebe2d3f2e2ce136b2f902161389",
    "status": "ACTIVE"
   },
   "LM393B": {
    "url": "https://www.ti.com/product/LM393B",
-   "sha256": "888d238d450f23c739c24b932f257f2c012bbffe2250cbfd8f99d17d74f013f6",
+   "sha256": "715da9a61c61361e4293e978a85d95aa674fc3c15670c17dcc6c1a147fee05b2",
    "status": "ACTIVE"
   }
  },
  "searches": {
   "RC0603FR-07100KL": {
    "keyword": "RC0603FR-07100KL",
-   "sha256": "0d1dbe2e3e44dd54864536fdfdd58041e2a0c16942c28b8af1398d7547e506e4",
+   "sha256": "35b0146af7a7d631cb6f8fbd3cadbad44f26c6885d98ffb71a48235338b507a1",
    "rows": [
     {
      "code": "C14675",
@@ -191,7 +191,7 @@
      "package": "0603",
      "library": "expand",
      "preferred": false,
-     "stock": 10340576,
+     "stock": 10339454,
      "min_purchase": 1,
      "loss_number": 10,
      "least_patch": 20,
@@ -236,7 +236,7 @@
   },
   "RC0603FR-0710KL": {
    "keyword": "RC0603FR-0710KL",
-   "sha256": "4840696f89d8f68c2847ae666634636bce8c1c9efac5e5c46d6a2e51b99ddc1b",
+   "sha256": "689f9c217cd10aca6fb4831ae9f607b18d5e9b55ff09bfad45091386b189bb6e",
    "rows": [
     {
      "code": "C98220",
@@ -245,7 +245,7 @@
      "package": "0603",
      "library": "expand",
      "preferred": false,
-     "stock": 13220731,
+     "stock": 13225443,
      "min_purchase": 1,
      "loss_number": 15,
      "least_patch": 20,
@@ -290,7 +290,7 @@
   },
   "RC0603FR-071KL": {
    "keyword": "RC0603FR-071KL",
-   "sha256": "274c09a4780210d2a56ba9401ab4a0e2dd276634e1e7d89ce58e4ff2efcadeec",
+   "sha256": "09d09f57f087ec65da1fcd922c0db48e01e3f7770afce83a4dc1d4195f028a4b",
    "rows": [
     {
      "code": "C22548",
@@ -299,7 +299,7 @@
      "package": "0603",
      "library": "expand",
      "preferred": false,
-     "stock": 10262624,
+     "stock": 10259914,
      "min_purchase": 1,
      "loss_number": 10,
      "least_patch": 20,
@@ -344,7 +344,7 @@
   },
   "RC0603FR-0710ML": {
    "keyword": "RC0603FR-0710ML",
-   "sha256": "a7e3928ccb165e86a87dcd876e34511759109f58972b5e84ee3ad217fff7830a",
+   "sha256": "ea335ec7501072e31f7b4f11ce71307bf97dd867cbe5bd7afce2a538660b00e8",
    "rows": [
     {
      "code": "C114606",
@@ -353,7 +353,7 @@
      "package": "0603",
      "library": "expand",
      "preferred": false,
-     "stock": 3292808,
+     "stock": 3292608,
      "min_purchase": 1,
      "loss_number": 10,
      "least_patch": 20,
@@ -398,7 +398,7 @@
   },
   "RC0603FR-071ML": {
    "keyword": "RC0603FR-071ML",
-   "sha256": "f08233c7e56f6a515529a1184ffe40f9b1ae44db31fe6d63363db70e1abcde54",
+   "sha256": "ae784e29e73b2530fcc2b67f4972bbd517ec4793492c98c93777cf0382c31b05",
    "rows": [
     {
      "code": "C105578",
@@ -407,7 +407,7 @@
      "package": "0603",
      "library": "expand",
      "preferred": false,
-     "stock": 3189667,
+     "stock": 3189637,
      "min_purchase": 1,
      "loss_number": 10,
      "least_patch": 20,
@@ -452,7 +452,7 @@
   },
   "RC0603FR-07100RL": {
    "keyword": "RC0603FR-07100RL",
-   "sha256": "1436b870cb7c48eebaa0a3dc9702d850fe2f3e8566fc46e2b05cb7c6f9b12294",
+   "sha256": "64edde2c56d4fc85e09a8b2e0ebb489db27c60a160578d86fc6f38fbd32c4630",
    "rows": [
     {
      "code": "C105588",
@@ -461,7 +461,7 @@
      "package": "0603",
      "library": "expand",
      "preferred": false,
-     "stock": 6170024,
+     "stock": 6168469,
      "min_purchase": 1,
      "loss_number": 10,
      "least_patch": 20,
@@ -506,7 +506,7 @@
   },
   "RC0603FR-074K7L": {
    "keyword": "RC0603FR-074K7L",
-   "sha256": "b299b9f7e98321f619ecaaf47557452d1b1143120d742d4d087cc0233cdd10a9",
+   "sha256": "f861ae3db86d435087434de3ed3b59ff7dc461a6c8ba05a251f104af9b31ead0",
    "rows": [
     {
      "code": "C99782",
@@ -515,7 +515,7 @@
      "package": "0603",
      "library": "expand",
      "preferred": false,
-     "stock": 8724952,
+     "stock": 8732205,
      "min_purchase": 1,
      "loss_number": 10,
      "least_patch": 20,
@@ -560,7 +560,7 @@
   },
   "RC0603FR-0722K1L": {
    "keyword": "RC0603FR-0722K1L",
-   "sha256": "dc28a0fe8d947605a8af2b3e6d08014ccc68ebf8e151c76906e4152c96a4f302",
+   "sha256": "059c2117b0404c454d3a73704a5fd47cf4c09d3bf27f9c98457d13bd89fa650d",
    "rows": [
     {
      "code": "C137768",
@@ -569,7 +569,7 @@
      "package": "0603",
      "library": "expand",
      "preferred": false,
-     "stock": 128362,
+     "stock": 128162,
      "min_purchase": 1,
      "loss_number": 10,
      "least_patch": 20,
@@ -614,7 +614,7 @@
   },
   "RC0603FR-071R2L": {
    "keyword": "RC0603FR-071R2L",
-   "sha256": "196b7e1beeebccecd7b530ca8cb8373be78319c4c74b5faeede391de92b49362",
+   "sha256": "22130f0fd07549bb34ff4ca327d96ac558093b51bc458a60f1e222bafa9e7aff",
    "rows": [
     {
      "code": "C137771",
@@ -666,63 +666,9 @@
     }
    ]
   },
-  "RC1210FR-07499RL": {
-   "keyword": "RC1210FR-07499RL",
-   "sha256": "c905488f3d44ae70485b88c680904e05b76b425e57fd474ed2392ef51218e726",
-   "rows": [
-    {
-     "code": "C728384",
-     "model": "RC1210FR-07499RL",
-     "brand": "YAGEO",
-     "package": "1210",
-     "library": "expand",
-     "preferred": false,
-     "stock": 45,
-     "min_purchase": 700,
-     "loss_number": 10,
-     "least_patch": 15,
-     "reel": 5000,
-     "describe": "-55℃~+155℃ 200V 499Ω 500mW Thick Film Resistor ±1% ±100ppm/℃ 1210 Chip Resistor - Surface Mount ROHS",
-     "type": "Chip Resistor - Surface Mount",
-     "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2304140030_YAGEO-RC1210FR-07499RL_C728384.pdf",
-     "tiers_usd": [
-      [
-       1,
-       499,
-       0.016
-      ],
-      [
-       500,
-       1499,
-       0.0129
-      ],
-      [
-       1500,
-       4999,
-       0.0112
-      ],
-      [
-       5000,
-       24999,
-       0.0102
-      ],
-      [
-       25000,
-       49999,
-       0.0093
-      ],
-      [
-       50000,
-       -1,
-       0.0088
-      ]
-     ]
-    }
-   ]
-  },
   "C0603C102J5GACTU": {
    "keyword": "C0603C102J5GACTU",
-   "sha256": "302e6f5d2c9db57ed82949c2283be4755f69bdc2ad7674f173e7e8651ab0015c",
+   "sha256": "502a792ff9601c40e04a176981a4611f4343367420fed970bc88d91c5e24cc1d",
    "rows": [
     {
      "code": "C2181873",
@@ -776,7 +722,7 @@
   },
   "CC0603JRNPO9BN100": {
    "keyword": "CC0603JRNPO9BN100",
-   "sha256": "501c4a2b07eeb3526d68a8e57d7375adb9fafff5db1faba9ace69c6e0d962524",
+   "sha256": "b3004882689ae00bdeffc8c745c97e98fc98849fcde123e2d44a70ee68a1606c",
    "rows": [
     {
      "code": "C106245",
@@ -785,7 +731,7 @@
      "package": "0603",
      "library": "expand",
      "preferred": false,
-     "stock": 1424209,
+     "stock": 1423669,
      "min_purchase": 1,
      "loss_number": 10,
      "least_patch": 20,
@@ -830,7 +776,7 @@
   },
   "CC0603JRNPO9BN220": {
    "keyword": "CC0603JRNPO9BN220",
-   "sha256": "a5d5dff6a52e0d6a6e6be1d8f48b8418139fe7d54716d1a39085a0e1e4492bb4",
+   "sha256": "f517a061eef0430033260a85436736ffcb8537f4546ef768b27a065a7072f629",
    "rows": [
     {
      "code": "C105620",
@@ -839,7 +785,7 @@
      "package": "0603",
      "library": "expand",
      "preferred": false,
-     "stock": 4409136,
+     "stock": 4404906,
      "min_purchase": 1,
      "loss_number": 10,
      "least_patch": 20,
@@ -884,7 +830,7 @@
   },
   "GRM188R71H104KA93D": {
    "keyword": "GRM188R71H104KA93D",
-   "sha256": "94ec662aeb294f4a05b82029a5f979582de73a17b5b25c00b10332d67348e48a",
+   "sha256": "4d3ee1b1a50441fdefae8d39cfe2314bcea1e00a1c1a0340765a21431d5d33d5",
    "rows": [
     {
      "code": "C77055",
@@ -893,7 +839,7 @@
      "package": "0603",
      "library": "expand",
      "preferred": false,
-     "stock": 2343618,
+     "stock": 2342506,
      "min_purchase": 1,
      "loss_number": 6,
      "least_patch": 20,
@@ -938,7 +884,7 @@
   },
   "CL31A106KBHNNNE": {
    "keyword": "CL31A106KBHNNNE",
-   "sha256": "ad514319e13711b166087f2905d91ecd048a041559d6aa5a7f5b04212fcefa20",
+   "sha256": "262a0e93a6ec2785d3b29ecf44cc2f74241136ff99416ae5d0280b6ed0d0e848",
    "rows": [
     {
      "code": "C13585",
@@ -947,7 +893,7 @@
      "package": "1206",
      "library": "base",
      "preferred": false,
-     "stock": 3350223,
+     "stock": 3340110,
      "min_purchase": 1,
      "loss_number": 4,
      "least_patch": 5,
@@ -1020,7 +966,7 @@
   },
   "CL10A105KB8NNNC": {
    "keyword": "CL10A105KB8NNNC",
-   "sha256": "4d38d2b99fb9cd1cad554c8f05ab72357f371e60322c2b2832c5de8e7e8b32eb",
+   "sha256": "9f6c11eb392d34d1e50b16b1e814c4fdef34a00ce2cd5c9cf3bca2cfd0343305",
    "rows": [
     {
      "code": "C15849",
@@ -1029,7 +975,7 @@
      "package": "0603",
      "library": "base",
      "preferred": false,
-     "stock": 12874891,
+     "stock": 12862952,
      "min_purchase": 1,
      "loss_number": 10,
      "least_patch": 20,
@@ -1130,7 +1076,7 @@
   },
   "CL31B475KBHNNNE": {
    "keyword": "CL31B475KBHNNNE",
-   "sha256": "49279a69bb214de0a297459c08136632e56dca4313f0cd2f083be4bbefbce851",
+   "sha256": "98b55826db689a91a4a541fe684328984e6ac09c6df84bae23f5915c21021b13",
    "rows": [
     {
      "code": "C51205",
@@ -1139,7 +1085,7 @@
      "package": "1206",
      "library": "expand",
      "preferred": false,
-     "stock": 166881,
+     "stock": 166396,
      "min_purchase": 1,
      "loss_number": 8,
      "least_patch": 5,
@@ -1184,7 +1130,7 @@
   },
   "FRC32C2B2R2JTP": {
    "keyword": "FRC32C2B2R2JTP",
-   "sha256": "6352b085ae9856f87c7f6fbf32a8945ba342e12c24e3b7f0de7c1e3f272c6a11",
+   "sha256": "f24631210a393ca502419da031673ab828b5487b32a1fdfa9c3e601e74bac6a2",
    "rows": [
     {
      "code": "C4148360",
@@ -1238,7 +1184,7 @@
   },
   "ACASN1002U1002P1AT": {
    "keyword": "ACASN1002U1002P1AT",
-   "sha256": "5ff928634e3ca4ec7e50d1fdda9283257773dbbd80659ad59eb70be57d14dbe4",
+   "sha256": "388bffbfa28b3d257728c08fc089f43636d132dbff1a762da441ec729281023d",
    "rows": [
     {
      "code": "C1731904",
@@ -1292,7 +1238,7 @@
   },
   "ACASA1003U1003P1AT": {
    "keyword": "ACASA1003U1003P1AT",
-   "sha256": "40458d2b1479835fee2d6dee5e2927d85813a1e551486556e50bd7be203f8631",
+   "sha256": "1d032e8a8a15291db7e7a6400cb6c9859eedc8dd46bab0b8eda59fb5932e72af",
    "rows": [
     {
      "code": "C1731054",
@@ -1346,7 +1292,7 @@
   },
   "OPA4197IPWR": {
    "keyword": "OPA4197IPWR",
-   "sha256": "c8d114615de0735b294be77f12e11f1ed3e3c3f1387558b5ada292feda6cfb92",
+   "sha256": "6ee63bddc4bb30390cd541b03170bee2b221ca3c18ca12d7bafea0eaf4ec7e36",
    "rows": [
     {
      "code": "C2057327",
@@ -1448,7 +1394,7 @@
   },
   "LM393BIPWR": {
    "keyword": "LM393BIPWR",
-   "sha256": "64f3922800bee4c9b5963ffd517742b329feee69de018a908854fc39efb455ac",
+   "sha256": "04e8e8cdb825197fd7f3d2a6c311ec2eb90738f171971bf254355a66f8cd03b5",
    "rows": [
     {
      "code": "C5125489",
@@ -1598,7 +1544,7 @@
   },
   "REF5050AIDGKR": {
    "keyword": "REF5050AIDGKR",
-   "sha256": "db0bf24a4c3a1d21371505ec692f2b8224b850681ad64289708d7afe44721bde",
+   "sha256": "d648589aff608ad51d7e1abafcf178cf0751aa0f4f85538e1dc09c563a95bc7a",
    "rows": [
     {
      "code": "C194571",
@@ -1652,7 +1598,7 @@
   },
   "TMUX7412FRRPR": {
    "keyword": "TMUX7412FRRPR",
-   "sha256": "69bb97a7ef6d4b9afcfe3e75da01b7b33772a390744b1fd4e9ffa9bea2699ced",
+   "sha256": "5d1563a730c0ffa8a562fc4b590908100770724805ea9a072910a3a941b2f443",
    "rows": [
     {
      "code": "C2982617",
@@ -1706,7 +1652,7 @@
   },
   "BAV199-7-F": {
    "keyword": "BAV199-7-F",
-   "sha256": "742da5339b4c0c61d4386e892afe496da60e01de27f56266089650482dbab2fd",
+   "sha256": "d6a425f3c23b2b71cf9cd0b3c3b5eedd60e8f431fe85c55f23c0f1266fdc7968",
    "rows": [
     {
      "code": "C2934850",
@@ -1806,14 +1752,9 @@
     }
    ]
   },
-  "BAS16GW-QX": {
-   "keyword": "BAS16GW-QX",
-   "sha256": "6ca219d9b9366f820110738127bbfdaef5f26bed52e4e6684e3472db04233f11",
-   "rows": []
-  },
   "SS14-E3/61T": {
    "keyword": "SS14-E3/61T",
-   "sha256": "e07621e7024d9e2ce46b84e21cf3801b79368363e4740a75da8d750ecaa8c876",
+   "sha256": "a550f0b016bcfe224d0bc6067235241c2b693fcff5bd20a54f50f970d4fd9638",
    "rows": [
     {
      "code": "C2837270",
@@ -1822,7 +1763,7 @@
      "package": "SMA(DO-214AC)",
      "library": "expand",
      "preferred": false,
-     "stock": 800176,
+     "stock": 800151,
      "min_purchase": 1,
      "loss_number": 10,
      "least_patch": 15,
@@ -1966,7 +1907,7 @@
      "package": "SMA(DO-214AC)",
      "library": "expand",
      "preferred": false,
-     "stock": 40679,
+     "stock": 40685,
      "min_purchase": 1,
      "loss_number": 4,
      "least_patch": 5,
@@ -2009,14 +1950,9 @@
     }
    ]
   },
-  "APHHS1005QWF/D": {
-   "keyword": "APHHS1005QWF/D",
-   "sha256": "74565aa8b6a4d7983329e75e5a76efd360cacde5690d95047d0656df90a30670",
-   "rows": []
-  },
   "APG1005SEC/E-T": {
    "keyword": "APG1005SEC/E-T",
-   "sha256": "fcbc5c06054921c3123d2aae9a6a4bbaf427b2321740e50758c5a80d98e47544",
+   "sha256": "64bc90b3f64294216ec2a2626e0e30e76f0583e1fa22b762603aa7774c354900",
    "rows": [
     {
      "code": "C5360599",
@@ -2025,7 +1961,7 @@
      "package": "0402",
      "library": "expand",
      "preferred": false,
-     "stock": 428,
+     "stock": 423,
      "min_purchase": 1,
      "loss_number": 0,
      "least_patch": 5,
@@ -2290,91 +2226,9 @@
     }
    ]
   },
-  "PTV09A-4020F-B103": {
-   "keyword": "PTV09A-4020F-B103",
-   "sha256": "8e9c93724a14f77a47834a5e0088379df81be861cf7d55ab82ab6cd5ec1c0d59",
-   "rows": [
-    {
-     "code": "C5848782",
-     "model": "PTV09A-4020F-B103",
-     "brand": "BOURNS",
-     "package": "Plugin-3P",
-     "library": "expand",
-     "preferred": false,
-     "stock": 8,
-     "min_purchase": 1,
-     "loss_number": 0,
-     "least_patch": 2,
-     "reel": 100,
-     "describe": "插件-3P Potentiometers, Variable Resistors ROHS",
-     "type": "Potentiometers, Variable Resistors",
-     "datasheet": "",
-     "tiers_usd": [
-      [
-       1,
-       9,
-       1.029
-      ],
-      [
-       10,
-       29,
-       0.8418
-      ],
-      [
-       30,
-       99,
-       0.7392
-      ],
-      [
-       100,
-       499,
-       0.6236
-      ],
-      [
-       500,
-       999,
-       0.5731
-      ],
-      [
-       1000,
-       -1,
-       0.5503
-      ]
-     ]
-    },
-    {
-     "code": "C9900018846",
-     "model": "PTV09A-4020F-B103",
-     "brand": "JLCPCB Assembly",
-     "package": "Throughhole",
-     "library": "expand",
-     "preferred": false,
-     "stock": 0,
-     "min_purchase": 200,
-     "loss_number": 0,
-     "least_patch": 2,
-     "reel": 200,
-     "describe": "Throughhole SMT ROHS",
-     "type": "SMT",
-     "datasheet": "",
-     "tiers_usd": [
-      [
-       1,
-       99,
-       0.0396
-      ],
-      [
-       100,
-       -1,
-       0.0204
-      ]
-     ]
-    }
-   ]
-  },
   "PZ254V-12-10P": {
    "keyword": "PZ254V-12-10P",
-   "sha256": "6c4b0bafd8a2c752c9692f1db849a5a63b47b3e68dc3784fbf6cf6931d5e250a",
+   "sha256": "846ece64a912c9c53252fb1d93e812bb696177ebaa1adc9ead5b42f96746c223",
    "rows": [
     {
      "code": "C492422",
@@ -2383,7 +2237,7 @@
      "package": "Plugin,P=2.54mm",
      "library": "expand",
      "preferred": false,
-     "stock": 139101,
+     "stock": 139100,
      "min_purchase": 1,
      "loss_number": 0,
      "least_patch": 2,
@@ -2431,7 +2285,7 @@
      "package": "Plugin,P=2.54mm",
      "library": "expand",
      "preferred": false,
-     "stock": 958,
+     "stock": 933,
      "min_purchase": 1,
      "loss_number": 0,
      "least_patch": 2,
@@ -2646,337 +2500,9 @@
     }
    ]
   },
-  "BAS16GWX": {
-   "keyword": "BAS16GWX",
-   "sha256": "3dede798d157dc0ed9f5b7d56440dc13476de2fda50f13fb9f31c5af2ef2b106",
-   "rows": [
-    {
-     "code": "C179340",
-     "model": "BAS16GWX",
-     "brand": "Nexperia",
-     "package": "SOD-123",
-     "library": "expand",
-     "preferred": false,
-     "stock": 6571,
-     "min_purchase": 1,
-     "loss_number": 4,
-     "least_patch": 5,
-     "reel": 3000,
-     "describe": "1.25V@150mA 100V 215mA 4ns 500nA@80V Standalone SOD-123 Switching Diodes ROHS",
-     "type": "Switching Diodes",
-     "datasheet": "https://www.lcsc.com/datasheet/lcsc_datasheet_1810101728_Nexperia-BAS16GWX_C179340.pdf",
-     "tiers_usd": [
-      [
-       1,
-       49,
-       0.08
-      ],
-      [
-       50,
-       149,
-       0.0634
-      ],
-      [
-       150,
-       499,
-       0.0551
-      ],
-      [
-       500,
-       2999,
-       0.0489
-      ],
-      [
-       3000,
-       5999,
-       0.0388
-      ],
-      [
-       6000,
-       -1,
-       0.0364
-      ]
-     ]
-    }
-   ]
-  },
-  "BAS16GW": {
-   "keyword": "BAS16GW",
-   "sha256": "688e815a27965d743cd76d89cdbec9adc13ebad094f90cf1af921d8b381108ea",
-   "rows": [
-    {
-     "code": "C2840483",
-     "model": "BAS16GW",
-     "brand": "Nexperia",
-     "package": "SOD-123",
-     "library": "expand",
-     "preferred": false,
-     "stock": 2,
-     "min_purchase": 1,
-     "loss_number": 4,
-     "least_patch": 5,
-     "reel": 3000,
-     "describe": "1.25V@150mA 100V 215mA 357mW 4A 4ns 500nA@80V Standalone SOD-123 Switching Diodes ROHS",
-     "type": "Switching Diodes",
-     "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2202132000_Nexperia-BAS16GW_C2840483.pdf",
-     "tiers_usd": [
-      [
-       1,
-       99,
-       0.0437
-      ],
-      [
-       100,
-       299,
-       0.0427
-      ],
-      [
-       300,
-       999,
-       0.0422
-      ],
-      [
-       1000,
-       1019,
-       0.0416
-      ],
-      [
-       1020,
-       1039,
-       0.0416
-      ],
-      [
-       1040,
-       -1,
-       0.0416
-      ]
-     ]
-    },
-    {
-     "code": "C9900060001",
-     "model": "BAS16GW",
-     "brand": "JLCPCB Assembly",
-     "package": "SOT23-5",
-     "library": "expand",
-     "preferred": false,
-     "stock": 0,
-     "min_purchase": 443,
-     "loss_number": 4,
-     "least_patch": 5,
-     "reel": 3000,
-     "describe": "SOT23-5 New Arrivals ROHS",
-     "type": "New Arrivals",
-     "datasheet": "",
-     "tiers_usd": [
-      [
-       1,
-       99,
-       0.0396
-      ],
-      [
-       100,
-       -1,
-       0.0204
-      ]
-     ]
-    },
-    {
-     "code": "C179340",
-     "model": "BAS16GWX",
-     "brand": "Nexperia",
-     "package": "SOD-123",
-     "library": "expand",
-     "preferred": false,
-     "stock": 6571,
-     "min_purchase": 1,
-     "loss_number": 4,
-     "least_patch": 5,
-     "reel": 3000,
-     "describe": "1.25V@150mA 100V 215mA 4ns 500nA@80V Standalone SOD-123 Switching Diodes ROHS",
-     "type": "Switching Diodes",
-     "datasheet": "https://www.lcsc.com/datasheet/lcsc_datasheet_1810101728_Nexperia-BAS16GWX_C179340.pdf",
-     "tiers_usd": [
-      [
-       1,
-       49,
-       0.08
-      ],
-      [
-       50,
-       149,
-       0.0634
-      ],
-      [
-       150,
-       499,
-       0.0551
-      ],
-      [
-       500,
-       2999,
-       0.0489
-      ],
-      [
-       3000,
-       5999,
-       0.0388
-      ],
-      [
-       6000,
-       -1,
-       0.0364
-      ]
-     ]
-    },
-    {
-     "code": "C503458",
-     "model": "BAS16GWJ",
-     "brand": "Nexperia",
-     "package": "SOD123",
-     "library": "expand",
-     "preferred": false,
-     "stock": 0,
-     "min_purchase": 11,
-     "loss_number": 0,
-     "least_patch": 5,
-     "reel": 5000,
-     "describe": "1 Independent 1.25V@150mA 100V 215mA 4A 4ns 500nA 600mW SOD-123 Switching Diodes ROHS",
-     "type": "Switching Diodes",
-     "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2308091723_Nexperia-BAS16GWJ_C503458.pdf",
-     "tiers_usd": [
-      [
-       1,
-       9,
-       0.9622
-      ],
-      [
-       10,
-       29,
-       0.8629
-      ],
-      [
-       30,
-       99,
-       0.819
-      ],
-      [
-       100,
-       499,
-       0.7669
-      ],
-      [
-       500,
-       999,
-       0.7425
-      ],
-      [
-       1000,
-       -1,
-       0.7278
-      ]
-     ]
-    },
-    {
-     "code": "C17338633",
-     "model": "BAS16GW118",
-     "brand": "NXP Semicon",
-     "package": "-",
-     "library": "expand",
-     "preferred": false,
-     "stock": 0,
-     "min_purchase": 1,
-     "loss_number": 0,
-     "least_patch": 0,
-     "reel": 1,
-     "describe": "- Diodes - General Purpose ROHS",
-     "type": "Diodes - General Purpose",
-     "datasheet": "",
-     "tiers_usd": [
-      [
-       1,
-       9,
-       3.2513
-      ],
-      [
-       10,
-       29,
-       3.2513
-      ],
-      [
-       30,
-       199,
-       3.2513
-      ],
-      [
-       200,
-       499,
-       1.2976
-      ],
-      [
-       500,
-       999,
-       1.2537
-      ],
-      [
-       1000,
-       -1,
-       1.2325
-      ]
-     ]
-    },
-    {
-     "code": "C17559616",
-     "model": "BAS16GW115",
-     "brand": "Nexperia",
-     "package": "-",
-     "library": "expand",
-     "preferred": false,
-     "stock": 0,
-     "min_purchase": 1,
-     "loss_number": 0,
-     "least_patch": 0,
-     "reel": 1,
-     "describe": "1 Independent 1.25V@150mA 100V 215mA 4A 500nA@80V - Diodes - General Purpose ROHS",
-     "type": "Diodes - General Purpose",
-     "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2311152233_Nexperia-BAS16GW115_C17559616.pdf",
-     "tiers_usd": [
-      [
-       1,
-       9,
-       2.8443
-      ],
-      [
-       10,
-       29,
-       2.8443
-      ],
-      [
-       30,
-       199,
-       2.8443
-      ],
-      [
-       200,
-       499,
-       1.1348
-      ],
-      [
-       500,
-       999,
-       1.0974
-      ],
-      [
-       1000,
-       -1,
-       1.0795
-      ]
-     ]
-    }
-   ]
-  },
   "1N4148W": {
    "keyword": "1N4148W",
-   "sha256": "df11b8ad56d93b6bde3cca7fe07f64bbdf5dd0967d3a93c4afa0720af3d6cf2a",
+   "sha256": "9f7ded1a6021032d31dedfb8f666d5a8e56dc897ec1cf97b8a2c2c2b626de01b",
    "rows": [
     {
      "code": "C2099",
@@ -2985,7 +2511,7 @@
      "package": "SOD-123",
      "library": "expand",
      "preferred": false,
-     "stock": 920714,
+     "stock": 920386,
      "min_purchase": 1,
      "loss_number": 16,
      "least_patch": 15,
@@ -3129,7 +2655,7 @@
      "package": "SOD-123",
      "library": "base",
      "preferred": false,
-     "stock": 2981524,
+     "stock": 2980429,
      "min_purchase": 1,
      "loss_number": 14,
      "least_patch": 15,
@@ -3177,7 +2703,7 @@
      "package": "SOD-123",
      "library": "expand",
      "preferred": false,
-     "stock": 8238,
+     "stock": 8153,
      "min_purchase": 1,
      "loss_number": 10,
      "least_patch": 20,
@@ -3225,7 +2751,7 @@
      "package": "SOD-123",
      "library": "expand",
      "preferred": false,
-     "stock": 911461,
+     "stock": 911445,
      "min_purchase": 1,
      "loss_number": 12,
      "least_patch": 15,
@@ -3417,7 +2943,7 @@
      "package": "SOD-123",
      "library": "expand",
      "preferred": false,
-     "stock": 5,
+     "stock": 4,
      "min_purchase": 28,
      "loss_number": 8,
      "least_patch": 5,
@@ -3657,7 +3183,7 @@
      "package": "SOD-123",
      "library": "expand",
      "preferred": false,
-     "stock": 234091,
+     "stock": 234076,
      "min_purchase": 1,
      "loss_number": 10,
      "least_patch": 15,
@@ -3753,7 +3279,7 @@
      "package": "SOD-123",
      "library": "expand",
      "preferred": false,
-     "stock": 94201,
+     "stock": 94143,
      "min_purchase": 1,
      "loss_number": 8,
      "least_patch": 20,
@@ -4180,9 +3706,741 @@
     }
    ]
   },
+  "AC1210FR-07499RL": {
+   "keyword": "AC1210FR-07499RL",
+   "sha256": "82402d0f3be22ba86f84613570956d60d6ca223fc915cecc5caabd6e19ddff94",
+   "rows": [
+    {
+     "code": "C230259",
+     "model": "AC1210FR-07499RL",
+     "brand": "YAGEO",
+     "package": "1210",
+     "library": "expand",
+     "preferred": false,
+     "stock": 4943,
+     "min_purchase": 1,
+     "loss_number": 8,
+     "least_patch": 15,
+     "reel": 5000,
+     "describe": "-55℃~+155℃ 200V 499Ω 500mW Thick Film Resistor ±1% ±100ppm/℃ 1210 Chip Resistor - Surface Mount ROHS",
+     "type": "Chip Resistor - Surface Mount",
+     "datasheet": "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_YAGEO-AC1210FR-07499RL_C230259.pdf",
+     "tiers_usd": [
+      [
+       1,
+       199,
+       0.0235
+      ],
+      [
+       200,
+       599,
+       0.0181
+      ],
+      [
+       600,
+       4999,
+       0.0151
+      ],
+      [
+       5000,
+       9999,
+       0.0133
+      ],
+      [
+       10000,
+       19999,
+       0.0118
+      ],
+      [
+       20000,
+       -1,
+       0.0109
+      ]
+     ]
+    }
+   ]
+  },
+  "PTV09A-4025F-B103": {
+   "keyword": "PTV09A-4025F-B103",
+   "sha256": "9885f0e7bc7b1ede43bbf29c13f97707d17aec68bfdebdfdcc05d8395db3f05e",
+   "rows": [
+    {
+     "code": "C7262626",
+     "model": "PTV09A-4025F-B103",
+     "brand": "BOURNS",
+     "package": "Plugin",
+     "library": "expand",
+     "preferred": false,
+     "stock": 119,
+     "min_purchase": 1,
+     "loss_number": 0,
+     "least_patch": 0,
+     "reel": 100,
+     "describe": "1 10kΩ 20V 50mW ±20% Plugin Potentiometers, Variable Resistors ROHS",
+     "type": "Potentiometers, Variable Resistors",
+     "datasheet": "https://www.lcsc.com/datasheet/lcsc_datasheet_2404241118_BOURNS-PTV09A-4025F-B103_C7262626.pdf",
+     "tiers_usd": [
+      [
+       1,
+       9,
+       1.7877
+      ],
+      [
+       10,
+       29,
+       1.5256
+      ],
+      [
+       30,
+       99,
+       1.3807
+      ],
+      [
+       100,
+       499,
+       1.2179
+      ],
+      [
+       500,
+       999,
+       1.1462
+      ],
+      [
+       1000,
+       -1,
+       1.1137
+      ]
+     ]
+    }
+   ]
+  },
+  "RT0603BRD07100KL": {
+   "keyword": "RT0603BRD07100KL",
+   "sha256": "7e1fff982b5602b0d07eb5b984953caab1caea9fac823f0be3651ab1c9919adc",
+   "rows": [
+    {
+     "code": "C122538",
+     "model": "RT0603BRD07100KL",
+     "brand": "YAGEO",
+     "package": "0603",
+     "library": "expand",
+     "preferred": false,
+     "stock": 740259,
+     "min_purchase": 1,
+     "loss_number": 8,
+     "least_patch": 20,
+     "reel": 5000,
+     "describe": "-55℃~+155℃ 100kΩ 100mW 75V Thin Film Resistor ±0.1% ±25ppm/℃ 0603 Chip Resistor - Surface Mount ROHS",
+     "type": "Chip Resistor - Surface Mount",
+     "datasheet": "https://www.lcsc.com/datasheet/lcsc_datasheet_1810241722_YAGEO-RT0603BRD07100KL_C122538.pdf",
+     "tiers_usd": [
+      [
+       1,
+       199,
+       0.0196
+      ],
+      [
+       200,
+       599,
+       0.0147
+      ],
+      [
+       600,
+       4999,
+       0.0125
+      ],
+      [
+       5000,
+       9999,
+       0.01
+      ],
+      [
+       10000,
+       19999,
+       0.0094
+      ],
+      [
+       20000,
+       -1,
+       0.0089
+      ]
+     ]
+    }
+   ]
+  },
+  "XL-1005UWC": {
+   "keyword": "XL-1005UWC",
+   "sha256": "2d106c383b1b2ab9df19c502e98f782296854a6131bfa8f274f2db7216afecd3",
+   "rows": [
+    {
+     "code": "C20613596",
+     "model": "XL-1005UWC",
+     "brand": "XINGLIGHT",
+     "package": "0402",
+     "library": "expand",
+     "preferred": false,
+     "stock": 371647,
+     "min_purchase": 1,
+     "loss_number": 16,
+     "least_patch": 20,
+     "reel": 5000,
+     "describe": "-40℃~+85℃ 120° 15000K 1cd 2.8V 5mA 75mW Discrete Diode Top-mount White Yellow Lens 0402 LED Indication - Discrete ROHS",
+     "type": "LED Indication - Discrete",
+     "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2401261524_XINGLIGHT-XL-1005UWC_C20613596.pdf",
+     "tiers_usd": [
+      [
+       1,
+       499,
+       0.0113
+      ],
+      [
+       500,
+       1499,
+       0.0088
+      ],
+      [
+       1500,
+       4999,
+       0.0074
+      ],
+      [
+       5000,
+       24999,
+       0.0067
+      ],
+      [
+       25000,
+       49999,
+       0.0059
+      ],
+      [
+       50000,
+       -1,
+       0.0055
+      ]
+     ]
+    },
+    {
+     "code": "C965796",
+     "model": "XL-1005UWC",
+     "brand": "XINGLIGHT",
+     "package": "0402",
+     "library": "expand",
+     "preferred": false,
+     "stock": 0,
+     "min_purchase": 1101,
+     "loss_number": 10,
+     "least_patch": 20,
+     "reel": 4000,
+     "describe": "-20℃~+85℃ 120° 135mcd 2.6V~2.8V 20mA 70mW Discrete Diode Top-mount White Yellow Lens 0402 LED Indication - Discrete ROHS",
+     "type": "LED Indication - Discrete",
+     "datasheet": "https://www.lcsc.com/datasheet/lcsc_datasheet_2410121658_XINGLIGHT-XL-1005UWC_C965796.pdf",
+     "tiers_usd": [
+      [
+       1,
+       499,
+       0.0105
+      ],
+      [
+       500,
+       1499,
+       0.0082
+      ],
+      [
+       1500,
+       3999,
+       0.007
+      ],
+      [
+       4000,
+       23999,
+       0.0057
+      ],
+      [
+       24000,
+       47999,
+       0.0051
+      ],
+      [
+       48000,
+       -1,
+       0.0047
+      ]
+     ]
+    },
+    {
+     "code": "C4355041",
+     "model": "XL-1005UWC",
+     "brand": "XINGLIGHT",
+     "package": "0402",
+     "library": "expand",
+     "preferred": false,
+     "stock": 0,
+     "min_purchase": 1188,
+     "loss_number": 10,
+     "least_patch": 20,
+     "reel": 4000,
+     "describe": "-30℃~+85℃ 120° 13700K~33000K 2.6V~2.8V 5mA 80mW Top-mount White Yellow 0402 LED Indication - Discrete ROHS",
+     "type": "LED Indication - Discrete",
+     "datasheet": "",
+     "tiers_usd": [
+      [
+       1,
+       499,
+       0.0094
+      ],
+      [
+       500,
+       1499,
+       0.0076
+      ],
+      [
+       1500,
+       3999,
+       0.0065
+      ],
+      [
+       4000,
+       23999,
+       0.0057
+      ],
+      [
+       24000,
+       47999,
+       0.0052
+      ],
+      [
+       48000,
+       99999,
+       0.0049
+      ],
+      [
+       100000,
+       199999,
+       0.0048
+      ],
+      [
+       200000,
+       -1,
+       0.0048
+      ]
+     ]
+    },
+    {
+     "code": "C53032792",
+     "model": "XL-1005UWC-A",
+     "brand": "XINGLIGHT",
+     "package": "0402",
+     "library": "expand",
+     "preferred": false,
+     "stock": 0,
+     "min_purchase": 1,
+     "loss_number": 4,
+     "least_patch": 5,
+     "reel": 1,
+     "describe": "- LCDH ROHS",
+     "type": "LCDH",
+     "datasheet": "",
+     "tiers_usd": [
+      [
+       1,
+       99,
+       0.0396
+      ],
+      [
+       100,
+       -1,
+       0.0204
+      ]
+     ]
+    }
+   ]
+  },
+  "RT0805BRD07101KL": {
+   "keyword": "RT0805BRD07101KL",
+   "sha256": "abfc9840d068498320f3a48d43887f984b2af0eb124feb2cf09e4f509357b7ae",
+   "rows": [
+    {
+     "code": "C7302896",
+     "model": "RT0805BRD07101KL",
+     "brand": "YAGEO",
+     "package": "0805",
+     "library": "expand",
+     "preferred": false,
+     "stock": 2125,
+     "min_purchase": 1,
+     "loss_number": 2,
+     "least_patch": 5,
+     "reel": 5000,
+     "describe": "-55℃~+155℃ 101kΩ 125mW Thin Film Resistor ±0.1% ±25ppm/℃ 0805 Chip Resistor - Surface Mount ROHS",
+     "type": "Chip Resistor - Surface Mount",
+     "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2404241208_YAGEO-RT0805BRD07101KL_C7302896.pdf",
+     "tiers_usd": [
+      [
+       1,
+       199,
+       0.0437
+      ],
+      [
+       200,
+       599,
+       0.0352
+      ],
+      [
+       600,
+       4999,
+       0.0305
+      ],
+      [
+       5000,
+       9999,
+       0.0277
+      ],
+      [
+       10000,
+       19999,
+       0.0253
+      ],
+      [
+       20000,
+       -1,
+       0.024
+      ]
+     ]
+    }
+   ]
+  },
+  "BAS16GWX": {
+   "keyword": "BAS16GWX",
+   "sha256": "fd2d9d895f6425238afcafd6e8436712817e7228e3c9dd8e55ed1f66a2692285",
+   "rows": [
+    {
+     "code": "C179340",
+     "model": "BAS16GWX",
+     "brand": "Nexperia",
+     "package": "SOD-123",
+     "library": "expand",
+     "preferred": false,
+     "stock": 6571,
+     "min_purchase": 1,
+     "loss_number": 4,
+     "least_patch": 5,
+     "reel": 3000,
+     "describe": "1.25V@150mA 100V 215mA 4ns 500nA@80V Standalone SOD-123 Switching Diodes ROHS",
+     "type": "Switching Diodes",
+     "datasheet": "https://www.lcsc.com/datasheet/lcsc_datasheet_1810101728_Nexperia-BAS16GWX_C179340.pdf",
+     "tiers_usd": [
+      [
+       1,
+       49,
+       0.08
+      ],
+      [
+       50,
+       149,
+       0.0634
+      ],
+      [
+       150,
+       499,
+       0.0551
+      ],
+      [
+       500,
+       2999,
+       0.0489
+      ],
+      [
+       3000,
+       5999,
+       0.0388
+      ],
+      [
+       6000,
+       -1,
+       0.0364
+      ]
+     ]
+    }
+   ]
+  },
+  "BAS16GW": {
+   "keyword": "BAS16GW",
+   "sha256": "40b53887053d676a71a509ca2fbf7cc4f096d7e7052fc6b711a96868ec4c1c86",
+   "rows": [
+    {
+     "code": "C2840483",
+     "model": "BAS16GW",
+     "brand": "Nexperia",
+     "package": "SOD-123",
+     "library": "expand",
+     "preferred": false,
+     "stock": 2,
+     "min_purchase": 1,
+     "loss_number": 4,
+     "least_patch": 5,
+     "reel": 3000,
+     "describe": "1.25V@150mA 100V 215mA 357mW 4A 4ns 500nA@80V Standalone SOD-123 Switching Diodes ROHS",
+     "type": "Switching Diodes",
+     "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2202132000_Nexperia-BAS16GW_C2840483.pdf",
+     "tiers_usd": [
+      [
+       1,
+       99,
+       0.0437
+      ],
+      [
+       100,
+       299,
+       0.0427
+      ],
+      [
+       300,
+       999,
+       0.0422
+      ],
+      [
+       1000,
+       1019,
+       0.0416
+      ],
+      [
+       1020,
+       1039,
+       0.0416
+      ],
+      [
+       1040,
+       -1,
+       0.0416
+      ]
+     ]
+    },
+    {
+     "code": "C9900060001",
+     "model": "BAS16GW",
+     "brand": "JLCPCB Assembly",
+     "package": "SOT23-5",
+     "library": "expand",
+     "preferred": false,
+     "stock": 0,
+     "min_purchase": 443,
+     "loss_number": 4,
+     "least_patch": 5,
+     "reel": 3000,
+     "describe": "SOT23-5 New Arrivals ROHS",
+     "type": "New Arrivals",
+     "datasheet": "",
+     "tiers_usd": [
+      [
+       1,
+       99,
+       0.0396
+      ],
+      [
+       100,
+       -1,
+       0.0204
+      ]
+     ]
+    },
+    {
+     "code": "C179340",
+     "model": "BAS16GWX",
+     "brand": "Nexperia",
+     "package": "SOD-123",
+     "library": "expand",
+     "preferred": false,
+     "stock": 6571,
+     "min_purchase": 1,
+     "loss_number": 4,
+     "least_patch": 5,
+     "reel": 3000,
+     "describe": "1.25V@150mA 100V 215mA 4ns 500nA@80V Standalone SOD-123 Switching Diodes ROHS",
+     "type": "Switching Diodes",
+     "datasheet": "https://www.lcsc.com/datasheet/lcsc_datasheet_1810101728_Nexperia-BAS16GWX_C179340.pdf",
+     "tiers_usd": [
+      [
+       1,
+       49,
+       0.08
+      ],
+      [
+       50,
+       149,
+       0.0634
+      ],
+      [
+       150,
+       499,
+       0.0551
+      ],
+      [
+       500,
+       2999,
+       0.0489
+      ],
+      [
+       3000,
+       5999,
+       0.0388
+      ],
+      [
+       6000,
+       -1,
+       0.0364
+      ]
+     ]
+    },
+    {
+     "code": "C503458",
+     "model": "BAS16GWJ",
+     "brand": "Nexperia",
+     "package": "SOD123",
+     "library": "expand",
+     "preferred": false,
+     "stock": 0,
+     "min_purchase": 11,
+     "loss_number": 0,
+     "least_patch": 5,
+     "reel": 5000,
+     "describe": "1 Independent 1.25V@150mA 100V 215mA 4A 4ns 500nA 600mW SOD-123 Switching Diodes ROHS",
+     "type": "Switching Diodes",
+     "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2308091723_Nexperia-BAS16GWJ_C503458.pdf",
+     "tiers_usd": [
+      [
+       1,
+       9,
+       0.9622
+      ],
+      [
+       10,
+       29,
+       0.8629
+      ],
+      [
+       30,
+       99,
+       0.819
+      ],
+      [
+       100,
+       499,
+       0.7669
+      ],
+      [
+       500,
+       999,
+       0.7425
+      ],
+      [
+       1000,
+       -1,
+       0.7278
+      ]
+     ]
+    },
+    {
+     "code": "C17338633",
+     "model": "BAS16GW118",
+     "brand": "NXP Semicon",
+     "package": "-",
+     "library": "expand",
+     "preferred": false,
+     "stock": 0,
+     "min_purchase": 1,
+     "loss_number": 0,
+     "least_patch": 0,
+     "reel": 1,
+     "describe": "- Diodes - General Purpose ROHS",
+     "type": "Diodes - General Purpose",
+     "datasheet": "",
+     "tiers_usd": [
+      [
+       1,
+       9,
+       3.2513
+      ],
+      [
+       10,
+       29,
+       3.2513
+      ],
+      [
+       30,
+       199,
+       3.2513
+      ],
+      [
+       200,
+       499,
+       1.2976
+      ],
+      [
+       500,
+       999,
+       1.2537
+      ],
+      [
+       1000,
+       -1,
+       1.2325
+      ]
+     ]
+    },
+    {
+     "code": "C17559616",
+     "model": "BAS16GW115",
+     "brand": "Nexperia",
+     "package": "-",
+     "library": "expand",
+     "preferred": false,
+     "stock": 0,
+     "min_purchase": 1,
+     "loss_number": 0,
+     "least_patch": 0,
+     "reel": 1,
+     "describe": "1 Independent 1.25V@150mA 100V 215mA 4A 500nA@80V - Diodes - General Purpose ROHS",
+     "type": "Diodes - General Purpose",
+     "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2311152233_Nexperia-BAS16GW115_C17559616.pdf",
+     "tiers_usd": [
+      [
+       1,
+       9,
+       2.8443
+      ],
+      [
+       10,
+       29,
+       2.8443
+      ],
+      [
+       30,
+       199,
+       2.8443
+      ],
+      [
+       200,
+       499,
+       1.1348
+      ],
+      [
+       500,
+       999,
+       1.0974
+      ],
+      [
+       1000,
+       -1,
+       1.0795
+      ]
+     ]
+    }
+   ]
+  },
   "1N4148WS": {
    "keyword": "1N4148WS",
-   "sha256": "19e41b3b7144476ec937c0c7c4b25635e318e74ec11dd3e183ba53bdbd904260",
+   "sha256": "e1bea9295da7692958b9f376213e661c7c09a2b51c9d66750d42d8d3b2de4370",
    "rows": [
     {
      "code": "C2128",
@@ -4191,7 +4449,7 @@
      "package": "SOD-323",
      "library": "base",
      "preferred": false,
-     "stock": 4755654,
+     "stock": 4761212,
      "min_purchase": 1,
      "loss_number": 12,
      "least_patch": 20,
@@ -4287,7 +4545,7 @@
      "package": "SOD-323",
      "library": "expand",
      "preferred": false,
-     "stock": 492048,
+     "stock": 491990,
      "min_purchase": 1,
      "loss_number": 10,
      "least_patch": 20,
@@ -4383,7 +4641,7 @@
      "package": "SOD-323",
      "library": "expand",
      "preferred": false,
-     "stock": 264666,
+     "stock": 252666,
      "min_purchase": 1,
      "loss_number": 10,
      "least_patch": 20,
@@ -4623,7 +4881,7 @@
      "package": "SOD-323",
      "library": "expand",
      "preferred": false,
-     "stock": 250171,
+     "stock": 250165,
      "min_purchase": 1,
      "loss_number": 4,
      "least_patch": 5,
@@ -5388,7 +5646,7 @@
   },
   "BAS316": {
    "keyword": "BAS316",
-   "sha256": "cb326b430616baf8da5959b914e987c936f5250a08052d9b4758a7260d9b10d2",
+   "sha256": "f70ee2e15db563aa6821071b8aa8dee325d2110581b1958f981da64dd48e70cc",
    "rows": [
     {
      "code": "C8488",
@@ -5493,7 +5751,7 @@
      "package": "SOD-323",
      "library": "expand",
      "preferred": false,
-     "stock": 486755,
+     "stock": 486675,
      "min_purchase": 1,
      "loss_number": 10,
      "least_patch": 20,
@@ -6592,194 +6850,6 @@
     }
    ]
   },
-  "XL-1005UWC": {
-   "keyword": "XL-1005UWC",
-   "sha256": "63cd1bc83fd209f4511c1fa29b3f8f3291e329af32298b8ae7c5fe2c39874141",
-   "rows": [
-    {
-     "code": "C20613596",
-     "model": "XL-1005UWC",
-     "brand": "XINGLIGHT",
-     "package": "0402",
-     "library": "expand",
-     "preferred": false,
-     "stock": 371723,
-     "min_purchase": 1,
-     "loss_number": 16,
-     "least_patch": 20,
-     "reel": 5000,
-     "describe": "-40℃~+85℃ 120° 15000K 1cd 2.8V 5mA 75mW Discrete Diode Top-mount White Yellow Lens 0402 LED Indication - Discrete ROHS",
-     "type": "LED Indication - Discrete",
-     "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2401261524_XINGLIGHT-XL-1005UWC_C20613596.pdf",
-     "tiers_usd": [
-      [
-       1,
-       499,
-       0.0113
-      ],
-      [
-       500,
-       1499,
-       0.0088
-      ],
-      [
-       1500,
-       4999,
-       0.0074
-      ],
-      [
-       5000,
-       24999,
-       0.0067
-      ],
-      [
-       25000,
-       49999,
-       0.0059
-      ],
-      [
-       50000,
-       -1,
-       0.0055
-      ]
-     ]
-    },
-    {
-     "code": "C965796",
-     "model": "XL-1005UWC",
-     "brand": "XINGLIGHT",
-     "package": "0402",
-     "library": "expand",
-     "preferred": false,
-     "stock": 0,
-     "min_purchase": 1101,
-     "loss_number": 10,
-     "least_patch": 20,
-     "reel": 4000,
-     "describe": "-20℃~+85℃ 120° 135mcd 2.6V~2.8V 20mA 70mW Discrete Diode Top-mount White Yellow Lens 0402 LED Indication - Discrete ROHS",
-     "type": "LED Indication - Discrete",
-     "datasheet": "https://www.lcsc.com/datasheet/lcsc_datasheet_2410121658_XINGLIGHT-XL-1005UWC_C965796.pdf",
-     "tiers_usd": [
-      [
-       1,
-       499,
-       0.0105
-      ],
-      [
-       500,
-       1499,
-       0.0082
-      ],
-      [
-       1500,
-       3999,
-       0.007
-      ],
-      [
-       4000,
-       23999,
-       0.0057
-      ],
-      [
-       24000,
-       47999,
-       0.0051
-      ],
-      [
-       48000,
-       -1,
-       0.0047
-      ]
-     ]
-    },
-    {
-     "code": "C4355041",
-     "model": "XL-1005UWC",
-     "brand": "XINGLIGHT",
-     "package": "0402",
-     "library": "expand",
-     "preferred": false,
-     "stock": 0,
-     "min_purchase": 1188,
-     "loss_number": 10,
-     "least_patch": 20,
-     "reel": 4000,
-     "describe": "-30℃~+85℃ 120° 13700K~33000K 2.6V~2.8V 5mA 80mW Top-mount White Yellow 0402 LED Indication - Discrete ROHS",
-     "type": "LED Indication - Discrete",
-     "datasheet": "",
-     "tiers_usd": [
-      [
-       1,
-       499,
-       0.0094
-      ],
-      [
-       500,
-       1499,
-       0.0076
-      ],
-      [
-       1500,
-       3999,
-       0.0065
-      ],
-      [
-       4000,
-       23999,
-       0.0057
-      ],
-      [
-       24000,
-       47999,
-       0.0052
-      ],
-      [
-       48000,
-       99999,
-       0.0049
-      ],
-      [
-       100000,
-       199999,
-       0.0048
-      ],
-      [
-       200000,
-       -1,
-       0.0048
-      ]
-     ]
-    },
-    {
-     "code": "C53032792",
-     "model": "XL-1005UWC-A",
-     "brand": "XINGLIGHT",
-     "package": "0402",
-     "library": "expand",
-     "preferred": false,
-     "stock": 0,
-     "min_purchase": 1,
-     "loss_number": 4,
-     "least_patch": 5,
-     "reel": 1,
-     "describe": "- LCDH ROHS",
-     "type": "LCDH",
-     "datasheet": "",
-     "tiers_usd": [
-      [
-       1,
-       99,
-       0.0396
-      ],
-      [
-       100,
-       -1,
-       0.0204
-      ]
-     ]
-    }
-   ]
-  },
   "APHHS1005QWF": {
    "keyword": "APHHS1005QWF",
    "sha256": "313c6fa8b9408f64bf4ba00cbfd4084cc3e1ffdc9f975fabe404ba1f06f7681c",
@@ -6787,7 +6857,7 @@
   },
   "ACASA1003": {
    "keyword": "ACASA1003",
-   "sha256": "a2bdb53d151216bbcc584177cb9331ff799d35cd7a6ccf7fd35d19995202f442",
+   "sha256": "b58f11a095b9e2c4ae4afdce40b8be3a7001709ae7a145cfaaf8f5b897387dc4",
    "rows": [
     {
      "code": "C1731054",
@@ -7081,7 +7151,7 @@
   },
   "ACASN1003": {
    "keyword": "ACASN1003",
-   "sha256": "0e85b8699b77eb8a18c9728ef1a70fbfa24f694f41457b6277354080a8503c9d",
+   "sha256": "9878997f49f69bdce2848b18534d3264f53228d9b7d5167d3de3e56ad6453648",
    "rows": [
     {
      "code": "C1732388",
@@ -7135,7 +7205,7 @@
   },
   "MORNTA1003QT5": {
    "keyword": "MORNTA1003QT5",
-   "sha256": "9b7b2e3654edf49907cea909f18891cfee016249eaae8e6f2efe8c54bc210412",
+   "sha256": "b474cbb91f7f6ae0813a0308cd5d6ae44d8712108984da6e27791e91b76d6710",
    "rows": [
     {
      "code": "C1731669",
@@ -7189,7 +7259,7 @@
   },
   "RM2012B-104/104-NWXL10": {
    "keyword": "RM2012B-104/104-NWXL10",
-   "sha256": "45136b53a41852e8604a68b3c52f2ec28892f84643fcd916d95f20761175383f",
+   "sha256": "da651a8cc77976aba05143ac41c6a5a837a4b20ba90728c4e4e9355388719c36",
    "rows": [
     {
      "code": "C1739807",
@@ -7243,7 +7313,7 @@
   },
   "LT5400": {
    "keyword": "LT5400",
-   "sha256": "1c4c2bf7f1cd2cd2a65f906c86428e10424d3da979724f0134cf44ea248d9ead",
+   "sha256": "a92f8fe519f0aa5ba472602b5b090528fc65c2286647da943c1d78aa963f937e",
    "rows": [
     {
      "code": "C9900305065",
@@ -7894,6 +7964,54 @@
      ]
     },
     {
+     "code": "C1525825",
+     "model": "LT5400AHMS8E-1#PBF",
+     "brand": "Analog Devices",
+     "package": "MSOP-8",
+     "library": "expand",
+     "preferred": false,
+     "stock": 10,
+     "min_purchase": 1,
+     "loss_number": 0,
+     "least_patch": 0,
+     "reel": 50,
+     "describe": "10kΩ 4 8 800mW ±0.2ppm/℃ ±7.5% MSOP-8 Resistor Networks, Arrays ROHS",
+     "type": "Resistor Networks, Arrays",
+     "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2304140030_Analog-Devices-LT5400AHMS8E-1-PBF_C1525825.pdf",
+     "tiers_usd": [
+      [
+       1,
+       9,
+       18.8597
+      ],
+      [
+       10,
+       29,
+       18.2948
+      ],
+      [
+       30,
+       99,
+       18.2948
+      ],
+      [
+       100,
+       499,
+       18.2948
+      ],
+      [
+       500,
+       999,
+       18.2948
+      ],
+      [
+       1000,
+       -1,
+       18.2948
+      ]
+     ]
+    },
+    {
      "code": "C1525829",
      "model": "LT5400BIMS8E-7#PBF",
      "brand": "Analog Devices",
@@ -8276,114 +8394,12 @@
        11.7108
       ]
      ]
-    },
-    {
-     "code": "C7459636",
-     "model": "LT5400BIMS8E-6#TRPBF",
-     "brand": "Analog Devices",
-     "package": "MSOP-8-EP",
-     "library": "expand",
-     "preferred": false,
-     "stock": 38,
-     "min_purchase": 1,
-     "loss_number": 0,
-     "least_patch": 0,
-     "reel": 2500,
-     "describe": "1kΩ、5kΩ 4 8 800mW ±15% ±25ppm/℃ MSOP-8-EP Resistor Networks, Arrays ROHS",
-     "type": "Resistor Networks, Arrays",
-     "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2310091009_Analog-Devices-LT5400BIMS8E-6-TRPBF_C7459636.pdf",
-     "tiers_usd": [
-      [
-       1,
-       9,
-       14.4558
-      ],
-      [
-       10,
-       29,
-       13.7671
-      ],
-      [
-       30,
-       99,
-       12.5753
-      ],
-      [
-       100,
-       101,
-       11.5366
-      ],
-      [
-       102,
-       103,
-       11.5366
-      ],
-      [
-       104,
-       -1,
-       11.5366
-      ]
-     ]
-    }
-   ]
-  },
-  "RT0603BRD07100KL": {
-   "keyword": "RT0603BRD07100KL",
-   "sha256": "761d6328805832c09c6f9bf3d083d8b644f0865e28e9e5230c30d53b066d604c",
-   "rows": [
-    {
-     "code": "C122538",
-     "model": "RT0603BRD07100KL",
-     "brand": "YAGEO",
-     "package": "0603",
-     "library": "expand",
-     "preferred": false,
-     "stock": 744861,
-     "min_purchase": 1,
-     "loss_number": 8,
-     "least_patch": 20,
-     "reel": 5000,
-     "describe": "-55℃~+155℃ 100kΩ 100mW 75V Thin Film Resistor ±0.1% ±25ppm/℃ 0603 Chip Resistor - Surface Mount ROHS",
-     "type": "Chip Resistor - Surface Mount",
-     "datasheet": "https://www.lcsc.com/datasheet/lcsc_datasheet_1810241722_YAGEO-RT0603BRD07100KL_C122538.pdf",
-     "tiers_usd": [
-      [
-       1,
-       199,
-       0.0196
-      ],
-      [
-       200,
-       599,
-       0.0147
-      ],
-      [
-       600,
-       4999,
-       0.0125
-      ],
-      [
-       5000,
-       9999,
-       0.01
-      ],
-      [
-       10000,
-       19999,
-       0.0094
-      ],
-      [
-       20000,
-       -1,
-       0.0089
-      ]
-     ]
     }
    ]
   },
   "RT0603BRB07100KL": {
    "keyword": "RT0603BRB07100KL",
-   "sha256": "32be8a97cdee372be2dbf283165578d86edd5e793714f110af70e2c0b40a8d0d",
+   "sha256": "7ee3e5581d453259a3a25402415a325dd4cc44e49ee32c25189e12b124d82120",
    "rows": [
     {
      "code": "C860056",
@@ -8437,7 +8453,7 @@
   },
   "RT0603WRD07100KL": {
    "keyword": "RT0603WRD07100KL",
-   "sha256": "adf1d0666a8bd0f0c33b8eda0359d8d7f4617ea43191215343d9b7046a5ac70b",
+   "sha256": "99af1d39d35ae82a7f074f9c5170debb95017f9d0932742f711e9b7fd5b04b0b",
    "rows": [
     {
      "code": "C1722128",
@@ -8491,7 +8507,7 @@
   },
   "RT0603WRB07100KL": {
    "keyword": "RT0603WRB07100KL",
-   "sha256": "60cd38f0ee3307a704e94630d8ef689eb8a58f544ecd9b83e289fa1eb9a31542",
+   "sha256": "b6f7151cfdf1ce3ba34231588b242f193c936d0e27ee7a55cc35aa7854c91ab1",
    "rows": [
     {
      "code": "C863991",
@@ -8545,7 +8561,7 @@
   },
   "RT0603WRC07100KL": {
    "keyword": "RT0603WRC07100KL",
-   "sha256": "f83f5c8f0b55d6d37d38e4d4c4ee56d1ad191d0c779176a9781c21c1b67e6094",
+   "sha256": "fb8117793870c215ae6e01bb6cfe920c2364486771cd93c59170fc5708244e7b",
    "rows": [
     {
      "code": "C1730626",
@@ -8599,7 +8615,7 @@
   },
   "FRC32C2B": {
    "keyword": "FRC32C2B",
-   "sha256": "36d6ee089a8dd348b5b8217da4191b200a5fe2ba1884f6819d0310bb1073a412",
+   "sha256": "a0ae3c5eb7a3c6148fe84aff961fbbdd40c6b0bfbf238255525da4ba462f7422",
    "rows": [
     {
      "code": "C3920628",
@@ -9133,7 +9149,7 @@
   },
   "fuse resistor": {
    "keyword": "fuse resistor",
-   "sha256": "a68d01a9ac74f900c99b2444a827c3ed0d1cc8feb94720e8714ce4d05ac69bce",
+   "sha256": "0459481880ee470c6887b56d9782a0acd1b3180dbf84a1f3290a0aa540f3f2ca",
    "rows": [
     {
      "code": "C140538",
@@ -10339,7 +10355,7 @@
   },
   "0466.250NRHF": {
    "keyword": "0466.250NRHF",
-   "sha256": "71a73c3f344718fdd98f91c47e49b1782fe467f7359e161c2020068d4c6d7cb6",
+   "sha256": "3c53c11e5f33760f5ab3ff1970643d265781a522c9f1f5b5a23e8395383b45a9",
    "rows": [
     {
      "code": "C83557",
@@ -10348,7 +10364,7 @@
      "package": "1206",
      "library": "expand",
      "preferred": false,
-     "stock": 23172,
+     "stock": 23166,
      "min_purchase": 1,
      "loss_number": 2,
      "least_patch": 5,
@@ -10393,7 +10409,7 @@
   },
   "0466.500NRHF": {
    "keyword": "0466.500NRHF",
-   "sha256": "610027f0dbb881884407fada8c91a61db875fec40bb6a0cec1c517e3cc969b42",
+   "sha256": "e598c15425f527482e8064cf672c27332b905eb328a3236214d82f9b8b80f6aa",
    "rows": [
     {
      "code": "C151133",
@@ -10402,7 +10418,7 @@
      "package": "1206",
      "library": "expand",
      "preferred": false,
-     "stock": 197080,
+     "stock": 197066,
      "min_purchase": 1,
      "loss_number": 2,
      "least_patch": 5,
@@ -10447,7 +10463,7 @@
   },
   "RC1206FR-072R2L": {
    "keyword": "RC1206FR-072R2L",
-   "sha256": "4bb7d969b2e30ef7a1aac73201adafbe5a84d55f69ae65fb49ff28b303e47010",
+   "sha256": "f5ce1c49a19f373ae189e0e189153f31254d5abc25b4eeb9081e04e54d3648df",
    "rows": [
     {
      "code": "C137327",
@@ -10456,7 +10472,7 @@
      "package": "1206",
      "library": "expand",
      "preferred": false,
-     "stock": 65275,
+     "stock": 65135,
      "min_purchase": 1,
      "loss_number": 10,
      "least_patch": 15,
@@ -10501,7 +10517,7 @@
   },
   "PTV09A-4020U-B103": {
    "keyword": "PTV09A-4020U-B103",
-   "sha256": "3994d9316fc735c0eca42f34cdd1a6b6b812683ec5d70f9e4717353c5d85d28f",
+   "sha256": "05319007b7c5da1d4cbf841dacac98bd18ea4a05d210a0b0c47a49e4aa00193e",
    "rows": [
     {
      "code": "C5357831",
@@ -10553,63 +10569,9 @@
     }
    ]
   },
-  "PTV09A-4025F-B103": {
-   "keyword": "PTV09A-4025F-B103",
-   "sha256": "325350cf46999061369d0600400175b0eea7adaacec3049f4de68d0a7721869b",
-   "rows": [
-    {
-     "code": "C7262626",
-     "model": "PTV09A-4025F-B103",
-     "brand": "BOURNS",
-     "package": "Plugin",
-     "library": "expand",
-     "preferred": false,
-     "stock": 119,
-     "min_purchase": 1,
-     "loss_number": 0,
-     "least_patch": 0,
-     "reel": 100,
-     "describe": "1 10kΩ 20V 50mW ±20% Plugin Potentiometers, Variable Resistors ROHS",
-     "type": "Potentiometers, Variable Resistors",
-     "datasheet": "https://www.lcsc.com/datasheet/lcsc_datasheet_2404241118_BOURNS-PTV09A-4025F-B103_C7262626.pdf",
-     "tiers_usd": [
-      [
-       1,
-       9,
-       1.7877
-      ],
-      [
-       10,
-       29,
-       1.5256
-      ],
-      [
-       30,
-       99,
-       1.3807
-      ],
-      [
-       100,
-       499,
-       1.2179
-      ],
-      [
-       500,
-       999,
-       1.1462
-      ],
-      [
-       1000,
-       -1,
-       1.1137
-      ]
-     ]
-    }
-   ]
-  },
   "PTV09A-4015F-B103": {
    "keyword": "PTV09A-4015F-B103",
-   "sha256": "ec6736c36424fd29f666c52e9076c58e0d4343a99cc5e622cec64c39cb51e9b5",
+   "sha256": "ca71163a08c711f7248100ac53f91732edf702f440ce8b76ef7461c6c19f39da",
    "rows": [
     {
      "code": "C5710902",
@@ -10663,7 +10625,7 @@
   },
   "PTV09A-4030F-B103": {
    "keyword": "PTV09A-4030F-B103",
-   "sha256": "d48f0e8e386d813f3293b2a487b48d8ded362b3aaaf06043c749328aa944cb4d",
+   "sha256": "b9b3f95cfc5a8f34ca9e5bf630895de98c5cf25acdfff1926b06ff472e135944",
    "rows": [
     {
      "code": "C5710914",
@@ -10717,7 +10679,7 @@
   },
   "RK09K1110": {
    "keyword": "RK09K1110",
-   "sha256": "cb84d29e749d95c2b14e596436d3a40d80463478129b7bfd635040dd032bb375",
+   "sha256": "34c46b2d9c7ddcfa26c9baebd4a1396f78ed29b17e416444e3e065623b1cdfc3",
    "rows": [
     {
      "code": "C209767",
@@ -11605,7 +11567,7 @@
   },
   "PJ398": {
    "keyword": "PJ398",
-   "sha256": "d2115164d2788af103001fae456e0b49130f6f11c9034b38f74ec09858309ce5",
+   "sha256": "a461c493802548994d783b8842982a1e8f020a0c7c22f505f8d1ffe6cf5e3f40",
    "rows": [
     {
      "code": "C707238",
@@ -11685,63 +11647,9 @@
     }
    ]
   },
-  "AC1210FR-07499RL": {
-   "keyword": "AC1210FR-07499RL",
-   "sha256": "680553a215fb1004560d983d64f6096ac495b67fbb07d171581b18f8ddc80681",
-   "rows": [
-    {
-     "code": "C230259",
-     "model": "AC1210FR-07499RL",
-     "brand": "YAGEO",
-     "package": "1210",
-     "library": "expand",
-     "preferred": false,
-     "stock": 4943,
-     "min_purchase": 1,
-     "loss_number": 8,
-     "least_patch": 15,
-     "reel": 5000,
-     "describe": "-55℃~+155℃ 200V 499Ω 500mW Thick Film Resistor ±1% ±100ppm/℃ 1210 Chip Resistor - Surface Mount ROHS",
-     "type": "Chip Resistor - Surface Mount",
-     "datasheet": "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_YAGEO-AC1210FR-07499RL_C230259.pdf",
-     "tiers_usd": [
-      [
-       1,
-       199,
-       0.0235
-      ],
-      [
-       200,
-       599,
-       0.0181
-      ],
-      [
-       600,
-       4999,
-       0.0151
-      ],
-      [
-       5000,
-       9999,
-       0.0133
-      ],
-      [
-       10000,
-       19999,
-       0.0118
-      ],
-      [
-       20000,
-       -1,
-       0.0109
-      ]
-     ]
-    }
-   ]
-  },
   "FRC1210F4990TS": {
    "keyword": "FRC1210F4990TS",
-   "sha256": "746df5260dda0c59dca82755277f72fedf6203a44ae7675485cb3f3d8798e785",
+   "sha256": "f233892175726f9a10d9a19b881ed47abb909a662c8cfd0087bd95f7a244e30a",
    "rows": [
     {
      "code": "C5126184",
@@ -11795,7 +11703,7 @@
   },
   "1210W2F4990T5E": {
    "keyword": "1210W2F4990T5E",
-   "sha256": "8439c3a24bf28b12e57184c100198c1a2b2ae62907484097228133f791eeebce",
+   "sha256": "e58c06afb810b6b062f02d116d1f6680d7505397cdda5818ae935c42b0609ab1",
    "rows": [
     {
      "code": "C474181",
@@ -11849,7 +11757,7 @@
   },
   "CC0603KRX7R9BB104": {
    "keyword": "CC0603KRX7R9BB104",
-   "sha256": "467ce78cf4af4729607c2de152bb9099a77eca3c19f82e4bd2dc37c7b6aa1fc9",
+   "sha256": "5a1613ffc3990824630d903d352708300baa1d253a38e84b331c9b7c275c08d3",
    "rows": [
     {
      "code": "C14663",
@@ -11858,7 +11766,7 @@
      "package": "0603",
      "library": "base",
      "preferred": false,
-     "stock": 29588342,
+     "stock": 29390416,
      "min_purchase": 1,
      "loss_number": 15,
      "least_patch": 20,
@@ -11987,7 +11895,7 @@
   },
   "CL10B104KB8NNNC": {
    "keyword": "CL10B104KB8NNNC",
-   "sha256": "45d3145e8d2cff1cf3b090d59c774371dcef272a97df2714c2f061aa9d08fc05",
+   "sha256": "c4d14642d3b76beb08f87013918f7ebff28905929c4662edd8b88be180a403e0",
    "rows": [
     {
      "code": "C1591",
@@ -11996,7 +11904,7 @@
      "package": "0603",
      "library": "expand",
      "preferred": false,
-     "stock": 1947302,
+     "stock": 1901782,
      "min_purchase": 1,
      "loss_number": 14,
      "least_patch": 20,
@@ -12125,7 +12033,7 @@
   },
   "0603CG100J500NT": {
    "keyword": "0603CG100J500NT",
-   "sha256": "717a4fb8cd75379ad4cd628f893606db7d211179f0f5e5452e8b18723367d5c4",
+   "sha256": "f41f1615037c2100730f62c32ac258dad9e4daa21866fe0bc8827d642e31ec86",
    "rows": [
     {
      "code": "C91367",
@@ -12134,7 +12042,7 @@
      "package": "0603",
      "library": "expand",
      "preferred": false,
-     "stock": 170755,
+     "stock": 172569,
      "min_purchase": 1,
      "loss_number": 10,
      "least_patch": 20,
@@ -12179,7 +12087,7 @@
   },
   "0603CG220J500NT": {
    "keyword": "0603CG220J500NT",
-   "sha256": "3a4f3ac6d5a7ea19e9f8a4506b480b4040ac285bc6d94f24673f8bb9e7113c88",
+   "sha256": "7e848492454995211c27e3f6af99a315e799fc30550078dc9d81723226b83cd1",
    "rows": [
     {
      "code": "C91701",
@@ -12188,7 +12096,7 @@
      "package": "0603",
      "library": "expand",
      "preferred": false,
-     "stock": 207283,
+     "stock": 207163,
      "min_purchase": 1,
      "loss_number": 10,
      "least_patch": 20,
@@ -12233,7 +12141,7 @@
   },
   "0603CG102J500NT": {
    "keyword": "0603CG102J500NT",
-   "sha256": "24efacbccf2df380b6babbb47a42d6b7273e81ad5863337d9d6996aee0139bee",
+   "sha256": "56e5cfb1616ceb3058be60839f4efbc771de4bd9447790685a1937f0b2819f53",
    "rows": [
     {
      "code": "C1636",
@@ -12315,7 +12223,7 @@
   },
   "0603WAF1003T5E": {
    "keyword": "0603WAF1003T5E",
-   "sha256": "84cb5ae33f43a01a5d6468ebc36d8797be8e62c0c9e2825f46f69dd19974de5d",
+   "sha256": "32e5b38e9b64542fe6c9aed8dc64dd1fa232b63d1186e18f3ec9bca11a4363b6",
    "rows": [
     {
      "code": "C25803",
@@ -12324,7 +12232,7 @@
      "package": "0603",
      "library": "base",
      "preferred": false,
-     "stock": 17672930,
+     "stock": 17660258,
      "min_purchase": 1,
      "loss_number": 10,
      "least_patch": 20,
@@ -12453,7 +12361,7 @@
   },
   "0603WAF1002T5E": {
    "keyword": "0603WAF1002T5E",
-   "sha256": "6a1b99d14e591a0ec8f6014965f1317235817f2afad97adf07ebf198b2b68034",
+   "sha256": "046860feb7a709c3a040cd3d7e98f4d5512d995c6d45bdf161ab8d28c8188eab",
    "rows": [
     {
      "code": "C25804",
@@ -12462,7 +12370,7 @@
      "package": "0603",
      "library": "base",
      "preferred": false,
-     "stock": 41202215,
+     "stock": 47729329,
      "min_purchase": 1,
      "loss_number": 10,
      "least_patch": 20,
@@ -12563,7 +12471,7 @@
   },
   "0603WAF1001T5E": {
    "keyword": "0603WAF1001T5E",
-   "sha256": "aaf743c34e93cb8a2bb0fec5fc67292e1672d7d50389b0faeeeb9e693404c628",
+   "sha256": "86ef42ff0dacadecd288a072a4bdd2f9f310c3ba99d8e218b2661f5096ff6d24",
    "rows": [
     {
      "code": "C21190",
@@ -12572,7 +12480,7 @@
      "package": "0603",
      "library": "base",
      "preferred": false,
-     "stock": 31213703,
+     "stock": 33622070,
      "min_purchase": 1,
      "loss_number": 10,
      "least_patch": 20,
@@ -12701,7 +12609,7 @@
   },
   "0603WAF1005T5E": {
    "keyword": "0603WAF1005T5E",
-   "sha256": "c1dbfbac9b50709a15d767b739010f86e5375f1f5456e9b1548b28a220b2f6f5",
+   "sha256": "8058f1543c0175752dbc164816ab29ab4930b86ade19da788666d1ceb9151d34",
    "rows": [
     {
      "code": "C7250",
@@ -12710,7 +12618,7 @@
      "package": "0603",
      "library": "base",
      "preferred": false,
-     "stock": 498341,
+     "stock": 498291,
      "min_purchase": 1,
      "loss_number": 10,
      "least_patch": 20,
@@ -12755,7 +12663,7 @@
   },
   "0603WAF1004T5E": {
    "keyword": "0603WAF1004T5E",
-   "sha256": "bdfa9ef722eef7679d6590664e519d64ad53d345da9f96f54f7e2c6f0a8527ee",
+   "sha256": "aba26c875618efa695c217155baadc106ca5419074bb13f9ffcf4d16cc1e0ddd",
    "rows": [
     {
      "code": "C22935",
@@ -12764,7 +12672,7 @@
      "package": "0603",
      "library": "base",
      "preferred": false,
-     "stock": 5160964,
+     "stock": 5145866,
      "min_purchase": 1,
      "loss_number": 10,
      "least_patch": 20,
@@ -12865,7 +12773,7 @@
   },
   "0603WAF1000T5E": {
    "keyword": "0603WAF1000T5E",
-   "sha256": "2f79a6dad58e0848c4627714d6e8c37e3be3d635ae549a5c5c0f40f52a1c690f",
+   "sha256": "f6a5a6f2f0d84f2452f07ae2522d984b4df528cdb99b164bd859f4313565308c",
    "rows": [
     {
      "code": "C22775",
@@ -12874,7 +12782,7 @@
      "package": "0603",
      "library": "base",
      "preferred": false,
-     "stock": 12503047,
+     "stock": 12674445,
      "min_purchase": 1,
      "loss_number": 10,
      "least_patch": 20,
@@ -12947,7 +12855,7 @@
   },
   "0603WAF4701T5E": {
    "keyword": "0603WAF4701T5E",
-   "sha256": "bef0a96ddb97fa6df079087b9ddcf977ba39b03e3bc8ee689700d2d80009e31c",
+   "sha256": "5feaf80ccbda8a66df01f580dadbdc154bc46ee9ab75a5f5ff5510d97f9f250f",
    "rows": [
     {
      "code": "C23162",
@@ -12956,7 +12864,7 @@
      "package": "0603",
      "library": "base",
      "preferred": false,
-     "stock": 21902530,
+     "stock": 21857542,
      "min_purchase": 1,
      "loss_number": 10,
      "least_patch": 20,
@@ -13085,7 +12993,7 @@
   },
   "0603WAF2212T5E": {
    "keyword": "0603WAF2212T5E",
-   "sha256": "8c54ad1f6afd1ccf0194017997e7302bb8eb66bb6868f44f088db4af96238e1a",
+   "sha256": "c49176d36a9ef0a2dc417eef3be636ef5ce70b19c0428fd99625e14b18939a88",
    "rows": [
     {
      "code": "C25961",
@@ -13094,7 +13002,7 @@
      "package": "0603",
      "library": "expand",
      "preferred": false,
-     "stock": 250087,
+     "stock": 249687,
      "min_purchase": 1,
      "loss_number": 10,
      "least_patch": 20,
@@ -13139,7 +13047,7 @@
   },
   "SS14": {
    "keyword": "SS14",
-   "sha256": "96ab0bc5ce4f581365146330169b31bca1816d1a1ffd8a91891b52c600a03a8d",
+   "sha256": "1cffaff2804eb8c1063d5db7232568136eccc18b73937b6cbad52ab4b73e5700",
    "rows": [
     {
      "code": "C2480",
@@ -13148,7 +13056,7 @@
      "package": "SMA(DO-214AC)",
      "library": "base",
      "preferred": false,
-     "stock": 2747084,
+     "stock": 2746938,
      "min_purchase": 1,
      "loss_number": 10,
      "least_patch": 5,
@@ -13196,7 +13104,7 @@
      "package": "SMA(DO-214AC)",
      "library": "expand",
      "preferred": false,
-     "stock": 40679,
+     "stock": 40685,
      "min_purchase": 1,
      "loss_number": 4,
      "least_patch": 5,
@@ -13388,7 +13296,7 @@
      "package": "SMA(DO-214AC)",
      "library": "expand",
      "preferred": false,
-     "stock": 116091,
+     "stock": 116081,
      "min_purchase": 1,
      "loss_number": 2,
      "least_patch": 5,
@@ -13532,7 +13440,7 @@
      "package": "SMA(DO-214AC)",
      "library": "expand",
      "preferred": false,
-     "stock": 70200,
+     "stock": 69992,
      "min_purchase": 1,
      "loss_number": 8,
      "least_patch": 5,
@@ -14070,7 +13978,7 @@
      "package": "SOD-123FL",
      "library": "expand",
      "preferred": false,
-     "stock": 205637,
+     "stock": 202637,
      "min_purchase": 1,
      "loss_number": 10,
      "least_patch": 20,
@@ -14355,7 +14263,7 @@
   },
   "OPA4197IDR": {
    "keyword": "OPA4197IDR",
-   "sha256": "a705efb99066c4f13395f6a4d545dc22724cbaf5d10482e4cf5dee0ebb7c45c1",
+   "sha256": "de558b72a07d0a33c5023589b12fa0dc9b23602817aea173ae8ca6e6956aaf57",
    "rows": [
     {
      "code": "C2058532",
@@ -14409,7 +14317,7 @@
   },
   "OPA4991IPWR": {
    "keyword": "OPA4991IPWR",
-   "sha256": "838ca7a6cef7bc8553de197e8076ff69a41fcbe6800611def12a08b0b282610e",
+   "sha256": "12ba2e3b30699d8c82bd2b2894a881c8e7fd64025133fbbca2871659c4981fad",
    "rows": [
     {
      "code": "C2873620",
@@ -14463,7 +14371,7 @@
   },
   "OPA4991IDR": {
    "keyword": "OPA4991IDR",
-   "sha256": "69274d2381998f159487f4bcef4c736597e25d89c2b0b7b7a82f017a0609da3a",
+   "sha256": "f72529aba7e09676ca4400fb987e575e6e5678940e4fce46c7dd653b42d17638",
    "rows": [
     {
      "code": "C2860973",

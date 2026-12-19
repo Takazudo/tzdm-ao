@@ -55,10 +55,11 @@ NOT_PARTS = re.compile(r'^(TP|MH)\d+$')
 # WQP518MA depth 9 +/-0.15 (fact-wqp518ma-body), PTV09A body depth 6.0 +/-0.5
 # (fact-ptv09a-4020f-b103-drawing-4), BAS16GW SOD123 1.15 (fact-bas16gw-qx-package),
 # APHHS1005QWF/D 0.5 (fact-aphhs1005qwf-d-orderable-identity), APG1005SEC/E-T 0.2 (stack.py),
-# RC0603 0.45 +/-0.10 (fact-rc0603fr-07100kl-dimensions).
+# RC0603 0.45 +/-0.10 (fact-rc0603fr-07100kl-dimensions), RT0805 0.50 +/-0.10 (fact-rt0805brd07101kl-dimensions),
+# XL-1005UWC 0.4 (fact-xl-1005uwc-c20613596-polarity-land; tolerance unstated, 0.1 assumed).
 BODY_H = {'Jack_3.5mm_QingPu_WQP518MA': (9.0, 0.15), 'PTV09A-4020F': (6.0, 0.5), 'SOD-123': (1.15, 0.0),
-          'LED0402-Kingbright-White': (0.5, 0.05), 'LED0402-Kingbright-Red': (0.2, 0.05),
-          'R_0603_1608Metric': (0.45, 0.10)}
+          'LED0402-XL-1005UWC': (0.4, 0.10), 'LED0402-Kingbright-Red': (0.2, 0.05),
+          'R_0603_1608Metric': (0.45, 0.10), 'R_0805_2012Metric': (0.50, 0.10)}
 SEAT_DATUM = 'Jack_3.5mm_QingPu_WQP518MA'  # jack bodies clamp to the panel back: designed contact
 MIN_GAP = 0.5   # every other panel-side body to the panel back
 CRITICAL = ['OUT_TIP', 'OUT_SENSE', 'OUT_DRV', 'OUT_FB', 'OUT_AMP', 'SUM_SJ', 'ATTEN_SJ', 'INV_SJ', 'REF5',

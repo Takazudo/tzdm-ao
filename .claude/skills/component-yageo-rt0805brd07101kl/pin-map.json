@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "pin_maps": [
+    {
+      "pin_map_id": "pinmap-rt0805brd07101kl",
+      "record_id": "rec-rt0805brd07101kl",
+      "symbol": "tzdm-ao:R",
+      "footprint": "tzdm-ao:R_0805_2012Metric",
+      "pins": [
+        {
+          "symbol_pin": "1",
+          "name": "1",
+          "footprint_pad": "1",
+          "function": "resistor terminal 1",
+          "net": "R7: IN_PROT; R9: CV_PROT"
+        },
+        {
+          "symbol_pin": "2",
+          "name": "2",
+          "footprint_pad": "2",
+          "function": "resistor terminal 2",
+          "net": "R7: AGND; R9: AGND"
+        }
+      ],
+      "reviewed_by": "self-review 2026-12-19 (A18): non-polar two-terminal part; nets from the regenerated schematic; not independently reviewed"
+    }
+  ]
+}

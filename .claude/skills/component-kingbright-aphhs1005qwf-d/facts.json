@@ -167,6 +167,20 @@
       "verdict": "NEEDS BENCH",
       "depends_on": [],
       "expression": ""
+    },
+    {
+      "fact_id": "fact-aphhs1005qwf-d-rejection",
+      "record_id": "rec-aphhs1005qwf-d",
+      "source_id": "src-aphhs1005qwf-d-project",
+      "class": "PROJECT_STATE",
+      "value": "Rejected for D9/D14/D19; replaced by XINGLIGHT XL-1005UWC C20613596 (line-xl-1005uwc) in A18 (Takazudo/tzdm-ao#40) because APHHS1005QWF/D has no JLCPCB/LCSC listing (A14 #36). Kept as preserved evidence; no fitted placements.",
+      "unit": "NONE",
+      "conditions": "Project selection decision; A14 sourcing table row APHHS1005QWF/D.",
+      "locator": "Section A18 selection table row for this record (issue #40)",
+      "provenance": "PROJECT-CHOICE",
+      "verdict": "NOT APPLICABLE",
+      "depends_on": [],
+      "expression": ""
     }
   ]
 }

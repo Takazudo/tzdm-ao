@@ -91,10 +91,6 @@
       "negative": "unrelated supplier 999999 item 7"
     },
     {
-      "line_id": "line-aphhs1005qwf-d",
-      "negative": "unrelated supplier 999999 item 8"
-    },
-    {
       "line_id": "line-apg1005sec-e-t",
       "negative": "unrelated supplier 999999 item 9"
     },
@@ -133,6 +129,14 @@
     {
       "line_id": "line-rt0603brd07100kl",
       "negative": "unrelated supplier 999999 item 39"
+    },
+    {
+      "line_id": "line-xl-1005uwc",
+      "negative": "unrelated supplier 999999 item 40"
+    },
+    {
+      "line_id": "line-rt0805brd07101kl",
+      "negative": "unrelated supplier 999999 item 41"
     }
   ]
 }

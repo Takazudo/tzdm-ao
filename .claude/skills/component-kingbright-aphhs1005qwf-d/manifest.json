@@ -4,7 +4,7 @@
   "records": [
     {
       "record_id": "rec-aphhs1005qwf-d",
-      "line_id": "line-aphhs1005qwf-d",
+      "line_id": null,
       "kind": "standalone",
       "parent_record_id": null,
       "mpn": "APHHS1005QWF/D",
@@ -26,7 +26,8 @@
         "fact-aphhs1005qwf-d-distributor-gap",
         "fact-aphhs1005qwf-d-drive-current",
         "fact-aphhs1005qwf-d-procurement-allocation",
-        "fact-aphhs1005qwf-d-mechanical-fit"
+        "fact-aphhs1005qwf-d-mechanical-fit",
+        "fact-aphhs1005qwf-d-rejection"
       ],
       "interaction_ids": [
         "int-aphhs1005qwf-d-magnitude-light"
@@ -35,7 +36,8 @@
         "package and land",
         "procurement",
         "project operating point"
-      ]
+      ],
+      "candidate_id": "candidate-aphhs1005qwf-d"
     }
   ]
 }
