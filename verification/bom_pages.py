@@ -229,9 +229,12 @@ def read_board(variant, conf, lines):
         board = board_parts(rel(BOARDS[variant]).read_text())
     except BoardError as e:
         fail(f'{variant} board: {e}')
-    if set(board) != seen:
-        fail(f'{variant} board and BOM placements differ: {sorted(set(board) ^ seen, key=natural)}')
+    fitted = {ref for ref in seen if not by_ref[ref][1]}
+    if set(board) != fitted:
+        fail(f'{variant} board and fitted BOM placements differ: {sorted(set(board) ^ fitted, key=natural)}')
     for r in rows:
+        if r['dnp']:
+            fail(f"{variant} {r['dnp']}: DNP rows need an explicit mount rule before they can be published")
         for ref in r['refs']:
             if board[ref]['side'] != r['sides'][ref]:
                 fail(f"{variant} {ref}: CPL side {r['sides'][ref]} != board {board[ref]['side']}")
@@ -403,7 +406,9 @@ def render(variant, conf, lines, candidates, boards):
 
     out += ['## Generated from the committed fab CSVs', '',
             table(['Input', 'SHA-256'], [
-                [f'[{cell(Path(p).name)}]({REPO}{p})', f'`{linked_sha(p)[:16]}`'] for p in (conf['bom'], conf['cpl'], INVENTORY)]), '',
+                [f'[{cell(Path(p).name)}]({REPO}{p})', f'`{linked_sha(p)[:16]}`'] for p in (conf['bom'], conf['cpl'], INVENTORY)]
+                + [[f'[{cell(Path(SOURCING).name)}](https://github.com/Takazudo/tzdm-ao/blob/main/{SOURCING}) (current report)',
+                    f'`{sha(SOURCING)[:16]}`']]), '',
             '`python3 verification/bom_pages.py --check` fails when this page no longer matches its inputs.', '']
     return '\n'.join(out)
 

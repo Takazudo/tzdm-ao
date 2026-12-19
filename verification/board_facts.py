@@ -2,7 +2,7 @@
 
 The board is the authority for side, mount type and solder joints: a footprint's `(attr ...)` gives
 SMT or THT, its `(layer ...)` gives the side it is placed on, and each plated `thru_hole` pad is one
-hand or selective solder joint. Footprints marked exclude_from_bom or board_only are not assembled.
+hand or selective solder joint. Footprints marked exclude_from_bom, board_only or dnp are not assembled.
 
     from board_facts import board_parts, summarize
     parts = board_parts(Path('hardware/tzdm-ao-1u/cad/tzdm-ao-1u.kicad_pcb').read_text())
@@ -67,7 +67,7 @@ def board_parts(text: str) -> dict[str, dict]:
         if not (ref and layer):
             raise BoardError(f'{name}: missing reference or layer')
         words = attr.group(1).split() if attr else []
-        if 'exclude_from_bom' in words or 'board_only' in words:
+        if {'exclude_from_bom', 'board_only', 'dnp'} & set(words):
             continue
         ref = ref.group(1)
         if ref in parts:

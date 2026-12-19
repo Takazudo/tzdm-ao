@@ -4,7 +4,7 @@ python3 verification/test_assembly_evidence.py
 
 Each case changes one input in memory (never on disk) and requires the generators to stop or the committed
 report to become stale: connector replacement, SMT/THT classification, joint counts, MPN, footprint and mount
-mismatches, and hand edits of the generated reports. Needs full Git history (sourcing reads its baseline).
+mismatches, board DNP flags, and hand edits of the generated reports. Needs full Git history (sourcing reads its baseline).
 """
 from __future__ import annotations
 
@@ -196,6 +196,12 @@ class BomPages(unittest.TestCase):
         with Overlay({BOARD_1U: text.replace(block, drop_pads(block, 3))}).bom_pages():
             pages = render_pages()
         self.assertIn('| THT solder joints (plated through-hole pads) | 26 |', pages['tzdm-ao-1u'])
+
+    def test_board_dnp_without_inventory_dnp_is_rejected(self):
+        text = (ROOT / BOARD_1U).read_text()
+        block = block_of(text, 'C3')
+        with Overlay({BOARD_1U: text.replace(block, block.replace('(attr smd', '(attr smd dnp', 1))}).bom_pages():
+            self.assertIn('board and fitted BOM placements differ: [\'C3\']', stops(render_pages))
 
     def test_cpl_side_disagreeing_with_board_is_rejected(self):
         cpl = bom_pages.VARIANTS['tzdm-ao-1u']['cpl']
