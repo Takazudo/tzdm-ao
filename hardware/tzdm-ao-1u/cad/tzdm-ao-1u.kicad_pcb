@@ -27769,10 +27769,10 @@
 			(justify mirror)
 		)
 	)
-	(gr_text "rev A10"
+	(gr_text "rev A18"
 		(at 161.9 128.475 0)
 		(layer "B.SilkS")
-		(uuid "c4c3cad2-d342-5ab9-b380-eb7efa5c94f2")
+		(uuid "e6b777c0-976f-5895-9b9c-f12c8c5d4f03")
 		(effects
 			(font
 				(size 1 1)

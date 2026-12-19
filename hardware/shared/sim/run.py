@@ -992,7 +992,7 @@ def gate(name, limit, worst, vector, status, fidelity, note=''):
             'model_fidelity': fidelity, 'note': note}
 
 
-FID_SIG = ('OPAx197 TI vendor PSpice (noise generators neutralised); TMUX7412F behavioural substitute; BAV199/BAS16GW '
+FID_SIG = ('OPAx197 TI vendor PSpice (noise generators neutralised); TMUX7412F behavioural substitute; BAV199/1N4148W '
            'datasheet-fitted substitutes; ideal VCC/VEE/REF5/REFN5 fixture values from the supply and REF5050 benches')
 FID_REF = 'REF5050 TI vendor PSpice (noise neutralised, node-62 aid); OPAx197 vendor; ideal VCC/VEE fixture'
 FID_CMP = 'LM393B via TI LM2903B vendor PSpice; ' + FID_SIG

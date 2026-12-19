@@ -9,7 +9,7 @@
 	(paper "A4")
 	(title_block
 		(title "tzdm-ao-3u card")
-		(rev "A5-r2")
+		(rev "A18")
 		(comment 1 "Routed card; prototype release candidate, not yet built.")
 	)
 	(layers
@@ -28304,7 +28304,7 @@
 			(justify mirror)
 		)
 	)
-	(gr_text "A5-r2"
+	(gr_text "A18"
 		(at 107.25 70.75 90)
 		(layer "B.SilkS")
 		(uuid "0d5c52c9-719f-5d00-9a6c-3e441b7eb5b9")
@@ -29130,7 +29130,7 @@
 			(justify mirror)
 		)
 	)
-	(gr_text "tzdm-ao-3u card  19.20 x 108.00  0.8 mm 4L  A5-r2"
+	(gr_text "tzdm-ao-3u card  19.20 x 108.00  0.8 mm 4L  A18"
 		(at 141.6 104.25 90)
 		(layer "Dwgs.User")
 		(uuid "b2a63fcf-e2ef-5b85-914f-53324f4fa2cd")

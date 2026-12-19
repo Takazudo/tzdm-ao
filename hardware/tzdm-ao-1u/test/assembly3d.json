@@ -92,7 +92,7 @@
   "Light guides, knobs and the plug barrels are not modelled; no fit is proven by this model."
  ],
  "inputs": {
-  "board_sha256": "632b232ab6b8ed34a30f2f2612bc9261960531440756bf7dfc7bd865926c737f",
+  "board_sha256": "f00d72b3775c70a2724f43fdf3c99e4e86655f1905da073069cccb3d482e2c86",
   "geometry_sha256": "a7176028403419f2e7fcffb4279f68bc84bc78654e4d3ca879851974b67785fe",
   "panel_sha256": "1e3af1b0ad42112a8eef298609474df8144a9d51b89a586f6104a19001b913cc",
   "source_sha256": "43be1dbbcf42174646994e5944fd2836822c8ddf366de5f0884845269eeab1fd"
