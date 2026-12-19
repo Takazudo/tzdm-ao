@@ -6,6 +6,8 @@ python3 verification/reconcile.py --self-test
 node doc/viewer/build.mjs --self-test
 python3 verification/usage/usage.py --check --require-git
 python3 verification/sourcing/sourcing.py --check
+python3 verification/sourcing/cost.py --check
+python3 verification/sourcing/test_cost.py
 python3 verification/test_assembly_evidence.py
 python3 hardware/shared/test/connector/j4_connector.py --check --no-schematic
 pnpm circuit:doctor
