@@ -20,6 +20,10 @@ The BAT54S Schottky clamp's leakage at 50 °C pulled the simulated input impedan
 
 The 3-pin JST PH header (B3B-PH-K-S) mated no Eurorack bus cable, so J4 became the standard 10-pin bus header: pins 1–2 −12 V (ribbon stripe), 3–8 GND, 9–10 +12 V, per the Doepfer A-100 bus figure. A shrouded (keyed) 2×5 box header was rejected: its 20.35 mm body needs a 20.4 × 10.5 mm rear patch, and neither card has such a run clear of the pot and jack pins. The unboxed XFCN PZ254V-12-10P (LCSC C492422) fits beside J1 on the 3U card and between the pots on the 1U board. It has no key; the board marks the stripe side, and the D1/D2 series Schottkys block a reversed cable.
 
+## Terminations and lamps: RT0805BRD07101KL and XL-1005UWC (A18)
+
+The A15 gain corner failed by 5.4 ppm with 100 kΩ 1 % input and CV terminations. R7 and R9 became YAGEO RT0805BRD07101KL (101 kΩ, 0.1 %, 25 ppm/K, LCSC C7302896) on an 0805 land. The 101 kΩ value compensates the 125 Ω source-and-switch loss, and the recorded gain corner now passes with 9.6 ppm margin while the input impedance stays at 100.9–101.1 kΩ. The unstocked Kingbright APHHS1005QWF/D white lamps became XINGLIGHT XL-1005UWC (LCSC C20613596) on a 0.8 mm-pitch 0402 land. The owner adopted it with a bench hold, because the data sheet gives forward voltage only at 20 mA and lamp visibility at 0.53 mA is unmeasured. APHHS1005QWF/D keeps its evidence as a rejected candidate.
+
 ## Compensation: 10 pF and 22 pF feedback capacitors
 
 The schematic-derived simulation set 10 pF C0G across the attenuverter, summer and sign-restore feedback, and 22 pF across the REFN5 inverter. With them every amplifier loop meets PM ≥ 50° and GM ≥ 8 dB in the model.
