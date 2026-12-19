@@ -219,8 +219,13 @@ about 25 µA). This needs a bench measurement.
 The A15 studies below turn up three signal-path failures under the prescribed corners and one supply decision. They
 were proposals for A17 (issue #39). A17 fitted item 1 (R28/R29 RT0603BRD07100KL) and re-recorded both the full run and
 the A15 studies with the fitted 1N4148W bridge model; no gate changed status. The clip table rows keep their A15 labels
-because `a15.py` is hashed into the record: "(present)" there means the pre-A17 1 % parts. Item 2 (R7/R9, 0805) moves
-to A18 with its footprint change; item 3 remains an open decision.
+because `a15.py` is hashed into the record: "(present)" there means the pre-A17 1 % parts. A18 (issue #40) fitted
+item 2 (R7/R9 RT0805BRD07101KL) and re-recorded both runs; no gate changed status, and the recorded gain corner now
+passes with +9.6 ppm margin (`general1`). R7/R9 are precision parts that the general 1 % set no longer perturbs, so
+the `rt_terms` and `rt101k_terms` rows now repeat `general1`; the table below keeps the A15 values that justified the
+part. One retired-divider clip corner (RC0603FR 1 % at 12.0/12.0 V, T50, pol +1, trip high) stalled ngspice past the one-hour cap and is
+NOT RUN; that comparison case already FAILs, and the fitted RT0603 divider passes at 9.965–10.049 V. Item 3 remains an
+open decision.
 
 1. R28/R29 (clip half divider): RC0603FR-07100KL → YAGEO RT0603BRD07100KL (LCSC C122538, 0.1 %, 25 ppm/K). Clip
    onset 9.858–10.160 V FAIL becomes 9.965–10.049 V PASS.
@@ -246,7 +251,7 @@ python3 hardware/shared/sim/a15_analytic.py                            # arithme
 python3 hardware/shared/test/test_a15_corners.py
 ```
 
-### Gain fails by 12.8 ppm with general resistors at ±1 %
+### Gain failed by 12.8 ppm with 1 % terminations (A15); the fitted RT0805 terminations pass
 
 | Case | Worst gain error (limit 0.005 V/V) | Margin | Status |
 | --- | --- | --- | --- |
