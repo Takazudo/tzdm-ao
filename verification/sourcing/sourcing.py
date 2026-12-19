@@ -3,9 +3,12 @@
 python3 verification/sourcing/sourcing.py          # write sourcing.json and sourcing.md
 python3 verification/sourcing/sourcing.py --check  # exit 1 if either is stale or an input disagrees
 
-Inputs: the inventory, each variant's fab BOM/CPL, the footprint library (mount type and plated
-through-hole pad count) and observations.json (dated listing snapshot written by fetch.py). The
-"before" counts read the same BOMs at BASELINE through git. Stock is a dated observation, never
+Inputs: the inventory, each variant's fab BOM/CPL, the native board (side, mount type and plated
+through-hole joints per placement, see verification/board_facts.py), the footprint library (whose
+mount type must agree with the board) and observations.json (dated listing snapshot written by
+fetch.py). The "before" counts read the BOM, board and inventory at BASELINE through git, so a
+historical row keeps its historical part, footprint and joints. --check needs that commit: on a
+shallow clone it exits 4 (NOT ATTESTED) instead of skipping. Stock is a dated observation, never
 an allocation; a listing is distributor identity only.
 """
 from __future__ import annotations
@@ -22,12 +25,13 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).parent
+sys.path.insert(0, str(ROOT / 'verification'))
+from board_facts import BOARDS, BoardError, board_parts  # noqa: E402
 INVENTORY = '.claude/skills/component-spec-audit/references/inventory.json'
 FOOTPRINTS = 'hardware/shared/lib/tzdm-ao.pretty'
 OBSERVATIONS = HERE / 'observations.json'
 OUT_JSON, OUT_MD = HERE / 'sourcing.json', HERE / 'sourcing.md'
 BASELINE = '24bbe31df1308f19af5a840051d8331b9d4eb35c'
-EXPECT_THT_JOINTS = 22
 VARIANTS = {
     'tzdm-ao-1u': ('hardware/tzdm-ao-1u/cad/fab/tzdm-ao-1u-bom.csv', 'hardware/tzdm-ao-1u/cad/fab/tzdm-ao-1u-cpl.csv'),
     'tzdm-ao-3u': ('hardware/tzdm-ao-3u/cad/fab/tzdm-ao-3u-bom-jlcpcb.csv', 'hardware/tzdm-ao-3u/cad/fab/tzdm-ao-3u-cpl-jlcpcb.csv'),
@@ -61,24 +65,46 @@ def read(path: str, rev: str | None) -> str:
     return subprocess.run(['git', '-C', str(ROOT), 'show', f'{rev}:{path}'], capture_output=True, text=True, check=True).stdout
 
 
-def footprint_info() -> dict[str, tuple[str, int]]:
+def library_mounts() -> dict[str, str]:
     info = {}
     for fp in (ROOT / FOOTPRINTS).glob('*.kicad_mod'):
-        text = fp.read_text()
-        attr = re.search(r'\(attr ([a-z_]+)', text)
-        info[fp.stem] = ('THT' if attr and attr.group(1) == 'through_hole' else 'SMT',
-                         len(re.findall(r'\(pad "[^"]+" thru_hole', text)))
+        attr = re.search(r'\(attr ([a-z_ ]+)\)', fp.read_text())
+        info[fp.stem] = 'THT' if attr and 'through_hole' in attr.group(1).split() else 'SMT'
     return info
 
 
-def bom_rows(path: str, rev: str | None) -> dict[str, tuple[str, str]]:
+_BOARDS: dict = {}
+
+
+def board_at(variant: str, rev: str | None) -> dict[str, dict]:
+    if (variant, rev) in _BOARDS:
+        return _BOARDS[variant, rev]
+    try:
+        return _BOARDS.setdefault((variant, rev), board_parts(read(BOARDS[variant], rev)))
+    except BoardError as e:
+        fail(f'{variant} board{"" if rev is None else " at " + rev[:7]}: {e}')
+
+
+def bom_rows(path: str, rev: str | None) -> dict[str, dict]:
     refs = {}
     for row in csv.DictReader(io.StringIO(read(path, rev))):
         for ref in row['Designator'].split(','):
             if ref.strip() in refs:
                 fail(f'{path}: duplicate designator {ref}')
-            refs[ref.strip()] = (row['Footprint'].split(':')[-1], row['LCSC Part #'].strip())
+            refs[ref.strip()] = {'footprint': row['Footprint'].split(':')[-1], 'lcsc': row['LCSC Part #'].strip(),
+                                 'mpn': (row.get('MPN') or '').strip(), 'mount': (row.get('Mount') or '').strip()}
     return refs
+
+
+def check_board(variant: str, refs: dict, board: dict, where: str):
+    """The BOM must list exactly the board's assembled placements with the board's footprint and mount."""
+    if set(refs) != set(board):
+        fail(f'{variant}{where}: BOM and board placements differ: {sorted(set(refs) ^ set(board))}')
+    for ref, row in refs.items():
+        if row['footprint'] != board[ref]['footprint']:
+            fail(f"{variant}{where} {ref}: BOM footprint {row['footprint']} != board {board[ref]['footprint']}")
+        if row['mount'] and {'SMD': 'SMT', 'THT': 'THT'}.get(row['mount']) != board[ref]['mount']:
+            fail(f"{variant}{where} {ref}: BOM mount {row['mount']} != board {board[ref]['mount']}")
 
 
 def consignment(row: dict) -> bool:
@@ -107,10 +133,10 @@ def classify(mount: str, qty: int, obs: dict) -> tuple[str, str, str]:
     return 'extended', state, 'JLCPCB extended-library assembly' + (' (preferred)' if j['preferred'] else '')
 
 
-def counts(refs: dict, by_ref: dict, fp: dict, lines: dict) -> dict:
+def counts(refs: dict, by_ref: dict, board: dict, lines: dict) -> dict:
     out = Counter()
-    for ref, (footprint, lcsc) in refs.items():
-        mount, joints = fp[footprint]
+    for ref, row in refs.items():
+        mount, joints, lcsc = board[ref]['mount'], board[ref]['tht_joints'], row['lcsc']
         line = lines[by_ref[ref]]
         ok = bool(lcsc) and lcsc == line['lcsc']
         out['placements'] += 1
@@ -119,16 +145,27 @@ def counts(refs: dict, by_ref: dict, fp: dict, lines: dict) -> dict:
         out[f"{'verified_lcsc' if ok else 'unresolved'}_{mount.lower()}"] += 1
         if mount == 'THT':
             out['tht_joints'] += joints
-    keys = ('placements', 'smt_placements', 'tht_placements', 'tht_joints', 'verified_lcsc', 'verified_lcsc_smt',
+        out[f"{mount.lower()}_{board[ref]['side']}"] += 1
+    keys = ('placements', 'smt_placements', 'tht_placements', 'smt_top', 'smt_bottom', 'tht_top', 'tht_bottom',
+            'tht_joints', 'verified_lcsc', 'verified_lcsc_smt',
             'verified_lcsc_tht', 'unresolved', 'unresolved_smt', 'unresolved_tht')
     return {k: out[k] for k in keys}
+
+
+def line_of(lines: dict, by_ref: dict, ref: str) -> str:
+    return lines[by_ref[ref]]['mpn']
 
 
 def build() -> tuple[dict, str]:
     inv = json.loads(read(INVENTORY, None))
     lines = {l['line_id']: l for l in inv['lines']}
     obs = json.loads(OBSERVATIONS.read_text())
-    fp = footprint_info()
+    lib = library_mounts()
+    if subprocess.run(['git', '-C', str(ROOT), 'cat-file', '-e', f'{BASELINE}^{{commit}}'], capture_output=True).returncode:
+        print(f'sourcing: NOT ATTESTED: baseline commit {BASELINE[:7]} absent (shallow clone?); fetch full history', file=sys.stderr)
+        sys.exit(4)
+    base_inv = json.loads(read(INVENTORY, BASELINE))
+    base_lines = {l['line_id']: l for l in base_inv['lines']}
     report = {'schema_version': 1, 'generator': 'verification/sourcing/sourcing.py', 'baseline_commit': BASELINE,
               'observed_utc': obs['retrieved_utc'], 'classes': list(CLASSES),
               'note': ('Counts derive from the committed fab BOM/CPL and the inventory. A verified LCSC placement has a BOM LCSC '
@@ -139,35 +176,59 @@ def build() -> tuple[dict, str]:
     for variant, (bom, cpl) in VARIANTS.items():
         by_ref = {p['refdes']: l['line_id'] for l in inv['lines'] for p in l['placements'] if p['board'] == variant and not p['dnp']}
         refs = bom_rows(bom, None)
+        board = board_at(variant, None)
+        check_board(variant, refs, board, '')
         cpl_refs = {r['Designator'] for r in csv.DictReader(io.StringIO(read(cpl, None)))}
         if set(refs) != set(by_ref):
             fail(f'{variant}: BOM and inventory placements differ: {sorted(set(refs) ^ set(by_ref))}')
         if not set(refs) <= cpl_refs:
             fail(f'{variant}: BOM refs missing from CPL: {sorted(set(refs) - cpl_refs)}')
-        for ref, (footprint, lcsc) in refs.items():
-            if footprint not in fp:
-                fail(f'{variant} {ref}: footprint {footprint} not in {FOOTPRINTS}')
-            if lcsc != lines[by_ref[ref]]['lcsc']:
-                fail(f"{variant} {ref}: BOM LCSC {lcsc!r} != inventory {lines[by_ref[ref]]['lcsc']!r}")
+        for ref, row in refs.items():
+            line = lines[by_ref[ref]]
+            if row['footprint'] not in lib:
+                fail(f"{variant} {ref}: footprint {row['footprint']} not in {FOOTPRINTS}")
+            if lib[row['footprint']] != board[ref]['mount']:
+                fail(f"{variant} {ref}: library footprint {row['footprint']} is {lib[row['footprint']]}, board says {board[ref]['mount']}")
+            if row['lcsc'] != line['lcsc']:
+                fail(f"{variant} {ref}: BOM LCSC {row['lcsc']!r} != inventory {line['lcsc']!r}")
+            if row['mpn'] and row['mpn'] != line['mpn']:
+                fail(f"{variant} {ref}: BOM MPN {row['mpn']!r} != inventory {line['mpn']!r}")
             per_line[by_ref[ref]].setdefault(variant, []).append(ref)
-        after = counts(refs, by_ref, fp, lines)
+        after = counts(refs, by_ref, board, lines)
         before_refs = bom_rows(bom, BASELINE)
-        if set(before_refs) != set(refs):
-            fail(f'{variant}: baseline BOM designators differ from the current BOM')
-        before = counts(before_refs, by_ref, fp, lines)
-        if after['tht_joints'] != EXPECT_THT_JOINTS or before['tht_joints'] != EXPECT_THT_JOINTS:
-            fail(f"{variant}: THT joints {after['tht_joints']} (baseline {before['tht_joints']}) != {EXPECT_THT_JOINTS}")
-        report['variants'][variant] = {'bom': bom, 'cpl': cpl, 'before': before, 'after': after, 'by_class': {}}
+        before_board = board_at(variant, BASELINE)
+        check_board(variant, before_refs, before_board, f' at {BASELINE[:7]}')
+        before_by_ref = {p['refdes']: l['line_id'] for l in base_inv['lines'] for p in l['placements']
+                         if p['board'] == variant and not p['dnp']}
+        if set(before_refs) != set(before_by_ref):
+            fail(f'{variant}: baseline BOM and baseline inventory placements differ')
+        before = counts(before_refs, before_by_ref, before_board, base_lines)
+        changed = sorted((ref for ref in set(refs) | set(before_refs)
+                          if ref not in refs or ref not in before_refs
+                          or (before_board[ref]['footprint'], base_lines[before_by_ref[ref]]['mpn'])
+                          != (board[ref]['footprint'], line_of(lines, by_ref, ref))),
+                         key=lambda s: (re.sub(r'\d', '', s), int(re.sub(r'\D', '', s) or 0)))
+        report['variants'][variant] = {'bom': bom, 'cpl': cpl, 'board': BOARDS[variant], 'before': before, 'after': after,
+                                       'changed_since_baseline': [
+                                           {'ref': ref,
+                                            'before': (f"{base_lines[before_by_ref[ref]]['mpn']} ({before_board[ref]['mount']}, "
+                                                       f"{before_board[ref]['tht_joints']} joints)") if ref in before_refs else None,
+                                            'after': (f"{line_of(lines, by_ref, ref)} ({board[ref]['mount']}, "
+                                                      f"{board[ref]['tht_joints']} joints)") if ref in refs else None}
+                                           for ref in changed],
+                                       'by_class': {}}
     for line_id, boards in per_line.items():
         line, o = lines[line_id], obs['lines'].get(line_id)
         if o is None or o['mpn'] != line['mpn'] or o['lcsc'] != line['lcsc']:
             fail(f'{line_id}: observations.json is stale for this line; rerun fetch.py')
-        footprint = fp[bom_rows(VARIANTS[next(iter(boards))][0], None)[boards[next(iter(boards))][0]][0]]
-        mount = footprint[0]
+        placed = [board_at(v, None)[ref] for v, rs in boards.items() for ref in rs]
+        if len({(p['mount'], p['tht_joints']) for p in placed}) != 1:
+            fail(f'{line_id}: placements disagree on mount or joints: {placed}')
+        mount, joints = placed[0]['mount'], placed[0]['tht_joints']
         qty = max(len(r) for r in boards.values())
         cls, state, route = classify(mount, qty, o)
         entry = {'line_id': line_id, 'mpn': line['mpn'], 'manufacturer': line['manufacturer'], 'owner_skill': line['owner_skill'],
-                 'lcsc': line['lcsc'], 'mount': mount, 'joints_per_placement': footprint[1] if mount == 'THT' else 0,
+                 'lcsc': line['lcsc'], 'mount': mount, 'joints_per_placement': joints,
                  'refs': {v: sorted(r, key=lambda s: (re.sub(r'\d', '', s), int(re.sub(r'\D', '', s) or 0))) for v, r in sorted(boards.items())},
                  'qty_per_board': qty, 'assembly_class': cls, 'stock_state': state, 'route': route,
                  'identity_state': line['identity_state'], 'source_state': line['source_state']}
@@ -194,15 +255,23 @@ def markdown(r: dict) -> str:
           'Stock is a dated observation, not an allocation; listings are distributor identity only. '
           '`--check` fails when this file or `sourcing.json` no longer matches its inputs.', '',
           '## Per-variant counts', '',
-          '| Variant | Placements | SMT / THT | THT joints | Verified LCSC before → after | Unresolved before → after (SMT, THT) |',
-          '| --- | --- | --- | --- | --- | --- |']
+          'Counts come from the native board: mount type from each footprint attribute, side from its copper layer and '
+          'one THT joint per plated through-hole pad.', '',
+          '| Variant | Placements | SMT / THT | SMT top / bottom | THT joints before → after | Verified LCSC before → after | Unresolved before → after (SMT, THT) |',
+          '| --- | --- | --- | --- | --- | --- | --- |']
     for name, v in r['variants'].items():
         b, a = v['before'], v['after']
-        md.append(f"| {name} | {a['placements']} | {a['smt_placements']} / {a['tht_placements']} | {a['tht_joints']} | "
+        md.append(f"| {name} | {a['placements']} | {a['smt_placements']} / {a['tht_placements']} | {a['smt_top']} / {a['smt_bottom']} | "
+                  f"{b['tht_joints']} → {a['tht_joints']} | "
                   f"{b['verified_lcsc']} → {a['verified_lcsc']} | {b['unresolved']} ({b['unresolved_smt']}, {b['unresolved_tht']}) → "
                   f"{a['unresolved']} ({a['unresolved_smt']}, {a['unresolved_tht']}) |")
     md += ['', '| Variant | ' + ' | '.join(r['classes']) + ' |', '| --- |' + ' --- |' * len(r['classes'])]
     md += [f'| {n} | ' + ' | '.join(str(v['by_class'][c]) for c in r['classes']) + ' |' for n, v in r['variants'].items()]
+    md += ['', f'## Placements changed since `{r["baseline_commit"][:7]}`', '',
+           'Before is the part, mount and joints recorded at the baseline commit; it is history, not the current design.', '',
+           '| Variant | Ref | Before | After |', '| --- | --- | --- | --- |']
+    md += [f"| {n} | {c['ref']} | {c['before'] or '—'} | {c['after'] or '—'} |"
+           for n, v in r['variants'].items() for c in v['changed_since_baseline']]
     md += ['', '## Lines needing more than standard assembly', '',
            '| MPN | Refs (per board) | LCSC | Mount | Class | Stock | Route |', '| --- | --- | --- | --- | --- | --- | --- |']
     for e in r['lines']:

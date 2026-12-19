@@ -8,6 +8,10 @@ bom.json (the exact source BOM projection) and usage-v1.json. transform.json bin
   python3 verification/usage/usage.py                 # regenerate every snapshot in place
   python3 verification/usage/usage.py --check         # regenerate in memory and compare byte for byte
   python3 verification/usage/usage.py --check --require-git   # exit 4 when a pinned commit is absent
+  python3 verification/usage/usage.py --check --require-current   # exit 1 when no snapshot matches the current fab BOM/CPL
+
+--check also reports CURRENT or BEHIND for each variant: whether the newest snapshot's retained native BOM and
+CPL equal the working-tree fab files. BEHIND means the board changed after the last export; cut a new revision.
 
 Each snapshot is pinned to one source commit. Exports are immutable once cut: a new board revision is a
 new snapshot (new revision path, new commit), and the older snapshots stay byte-identical.
@@ -417,6 +421,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--check', action='store_true')
     ap.add_argument('--require-git', action='store_true', help='exit 4 when a pinned commit is absent')
+    ap.add_argument('--require-current', action='store_true', help='exit 1 when the newest snapshot predates the fab BOM/CPL')
     args = ap.parse_args()
     if not args.check:
         for snap, v in snapshot_variants():
@@ -460,8 +465,20 @@ def main():
         tier = f'retained files and Git blobs at {snap["commit"][:7]}' if full else \
             f'retained files only; NOT ATTESTED: commit {snap["commit"][:7]} absent (shallow clone?), Git re-extraction skipped'
         print(f'{"DRIFT" if drift else "match"} {out_dir(v)}: {tier}; {script_note}')
+    behind = []
+    for variant, native in NATIVE.items():
+        latest = [v for _, v in snapshot_variants() if v['variant'] == variant][-1]
+        d = ROOT / out_dir(latest)
+        same = all((d / 'native' / Path(native[k]).name).read_bytes() == (ROOT / native[k]).read_bytes() for k in ('bom', 'cpl'))
+        if not same:
+            behind.append(variant)
+        print(f'{"CURRENT" if same else "BEHIND"} {variant}: newest snapshot {latest["board"]}/{latest["revision"]} @ '
+              f'{latest["commit"][:7]} {"matches" if same else "does not match"} the working-tree fab BOM/CPL')
     if bad:
         print('usage export drift:', *bad, sep='\n  ')
+        sys.exit(1)
+    if behind and args.require_current:
+        print(f'usage exports are behind the current board for {", ".join(behind)}; cut a new revision snapshot')
         sys.exit(1)
     if absent:
         print(f'usage exports match their retained files, but {len(set(absent))} pinned commit(s) are absent: '

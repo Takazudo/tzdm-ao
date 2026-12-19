@@ -4,10 +4,12 @@ python3 verification/check.py
 python3 verification/reconcile.py
 python3 verification/reconcile.py --self-test
 node doc/viewer/build.mjs --self-test
-python3 verification/usage/usage.py --check
+python3 verification/usage/usage.py --check --require-git
+python3 verification/sourcing/sourcing.py --check
+python3 verification/test_assembly_evidence.py
 pnpm circuit:doctor
 pnpm circuit:check
-python3 verification/bom_pages.py --check
+python3 verification/bom_pages.py --check --require-git
 pnpm circuit:generate
 pnpm check
 # Exercise source exclusion without overwriting any existing agent files.

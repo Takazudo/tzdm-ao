@@ -2,7 +2,7 @@
  "schema_version": 1,
  "generator": "verification/sourcing/sourcing.py",
  "baseline_commit": "24bbe31df1308f19af5a840051d8331b9d4eb35c",
- "observed_utc": "2026-12-18T06:25:26+00:00",
+ "observed_utc": "2026-12-19T09:02:10+00:00",
  "classes": [
   "basic",
   "extended",
@@ -16,10 +16,15 @@
   "tzdm-ao-1u": {
    "bom": "hardware/tzdm-ao-1u/cad/fab/tzdm-ao-1u-bom.csv",
    "cpl": "hardware/tzdm-ao-1u/cad/fab/tzdm-ao-1u-cpl.csv",
+   "board": "hardware/tzdm-ao-1u/cad/tzdm-ao-1u.kicad_pcb",
    "before": {
     "placements": 91,
     "smt_placements": 85,
     "tht_placements": 6,
+    "smt_top": 29,
+    "smt_bottom": 56,
+    "tht_top": 5,
+    "tht_bottom": 1,
     "tht_joints": 22,
     "verified_lcsc": 67,
     "verified_lcsc_smt": 64,
@@ -32,7 +37,11 @@
     "placements": 91,
     "smt_placements": 85,
     "tht_placements": 6,
-    "tht_joints": 22,
+    "smt_top": 31,
+    "smt_bottom": 54,
+    "tht_top": 5,
+    "tht_bottom": 1,
+    "tht_joints": 29,
     "verified_lcsc": 73,
     "verified_lcsc_smt": 70,
     "verified_lcsc_tht": 3,
@@ -40,6 +49,13 @@
     "unresolved_smt": 15,
     "unresolved_tht": 3
    },
+   "changed_since_baseline": [
+    {
+     "ref": "J4",
+     "before": "B3B-PH-K-S(LF)(SN) (THT, 3 joints)",
+     "after": "PZ254V-12-10P (THT, 10 joints)"
+    }
+   ],
    "by_class": {
     "basic": 10,
     "extended": 56,
@@ -52,10 +68,15 @@
   "tzdm-ao-3u": {
    "bom": "hardware/tzdm-ao-3u/cad/fab/tzdm-ao-3u-bom-jlcpcb.csv",
    "cpl": "hardware/tzdm-ao-3u/cad/fab/tzdm-ao-3u-cpl-jlcpcb.csv",
+   "board": "hardware/tzdm-ao-3u/cad/tzdm-ao-3u.kicad_pcb",
    "before": {
     "placements": 91,
     "smt_placements": 85,
     "tht_placements": 6,
+    "smt_top": 25,
+    "smt_bottom": 60,
+    "tht_top": 5,
+    "tht_bottom": 1,
     "tht_joints": 22,
     "verified_lcsc": 67,
     "verified_lcsc_smt": 64,
@@ -68,7 +89,11 @@
     "placements": 91,
     "smt_placements": 85,
     "tht_placements": 6,
-    "tht_joints": 22,
+    "smt_top": 25,
+    "smt_bottom": 60,
+    "tht_top": 5,
+    "tht_bottom": 1,
+    "tht_joints": 29,
     "verified_lcsc": 73,
     "verified_lcsc_smt": 70,
     "verified_lcsc_tht": 3,
@@ -76,6 +101,13 @@
     "unresolved_smt": 15,
     "unresolved_tht": 3
    },
+   "changed_since_baseline": [
+    {
+     "ref": "J4",
+     "before": "B3B-PH-K-S(LF)(SN) (THT, 3 joints)",
+     "after": "PZ254V-12-10P (THT, 10 joints)"
+    }
+   ],
    "by_class": {
     "basic": 10,
     "extended": 56,
@@ -183,16 +215,16 @@
     },
     {
      "keyword": "BAS16GW-Q",
-     "sha256": "951f9a3d11cbd2db2c942effd9594bf2f9e253200be43b37af7e5b385e589668",
+     "sha256": "6ca219d9b9366f820110738127bbfdaef5f26bed52e4e6684e3472db04233f11",
      "rows": []
     },
     {
      "keyword": "BAS16GW",
-     "sha256": "49350ae928401311ddf90eb918b0ab4a47c3d3acc8d8b24854535e3d4a524054",
+     "sha256": "855a97b3b652612efd196fa93b69c4cb323e8c147d74b2dc1a315bc9f757f05f",
      "rows": [
       "C2840483 BAS16GW (Nexperia, stock 2)",
       "C9900060001 BAS16GW (JLCPCB Assembly, stock 0)",
-      "C179340 BAS16GWX (Nexperia, stock 7371)",
+      "C179340 BAS16GWX (Nexperia, stock 6571)",
       "C503458 BAS16GWJ (Nexperia, stock 0)",
       "C17338633 BAS16GW118 (NXP Semicon, stock 0)",
       "C17559616 BAS16GW115 (Nexperia, stock 0)"
@@ -229,7 +261,7 @@
    "searches": [
     {
      "keyword": "WQP518MA",
-     "sha256": "f1a418c06b1b69a07acb1309a47b2114c33a7cbc7738c61e742fa0f72359bd4f",
+     "sha256": "80272a77a8cf9705e8f18930c000391a16fcee7a89baf9257b2895529db8aee8",
      "rows": [
       "C9900126111 WQP518MA (JLCPCB Assembly, stock 0)",
       "C9900052034 WQP-WQP518MA (JLCPCB Assembly, stock 0)",
@@ -242,7 +274,7 @@
     },
     {
      "keyword": "WQP-WQP518MA",
-     "sha256": "6180518759765e04b24f89f3135abbf82318e111e3be4698689b358f5202af21",
+     "sha256": "5d44fedd2ce9808eac2f2ebc67bd73aae46a6d084526a1436b804fb671f1dabf",
      "rows": [
       "C9900052034 WQP-WQP518MA (JLCPCB Assembly, stock 0)",
       "C9900079089 WQP-WQP518MA (JLCPCB Assembly, stock 0)",
@@ -280,14 +312,14 @@
    "source_state": "AVAILABLE",
    "jlcpcb": {
     "url": "https://jlcpcb.com/partdetail/C1731054",
-    "sha256": "affc7cf11c920e366b78de1f5cb0c9922b52d162cd479113cc50c94e74387d36",
+    "sha256": "4785e0c15fa0a5dbefbd88a0cf5f6461723bdc28f186bc396c2fa205c7cb3131",
     "library": "expand",
     "assembly_mode": "smtWeld",
     "stock": 0
    },
    "lcsc_page": {
     "url": "https://www.lcsc.com/product-detail/C1731054.html",
-    "sha256": "ffcdf6f221646e9be49a3674b97dc86ed86102126e2a377afed70cbffefc7dd7",
+    "sha256": "a5ec38f58f4a4b53c805dd618693e0b9ee7fe1986814f08b95707ee786eb95e1",
     "stock": 0,
     "pre_order": true
    }
@@ -316,14 +348,14 @@
    "source_state": "AVAILABLE",
    "jlcpcb": {
     "url": "https://jlcpcb.com/partdetail/C1731904",
-    "sha256": "77015899bc98e5e2b14073c0f24bfb5d9f0469e263ac1df7cb75deb3c875b146",
+    "sha256": "af89069cfa44595aca147c91c14f0befb3f59713d2a872f5d8f7f5a86612ec8c",
     "library": "expand",
     "assembly_mode": "smtWeld",
     "stock": 695
    },
    "lcsc_page": {
     "url": "https://www.lcsc.com/product-detail/C1731904.html",
-    "sha256": "da3944969b3e4824d79a91b436d5628666aa82430cd0748f89e1edd8b6eb4138",
+    "sha256": "aa2290e984c69273e15880c00f102779393e696b83e0743db5afb4f26b61b301",
     "stock": 695,
     "pre_order": false
    }
@@ -352,14 +384,14 @@
    "source_state": "AVAILABLE",
    "jlcpcb": {
     "url": "https://jlcpcb.com/partdetail/C5360599",
-    "sha256": "05f167927d90f30d363951e89d48a852d8c63c158ff029c92e3dab09114eea5c",
+    "sha256": "8f92c1f5bbf9e496c6c306206285cd58eda0a6dc8aab042dbabcf7a3a3168279",
     "library": "expand",
     "assembly_mode": "smtWeld",
     "stock": 428
    },
    "lcsc_page": {
     "url": "https://www.lcsc.com/product-detail/C5360599.html",
-    "sha256": "8d2d7224ce31df48bf502f0e34a97098e5263cc205583f231684119d71cf7269",
+    "sha256": "e427506e8aa847b07c9c6eeda32f8218bc0c7047d5b1f7e561dd8015d09d7e7a",
     "stock": 295,
     "pre_order": false
    }
@@ -390,15 +422,15 @@
    "source_state": "AVAILABLE",
    "jlcpcb": {
     "url": "https://jlcpcb.com/partdetail/C155248",
-    "sha256": "c28d329264dbba9011a8a06f1bc7e2deb2e1152ec4e009d0cbdf46b7402564ff",
+    "sha256": "9937cafd073ba487243c0091559eb232b5619071ebae873e9c4dfac53643ec32",
     "library": "expand",
     "assembly_mode": "smtWeld",
-    "stock": 15557
+    "stock": 15470
    },
    "lcsc_page": {
     "url": "https://www.lcsc.com/product-detail/C155248.html",
-    "sha256": "0545e923e649d2a32de03d91a3b52756b331c9ea4901c48179435730201bba02",
-    "stock": 15555,
+    "sha256": "b8d7e2c0d4b6abc298cf440d02a298eef3a415b75b7f900e6d0932ed271beba2",
+    "stock": 15470,
     "pre_order": false
    }
   },
@@ -426,14 +458,14 @@
    "source_state": "AVAILABLE",
    "jlcpcb": {
     "url": "https://jlcpcb.com/partdetail/C2181873",
-    "sha256": "ee57d573884608f851f41af83a1bcd8ef2699eaa0ba4f3c9b9064c9f396ad81b",
+    "sha256": "90fca91f1a312719b31aa1f22346db5cc3f07724a235a0e0069dc6ac978a7c59",
     "library": "expand",
     "assembly_mode": "smtWeld",
-    "stock": 682
+    "stock": 676
    },
    "lcsc_page": {
     "url": "https://www.lcsc.com/product-detail/C2181873.html",
-    "sha256": "f96cc8da90afcd7c3b2b184fdc58ade6d554defbb2873693c9590d228f9a8dec",
+    "sha256": "cf218f1e61252936e62725e7df7f862d29b169ef28e1e15f7801b970fe5f9b4f",
     "stock": 0,
     "pre_order": false
    }
@@ -466,15 +498,15 @@
    "source_state": "AVAILABLE",
    "jlcpcb": {
     "url": "https://jlcpcb.com/partdetail/C106245",
-    "sha256": "fb8fdbcf5e29fe0045efcf53ea61e522424294060410e371062c54780ee1a1ba",
+    "sha256": "eff0af819680b0b571f33ff7b1c553a1e7296a28401cc9869ff073fb592a12ac",
     "library": "expand",
     "assembly_mode": "smtWeld",
-    "stock": 1497950
+    "stock": 1424154
    },
    "lcsc_page": {
     "url": "https://www.lcsc.com/product-detail/C106245.html",
-    "sha256": "1db80969b4a06d9ceb74c6c3d47102ab2d4aff2e7b8efbb54209f33706883c78",
-    "stock": 1426500,
+    "sha256": "e458db2df407aee24dfc6b50b49bf34fcda353d8c674b3ac2baf7a5f6f57cf10",
+    "stock": 1357100,
     "pre_order": false
    }
   },
@@ -502,15 +534,15 @@
    "source_state": "AVAILABLE",
    "jlcpcb": {
     "url": "https://jlcpcb.com/partdetail/C105620",
-    "sha256": "151f80a12e6bbdd63867b66a0edcfb60d55b621552f0fdf06bb12cc9a82f42c0",
+    "sha256": "3ccd82dad5be120d89e73f105826de68da3ae7e372aa6df1af5568bccbf62440",
     "library": "expand",
     "assembly_mode": "smtWeld",
-    "stock": 4435882
+    "stock": 4409326
    },
    "lcsc_page": {
     "url": "https://www.lcsc.com/product-detail/C105620.html",
-    "sha256": "9dc2df583e153cbfe1ac7223eec60c7098c4313241ae3fc3ad477215c52c612b",
-    "stock": 4303700,
+    "sha256": "fabb8c0303b6dd4d3c579f91885841826a100767bb437df43818167472246b74",
+    "stock": 4276200,
     "pre_order": false
    }
   },
@@ -550,15 +582,15 @@
    "source_state": "AVAILABLE",
    "jlcpcb": {
     "url": "https://jlcpcb.com/partdetail/C15849",
-    "sha256": "382f07832477f5afde43e1b1037482ea2d8047efd5f71cf527d89e449ec36531",
+    "sha256": "719e9c709ccb6240615bba894293fa65823f12e50c729eaadb5d83da15eb63c5",
     "library": "base",
     "assembly_mode": "smtWeld",
-    "stock": 13153889
+    "stock": 12883573
    },
    "lcsc_page": {
     "url": "https://www.lcsc.com/product-detail/C15849.html",
-    "sha256": "d4ef7419bb7b076cc0258fcc9272d032701c839de72839e7589a4eeb170a4740",
-    "stock": 747200,
+    "sha256": "fcbd247fc1a22e605f50ddbb3bb636df0b9bb061eefba5bbdc7bf055576c05a7",
+    "stock": 701600,
     "pre_order": false
    }
   },
@@ -590,15 +622,15 @@
    "source_state": "AVAILABLE",
    "jlcpcb": {
     "url": "https://jlcpcb.com/partdetail/C13585",
-    "sha256": "b66a4e81da8bf1e4b360ec11af3e21c1c78004205c301cfe28752a9c0757ea16",
+    "sha256": "c82df36397b37d48db2ad3d0f8fd9c30682cf4e45010f66afe9148ba550c5266",
     "library": "base",
     "assembly_mode": "smtWeld",
-    "stock": 3422592
+    "stock": 3351647
    },
    "lcsc_page": {
     "url": "https://www.lcsc.com/product-detail/C13585.html",
-    "sha256": "7724d0d483c244d8197a5befe96205a3dfeb603e89cf8686356d6a11a5024f30",
-    "stock": 40,
+    "sha256": "d3284ffd436e633b3c3d6d2169c6f4aea87eb8f0ed4d3f2a6f1a707f7a1013f4",
+    "stock": 127490,
     "pre_order": false
    }
   },
@@ -626,15 +658,15 @@
    "source_state": "AVAILABLE",
    "jlcpcb": {
     "url": "https://jlcpcb.com/partdetail/C51205",
-    "sha256": "c192fb82f9e1bef7376d0cc59ab33bb6e35ac8cbd2ae1c27b33f6c9602d88d9c",
+    "sha256": "3b7a0df671956d52e431cfcc7e5fab2036050559ebe0801a071c1cfca7c4a609",
     "library": "expand",
     "assembly_mode": "smtWeld",
-    "stock": 210734
+    "stock": 166997
    },
    "lcsc_page": {
     "url": "https://www.lcsc.com/product-detail/C51205.html",
-    "sha256": "78a39586ac85f6d78c2039804888c988e72b726c4731a158067cb5abec362674",
-    "stock": 116310,
+    "sha256": "3122df6e01eb37295e75cb3a5c1e1217272a12b782e82a31360b663c78243d67",
+    "stock": 104360,
     "pre_order": false
    }
   },
@@ -664,14 +696,14 @@
    "source_state": "AVAILABLE",
    "jlcpcb": {
     "url": "https://jlcpcb.com/partdetail/C4148360",
-    "sha256": "8905691aea3bf47ce539a98944b761089bc39c81fc347d630512842de3cd90fe",
+    "sha256": "7046655217c1dd9eca4998bc0c1ed27af96b7f6142c26f4740ea89d11e050bb5",
     "library": "expand",
     "assembly_mode": "smtWeld",
     "stock": 0
    },
    "lcsc_page": {
     "url": "https://www.lcsc.com/product-detail/C4148360.html",
-    "sha256": "c804c44e95a5aed61d7c108b7449cb224d68acbfca94ea9fd388607e40c82258",
+    "sha256": "912b0027a98a1374f047ff1b651bd3dac2c1c0df00f79fac5a5e15591f9b8b34",
     "stock": 0,
     "pre_order": true
    }
@@ -718,15 +750,15 @@
    "source_state": "SOURCE UNAVAILABLE",
    "jlcpcb": {
     "url": "https://jlcpcb.com/partdetail/C77055",
-    "sha256": "4a1bf39c065b0b5cb9eccd47e790fec7c22689f609a2efcea1fb16c7ea80ea21",
+    "sha256": "3b7e6e85a6a835e6067eb8972ae9d069f1618bae3c69f34d916b34b09f71bd2b",
     "library": "expand",
     "assembly_mode": "smtWeld",
-    "stock": 2363641
+    "stock": 2343644
    },
    "lcsc_page": {
     "url": "https://www.lcsc.com/product-detail/C77055.html",
-    "sha256": "8272f3a4e5b4151b130960d2892e9e3051e7049bd4d38ccd48a2b9d078d28fc3",
-    "stock": 2071600,
+    "sha256": "b2c25e6d31af720fc4b8a199579311f9f10d9f0af162b3cd29fdfa70f61407fe",
+    "stock": 2027200,
     "pre_order": false
    }
   },
@@ -754,15 +786,15 @@
    "source_state": "AVAILABLE",
    "jlcpcb": {
     "url": "https://jlcpcb.com/partdetail/C2869777",
-    "sha256": "aea91db9649dbd8c61b2491381175c9c5c4c92f60559d5f183c5b14a85407016",
+    "sha256": "d802d79bab538a62d8335f7c64285374e6b8c7dcef104e00be8768500cf1b066",
     "library": "expand",
     "assembly_mode": "smtWeld",
-    "stock": 2456
+    "stock": 2366
    },
    "lcsc_page": {
     "url": "https://www.lcsc.com/product-detail/C2869777.html",
-    "sha256": "2a74f7e945e9a49f6a857c0726c172a19b0cc9c329eda153c0cbfe9120589648",
-    "stock": 2455,
+    "sha256": "81d4fc8cdc594bf2ebb1f2e955a500241d0b1fa34651e0f6ed93f3b2397848df",
+    "stock": 2365,
     "pre_order": false
    }
   },
@@ -794,15 +826,15 @@
    "source_state": "AVAILABLE",
    "jlcpcb": {
     "url": "https://jlcpcb.com/partdetail/C2057327",
-    "sha256": "91c697320d5ae4b04d9c8fc4570a0878ce4347b8c966942307d06f2b0008338a",
+    "sha256": "957a0e392bff46f96342478033f9df88f458b13becd53a3b73b1dc8349622230",
     "library": "expand",
     "assembly_mode": "smtWeld",
-    "stock": 333
+    "stock": 365
    },
    "lcsc_page": {
     "url": "https://www.lcsc.com/product-detail/C2057327.html",
-    "sha256": "dcfc1625ed1fef414a5094d53e740e702f598dfa1a4637c187a522cc0eff2f41",
-    "stock": 333,
+    "sha256": "7fb71f6f0622011ef2fffdf26fde0ca8d9a69d8d1431cefac2056c51b7b91807",
+    "stock": 365,
     "pre_order": false
    }
   },
@@ -850,15 +882,15 @@
    "source_state": "AVAILABLE",
    "jlcpcb": {
     "url": "https://jlcpcb.com/partdetail/C14675",
-    "sha256": "8baab97f7a8e370849245990c735dbf3f0b8edfcb92f7e636347c693e80a64f4",
+    "sha256": "de69776bd241a764b47cdfe148be3fa5104ad0dfa3eb93fa7fa30d62fb60ecbb",
     "library": "expand",
     "assembly_mode": "smtWeld",
-    "stock": 10510180
+    "stock": 10342956
    },
    "lcsc_page": {
     "url": "https://www.lcsc.com/product-detail/C14675.html",
-    "sha256": "e9469a386eaa5cf786f2315b0d4fe7b1e1423380a907905116f07d4e25714c20",
-    "stock": 9597000,
+    "sha256": "b4ee9e2e29b8707b2c315632205b703013802740bdc3f23468f5f8ddb2be9061",
+    "stock": 9447800,
     "pre_order": false
    }
   },
@@ -886,15 +918,15 @@
    "source_state": "AVAILABLE",
    "jlcpcb": {
     "url": "https://jlcpcb.com/partdetail/C105588",
-    "sha256": "ba2a292e95c276cb2bc3409ad162b6f2c22fd7b8462bdd9217a98d56aa74c442",
+    "sha256": "d5a9befb6b9944219a716b3419eabc346a0e97d87d483b95fc1c3601511b7e41",
     "library": "expand",
     "assembly_mode": "smtWeld",
-    "stock": 6291441
+    "stock": 6170029
    },
    "lcsc_page": {
     "url": "https://www.lcsc.com/product-detail/C105588.html",
-    "sha256": "cd3f9adbbd44410c0146a1cd8e17dac3bf3d2af06a70f0011bf8ab24e2ca6d67",
-    "stock": 5586100,
+    "sha256": "4f27244f0867cf0e6308aac10b7e29ea8880df316f29ea5b1d4c27e2732913d8",
+    "stock": 5478600,
     "pre_order": false
    }
   },
@@ -922,15 +954,15 @@
    "source_state": "AVAILABLE",
    "jlcpcb": {
     "url": "https://jlcpcb.com/partdetail/C98220",
-    "sha256": "072165fe64cd528a5ff98703fc574b3bd67479e0c5a9532470674b55534e0e61",
+    "sha256": "a010daac2096545378fedc706960ba57b5d91d656d4b3cf18ea39cc6836b0da2",
     "library": "expand",
     "assembly_mode": "smtWeld",
-    "stock": 13642714
+    "stock": 13234811
    },
    "lcsc_page": {
     "url": "https://www.lcsc.com/product-detail/C98220.html",
-    "sha256": "d923a11d9603655d8a04a5f616d0c0fd28b9186e70f8691936da092d22e9c299",
-    "stock": 9572300,
+    "sha256": "f120d4c723d153dc43dfcd143818640439c1031f71f5eb0eee0038bcd400cc06",
+    "stock": 9219400,
     "pre_order": false
    }
   },
@@ -960,15 +992,15 @@
    "source_state": "AVAILABLE",
    "jlcpcb": {
     "url": "https://jlcpcb.com/partdetail/C114606",
-    "sha256": "fb21af2b78c7ac87f42fba38e38c832675d364da761b2a964c35d1813c8e1e97",
+    "sha256": "f8ccceb309512e0cf75794138993d4478b843c9c4278c5e707ec81aae63028f9",
     "library": "expand",
     "assembly_mode": "smtWeld",
-    "stock": 3307608
+    "stock": 3292988
    },
    "lcsc_page": {
     "url": "https://www.lcsc.com/product-detail/C114606.html",
-    "sha256": "e31790eadbf5152145f8a3df9faf9fb14b24b4c04c8108c07be89ce0ad66ff6b",
-    "stock": 3257500,
+    "sha256": "40fb773e7848b3200c75555b6452e940bc1b9a48ad09647802a00462d72d648a",
+    "stock": 3242500,
     "pre_order": false
    }
   },
@@ -1004,15 +1036,15 @@
    "source_state": "AVAILABLE",
    "jlcpcb": {
     "url": "https://jlcpcb.com/partdetail/C22548",
-    "sha256": "85cc6f4e2f2b0f6406f0bb9add713049ec9cfeed4336145b8704a2524d926239",
+    "sha256": "ac95a63cf42d04f2c9744128f8a4ae0cedc2a9155ad1c658a09fbfb040b4cf2f",
     "library": "expand",
     "assembly_mode": "smtWeld",
-    "stock": 10373996
+    "stock": 10270864
    },
    "lcsc_page": {
     "url": "https://www.lcsc.com/product-detail/C22548.html",
-    "sha256": "fed2148688d4857f5678605221b9b26b2074dc33525df861b82f4f38f61cf2ed",
-    "stock": 9258400,
+    "sha256": "7fbd6160f88318806f49b26550cae021fd50184b8c967b4c4ad55a8d6ab96549",
+    "stock": 9024800,
     "pre_order": false
    }
   },
@@ -1040,15 +1072,15 @@
    "source_state": "AVAILABLE",
    "jlcpcb": {
     "url": "https://jlcpcb.com/partdetail/C105578",
-    "sha256": "97d4a82ef9c24b47b39d2885c38f66cd6ac00b8aa478d28e1e5c37e0621dce49",
+    "sha256": "1fd472693d029a1e6fec7ea6b872df3c229518320373f235deb20b491856702d",
     "library": "expand",
     "assembly_mode": "smtWeld",
-    "stock": 3232789
+    "stock": 3190441
    },
    "lcsc_page": {
     "url": "https://www.lcsc.com/product-detail/C105578.html",
-    "sha256": "0396884e8e35400380e2012fc3d381626d740607bc7743c31c3c2cbdebc9c0b9",
-    "stock": 3049200,
+    "sha256": "1b7bd58e7ff95ac984f241931ec34bc226c5d885b655bd86a5a8a01e74f23f0e",
+    "stock": 3009700,
     "pre_order": false
    }
   },
@@ -1076,14 +1108,14 @@
    "source_state": "AVAILABLE",
    "jlcpcb": {
     "url": "https://jlcpcb.com/partdetail/C137771",
-    "sha256": "52ee27e0bdf5461280dc4a8af250fec50ef4cae7f4d31ecba6f49d01b7a37f85",
+    "sha256": "57d92c08a40f696886d74f880657e248f42f6de844524a356298e2c60189be28",
     "library": "expand",
     "assembly_mode": "smtWeld",
     "stock": 9955
    },
    "lcsc_page": {
     "url": "https://www.lcsc.com/product-detail/C137771.html",
-    "sha256": "486b007e2900716c7bb63ff81b05f75033b60570efd862f4bf2c9c8aa8200187",
+    "sha256": "34b2405c54a2157383a9e41c450040e833c5849334eca321af946e251921a209",
     "stock": 9900,
     "pre_order": false
    }
@@ -1112,15 +1144,15 @@
    "source_state": "AVAILABLE",
    "jlcpcb": {
     "url": "https://jlcpcb.com/partdetail/C137768",
-    "sha256": "ce4931733989c268658e62eb98ce83572a25f09eab521abf75cd8137db10a91d",
+    "sha256": "1d3ac18ca9781d0454d5ae08b5214ccd0eb957bb99aaa4b9bcbb6b38690c02b7",
     "library": "expand",
     "assembly_mode": "smtWeld",
-    "stock": 130982
+    "stock": 128412
    },
    "lcsc_page": {
     "url": "https://www.lcsc.com/product-detail/C137768.html",
-    "sha256": "1287e0b67c9b32cc1ae5606c9c3cc0ebf54b0030e9afc40751a5460650aa6977",
-    "stock": 82300,
+    "sha256": "c56acd3cfe16baf9349be4b7b047139e85af9f9941b9d52350e4c0e921828b9e",
+    "stock": 79800,
     "pre_order": false
    }
   },
@@ -1152,15 +1184,15 @@
    "source_state": "AVAILABLE",
    "jlcpcb": {
     "url": "https://jlcpcb.com/partdetail/C99782",
-    "sha256": "789f4fcc95b96db88aac1579fee70807537e21d7b9843853f100f56cbde6e151",
+    "sha256": "e314e7de85ed791cd1ddcab82065096e45d511e5fade888130afbd848fe40e14",
     "library": "expand",
     "assembly_mode": "smtWeld",
-    "stock": 8825735
+    "stock": 8725879
    },
    "lcsc_page": {
     "url": "https://www.lcsc.com/product-detail/C99782.html",
-    "sha256": "fd8e2d9963c2a52e7ebaea5b68574d9e016aebd1013597ac928bc83c51165968",
-    "stock": 7958500,
+    "sha256": "44f64e1e5a46bbffc5c39a1ea7b0b746a6bc5eb2c92cdfd9f79b50d38a4e8cb4",
+    "stock": 7852100,
     "pre_order": false
    }
   },
@@ -1190,14 +1222,14 @@
    "source_state": "AVAILABLE",
    "jlcpcb": {
     "url": "https://jlcpcb.com/partdetail/C728384",
-    "sha256": "52a8b5418285d5826872ab1ab189cf07640af39fe55b2bd4d04d95466b423e88",
+    "sha256": "b93c5fb457071ec6b7d725a799342aefbf0cd0308929017ae0168cb2f386c9dd",
     "library": "expand",
     "assembly_mode": "smtWeld",
     "stock": 45
    },
    "lcsc_page": {
     "url": "https://www.lcsc.com/product-detail/C728384.html",
-    "sha256": "23d1a0834a4769c35a81de73065f7afef7c61cf336d5b770e97514cfa2bcf31d",
+    "sha256": "f9acf20482ffc5ecb53b2ba01afe24642cf14497a03dbe53d6b77efb126ea21b",
     "stock": 0,
     "pre_order": false
    }
@@ -1226,15 +1258,15 @@
    "source_state": "AVAILABLE",
    "jlcpcb": {
     "url": "https://jlcpcb.com/partdetail/C194571",
-    "sha256": "f89be699ec76648e64cea8197afdbccb106caad0cea9dbb8b4a0caa774d94ae4",
+    "sha256": "a07eeebb05372c1e6b1ce5feca0c48182f6fee32f8005c1d4ce7e5c998d2861a",
     "library": "expand",
     "assembly_mode": "smtWeld",
-    "stock": 324
+    "stock": 315
    },
    "lcsc_page": {
     "url": "https://www.lcsc.com/product-detail/C194571.html",
-    "sha256": "40c7345fd55dbb7369027d341ff4250a452a3b5092150dcf931cc40870f71131",
-    "stock": 151,
+    "sha256": "778000c41616d21822703e2ef4cbbb91c9cac98e4c89f123130b944552004597",
+    "stock": 129,
     "pre_order": false
    }
   },
@@ -1264,15 +1296,15 @@
    "source_state": "AVAILABLE",
    "jlcpcb": {
     "url": "https://jlcpcb.com/partdetail/C47460",
-    "sha256": "a027544ab96dfdfa598884729980c34a7c83ff87ee1744fdbbe36f89b4581733",
+    "sha256": "bbe60aac53d80fb7f350075fa3c819d41b37295db9302d6f7382d5a5cfadd8f7",
     "library": "expand",
     "assembly_mode": "smtWeld",
-    "stock": 40844
+    "stock": 40685
    },
    "lcsc_page": {
     "url": "https://www.lcsc.com/product-detail/C47460.html",
-    "sha256": "b93b2dbbc128758151225aa6b35a801b5f3d8b096dfc54e358666c5982f338a3",
-    "stock": 40842,
+    "sha256": "1878f080d10afb80d42ffc0a0fd4ca48318bd7ad5e0ec7032621811128febc5e",
+    "stock": 40683,
     "pre_order": false
    }
   },
@@ -1300,51 +1332,15 @@
    "source_state": "AVAILABLE",
    "jlcpcb": {
     "url": "https://jlcpcb.com/partdetail/C2982617",
-    "sha256": "d4d020b0cba765d9f3c361f15e6d7b48da615c8b1e33c2edf2aa22729ae8a603",
+    "sha256": "3fc598b22394b343522dc3ddea00b9bf5be61bd2cc266e9997e2adb4ed78bd71",
     "library": "expand",
     "assembly_mode": "smtWeld",
-    "stock": 149
+    "stock": 97
    },
    "lcsc_page": {
     "url": "https://www.lcsc.com/product-detail/C2982617.html",
-    "sha256": "7ec1a93d6c83aa7092a49e0f0e5708994410495ccccda09b7481203f5382a9d9",
-    "stock": 115,
-    "pre_order": false
-   }
-  },
-  {
-   "line_id": "line-b3b-ph-k-s",
-   "mpn": "B3B-PH-K-S(LF)(SN)",
-   "manufacturer": "JST",
-   "owner_skill": "component-jst-ph",
-   "lcsc": "C131339",
-   "mount": "THT",
-   "joints_per_placement": 3,
-   "refs": {
-    "tzdm-ao-1u": [
-     "J4"
-    ],
-    "tzdm-ao-3u": [
-     "J4"
-    ]
-   },
-   "qty_per_board": 1,
-   "assembly_class": "manual",
-   "stock_state": "in stock",
-   "route": "JLCPCB THT/manual soldering from stock",
-   "identity_state": "VERIFIED",
-   "source_state": "AVAILABLE",
-   "jlcpcb": {
-    "url": "https://jlcpcb.com/partdetail/C131339",
-    "sha256": "5ec262b87b1262ca18a653e8995c4d35311c9e282bc9af6daca2525357a5280c",
-    "library": "expand",
-    "assembly_mode": "manualWeld",
-    "stock": 88557
-   },
-   "lcsc_page": {
-    "url": "https://www.lcsc.com/product-detail/C131339.html",
-    "sha256": "43ec86639fbcd4a7ac9ed374d9238281cc9c98a9fe706cbf93c81f313ad07b84",
-    "stock": 99690,
+    "sha256": "962879eacb60c13c1c452c503fa713bb962e4666e1add58628a5e3184516daf5",
+    "stock": 97,
     "pre_order": false
    }
   },
@@ -1374,15 +1370,51 @@
    "source_state": "AVAILABLE",
    "jlcpcb": {
     "url": "https://jlcpcb.com/partdetail/C5848782",
-    "sha256": "3f6c306a31ea2fb4be7496ece4a89939cba2c3e87a19a2230e14fd8884918363",
+    "sha256": "3eaf58b89a118f83862dadd7050a63073a56c659b70f1ebe53d00736cc6044c2",
     "library": "expand",
     "assembly_mode": "manualWeld",
     "stock": 8
    },
    "lcsc_page": {
     "url": "https://www.lcsc.com/product-detail/C5848782.html",
-    "sha256": "e61d02171089c27516a387e14221339afc2db8efe45801f959d43e1f072d3c1a",
+    "sha256": "cc2b070769e8ab7c689fb2f9f8934001c76f6f99b30319c9c630e1a5e595e4f4",
     "stock": 8,
+    "pre_order": false
+   }
+  },
+  {
+   "line_id": "line-pz254v-12-10p",
+   "mpn": "PZ254V-12-10P",
+   "manufacturer": "XFCN",
+   "owner_skill": "component-xfcn-pz254v-12-10p",
+   "lcsc": "C492422",
+   "mount": "THT",
+   "joints_per_placement": 10,
+   "refs": {
+    "tzdm-ao-1u": [
+     "J4"
+    ],
+    "tzdm-ao-3u": [
+     "J4"
+    ]
+   },
+   "qty_per_board": 1,
+   "assembly_class": "manual",
+   "stock_state": "in stock",
+   "route": "JLCPCB THT/manual soldering from stock",
+   "identity_state": "UNRESOLVED",
+   "source_state": "SOURCE UNAVAILABLE",
+   "jlcpcb": {
+    "url": "https://jlcpcb.com/partdetail/C492422",
+    "sha256": "fb6eb41e532b3b98e1e6373588731ead1c9ed98a66ae77593ab4017165352a22",
+    "library": "expand",
+    "assembly_mode": "manualWeld",
+    "stock": 139101
+   },
+   "lcsc_page": {
+    "url": "https://www.lcsc.com/product-detail/C492422.html",
+    "sha256": "3aabdc99a27565f72fa596febe977bc8c2ae15933118306cf17d9e294a7bfa27",
+    "stock": 137450,
     "pre_order": false
    }
   }

@@ -6,6 +6,9 @@ python3 verification/bom_pages.py --check  # exit 1 if a committed page is stale
 Every fitted row is joined to exactly one inventory line by (board, reference designator); a row that maps to
 no line, to two lines, or whose LCSC code, MPN or manufacturer disagrees with the line stops the run. The
 off-board items come from the variant mechanical reports; each carries a quote that must still be in its report.
+Mount type (SMT/THT), side and THT joints come from the native board (verification/board_facts.py); a BOM or CPL
+row that disagrees with the board stops the run. Linked inputs are hashed against PINNED; --require-git exits 4
+instead of skipping that comparison when the pinned commit is absent (shallow clone).
 """
 from pathlib import Path
 import argparse
@@ -17,6 +20,9 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / 'verification'))
+from board_facts import BOARDS, BoardError, board_parts, summarize  # noqa: E402
+REQUIRE_GIT = False
 INVENTORY = '.claude/skills/component-spec-audit/references/inventory.json'
 SELECTION = 'circuit/publication/selection.json'
 SKILLS = '.claude/skills'
@@ -89,7 +95,10 @@ def linked_sha(path):
     digest = sha(path)
     probe = subprocess.run(['git', '-C', str(ROOT), 'cat-file', '-e', f'{PINNED}^{{commit}}'], capture_output=True)
     if probe.returncode != 0:
-        # Shallow checkouts (docs CI) lack the pinned commit; full clones enforce the match.
+        if REQUIRE_GIT:
+            print(f'bom_pages: NOT ATTESTED: pinned commit {PINNED[:7]} absent (shallow clone?)', file=sys.stderr)
+            sys.exit(4)
+        # Without --require-git a shallow checkout cannot compare the linked blob; full clones enforce the match.
         return digest
     blob = subprocess.run(['git', '-C', str(ROOT), 'show', f'{PINNED}:{path}'], capture_output=True, check=True).stdout
     if hashlib.sha256(blob).hexdigest() != digest:
@@ -216,21 +225,29 @@ def read_board(variant, conf, lines):
         fail(f'{variant} inventory placements missing from the BOM: {sorted(extra, key=natural)}')
     if set(sides) != seen:
         fail(f'{variant} CPL and BOM disagree: {sorted(set(sides) ^ seen)}')
+    try:
+        board = board_parts(rel(BOARDS[variant]).read_text())
+    except BoardError as e:
+        fail(f'{variant} board: {e}')
+    if set(board) != seen:
+        fail(f'{variant} board and BOM placements differ: {sorted(set(board) ^ seen, key=natural)}')
+    for r in rows:
+        for ref in r['refs']:
+            if board[ref]['side'] != r['sides'][ref]:
+                fail(f"{variant} {ref}: CPL side {r['sides'][ref]} != board {board[ref]['side']}")
+        kinds = {board[ref]['mount'] for ref in r['refs']}
+        if len(kinds) != 1:
+            fail(f"{variant} BOM row {r['refs']} mixes mount types {sorted(kinds)}")
+        r['mount'] = kinds.pop()
+        r['joints'] = sum(board[ref]['tht_joints'] for ref in r['refs'])
     placement = json.loads(rel(conf['placement']).read_text())
     flat = placement if 'back' not in placement else {**placement['back'], **placement['front']}
     pads = sorted((r for r in flat if r.startswith('TP')), key=natural)
-    return rows, pads
-
-
-def mount(line):
-    return 'THT' if 'THT' in line['package'] or line['line_id'] in THT_LINES else 'SMT'
-
-
-THT_LINES = {'line-wqp518ma', 'line-ptv09a-4020f-b103', 'line-b3b-ph-k-s'}
+    return rows, pads, summarize(board)
 
 
 def assembly(row):
-    kind = mount(row['line'])
+    kind = row['mount']
     groups = {}
     for ref, side in row['sides'].items():
         groups.setdefault(side, []).append(ref)
@@ -261,9 +278,9 @@ def order_code(line):
 
 
 def render(variant, conf, lines, candidates, boards):
-    rows, pads = boards[variant]
+    rows, pads, counts = boards[variant]
     other = next(v for v in VARIANTS if v != variant)
-    other_rows, _ = boards[other]
+    other_rows, _, _ = boards[other]
     other_lines = {r['line']['line_id'] for r in other_rows}
     other_sides = {ref: side for r in other_rows for ref, side in r['sides'].items()}
     parts = sum(len(r['refs']) for r in rows)
@@ -272,7 +289,11 @@ def render(variant, conf, lines, candidates, boards):
     side_count = {}
     for r in rows:
         for side in r['sides'].values():
-            side_count[(mount(r['line']), side)] = side_count.get((mount(r['line']), side), 0) + 1
+            side_count[(r['mount'], side)] = side_count.get((r['mount'], side), 0) + 1
+    joints = sum(r['joints'] for r in rows)
+    if (parts, side_count.get(('SMT', 'top'), 0), side_count.get(('SMT', 'bottom'), 0), joints) != (
+            counts['placements'], counts['smt_top'], counts['smt_bottom'], counts['tht_joints']):
+        fail(f'{variant}: BOM-derived counts disagree with the board summary {counts}')
     moved = sorted((ref for r in rows for ref, side in r['sides'].items() if other_sides.get(ref) not in (None, side)), key=natural)
     no_code = [r for r in rows if not r['line']['lcsc']]
     unresolved = [r for r in rows if r['line']['identity_state'] != 'VERIFIED' or r['line']['source_state'] != 'AVAILABLE']
@@ -295,13 +316,14 @@ def render(variant, conf, lines, candidates, boards):
             ['Fitted parts (BOM and CPL rows agree)', str(parts)],
             ['SMT top (panel side) / bottom', f"{side_count.get(('SMT', 'top'), 0)} / {side_count.get(('SMT', 'bottom'), 0)}"],
             ['THT top / bottom', f"{side_count.get(('THT', 'top'), 0)} / {side_count.get(('THT', 'bottom'), 0)}"],
+            ['THT solder joints (plated through-hole pads)', str(joints)],
             ['Lines without a verified LCSC code', str(len(no_code))],
             ['Lines with an open identity or source gap', str(len(unresolved))],
             ['DNP placements', str(len(dnp))],
             ['Test pads without a part', compress(pads) if pads else 'none'],
         ]),
         '',
-        'Top is the panel side. THT parts are soldered among bottom SMT parts, so expect selective or hand soldering; see the mechanical report linked below.',
+        'Top is the panel side. Mount type, side and joints are read from the native board footprints. THT parts are soldered among bottom SMT parts, so expect selective or hand soldering; see the mechanical report linked below.',
         '',
         '## Fitted lines',
         '',
@@ -352,7 +374,7 @@ def render(variant, conf, lines, candidates, boards):
     if stock0:
         out += [f"These have an LCSC code but were not stocked on the sourcing snapshot of {sourcing['observed_utc'][:10]}; "
                 'plan pre-order, global sourcing or consignment (see the [sourcing report]'
-                f'({REPO}{SOURCING.replace(".json", ".md")})): '
+                f'(https://github.com/Takazudo/tzdm-ao/blob/main/{SOURCING.replace(".json", ".md")})): '
                 + ', '.join(f"[{cell(l['mpn'])}](#{lines[l['line_id']]['record']['record_id'].removeprefix('rec-')}) "
                             f"({compress(l['refs'][variant])}, {l['stock_state']})" for l in stock0) + '.', '']
 
@@ -389,7 +411,10 @@ def render(variant, conf, lines, candidates, boards):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--check', action='store_true', help='fail if a committed page is stale')
+    parser.add_argument('--require-git', action='store_true', help='exit 4 when the pinned commit is absent')
     args = parser.parse_args()
+    global REQUIRE_GIT
+    REQUIRE_GIT = args.require_git
     lines, candidates = load_evidence()
     boards = {variant: read_board(variant, conf, lines) for variant, conf in VARIANTS.items()}
     stale = []
