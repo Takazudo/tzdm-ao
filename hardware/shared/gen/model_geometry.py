@@ -134,6 +134,7 @@ PARAMS = {
 ENVELOPE_HEIGHT = {
     'C_0603_1608Metric': (0.95, 'Samsung/Murata 0603 1 uF X5R max thickness class 0.9 +0.05'),
     'R_0603_1608Metric': (0.55, 'Yageo RC0603 0.45 +0.10'),
+    'R_0805_2012Metric': (0.60, 'YAGEO RT0805 0.50 +/-0.10 (fact-rt0805brd07101kl-dimensions)'),
     'C_1206_3216Metric': (1.80, '1206 10 uF 50 V class max 1.8'),
     'R_1206_3216Metric': (0.70, '1206 thick-film resistor 0.55 +0.15'),
     'R_1210_3225Metric': (0.70, '1210 thick-film resistor 0.55 +0.15'),
