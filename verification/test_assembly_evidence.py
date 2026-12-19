@@ -108,7 +108,7 @@ def render_pages():
 
 class BoardFacts(unittest.TestCase):
     def test_current_baseline(self):
-        for variant, front, rear in (('tzdm-ao-1u', 31, 54), ('tzdm-ao-3u', 25, 60)):
+        for variant, front, rear in (('tzdm-ao-1u', 30, 55), ('tzdm-ao-3u', 25, 60)):
             parts = board_facts.board_parts((ROOT / board_facts.BOARDS[variant]).read_text())
             s = board_facts.summarize(parts)
             self.assertEqual((s['placements'], s['smt'], s['tht'], s['tht_joints']), (91, 85, 6, 29), variant)
@@ -134,10 +134,10 @@ class SourcingReport(unittest.TestCase):
         self.assertEqual(sourcing.OUT_MD.read_text(), md)
         for v in report['variants'].values():
             self.assertEqual((v['after']['tht_joints'], v['before']['tht_joints']), (29, 22))
-            # J4 from the connector change; the rest are the A17 (#39) part replacements.
+            # J4 from the connector change; the rest are the A17 (#39) and A18 (#40: D9/D14/D19, R7/R9) replacements.
             self.assertEqual([c['ref'] for c in v['changed_since_baseline']],
-                             ['D5', 'D6', 'D7', 'D8', 'D10', 'D11', 'D12', 'D13', 'D15', 'D16', 'D17', 'D18',
-                              'J4', 'R15', 'R16', 'R28', 'R29', 'RV1', 'RV2'])
+                             ['D5', 'D6', 'D7', 'D8', 'D9', 'D10', 'D11', 'D12', 'D13', 'D14', 'D15', 'D16', 'D17',
+                              'D18', 'D19', 'J4', 'R7', 'R9', 'R15', 'R16', 'R28', 'R29', 'RV1', 'RV2'])
 
     def test_changed_joint_count_makes_report_stale(self):
         changes = {}
