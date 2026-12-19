@@ -278,6 +278,144 @@ def kelvin_out_tip(board):
     return legs
 
 
+GROUP_EXTRA = [('C3', 'U6', '2')]   # gen_board.GROUP_EXTRA: the REF5050 VIN bulk capacitor
+STUB_W = 0.30
+
+
+def _role(fp):
+    return next((f.GetText() for f in fp.GetFields() if f.GetName() == 'Role'), '')
+
+
+def decoupler_stubs(board):
+    """A18 placement groups: a locked straight stub from each decoupler's rail pad to its IC supply pin tip (same
+    side), or pin tip -> via -> capacitor pad (capacitor on the other side). Any stub that would break a clearance
+    is left to the router and reported."""
+    if not L.ROUTINGS[L.ROUTING].get('decouple'):
+        return [], []
+    f = Fanout(board)
+    jobs = []
+    for fp in sorted(board.GetFootprints(), key=lambda x: x.GetReference()):
+        m = re.fullmatch(r'(U\d) (VCC|VEE) decoupling', _role(fp))
+        if fp.GetReference().startswith('C') and m:
+            u = board.FindFootprintByReference(m.group(1))
+            rail = '/AO/' + m.group(2)
+            pin = sorted((p for p in u.Pads() if p.GetNetname() == rail), key=lambda p: p.GetNumber())[0]
+            jobs.append((fp, u, pin, rail))
+    for ref, uref, num in GROUP_EXTRA:
+        u = board.FindFootprintByReference(uref)
+        pin = u.FindPadByNumber(num)
+        jobs.append((board.FindFootprintByReference(ref), u, pin, pin.GetNetname()))
+    done, skipped = [], []
+    for fp, u, pin, rail in jobs:
+        cpad = next(p for p in fp.Pads() if p.GetNetname() == rail)
+        bb = pin.GetBoundingBox()
+        P, C = pin.GetPosition(), u.GetPosition()
+        if bb.GetWidth() >= bb.GetHeight():
+            s = 1 if P.x >= C.x else -1
+            o, T = (s, 0), pcbnew.VECTOR2I(P.x + s * bb.GetWidth() // 2, P.y)
+        else:
+            s = 1 if P.y >= C.y else -1
+            o, T = (0, s), pcbnew.VECTOR2I(P.x, P.y + s * bb.GetHeight() // 2)
+        R = cpad.GetPosition()
+        ic_layer = pcbnew.B_Cu if pin.IsOnLayer(pcbnew.B_Cu) else pcbnew.F_Cu
+        cap_layer = pcbnew.B_Cu if cpad.IsOnLayer(pcbnew.B_Cu) else pcbnew.F_Cu
+        if ic_layer == cap_layer:
+            plan = [(ic_layer, P, T), (ic_layer, T, R)]
+            via = None
+        else:
+            d = mm(0.20 + 0.225 + 0.03)
+            via = pcbnew.VECTOR2I(T.x + o[0] * d, T.y + o[1] * d)
+            plan = [(ic_layer, P, T), (ic_layer, T, via), (cap_layer, via, R)]
+        net = rail
+        ok = all(f.clear(net, [ly], seg=(a, b), width=STUB_W) for ly, a, b in plan if a != b)
+        if via is not None:
+            ok = ok and f.clear(net, ROUTE_LAYERS, via=via)
+        if not ok:
+            skipped.append(fp.GetReference())
+            continue
+        for ly, a, b in plan:
+            if a != b:
+                f.track(net, ly, a, b, STUB_W)
+        if via is not None:
+            f.via(net, via)
+        length = sum(pcbnew.ToMM((b - a).EuclideanNorm()) for _, a, b in plan)
+        done.append((fp.GetReference(), f'{u.GetReference()}.{pin.GetNumber()}', round(length, 2), int(via is not None)))
+    return done, skipped
+
+
+# OUT_SENSE: R17.1 (Kelvin sense series resistor at U3) to the switch pin U5.5, pre-routed on the inner routing layer
+# along the first clear lane from the top edge, so the sense return crosses the card once beside the AGND plane.
+TOP_LANES = [round(L.BOARD_Y[0] + 0.6 + 0.05 * k, 2) for k in range(0, 360)]
+
+
+def sense_lane(board, net='/AO/OUT_SENSE', ends=(('U5', '5'), ('R17', '1')), width=0.20):
+    if not L.ROUTINGS[L.ROUTING].get('sense_lane'):
+        return None
+    f = Fanout(board)
+    vias, mine = [], []
+    for ref, num in ends:
+        pad = board.FindFootprintByReference(ref).FindPadByNumber(num)
+        got = f.add(pad, width=width, prefer=(0, -1))
+        assert got is not None, f'{net} {ref}.{num}: no via position'
+        vias.append(got[0])
+        mine += [got[1], got[2]]
+    (ax, ay), (bx, by) = [(pcbnew.ToMM(v.x) - L.ORIGIN[0], pcbnew.ToMM(v.y) - L.ORIGIN[1]) for v in vias]
+    for lane in TOP_LANES:
+        if lane > min(ay, by):
+            break
+        sx = 1 if bx > ax else -1
+        # 45-degree corners: leave each via straight up, turn onto the lane, drop onto the other via
+        da, db = min(ay - lane, abs(bx - ax) / 2), min(by - lane, abs(bx - ax) / 2)
+        pts = [vias[0], kpt(ax, lane + da), kpt(ax + sx * da, lane), kpt(bx - sx * db, lane), kpt(bx, lane + db), vias[1]]
+        segs = [(a, b) for a, b in zip(pts, pts[1:]) if a != b]
+        if all(f.clear(net, [INNER], seg=sg, width=width) for sg in segs):
+            for a, b in segs:
+                f.track(net, INNER, a, b, width)
+            return round(sum(pcbnew.ToMM((b - a).EuclideanNorm()) for a, b in segs), 2), lane
+    raise SystemExit(f'{net}: no clear inner-layer lane')
+
+
+def sw_en_bridge(board, ref='U5', net='/AO/SW_EN', width=0.20):
+    """SW_EN joins the switch enable pins on two opposite sides of the TMUX7412 (6/7 and 14/15) around the AGND
+    exposed pad. Pre-route: bridge each adjacent pair on its own layer, drop a via just beyond the pair and join the
+    two vias straight across under the package on the inner routing layer. Skipped (left to the router) if any
+    piece would break a clearance."""
+    if not L.ROUTINGS[L.ROUTING].get('sw_en_bridge'):
+        return None
+    f = Fanout(board)
+    u = board.FindFootprintByReference(ref)
+    c = u.GetPosition()
+    pads = [p for p in u.Pads() if p.GetNetname() == net]
+    pairs = {}
+    for p in pads:
+        d = p.GetPosition() - c
+        key = ('x', 1 if d.x > 0 else -1) if abs(d.x) > abs(d.y) else ('y', 1 if d.y > 0 else -1)
+        pairs.setdefault(key, []).append(p)
+    if len(pairs) != 2 or any(len(v) != 2 for v in pairs.values()):
+        return None
+    layer = pcbnew.B_Cu if pads[0].IsOnLayer(pcbnew.B_Cu) else pcbnew.F_Cu
+    plan, vias = [], []
+    for (axis, s), (a, b) in sorted(pairs.items()):
+        pa, pb = a.GetPosition(), b.GetPosition()
+        mid = pcbnew.VECTOR2I((pa.x + pb.x) // 2, (pa.y + pb.y) // 2)
+        bb = a.GetBoundingBox()
+        half = (bb.GetWidth() if axis == 'x' else bb.GetHeight()) / 2
+        d = int(half + mm(0.20 + 0.225 + 0.05))
+        v = pcbnew.VECTOR2I(mid.x + s * d, mid.y) if axis == 'x' else pcbnew.VECTOR2I(mid.x, mid.y + s * d)
+        plan += [(layer, pa, pb), (layer, mid, v)]
+        vias.append(v)
+    plan.append((INNER, vias[0], vias[1]))
+    ok = all(f.clear(net, [ly], seg=(a, b), width=width) for ly, a, b in plan) and \
+        all(f.clear(net, ROUTE_LAYERS, via=v) for v in vias)
+    if not ok:
+        return 'skipped'
+    for ly, a, b in plan:
+        f.track(net, ly, a, b, width)
+    for v in vias:
+        f.via(net, v)
+    return round(sum(pcbnew.ToMM((b - a).EuclideanNorm()) for _, a, b in plan), 2)
+
+
 def rewrite_dsn(text):
     m = re.search(r'\n    \(class kicad_default(.*?)\n      \(circuit', text, re.S)
     names = re.findall(r'"[^"]*"|\S+', m.group(1))
@@ -391,6 +529,37 @@ def _trim_overhang(t, items, step=0.02):
     return False
 
 
+def remove_covered(board):
+    """Drop unlocked router segments lying wholly on a same-net, same-layer, at least as wide segment (a
+    session can carry an overlapping partial duplicate; KiCad reports it as a dangling track)."""
+    def on(p, s):
+        a, b = s.GetStart(), s.GetEnd()
+        ab = b - a
+        L2 = ab.x * ab.x + ab.y * ab.y
+        if L2 == 0:
+            return False
+        k = ((p.x - a.x) * ab.x + (p.y - a.y) * ab.y) / L2
+        if k < -1e-9 or k > 1 + 1e-9:
+            return False
+        return abs((p.x - a.x) * ab.y - (p.y - a.y) * ab.x) / L2 ** 0.5 <= 1000   # 1 um off the centreline
+    tracks = [t for t in board.GetTracks() if t.GetClass() == 'PCB_TRACK']
+    gone = set()
+    for t in tracks:
+        if t.IsLocked():
+            continue
+        for o in tracks:
+            if o is t or o.m_Uuid.AsString() in gone or o.GetNetCode() != t.GetNetCode() or o.GetLayer() != t.GetLayer():
+                continue
+            if o.GetWidth() >= t.GetWidth() and on(t.GetStart(), o) and on(t.GetEnd(), o):
+                gone.add(t.m_Uuid.AsString())
+                break
+    for t in tracks:
+        if t.m_Uuid.AsString() in gone:
+            board.Remove(t)
+            _REMOVED.append(t)
+    return len(gone)
+
+
 def remove_dangling(board, overlap=False):
     """Drop unlocked track ends that touch nothing (freerouting leftovers), repeatedly.
 
@@ -407,6 +576,7 @@ def remove_dangling(board, overlap=False):
             board.Remove(t)
             removed += 1
         seen.add(key)
+    removed += remove_covered(board)
     while True:
         items = list(board.GetPads()) + list(board.GetTracks())
         gone = []
@@ -567,9 +737,15 @@ def import_ses(board, ses):
 
 def prepare(board):
     add_planes(board)
+    stubs, skipped = decoupler_stubs(board)
+    bridge = sw_en_bridge(board)
     kel = kelvin_out_tip(board)
+    lane = sense_lane(board)
     done, failed = fanout_agnd(board)
     assert not failed, failed
+    if stubs or skipped or lane:
+        print(f'decoupler stubs (cap, pin, mm, vias) {stubs}; left to the router {skipped}; OUT_SENSE lane {lane}; '
+              f'SW_EN bridge {bridge}')
     return kel, done
 
 

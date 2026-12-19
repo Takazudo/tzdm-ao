@@ -86,8 +86,18 @@ ROUTINGS = {'a4': dict(plane='In1.Cu', inner='In2.Cu', critical_first=False, ses
             # the 'a4' placement and routing with the inner layers exchanged: the committed 'a4' session is replayed
             # with its In2 wires on In1, so the plane moves to In2 with no re-route (every via is a through via)
             'a10-plane': dict(plane='In2.Cu', inner='In1.Cu', critical_first=False, ses='tzdm-ao-1u.ses',
-                              ses_layers={'In2.Cu': 'In1.Cu'})}
-ROUTING = os.environ.get('AO1U_ROUTING', 'a10')   # production; 'a4' and 'a10-plane' replay only at fb64025 (JST J4 placement)
+                              ses_layers={'In2.Cu': 'In1.Cu'}),
+            # A18 (issue #40): a10 plus decoupler placement groups. decouple='group': each 100 nF capacitor (and C3 at
+            # the REF5050 input) sits on its IC's side, its rail pad facing the supply pin, joined by a scripted straight
+            # stub before freerouting; 'under': the capacitor on the opposite side over the pin, joined through one via.
+            # sense_lane: OUT_SENSE pre-routed on the inner layer along the top edge.
+            'a18': dict(plane='In2.Cu', inner='In1.Cu', critical_first=True, ses='tzdm-ao-1u-a18.ses', negotiated=True,
+                        wide_refine=[(8.0, 2), (3.0, 2)], decouple='group', sense_lane=True, sw_en_bridge=True),
+            'a18-under': dict(plane='In2.Cu', inner='In1.Cu', critical_first=True, ses='tzdm-ao-1u-a18-under.ses',
+                              negotiated=True, wide_refine=[(8.0, 2), (3.0, 2)], decouple='under', sense_lane=True,
+                              sw_en_bridge=True)}
+# production 'a18'; 'a4' and 'a10-plane' replay only at fb64025 (JST J4 placement), 'a10' only at 750362a (A17 lands)
+ROUTING = os.environ.get('AO1U_ROUTING', 'a18')
 PLANE_LAYER = ROUTINGS[ROUTING]['plane']          # AGND only, never tracks
 INNER_SIGNAL_LAYER = ROUTINGS[ROUTING]['inner']   # the inner routing layer; carries the Kelvin legs
 STATIONS = STATIONS_BY_HP[HP]

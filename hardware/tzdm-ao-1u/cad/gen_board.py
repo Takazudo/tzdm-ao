@@ -122,6 +122,56 @@ def local_bbox(board, name, deg, back, cache={}):
     return cache[key]
 
 
+def pad_rects(name, deg, back, cache={}):
+    """Copper pad rectangles (num, cx, cy, half-w, half-h) of a footprint at the origin; rotations are multiples of 90."""
+    key = (name, deg, back)
+    if key not in cache:
+        fp = load_fp(name)
+        if not _KEEP:
+            _KEEP.append(pcbnew.BOARD())
+        _KEEP[0].Add(fp)
+        fp.SetPosition(pcbnew.VECTOR2I(0, 0))
+        if back:
+            fp.Flip(fp.GetPosition(), pcbnew.FLIP_DIRECTION_LEFT_RIGHT)
+        fp.SetOrientationDegrees(deg)
+        out = []
+        for p in fp.Pads():
+            if not p.GetNumber():
+                continue
+            bb = p.GetBoundingBox()
+            out.append((p.GetNumber(), pcbnew.ToMM(bb.GetCenter().x), pcbnew.ToMM(bb.GetCenter().y),
+                        pcbnew.ToMM(bb.GetWidth()) / 2, pcbnew.ToMM(bb.GetHeight()) / 2))
+        cache[key] = out
+    return cache[key]
+
+
+def seg_rect_gap(a, b, r):
+    """Smallest distance between segment a-b and rectangle r = (cx, cy, hw, hh), sampled every 0.02 mm."""
+    n = max(1, int(hypot(b[0] - a[0], b[1] - a[1]) / 0.02))
+    best = 1e9
+    for k in range(n + 1):
+        x, y = a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n
+        best = min(best, hypot(max(abs(x - r[0]) - r[2], 0), max(abs(y - r[1]) - r[3], 0)))
+    return best
+
+
+# A18 decoupler groups: each 100 nF capacitor serves one IC supply pin; C3 is the REF5050 VIN bulk capacitor.
+STUB_W = 0.30           # scripted supply stub width (power class minimum 0.25)
+STUB_CLEAR = 0.20 + STUB_W / 2 + 0.02   # power-class clearance from the stub centreline to other-net copper
+VIA_R = 0.225
+GROUP_EXTRA = [('C3', 'U6', '2')]
+
+
+def pin_axis(pin, ic_xy):
+    """Outward unit vector and pin tip of an IC pad rect (cx, cy, hw, hh) away from the IC centre."""
+    _, cx, cy, hw, hh = pin
+    if hw >= hh:
+        s = 1 if cx >= ic_xy[0] else -1
+        return (s, 0), (cx + s * hw, cy)
+    s = 1 if cy >= ic_xy[1] else -1
+    return (0, s), (cx, cy + s * hh)
+
+
 def plan(board, comps, nets):
     """Deterministic placement plan: fixed panel parts, then greedy rear packing by connectivity."""
     placed = {}
@@ -246,6 +296,8 @@ def plan(board, comps, nets):
                         lo_x, hi_x, lo_y, hi_y)
     rear_rects.append(win)
     base['B'].append(win)
+    grouped = place_decouplers(board, comps, nets, placed, pad_pos, rect_of, rear_rects, front_rects, tht_keep,
+                               front_keep, rest, lo_x, hi_x, lo_y, hi_y)
     if L.ROUTINGS[L.ROUTING]['critical_first']:
         place_critical()
     # power entry chain beside J4: polarity diodes, fusible resistors, bulk capacitors, each on its upstream pad
@@ -273,7 +325,7 @@ def plan(board, comps, nets):
         ref = rest.pop(0)
         tgt, _ = target(ref)
         put(ref, tgt, (0, 90, 180, 270))
-    locked = set(ic_order) | {r for r, _ in CRITICAL} | {r for r, _ in POWER_ENTRY}
+    locked = set(ic_order) | {r for r, _ in CRITICAL} | {r for r, _ in POWER_ENTRY} | set(grouped)
     is_legal = lambda ref, side, rect: legal(rect, side, rect_of, base, ref, tht_keep, front_keep,  # noqa: E731
                                              lo_x, hi_x, lo_y, hi_y)
     refine(placed, rect_of, base, pad_pos, comps, nets, locked, is_legal)
@@ -283,6 +335,119 @@ def plan(board, comps, nets):
         Path(DEBUG).write_text(json.dumps(dict(placed=placed, rear=rear_rects, front=front_rects, keep=tht_keep)))
     front_rects = base['F'] + [r for s2, r in rect_of.values() if s2 == 'F']
     return placed, front_rects
+
+
+def place_decouplers(board, comps, nets, placed, pad_pos, rect_of, rear_rects, front_rects, tht_keep, front_keep,
+                     rest, lo_x, hi_x, lo_y, hi_y):
+    """A18 placement groups: each 100 nF decoupler (and C3) at the legal spot with the shortest scripted stub to its
+    IC supply pin. 'group': same side as the IC, rail pad facing the pin tip, straight stub clear of the IC's other
+    pins. 'under': opposite side, joined through one via just beyond the pin tip. Returns the placed references."""
+    mode = L.ROUTINGS[L.ROUTING].get('decouple')
+    if not mode:
+        return []
+    jobs = []
+    for ref in sorted(comps, key=lambda r: int(r[1:]) if r[1:].isdigit() else 0):
+        m = re.fullmatch(r'(U\d) (VCC|VEE) decoupling', comps[ref]['role'])
+        if ref.startswith('C') and m:
+            rail = '/AO/' + m.group(2)
+            pins = sorted(k[1] for k, n in nets.items() if k[0] == m.group(1) and n == rail)
+            jobs.append((ref, m.group(1), pins[0], rail))
+    for ref, u, pin in GROUP_EXTRA:
+        jobs.append((ref, u, pin, nets[(u, pin)]))
+    done = []
+    for ref, u, pin, rail in jobs:
+        up = placed[u]
+        ic_pads = {n: (n, up['x'] + x, up['y'] + y, hw, hh)
+                   for n, x, y, hw, hh in pad_rects(L.footprint_name(comps[u]['footprint']), up['rot'], up['side'] == 'B')}
+        P = ic_pads[pin]
+        o, T = pin_axis(P, (up['x'], up['y']))
+        others = [r for n, r in ic_pads.items() if nets.get((u, n)) != rail]
+        other = 'under' if mode == 'group' else 'group'
+        # within 4 mm in the chosen arrangement, then the other one, then both within 6 mm
+        for how, reach in ((mode, 80), (other, 80), (mode, 120), (other, 120)):
+            best = group_spot(board, comps, nets, ref, rail, how, up, P, T, o, others, rear_rects, front_rects,
+                              tht_keep, front_keep, lo_x, hi_x, lo_y, hi_y, reach)
+            if best:
+                break
+        if best is None:
+            print(f'decoupler group: no stub position for {ref} at {u}.{pin}; left to the general placer')
+            continue
+        cost, rot, x, y, rect, side, path, V = best
+        rects = rear_rects if side == 'B' else front_rects
+        rects.extend(stub_blocks(path))
+        if V is not None:   # the via also blocks the IC side
+            (rear_rects if side == 'F' else front_rects).extend(stub_blocks([(V, V)]))
+        name = L.footprint_name(comps[ref]['footprint'])
+        placed[ref] = dict(x=x, y=y, rot=rot, side=side)
+        rects.append(rect)
+        rect_of[ref] = (side, rect)
+        _, pads = local_bbox(board, name, rot, side == 'B')
+        for n, px, py, d in pads:
+            pad_pos[(ref, n)] = (x + px, y + py)
+        rest.remove(ref)
+        done.append(ref)
+        print(f'decoupler group {ref} -> {u}.{pin} ({how}, {side}): stub {cost:.2f} mm')
+    return done
+
+
+def group_spot(board, comps, nets, ref, rail, how, up, P, T, o, others, rear_rects, front_rects, tht_keep, front_keep,
+               lo_x, hi_x, lo_y, hi_y, reach=80):
+    side = up['side'] if how == 'group' else ('F' if up['side'] == 'B' else 'B')
+    V = (T[0] + o[0] * (0.20 + VIA_R + 0.03), T[1] + o[1] * (0.20 + VIA_R + 0.03)) if how == 'under' else None
+    name = L.footprint_name(comps[ref]['footprint'])
+    rects = rear_rects if side == 'B' else front_rects
+    keep = tht_keep if side == 'B' else front_keep
+    cands = []
+    for rot in (0, 90, 180, 270):
+        bbox, _ = local_bbox(board, name, rot, side == 'B')
+        pads = pad_rects(name, rot, side == 'B')
+        rp = next(p for p in pads if nets.get((ref, p[0])) == rail)
+        gp = next(p for p in pads if p[0] != rp[0])
+        for i in range(-reach, reach + 1):
+            for j in range(-reach, reach + 1):
+                x, y = round(P[1] + i * 0.05 - rp[1], 3), round(P[2] + j * 0.05 - rp[2], 3)
+                R = (x + rp[1], y + rp[2])
+                cost = hypot(T[0] - P[1], T[1] - P[2]) + hypot(R[0] - T[0], R[1] - T[1]) if V is None else (
+                    hypot(V[0] - P[1], V[1] - P[2]) + hypot(R[0] - V[0], R[1] - V[1]))
+                cands.append((round(cost, 4), rot, x, y, bbox, R, (gp[0], x + gp[1], y + gp[2], gp[3], gp[4]),
+                              (rp[0], R[0], R[1], rp[3], rp[4])))
+    cands.sort(key=lambda c: c[:4])
+    for cost, rot, x, y, bbox, R, G, RP in cands:
+        rect = (x + bbox[0], y + bbox[1], x + bbox[2], y + bbox[3])
+        if rect[0] < lo_x or rect[2] > hi_x or rect[1] < lo_y or rect[3] > hi_y:
+            continue
+        if any(L.rect_gap(rect, o2) < SMT_GAP for o2 in rects):
+            continue
+        if any(hypot(max(rect[0] - cx, 0, cx - rect[2]), max(rect[1] - cy, 0, cy - rect[3])) < r
+               for cx, cy, r in keep):
+            continue
+        if V is None:
+            path = [(R, T)]
+            if any(seg_rect_gap(a, b, r2[1:]) < STUB_CLEAR for a, b in path for r2 in others + [G]):
+                continue
+        else:
+            if seg_rect_gap(V, V, RP[1:]) < VIA_R + 0.01 or seg_rect_gap(V, R, G[1:]) < STUB_CLEAR \
+                    or seg_rect_gap(V, V, G[1:]) < VIA_R + 0.20:
+                continue
+        # copper the scripted stub will occupy: later parts keep their courtyards off it (and off the via)
+        path = [(R, T)] if V is None else [(R, V), (V, V)]
+        # THT pads are on every copper layer: the stub and via stay outside their rear keepout circles
+        if any(seg_rect_gap(a, b, (cx, cy, 0, 0)) < r + (VIA_R if a == b else STUB_W / 2)
+               for a, b in path for cx, cy, r in tht_keep):
+            continue
+        return (cost, rot, x, y, rect, side, path, V)
+    return None
+
+
+def stub_blocks(path, half=STUB_W / 2):
+    out = []
+    for a, b in path:
+        n = max(1, int(hypot(b[0] - a[0], b[1] - a[1]) / 0.2))
+        h = VIA_R if a == b else half
+        for k in range(n + 1):
+            x, y = a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n
+            out.append((x - h, y - h, x + h, y + h))
+    return out
 
 
 def pinout_window(board, rects, keep, lo_x, hi_x, lo_y, hi_y):

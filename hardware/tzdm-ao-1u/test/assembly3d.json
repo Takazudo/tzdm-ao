@@ -20,6 +20,11 @@
  },
  "closest_depth_overlapping_pairs": [
   [
+   "R15",
+   "RV2",
+   0.17
+  ],
+  [
    "D7",
    "RV2",
    0.175
@@ -30,34 +35,29 @@
    0.175
   ],
   [
-   "C18",
-   "RV2",
-   0.195
+   "R4",
+   "RV1",
+   0.27
   ],
   [
-   "D17",
-   "D18",
+   "C1",
+   "J3",
+   0.288
+  ],
+  [
+   "C19",
+   "R29",
    0.39
   ],
   [
-   "C5",
+   "C26",
+   "U1",
+   0.39
+  ],
+  [
+   "C21",
    "U5",
-   0.4
-  ],
-  [
-   "D10",
-   "TP5",
-   0.4
-  ],
-  [
-   "D11",
-   "D13",
-   0.4
-  ],
-  [
-   "C6",
-   "U3",
-   0.41
+   0.395
   ]
  ],
  "collisions_board": [],
@@ -92,8 +92,8 @@
   "Light guides, knobs and the plug barrels are not modelled; no fit is proven by this model."
  ],
  "inputs": {
-  "board_sha256": "39f365bcd40293fca39ab3c68b4d65b74e8429fdcfe1f5f62f17de4984c8661a",
-  "geometry_sha256": "3c4b89149b6ff7e2b5d8e7de6df315b212401d39acd85ebabba183db8e698f4e",
+  "board_sha256": "22e5c7c180502a8a1fe2ffb2f5062c1370362aa0b40b5a626acceb57eb7ffcb6",
+  "geometry_sha256": "a7176028403419f2e7fcffb4279f68bc84bc78654e4d3ca879851974b67785fe",
   "panel_sha256": "1e3af1b0ad42112a8eef298609474df8144a9d51b89a586f6104a19001b913cc",
   "source_sha256": "43be1dbbcf42174646994e5944fd2836822c8ddf366de5f0884845269eeab1fd"
  },
@@ -122,8 +122,8 @@
  },
  "leds": {
   "D14": {
-   "column_clearance_min": 0.97,
-   "column_length": 8.5,
+   "column_clearance_min": 0.89,
+   "column_length": 8.6,
    "courtyard_envelope_overlaps": [],
    "guide_d": 1.8,
    "intrusions": [],
@@ -131,7 +131,7 @@
   },
   "D19": {
    "column_clearance_min": 2.2,
-   "column_length": 8.5,
+   "column_length": 8.6,
    "courtyard_envelope_overlaps": [],
    "guide_d": 1.8,
    "intrusions": [],
@@ -146,8 +146,8 @@
    "offset_to_bore": 0.0
   },
   "D9": {
-   "column_clearance_min": 0.97,
-   "column_length": 8.5,
+   "column_clearance_min": 1.0,
+   "column_length": 8.6,
    "courtyard_envelope_overlaps": [],
    "guide_d": 1.8,
    "intrusions": [],
@@ -212,9 +212,7 @@
     "R4",
     "R5",
     "R6",
-    "R7",
     "R8",
-    "R9",
     "R10",
     "R11",
     "R12",
@@ -234,6 +232,13 @@
     "R28",
     "R29",
     "R30"
+   ]
+  },
+  "envelope-R_0805_2012Metric": {
+   "fidelity": "envelope",
+   "refs": [
+    "R7",
+    "R9"
    ]
   },
   "envelope-R_1206_3216Metric": {
@@ -324,14 +329,6 @@
     "D20"
    ]
   },
-  "geom-aphhs1005qwf-d": {
-   "fidelity": "derived",
-   "refs": [
-    "D9",
-    "D14",
-    "D19"
-   ]
-  },
   "geom-ptv09a-4025f-b103": {
    "fidelity": "derived+envelope",
    "refs": [
@@ -351,6 +348,14 @@
     "J1",
     "J2",
     "J3"
+   ]
+  },
+  "geom-xl-1005uwc": {
+   "fidelity": "derived",
+   "refs": [
+    "D9",
+    "D14",
+    "D19"
    ]
   }
  },

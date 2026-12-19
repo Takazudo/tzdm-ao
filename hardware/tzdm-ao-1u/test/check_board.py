@@ -369,12 +369,24 @@ def mutate(cad, kind):
         x = (max(min(s.GetStart().x, s.GetEnd().x), min(d.GetStart().x, d.GetEnd().x)) +
              min(max(s.GetStart().x, s.GetEnd().x), max(d.GetStart().x, d.GetEnd().x))) // 2
         if kind == 'kelvin via bridge':
-            v = pcbnew.PCB_VIA(b)
-            v.SetPosition(pcbnew.VECTOR2I(x, (s.GetStart().y + d.GetStart().y) // 2))
-            v.SetWidth(pcbnew.FromMM(0.45))
-            v.SetDrill(pcbnew.FromMM(0.20))
-            v.SetNet(s.GetNet())
-            b.Add(v)
+            # a via on each lane, mid-segment, joined on B.Cu: the legs meet through vias away from the tip pad
+            # (the lanes need not be adjacent: since A18 the drive leg can take a lane well above the sense leg)
+            ends = []
+            for lane in (s, d):
+                v = pcbnew.PCB_VIA(b)
+                v.SetPosition(pcbnew.VECTOR2I(x, lane.GetStart().y))
+                v.SetWidth(pcbnew.FromMM(0.45))
+                v.SetDrill(pcbnew.FromMM(0.20))
+                v.SetNet(s.GetNet())
+                b.Add(v)
+                ends.append(v.GetPosition())
+            t = pcbnew.PCB_TRACK(b)
+            t.SetStart(ends[0])
+            t.SetEnd(ends[1])
+            t.SetWidth(pcbnew.FromMM(0.15))
+            t.SetLayer(pcbnew.B_Cu)
+            t.SetNet(s.GetNet())
+            b.Add(t)
         else:
             t = pcbnew.PCB_TRACK(b)
             t.SetStart(pcbnew.VECTOR2I(x, s.GetStart().y))

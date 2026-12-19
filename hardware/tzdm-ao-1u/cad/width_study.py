@@ -21,7 +21,7 @@ import layout as L  # noqa: E402
 
 POT = L.parse_courtyard('PTV09A-4020F')
 JACK = L.parse_courtyard('Jack_3.5mm_QingPu_WQP518MA')
-LED = L.parse_courtyard('LED0402-Kingbright-White')
+LED = L.parse_courtyard('LED0402-XL-1005UWC')
 H_AVAIL = L.BOARD_H - 2 * L.EDGE_ALLOW
 # widths that pass mechanically but could not be routed (evidence: test/routing-attempts.md)
 ROUTING_FAILED = {12: 'five freerouting runs over the In1 AGND plane stalled at 17-50 open connections; the final locality placer cannot fit all parts (D5/D17/D18 unplaced at 0.20-0.30 mm gaps); see test/routing-attempts.md'}
