@@ -1,6 +1,6 @@
 ---
 title: "A14 sourcing and cost"
-description: "JLCPCB stock, price and assembly-fee study for both variants, with ranked candidates for A17, and the figures after A17 adopted four of them."
+description: "JLCPCB stock, price and assembly-fee study for both variants, with ranked candidates for A17, and the figures after A17 and A18 adopted six of them."
 sidebar_position: 20
 ---
 
@@ -8,7 +8,28 @@ This is an engineering study for [A14](https://github.com/Takazudo/tzdm-ao/issue
 
 The reproducible data lives in `verification/sourcing/`. `catalog_fetch.py` takes the dated catalogue, published-fee and TI-lifecycle snapshot (`catalog.json`). `policy.json` holds the authored roles, candidates and verdicts. The offline `cost.py` writes the [full report](https://github.com/Takazudo/tzdm-ao/blob/main/verification/sourcing/cost.md) and `cost.json`, and CI runs `cost.py --check` and `test_cost.py`.
 
-## A17 adopted four candidates, and the current BOM now prices three more lines
+## A18 fitted XL-1005UWC and RT0805BRD07101KL, so only three lines remain unpriced
+
+[A18](https://github.com/Takazudo/tzdm-ao/issues/40) fitted XL-1005UWC C20613596 at D9, D14 and D19, adopted with a bench hold on lamp visibility at 0.53 mA. It also fitted RT0805BRD07101KL C7302896 at R7 and R9, from the A15 gain finding. "Proposed" now differs from "Current" only by CC0603KRX7R9BB104. The unpriced component lines are WQP518MA, ACASA1003U1003P1AT and FRC32C2B2R2JTP. Each known total rises by about $2.50, because the lamp line now carries a price and a feeder fee.
+
+| BOM | Order | Known total | Known per target board | Unavailable items |
+|---|---|---|---|---|
+| Current | 1U, 5 boards | $417.16 | $83.43 | 7 |
+| Current | 3U, 5 boards | $369.52 | $73.90 | 7 |
+| Current | Combined, 5 + 5 | $664.49 | $66.45 | 8 |
+| Current | Combined, 25 + 25 | $2,242.57 | $44.85 | 8 |
+| Proposed | 1U, 5 boards | $416.91 | $83.38 | 7 |
+| Proposed | 3U, 5 boards | $369.32 | $73.86 | 7 |
+| Proposed | Combined, 5 + 5 | $664.03 | $66.40 | 8 |
+| Proposed | Combined, 25 + 25 | $2,240.35 | $44.81 | 8 |
+| Proposed + SOIC | 1U, 5 boards | $295.77 | $59.15 | 7 |
+| Proposed + SOIC | 3U, 5 boards | $268.36 | $53.67 | 7 |
+| Proposed + SOIC | Combined, 5 + 5 | $453.32 | $45.33 | 8 |
+| Proposed + SOIC | Combined, 25 + 25 | $1,319.42 | $26.39 | 8 |
+
+RT0805BRD07101KL showed stock 2,125 on 2026-12-19, and XL-1005UWC showed 371,597.
+
+## A17 adopted four candidates and priced three more lines (superseded by A18)
 
 [A17](https://github.com/Takazudo/tzdm-ao/issues/39) fitted 1N4148W C81598 (D5–D8, D10–D13, D15–D18), AC1210FR-07499RL C230259 (R15, R16), PTV09A-4025F-B103 C7262626 (RV1, RV2) and RT0603BRD07100KL C122538 (R28, R29, from the A15 clip finding) on both boards. A15 rejected OPA4991IPWR at U3 (23.9° phase margin against the 50° gate), so "Proposed" now keeps the baseline op-amps and differs from "Current" only by the remaining same-land candidates (XL-1005UWC and CC0603KRX7R9BB104). The sections after this one are the A14 snapshot from before A17, kept for the before/after comparison.
 
