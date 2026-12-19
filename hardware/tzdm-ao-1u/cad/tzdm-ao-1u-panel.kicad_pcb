@@ -1220,7 +1220,7 @@
 			(justify mirror)
 		)
 	)
-	(gr_text "board J4: 1 NEG  2 AGND  3 POS"
+	(gr_text "board J4: Eurorack 10-pin, red stripe (-12 V) down"
 		(at 135.4 133.4 0)
 		(layer "B.SilkS")
 		(uuid "68843eee-4a66-5103-bce3-adf300719c12")

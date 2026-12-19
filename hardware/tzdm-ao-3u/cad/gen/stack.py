@@ -19,9 +19,9 @@ import layout as L  # noqa: E402
 T_PANEL = (L.PANEL_T, 0.16)   # JLCPCB FR-4 >= 1.0 mm: +/-10 %
 SEAT = (L.CARD_SEAT_Z, 0.30)  # jack body depth 9.0 +/-0.15 (WQP drawing) plus seating, A2 allowance
 T_CARD = (L.CARD_T, 0.10)     # JLCPCB < 1.0 mm: +/-0.1
-PH_H = 6.0                    # B3B-PH-K-S height (fact-b3b-ph-k-s-orderable-identity)
-PH_ALLOW = 0.5                # A2 unmated header allowance (6.5 total)
-MATE, MATE_W = 8.0, 8.5       # A2 mated PHR-3 reference above the card
+PH_H = 8.5                    # PZ254V-12-10P insulator 2.5 + pins 6.0 (fact-pz254v-12-10p-body)
+PH_ALLOW = 0.2                # pin length tolerance +/-0.20 (XFCN drawing)
+MATE, MATE_W = 12.0, 13.0     # trial mated 2x5 IDC socket top above the card (no socket drawing retained)
 BEND, BEND_W = 10.0, 12.0     # A2 cable bend / strain relief volume
 LEAD = 2.7                    # WQP terminal 3.5 minus 0.8 card
 REAR_SMD = 2.5                # assumed: SS14 SMA body height is not in the owner bundle
@@ -41,8 +41,8 @@ def stack():
         'card B face Z': (z + c, z + zt + c + ct),
         'THT lead tips Z': (z + c + LEAD, z + zt + c + ct + LEAD),
         'rear SMD top Z (assumed 2.5)': (z + c + REAR_SMD, z + zt + c + ct + REAR_SMD),
-        'bare electronics incl. PH header Z': (z + c + PH_H, z + zt + c + ct + PH_H + PH_ALLOW),
-        'installed incl. mated PHR-3 and bend Z': (z + c + MATE + BEND, z + zt + c + ct + MATE_W + BEND_W),
+        'bare electronics incl. J4 header Z': (z + c + PH_H, z + zt + c + ct + PH_H + PH_ALLOW),
+        'installed incl. mated IDC socket and bend Z': (z + c + MATE + BEND, z + zt + c + ct + MATE_W + BEND_W),
     }
     front = {
         'pot shaft beyond panel front': (SHAFT - z - tp, SHAFT - SHAFT_TOL - (z + zt) - (tp + tpt)),
@@ -95,9 +95,9 @@ def svg(s):
             box(-L.PANEL_T - WASHER - NUT, -L.PANEL_T, y - 4, y + 4, '#b7cad3')
     sx, sy = L.STANDOFF
     box(0, z, sy - 2.75, sy + 2.75, '#bbbbbb', 'M3 standoff 9.0')
-    py = L.J4_PIN1[1]
-    box(z + L.CARD_T, z + L.CARD_T + PH_H, py - 2.25, py + 2.25, '#b74459', 'J4 PH')
-    box(z + L.CARD_T + PH_H, z + L.CARD_T + MATE + BEND, py - 2.0, py + 2.0, '#f0c0c8', 'mate + bend')
+    py = (L.J4_ROWS_Y[0] + L.J4_ROWS_Y[1]) / 2
+    box(z + L.CARD_T, z + L.CARD_T + PH_H, py - 6.35, py + 6.35, '#b74459', 'J4 2x5')
+    box(z + L.CARD_T + PH_H, z + L.CARD_T + MATE + BEND, py - 7.7, py + 7.7, '#f0c0c8', 'IDC socket + bend')
     y = 640
     out.append(f'<text x="20" y="{y}" font-size="12">Depth (nominal / worst)</text>')
     for i, (name, (nom, worst)) in enumerate(list(s['z_mm_nominal_worst'].items()) + list(s['front_mm_nominal_worst'].items())):

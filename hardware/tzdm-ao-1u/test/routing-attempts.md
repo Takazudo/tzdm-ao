@@ -57,3 +57,17 @@ t21/t22 were needed because the J4 pinout had been placed under the RV2 body on 
 - The negotiated finisher (`maze.finish(negotiated=True)`, used by `a10`): a walled-in net may cross other unlocked signal copper at a per-cell cost of 4 × 2^(times that net was ripped), and only the segments and vias it actually hits are removed; the victims re-join locally. Afterwards stubs left by partial rip-ups are removed, unless removing one would split its net, in which case its overhanging free end is cut back to its first contact. The A4 whole-net rip-up stays the `a4` path.
 - Why a10 over a10-plane: both give the solid In2 plane next to B. a10 also halves INV_SJ and SUM_SJ, brings RN2/RN3 6 mm closer to U2 and saves 66 mm of copper, at the cost of a longer ATTEN_SJ (13.8 → 20.9, 11.9 on F, 2 vias). Numbers in `board-review.md` and `routing-compare.md`.
 - `route_board.py --reroute --keep DIR` keeps the DSN, router log and both sessions for review.
+
+## J4 Eurorack header: the a10 session re-cut for the new placement
+
+J4 became the PZ254V-12-10P 2×5 header between the RV1 and RV2 mounting tabs. The placer re-packed 70 parts around it, so `route/tzdm-ao-1u-a10.ses` was re-run (`route_board.py --reroute`). The `a4` and `a10-plane` sessions belong to the JST placement: they replay only at fb64025, and `routing-compare.md` keeps their measured numbers from there.
+
+| Run | Change | Result |
+| --- | --- | --- |
+| j1 (1800 s) | J4 at its first position, stock courtyard | plateau 4; 1 open after import (VCC at U5.11). The finisher ripped FAULT_N for it, then FAULT_N stuck between U5 pins 9 and 11 |
+| j2 (1500 s) | As j1 | 2 open after the finisher (FAULT_N, MANUAL_OFFSET) |
+| j3 (1200 s) | As j1 | routed, but superseded: tightening the J4 courtyard to the XFCN body moved the placement |
+| j4 (1500 s) | J4 courtyard = XFCN body + 0.25; placement re-packed | **0 open after import** (best snapshot). Committed. Three LOUT_SNS segments from the snapshot crossed a LOUT_HALF via; `route_board.py` now drops router segments within the class clearance of other-net copper, and the finisher re-joined LOUT_SNS |
+| j5 (1200 s), j6 (1800 s) | As j4 | 5 and 7 open after import; not used |
+
+Return-path and decoupling numbers fell with the re-pack (`board-review.md`).

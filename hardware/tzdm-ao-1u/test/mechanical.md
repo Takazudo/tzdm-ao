@@ -26,7 +26,7 @@ Why 0.8 four-layer:
 
 - Each 0.8 of board removes 0.8 of rear depth.
 - The jack tails (3.5 from the seating plane) still clear the rear face by 2.7, enough for a fillet.
-- The JST PH series is rated for 0.8–1.6 boards.
+- The J4 header tails are 3.0 long, so they still protrude 2.2 past the front face of a 0.8 board.
 - A continuous AGND plane under the precision loops is the A2 plan. A2 put it on L2 (In1); A10 moved it to L3 (In2), next to the rear ICs and summing nodes across the 0.0994 prepreg. In2 carries no tracks and fills 86 % of the board as one polygon (`board-review.md`).
 
 Alternatives:
@@ -66,8 +66,8 @@ The power, signal and sense classes are net-name rules in the same file. They ar
 
 The assembly page lists Economic as one side only. This board needs both sides:
 
-- The front carries 34 parts: the 5 panel THT parts, 4 indicator LEDs and 25 small SMT parts.
-- The rear carries 63 parts: 56 SMT parts, 6 test pads and the J4 header.
+- The front carries 36 parts: the 5 panel THT parts, 4 indicator LEDs and 27 small SMT parts.
+- The rear carries 61 parts: 54 SMT parts, 6 test pads and the J4 header.
 
 Standard PCBA requires edge rails and fiducials and has a 70 × 70 minimum. Fiducials therefore go on the array rails, not the 1U card. See `manufacturability.md`.
 
@@ -77,17 +77,17 @@ THT parts:
 | --- | --- |
 | J1–J3 WQP518MA | 3 × 3 |
 | RV1–RV2 PTV09A | 2 × 5, including the retained tabs |
-| J4 B3B-PH-K | 3 |
+| J4 PZ254V-12-10P | 10 |
 
-That is **22 THT joints**. All are soldered on the rear among SMT parts, except J4, whose joints are on the front.
+That is **29 THT joints**. All are soldered on the rear among SMT parts, except J4, whose joints are on the front.
 
-- Every rear SMT courtyard is ≥ 0.60 from every front THT pad (measured minimum 0.605). That is a project screen, not an assembler rule.
+- Every rear SMT courtyard is ≥ 0.60 from every front THT pad (measured minimum 0.600). That is a project screen, not an assembler rule.
 - Wave soldering needs a pallet with that access. Otherwise expect selective or hand soldering: up to 22 hand joints.
 - WQP518MA has only consignment JLC codes and LCSC stock 0 (owner bundle, 2026-12-17).
 - PTV09A has LCSC stock 8 against 2 per board.
 - Both feed the A2 "zero hand joints" target as unresolved.
 
-## Placement and routing: 97 parts, 34 front and 63 rear, fully routed
+## Placement and routing: 97 parts, 36 front and 61 rear, fully routed
 
 `gen_board.py` places every fitted reference from the KiCad XML netlist exactly once. Each part carries its reference, value, `tzdm-ao:` footprint ID, `/sheet-uuid/symbol-uuid` path (first unit for multi-unit parts), schematic fields and pad nets. The placement order and the routing pipeline are in `cad/README.md`; the attempt log is in `routing-attempts.md`.
 
@@ -112,7 +112,7 @@ That is **22 THT joints**. All are soldered on the rear among SMT parts, except 
   - LVL and CLIP under the OUT lights
   - "1u · 14hp"
   - nut rings and light-bore rings
-- Rear silk: identity and the J4 pinout (1 NEG, 2 AGND, 3 POS).
+- Rear silk: identity and the J4 pinout (+12 / GND / −12 STRIPE, top to bottom).
 - Panel DRC: 0 violations. The library-link checks are set to ignore because the holes are generated NPTH footprints with no library.
 
 The panel KiCad file is the single part, not a manufacturing array.
@@ -133,8 +133,8 @@ From `cad/stack_drawing.py`, also drawn in `cad/drawings/stack.svg`.
 | Jack bore radial | | 0.075 | Ø6.6 −0.1 vs Ø6.15, 0.10 axis error |
 | Pot bore radial | | 0.15 | Ø6.8 −0.1 vs Ø6.0, 0.20 axis error |
 | Jack tail past board rear | 2.70 | | Terminal 3.5 from the seating plane |
-| Bare electronics depth | **15.8** | **16.15** | PH header 6.0 on the rear face; rear SMT envelope ≤ 2.5 |
-| Installed (mated PHR-3 + bend) | **27.8** | **30.55** | Mated 8.0/8.5 and bend 10/12 are A2 trials |
+| Bare electronics depth | **18.3** | **18.75** | J4 header 8.5 (2.5 insulator + 6.0 pins, ±0.2) on the rear face; rear SMT envelope ≤ 2.5 |
+| Installed (mated 10-pin IDC socket + bend) | **31.8** | **35.05** | Mated 12.0/13.0 and bend 10/12 are trials |
 
 Light guides are not in the BOM: the part, retention, bleed baffles and colour are open. Without guides the LEDs sit 8.5 behind a 1.6 bore, which NEEDS BENCH for visibility.
 
@@ -151,11 +151,12 @@ Neighbours:
 
 Support: the board is carried by the three jack nuts clamping the panel against the jack bodies. The pots are bushingless and have no panel fixing. Their stop torque (2 kgcm) passes through the pot pins and the board into the jacks. A standoff does not fit inside the rail opening. This NEEDS BENCH.
 
-Rear power: J4 B3B-PH-K is top-entry on the rear at panel X 37.6, Y 12.95.
+Rear power: J4 is an XFCN PZ254V-12-10P unboxed 2×5 header on the rear, between the RV1 and RV2 mounting tabs. Pin 1 is at panel X 36.33, Y 24.905; its rows run up to pins 9/10 at Y 14.745.
 
-- Pin 1 NEG_RAW, 2 AGND, 3 POS_RAW.
-- The cable leaves straight back: 8.0 mated, then a 10 bend volume.
-- Strain relief, harness and keying follow A2 FIT.md and remain open.
+- Eurorack 10-pin bus: pins 1–2 NEG_RAW (−12 V, red stripe, at the bottom), 3–8 AGND, 9–10 POS_RAW.
+- The cable leaves straight back: a mated 10-pin IDC socket to 12.0, then a 10 bend volume.
+- The header is unshrouded, so the socket can be fitted reversed or offset. D1/D2 block a reversed cable; an offset one is not covered. The cable part and length are open.
+- The socket clears the RV1/RV2 mounting tabs by 0.3 on each side. The tabs are cut to 2.0 past the rear face after soldering, below the socket seat (2.5), so the 1.0 grip margin applies above them.
 
 ## 3D: drawing-derived assembly passes every check, with holds
 
@@ -167,11 +168,11 @@ Fidelity per part (receipts in `circuit/cad-receipts/geom-*.receipt.json`; none 
 | --- | --- | --- | --- |
 | RV1, RV2 PTV09A-4020F-B103 | derived | Bourns PTV09 01/25, PDF index 1, PTV09A-4 side and rear views, F-type table | Housing 10.0 wide, axis 5.5 below its top, 6.8 deep; 1.2 front plate/lugs; Ø6 shaft to L = 20 with a 7 mm flat to 4.5 |
 | J1–J3 WQP518MA | derived | Qingpu WQP-WQP518MA VER 1 (LCSC mirror), PDF index 0 | Body 9 × 10.5 (axis 6 from the top, 4.5 from the bottom), 9 deep; 1.0 collar; M6 bushing to 5.5; sleeve tab 0.8 × 1.5 |
-| J4 B3B-PH-K-S | derived | JST ePH header row (owner-bundle extract); body offset from the KiCad stock footprint (family) | Housing 7.9 × 4.5 × 6.0; posts 3.4 below the seating face |
+| J4 PZ254V-12-10P | derived | XFCN PZ254V-12-XX drawing rev A1 (LCSC mirror) | Insulator 12.7 × 5.0 × 2.5; 0.64 pins 6.0 above it and 3.0 tails below the seating face |
 | D9, D14, D19 APHHS1005QWF/D; D20 APG1005SEC/E-T | derived | Kingbright DSAK0125 V.10B / DSAM9600 V.10A, package dimensions | 1.0 × 0.5 × 0.5 (white), × 0.2 (red) |
-| Mated PHR-3 and cable bend | envelope | PHR-3 B 7.8 (JST); depth, mated height 8.0 (8.5) and bend 10 (12) are A2 trials | Box over the header |
+| Mated 10-pin IDC socket and cable bend | envelope | Trial: socket 15.4 × 6.4, mated height 12.0 (13.0) and bend 10 (12); no socket drawing retained | Box over the header |
 | Jack nuts and washers | envelope | A2 trials 1.8 × Ø8 and 0.3; WQP hardware UNSOURCED | Rings in front of the panel |
-| Through-board leads (pots, jacks, J4) | envelope | Pad copper × the drawn lead length (3.8, 3.5, 3.4) | Boxes through the board |
+| Through-board leads (pots, jacks) | envelope | Pad copper × the drawn lead length (3.8, 3.5); RV1/RV2 tabs cut to 2.0 past the rear face | Boxes through the board |
 | All other parts | envelope | Courtyard × `ENVELOPE_HEIGHT` (sourced or class maximum) | Boxes |
 
 The footprint-to-board transform (B side mirrors local y, then the KiCad rotation) is checked against every board pad position at build time. Results (`test/assembly3d.json`):
@@ -182,20 +183,20 @@ The footprint-to-board transform (B side mirrors local y, then the KiCad rotatio
 | Panel axes (pots, jacks, LEDs to their bores) | 0.000 offset everywhere (limit 0.05) |
 | Bore radial clearance, nominal / worst | jacks 0.30 / 0.075, pots 0.40 / 0.15 |
 | LED to light bore | 0.000 offset; Ø1.8 guide column (8.5 long, 8.8 for the red LED) clear of every body by ≥ 0.77 |
-| J4 mated plug | no rear body within 1.0 of the PHR-3 outline at plug height; nearest rear body R2 at 0.895 (board level); plug inside the board outline; posts reach 2.6 in front of the board face, clear of every front body |
+| J4 mated socket | no rear body within 1.0 of the IDC socket outline at socket height (after the RV1/RV2 tab cut); TP3 lies under the outline at board level (reach it with the cable off); socket inside the board outline |
 | Pot shaft beyond the panel front, nominal / worst | 9.40 / 8.65; flat starts 2.40 / 1.65 in front of the panel; knob engagement 7.0 |
 | Jack bushing beyond the panel front | 3.9 (the 1.0 collar ends inside the 1.6 panel); thread past the trial nut 1.80 / 1.25; nut lands 0.90 / 0.50 past the collar |
 | Pot body front to the panel rear | **1.00 nominal, 0.35 worst** with an assumed ±0.5 (hold, below the 0.5 screen) |
-| Depth, bare / installed | 15.8 / 27.8 nominal, 16.15 / 30.55 worst (equal to the stack above) |
+| Depth, bare / installed | 18.3 / 31.8 nominal, 18.75 / 35.05 worst (equal to the stack above) |
 
-Negative cases, each rejected: jack shifted 0.3, pot shifted 0.5, LED shifted 0.3, panel moved 1.5 towards the board, a body in a light column, a rear body beside the J4 plug, an SMD under a pot, a pot shaft 6 mm shorter.
+Negative cases, each rejected: jack shifted 0.3, pot shifted 0.5, LED shifted 0.3, panel moved 1.5 towards the board, a body in a light column, a rear body beside the J4 socket, an SMD under a pot, a pot shaft 6 mm shorter.
 
 Holds:
 
 - **PTV09A depth.** The drawing's side view dimensions 6.8 from the L datum (the seating face) to the housing front, plus 1.2 lugs. The "6.0 ± 0.5" on the same view is the vertical height of the rear step, not a depth. The stack above and `fact-ptv09a-4020f-b103-drawing-4` read it as the depth (pot front 3.0 behind the panel). The model uses 6.8 + 1.2, which leaves 1.0. That still clears the panel, but at the assumed ±0.5 it drops below the 0.5 screen. The owner fact and `stack_drawing.py` need review.
 - Scaled from line work, not dimensioned: the PTV09A body bottom (5.5 below the axis), its front plate/lug height and its terminal tip projection.
 - WQP518MA terminal sections (A7) and sleeve-tab bend are not dimensioned. The nut, washer and thread pitch are UNSOURCED.
-- PHR-3 depth and mated height, the bend volume and the B3B post section are trials. The JST catalogue answered HTTP 403 on 2026-12-18, so its values come from the owner-bundle extract.
+- The IDC socket size and mated height and the bend volume are trials. The PZ254V drawing is an LCSC-hosted mirror, so its dimensions are NEEDS BENCH.
 - Light guides, knobs and plug barrels are not modelled.
 
 `kicad-cli` still places no component bodies here (no KiCad stock 3D library, and the shared WRLs are not dimensionally faithful), so the board and panel in the GLB are bare exports: pads and mask, plus panel silkscreen.

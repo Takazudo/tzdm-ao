@@ -457,6 +457,32 @@ def remove_dangling(board, overlap=False):
         removed += len(gone)
 
 
+def remove_conflicts(board):
+    """Drop unlocked router track segments that cross other-net copper within the class clearance (a stale
+    best-snapshot can hold one); the maze finisher then re-joins what they leave open."""
+    items = [t for t in board.GetTracks()] + list(board.GetPads())
+    cut = []
+    for t in board.GetTracks():
+        if t.GetClass() != 'PCB_TRACK' or t.IsLocked():
+            continue
+        ly, bb = t.GetLayer(), t.GetBoundingBox()
+        bb.Inflate(mm(0.5))
+        for o in items:
+            if o.GetNetCode() == t.GetNetCode() or not o.IsOnLayer(ly) or not bb.Intersects(o.GetBoundingBox()):
+                continue
+            clr = 0.20 if 'Signal' not in (net_class(t.GetNetname()), net_class(o.GetNetname())) else 0.15
+            if o.GetEffectiveShape(ly).Collide(t.GetEffectiveShape(ly), mm(clr - 0.005)):
+                cut.append(t)
+                break
+    for t in cut:
+        board.Remove(t)
+        _REMOVED.append(t)
+    return [t.GetNetname() for t in cut]
+
+
+_REMOVED = []   # removed items stay referenced: letting SWIG collect them crashes later board calls
+
+
 HOLE_TO_HOLE = 0.45     # JLC hole-to-hole minimum (tzdm-ao-1u.kicad_dru); the Specctra via clearance does not enforce it
 
 
@@ -581,6 +607,7 @@ def main():
         freeroute(board, Path(a.ses), a.seconds, a.pcb, a.keep)
     assert import_ses(board, a.ses)
     print('hole-to-hole vias nudged', fix_hole_to_hole(board))
+    print('conflicting segments removed', remove_conflicts(board))
     print('dangling removed', remove_dangling(board))
     log, left = maze.finish(board, net_class, negotiated=L.ROUTINGS[L.ROUTING].get('negotiated', False))
     print('maze finisher', log)

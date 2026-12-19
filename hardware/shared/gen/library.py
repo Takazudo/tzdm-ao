@@ -60,6 +60,11 @@ FOOTPRINT_EDITS = {
          '(pad "5" thru_hole oval (at 5.3 0) (size 2.4 2.8) (drill oval 1.8 2.2)',
          'Bourns PTV09A-4 PCB layout: mounting-tab hole 1.8 x 2.2 slot'),
     ],
+    'PinHeader_2x05_P2.54mm_Vertical': [
+        ('(start -1.77 -1.77)\n\t\t(end 4.32 11.93)',
+         '(start -1.48 -1.52)\n\t\t(end 4.02 11.68)',
+         'XFCN PZ254V-12-XX drawing: insulator 5.0 x 12.7 about the pin field, courtyard = body + 0.25'),
+    ],
 }
 
 # (new footprint name, source, source path relative to its root)

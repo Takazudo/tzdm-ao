@@ -46,7 +46,7 @@
     "RV1",
     "RV2"
    ],
-   "tht_joints": 22
+   "tht_joints": 29
   },
   "axis_error_mm": {
    "RV1": 0.0,

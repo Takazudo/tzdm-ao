@@ -1,29 +1,38 @@
 # tzdm-ao-1u board review · return paths, grounding, decoupling, sense loops
 
-Scope: the committed routed 14HP board, `cad/tzdm-ao-1u.kicad_pcb`, routing `a10` (issue #24). All numbers are measured from the CAD by `test/check_board.py` (`check-board.json`) or by `test/measure_routing.py` (`routing-compare.json`, `routing-compare.md`). Lengths are in mm. "Before" is the A4 board (routing `a4`, still reproducible with `AO1U_ROUTING=a4`). Nothing here is a bench result (HOLD).
+Scope: the committed routed 14HP board, `cad/tzdm-ao-1u.kicad_pcb`, routing `a10`, after J4 became the Eurorack 10-pin header (PZ254V-12-10P). All numbers are measured from the CAD by `test/check_board.py` (`check-board.json`) or by `test/measure_routing.py` (`routing-compare.json`, `routing-compare.md`). Lengths are in mm. "Before" is the a10 board with the JST PH J4 at fb64025. Nothing here is a bench result (HOLD).
 
 ## The routed board is complete and DRC-clean
 
 - KiCad DRC `--severity-all --schematic-parity`: 0 violations, 0 unconnected, 0 parity.
-- 921 track segments, 1669.8 mm in total (before 906, 1735.8): F.Cu 445.7, In1.Cu 482.6, B.Cu 741.5, In2.Cu 0.
-- 120 vias (before 118), all 0.45 / 0.20 mm. No router via needed the hole-to-hole nudge.
-- Track widths: 654 × 0.15 (signal and sense), 218 × 0.25 (power), 45 × 0.30 (Kelvin drive and fanout), 4 × 0.20 (Kelvin sense).
+- 972 track segments, 1808.1 mm in total (before 921, 1669.8): F.Cu 479.3, In1.Cu 558.3, B.Cu 770.5, In2.Cu 0.
+- 139 vias (before 120), all 0.45 / 0.20 mm. No router via needed the hole-to-hole nudge. `route_board.py` dropped three LOUT_SNS segments that the router's best snapshot left over a LOUT_HALF via, and the maze finisher re-joined LOUT_SNS.
+- Track widths: 734 × 0.15 (signal and sense), 189 × 0.25 (power), 45 × 0.30 (Kelvin drive and fanout), 4 × 0.20 (Kelvin sense).
 
-## In2 is one unbroken AGND plane next to the rear ICs, covering 86 % of the board
+## The J4 change moved 70 parts and cost return-path quality
+
+The 2×5 header sits between the RV1 and RV2 mounting tabs, where the JST header's neighbours were. The placer re-packed 70 parts around it (`cad/placement.json`), and the board was re-routed (`routing-attempts.md`). Compared with before:
+
+- Signal length with AGND across the thin prepreg fell from 79.1 % to 71.3 %. F fell from 67.6 % to 57.5 %, In1 from 66.9 % to 53.5 %; B held at 93.3 % (94.4 %).
+- Protected inputs and references lost plane cover: IN_PROT 29 % (78 %), CV_PROT 60 % (83 %), REF5 68 % (88 %), REFN5 64 % (82 %), REF_OUT 71 % (89 %), OUT_DRV 44 % (83 %).
+- 100 nF decouplers within 2.1 of their supply pin: 1 of 10 (6 of 10). Mean 2.74 (1.94), worst C12 at 4.81 (3.39).
+- Gains: ATTEN_SJ 12.56 (20.87) with no F copper, INV_SJ 11.81 (15.17), CV_PROT 17.99 (33.14), REF_OUT 20.60 (28.77).
+
+None of these breaks a rule or a check. A placement pass that restores the decoupler and reference positions around the new J4 is the follow-up.
+
+## In2 is one unbroken AGND plane next to the rear ICs, covering 84 % of the board
 
 - In2.Cu carries no tracks: In2 is a `power` layer in the Specctra export, and `check_board.py` fails on any track on it (the `track on plane` mutation proves it).
-- The filled In2 zone is a single polygon of 1307.9 mm² on a 1512 mm² board (0.862 of the outline bounding box). Only via and THT antipads perforate it.
-- All six ICs, the summing networks and the feedback parts are on B. In the JLC04081H-3313 stackup In2 is 0.0994 mm from B, so B tracks now return in a solid plane: 94.4 % of B signal length has AGND directly behind it (before 76.4 %, over a nine-piece In2 pour).
-- Across all layers 79.1 % of signal length has AGND across the thin prepreg (before 68.1 %).
-- 39 vias fan the AGND SMD pads out to the plane before routing. Each AGND decoupler pad has a via within 0.80 of its pad centre.
-- AGND also pours on F (969.7 mm², 7 islands), In1 (1000.1 mm², 10 islands) and B (523.4 mm², 19 islands; before 376.2, 27). DRC reports no unconnected copper.
-- These pours are secondary copper. Two rules in `tzdm-ao-1u.kicad_dru` say so: THT AGND pads do not connect to them (`zone_connection none`), and SMD AGND pads need one resolved spoke (`min_resolved_spokes 1`). Both rules now exempt In2 instead of In1.
+- The filled In2 zone is a single polygon of 1271.9 mm² on a 1512 mm² board (0.839 of the outline bounding box; before 1307.9, 0.862). Only via and THT antipads perforate it; the ten J4 antipads are new.
+- All six ICs, the summing networks and the feedback parts are on B. In the JLC04081H-3313 stackup In2 is 0.0994 mm from B: 93.3 % of B signal length has AGND directly behind it.
+- 39 vias fan the AGND SMD pads out to the plane before routing. Every AGND decoupler pad has a via within 1.1 of its pad centre.
+- AGND also pours on F (882.8 mm², 13 islands), In1 (943.8 mm², 11 islands) and B (321.5 mm², 20 islands). DRC reports no unconnected copper.
+- These pours are secondary copper. Two rules in `tzdm-ao-1u.kicad_dru` say so: THT AGND pads do not connect to them (`zone_connection none`), and SMD AGND pads need one resolved spoke (`min_resolved_spokes 1`). Both rules exempt In2.
 
-## The cost: F.Cu tracks lost their solid plane
+## F.Cu tracks have no solid plane behind them
 
-- F sits 0.0994 above In1, which now carries 482.6 mm of tracks. Its AGND pour is in 10 pieces, so 67.6 % of F signal length has AGND behind it (before 93.4 % over the In1 plane).
-- F carries the panel-side parts and 433.7 mm of signal: lamp drive, CV_PROT 23.0, VCC 43.8, VEE 39.9 and 11.9 of ATTEN_SJ. In1 tracks reference F's pour (66.9 %) and, across the 0.5 core, the In2 plane (94.9 %).
-- Net effect: the B side, which holds 44 % of the signal copper and every precision node, gained the tight return; the F side lost it.
+- F sits 0.0994 above In1, which carries 558.3 mm of tracks. Its AGND pour is in 11 pieces, so 57.5 % of F signal length has AGND behind it.
+- F carries the panel-side parts and 468.3 mm of signal: lamp drive, REF5 29.9, REF_OUT 17.3, CV_PROT 16.1, VCC 23.3 and VEE 46.7. In1 tracks reference F's pour (53.5 %) and, across the 0.5 core, the In2 plane (94.4 %).
 
 ## Kelvin output: drive and sense meet only at the J3 tip pad
 
@@ -31,77 +40,71 @@ Scope: the committed routed 14HP board, `cad/tzdm-ao-1u.kicad_pcb`, routing `a10
 
 | Leg | Pin | Width | Length (before) | Layers | Estimated resistance (inner 0.5 oz, 15.2 µm) |
 | --- | --- | --- | --- | --- | --- |
-| drive | U5.9 | 0.30 | 63.36 (63.17) | B stub, then In1 | 0.24 Ω |
+| drive | U5.9 | 0.30 | 63.17 (63.36) | B stub, then In1 | 0.24 Ω |
 | sense | U5.4 | 0.20 | 65.39 (65.39) | B stub, then In1 | 0.37 Ω |
 
-- The legs run as a pair in adjacent bottom-edge lanes on In1, 0.5 apart, the same lanes as before on the other inner layer. The loop between them stays about 0.5 × 40 mm².
+- The legs are pre-routed as a pair in adjacent bottom-edge lanes on In1, 0.5 apart. The loop between them stays about 0.5 × 40 mm².
 - The drive-leg resistance sits inside the sense loop, so it is corrected. At 10 mA it drops 2.4 mV. The sense leg carries only the switch and op-amp input currents.
-- OUT_SENSE (U5.5 → R17 → U3 feedback) is 47.18 long with 2 vias (B 3.2, In1 44.0; before 50.08, B 31.1 / In2 19.0). On In1 it is 0.5 above the In2 plane; across the thin prepreg it has F's pour behind it for 46.8 % of its length (before 67.6 %).
+- OUT_SENSE (U5.5 → R17 → U3 feedback) is 61.16 long with 8 vias (In1 41.8, B 15.5, F 3.9; before 47.18 with 2 vias). AGND sits across the thin prepreg for 66.9 % of its length (46.8 %).
 
-## Summing junctions: INV_SJ and SUM_SJ halved, ATTEN_SJ longer
-
-The placer now puts the precision parts at their IC pins before the power-entry chain, then runs an 8 mm refinement window. RN2 and RN3 moved 6.3 and 6.2 closer to U2.
+## Summing junctions: all three on B or In1 over the plane, SUM_SJ longer
 
 | Net | Pads | Track (before) | Vias (before) | Over tight AGND (before) | Network to IC centre (before) |
 | --- | --- | --- | --- | --- | --- |
-| ATTEN_SJ | U2.2, RN2.2/8, C23.1 | 20.87 (13.83): B 8.9, F 11.9 | 2 (0) | 72 % (56 %) | RN2–U2 4.75 (11.07) |
-| INV_SJ | U2.13, RN2.4/6, C25.1 | 15.17 (24.91): B | 0 (2) | 100 % (84 %) | RN2–U2 4.75 (11.07) |
-| SUM_SJ | U2.9, RN3.4/6/7/8, C24.1 | 10.99 (21.29): B | 0 (0) | 100 % (89 %) | RN3–U2 6.37 (12.54) |
-| OUT_FB | U3.2, R17.2, R18.2, C6.2 | 13.80 (17.58): B | 0 (0) | 100 % (100 %) | R17/R18–U3 7.0/7.4, C6 4.9 (unchanged) |
+| ATTEN_SJ | U2.2, RN2.2/8, C23.1 | 12.56 (20.87): B 8.8, In1 3.8 | 2 (2) | 71 % (72 %) | RN2–U2 5.85 (4.75) |
+| INV_SJ | U2.13, RN2.4/6, C25.1 | 11.81 (15.17): B | 0 (0) | 99 % (100 %) | RN2–U2 5.85 (4.75) |
+| SUM_SJ | U2.9, RN3.4/6/7/8, C24.1 | 16.08 (10.99): B | 0 (0) | 100 % (100 %) | RN3–U2 5.49 (6.37) |
+| OUT_FB | U3.2, R17.2, R18.2, C6.2 | 15.03 (13.80): B 12.1, F 2.9 | 2 (0) | 86 % (100 %) | unchanged parts |
 
-- The three summing junctions total 47.0 (before 60.0). INV_SJ and SUM_SJ now run entirely on B over the In2 plane.
-- ATTEN_SJ is the regression: 7.0 longer with 11.9 on F and 2 vias. Its F part runs over In1's AGND pour, not a plane. Forcing the junctions onto B was tried and rejected (`routing-attempts.md`, a10 t3/t4).
-- Compensation capacitors: C23 unchanged (5.22 from U2), C25 4.81 (5.48), C24 5.39 (5.15) with its pad 4.60 from U2.8 (2.29). C26 is 5.84 from U1, unchanged.
+- The three summing junctions total 40.5 (before 47.0), with no copper on F.
+- Compensation capacitors moved out: C24 7.91 from U2 (5.39) with its pad 5.45 from U2.8, C25 7.42 (4.81). C23 5.30 (5.22) and C26 5.84 are unchanged.
 - No guard ring is drawn. The SJ tracks are 0.15 wide with 0.20 sense clearance.
 
-## Six of ten 100 nF decouplers are within 2.1 of their supply pin; C12 is still the worst at 3.39
+## One of ten 100 nF decouplers is within 2.1 of its supply pin; C12 is the worst at 4.81
 
-Distance from the capacitor's rail pad to the nearest IC supply pin (plan view; a front capacitor sits on the opposite side of the rear IC), and from its AGND pad to the nearest AGND via. Changes from A4 are in brackets.
+Distance from the capacitor's rail pad to the nearest IC supply pin (plan view; a front capacitor sits on the opposite side of the rear IC), and from its AGND pad to the nearest AGND via. Before in brackets.
 
 | Cap | IC | Rail | Kind | Pad to IC pin | AGND pad to via |
 | --- | --- | --- | --- | --- | --- |
-| C22 | U5 | VEE | 100 nF (front, under the pin) | 0.10 | 0.80 |
-| C16 | U3 | VEE | 100 nF | 1.55 | 0.80 |
-| C15 | U3 | VCC | 100 nF | 1.57 | 0.80 |
-| C21 | U5 | VCC | 100 nF | 1.85 | 0.80 |
-| C19 | U4 | VCC | 100 nF | 1.95 | 0.80 |
-| C11 | U2 | VCC | 100 nF | 2.01 | 0.80 |
-| C7 | U1 | VCC | 100 nF | 2.14 | 0.80 |
-| C20 | U4 | VEE | 100 nF | 2.14 (2.03) | 0.80 |
-| C8 | U1 | VEE | 100 nF | 2.69 | 0.80 |
-| C12 | U2 | VEE | 100 nF | **3.39** | 0.36 |
-| C13 / C14 | U2 | VCC / VEE | 1 µF local | 4.06 (4.12) / 4.43 (4.13) | 0.80 / 0.80 |
-| C9 / C10 | U1 | VCC / VEE | 1 µF local | 3.46 / 3.29 | 0.80 |
-| C17 / C18 | U3 | VCC / VEE | 1 µF local | 2.78 / 2.99 (2.60) | 0.80 / 0.36 |
+| C22 | U5 | VEE | 100 nF (front, under the pin) | 0.09 (0.10) | 0.80 |
+| C21 | U5 | VCC | 100 nF | 2.13 (1.85) | 0.90 |
+| C16 | U3 | VEE | 100 nF | 2.14 (1.55) | 0.80 |
+| C20 | U4 | VEE | 100 nF | 2.14 (2.14) | 0.80 |
+| C7 | U1 | VCC | 100 nF | 2.14 (2.14) | 0.80 |
+| C11 | U2 | VCC | 100 nF | 2.34 (2.01) | 0.80 |
+| C8 | U1 | VEE | 100 nF (front) | 2.66 (2.69) | 0.80 |
+| C15 | U3 | VCC | 100 nF | **4.33** (1.57) | 0.80 |
+| C19 | U4 | VCC | 100 nF | **4.66** (1.95) | 0.80 |
+| C12 | U2 | VEE | 100 nF | **4.81** (3.39) | 0.80 (0.36) |
+| C13 / C14 | U2 | VCC / VEE | 1 µF local | 3.66 (4.06) / 5.42 (4.43) | 0.80 / 0.80 |
+| C9 / C10 | U1 | VCC / VEE | 1 µF local | 3.46 / 3.29 | 0.80 / 1.10 |
+| C17 / C18 | U3 | VCC / VEE | 1 µF local | 5.59 (2.78) / 2.20 (2.99) | 0.80 / 0.80 |
 
-- The 100 nF mean is 1.94 (1.93). C20 crossed the 2.1 mark by 0.04; C14 and C18 moved 0.3–0.4 further out to make room for RN2/RN3.
-- U2's VEE capacitor C12 at 3.39 is still the weakest 100 nF part: the TSSOP VEE pin faces the bottom edge, and C12 and C11 sit on the front under U2.
-- Rails: VCC 148.4 mm with 8 vias and VEE 118.5 mm with 10 vias (before 182.6/5 and 132.6/8), 0.25 wide, from the C1/C2 bulk capacitors beside J4.
+- The 100 nF mean is 2.74 (1.94). C15, C19 and C12 are the ones to move in a placement pass.
+- Rails: VCC 163.2 mm with 7 vias and VEE 115.7 mm with 7 vias (before 148.4/8 and 118.5/10), 0.25 wide, from the C1/C2 bulk capacitors.
 
-## REF5 and REFN5 now run mostly over the plane
+## REF5 and REFN5 run over the plane for about two thirds of their length
 
 | Net | Length (before) | Vias (before) | Over tight AGND (before) |
 | --- | --- | --- | --- |
-| REF5 | 55.72 (62.00): B 28.9, In1 26.8 | 1 (2) | 88 % (40 %) |
-| REFN5 | 66.92 (57.45): B 51.8, In1 15.2 | 1 (2) | 82 % (23 %) |
-| REF_OUT | 28.77 (16.98): B 25.9, F 2.9 | 1 (2) | 89 % (27 %) |
+| REF5 | 68.21 (55.72): B 38.3, F 29.9 | 4 (1) | 68 % (88 %) |
+| REFN5 | 60.82 (66.92): In1 41.3, B 19.5 | 2 (1) | 64 % (82 %) |
+| REF_OUT | 20.60 (28.77): F 17.3, B 3.3 | 2 (1) | 71 % (89 %) |
 
-They carry DC reference current only (the 10k RV2, the U4 thresholds and the 0.05 % network). REFN5 and REF_OUT grew by 9.5 and 11.8 but now sit over the In2 plane for most of their length.
+They carry DC reference current only (the 10k RV2, the U4 thresholds and the 0.05 % network).
 
-## Adoption judgment: a10 replaces a4
+## Adoption judgment: the J4 board replaces the JST board
 
-Kept: zero unrouted, zero DRC and parity, one continuous AGND plane (on In2, ≥ 80 %), the Kelvin topology, all nine negative mutations rejected, `check_fit.py` PASS, mechanical envelope and panel axes unchanged (only rear and front SMD parts moved), the J4 pinout window at the same place.
+Kept: zero unrouted, zero DRC and parity, one continuous AGND plane (on In2, ≥ 80 %), the Kelvin topology, all negative mutations rejected, `check_fit.py` PASS, the mechanical envelope and panel axes, the J4 pinout window within 3 mm of J4.
 
-Gained: a solid plane 0.0994 behind every rear IC, summing node and B track; INV_SJ −9.7 and SUM_SJ −10.3 with 2 fewer vias; OUT_FB −3.8; RN2/RN3 6 mm closer to U2; REF5, REFN5, REF_OUT and VCC over AGND for 82–91 % of their length instead of 23–58 % (VEE unchanged at 75 %); 66 mm less copper.
-
-Lost: ATTEN_SJ +7.0 with 11.9 on F and 2 vias (its AGND coverage still rises, 56 % → 72 %); F tracks lose their tight plane (93 % → 68 %); REF_OUT +11.8 and REFN5 +9.5; C24's pad 2.3 further from U2.8; C20 0.11 further; 2 more vias. None of these breaks a rule; the ATTEN_SJ length is the one to watch on the first sample.
+Lost: return-path cover on F and In1, decoupler distances (1 of 10 within 2.1), REF5 and OUT_SENSE length and vias. Gained: shorter ATTEN_SJ, INV_SJ, CV_PROT and REF_OUT. The losses come from the re-pack, not from J4 itself, and are the first thing to recover in the next placement pass.
 
 ## 3U: remaining reference and protected-input routing risks (read-only)
 
-Measured on `hardware/tzdm-ao-3u/cad/tzdm-ao-3u.kicad_pcb` with the same script (`routing-compare.json`, `boards.3u`); the 3U board is unchanged.
+Measured on `hardware/tzdm-ao-3u/cad/tzdm-ao-3u.kicad_pcb` with the same script (`routing-compare.json`, `boards.3u`), after its J4 re-route.
 
-- The 3U card already has its plane on In2 (1 piece, 85 %). B tracks have AGND behind them for 92.8 % of their length, but F (838 mm, 38 % of the signal copper) and In1 (631 mm) have none across the thin prepreg: In1 holds VCC/VEE pours, not AGND. Over the whole card only 30.3 % of signal length has AGND across the thin prepreg.
-- Protected inputs: IN_PROT 91.6 mm (F 73.3; 3.7 % over tight AGND, 6 vias) and CV_PROT 94.2 mm (F 68.6; 26.3 %). Both run past the lamp drive and have no guard; the 0.50 lamp rule does not cover them.
-- References: REF5 122.6 (6.1 %), REFN5 125.6 (8.3 %), REF_OUT 82.4 (33 %), mostly on In1 and F.
-- Kelvin, SJs and decoupling are in better shape than 1U: legs 16.8/20.9, all 100 nF within 2.04, ATTEN_SJ 22.5 all on B over the plane, INV_SJ 24.6 with 7.6 on F.
+- The 3U card has its plane on In2 (1 piece, 83 %). B tracks have AGND behind them for 93.0 % of their length, but F (841 mm, 37 % of the signal copper) and In1 (640 mm) have none across the thin prepreg: In1 holds VCC/VEE pours, not AGND. Over the whole card 32.8 % of signal length has AGND across the thin prepreg.
+- Protected inputs: IN_PROT 99.3 mm (F 57.3; 26 % over tight AGND, 4 vias) and CV_PROT 105.5 mm (F 70.9; 16 %, 6 vias). Both run past the lamp drive and have no guard; the 0.50 lamp rule does not cover them.
+- References: REF5 118.0 (8.5 %), REFN5 109.4 (11.4 %), REF_OUT 79.8 (39 %), mostly on In1 and F.
+- Kelvin and decoupling are in better shape than 1U: legs 16.8/20.9, all 100 nF within 2.04. ATTEN_SJ is 31.9 with 5.5 on F and 4 vias, INV_SJ 19.1 with 6.0 on F.
 - These are placement-set (U1 at the top, jacks and U5 at the bottom), as `cad/BOARD-REVIEW.md` says. A general 3U reroute stays out of scope.

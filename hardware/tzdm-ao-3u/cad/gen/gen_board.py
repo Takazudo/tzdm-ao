@@ -422,10 +422,10 @@ def silk(board):
         placed[value] = side
     j4 = next((f for f in board.GetFootprints() if f.GetReference() == 'J4'), None)
     if j4:
-        for num, label in (('1', '-12'), ('9', '+12')):
+        for num, label, dy in (('1', '-12', 2.6), ('9', '+12', -2.6)):   # below the bottom row, above the top row
             p = next(p for p in j4.Pads() if p.GetNumber() == num)
             x, y = frame(p.GetPosition())
-            placed[f'J4.{num} {label}'] = place_text(board, label, True, (x, y + 2.6), angles=(90, 0),
+            placed[f'J4.{num} {label}'] = place_text(board, label, True, (x, y + dy), angles=(90, 0),
                                                      radius=7.0, size=0.8) is not None
     refs = []
     for fp in sorted(board.GetFootprints(), key=lambda f: f.GetReference()):

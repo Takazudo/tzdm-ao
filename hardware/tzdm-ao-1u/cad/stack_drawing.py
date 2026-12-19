@@ -27,8 +27,8 @@ P = {
     'board_t': (L.BOARD_T, 0.10, 'JLC04081H-3313 0.8 mm four-layer, ±0.1 finished'),
     'led_h': (0.5, 0.05, 'LED0402 shared model height 0.5 (white); supplier drawing not checked here'),
     'rear_smt': (2.5, 0.0, 'assumed envelope: SMA 2.3 class is the tallest rear SMT'),
-    'ph_header': (6.0, 0.1, 'JST B3B-PH-K-S owner fact height 6.0'),
-    'ph_mated': (8.0, 0.5, 'A2 trial mated PH height 8.0 (8.5 worst); not supplier-confirmed'),
+    'ph_header': (8.5, 0.2, 'XFCN PZ254V-12-10P insulator 2.5 + pins 6.0 +/-0.20 (fact-pz254v-12-10p-body)'),
+    'ph_mated': (12.0, 1.0, 'trial mated 2x5 IDC socket top 12.0 (13.0 worst); no socket drawing retained'),
     'bend': (10.0, 2.0, 'A2 trial cable bend/strain volume 10 (12 worst)'),
     'knob_gap': (0.5, 0.0, 'A2 requirement: knob skirt gap >= 0.5'),
 }
@@ -134,15 +134,16 @@ def svg(z, r, out):
         (z['board_back'], z['rear_smt'], 21.0, 29.0, '#9fc8bf', 'rear SMT envelope 2.5'),
     ])
     yp = L.STATIONS['RV2']['y']
+    yj = L.J4['y'] - 2 * 2.54   # J4 pin-field centre: pin 1 at the origin, rows up the board
     section(620, 'B · section through RV2 (OFFSET) and J4 power', [
         (z['pot_body_front'], z['board_front'], yp - 5.0, yp + 5.0, '#da9046', 'PTV09A body 6.0 ±0.5'),
         (z['pot_shaft_tip'], z['pot_body_front'], yp - 3.0, yp + 3.0, '#f2c58f', 'Ø6 shaft L 20 from seating plane'),
         (z['pot_shaft_tip'], z['pot_shaft_tip'] + 7.0, yp - 5.0, yp + 5.0, '#fbe3c4', 'Ø10 knob on 7 flat (trial)'),
-        (z['board_back'], z['ph_top'], 10.5, 15.3, '#b74459', 'JST B3B-PH-K header 6.0'),
-        (z['ph_top'], z['ph_mated'], 10.8, 15.0, '#e7a0ab', 'mated PHR-3 to 8.0 (trial)'),
-        (z['ph_mated'], z['installed'], 11.3, 14.5, '#f6d5da', 'cable bend / strain 10 (trial)'),
+        (z['board_back'], z['ph_top'], yj - 6.35, yj + 6.35, '#b74459', '2x5 pin header 8.5'),
+        (z['ph_top'], z['ph_mated'], yj - 7.7, yj + 7.7, '#e7a0ab', 'mated IDC socket to 12.0 (trial)'),
+        (z['ph_mated'], z['installed'], yj - 7.2, yj + 7.2, '#f6d5da', 'cable bend / strain 10 (trial)'),
     ])
-    lines = [f'bare electronics {r["bare_depth"]:.1f} (worst {r["bare_depth_worst"]:.1f}) · installed with mated PH + bend '
+    lines = [f'bare electronics {r["bare_depth"]:.1f} (worst {r["bare_depth_worst"]:.1f}) · installed with mated IDC socket + bend '
              f'{r["installed_depth"]:.1f} (worst {r["installed_depth_worst"]:.1f})',
              f'thread past nut {r["thread_past_nut"]:.2f} (worst {r["thread_past_nut_worst"]:.2f}) · nut start past collar '
              f'{r["nut_clear_of_collar"]:.2f} (worst {r["nut_clear_of_collar_worst"]:.2f})',

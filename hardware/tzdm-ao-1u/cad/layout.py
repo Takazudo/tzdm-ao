@@ -71,7 +71,9 @@ LEDS_BY_HP = {
          'D19': dict(role='OUT', x=62.2, y=28.6, rot=0),
          'D20': dict(role='CLIP', x=66.2, y=28.6, rot=0)},
 }
-J4_BY_HP = {12: dict(x=33.0, y=12.95, rot=0), 14: dict(x=37.6, y=12.95, rot=0)}  # rear, top-entry; pin 1 at origin
+# J4 Eurorack 2x5 pin header on the rear, rows vertical in the gap between the RV1 and RV2 tabs, pin 1 (-12 V, ribbon
+# stripe) bottom-left; footprint origin = pin 1. The pin field is centred in the gap and on the board height.
+J4_BY_HP = {12: dict(x=31.73, y=24.905, rot=0), 14: dict(x=36.33, y=24.905, rot=0)}
 
 # Routing architecture (test/routing-attempts.md, issue #24). 'a4': the continuous AGND plane on In1, tracks on
 # F/In2/B. 'a10': the plane on In2, next to the rear ICs across the 0.0994 prepreg, tracks on F/In1/B, and the
@@ -85,7 +87,7 @@ ROUTINGS = {'a4': dict(plane='In1.Cu', inner='In2.Cu', critical_first=False, ses
             # with its In2 wires on In1, so the plane moves to In2 with no re-route (every via is a through via)
             'a10-plane': dict(plane='In2.Cu', inner='In1.Cu', critical_first=False, ses='tzdm-ao-1u.ses',
                               ses_layers={'In2.Cu': 'In1.Cu'})}
-ROUTING = os.environ.get('AO1U_ROUTING', 'a10')   # production; 'a4' reproduces the A4 board
+ROUTING = os.environ.get('AO1U_ROUTING', 'a10')   # production; 'a4' and 'a10-plane' replay only at fb64025 (JST J4 placement)
 PLANE_LAYER = ROUTINGS[ROUTING]['plane']          # AGND only, never tracks
 INNER_SIGNAL_LAYER = ROUTINGS[ROUTING]['inner']   # the inner routing layer; carries the Kelvin legs
 STATIONS = STATIONS_BY_HP[HP]

@@ -1,0 +1,393 @@
+{
+  "receipt_version": 1,
+  "identity": {
+    "asset_id": "geom-pz254v-12-10p-idc",
+    "record_id": "rec-pz254v-12-10p",
+    "manufacturer": null,
+    "mpn": "PZ254V-12-10P + 2x5 IDC ribbon socket",
+    "package": "PinHeader_2x05_P2.54mm_Vertical",
+    "variant_notes": "Parametric assembly geometry for fit checks; not vendor CAD"
+  },
+  "acquisition": {
+    "provider": "project-generated (hardware/shared/gen/model_geometry.py)",
+    "library_release_tag": null,
+    "source_url": null,
+    "acquired_on": null,
+    "original_filenames": [],
+    "sha256": {}
+  },
+  "representation": {
+    "files": [],
+    "formats": [
+      "in-memory features, written into the variant assembly GLBs"
+    ],
+    "units": "mm (footprint frame: KiCad x right, y down, origin = footprint origin; h above the mounting face)",
+    "original_paths": []
+  },
+  "fidelity": {
+    "class": "derived",
+    "reason": "Parametric primitives built from the dimensions listed under derivation.parameters. Features marked envelope in the model are labelled bounding volumes, not part geometry. Parameters with status scaled, family or trial are not printed dimensions and are holds: idc-socket.length, idc-socket.width, idc-socket.mated, idc-socket.mated_tol, idc-socket.bend, idc-socket.bend_tol.",
+    "evidence": [
+      "XFCN drawing PZ254V-12-XX rev A1 (LCSC mirror): PDF index 0, SHEET 1/1: top, front and end views; dimension table row 2x05 (B 12.70); P.C.B Hole Layout",
+      "KiCad stock PinHeader_2x05_P2.54mm_Vertical (copied to hardware/shared/lib/tzdm-ao.pretty): pad 1 at the origin, pad 2 at +2.54 x, rows down +y (family geometry)",
+      "A2 trial values (hardware/tzdm-ao-1u/cad/stack_drawing.py P, hardware/tzdm-ao-3u/cad/gen/stack.py): not supplier-confirmed"
+    ]
+  },
+  "derivation": {
+    "derived": true,
+    "input_sha256": {
+      "src-pz254v-12-10p-drawing": "8a5b782aa1755a51939628299713db080bf6c9376f2494aa8942d31ff3f71a01",
+      "hardware/shared/lib/tzdm-ao.pretty/PinHeader_2x05_P2.54mm_Vertical.kicad_mod": "f78f05a72bb272e5aa85e030a9eee0bf27e92bb1821fef7c74b09e0d7f60c091"
+    },
+    "tool": "hardware/shared/gen/model_geometry.py model_features()",
+    "tool_version": "sha256 of the tool is recorded per assembly in the variant manifests",
+    "parameters": {
+      "length": {
+        "value": 12.7,
+        "source": "xfcn",
+        "locator": "table row 2x05, B = 12.70 +/-0.35",
+        "status": "dimensioned"
+      },
+      "width": {
+        "value": 5.0,
+        "source": "xfcn",
+        "locator": "top view, 5.0",
+        "status": "dimensioned"
+      },
+      "insulator": {
+        "value": 2.5,
+        "source": "xfcn",
+        "locator": "front view, insulator 2.50",
+        "status": "dimensioned"
+      },
+      "pin_above": {
+        "value": 6.0,
+        "source": "xfcn",
+        "locator": "end view, 6.0 +/-0.20 above the insulator",
+        "status": "dimensioned"
+      },
+      "tail": {
+        "value": 3.0,
+        "source": "xfcn",
+        "locator": "end view, 3.0 +/-0.20 below the insulator",
+        "status": "dimensioned"
+      },
+      "contact": {
+        "value": 0.64,
+        "source": "xfcn",
+        "locator": "0.64 x 0.64 contact",
+        "status": "dimensioned"
+      },
+      "idc-socket.length": {
+        "value": 15.4,
+        "source": "trial",
+        "locator": "2x5 IDC ribbon socket body length (no socket drawing retained)",
+        "status": "trial"
+      },
+      "idc-socket.width": {
+        "value": 6.4,
+        "source": "trial",
+        "locator": "2x5 IDC ribbon socket body width (no socket drawing retained)",
+        "status": "trial"
+      },
+      "idc-socket.mated": {
+        "value": 12.0,
+        "source": "trial",
+        "locator": "mated socket top 12.0 above the board rear (pins 8.5 plus socket and strain relief)",
+        "status": "trial"
+      },
+      "idc-socket.mated_tol": {
+        "value": 1.0,
+        "source": "trial",
+        "locator": "trial",
+        "status": "trial"
+      },
+      "idc-socket.bend": {
+        "value": 10.0,
+        "source": "trial",
+        "locator": "A2 trial cable bend volume 10 (12 worst), kept from the earlier harness envelope",
+        "status": "trial"
+      },
+      "idc-socket.bend_tol": {
+        "value": 2.0,
+        "source": "trial",
+        "locator": "A2 trial",
+        "status": "trial"
+      }
+    },
+    "output_sha256": {
+      "features (canonical JSON)": "335c1193d6d69ae0d57dbd19f5f9a5a509f2d367f426631841cd7b2426659106"
+    },
+    "features": [
+      {
+        "name": "insulator",
+        "fidelity": "derived",
+        "shape": "rect",
+        "h": [
+          0,
+          2.5
+        ],
+        "note": ""
+      },
+      {
+        "name": "pin-1",
+        "fidelity": "derived",
+        "shape": "rect",
+        "h": [
+          2.5,
+          8.5
+        ],
+        "note": ""
+      },
+      {
+        "name": "tail-1",
+        "fidelity": "derived",
+        "shape": "rect",
+        "h": [
+          -3.0,
+          0
+        ],
+        "note": "3.0 tail below the insulator; part of it is inside the board"
+      },
+      {
+        "name": "pin-2",
+        "fidelity": "derived",
+        "shape": "rect",
+        "h": [
+          2.5,
+          8.5
+        ],
+        "note": ""
+      },
+      {
+        "name": "tail-2",
+        "fidelity": "derived",
+        "shape": "rect",
+        "h": [
+          -3.0,
+          0
+        ],
+        "note": "3.0 tail below the insulator; part of it is inside the board"
+      },
+      {
+        "name": "pin-3",
+        "fidelity": "derived",
+        "shape": "rect",
+        "h": [
+          2.5,
+          8.5
+        ],
+        "note": ""
+      },
+      {
+        "name": "tail-3",
+        "fidelity": "derived",
+        "shape": "rect",
+        "h": [
+          -3.0,
+          0
+        ],
+        "note": "3.0 tail below the insulator; part of it is inside the board"
+      },
+      {
+        "name": "pin-4",
+        "fidelity": "derived",
+        "shape": "rect",
+        "h": [
+          2.5,
+          8.5
+        ],
+        "note": ""
+      },
+      {
+        "name": "tail-4",
+        "fidelity": "derived",
+        "shape": "rect",
+        "h": [
+          -3.0,
+          0
+        ],
+        "note": "3.0 tail below the insulator; part of it is inside the board"
+      },
+      {
+        "name": "pin-5",
+        "fidelity": "derived",
+        "shape": "rect",
+        "h": [
+          2.5,
+          8.5
+        ],
+        "note": ""
+      },
+      {
+        "name": "tail-5",
+        "fidelity": "derived",
+        "shape": "rect",
+        "h": [
+          -3.0,
+          0
+        ],
+        "note": "3.0 tail below the insulator; part of it is inside the board"
+      },
+      {
+        "name": "pin-6",
+        "fidelity": "derived",
+        "shape": "rect",
+        "h": [
+          2.5,
+          8.5
+        ],
+        "note": ""
+      },
+      {
+        "name": "tail-6",
+        "fidelity": "derived",
+        "shape": "rect",
+        "h": [
+          -3.0,
+          0
+        ],
+        "note": "3.0 tail below the insulator; part of it is inside the board"
+      },
+      {
+        "name": "pin-7",
+        "fidelity": "derived",
+        "shape": "rect",
+        "h": [
+          2.5,
+          8.5
+        ],
+        "note": ""
+      },
+      {
+        "name": "tail-7",
+        "fidelity": "derived",
+        "shape": "rect",
+        "h": [
+          -3.0,
+          0
+        ],
+        "note": "3.0 tail below the insulator; part of it is inside the board"
+      },
+      {
+        "name": "pin-8",
+        "fidelity": "derived",
+        "shape": "rect",
+        "h": [
+          2.5,
+          8.5
+        ],
+        "note": ""
+      },
+      {
+        "name": "tail-8",
+        "fidelity": "derived",
+        "shape": "rect",
+        "h": [
+          -3.0,
+          0
+        ],
+        "note": "3.0 tail below the insulator; part of it is inside the board"
+      },
+      {
+        "name": "pin-9",
+        "fidelity": "derived",
+        "shape": "rect",
+        "h": [
+          2.5,
+          8.5
+        ],
+        "note": ""
+      },
+      {
+        "name": "tail-9",
+        "fidelity": "derived",
+        "shape": "rect",
+        "h": [
+          -3.0,
+          0
+        ],
+        "note": "3.0 tail below the insulator; part of it is inside the board"
+      },
+      {
+        "name": "pin-10",
+        "fidelity": "derived",
+        "shape": "rect",
+        "h": [
+          2.5,
+          8.5
+        ],
+        "note": ""
+      },
+      {
+        "name": "tail-10",
+        "fidelity": "derived",
+        "shape": "rect",
+        "h": [
+          -3.0,
+          0
+        ],
+        "note": "3.0 tail below the insulator; part of it is inside the board"
+      },
+      {
+        "name": "idc-mated",
+        "fidelity": "envelope",
+        "shape": "rect",
+        "h": [
+          2.5,
+          12.0
+        ],
+        "note": "mated 2x5 IDC socket envelope; outline and height trial"
+      },
+      {
+        "name": "cable-bend",
+        "fidelity": "envelope",
+        "shape": "rect",
+        "h": [
+          12.0,
+          22.0
+        ],
+        "note": "A2 trial bend volume"
+      }
+    ]
+  },
+  "cad_use": {
+    "symbol": null,
+    "footprint": "tzdm-ao:PinHeader_2x05_P2.54mm_Vertical",
+    "model_path": null,
+    "transform": {
+      "offset": [
+        "0",
+        "0",
+        "0"
+      ],
+      "rotation": [
+        "0",
+        "0",
+        "0"
+      ],
+      "scale": [
+        "1",
+        "1",
+        "1"
+      ]
+    },
+    "seating_plane": "h = 0 is the footprint mounting face (board surface on the part side); placement = KiCad footprint transform (B side mirrors local y, then rotation), verified against every board pad position at build time"
+  },
+  "checks": {
+    "performed": [
+      "pad positions transformed from the library footprint equal the board pads (both variants)",
+      "assembly checks in hardware/tzdm-ao-{1u,3u}/test/assembly3d.json"
+    ],
+    "remaining_physical_checks": [
+      "sample measurement of every scaled/trial parameter",
+      "fit on the bench (no fit proof here)"
+    ]
+  },
+  "publication": {
+    "preview_selected": false,
+    "download_published": false,
+    "permitted_scope": "project-authored geometry; no vendor file copied. Shown only inside the variant assembly GLBs on the 3D viewer pages, labelled by fidelity"
+  },
+  "licence": "Project-authored parametric geometry (same terms as the repository). Dimensions read from the cited manufacturer drawings, which are not redistributed."
+}

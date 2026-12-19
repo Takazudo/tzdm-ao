@@ -208,6 +208,9 @@
       "source_sha256": "e92fcd01a2df9c567dbd6e2c8c05c4e021cb1b96ca035b85d568d1710f9d48b1",
       "models": [
         "${KICAD10_3DMODEL_DIR}/Connector_PinHeader_2.54mm.3dshapes/PinHeader_2x05_P2.54mm_Vertical.step"
+      ],
+      "derived": [
+        "XFCN PZ254V-12-XX drawing: insulator 5.0 x 12.7 about the pin field, courtyard = body + 0.25"
       ]
     },
     {

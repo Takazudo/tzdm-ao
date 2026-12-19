@@ -18,7 +18,7 @@ At 2HP the pot courtyard margin to the card edge is −2.55 mm per side. 3HP pas
 | Parts | 91 fitted on 32 lines plus 6 test pads; 30 on the panel side, 67 rear |
 | Panel | 20.00 × 128.50 mm, 1.6 mm FR-4, black mask, all openings NPTH |
 | Support | Three jack nuts and one M3 × 9.0 mm hex standoff at MH1 |
-| Assembly | JLC Standard PCBA in a 5 × 1 array; 22 THT joints, selective or hand soldered |
+| Assembly | JLC Standard PCBA in a 5 × 1 array; 29 THT joints, selective or hand soldered |
 
 ## 3D view: the merged card and panel, without part bodies
 
@@ -26,9 +26,9 @@ At 2HP the pot courtyard margin to the card edge is −2.55 mm per side. 3HP pas
 
 The viewer shows the merged card and panel exports with pads, mask and silkscreen. The card export has no component bodies: 64 card parts have no stock 3D model, and the shared pot and jack models are not dimensionally faithful. The panel sits 9.0 mm in front of the card face, as in the layout; no 3U assembly was exported. Nothing is downloaded until you press **Load 3D model**. The viewer recomputes each file's SHA-256 and refuses one that differs from the hash pinned at build time. Without WebGL it shows the KiCad renders. [Open the larger viewer](/viewer/tzdm-ao-3u/)
 
-## Depth: 15.8 mm bare, 27.8 mm installed (nominal)
+## Depth: 18.3 mm bare, 31.8 mm installed (nominal)
 
-Worst case is 16.7 mm bare and 30.7 mm with a mated PHR-3 plug and its bend volume. On a 2.0 mm aluminium panel the jack thread spare after nut and washer falls to 0.05 mm worst case.
+Worst case is 18.9 mm bare and 35.2 mm with a mated 10-pin IDC socket and its bend volume. On a 2.0 mm aluminium panel the jack thread spare after nut and washer falls to 0.05 mm worst case.
 
 ## KiCad DRC: 0 violations, 0 unconnected, 0 parity issues
 

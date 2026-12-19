@@ -26,7 +26,8 @@
         "fact-b3b-ph-k-s-pcb-layout",
         "fact-b3b-ph-k-s-cable-keying",
         "fact-b3b-ph-k-s-procurement-allocation",
-        "fact-b3b-ph-k-s-mechanical-fit"
+        "fact-b3b-ph-k-s-mechanical-fit",
+        "fact-b3b-ph-k-s-rejection"
       ],
       "interaction_ids": [
         "int-b3b-ph-k-s-power-entry"
@@ -56,7 +57,8 @@
         "fact-phr-3-series-ratings",
         "fact-phr-3-orderable-identity",
         "fact-phr-3-pinout",
-        "fact-phr-3-harness-definition"
+        "fact-phr-3-harness-definition",
+        "fact-phr-3-rejection"
       ],
       "interaction_ids": [
         "int-phr-3-mate"
@@ -84,7 +86,8 @@
         "fact-sph-002t-p0-5s-series-ratings",
         "fact-sph-002t-p0-5s-orderable-identity",
         "fact-sph-002t-p0-5s-pinout",
-        "fact-sph-002t-p0-5s-harness-definition"
+        "fact-sph-002t-p0-5s-harness-definition",
+        "fact-sph-002t-p0-5s-rejection"
       ],
       "interaction_ids": [
         "int-sph-002t-p0-5s-crimp"

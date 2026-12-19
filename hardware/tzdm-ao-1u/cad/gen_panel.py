@@ -68,7 +68,7 @@ def build():
 
     # rear marking (mirrored, read from the back)
     text(board, 'tzdm-ao-1u panel A4 · 1.6 FR-4', L.PANEL_W / 2, 6.6, B, 1.0, 0.15, mirror=True)
-    text(board, 'board J4: 1 NEG  2 AGND  3 POS', L.PANEL_W / 2, 33.4, B, 1.0, 0.15, mirror=True)
+    text(board, 'board J4: Eurorack 10-pin, red stripe (-12 V) down', L.PANEL_W / 2, 33.4, B, 1.0, 0.15, mirror=True)
 
     # dimensions: X chain above the panel from the left edge, Y chain left of it from the top edge
     W, H = L.PANEL_W, L.PANEL_H

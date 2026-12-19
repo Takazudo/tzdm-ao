@@ -66,14 +66,14 @@
    "source": "assumed envelope: SMA 2.3 class is the tallest rear SMT"
   },
   "ph_header": {
-   "nominal": 6.0,
-   "tol": 0.1,
-   "source": "JST B3B-PH-K-S owner fact height 6.0"
+   "nominal": 8.5,
+   "tol": 0.2,
+   "source": "XFCN PZ254V-12-10P insulator 2.5 + pins 6.0 +/-0.20 (fact-pz254v-12-10p-body)"
   },
   "ph_mated": {
-   "nominal": 8.0,
-   "tol": 0.5,
-   "source": "A2 trial mated PH height 8.0 (8.5 worst); not supplier-confirmed"
+   "nominal": 12.0,
+   "tol": 1.0,
+   "source": "trial mated 2x5 IDC socket top 12.0 (13.0 worst); no socket drawing retained"
   },
   "bend": {
    "nominal": 10.0,
@@ -97,9 +97,9 @@
   "led_top": 8.5,
   "jack_tail_end": 12.5,
   "rear_smt": 12.3,
-  "ph_top": 15.8,
-  "ph_mated": 17.8,
-  "installed": 27.8
+  "ph_top": 18.3,
+  "ph_mated": 21.8,
+  "installed": 31.8
  },
  "results": {
   "thread_past_nut": 1.8,
@@ -116,10 +116,10 @@
   "bore_radial_worst": 0.05,
   "jack_bore_radial_worst": 0.075,
   "pot_bore_radial_worst": 0.15,
-  "bare_depth": 15.8,
-  "bare_depth_worst": 16.15,
-  "installed_depth": 27.8,
-  "installed_depth_worst": 30.55,
+  "bare_depth": 18.3,
+  "bare_depth_worst": 18.75,
+  "installed_depth": 31.8,
+  "installed_depth_worst": 35.05,
   "jack_tail_past_board": 2.7
  }
 }

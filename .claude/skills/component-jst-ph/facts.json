@@ -313,6 +313,48 @@
       "verdict": "NEEDS BENCH",
       "depends_on": [],
       "expression": ""
+    },
+    {
+      "fact_id": "fact-b3b-ph-k-s-rejection",
+      "record_id": "rec-b3b-ph-k-s",
+      "source_id": "src-b3b-ph-k-s-project",
+      "class": "PROJECT_STATE",
+      "value": "Rejected as the J4 power board header: J4 is now the Eurorack 10-pin bus header XFCN PZ254V-12-10P (line-pz254v-12-10p), fed by a standard 10-to-16 pin IDC ribbon cable. Kept as preserved evidence; no fitted placements.",
+      "unit": "NONE",
+      "conditions": "Project selection decision: the module must take standard modular-synth bus power.",
+      "locator": "Section build(): spec.py J4 row",
+      "provenance": "PROJECT-CHOICE",
+      "verdict": "NOT APPLICABLE",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-phr-3-rejection",
+      "record_id": "rec-phr-3",
+      "source_id": "src-phr-3-project",
+      "class": "PROJECT_STATE",
+      "value": "Rejected as the J4 power cable housing: J4 is now the Eurorack 10-pin bus header XFCN PZ254V-12-10P (line-pz254v-12-10p), fed by a standard 10-to-16 pin IDC ribbon cable. Kept as preserved evidence; no fitted placements.",
+      "unit": "NONE",
+      "conditions": "Project selection decision: the module must take standard modular-synth bus power.",
+      "locator": "Section build(): spec.py J4 row",
+      "provenance": "PROJECT-CHOICE",
+      "verdict": "NOT APPLICABLE",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-sph-002t-p0-5s-rejection",
+      "record_id": "rec-sph-002t-p0-5s",
+      "source_id": "src-sph-002t-p0-5s-project",
+      "class": "PROJECT_STATE",
+      "value": "Rejected as the J4 power crimp contact: J4 is now the Eurorack 10-pin bus header XFCN PZ254V-12-10P (line-pz254v-12-10p), fed by a standard 10-to-16 pin IDC ribbon cable. Kept as preserved evidence; no fitted placements.",
+      "unit": "NONE",
+      "conditions": "Project selection decision: the module must take standard modular-synth bus power.",
+      "locator": "Section build(): spec.py J4 row",
+      "provenance": "PROJECT-CHOICE",
+      "verdict": "NOT APPLICABLE",
+      "depends_on": [],
+      "expression": ""
     }
   ]
 }

@@ -379,8 +379,11 @@ def assemble(cfg, board_path, panel_path):
             g = dict(f)
             g['shape'] = xform_shape(f['shape'], p['x'], p['y'], p['rot'], p['flipped'])
             g['group'] = f['group'] or ('front' if p['side'] == 'F' else 'rear')
-            if p['fp'].startswith('PinHeader_2x05') and f['name'] == 'insulator' and 'header_ztol' in cfg:
+            if p['fp'].startswith('PinHeader_2x05') and f['name'].startswith('pin-') and 'header_ztol' in cfg:
                 g['ztol'] = cfg['header_ztol']
+            if p['fp'] == 'PTV09A-4020F' and f['name'] in ('lead-4', 'lead-5') and 'pot_tab_trim' in cfg:
+                g['h0'] = max(f['h0'], -(cfg['board_t'] + cfg['pot_tab_trim']))
+                g['note'] = f"mounting tab trimmed to {cfg['pot_tab_trim']} past the card rear (assembly step)"
             feats.append(g)
         if hw:  # panel hardware stacked on the jack bushing, in front of the panel: trial envelopes
             z0, washer, nut, nut_d = hw
