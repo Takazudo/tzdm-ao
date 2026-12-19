@@ -323,3 +323,26 @@ parts because its capacitive divider lifts the gate to about 1.15 V at the edge.
 curves. These parts have no owner bundle yet; this is an architecture option for the author, not a fitted change.
 
 ### A14 candidates
+
+U3 = OPA4991 (configuration A, OPA2991 macromodel SBOMB49 with Vos 850 µV; U1/U2 stay OPA4197) is **rejected**: the
+lamp drivers U3B–U3D reach PM 23.9° (10 kΩ ‖ 2.2 nF, ±5 V bias) and the output driver U3A 38.1° (100 kΩ, no load
+capacitance), against 50°. It would need new compensation, which is a separate design change.
+
+| U3 = OPA4991 study | Limit | Worst | Status |
+| --- | --- | --- | --- |
+| Combined loaded error, corners ± | ≤100 mV | 39.40 mV | PASS |
+| Lamps at 11.4 V | 0.40–0.65 mA, ≤15 %, ≤10 µA | 0.527–0.535 mA, 0.01 %, 0.024 µA | PASS |
+| Step 0 → ±5 V, also 10 nF | ≤15 %, 1 % in 100 µs | 3.89 %, 6.4 µs, no late oscillation | PASS |
+| Overload ±15 V → ±2 V | 20 mV in ≤1 ms | 14.3 µs in 14 of 16 cases; 2 cases at 12.6 V, 10 kΩ, positive overload stalled the solver (20 min cap) | NOT RUN |
+| Output jack short | ≤60 mA per rail | 19.91 mA; R15+R16 143.6 mW | PASS |
+| Noise 20 Hz–20 kHz | ≤100 µVrms | 17.57 µVrms at g = −1/0; g = +1 deck failed to load the model | NOT RUN |
+| Loop stability U3A–U3D | PM ≥50°, GM ≥8 dB | PM 23.9° (U3B–D), 38.1° (U3A); GM 16.4 dB | FAIL |
+
+The other A14 candidates are qualified on their data sheets and the existing benches:
+
+| Candidate | Evidence | Verdict |
+| --- | --- | --- |
+| OPA4197IDR (C2058532, SOIC-14) for U1–U3 | SBOS737C shares one pin-function column for D and PW; RθJA 86.4 vs 92.6 °C/W | Qualified, pin map identical; same model |
+| 1N4148W (C81598) or BAS16GWX (C179340) in D5–D8, D10–D13, D15–D18 | VF max 0.715 V at 1 mA and 0.855 V at 10 mA, equal to BAS16GW; IR 25 nA at 20 V; pin 1 cathode | Qualified: lamp current is set by the 4.7 kΩ sense, VF only spends headroom. CT 2 pF vs 1.5 pF is negligible beside 4.7 kΩ. Bridge symmetry is unspecified for both |
+| XL-1005UWC (C20613596) white lamp | VF given only at 20 mA (2.6–3.3 V); a 3.3 V bound at 0.53 mA passes the lamp bench | Qualified electrically; visibility at 0.53 mA NEEDS BENCH |
+| AC1210FR-07499RL (C230259) for R15/R16 | 0.5 W at 70 °C, 1 %, ±100 ppm/K, 200 V, as RC1210; short 68.6 mW each, a direct 12 V tip short about 0.29 W each | Qualified |

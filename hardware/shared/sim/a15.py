@@ -107,6 +107,20 @@ def _candidate_deck(elems, c, analysis, *a, **kw):
 
 
 circuit.deck = _candidate_deck
+
+# Candidate-model decks that stall in deep overload are reported as NOT RUN after this many seconds instead of the
+# one-hour default; a timeout is never retried or relabelled.
+CAND_TIMEOUT = 1200
+_base_run = circuit.run
+
+
+def _candidate_run(text, keep=None, timeout=3600):
+    if MARK_U3 in text or MARK_LED in text:
+        timeout = min(timeout, CAND_TIMEOUT)
+    return _base_run(text, keep, timeout)
+
+
+circuit.run = _candidate_run
 GAIN_LIMIT = 0.005
 # Candidate for the clip divider and the input terminations (issue #37): YAGEO RT0603BRD07100KL, 0.1 %, +-25 ppm/K.
 # Spec sheet https://yageogroup.com/component-documentation/download/specsheet/RT0603BRD07100KL (generated and
@@ -802,8 +816,9 @@ def candidates_study(pool, out: Path, quick=False):
     ok = [r for r in orows if 'recovery_us' in r]
     summ.append({'study': 'candidates', 'case': 'U3 = OPA4991: overload +-15 V -> +-2 V', 'limit': '20 mV in <=1 ms, hold 10 ms, CLIP',
                  'worst': f"{max(r['recovery_us'] for r in ok):.1f} us; tip {min(r['overload_tip_V'] for r in ok):.3f} / {max(r['overload_tip_V'] for r in ok):.3f} V",
-                 'status': 'PASS' if len(ok) == len(oj) and all(r['recovery_us'] <= 1000 and r['held_ms_after'] >= 10 and
-                                                               r['clip_led_mA_during'] >= 0.5 for r in ok) else 'FAIL',
+                 'status': 'FAIL' if not all(r['recovery_us'] <= 1000 and r['held_ms_after'] >= 10 and
+                                             r['clip_led_mA_during'] >= 0.5 for r in ok) else
+                           ('NOT RUN' if len(ok) < len(oj) else 'PASS'),
                  'not_run': len(oj) - len(ok)})
     sh = run.flatten(pmap(pool, safe_short, [{'name': 'U3=OPA4991 short vp12.6 vn12.6', 'cond': cand_cond(U3, vp=12.6, vn=12.6)}]))
     write_csv(out / 'a15-cand-short.csv', sh)

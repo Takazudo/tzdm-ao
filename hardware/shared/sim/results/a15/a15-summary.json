@@ -2,7 +2,8 @@
  "netlist_connectivity_sha256": "063fccaa578ea7ff54cdc99caa7349d2e5fc7541cf3cc815688f4d02cc72384e",
  "mode": "FULL",
  "scripts_sha256": {
-  "a15.py": "23ad087f679921ba87cad98e53ca467ab7155faac1adf85849ac9bebc7e773aa",
+  "a15.py": "7bd101635f875410c4f43d632ebe160262ce721530aecec332070f1599375aee",
+  "a15_analytic.py": "08770dd7508f2ebf29208bc24753678b38356f7a3b3220ea4116e77d2eb2292a",
   "bench.py": "e4c7ac91e4eec33330bb52f4e77a0e2913932f41c2da5b956190ad2a85763a2d",
   "benches.py": "c31f166f3110b78a8d94b17ffd0423eeb7480d3e01f165ba8461b53efa818592",
   "circuit.py": "a537f4fb858a9a057e13e538e198f1391fa849622ce88470392280b686154c33",
@@ -181,11 +182,11 @@
    ]
   },
   "inrush": {
-   "seconds": 85.7,
+   "seconds": 63.9,
    "rows": [
     {
      "study": "inrush",
-     "case": "all supply cases (typical DC-bias capacitance)",
+     "case": "all supply cases (typical DC-bias and C0 x 1.1 capacitance)",
      "limit": "150 mA peak, <40 mA late",
      "worst_peak_mA": 5301.0599999999995,
      "vector": "rise 1e-06 s, series 0 uH / 0 ohm, max capacitance",
@@ -247,14 +248,82 @@
      "not_run": 0
     }
    ]
+  },
+  "candidates": {
+   "seconds": 1457.9,
+   "rows": [
+    {
+     "study": "candidates",
+     "case": "U3 = OPA4991: combined loaded error |S| <= 9 V at corner +- (Vos 850 uV)",
+     "limit": "100 mV",
+     "worst_mV": 39.40019913249593,
+     "vector": "id 142 | U3=OPA4991 corner- vp12.6 vn12.6 T50",
+     "status": "PASS",
+     "not_run": 0
+    },
+    {
+     "study": "candidates",
+     "case": "U3=OPA4991: lamp currents at 11.4 V rails",
+     "limit": "0.40-0.65 mA, <=15 %, <=10 uA, monotonic",
+     "worst": "5 V 0.527-0.535 mA, mismatch 0.01 %, zero 0.024 uA",
+     "vector": "U3=OPA4991 lamps T50 corner+1 vp11.4 OUT-5 / U3=OPA4991 lamps T50 corner-1 vp11.4 OUT",
+     "status": "PASS"
+    },
+    {
+     "study": "candidates",
+     "case": "LED VF bound 3.3 V: lamp currents at 11.4 V rails",
+     "limit": "0.40-0.65 mA, <=15 %, <=10 uA, monotonic",
+     "worst": "5 V 0.527-0.535 mA, mismatch 0.01 %, zero 0.000 uA",
+     "vector": "LED VF bound 3.3 V lamps T50 corner+1 vp11.4 OUT-5 / LED VF bound 3.3 V lamps T50 corner-1 vp11.4 OUT",
+     "status": "PASS"
+    },
+    {
+     "study": "candidates",
+     "case": "baseline: lamp currents at 11.4 V rails",
+     "limit": "0.40-0.65 mA, <=15 %, <=10 uA, monotonic",
+     "worst": "5 V 0.527-0.535 mA, mismatch 0.01 %, zero 0.005 uA",
+     "vector": "baseline lamps T50 corner+1 vp11.4 OUT-5 / baseline lamps T50 corner-1 vp11.4 OUT",
+     "status": "PASS"
+    },
+    {
+     "study": "candidates",
+     "case": "U3 = OPA4991: step 0 -> +-5 V",
+     "limit": "<=15 %, 1 % in 100 us; 10 nF no oscillation",
+     "worst": "3.89 %, 6.4 us; 10 nF late 0.000 mV p-p",
+     "status": "PASS",
+     "not_run": 0
+    },
+    {
+     "study": "candidates",
+     "case": "U3 = OPA4991: overload +-15 V -> +-2 V",
+     "limit": "20 mV in <=1 ms, hold 10 ms, CLIP",
+     "worst": "14.3 us; tip -12.152 / 12.156 V",
+     "status": "NOT RUN",
+     "not_run": 2
+    },
+    {
+     "study": "candidates",
+     "case": "U3 = OPA4991: output jack short",
+     "limit": "<=60 mA per rail",
+     "worst": "19.91 mA, amp 12.01 mA, R15+R16 143.6 mW",
+     "status": "PASS"
+    },
+    {
+     "study": "candidates",
+     "case": "U3 = OPA4991: output noise 20 Hz-20 kHz (signal bench, vendor noise)",
+     "limit": "100 uVrms",
+     "worst": "17.57 uVrms",
+     "status": "NOT RUN"
+    },
+    {
+     "study": "candidates",
+     "case": "U3 = OPA4991: loop stability U3A-U3D",
+     "limit": "PM >= 50 deg, GM >= 8 dB",
+     "worst": "PM 23.9 deg (U3=OPA4991 U3B RL10000 CL2.2e-09 bias+5), GM 16.4 dB",
+     "status": "FAIL",
+     "not_run": 0
+    }
+   ]
   }
- },
- "gain_adverse_general": {
-  "R7": -0.01,
-  "R8": 0.01,
-  "R15": 0.01,
-  "R16": 0.01,
-  "R17": 0.01,
-  "R18": -0.01
  }
 }
