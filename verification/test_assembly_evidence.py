@@ -134,7 +134,10 @@ class SourcingReport(unittest.TestCase):
         self.assertEqual(sourcing.OUT_MD.read_text(), md)
         for v in report['variants'].values():
             self.assertEqual((v['after']['tht_joints'], v['before']['tht_joints']), (29, 22))
-            self.assertEqual([c['ref'] for c in v['changed_since_baseline']], ['J4'])
+            # J4 from the connector change; the rest are the A17 (#39) part replacements.
+            self.assertEqual([c['ref'] for c in v['changed_since_baseline']],
+                             ['D5', 'D6', 'D7', 'D8', 'D10', 'D11', 'D12', 'D13', 'D15', 'D16', 'D17', 'D18',
+                              'J4', 'R15', 'R16', 'R28', 'R29', 'RV1', 'RV2'])
 
     def test_changed_joint_count_makes_report_stale(self):
         changes = {}
