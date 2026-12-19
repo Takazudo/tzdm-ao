@@ -160,6 +160,8 @@ STUB_W = 0.30           # scripted supply stub width (power class minimum 0.25)
 STUB_CLEAR = 0.20 + STUB_W / 2 + 0.02   # power-class clearance from the stub centreline to other-net copper
 VIA_R = 0.225
 GROUP_EXTRA = [('C3', 'U6', '2')]
+# REF5050 output network, placed and locked right after the groups: C5 (output), R6 (damping), C4 (noise reduction)
+REF_GROUP = [('C5', ('U6', '6')), ('R6', ('U6', '6')), ('C4', ('U6', '5'))]
 
 
 def pin_axis(pin, ic_xy):
@@ -283,7 +285,7 @@ def plan(board, comps, nets):
     rect_of = {}
     base = {'B': list(rear_rects), 'F': list(front_rects)}
     for ref in ic_order:
-        put(ref, anchors[ref], (0, 90, 180, 270))
+        put(ref, anchors[ref], L.ROUTINGS[L.ROUTING].get('ic_rot', {}).get(ref, (0, 90, 180, 270)))
 
     def place_critical():
         # precision parts hug the IC pins they load before anything else claims the space
@@ -296,8 +298,33 @@ def plan(board, comps, nets):
                         lo_x, hi_x, lo_y, hi_y)
     rear_rects.append(win)
     base['B'].append(win)
+    n_rear, n_front = len(rear_rects), len(front_rects)
     grouped = place_decouplers(board, comps, nets, placed, pad_pos, rect_of, rear_rects, front_rects, tht_keep,
                                front_keep, rest, lo_x, hi_x, lo_y, hi_y)
+    if L.ROUTINGS[L.ROUTING].get('ref_group'):
+        # the REF5050 output network stays at U6 (its output capacitor belongs at the device), ahead of the parts
+        # the decoupler groups would otherwise push it behind
+        for ref, pin in REF_GROUP:
+            rest.remove(ref)
+            put(ref, pad_pos[pin], (0, 90, 180, 270))
+            grouped.append(ref)
+    if L.ROUTINGS[L.ROUTING].get('sw_en_bridge'):
+        # keep both sides clear at the two vias of route_board.sw_en_bridge (U5 SW_EN pins 6/7 and 14/15)
+        up = placed['U5']
+        rp = {n: (up['x'] + x, up['y'] + y, hw, hh)
+              for n, x, y, hw, hh in pad_rects(L.footprint_name(comps['U5']['footprint']), up['rot'], up['side'] == 'B')}
+        for a, b in (('6', '7'), ('14', '15')):
+            mx, my = (rp[a][0] + rp[b][0]) / 2, (rp[a][1] + rp[b][1]) / 2
+            dx, dy = mx - up['x'], my - up['y']
+            if abs(dx) > abs(dy):
+                v = (mx + (1 if dx > 0 else -1) * (rp[a][2] + 0.475), my)
+            else:
+                v = (mx, my + (1 if dy > 0 else -1) * (rp[a][3] + 0.475))
+            for rects in (rear_rects, front_rects):
+                rects.extend(stub_blocks([(v, v)]))
+    # the refinement checks legality against `base`: it must see the stub and via keepouts too
+    base['B'].extend(rear_rects[n_rear:])
+    base['F'].extend(front_rects[n_front:])
     if L.ROUTINGS[L.ROUTING]['critical_first']:
         place_critical()
     # power entry chain beside J4: polarity diodes, fusible resistors, bulk capacitors, each on its upstream pad

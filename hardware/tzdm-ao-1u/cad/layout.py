@@ -90,9 +90,11 @@ ROUTINGS = {'a4': dict(plane='In1.Cu', inner='In2.Cu', critical_first=False, ses
             # A18 (issue #40): a10 plus decoupler placement groups. decouple='group': each 100 nF capacitor (and C3 at
             # the REF5050 input) sits on its IC's side, its rail pad facing the supply pin, joined by a scripted straight
             # stub before freerouting; 'under': the capacitor on the opposite side over the pin, joined through one via.
-            # sense_lane: OUT_SENSE pre-routed on the inner layer along the top edge.
+            # sense_lane: OUT_SENSE pre-routed on the inner layer along the top edge. sw_en_bridge: the switch enable pins
+            # joined under U5 on the inner layer. ref_group: the REF5050 output network locked at U6.
             'a18': dict(plane='In2.Cu', inner='In1.Cu', critical_first=True, ses='tzdm-ao-1u-a18.ses', negotiated=True,
-                        wide_refine=[(8.0, 2), (3.0, 2)], decouple='group', sense_lane=True, sw_en_bridge=True),
+                        wide_refine=[(8.0, 2), (3.0, 2)], decouple='group', sense_lane=True, sw_en_bridge=True,
+                        ref_group=True),
             'a18-under': dict(plane='In2.Cu', inner='In1.Cu', critical_first=True, ses='tzdm-ao-1u-a18-under.ses',
                               negotiated=True, wide_refine=[(8.0, 2), (3.0, 2)], decouple='under', sense_lane=True,
                               sw_en_bridge=True)}

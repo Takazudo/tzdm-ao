@@ -35,7 +35,12 @@
    0.175
   ],
   [
-   "R4",
+   "R20",
+   "RV1",
+   0.195
+  ],
+  [
+   "C13",
    "RV1",
    0.27
   ],
@@ -43,11 +48,6 @@
    "C1",
    "J3",
    0.288
-  ],
-  [
-   "C19",
-   "R29",
-   0.39
   ],
   [
    "C26",
@@ -92,7 +92,7 @@
   "Light guides, knobs and the plug barrels are not modelled; no fit is proven by this model."
  ],
  "inputs": {
-  "board_sha256": "22e5c7c180502a8a1fe2ffb2f5062c1370362aa0b40b5a626acceb57eb7ffcb6",
+  "board_sha256": "632b232ab6b8ed34a30f2f2612bc9261960531440756bf7dfc7bd865926c737f",
   "geometry_sha256": "a7176028403419f2e7fcffb4279f68bc84bc78654e4d3ca879851974b67785fe",
   "panel_sha256": "1e3af1b0ad42112a8eef298609474df8144a9d51b89a586f6104a19001b913cc",
   "source_sha256": "43be1dbbcf42174646994e5944fd2836822c8ddf366de5f0884845269eeab1fd"
@@ -122,7 +122,7 @@
  },
  "leds": {
   "D14": {
-   "column_clearance_min": 0.89,
+   "column_clearance_min": 1.0,
    "column_length": 8.6,
    "courtyard_envelope_overlaps": [],
    "guide_d": 1.8,
