@@ -220,10 +220,11 @@ The A15 studies below turn up three signal-path failures under the prescribed co
 were proposals for A17 (issue #39). A17 fitted item 1 (R28/R29 RT0603BRD07100KL) and re-recorded both the full run and
 the A15 studies with the fitted 1N4148W bridge model; no gate changed status. The clip table rows keep their A15 labels
 because `a15.py` is hashed into the record: "(present)" there means the pre-A17 1 % parts. A18 (issue #40) fitted
-item 2 (R7/R9 RT0805BRD07101KL) and re-recorded both runs; no gate changed status, and the recorded gain corner now
-passes with +9.6 ppm margin (`general1`). R7/R9 are precision parts that the general 1 % set no longer perturbs, so
-the `rt_terms` and `rt101k_terms` rows now repeat `general1`; the table below keeps the A15 values that justified the
-part. One retired-divider clip corner (RC0603FR 1 % at 12.0/12.0 V, T50, pol +1, trip high) stalled ngspice past the one-hour cap and is
+item 2 (R7/R9 RT0805BRD07101KL) and re-recorded both runs; no gate changed status. The gain corner with the fitted
+R7/R9 at their 0.1 % limit and 25 ppm/K (`rt_terms`) passes with +6.88 ppm margin, as A15 predicted; `general1` holds
+R7/R9 nominal (+9.65 ppm). The A18 change to `a15.py` touches only the gain study, which alone was re-run; the other
+study rows come from the same netlist with the previous script. The table below keeps the A15 values that justified
+the part. One retired-divider clip corner (RC0603FR 1 % at 12.0/12.0 V, T50, pol +1, trip high) stalled ngspice past the one-hour cap and is
 NOT RUN; that comparison case already FAILs, and the fitted RT0603 divider passes at 9.965–10.049 V. Item 3 remains an
 open decision.
 

@@ -2,7 +2,7 @@
  "netlist_connectivity_sha256": "3a44fe05c6dfbd8df10e29dcfdc287b317a33d5c74bbdf1a06b17b2428a11761",
  "mode": "FULL",
  "scripts_sha256": {
-  "a15.py": "45459e3dc2f549bfe519e7b70ebf6a3585d7c81b24c9e46d24a5bcd8d09c4234",
+  "a15.py": "3a30bd52ee4e45d7d9fad0605d8ca37a6929d0a9f66b35878f25c2cffb51388d",
   "a15_analytic.py": "08770dd7508f2ebf29208bc24753678b38356f7a3b3220ea4116e77d2eb2292a",
   "bench.py": "e4c7ac91e4eec33330bb52f4e77a0e2913932f41c2da5b956190ad2a85763a2d",
   "benches.py": "c31f166f3110b78a8d94b17ffd0423eeb7480d3e01f165ba8461b53efa818592",
@@ -152,7 +152,7 @@
    ]
   },
   "gain": {
-   "seconds": 41.5,
+   "seconds": 33.9,
    "rows": [
     {
      "study": "gain",
@@ -178,19 +178,9 @@
      "study": "gain",
      "case": "rt_terms",
      "limit": 0.005,
-     "worst_err": 0.004990352816133692,
-     "margin_ppm": 9.647183866308245,
-     "vector": "g-1 | corner- vp11.4 vn11.4 T50 pot8000 | + general adverse, R7/R9 0.1 % 25 ppm/K",
-     "status": "PASS",
-     "unsolved": 0
-    },
-    {
-     "study": "gain",
-     "case": "rt101k_terms",
-     "limit": 0.005,
-     "worst_err": 0.004990352816133692,
-     "margin_ppm": 9.647183866308245,
-     "vector": "g-1 | corner- vp11.4 vn11.4 T50 pot8000 | + general adverse, R7/R9 101k 0.1 % 25 ppm/K",
+     "worst_err": 0.0049931220000001275,
+     "margin_ppm": 6.87799999987259,
+     "vector": "g-1 | corner- vp11.4 vn11.4 T50 pot8000 | + general adverse, fitted R7/R9 101k 0.1 % 25 ppm/K adverse",
      "status": "PASS",
      "unsolved": 0
     },
@@ -330,6 +320,7 @@
   "R15": 0.01,
   "R16": 0.01,
   "R17": 0.01,
-  "R18": -0.01
+  "R18": -0.01,
+  "R7 (fitted, 0.1 % limit)": -0.01
  }
 }

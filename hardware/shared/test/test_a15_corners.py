@@ -84,15 +84,16 @@ class GainCorner(unittest.TestCase):
         # The A2 assumption (0.05 % including drift) leaves about 760 ppm.
         self.assertGreater(A.gain_stack(dev=0.0005)['margin_ppm'], 700)
 
-    def test_general_resistor_corner_passes_with_fitted_terminations(self):
-        # A15 recorded FAIL here with 1 % R7/R9 (-5.44 ppm); A18 fitted RT0805BRD07101KL, a precision part that the
-        # general 1 % set no longer perturbs, so the recorded corner must now pass with R7/R9 outside that set.
+    def test_gain_corner_passes_with_fitted_terminations_at_their_limit(self):
+        # A15 recorded FAIL with 1 % R7/R9 (-5.44 ppm). A18 fitted RT0805BRD07101KL; rt_terms puts it at its 0.1 %
+        # limit and 25 ppm/K on top of the general adverse set, and must pass.
         summary = json.loads(A15.read_text())
         rows = {r['case']: r for r in summary['rows']['gain']['rows']}
-        self.assertEqual(rows['general1']['status'], 'PASS')
-        self.assertGreater(rows['general1']['margin_ppm'], 0)
+        self.assertEqual(rows['rt_terms']['status'], 'PASS')
+        self.assertGreater(rows['rt_terms']['margin_ppm'], 0)
+        self.assertLess(rows['rt_terms']['margin_ppm'], rows['general1']['margin_ppm'])
         self.assertEqual(rows['array']['status'], 'PASS')
-        self.assertFalse({'R7', 'R9'} & set(summary['gain_adverse_general']))
+        self.assertTrue({'R7 (fitted, 0.1 % limit)', 'R9 (fitted, 0.1 % limit)'} & set(summary['gain_adverse_general']))
 
     def test_a2_budget_does_not_close_with_grade_u(self):
         b = {r['case'][:12]: r for r in A.a2_budget()}
