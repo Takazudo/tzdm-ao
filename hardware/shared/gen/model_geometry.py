@@ -295,8 +295,8 @@ def model_features(fp, params=None):
         f.append(feat('cable-bend', ('rect', cx - sw, cy - sl, cx + sw, cy + sl), v(h, 'mated'), v(h, 'mated') + v(h, 'bend'),
                       'envelope', group='harness', ztol=v(h, 'mated_tol') + v(h, 'bend_tol'), note='A2 trial bend volume'))
         return f
-    if fp in ('LED0402-Kingbright-White', 'LED0402-Kingbright-Red'):
-        g = 'led-white' if 'White' in fp else 'led-red'
+    if fp in ('LED0402-XL-1005UWC', 'LED0402-Kingbright-Red'):
+        g = 'led-red' if 'Red' in fp else 'led-white'
         l, w = v(g, 'l') / 2, v(g, 'w') / 2
         return [feat('body', ('rect', -l, -w, l, w), 0, v(g, 'h'), 'derived')]
     return None
@@ -750,7 +750,7 @@ def self_test(asm):
 
 COLOURS = {
     ('derived', 'PTV'): [70, 92, 128, 255], ('derived', 'Jack'): [52, 52, 56, 255],
-    ('derived', 'PinHeader_2x05'): [40, 40, 44, 255], ('derived', 'LED0402-Kingbright-White'): [250, 250, 236, 255],
+    ('derived', 'PinHeader_2x05'): [40, 40, 44, 255], ('derived', 'LED0402-XL-1005UWC'): [250, 250, 236, 255],
     ('derived', 'LED0402-Kingbright-Red'): [214, 40, 40, 255], ('derived', 'metal'): [188, 190, 194, 255],
     ('envelope', None): [214, 168, 96, 255], ('envelope', 'harness'): [230, 214, 170, 255],
     ('envelope', 'hardware'): [150, 152, 156, 255],
@@ -804,7 +804,7 @@ def colour(part, f):
         return COLOURS[('envelope', f['group'] if f['group'] in ('harness', 'hardware') else None)]
     if f['name'] in ('collar', 'thread', 'shaft', 'shaft-flat') or f['name'].startswith(('pin-', 'tail-')):
         return COLOURS[('derived', 'metal')]
-    for key in ('LED0402-Kingbright-White', 'LED0402-Kingbright-Red', 'PTV', 'Jack', 'PinHeader_2x05'):
+    for key in ('LED0402-XL-1005UWC', 'LED0402-Kingbright-Red', 'PTV', 'Jack', 'PinHeader_2x05'):
         if part['fp'].startswith(key):
             return COLOURS[('derived', key)]
     return COLOURS[('envelope', None)]
