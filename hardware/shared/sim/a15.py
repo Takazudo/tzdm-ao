@@ -658,9 +658,11 @@ def softstart_job(job):
            'pos_100ms_mA': abs(r['ip100']) * 1e3, 'neg_100ms_mA': abs(r['in100']) * 1e3,
            'fet_peak_power_W': max(r['ppk'], r['pnk']), 'fet_energy_mJ': max(r['ep'], r['en']) * 1e3,
            'vgs_extreme_V': max(abs(r['vgsp']), abs(r['vgsn']), abs(r['vgspx']), abs(r['vgsnx'])),
-           'ramp_to_10v9_ms': max(r.get('t95', float('nan')), r.get('t95n', float('nan'))) * 1e3}
+           'ramp_to_10v9_ms': max(r.get('t95', math.inf), r.get('t95n', math.inf)) * 1e3}
+    # A rail that never crosses 10.9 V has no t95/t95n; the ramp is then inf and the row fails.
     row['status'] = 'PASS' if max(row['peak_pos_mA'], row['peak_neg_mA']) <= 150 and \
-        max(row['pos_100ms_mA'], row['neg_100ms_mA']) < 40 and row['vgs_extreme_V'] < 12 else 'FAIL'
+        max(row['pos_100ms_mA'], row['neg_100ms_mA']) < 40 and row['vgs_extreme_V'] < 12 \
+        and math.isfinite(row['ramp_to_10v9_ms']) else 'FAIL'
     return row
 
 
