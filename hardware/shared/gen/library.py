@@ -34,10 +34,12 @@ SYMBOLS = [
     # A17 (#39): PTV09A-4025F-B103 is the same PTV09A-4 body and land with a 25 mm F shaft (Bourns PTV09 data sheet).
     ('PTV09A-4025F-B103', 'osc', 'PTV09A-4020F-B103', {'Footprint': f'{NAME}:PTV09A-4020F', 'LCSC': '',
                                                        'Value': 'PTV09A-4025F-B103', 'MPN': 'PTV09A-4025F-B103'}),
-    # A17 (#39): 1N4148W (Semtech Electronics, LCSC C81598) uses the same two-pin SOD-123 diode symbol, pin 1 cathode.
-    ('1N4148W', 'osc', 'BAS16GW_QX', {'Footprint': f'{NAME}:SOD-123', 'Value': '1N4148W', 'MPN': '1N4148W',
-                                      'Manufacturer': 'Semtech Electronics Ltd.', 'Datasheet': '',
-                                      'Description': 'Switching diode, SOD-123, pin 1 cathode'}),
+    # A22 (#57): Diodes Inc. 1N4148W-7-F (LCSC C83528, DS30086) replaces Semtech 1N4148W C81598 on the same two-pin
+    # SOD-123 diode symbol; the cathode band is pin 1, as before.
+    ('1N4148W-7-F', 'osc', 'BAS16GW_QX', {'Footprint': f'{NAME}:SOD-123', 'Value': '1N4148W-7-F', 'MPN': '1N4148W-7-F',
+                                          'Manufacturer': 'Diodes Incorporated', 'LCSC': 'C83528',
+                                          'Datasheet': 'https://www.diodes.com/assets/Datasheets/ds30086.pdf',
+                                          'Description': 'Switching diode, SOD-123, pin 1 cathode'}),
     # Diodes Inc. DS30232 shows the same series pair as BAV99: pin 1 A1, pin 2 K2, pin 3 K1/A2.
     ('BAV199-7-F', 'stock', 'Diode:BAV99', {'Footprint': f'{NAME}:SOT-23', 'Value': 'BAV199-7-F',
                                             'Description': 'Diodes Inc. BAV199-7-F low-leakage series diode pair, SOT23',
