@@ -4,20 +4,20 @@ description: "Schematic, simulation and board gates in place, their results, and
 sidebar_position: 1
 ---
 
-Every result below is a design check on committed files or a model run, recorded for board revision A18 on both variants. There are no bench measurements yet, and `python3 verification/check.py --release` still fails closed. The remaining physical checks are on [bench and mechanical procedures](/docs/verification/bench-procedures/).
+Every result below is a design check on committed files or a model run. Board results are for revision A18 on both variants. Simulation results are for the A20 schematic, which adds the soft-start that A22 places on the boards. There are no bench measurements yet, and `python3 verification/check.py --release` still fails closed. The remaining physical checks are on [bench and mechanical procedures](/docs/verification/bench-procedures/).
 
 ## Schematic gate passes: `verification/a3.sh`
 
 It checks pinned hashes, the R01 ideal grid (`verification/check.py`), that the shared generator reproduces both variant projects, and, with the pinned upstream checkout, the R01 screen and library rebuild. It then exports both variants, requires empty ERC and identical connectivity, rejects pin and BOM mutations, binds every fitted BOM row to one inventory line and runs the loaded engineering screen.
 
-## Simulation: 23 PASS, 9 REPORT, 2 FAIL, 1 NOT RUN
+## Simulation: 28 PASS, 7 REPORT, 0 FAIL, 1 NOT RUN
 
-The full ngspice run of the shared schematic uses TI vendor models for OPA4197, LM393B and REF5050 and datasheet-fitted or behavioural substitutes for the rest.
+The full ngspice run of the shared schematic uses TI vendor models for OPA4197, LM393B and REF5050 and datasheet-fitted or behavioural substitutes for the rest, including the AO3401A/AO3400A soft-start FETs.
 
 | Gate | Limit | Worst | Status |
 | --- | --- | --- | --- |
 | Combined loaded error, sums within ±9 V | ≤ 100 mV | 38.48 mV | PASS |
-| Monte Carlo, 1000 draws | ≤ 100 mV | 27.45 mV | PASS |
+| Monte Carlo, 1000 draws | ≤ 100 mV | 26.89 mV | PASS |
 | REF5 and REFN5 loaded accuracy | within 12 mV | 8.89 mV | PASS |
 | Clip onset | 9.90–10.10 V | 10.0124 V | PASS |
 | Overload ±15 V recovery to 20 mV | ≤ 1 ms | 15.6 µs | PASS |
@@ -25,11 +25,15 @@ The full ngspice run of the shared schematic uses TI vendor models for OPA4197, 
 | Input impedance, DC | 98–102 kΩ | 100.961–101.088 kΩ | PASS |
 | Steady supply current per rail | ≤ 40 mA | 21.31 mA | PASS |
 | Noise 20 Hz–20 kHz | ≤ 100 µVrms | 17.65 µVrms | PASS |
-| Inrush per rail, typical MLCC bias | ≤ 150 mA | 5298 mA at a 1 µs rise | FAIL |
-| Inrush per rail, MLCC without derating | ≤ 150 mA | 5303 mA at a 1 µs rise | FAIL |
+| Inrush per rail with the soft-start, typical MLCC bias, every rise 1 µs–10 ms | ≤ 150 mA | 85 mA (was 5298 mA at 1 µs) | PASS |
+| Inrush per rail with the soft-start, MLCC without derating | ≤ 150 mA | 100 mA (was 5303 mA at 1 µs) | PASS |
+| Soft-start FET gate-source voltage | < 12 V | 5.79 V | PASS |
+| Soft-start FET single-pulse SOA at 50 °C (chart readings) | ≤ 5 W, Tj ≤ 150 °C | 0.70 W, Tj 67.5 °C | PASS |
+| Entry drop at 40 mA, SS14 + FET + fusible | ≤ 0.538 V | 0.370 V | PASS |
+| REF start within 12 mV, including 25 ms soft-start ramps | ≤ 100 ms | 47.5 ms | PASS |
 | Unpowered isolation, rail loss, missing wiper, open sense, latch | ≤ 10 µA per tip, no latch | none | NOT RUN |
 
-REPORT rows record stress and author-decision values without a limit; they never count as PASS. The inrush hold is described on [next actions](/docs/project/next-actions/). [Full results and model receipts](https://github.com/Takazudo/tzdm-ao/blob/main/hardware/shared/sim/README.md)
+REPORT rows record stress and author-decision values without a limit; they never count as PASS. The soft-start stretches the rail ramp to at most 22.4 ms (REPORT). Its open items are on [next actions](/docs/project/next-actions/). [Full results and model receipts](https://github.com/Takazudo/tzdm-ao/blob/main/hardware/shared/sim/README.md)
 
 ## Corner studies (A15): the fitted parts pass gain and clip at the prescribed corners
 
@@ -42,7 +46,8 @@ These studies apply the A2 corners that the gate run above leaves nominal. They 
 | Clip onset, fitted RT0603BRD07100KL 0.1 % R28/R29, LM393B 4 mV and 50 nA | 9.90–10.10 V | 9.965–10.049 V | PASS |
 | Clip onset with the former 1 % R28/R29 | 9.90–10.10 V | 9.858–10.160 V (one corner NOT RUN: ngspice stalled) | FAIL, replaced |
 | REF5/REFN5 with the standard-grade REF5050 | within 12 mV | 11.83 mV | PASS |
-| Inrush with the retuned AO3401A/AO3400A soft-start, every rise | ≤ 150 mA | 111 mA | PASS (option, not fitted) |
+| Inrush with the fitted AO3401A/AO3400A soft-start, every rise, VGS(th) and passive tolerance corner | ≤ 150 mA | 113.8 mA (72 of 72) | PASS |
+| Re-plug 1, 10 or 100 ms after a J4 dropout | ≤ 150 mA | 3987 mA after 10 ms (was 5301 mA) | FAIL, open |
 | Unpowered isolation | ≤ 10 µA per tip | no powered-off switch model | NOT RUN |
 
 Margins are in ppm of unity gain. Proposed fixes and the fault, inrush
@@ -74,7 +79,7 @@ Run each with `/usr/bin/python3 hardware/tzdm-ao-{1u,3u}/test/check_board.py`.
 | Ideal grid | Pass | Pass |
 | Schematic ERC | Pass | Pass |
 | Board DRC | Pass | Pass |
-| Model-based simulation | Inrush FAIL, hold | Inrush FAIL, hold |
+| Model-based simulation | Pass; re-plug after a dropout fails (A15) | Pass; re-plug after a dropout fails (A15) |
 | Mated depth | Calculated, not measured | Calculated, not measured |
 | Physical qualification | Hold | Hold |
 

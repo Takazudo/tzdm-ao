@@ -402,7 +402,7 @@ def startup_task(t):
     vp, vn, temp, seq, ff = t[:5]
     vcc, vee = rails_for(vp, vn, temp)
     r, err = None, ''
-    for ramp in (t[5],) if len(t) > 5 else (1e-3, 3e-3):  # a slower ramp is the only fallback; both are recorded
+    for ramp in (t[5], t[5] * 1.2) if len(t) > 5 else (1e-3, 3e-3):  # a slower ramp is the only fallback; ramp_s records it
         try:
             r = benches.reference_startup(model(), Cond(vp=vp, vn=vn, temp=temp), vcc, vee, seq=seq, ff_ohm=ff, ramp=ramp)
             break
@@ -1212,8 +1212,8 @@ def main():
                               f"vp{wt['vp']} vn{wt['vn']} T{wt['temp']} {wt['seq']} FF {wt['ff_ohm']} ohm",
                               'PASS' if all(t is not None and t <= 0.1 for t in ts) else 'FAIL', FID_REF,
                               f'VCC ramps from {benches.START_V} V (model aborts below ~1.7 V), 1 ms ramp, plus symmetric '
-                              f'{SOFT_RAMP * 1e3:g} ms ramps for the A20 soft-start; time counted from the end of the later rail ramp. '
-                              f"Slowest soft-start case {max([(r['t_within_12mV_s'] or 0) for r in st if r.get('ramp_s') == SOFT_RAMP] or [0]) * 1e3:.1f} ms."))
+                              f'{SOFT_RAMP * 1e3:g} ms ramps for the A20 soft-start (1.2x slower ramp as the solver fallback, recorded in ramp_s); time counted from the end of the later rail ramp. '
+                              f"Slowest soft-start case {max([(r['t_within_12mV_s'] or 0) for r in st if (r.get('ramp_s') or 0) >= SOFT_RAMP] or [0]) * 1e3:.1f} ms."))
             ex = max(st, key=lambda r: max(r['ref5_max_V'], -r['refn5_min_V']))
             exv = max(ex['ref5_max_V'], -ex['refn5_min_V'])
             gates.append(gate('Reference excursion incl. asymmetric sequencing (50 ms rail skew)', 'no excursion beyond +-5.3 V',

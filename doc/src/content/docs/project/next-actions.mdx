@@ -1,6 +1,6 @@
 ---
 title: "Next actions"
-description: "Current state, the open inrush hold, remaining evidence gaps and the next task."
+description: "Current state, the A20 soft-start, remaining evidence gaps and the next task."
 sidebar_position: 2
 ---
 
@@ -16,15 +16,17 @@ sidebar_position: 2
 - Usage exports for tzdm-central were cut at rev A18 (1U `main/a18`, 3U `card/a18`, merged commit 7c3a1df). The pinned central importer accepts both; nothing is imported into central.
 - Fab data exists for review only. Nothing is ordered.
 
-## Inrush fails at fast hot-plug and is held open
+## Soft-start fitted in the schematic; boards place it in A22
 
-Each rail draws up to 5.3 A for a 1 µs J4 rise against the 150 mA limit. The limit is met only for rises of 1.52 ms or slower with typical MLCC bias derating, 1.96 ms without derating. The author keeps this as an open hold; no limiter is fitted. The simulation also reports limiter options and their entry drop.
+A20 ([#55](https://github.com/Takazudo/tzdm-ao/issues/55)) adds an AO3401A/AO3400A soft-start after each SS14 (Q1, Q2, C27–C30, R31–R36). In the model, inrush now passes at every J4 rise from 1 µs to 10 ms. The twelve parts are in the shared schematic and the inventory but not yet on either board. `hardware/shared/pending-layout.json` lists them, and the parity checks report them as PENDING until A22 ([#57](https://github.com/Takazudo/tzdm-ao/issues/57)) places them. The fab files and BOM pages still show the A18 boards.
 
 ## Evidence gaps remain before release
 
 | Gap | Where |
 | --- | --- |
 | Unpowered isolation, rail loss, missing wiper, open sense and latch: NOT RUN | [Verification](/docs/verification/) |
+| Re-plug within about 100 ms of a J4 dropout still exceeds 150 mA (A15: 1.39 / 3.99 / 0.19 A after 1 / 10 / 100 ms), because the 470 nF gate capacitor keeps the soft-start FET on | [Verification](/docs/verification/) |
+| Soft-start FET SOA and transient thermal impedance are chart readings for 1 in² copper; the A22 land and copper set the real value: NEEDS BENCH | [AO3401A record](/docs/components/records/ao3401a/), [AO3400A record](/docs/components/records/ao3400a/) |
 | Identity or source unresolved in the inventory: GRM188R71H104KA93D, WQP518MA, 1N4148W, PZ254V-12-10P and XL-1005UWC (manufacturer documents only as mirrors); the A18 usage exports block these 29 sites | [1U BOM](/docs/project/tzdm-ao-1u/bom/), [3U BOM](/docs/project/tzdm-ao-3u/bom/) |
 | WQP518MA has no LCSC code and stays consigned; ACASA1003U1003P1AT and FRC32C2B2R2JTP are listed at stock 0 (pre-order). A17 replaced BAS16GW-QX, PTV09A-4020F-B103 and RC1210FR-07499RL, and A18 replaced APHHS1005QWF/D with stocked parts. On the 2026-12-19 snapshot 81 of 85 SMT placements per board list positive stock; the other four are R1/R2 and RN2/RN3 | BOM pages, `verification/sourcing/sourcing.md` |
 | RV1/RV2 center detent: PTV09A-4225F-B103 (C5440403, stock 0) is a candidate; measure the detent position on loose samples, then the owner decides: NEEDS BENCH | [Bench procedures](/docs/verification/bench-procedures/), [Decisions](/docs/decisions/) |
@@ -38,6 +40,6 @@ Each rail draws up to 5.3 A for a 1 µs J4 rise against the 150 mA limit. The li
 | 1U: 5 of 10 100 nF decouplers within 2.1 mm of their pin and 9 of 10 within 5 mm; signal over tight AGND 72.7 % (79.1 % before the J4 change) | `hardware/tzdm-ao-1u/test/routing-attempts.md` |
 | J4 is unshrouded: D1/D2 block a reversed cable, but a one-row shift joins a rail to AGND ahead of them. No position clears a shroud; the 3U end-stop zones are clear, the 1U zones are occupied by TP2/TP4 and C4/TP3; the 3U outward key sits 0.73 mm beyond the panel face; 1U tab cut must be 1.6 mm or shorter. Real-cable fit: NEEDS BENCH | [J4 power connector](/docs/verification/j4-power-connector/) |
 
-## Next: decide inrush, then measure
+## Next: place the soft-start (A22), then measure
 
-Decide the inrush hold. Then, before any first prototype order: measure WQP518MA terminals from the fitted lot on the coupon, settle supply for the uncoded WQP518MA line and the two stock-0 lines, resolve the five unresolved identities, record owners for the mechanical accessories, measure center-detent pot samples and decide RV1/RV2, and hand release review to Moya. Bench work follows the first build, using the [bench and mechanical procedures](/docs/verification/bench-procedures/).
+A22 places the soft-start parts and re-packs the 1U board. Then, before any first prototype order: measure WQP518MA terminals from the fitted lot on the coupon, settle supply for the uncoded WQP518MA line and the two stock-0 lines, resolve the five unresolved identities, record owners for the mechanical accessories, measure center-detent pot samples and decide RV1/RV2, and hand release review to Moya. Bench work follows the first build, using the [bench and mechanical procedures](/docs/verification/bench-procedures/).

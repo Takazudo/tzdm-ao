@@ -1,6 +1,6 @@
 ---
 title: "Decisions"
-description: "Scope, part selections, circuit changes, panel widths and the inrush hold."
+description: "Scope, part selections, circuit changes, panel widths and the A20 soft-start."
 sidebar_position: 1
 ---
 
@@ -43,6 +43,8 @@ The schematic-derived simulation set 10 pF C0G across the attenuverter, summer a
 
 Both boards use four layers at 0.8 mm (JLC04081H-3313) to keep rear depth low with a continuous inner AGND plane.
 
-## Inrush: kept as an open hold
+## Inrush: a soft-start FET after each SS14 (A20)
 
-Fast hot-plug exceeds the 150 mA inrush limit. The author keeps it as an open hold rather than fitting a limiter now; the simulation records the minimum safe J4 rise time and the limiter options for that later decision.
+Fast hot-plug drew up to 5.3 A per rail against the 150 mA limit. On 2026-12-20 the owner chose the A15 retuned soft-start over a J4 rise-time rule, which would have loosened the limit. Each rail now passes through a MOSFET after its SS14: an Alpha & Omega AO3401A P-channel (Q1, LCSC C15127) on +12 V and an AO3400A N-channel (Q2, LCSC C20917) on −12 V. Each gate has 470 nF to the source (YAGEO CC0603KRX7R9BB474), a 10 nF Miller capacitor (Samsung CL10B103KB8NNNC) with 10 kΩ to the drain, and 220 kΩ to AGND and to the source (YAGEO RC0603FR-07220KL). The SS14 and the 2.2 Ω fusible resistors stay, so reverse protection is unchanged.
+
+In the model, every J4 rise from 1 µs to 10 ms now stays within the limit at each VGS(th) corner and passive tolerance corner, and the entry drop at 40 mA stays inside its 0.538 V budget. Two things are left open. A re-plug within about 100 ms of a dropout still exceeds the limit, because the gate capacitor keeps the FET on. FET SOA and the land are NEEDS BENCH until A22 places the twelve new parts ([verification](/docs/verification/)).

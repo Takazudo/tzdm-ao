@@ -31,7 +31,7 @@ SKILLS = '.claude/skills'
 SOURCING = 'verification/sourcing/sourcing.json'
 OUT = 'doc/src/content/docs/project/{variant}/bom.mdx'
 # Inputs commit holding the current fab CSVs and sourcing (A18 refresh; the rev A18 labels left both unchanged): the CSVs and reports linked below are the ones hashed on each page.
-PINNED = '08d17512bd4bd73f7d449c56f6505840f445b40a'
+PINNED = 'd65cc79add35213a8e36357b83a5188a3ae5f02d'
 REPO = f'https://github.com/Takazudo/tzdm-ao/blob/{PINNED}/'
 REPO_TREE = REPO.replace('/blob/', '/tree/')
 

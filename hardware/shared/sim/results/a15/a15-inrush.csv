@@ -1,38 +1,38 @@
 name,l_uH,r_ohm,cap_model,peak_pos_mA,peak_neg_mA,pos_late_mA,neg_late_mA,vcc_max_V,vcc_min_V,vee_max_V,vee_min_V,status
-"rise 1e-06 s, series 0 uH / 0 ohm, bias capacitance",0,0,bias,5295.431,5273.972,26,25,12.24488,-1.872079e-18,1.004405e-18,-12.24816,FAIL
-"rise 1e-06 s, series 0 uH / 0 ohm, max capacitance",0,0,max,5301.06,5281.538,26,25,12.24488,-1.872079e-18,1.004405e-18,-12.24816,FAIL
-"rise 1e-06 s, series 0.3 uH / 0.1 ohm, bias capacitance",0.3,0.1,bias,5050.848,5022.946,26,25,12.24231,-1.872079e-18,1.004405e-18,-12.24568,FAIL
-"rise 1e-06 s, series 0.3 uH / 0.1 ohm, max capacitance",0.3,0.1,max,5058.17,5032.813,26,25,12.24231,-1.872079e-18,1.004405e-18,-12.24568,FAIL
-"rise 1e-06 s, series 1 uH / 0.3 ohm, bias capacitance",1,0.3,bias,4579.211,4539.5,26,25,12.23711,-1.872079e-18,1.004405e-18,-12.24068,FAIL
-"rise 1e-06 s, series 1 uH / 0.3 ohm, max capacitance",1,0.3,max,4590.167,4552.948,26,25,12.23711,-1.872079e-18,1.004405e-18,-12.24068,FAIL
-"rise 1e-06 s, series 2 uH / 0.5 ohm, bias capacitance",2,0.5,bias,4183.525,4133.214,26,25,12.23191,-1.872079e-18,1.004405e-18,-12.23568,FAIL
-"rise 1e-06 s, series 2 uH / 0.5 ohm, max capacitance",2,0.5,max,4197.901,4150.847,26,25,12.23191,-1.872079e-18,1.004405e-18,-12.23568,FAIL
-"rise 0.0001 s, series 0 uH / 0 ohm, bias capacitance",0,0,bias,1740.248,1318.962,26,25,12.24488,-1.872079e-18,1.004405e-18,-12.24816,FAIL
-"rise 0.0001 s, series 0 uH / 0 ohm, max capacitance",0,0,max,2227.55,1773.963,26,25,12.24488,-1.872079e-18,1.004405e-18,-12.24816,FAIL
-"rise 0.0001 s, series 0.3 uH / 0.1 ohm, bias capacitance",0.3,0.1,bias,1728.869,1311.261,26,25,12.24231,-1.872079e-18,1.004405e-18,-12.24568,FAIL
-"rise 0.0001 s, series 0.3 uH / 0.1 ohm, max capacitance",0.3,0.1,max,2200.1,1760.689,26,25,12.24231,-1.872079e-18,1.004405e-18,-12.24568,FAIL
-"rise 0.0001 s, series 1 uH / 0.3 ohm, bias capacitance",1,0.3,bias,1707.37,1296.049,26,25,12.23711,-1.872079e-18,1.004405e-18,-12.24068,FAIL
-"rise 0.0001 s, series 1 uH / 0.3 ohm, max capacitance",1,0.3,max,2144.536,1732.776,26,25,12.23711,-1.872079e-18,1.004405e-18,-12.24068,FAIL
-"rise 0.0001 s, series 2 uH / 0.5 ohm, bias capacitance",2,0.5,bias,1688.18,1283.019,26,25,12.23191,-1.872079e-18,1.004405e-18,-12.23568,FAIL
-"rise 0.0001 s, series 2 uH / 0.5 ohm, max capacitance",2,0.5,max,2089.661,1704.093,26,25,12.23191,-1.872079e-18,1.004405e-18,-12.23568,FAIL
-"rise 0.001 s, series 0 uH / 0 ohm, bias capacitance",0,0,bias,223.8913,167.6189,26,25,12.24638,-1.872079e-18,1.004405e-18,-12.2539,FAIL
-"rise 0.001 s, series 0 uH / 0 ohm, max capacitance",0,0,max,276.9541,211.5157,26,25,12.24488,-1.872079e-18,1.004405e-18,-12.24816,FAIL
-"rise 0.001 s, series 0.3 uH / 0.1 ohm, bias capacitance",0.3,0.1,bias,223.4533,167.2285,26,25,12.24256,-1.872079e-18,1.004405e-18,-12.24664,FAIL
-"rise 0.001 s, series 0.3 uH / 0.1 ohm, max capacitance",0.3,0.1,max,276.8379,211.4261,26,25,12.24231,-1.872079e-18,1.004405e-18,-12.24568,FAIL
-"rise 0.001 s, series 1 uH / 0.3 ohm, bias capacitance",1,0.3,bias,222.7343,166.8493,26,25,12.23724,-1.872079e-18,1.004405e-18,-12.24144,FAIL
-"rise 0.001 s, series 1 uH / 0.3 ohm, max capacitance",1,0.3,max,276.6033,211.2499,26,25,12.23711,-1.872079e-18,1.004405e-18,-12.24068,FAIL
-"rise 0.001 s, series 2 uH / 0.5 ohm, bias capacitance",2,0.5,bias,222.0751,166.2929,26,25,12.23198,-1.872079e-18,1.004405e-18,-12.23641,FAIL
-"rise 0.001 s, series 2 uH / 0.5 ohm, max capacitance",2,0.5,max,276.369,211.0917,26,25,12.23191,-1.872079e-18,1.004405e-18,-12.23568,FAIL
-"positive first, negative 50 ms late, 1 ms ramp, 1 uH / 0.3 ohm",1,0.3,bias,222.7416,166.8477,26,25,12.23729,-1.872079e-18,1.004405e-18,-12.2414,FAIL
-"negative first, positive 50 ms late, 1 ms ramp, 1 uH / 0.3 ohm",1,0.3,bias,222.7593,166.8489,26,25,12.23729,-1.872079e-18,1.004405e-18,-12.24143,FAIL
-"positive only (negative grounded), 1 ms ramp, 1 uH / 0.3 ohm",1,0.3,bias,222.7416,1.047128e-27,26,1.004405e-27,12.23729,-1.872079e-18,1.004405e-18,1.004405e-18,FAIL
-"negative only (positive grounded), 1 ms ramp, 1 uH / 0.3 ohm",1,0.3,bias,1.951677e-27,166.8489,1.872079e-27,25,-1.872079e-18,-1.872079e-18,1.004405e-18,-12.24143,FAIL
-"rise 0.0015 s, series 1 uH / 0.3 ohm, bias capacitance",1,0.3,bias,151.7632,113.637,26,25,12.2377,-1.872079e-18,1.004405e-18,-12.24148,FAIL
-"rise 0.0015 s, series 1 uH / 0.3 ohm, max capacitance",1,0.3,max,193.4445,149.474,26,25,12.23711,-1.872079e-18,1.004405e-18,-12.24069,FAIL
-"rise 0.002 s, series 1 uH / 0.3 ohm, bias capacitance",1,0.3,bias,115.3558,86.28476,26,25,12.2378,-1.872079e-18,1.004405e-18,-12.24158,PASS
-"rise 0.002 s, series 1 uH / 0.3 ohm, max capacitance",1,0.3,max,151.8751,118.4232,26,25,12.23711,-1.872079e-18,1.004405e-18,-12.24097,FAIL
-"rise 0.005 s, series 1 uH / 0.3 ohm, bias capacitance",1,0.3,bias,47.88766,37.37843,26,25,12.23794,-1.872079e-18,1.004405e-18,-12.24175,PASS
-"rise 0.005 s, series 1 uH / 0.3 ohm, max capacitance",1,0.3,max,76.44581,62.43782,26,25,12.23776,-1.872079e-18,1.004405e-18,-12.24146,PASS
-"dropout 1 ms then 1 us reconnect, 1 uH / 0.3 ohm",1,0.3,bias,988.8478,1413.266,26,25,12.23711,-1.872079e-18,1.004405e-18,-12.24068,FAIL
-"dropout 10 ms then 1 us reconnect, 1 uH / 0.3 ohm",1,0.3,bias,3765.048,4077.222,26,25,12.23711,-1.872079e-18,1.004405e-18,-12.24068,FAIL
-"dropout 100 ms then 1 us reconnect, 1 uH / 0.3 ohm",1,0.3,bias,4636.982,4599.483,26,25,12.23711,-1.872079e-18,1.004405e-18,-12.24068,FAIL
+"rise 1e-06 s, series 0 uH / 0 ohm, bias capacitance",0,0,bias,75.36938,59.12504,26.03223,25.03221,12.24386,-8.975e-27,7.22618e-27,-12.24763,PASS
+"rise 1e-06 s, series 0 uH / 0 ohm, max capacitance",0,0,max,103.2915,84.51836,26.03308,25.03303,12.24383,-8.975e-27,4.110286e-27,-12.24761,PASS
+"rise 1e-06 s, series 0.3 uH / 0.1 ohm, bias capacitance",0.3,0.1,bias,75.31044,59.07904,26.03222,25.0322,12.24128,-5.088154e-26,3.927877e-26,-12.24515,PASS
+"rise 1e-06 s, series 0.3 uH / 0.1 ohm, max capacitance",0.3,0.1,max,103.18,84.44532,26.03307,25.03302,12.24125,2.044842e-26,3.975395e-26,-12.24513,PASS
+"rise 1e-06 s, series 1 uH / 0.3 ohm, bias capacitance",1,0.3,bias,75.1919,58.98661,26.03221,25.03219,12.23608,-9.931811e-28,-3.225909e-26,-12.24014,PASS
+"rise 1e-06 s, series 1 uH / 0.3 ohm, max capacitance",1,0.3,max,102.9556,84.29827,26.03306,25.03301,12.23605,1.000508e-27,-3.132143e-26,-12.24013,PASS
+"rise 1e-06 s, series 2 uH / 0.5 ohm, bias capacitance",2,0.5,bias,75.07408,58.8949,26.03219,25.03217,12.23087,-1.326341e-26,-3.169716e-26,-12.23514,PASS
+"rise 1e-06 s, series 2 uH / 0.5 ohm, max capacitance",2,0.5,max,102.732,84.15146,26.03305,25.033,12.23084,-1.640865e-26,-3.584952e-26,-12.23512,PASS
+"rise 0.0001 s, series 0 uH / 0 ohm, bias capacitance",0,0,bias,75.36941,59.1251,26.03223,25.03221,12.24386,-8.975e-27,7.22618e-27,-12.24763,PASS
+"rise 0.0001 s, series 0 uH / 0 ohm, max capacitance",0,0,max,103.2886,84.51363,26.03308,25.03303,12.24383,-8.975e-27,4.110286e-27,-12.24761,PASS
+"rise 0.0001 s, series 0.3 uH / 0.1 ohm, bias capacitance",0.3,0.1,bias,75.31048,59.07911,26.03222,25.0322,12.24128,-5.088154e-26,3.927877e-26,-12.24515,PASS
+"rise 0.0001 s, series 0.3 uH / 0.1 ohm, max capacitance",0.3,0.1,max,103.1701,84.44138,26.03308,25.03303,12.24125,2.044842e-26,3.975395e-26,-12.24513,PASS
+"rise 0.0001 s, series 1 uH / 0.3 ohm, bias capacitance",1,0.3,bias,75.19193,58.98667,26.03221,25.03219,12.23608,-9.931811e-28,-3.225909e-26,-12.24014,PASS
+"rise 0.0001 s, series 1 uH / 0.3 ohm, max capacitance",1,0.3,max,102.9554,84.28669,26.03306,25.03301,12.23605,1.000508e-27,-3.132143e-26,-12.24013,PASS
+"rise 0.0001 s, series 2 uH / 0.5 ohm, bias capacitance",2,0.5,bias,75.07411,58.89497,26.0322,25.03218,12.23087,-1.326341e-26,-3.169716e-26,-12.23514,PASS
+"rise 0.0001 s, series 2 uH / 0.5 ohm, max capacitance",2,0.5,max,102.7234,84.14841,26.03305,25.033,12.23084,-1.640865e-26,-3.584952e-26,-12.23512,PASS
+"rise 0.001 s, series 0 uH / 0 ohm, bias capacitance",0,0,bias,75.37287,59.13084,26.03227,25.03225,12.24386,-8.975e-27,7.22618e-27,-12.24763,PASS
+"rise 0.001 s, series 0 uH / 0 ohm, max capacitance",0,0,max,103.2404,84.41463,26.03312,25.03307,12.24383,-8.975e-27,4.110286e-27,-12.24761,PASS
+"rise 0.001 s, series 0.3 uH / 0.1 ohm, bias capacitance",0.3,0.1,bias,75.31365,59.08409,26.03226,25.03224,12.24128,-5.088154e-26,3.927877e-26,-12.24515,PASS
+"rise 0.001 s, series 0.3 uH / 0.1 ohm, max capacitance",0.3,0.1,max,103.017,84.40473,26.03312,25.03307,12.24125,2.044842e-26,3.975395e-26,-12.24513,PASS
+"rise 0.001 s, series 1 uH / 0.3 ohm, bias capacitance",1,0.3,bias,75.19476,58.99255,26.03225,25.03223,12.23608,-9.931811e-28,-3.225909e-26,-12.24014,PASS
+"rise 0.001 s, series 1 uH / 0.3 ohm, max capacitance",1,0.3,max,102.9524,84.23593,26.0331,25.03305,12.23604,1.000508e-27,-3.132143e-26,-12.24012,PASS
+"rise 0.001 s, series 2 uH / 0.5 ohm, bias capacitance",2,0.5,bias,75.07753,58.90138,26.03223,25.03221,12.23087,-1.326341e-26,-3.169716e-26,-12.23514,PASS
+"rise 0.001 s, series 2 uH / 0.5 ohm, max capacitance",2,0.5,max,102.6981,84.06159,26.03309,25.03304,12.23084,-1.640865e-26,-3.584952e-26,-12.23512,PASS
+"positive first, negative 50 ms late, 1 ms ramp, 1 uH / 0.3 ohm",1,0.3,bias,75.19481,58.99255,26.02889,25.03037,12.23617,-9.931811e-28,5.273338e-22,-12.24017,PASS
+"negative first, positive 50 ms late, 1 ms ramp, 1 uH / 0.3 ohm",1,0.3,bias,75.19482,58.99255,26.03038,25.02889,12.23613,-4.842065e-22,-3.225909e-26,-12.24019,PASS
+"positive only (negative grounded), 1 ms ramp, 1 uH / 0.3 ohm",1,0.3,bias,75.19481,3.211566e-21,26.02889,2.400762e-28,12.23617,-9.931811e-28,5.279592e-22,-3.225909e-26,PASS
+"negative only (positive grounded), 1 ms ramp, 1 uH / 0.3 ohm",1,0.3,bias,4.096289e-20,58.99255,2.944793e-28,25.02889,-9.931811e-28,-4.847756e-22,-3.225909e-26,-12.24019,PASS
+"rise 0.0015 s, series 1 uH / 0.3 ohm, bias capacitance",1,0.3,bias,75.19836,58.99832,26.03227,25.03225,12.23607,-9.931811e-28,-3.225909e-26,-12.24014,PASS
+"rise 0.0015 s, series 1 uH / 0.3 ohm, max capacitance",1,0.3,max,102.9513,84.14674,26.03313,25.03308,12.23604,1.000508e-27,-3.132143e-26,-12.24012,PASS
+"rise 0.002 s, series 1 uH / 0.3 ohm, bias capacitance",1,0.3,bias,75.20403,59.01028,26.03229,25.03227,12.23607,-9.931811e-28,-3.225909e-26,-12.24014,PASS
+"rise 0.002 s, series 1 uH / 0.3 ohm, max capacitance",1,0.3,max,102.9466,84.16854,26.03315,25.0331,12.23604,1.000508e-27,-3.132143e-26,-12.24012,PASS
+"rise 0.005 s, series 1 uH / 0.3 ohm, bias capacitance",1,0.3,bias,75.23699,59.00728,26.03242,25.0324,12.23607,-9.931811e-28,-3.225909e-26,-12.24014,PASS
+"rise 0.005 s, series 1 uH / 0.3 ohm, max capacitance",1,0.3,max,102.3425,83.88414,26.03329,25.03324,12.23604,1.000508e-27,-3.132143e-26,-12.24012,PASS
+"dropout 1 ms then 1 us reconnect, 1 uH / 0.3 ohm",1,0.3,bias,958.9866,1388.989,26.03034,25.03034,12.23613,-9.931811e-28,-3.225909e-26,-12.24017,FAIL
+"dropout 10 ms then 1 us reconnect, 1 uH / 0.3 ohm",1,0.3,bias,3629.34,3987.089,26.03038,25.03044,12.23613,-9.931811e-28,-3.225909e-26,-12.24017,FAIL
+"dropout 100 ms then 1 us reconnect, 1 uH / 0.3 ohm",1,0.3,bias,186.5499,117.2462,26.03184,25.0318,12.23609,-9.931811e-28,-3.225909e-26,-12.24015,FAIL

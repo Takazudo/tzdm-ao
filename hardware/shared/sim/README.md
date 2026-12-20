@@ -19,7 +19,8 @@ substitutes silently). `NOT RUN` and `REPORT` rows never count as PASS. `--recor
 `results/`. Tools: KiCad CLI 10 (`kicad-cli sch export netlist --format kicadxml`), ngspice 42 with
 `set ngbehavior=psa`, Python 3 with numpy (THD+N fit). At most `--jobs` ngspice processes run at once. `--quick`
 keeps every gate block but runs one nominal case per block (rails 12/12 V, 25 °C, 20 Monte Carlo draws, no inrush
-bisection); it is a smoke check, not the evidence in `results/`, and its exit status is 1 because inrush fails.
+bisection); it is a smoke check, not the evidence in `results/`. Its supply block can abort on an OPAx197 timestep
+failure at 12.0 V; that predates A20 (it fails the same way on `main` 1b11acf).
 
 ## What is derived, never transcribed
 
@@ -62,6 +63,7 @@ Receipts (URL, resolved URL, retrieval date, SHA-256 of archive and file, versio
 | Resistors | ACAS AT arrays: package absolute 0.1 %/10 ppm/K plus element matching 0.05 %/5 ppm/K tracking (owner bundle `component-vishay-acas-at-arrays`); Yageo RC 1 %/100 ppm/K; Kamaya FRC32 2.2 Ω 5 %, +1000 ppm/K | data-sheet tolerances |
 | MLCCs | nominal in signal/reference benches; inrush uses the Samsung typical DC-bias readings (fitted C0/(1+(V/V0)^n)) and, separately, C0 × 1.1 with no derating | typical curve, not a guaranteed minimum |
 | SS14 | fitted to Vishay SS12-SS16 Fig. 3 typical readings | datasheet-fitted substitute |
+| AO3401A / AO3400A (A20 soft-start Q1/Q2) | level-1 MOSFETs in `circuit.py` `FETS`: VTO at the AOS VGS(th) minimum, typical and maximum, KP from the maximum RDS(on), Ciss/Crss split into fixed CGS/CGD/CDS, body diode `DBODY_SS` | datasheet-fitted substitute; no gate-charge curve, no temperature dependence |
 | Kingbright LEDs | fitted to the vector IF–VF curves | datasheet-fitted substitute |
 
 Patches (`models/fetch.py` `PATCHES`, counts enforced): the noise generators of OPAx197 and REF5050 are replaced by
@@ -105,7 +107,7 @@ conditions, PASS / FAIL / NOT RUN / REPORT and model fidelity. Per-case CSVs sit
 | Loop stability | Middlebrook double injection at each amplifier output, PM/GM per loop, bridge drivers at ±1/±2.5/±5 V, REF buffers at 0 V and 5 V bias | The bridge loop bench drives the divider top from an ideal source |
 | Input impedance | Incremental DC (±1, ±5 V) and 1 kHz magnitude with clamp leakage at zero and at the fitted maximum; off-state (switches commanded off, powered) recorded | Unpowered off-state impedance (no model, see isolation) |
 | Lamps | 5 V current, polarity mismatch, zero current and monotonicity for IN, CV and OUT monitors | Brightness, bleed, visibility |
-| Supply / inrush / thermal | Steady current per rail with lamps and CLIP lit; inrush for J4 rise 1 µs, 100 µs, 1, 2, 5, 10 ms with typical DC-bias and with C0 × 1.1 capacitors, minimum passing rise by bisection; limiter feasibility (`limiter.py`); Tj estimate from RθJA | Cable inductance, PSU limit, REF start-up current in the inrush, board thermal model, 30 min case rise |
+| Supply / inrush / thermal | Steady current per rail with lamps and CLIP lit; inrush for J4 rise 1 µs, 100 µs, 1, 2, 5, 10 ms with typical DC-bias and with C0 × 1.1 capacitors at each soft-start VGS(th) corner; soft-start ramp, FET VGS, single-pulse SOA and the entry drop at 40 mA (A20; `limiter.py` retired); Tj estimate from RθJA | Cable inductance, PSU limit, REF start-up current in the inrush, board thermal model, 30 min case rise |
 | Faults (powered) | Healthy-input shift while the other jack is forced ±12 V via 1 kΩ, output short current, supply reversal | Unpowered isolation, rail loss, latch (NOT RUN: no model of the TMUX7412F powered-off source path) |
 
 Deviations from LIMITS.md, all stated in the gate notes: DC hold is 2 ms per vector with the last 25 % averaged
@@ -116,15 +118,14 @@ rail loss, missing wiper and open sense are NOT RUN.
 
 ## Recorded results
 
-`results/` holds the full run (`--jobs 2`, 2087 s) of `main` 84be0fb (A15, issue #37), after the J4 migration to the
-10-pin XFCN PZ254V-12-10P: KiCad 10.0.9, ngspice-42. Both variants export identical connectivity with hash `063fccaa…`
-(`summary.json`), against `0c76e48b…` for the earlier record. Every gate file is byte-identical to that record; only
-`summary.json` (connectivity hash, script hashes) differs, and `retries.log` lists the same 35 solver fallbacks. J4
-is three rail sources in the fixture either way, so the migration changes connectivity but not the circuit the gates
-see. `scripts_sha256` also lists `a15.py` and `a15_analytic.py` as they stood when the run started; `run.py` does not
-import them. The earlier record (commit 88af369 on base 973a0b8: arrays RN1–RN3, Kamaya fusible R1/R2, CL31B475 C3,
-compensation capacitors C23–C26, 1 kΩ clamp series and BAV199 clamps; 2861 s) is kept in `results/history/88af369/`,
-and the one before it (schematic of cbb135e, BAT54S clamps, discrete 0.05 % resistors) in `results/history/cbb135e/`.
+`results/` holds the full run (`--jobs 4`, 1903 s) of the A20 schematic (issue #55, branch base d65cc79): KiCad
+10.0.9, ngspice-42, connectivity hash `3046093b…` (`summary.json`), 31 solver fallbacks in `retries.log`. The soft-start
+parts are part of the exported netlist, so every gate sees them. Against the A19 record on `main` 1b11acf, the two
+inrush FAIL rows and the limiter and minimum-rise REPORT rows are replaced by the soft-start gates below; every other
+gate keeps its status. Monte Carlo moves from 27.45 to 26.89 mV and the R01 grid from 13.84 to 13.75 mV because the
+draws follow the netlist part order, which gained twelve parts. Two symmetric 25 ms REF start cases at 12.6 V and
+FF 1 GΩ need the 1.2× slower ramp (30 ms) as the solver fallback, recorded in `reference-startup.csv` `ramp_s`.
+Earlier records are in `results/history/` and in Git history.
 The A15 corner studies are in `results/a15/` (see [A15 corner studies](#a15-corner-studies-issue-37)).
 
 | Gate | Limit | Worst value | Worst vector | Status |
@@ -133,7 +134,7 @@ The A15 corner studies are in `results/a15/` (see [A15 corner studies](#a15-corn
 | Gain / CV unity | ≤0.005 V/V | 0.0050 (0.004999963), centre 0.00103 | g = −1, corner−, 11.4/11.4 V, 50 °C | PASS (at the limit) |
 | Manual offset endpoints / centre | 35 / 15 mV | 22.73 / 3.65 mV | M = −5, corner− | PASS |
 | R01 in supplied order | ≤100 mV, polarity | 13.84 mV; over-range 9.988–11.092 V | id 114, nominal | PASS |
-| Monte Carlo (1000 draws, 10 vectors) | ≤100 mV | 27.56 mV | id 142, draw 457 | PASS |
+| Monte Carlo (1000 draws, 10 vectors) | ≤100 mV | 26.89 mV | id 142 | PASS |
 | REF5/REFN5 incl. FF sink | 12 mV | 8.89 mV | 12.6/12.6 V, 50 °C, corner−, FF 70 Ω | PASS |
 | REF start / excursion | ≤100 ms / ±5.3 V | 47.5 ms / 5.044 V | 11.4 V 50 °C sym / 12.6 V 50 °C pos-first | PASS |
 | Clip onset | 9.90–10.10 V | 10.0124 V | 11.4/12.6 V, Vos −, negative | PASS |
@@ -148,9 +149,12 @@ The A15 corner studies are in `results/a15/` (see [A15 corner studies](#a15-corn
 | Lamps | 0.40–0.65 mA, ≤15 %, ≤10 µA | 0.527–0.535 mA, 0.01 %, 0.005 µA | 50 °C corners | PASS |
 | Healthy-input shift / output short / reversal | <10 mV / ≤60 mA / report | 0.000 mV / 20.09 mA / 2.4 µA | — | PASS / PASS / REPORT |
 | Steady supply per rail | ≤40 mA | 21.31 mA | 12.6 V, 50 °C, overload + | PASS |
-| Inrush (typical DC bias) | ≤150 mA, <40 mA by 100 ms | 5298 / 1739 / 223 / 115 / 47 / 32 mA at 0.001 / 0.1 / 1 / 2 / 5 / 10 ms | 1 µs rise | FAIL |
-| Inrush (MLCC C0 × 1.1, no derating) | same | 5303 / 2226 / 273 / 147 / 72 / 47 mA | 1 µs rise | FAIL |
-| Minimum passing J4 rise time | author decision | 1.52 ms (typical bias) / 1.96 ms (C0 × 1.1) | bisection | REPORT |
+| Inrush, soft-start fitted (typical DC bias) | ≤150 mA, <40 mA by 100 ms | 74 / 74 / 74 / 74 / 74 / 85 mA at 0.001 / 0.1 / 1 / 2 / 5 / 10 ms; 21.3 mA at 100 ms | each VGS(th) corner | PASS |
+| Inrush, soft-start fitted (MLCC C0 × 1.1, no derating) | same | 100 / 100 / 100 / 100 / 99 / 100 mA; 21.3 mA at 100 ms | each VGS(th) corner | PASS |
+| Soft-start rail ramp to 10.9 V | report | 22.4 ms | longest row | REPORT |
+| Soft-start FET \|VGS\| | <12 V | 5.79 V | all rows | PASS |
+| Soft-start FET SOA (single pulse, 50 °C) | ≤5 W peak, Tj ≤150 °C | 0.702 W, 1.68 mJ, Tj 67.5 °C | all rows | PASS (chart readings) |
+| Entry drop at 40 mA (SS14 + FET + fusible +5 %, 11.4 V, 50 °C) | ≤0.538 V | 0.370 V | VGS(th) max | PASS |
 | Thermal | Tj ≤105 °C | 63.1 °C | U3, 50 °C | PASS |
 | Unpowered isolation, rail loss, missing wiper, open sense, latch | ≤10 µA per tip | — | — | NOT RUN |
 
@@ -184,28 +188,25 @@ rest. Every general (1 %) resistor stays nominal in that corner, although LIMITS
 adverse tolerance the corner fails by 12.8 ppm (A15 below). Unmodelled ratio errors (pot end resistance, board leakage,
 the ACAS 1000 h relative drift of up to 0.05 %) add to that.
 
-### Inrush: a decision for the author
+### Inrush: soft-start fitted (A20, issue #55)
 
-LIMITS.md requires ≤150 mA per rail but gives no J4 rise time. With the revised capacitors the limit is met only when
-J4 rises in at least 1.52 ms (typical DC-bias capacitance) or 1.96 ms (every MLCC at C0 × 1.1, no bias derating);
-a hot-plug edge of 1 µs gives 5.3 A per rail, set by the SS14 and the 2.2 Ω fusible element alone. Which rise time
-the specification assumes is not chosen here.
+LIMITS.md requires ≤150 mA per rail but gives no J4 rise time. Without a limiter a 1 µs hot-plug edge drew 5.3 A per
+rail (set by the SS14 and the 2.2 Ω fusible element alone), and the limit held only for rises of 1.52 ms (typical
+bias) or 1.96 ms (C0 × 1.1). The owner chose the A15 retuned soft-start over a rise-time rule. After each SS14 an
+AO3401A (Q1, +12 V) or AO3400A (Q2, −12 V) carries the rail; its gate has 470 nF to the source, 10 nF + 10 kΩ to the
+drain (Miller ramp) and 220 kΩ each to AGND and to the source, which sets |VGS| to about 6.3 V in steady state. The
+gate sits at about 0.26 V when J4 steps (12.6 V × 10 nF / 480 nF), below the 0.5 V minimum |VGS(th)|. The standing gate
+bias is about 29 µA per rail.
 
-Limiter feasibility (`limiter.py`, `results/limiter.csv`, capacitors at C0 × 1.1). The present entry drops 0.369 V at
-40 mA (11.4 V, 50 °C, fusible +5 %) against the 0.538 V allocation (0.45 V + 40 mA × 2.2 Ω), so 0.17 V is spare.
+The gate run above passes inrush at every rise and VGS(th) corner, and the A15 study adds passive tolerance corners
+(72 of 72 PASS, worst 113.8 mA). The cost is a rail ramp of up to 22.4 ms instead of under 1 ms. The REF start gate
+therefore adds symmetric 25 ms ramp cases, and the slowest still settles at 47.5 ms. The SOA gate uses the AOS Fig. 10
+single-pulse limit and the Fig. 11 ZthJA at 100 ms (25 °C/W) for 1 in² of 2 oz copper. Those are chart readings; the
+A22 land sets the real copper (NEEDS BENCH). The SS14 stays for reverse protection, because a FET body diode would
+conduct the inrush.
 
-| Option | Peak at 1 µs / 1 ms J4 rise | Drop at 40 mA | Verdict |
-| --- | --- | --- | --- |
-| Larger series resistance | needs 82 Ω (1 µs), 55 Ω (1 ms); 2.2 Ω passes from 2 ms | 3.80 V / 2.65 V | infeasible: 5–7× over the drop budget |
-| BJT current limit at 150 mA | — (VBE 0.6 V / 150 mA = 4 Ω sense) | about 0.63 V | over budget; base drive also spends the 40 mA |
-| Gate-RC/Miller soft-start MOSFET after each SS14 (generic level-1 models, 220 nF G–S, 22 nF + 10 kΩ G–D, 100 kΩ gate bias) | 88 mA at every rise time | 0.374 V (+5 mV) | feasible within both budgets |
-
-Trade-off of the soft-start: about five parts per rail (P-channel on +12 V, N-channel on −12 V, gate RC, Miller
-capacitor with its resistor), about 63 µA standing gate-bias current per rail (12.6 V across 200 kΩ), a rail ramp of about 6 ms instead of
-<1 ms (the REF start gate counts from the end of the rail ramp and has 52 ms margin), MOSFET SOA during the ramp
-(about ½CV² = 1.7 mJ per rail) and a new owner-bundle evidence chain. The SS14 must stay for reverse protection: a
-reverse-protection-oriented FET body diode would conduct the inrush. Without a limiter the circuit passes only if
-the author fixes the J4 rise time at ≥2 ms (or ≥1.52 ms accepting the typical bias curve).
+A re-plug soon after a dropout is not covered: the 470 nF gate capacitor keeps the FET on, so the A15 reconnection
+cases still fail (below).
 
 ### Unpowered isolation: why NOT RUN
 
@@ -300,38 +301,34 @@ TMUX7412F orientation from `spec.py`: every jack tip is on a source pin (S1 IN_T
 every protected internal node on a drain pin (D1 IN_PROT, D2 CV_PROT, D3 OUT_DRV, D4 OUT_SENSE), so the fault-protected
 source terminal faces the jack as intended.
 
-### Inrush depends on the J4 rise; supply impedance helps little
+### Inrush with the soft-start passes every cold rise; a fast re-plug still fails
 
-| J4 rise | Peak per rail, typical bias / no derating | Status |
+| Case (soft-start fitted, VGS(th) minimum) | Peak per rail | Status |
 | --- | --- | --- |
-| 1 µs, ideal source | 5.30 A | FAIL |
-| 1 µs, 1 µH + 0.3 Ω supply and ribbon | about 4.58 A | FAIL |
-| 1 ms | 224 / 277 mA | FAIL |
-| 1.5 ms | 152 / 193 mA | FAIL |
-| 2 ms | 115 / 152 mA | PASS / FAIL |
-| 5 ms | 48 / 76 mA | PASS |
+| J4 rise 1 µs to 5 ms, ideal source or 0.3–2 µH with 0.1–0.5 Ω, typical bias and C0 × 1.1 | ≤150 mA | PASS (30 rows) |
+| One rail 50 ms late, or one rail missing | ≤150 mA | PASS (4 rows) |
+| Dropout 1 / 10 / 100 ms, then a 1 µs reconnect (1 µH, 0.3 Ω) | 1.39 / 3.99 / 0.19 A | FAIL |
 
-Unequal and missing rails give the same per-rail peaks (the supply bench loads are ground-referenced, so cross-rail
-paths through the amplifiers are not represented). Reconnecting after a 1/10/100 ms dropout with a 1 µs edge peaks at
-1.41/4.08/4.64 A. The reference branch (REF5050, U1C/U1D, C3–C5) draws 29.1 mA on VCC and 3.5 mA on VEE while starting
-from 3 V over 1 ms, which adds to the supply-bench figures. C1/C2 are about 3.2 µF typical at 12.6 V (2.4 µF low
-estimate); C5 is about 7.3 µF at 5 V, inside the REF5050 1–50 µF output range.
+Before A20 the worst row was 5.30 A at a 1 µs rise. During a short dropout the board rails discharge through the load,
+but the gate capacitor holds |VGS| near 6 V (time constant about 470 nF × 110 kΩ = 52 ms), so the FET is still on when
+J4 returns. A diode from AGND to each gate only clamps the gate after the rail has collapsed. In an unrecorded trial it
+fixed the 100 ms row and left the 1 ms and 10 ms rows unchanged. A fast re-plug therefore needs an active gate reset,
+which is an owner decision. The reference branch (REF5050, U1C/U1D, C3–C5) draws 29.1 mA on VCC and 3.5 mA on VEE while
+starting from 3 V over 1 ms, which adds to the supply-bench figures.
 
-### Soft-start with real parts is feasible after retuning (not adopted)
+### Soft-start corners: the as-built network passes (A20)
 
-AO3401A (P-channel, +12 V) and AO3400A (N-channel, −12 V) after each SS14, as datasheet-fitted level-1 models at
-VGS(th) minimum, typical and maximum, J4 rises of 1 µs, 100 µs, 1 ms and 10 ms, capacitors at typical bias and
-C0 × 1.1:
+AO3401A and AO3400A as datasheet-fitted level-1 models at VGS(th) minimum, typical and maximum. J4 rises of 1 µs,
+100 µs, 1 ms and 10 ms, with capacitors at typical bias and at C0 × 1.1. The passive corners are nominal, kick
+(Cgs −10 %, Cgd +10 %) and fast (Cgs −10 %, Cgd −10 %, gate resistors −1 % / +1 %).
 
 | Gate network (G–S, G–D, gate bias) | Rows passing | Worst peak | FET energy / peak power | Max \|VGS\| | Ramp | Drop at 40 mA |
 | --- | --- | --- | --- | --- | --- | --- |
-| 220 nF, 22 nF, 100 kΩ (generic, from `limiter.py`) | 12 of 24 | 515 mA | 1.62 mJ / 4.31 W | 6.15 V | ≤9.3 ms | 0.370 V |
-| 470 nF, 10 nF, 220 kΩ (retuned) | 24 of 24 | 111 mA | 1.70 mJ / 0.72 W | 5.79 V | ≤20.9 ms | 0.370 V |
+| 470 nF, 10 nF + 10 kΩ, 220 kΩ (fitted, A20) | 72 of 72 | 113.8 mA | 1.73 mJ / 0.72 W | 5.95 V | ≤22.4 ms | 0.370 V |
+| 220 nF, 22 nF, 100 kΩ (generic, A15, not fitted) | 12 of 24 | 515 mA | 1.62 mJ / 4.31 W | 6.15 V | ≤9.3 ms | 0.370 V |
 
-The present entry drops 0.369 V against the 0.538 V budget. The generic network fails with real low-threshold
-parts because its capacitive divider lifts the gate to about 1.15 V at the edge. AO3401A SOA (10 ms line about
-0.4–0.5 A at 10 V) and its transient thermal impedance (about 2.4 K rise) cover the ramp, read from typical
-curves. These parts have no owner bundle yet; this is an architecture option for the author, not a fitted change.
+The generic network failed with real low-threshold parts because its capacitive divider lifts the gate to about
+1.15 V at the edge.
 
 ### A14 candidates
 
