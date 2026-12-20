@@ -923,9 +923,11 @@ def inrush_case(rise, cap_model, icc, iee, vth='typ'):
            'pos_at_100ms_A': abs(r['ip100']), 'neg_at_100ms_A': abs(r['in100']),
            'fet_peak_power_W': max(r['ppk'], r['pnk']), 'fet_energy_mJ': max(r['ep'], r['en']) * 1e3,
            'vgs_extreme_V': max(abs(r['vgsp']), abs(r['vgspx']), abs(r['vgsn']), abs(r['vgsnx'])),
-           'ramp_to_10v9_ms': max(r.get('t95', float('nan')), r.get('t95n', float('nan'))) * 1e3}
+           'ramp_to_10v9_ms': max(r.get('t95', math.inf), r.get('t95n', math.inf)) * 1e3}
+    # A rail that never crosses 10.9 V has no t95/t95n; the ramp is then inf and the row fails.
     row['pass'] = int(max(row['peak_pos_A'], row['peak_neg_A']) <= 0.150
-                      and max(row['pos_at_100ms_A'], row['neg_at_100ms_A']) < 0.040)
+                      and max(row['pos_at_100ms_A'], row['neg_at_100ms_A']) < 0.040
+                      and math.isfinite(row['ramp_to_10v9_ms']))
     return row
 
 
@@ -1449,7 +1451,7 @@ def main():
                                   'in this bench (the A15 reference study reports the latter).'))
             ramp = max(r['ramp_to_10v9_ms'] for r in inr)
             gates.append(gate('Soft-start rail ramp, J4 start to |rail| 10.9 V (report)', 'report', f'{ramp:.1f} ms (longest)',
-                              'all inrush rows', 'REPORT', FID_SUP,
+                              'all inrush rows', 'REPORT' if math.isfinite(ramp) else 'FAIL', FID_SUP,
                               'The REF start gate adds a 25 ms rail ramp case for this slower start.'))
             vgs = max(r['vgs_extreme_V'] for r in inr)
             gates.append(gate('Soft-start FET gate-source voltage', '|VGS| < 12 V (AO3401A/AO3400A absolute maximum)', f'{vgs:.2f} V',
