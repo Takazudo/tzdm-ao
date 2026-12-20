@@ -103,10 +103,8 @@ ROUTINGS = {'a4': dict(plane='In1.Cu', inner='In2.Cu', critical_first=False, ses
 # use either side). extra_critical: the jack-protection series and termination parts locked at their U5 pins.
 # big_early: test pads, then the large leftovers before the 0603s. late_place: a part the greedy pass strands is
 # placed against the refined state. gnd_via: both sides kept clear at the U5.3 ground via, which agnd_first fans out
-# before its neighbours claim the room. link_skipped: a decoupler with no straight stub
-# gets its own grid path to the pin, added after the routing ('before' walled off the RV1 corner and did not route).
+# before its neighbours claim the room.
 A22 = dict(ROUTINGS['a18'], soft_start=True, late_place=True, big_early=True, agnd_first=('U5',), gnd_via=[('U5', '3')],
-           link_skipped='after',
            extra_critical=[('R9', [('U5', '13')]), ('R10', [('U5', '13')]), ('R7', [('U5', '16')]),
                            ('R8', [('U5', '16')])])
 ROUTINGS['a22'] = dict(A22, ses='tzdm-ao-1u-a22.ses')

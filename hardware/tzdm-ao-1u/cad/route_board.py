@@ -367,36 +367,6 @@ def decoupler_stubs(board):
     return done, skipped
 
 
-def link_skipped(board, refs):
-    """A22: a decoupler that found no straight stub (C12, whose U2.11 tip faces the RV1 pins) is joined to its supply
-    pin by the shortest grid path before freerouting, through vias if need be, and locked."""
-    grid = maze.Grid(board, net_class)
-    out = []
-    for ref in refs:
-        fp = board.FindFootprintByReference(ref)
-        m = re.fullmatch(r'(U\d) (VCC|VEE) decoupling', _role(fp))
-        if not m:
-            continue
-        rail = '/AO/' + m.group(2)
-        u = board.FindFootprintByReference(m.group(1))
-        pin = sorted((p for p in u.Pads() if p.GetNetname() == rail), key=lambda p: p.GetNumber())[0]
-        cpad = next(p for p in fp.Pads() if p.GetNetname() == rail)
-        width = grid.width(rail)
-        blocked = [grid.mask(rail, ly, width / 2) for ly in maze.LAYERS]
-        path = maze.astar(grid, blocked, grid.via_mask(rail), [grid.copper([cpad], ly) for ly in maze.LAYERS],
-                          [grid.copper([pin], ly) for ly in maze.LAYERS])
-        if path is None:
-            out.append((ref, f'{u.GetReference()}.{pin.GetNumber()}', None, None))
-            continue
-        added = maze.commit(grid, board, rail, path, width)
-        for it in added:
-            it.SetLocked(True)
-        length = sum(pcbnew.ToMM(t.GetLength()) for t in added if t.GetClass() == 'PCB_TRACK')
-        out.append((ref, f'{u.GetReference()}.{pin.GetNumber()}', round(length, 2),
-                    sum(t.GetClass() == 'PCB_VIA' for t in added)))
-    return out
-
-
 # OUT_SENSE: R17.1 (Kelvin sense series resistor at U3) to the switch pin U5.5, pre-routed on the inner routing layer
 # along the first clear lane from the top edge, so the sense return crosses the card once beside the AGND plane.
 TOP_LANES = [round(L.BOARD_Y[0] + 0.6 + 0.05 * k, 2) for k in range(0, 360)]
@@ -835,9 +805,6 @@ def import_ses(board, ses):
         return pcbnew.ImportSpecctraSES(board, str(mapped))
 
 
-SKIPPED = []   # decouplers decoupler_stubs left to the router (link_skipped joins them before or after routing)
-
-
 def prepare(board):
     add_planes(board)
     stubs, skipped = decoupler_stubs(board)
@@ -849,9 +816,6 @@ def prepare(board):
     if stubs or skipped or lane:
         print(f'decoupler stubs (cap, pin, mm, vias) {stubs}; left to the router {skipped}; OUT_SENSE lane {lane}; '
               f'SW_EN bridge {bridge}')
-    SKIPPED[:] = skipped
-    if skipped and L.ROUTINGS[L.ROUTING].get('link_skipped') == 'before':
-        print('decoupler links (cap, pin, mm, vias)', link_skipped(board, skipped))
     return kel, done
 
 
@@ -897,9 +861,6 @@ def main():
     if L.ROUTINGS[L.ROUTING].get('negotiated'):
         print('dangling removed after the finisher', remove_dangling(board, overlap=True))   # stubs of partly ripped nets
         assert not maze.open_nets(board), maze.open_nets(board)
-    if L.ROUTINGS[L.ROUTING].get('link_skipped') == 'after':
-        # the skipped decouplers' dedicated paths go in last, through what the routed board leaves free
-        print('decoupler links (cap, pin, mm, vias)', link_skipped(board, SKIPPED))
     print('FET drain copper', fet_copper(board))
     add_pours(board)
     print('silk', {k: v for k, v in silk.finish(board).items() if k != 'shown'})

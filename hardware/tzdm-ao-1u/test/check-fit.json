@@ -22,8 +22,8 @@
    "drc_types": [],
    "drc_violations": 0,
    "face_margin": 0.4,
-   "footprints": 97,
-   "front": 36,
+   "footprints": 109,
+   "front": 35,
    "panel": [
     70.8,
     39.65
@@ -31,7 +31,7 @@
    "panel_drc_violations": 0,
    "parity": 0,
    "rail_margin": 0.45,
-   "rear": 61,
+   "rear": 74,
    "tht": [
     "J1",
     "J2",
@@ -54,17 +54,17 @@
   },
   "overlapping courtyard": {
    "first": [
-    "drc: courtyards_overlap ['Footprint C8', 'Footprint J2']"
+    "drc: courtyards_overlap ['Footprint C7', 'Footprint C8']"
    ],
    "rejected": true,
-   "total": 5
+   "total": 20
   },
   "shifted jack": {
    "first": [
     "axis: J3 is 0.300 mm from panel hole B_J3"
    ],
    "rejected": true,
-   "total": 24
+   "total": 25
   },
   "wrong footprint": {
    "first": [

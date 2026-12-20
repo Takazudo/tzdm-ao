@@ -20,32 +20,27 @@
  },
  "closest_depth_overlapping_pairs": [
   [
-   "R15",
-   "RV2",
-   0.17
+   "D6",
+   "RV1",
+   0.175
   ],
   [
    "D7",
+   "RV1",
+   0.175
+  ],
+  [
+   "D17",
    "RV2",
    0.175
   ],
   [
-   "D8",
-   "RV1",
-   0.175
+   "D16",
+   "RV2",
+   0.25
   ],
   [
-   "R20",
-   "RV1",
-   0.195
-  ],
-  [
-   "C13",
-   "RV1",
-   0.27
-  ],
-  [
-   "C1",
+   "C2",
    "J3",
    0.288
   ],
@@ -58,6 +53,11 @@
    "C21",
    "U5",
    0.395
+  ],
+  [
+   "C20",
+   "U4",
+   0.407
   ]
  ],
  "collisions_board": [],
@@ -75,7 +75,7 @@
   "installed_worst_governed_by": "J4.cable-bend",
   "rear_smt_top": 12.24
  },
- "envelopes": 97,
+ "envelopes": 109,
  "fails": [],
  "front_gap_min": 1.0,
  "front_gap_worst_part": "RV1",
@@ -92,7 +92,7 @@
   "Light guides, knobs and the plug barrels are not modelled; no fit is proven by this model."
  ],
  "inputs": {
-  "board_sha256": "f00d72b3775c70a2724f43fdf3c99e4e86655f1905da073069cccb3d482e2c86",
+  "board_sha256": "8ce46b97c375b7178b7940d3c24f671b52355d1be881b0373f50266129e1ae06",
   "geometry_sha256": "a7176028403419f2e7fcffb4279f68bc84bc78654e4d3ca879851974b67785fe",
   "panel_sha256": "1e3af1b0ad42112a8eef298609474df8144a9d51b89a586f6104a19001b913cc",
   "source_sha256": "43be1dbbcf42174646994e5944fd2836822c8ddf366de5f0884845269eeab1fd"
@@ -130,7 +130,7 @@
    "offset_to_bore": 0.0
   },
   "D19": {
-   "column_clearance_min": 2.2,
+   "column_clearance_min": 1.37,
    "column_length": 8.6,
    "courtyard_envelope_overlaps": [],
    "guide_d": 1.8,
@@ -138,7 +138,7 @@
    "offset_to_bore": 0.0
   },
   "D20": {
-   "column_clearance_min": 2.2,
+   "column_clearance_min": 1.12,
    "column_length": 8.8,
    "courtyard_envelope_overlaps": [],
    "guide_d": 1.8,
@@ -180,7 +180,11 @@
     "C23",
     "C24",
     "C25",
-    "C26"
+    "C26",
+    "C27",
+    "C28",
+    "C29",
+    "C30"
    ]
   },
   "envelope-C_1206_3216Metric": {
@@ -231,7 +235,13 @@
     "R27",
     "R28",
     "R29",
-    "R30"
+    "R30",
+    "R31",
+    "R32",
+    "R33",
+    "R34",
+    "R35",
+    "R36"
    ]
   },
   "envelope-R_0805_2012Metric": {
@@ -289,7 +299,9 @@
    "fidelity": "envelope",
    "refs": [
     "D3",
-    "D4"
+    "D4",
+    "Q1",
+    "Q2"
    ]
   },
   "envelope-TI_RRP0016A": {
