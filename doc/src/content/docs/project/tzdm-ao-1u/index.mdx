@@ -4,7 +4,7 @@ description: "Intellijel 1U at 14HP: routed four-layer board, FR-4 panel, depth 
 sidebar_position: 3
 ---
 
-One [shared channel](/docs/architecture/overview/) on ±12 V. **Unverified · physical hold**. Routed and DRC-clean, with fab data for review. Nothing is ordered, fitted or bench-proven. [Parts list (BOM)](/docs/project/tzdm-ao-1u/bom/)
+One [shared channel](/docs/architecture/overview/) on ±12 V. **Unverified · physical hold**. Revision A18 (silk "rev A18"), routed and DRC-clean, with fab data for review. Nothing is ordered, fitted or bench-proven. [Parts list (BOM)](/docs/project/tzdm-ao-1u/bom/)
 
 ## 14HP selected: 10HP is 2.20 mm short and 12HP did not route
 
@@ -15,16 +15,32 @@ The smallest part arrangement needs 51.90 mm with A2 allowances, 2.20 mm more th
 | Item | Value |
 | --- | --- |
 | Board | 70.00 × 21.60 mm, 4 layers, 0.8 mm (JLC04081H-3313), In2 one AGND plane over 86 % of the board, directly behind the rear ICs and feedback parts |
-| Parts | 91 fitted on 32 lines plus 6 test pads; 34 front, 63 rear |
+| Parts | 91 fitted on 32 lines plus 6 test pads; 35 front, 62 rear |
 | Panel | 70.80 × 39.65 mm, 1.6 mm FR-4, 13 NPTH holes, silk only |
 | Support | Three jack nuts; the bushingless pots carry no panel load. Card stiffness NEEDS BENCH |
 | Assembly | JLC Standard PCBA, two sides; 29 THT joints, selective or hand soldered |
 
-## 3D view: the merged assembly, with envelopes for part bodies
+## A18 layout: decoupler and sense routes shortened; four routes got longer
+
+A18 re-placed the board with decoupler groups and re-routed it. Measured on the routed copper ([#40](https://github.com/Takazudo/tzdm-ao/issues/40)):
+
+| Path | Before (A10) | A18 |
+| --- | --- | --- |
+| Bypass-route mean, ten 100 nF decouplers | 6.12 mm | 4.16 mm |
+| C3 → U6.2 | 11.8 mm | 2.8 mm |
+| OUT_SENSE | 61 mm, 8 vias | 44.5 mm, 2 vias |
+| REF_OUT | 20.6 mm | 30.9 mm (accepted) |
+| C12 → U2.11 | 11.7 mm, 2 vias | 21.7 mm, 4 vias (RV1 pins block the pin; accepted) |
+| ATTEN_SJ | 12.6 mm, 2 vias | 17.7 mm, 3 vias (accepted) |
+| CV_PROT | 18.0 mm | 38.8 mm (accepted) |
+
+The four accepted regressions and the J4 end-stop zones, still occupied by TP2/TP4 and C4/TP3, are listed for a later re-pack in [next actions](/docs/project/next-actions/). Copper images: [top before](https://github.com/Takazudo/tzdm-ao/blob/a88ad1f1ffccf3c2e1b212bdb3da1163dd89e0db/hardware/tzdm-ao-1u/cad/drawings/a18/before-top.png) · [top after](https://github.com/Takazudo/tzdm-ao/blob/a88ad1f1ffccf3c2e1b212bdb3da1163dd89e0db/hardware/tzdm-ao-1u/cad/drawings/a18/after-top.png) · [rear before](https://github.com/Takazudo/tzdm-ao/blob/a88ad1f1ffccf3c2e1b212bdb3da1163dd89e0db/hardware/tzdm-ao-1u/cad/drawings/a18/before-bottom.png) · [rear after](https://github.com/Takazudo/tzdm-ao/blob/a88ad1f1ffccf3c2e1b212bdb3da1163dd89e0db/hardware/tzdm-ao-1u/cad/drawings/a18/after-bottom.png) · [In1](https://github.com/Takazudo/tzdm-ao/blob/a88ad1f1ffccf3c2e1b212bdb3da1163dd89e0db/hardware/tzdm-ao-1u/cad/drawings/a18/after-in1.png) · [In2](https://github.com/Takazudo/tzdm-ao/blob/a88ad1f1ffccf3c2e1b212bdb3da1163dd89e0db/hardware/tzdm-ao-1u/cad/drawings/a18/after-in2.png)
+
+## 3D view: the A18 assembly with drawing-derived pots, jacks and header
 
 <iframe src="/viewer/tzdm-ao-1u/" title="tzdm-ao-1u interactive 3D viewer" loading="lazy" width="100%" height="760" style={{ border: "0", display: "block" }} />
 
-The viewer shows the merged assembly export: board and panel from KiCad, and each part as its courtyard extruded to a sourced height. Those envelopes are not manufacturer models; the shared pot and jack models are not dimensionally faithful, so they are left out. Board-only and panel-only exports add the silkscreen. Nothing is downloaded until you press **Load 3D model**. The viewer recomputes each file's SHA-256 and refuses one that differs from the hash pinned at build time. Without WebGL it shows the KiCad renders. [Open the larger viewer](/viewer/tzdm-ao-1u/)
+The viewer opens on the A18 assembly: board and panel from KiCad, the PTV09A-4025F pots, WQP518MA jacks, PZ254V-12-10P header and 0402 lamps built from their manufacturer drawings, and every other part as a labelled envelope at its sourced height. None of these are manufacturer models; scaled dimensions are listed as holds, and the model is a fit-check aid, not fit proof. The board-only and panel-only views add the silkscreen, including "rev A18". Nothing is downloaded until you press **Load 3D model**. The viewer recomputes each file's SHA-256 and refuses one that differs from the hash pinned at build time. Without WebGL it shows the KiCad renders. [Open the larger viewer](/viewer/tzdm-ao-1u/)
 
 ## Depth: 18.3 mm bare, 38.0 mm installed (nominal)
 
@@ -36,6 +52,6 @@ Worst case is 18.75 mm bare and 41.15 mm with a mated Würth 61201023021 strain-
 
 ## Sources at the merged commit
 
-[CAD and fab outputs](https://github.com/Takazudo/tzdm-ao/tree/87fd1db394203742eb94a089134e1973b212f10a/hardware/tzdm-ao-1u/cad) · [Mechanical report](https://github.com/Takazudo/tzdm-ao/blob/87fd1db394203742eb94a089134e1973b212f10a/hardware/tzdm-ao-1u/test/mechanical.md) · [Board review](https://github.com/Takazudo/tzdm-ao/blob/87fd1db394203742eb94a089134e1973b212f10a/hardware/tzdm-ao-1u/test/board-review.md) · [Routing attempts](https://github.com/Takazudo/tzdm-ao/blob/87fd1db394203742eb94a089134e1973b212f10a/hardware/tzdm-ao-1u/test/routing-attempts.md) · [Test register](https://github.com/Takazudo/tzdm-ao/tree/87fd1db394203742eb94a089134e1973b212f10a/hardware/tzdm-ao-1u/test) · [Release hold](https://github.com/Takazudo/tzdm-ao/blob/87fd1db394203742eb94a089134e1973b212f10a/hardware/tzdm-ao-1u/release/README.md)
+[CAD and fab outputs](https://github.com/Takazudo/tzdm-ao/tree/a88ad1f1ffccf3c2e1b212bdb3da1163dd89e0db/hardware/tzdm-ao-1u/cad) · [Mechanical report](https://github.com/Takazudo/tzdm-ao/blob/a88ad1f1ffccf3c2e1b212bdb3da1163dd89e0db/hardware/tzdm-ao-1u/test/mechanical.md) · [Board review](https://github.com/Takazudo/tzdm-ao/blob/a88ad1f1ffccf3c2e1b212bdb3da1163dd89e0db/hardware/tzdm-ao-1u/test/board-review.md) · [Routing attempts](https://github.com/Takazudo/tzdm-ao/blob/a88ad1f1ffccf3c2e1b212bdb3da1163dd89e0db/hardware/tzdm-ao-1u/test/routing-attempts.md) · [Test register](https://github.com/Takazudo/tzdm-ao/tree/a88ad1f1ffccf3c2e1b212bdb3da1163dd89e0db/hardware/tzdm-ao-1u/test) · [Release hold](https://github.com/Takazudo/tzdm-ao/blob/a88ad1f1ffccf3c2e1b212bdb3da1163dd89e0db/hardware/tzdm-ao-1u/release/README.md)
 
 [BOM](/docs/project/tzdm-ao-1u/bom/) · [Next actions](/docs/project/next-actions/) · [Compare variants](/docs/project/)

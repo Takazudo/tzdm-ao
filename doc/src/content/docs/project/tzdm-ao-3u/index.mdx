@@ -4,7 +4,7 @@ description: "Eurorack 3U at 4HP: routed four-layer card, FR-4 panel, depth stac
 sidebar_position: 4
 ---
 
-One [shared channel](/docs/architecture/overview/) on ±12 V. **Unverified · physical hold**. Routed and DRC-clean, with fab data for review. Nothing is ordered, fitted or bench-proven. [Parts list (BOM)](/docs/project/tzdm-ao-3u/bom/)
+One [shared channel](/docs/architecture/overview/) on ±12 V. **Unverified · physical hold**. Card revision A18 (title block and silk "A18"), routed and DRC-clean, with fab data for review. Nothing is ordered, fitted or bench-proven. [Parts list (BOM)](/docs/project/tzdm-ao-3u/bom/)
 
 ## 4HP selected: 2HP is 2.55 mm short and 3HP did not route
 
@@ -20,11 +20,23 @@ At 2HP the pot courtyard margin to the card edge is −2.55 mm per side. 3HP pas
 | Support | Three jack nuts and one M3 × 9.0 mm hex standoff at MH1 |
 | Assembly | JLC Standard PCBA in a 5 × 1 array; 29 THT joints, selective or hand soldered |
 
-## 3D view: the merged card and panel, without part bodies
+## A18 layout: U1 moved beside the jacks and the input paths shortened
+
+A18 moved U1 next to J1–J3 and re-routed the card ([#40](https://github.com/Takazudo/tzdm-ao/issues/40)):
+
+| Path | Before (A5) | A18 |
+| --- | --- | --- |
+| IN_PROT | 99 mm | 29 mm |
+| CV_PROT | 106 mm | 27 mm |
+| REF_OUT | 80 mm | 28 mm |
+
+Both A16 J4 end-stop zones are now clear, and the silk adds a RED STRIPE legend beside J4. Images: [U1 area before and after](https://github.com/Takazudo/tzdm-ao/blob/a88ad1f1ffccf3c2e1b212bdb3da1163dd89e0db/hardware/tzdm-ao-3u/cad/drawings/a18/before-after-u1-area.png) · [protected input nets before and after](https://github.com/Takazudo/tzdm-ao/blob/a88ad1f1ffccf3c2e1b212bdb3da1163dd89e0db/hardware/tzdm-ao-3u/cad/drawings/a18/before-after-nets.png)
+
+## 3D view: the A18 assembly with drawing-derived pots, jacks and header
 
 <iframe src="/viewer/tzdm-ao-3u/" title="tzdm-ao-3u interactive 3D viewer" loading="lazy" width="100%" height="760" style={{ border: "0", display: "block" }} />
 
-The viewer shows the merged card and panel exports with pads, mask and silkscreen. The card export has no component bodies: 64 card parts have no stock 3D model, and the shared pot and jack models are not dimensionally faithful. The panel sits 9.0 mm in front of the card face, as in the layout; no 3U assembly was exported. Nothing is downloaded until you press **Load 3D model**. The viewer recomputes each file's SHA-256 and refuses one that differs from the hash pinned at build time. Without WebGL it shows the KiCad renders. [Open the larger viewer](/viewer/tzdm-ao-3u/)
+The viewer opens on the A18 assembly: card and panel from KiCad, the PTV09A-4025F pots, WQP518MA jacks, PZ254V-12-10P header and 0402 lamps built from their manufacturer drawings, and every other part, the M3 standoff and the mated socket as labelled envelopes. None of these are manufacturer models; scaled dimensions are listed as holds, and the model is a fit-check aid, not fit proof. The card-and-panel view is the plain KiCad export with pads, mask and silkscreen, the panel 9.0 mm in front of the card face. Nothing is downloaded until you press **Load 3D model**. The viewer recomputes each file's SHA-256 and refuses one that differs from the hash pinned at build time. Without WebGL it shows the KiCad renders. [Open the larger viewer](/viewer/tzdm-ao-3u/)
 
 ## Depth: 18.3 mm bare, 38.0 mm installed (nominal)
 
@@ -36,6 +48,6 @@ Worst case is 18.9 mm bare and 41.3 mm with a mated Würth 61201023021 strain-re
 
 ## Sources at the merged commit
 
-[CAD and fab outputs](https://github.com/Takazudo/tzdm-ao/tree/87fd1db394203742eb94a089134e1973b212f10a/hardware/tzdm-ao-3u/cad) · [Mechanical report](https://github.com/Takazudo/tzdm-ao/blob/87fd1db394203742eb94a089134e1973b212f10a/hardware/tzdm-ao-3u/cad/MECHANICAL.md) · [Board review](https://github.com/Takazudo/tzdm-ao/blob/87fd1db394203742eb94a089134e1973b212f10a/hardware/tzdm-ao-3u/cad/BOARD-REVIEW.md) · [Routing record](https://github.com/Takazudo/tzdm-ao/blob/87fd1db394203742eb94a089134e1973b212f10a/hardware/tzdm-ao-3u/cad/route/ROUTING.md) · [Test register](https://github.com/Takazudo/tzdm-ao/tree/87fd1db394203742eb94a089134e1973b212f10a/hardware/tzdm-ao-3u/test) · [Release hold](https://github.com/Takazudo/tzdm-ao/blob/87fd1db394203742eb94a089134e1973b212f10a/hardware/tzdm-ao-3u/release/README.md)
+[CAD and fab outputs](https://github.com/Takazudo/tzdm-ao/tree/a88ad1f1ffccf3c2e1b212bdb3da1163dd89e0db/hardware/tzdm-ao-3u/cad) · [Mechanical report](https://github.com/Takazudo/tzdm-ao/blob/a88ad1f1ffccf3c2e1b212bdb3da1163dd89e0db/hardware/tzdm-ao-3u/cad/MECHANICAL.md) · [Board review](https://github.com/Takazudo/tzdm-ao/blob/a88ad1f1ffccf3c2e1b212bdb3da1163dd89e0db/hardware/tzdm-ao-3u/cad/BOARD-REVIEW.md) · [Routing record](https://github.com/Takazudo/tzdm-ao/blob/a88ad1f1ffccf3c2e1b212bdb3da1163dd89e0db/hardware/tzdm-ao-3u/cad/route/ROUTING.md) · [Test register](https://github.com/Takazudo/tzdm-ao/tree/a88ad1f1ffccf3c2e1b212bdb3da1163dd89e0db/hardware/tzdm-ao-3u/test) · [Release hold](https://github.com/Takazudo/tzdm-ao/blob/a88ad1f1ffccf3c2e1b212bdb3da1163dd89e0db/hardware/tzdm-ao-3u/release/README.md)
 
 [BOM](/docs/project/tzdm-ao-3u/bom/) · [Next actions](/docs/project/next-actions/) · [Compare variants](/docs/project/)
