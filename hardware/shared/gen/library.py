@@ -104,6 +104,8 @@ FOOTPRINTS = [
     ('R_0805_2012Metric', 'stock', 'Resistor_SMD.pretty/R_0805_2012Metric'),
     ('C_0603_1608Metric', 'stock', 'Capacitor_SMD.pretty/C_0603_1608Metric'),
     ('TSSOP-8_4.4x3mm_P0.65mm', 'stock', 'Package_SO.pretty/TSSOP-8_4.4x3mm_P0.65mm'),
+    # A22 (#57): OPA4197IDR (TI D0014A, SOIC-14) package trial for U1-U3; same pin numbering as the PW package.
+    ('SOIC-14_3.9x8.7mm_P1.27mm', 'stock', 'Package_SO.pretty/SOIC-14_3.9x8.7mm_P1.27mm'),
     ('MSOP-8_3x3mm_P0.65mm', 'stock', 'Package_SO.pretty/MSOP-8_3x3mm_P0.65mm'),
     ('D_SMA', 'stock', 'Diode_SMD.pretty/D_SMA'),
     ('PinHeader_2x05_P2.54mm_Vertical', 'stock', 'Connector_PinHeader_2.54mm.pretty/PinHeader_2x05_P2.54mm_Vertical'),

@@ -210,6 +210,14 @@
       ]
     },
     {
+      "footprint": "SOIC-14_3.9x8.7mm_P1.27mm",
+      "from": "stock:Package_SO.pretty/SOIC-14_3.9x8.7mm_P1.27mm",
+      "source_sha256": "a885b619b22880c9559522d2bf865b059d80453b95a98defc9e6ceef284da1fc",
+      "models": [
+        "${KICAD10_3DMODEL_DIR}/Package_SO.3dshapes/SOIC-14_3.9x8.7mm_P1.27mm.step"
+      ]
+    },
+    {
       "footprint": "MSOP-8_3x3mm_P0.65mm",
       "from": "stock:Package_SO.pretty/MSOP-8_3x3mm_P0.65mm",
       "source_sha256": "c85207be7edf4b5e1a128249fb05f91b67d622f536fc832d7a9f2a7f1e9a1223",
