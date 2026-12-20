@@ -28,8 +28,8 @@
       "PadToTrack": 0.12,
       "TrackToTrack": 0.2,
       "MinLineWidth": 0.15,
-      "TrackToRegion": 0.12,
-      "RegionToRegion": 0.12
+      "TrackToRegion": 0.2,
+      "RegionToRegion": 0.2
     },
     {
       "Layers": "Inner",

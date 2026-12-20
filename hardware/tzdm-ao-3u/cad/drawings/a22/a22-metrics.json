@@ -292,14 +292,14 @@
   }
  },
  "after": {
-  "board": "hardware/tzdm-ao-3u/cad/tzdm-ao-3u.kicad_pcb (A22)",
+  "board": "hardware/tzdm-ao-3u/cad/tzdm-ao-3u.kicad_pcb (A22, attempt 24 run 1)",
   "decoupling_paths": [
    {
     "cap": "C7",
     "cap_pad": "1",
     "ic_pin": "U1.4",
     "net": "/AO/VCC",
-    "routed_mm": 2.19,
+    "routed_mm": 2.13,
     "vias": 0,
     "straight_mm": 2.04
    },
@@ -317,7 +317,7 @@
     "cap_pad": "1",
     "ic_pin": "U2.4",
     "net": "/AO/VCC",
-    "routed_mm": 2.13,
+    "routed_mm": 2.14,
     "vias": 0,
     "straight_mm": 2.04
    },
@@ -344,7 +344,7 @@
     "cap_pad": "2",
     "ic_pin": "U3.11",
     "net": "/AO/VEE",
-    "routed_mm": 2.13,
+    "routed_mm": 2.21,
     "vias": 0,
     "straight_mm": 2.04
    },
@@ -371,7 +371,7 @@
     "cap_pad": "1",
     "ic_pin": "U5.11",
     "net": "/AO/VCC",
-    "routed_mm": 1.73,
+    "routed_mm": 1.7,
     "vias": 0,
     "straight_mm": 1.81
    },
@@ -380,8 +380,8 @@
     "cap_pad": "2",
     "ic_pin": "U5.2",
     "net": "/AO/VEE",
-    "routed_mm": 1.75,
-    "vias": 0,
+    "routed_mm": 1.68,
+    "vias": 1,
     "straight_mm": 1.75
    },
    {
@@ -389,56 +389,56 @@
     "cap_pad": "1",
     "ic_pin": "U6.2",
     "net": "/AO/VCC",
-    "routed_mm": 3.1,
+    "routed_mm": 3.03,
     "vias": 0,
     "straight_mm": 2.85
    }
   ],
   "decoupling_summary": {
-   "mean_routed_mm": 2.07,
+   "mean_routed_mm": 2.06,
    "count": 10,
    "within_2_1_mm": 3,
    "within_5_mm": 10,
-   "vias": 0
+   "vias": 1
   },
   "agnd_return_via_mm": {
-   "C21@U5.11": 0.85,
-   "C22@U5.2": 1.3,
-   "C11@U2.4": 0.97,
-   "C12@U2.11": 0.89,
+   "C21@U5.11": 0.96,
+   "C22@U5.2": 0.91,
+   "C11@U2.4": 2.53,
+   "C12@U2.11": 1.21,
    "C13@U2.4": 0.87,
-   "C14@U2.11": 1.42,
+   "C14@U2.11": 1.26,
    "C7@U1.4": 0.75,
-   "C8@U1.11": 1.79,
+   "C8@U1.11": 0.88,
    "C9@U1.4": 0.86,
-   "C10@U1.11": 0.88,
+   "C10@U1.11": 0.99,
    "C15@U3.4": 2.62,
-   "C16@U3.11": 1.24,
-   "C17@U3.4": 0.94,
-   "C18@U3.11": 2.23,
-   "C19@U4.8": 0.86,
-   "C20@U4.4": 1.11,
-   "C3@U6.2": 1.17
+   "C16@U3.11": 0.75,
+   "C17@U3.4": 0.92,
+   "C18@U3.11": 1.6,
+   "C19@U4.8": 0.97,
+   "C20@U4.4": 0.87,
+   "C3@U6.2": 1.01
   },
   "nets": {
    "IN_PROT": {
-    "length_mm": 27.98,
-    "vias": 2
+    "length_mm": 28.03,
+    "vias": 4
    },
    "CV_PROT": {
-    "length_mm": 22.95,
-    "vias": 2
+    "length_mm": 26.49,
+    "vias": 3
    },
    "IN_CLAMP": {
-    "length_mm": 20.21,
-    "vias": 2
-   },
-   "CV_CLAMP": {
-    "length_mm": 19.08,
+    "length_mm": 8.99,
     "vias": 0
    },
+   "CV_CLAMP": {
+    "length_mm": 14.29,
+    "vias": 2
+   },
    "IN_TIP": {
-    "length_mm": 26.99,
+    "length_mm": 36.47,
     "vias": 1
    },
    "OFFSET_TIP": {
@@ -446,19 +446,19 @@
     "vias": 0
    },
    "REF5": {
-    "length_mm": 110.74,
-    "vias": 5
+    "length_mm": 90.9,
+    "vias": 6
    },
    "REFN5": {
-    "length_mm": 98.08,
-    "vias": 4
+    "length_mm": 92.81,
+    "vias": 5
    },
    "REF_OUT": {
-    "length_mm": 27.42,
+    "length_mm": 27.87,
     "vias": 0
    },
    "REF_INV": {
-    "length_mm": 13.85,
+    "length_mm": 14.1,
     "vias": 2
    },
    "REF_RAW": {
@@ -466,47 +466,47 @@
     "vias": 0
    },
    "REF_NR": {
-    "length_mm": 5.88,
+    "length_mm": 5.87,
     "vias": 0
    },
    "IN_BUFFER": {
-    "length_mm": 75.16,
-    "vias": 3
+    "length_mm": 72.83,
+    "vias": 4
    },
    "OFFSET_BUFFER": {
-    "length_mm": 66.88,
-    "vias": 5
+    "length_mm": 69.21,
+    "vias": 4
    },
    "OUT_INTERNAL": {
-    "length_mm": 134.16,
-    "vias": 5
+    "length_mm": 128.03,
+    "vias": 6
    },
    "ATTEN_SJ": {
-    "length_mm": 20.91,
-    "vias": 3
+    "length_mm": 18.9,
+    "vias": 2
    },
    "SUM_SJ": {
-    "length_mm": 16.47,
+    "length_mm": 16.61,
     "vias": 2
    },
    "INV_SJ": {
-    "length_mm": 25.01,
-    "vias": 3
+    "length_mm": 31.92,
+    "vias": 2
    },
    "ATTEN_G": {
-    "length_mm": 24.13,
-    "vias": 3
+    "length_mm": 28.49,
+    "vias": 4
    },
    "MANUAL_G": {
-    "length_mm": 18.65,
+    "length_mm": 16.49,
     "vias": 2
    },
    "OUT_SENSE": {
-    "length_mm": 25.58,
+    "length_mm": 25.11,
     "vias": 3
    },
    "OUT_FB": {
-    "length_mm": 16.04,
+    "length_mm": 18.31,
     "vias": 2
    },
    "OUT_TIP": {
@@ -514,27 +514,27 @@
     "vias": 2
    },
    "OUT_DRV": {
-    "length_mm": 20.14,
+    "length_mm": 15.02,
     "vias": 0
    },
    "POS_RAW": {
-    "length_mm": 10.59,
+    "length_mm": 10.6,
     "vias": 0
    },
    "NEG_RAW": {
-    "length_mm": 17.9,
-    "vias": 1
+    "length_mm": 19.3,
+    "vias": 0
    },
    "LIN_DRV": {
-    "length_mm": 43.17,
-    "vias": 1
+    "length_mm": 45.96,
+    "vias": 2
    },
    "LCV_DRV": {
-    "length_mm": 27.38,
-    "vias": 1
+    "length_mm": 28.21,
+    "vias": 2
    },
    "LOUT_DRV": {
-    "length_mm": 14.87,
+    "length_mm": 18.17,
     "vias": 2
    }
   },
@@ -543,58 +543,58 @@
     "net": "NEG_SOFT",
     "layer": "F.Cu",
     "pieces": 1,
-    "filled_mm2": 11.0
+    "filled_mm2": 5.2
    },
    {
     "net": "POS_SOFT",
     "layer": "F.Cu",
     "pieces": 1,
-    "filled_mm2": 10.3
+    "filled_mm2": 8.1
    },
    {
     "net": "VCC",
     "layer": "In1.Cu",
-    "pieces": 2,
-    "filled_mm2": 154.1
+    "pieces": 6,
+    "filled_mm2": 352.4
    },
    {
     "net": "VEE",
     "layer": "In1.Cu",
-    "pieces": 1,
-    "filled_mm2": 222.6
+    "pieces": 4,
+    "filled_mm2": 405.6
    },
    {
     "net": "AGND",
     "layer": "In2.Cu",
     "pieces": 1,
-    "filled_mm2": 1739.4
+    "filled_mm2": 1729.9
    }
   ],
   "totals": {
-   "track_length_mm": 2046.0,
-   "vias": 147,
+   "track_length_mm": 1986.6,
+   "vias": 167,
    "layers": {
-    "B.Cu": 814.8,
-    "F.Cu": 607.2,
-    "In1.Cu": 624.0
+    "B.Cu": 774.5,
+    "F.Cu": 573.7,
+    "In1.Cu": 638.4
    }
   },
   "lamp_coupled_mm": {
    "within_mm": 1.0,
    "layers": "same layer, or F/In1 facing",
    "nets": {
-    "CV_PROT": 7.79,
-    "IN_PROT": 6.96,
-    "OUT_FB": 2.29,
-    "OUT_SENSE": 10.73,
-    "REF5": 29.02,
-    "REFN5": 25.04,
-    "REF_INV": 3.43
+    "CV_PROT": 3.65,
+    "IN_PROT": 12.77,
+    "OUT_FB": 2.59,
+    "OUT_SENSE": 14.6,
+    "REF5": 14.26,
+    "REFN5": 13.53,
+    "REF_INV": 3.05
    }
   }
  },
  "soic_trial": {
-  "note": "Phase 1, local only (not committed). Same placer, soft-start placed the same way, U1-U3 swapped to tzdm-ao:SOIC-14_3.9x8.7mm_P1.27mm, U2 hinted to x 9.95 (7.49 courtyard in a 7.50 gap between the RV2 mounting-pad clearances). Routed with the same driver, 100 passes, no FIXUPS. tssop_run1/tssop_run2 are the TSSOP plan routed the same way; run 2 is the committed session.",
+  "note": "Phase 1, local only (not committed). Same placer, soft-start placed the same way, U1-U3 swapped to tzdm-ao:SOIC-14_3.9x8.7mm_P1.27mm, U2 hinted to x 9.95 (7.49 courtyard in a 7.50 gap between the RV2 mounting-pad clearances). Routed with the same driver, 100 passes, no FIXUPS. tssop_run1/tssop_run2 are the TSSOP plan routed the same way; run 1 is the committed session.",
   "courtyard_overlaps": 0,
   "u2_lateral_margin_mm": 0.01,
   "straight_pad_to_pin_mm": {
@@ -1499,5 +1499,6 @@
   },
   "image": "soic-trial-placement.png",
   "result": "(b) does not fit at the A18 quality: U2 decouplers cannot sit beside pins 4/11, straight-line floor 3.31 mm > 2.11"
- }
+ },
+ "soft_start_runs_note": "Per-run comparison of the ten A22 sessions is in cad/route/ROUTING.md (attempt 24)."
 }

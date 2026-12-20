@@ -105,21 +105,39 @@ def add_power_pours(board):
 FIXUPS = [
     # Decoupling: a direct 0.25 mm supply track from each first decoupler pad to its IC supply pin, entering the
     # pin straight from its outer end (the router's own connection stays), so each loop is the shortest DRC-clean path.
-    # Re-measured on the A22 session (cad/route/pass1.ses); the B-side placement is the A18 one.
+    # Re-measured on the A22 session (cad/route/pass1.ses, attempt 24 run 1); the B-side placement is the A18 one.
+    # C16 has none: on this session its straight track would pass 0.1 from U3's LOUT_HALF track (router path 2.21).
     ('VCC', 'B', 0.25, [('pad', 'C7', '1'), (15.15, 75.9), ('pad', 'U1', '4')]),
     ('VEE', 'B', 0.25, [('pad', 'C8', '2'), (15.15, 68.1), ('pad', 'U1', '11')]),
     ('VCC', 'B', 0.25, [('pad', 'C11', '1'), (9.9, 45.4), ('pad', 'U2', '4')]),
     ('VEE', 'B', 0.25, [('pad', 'C12', '2'), (9.9, 37.6), ('pad', 'U2', '11')]),
     ('VCC', 'B', 0.25, [('pad', 'C15', '1'), (6.0, 114.0), ('pad', 'U3', '4')]),
-    ('VEE', 'B', 0.25, [('pad', 'C16', '2'), (13.8, 114.0), ('pad', 'U3', '11')]),
     ('VEE', 'B', 0.25, [('pad', 'C20', '2'), (13.425, 102.9), ('pad', 'U4', '4')]),
     ('VCC', 'B', 0.25, [('pad', 'C3', '1'), (4.225, 76.975), ('pad', 'U6', '2')]),
     ('VCC', 'B', 0.25, [('pad', 'C19', '1'), ('pad', 'U4', '8')]),
     ('VCC', 'B', 0.25, [('pad', 'C21', '1'), ('pad', 'U5', '11')]),
     ('VEE', 'B', 0.25, [('pad', 'C22', '2'), ('pad', 'U5', '2')]),
-    # AGND return via beside C7's ground pad, whose nearest AGND via was 2.61 mm away on this session (spot from a
-    # clearance search on the routed board, then checked by DRC). C15 (2.62) has no free spot within 1.8 mm.
+    # The router joins REFN5 in the middle of the U4 pin-6 stub; finish's stub cleanup then drops both. Restore the
+    # stub (as in PREROUTES) and the router's own path, ending on the stub end so KiCad sees no mid-track T-join.
+    ('REFN5', 'B', 0.15, [('pad', 'U4', '6', -0.135, 0), ('pad', 'U4', '6', -0.135, -1.35)]),
+    ('REFN5', 'B', 0.15, [(16.469, 93.288), (14.81, 93.288), (14.213, 93.885), (14.213, 94.514),
+                          ('pad', 'U4', '6', -0.135, -1.35)]),
+    # AGND return vias beside C7 and C16, whose nearest AGND via was 2.61 / 3.18 mm away on this session (spots from
+    # a clearance search on the routed board, then checked by DRC). C15 (2.62) and C11 (2.53) have no spot whose
+    # track clears the neighbouring VCC/OUT_MID copper.
     ('AGND', 'B', 0.25, [('pad', 'C7', '2'), (15.925, 77.5), ('via', 15.925, 77.5)]),
+    ('AGND', 'B', 0.25, [('pad', 'C16', '1'), (15.4, 114.775), ('via', 15.4, 114.775)]),
+    # In1 pour stitching: the In1 signal tracks cut the VCC (left) and VEE (right) pours into islands that island
+    # removal would delete. One via per large island, on a B-side rail track (or a stub from a rail pad) inside it.
+    ('VCC', 'B', 0.25, [('pad', 'C21', '1'), (7.225, 93.475), ('via', 7.225, 93.475)]),
+    ('VCC', 'B', 0.25, [('pad', 'R1', '2'), (7.4, 56.162), ('via', 7.4, 56.162)]),
+    ('VCC', 'B', 0.25, [('via', 5.811, 114.172)]),
+    ('VCC', 'B', 0.25, [('via', 8.605, 87.117)]),
+    ('VCC', 'B', 0.25, [('via', 4.361, 101.114)]),
+    ('VCC', 'B', 0.25, [('via', 8.195, 74.317)]),
+    ('VEE', 'B', 0.25, [('via', 14.487, 82.2)]),
+    ('VEE', 'B', 0.25, [('via', 12.539, 61.809)]),
+    ('VEE', 'B', 0.25, [('via', 13.925, 37.563)]),
 ]
 
 
