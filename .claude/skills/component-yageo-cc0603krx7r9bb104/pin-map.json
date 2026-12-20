@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "pin_maps": [
+    {
+      "pin_map_id": "pinmap-cc0603krx7r9bb104",
+      "record_id": "rec-cc0603krx7r9bb104",
+      "symbol": "tzdm-ao:C",
+      "footprint": "tzdm-ao:C_0603_1608Metric",
+      "pins": [
+        {
+          "symbol_pin": "1",
+          "name": "1",
+          "footprint_pad": "1",
+          "function": "capacitor terminal 1; nets from regenerated schematic C7: VCC; C8: AGND; C11: VCC; C12: AGND; C15: VCC; C16: AGND; C19: VCC; C20: AGND; C21: VCC; C22: AGND"
+        },
+        {
+          "symbol_pin": "2",
+          "name": "2",
+          "footprint_pad": "2",
+          "function": "capacitor terminal 2; nets from regenerated schematic C7: AGND; C8: VEE; C11: AGND; C12: VEE; C15: AGND; C16: VEE; C19: AGND; C20: VEE; C21: AGND; C22: VEE"
+        }
+      ],
+      "reviewed_by": "not independently reviewed; non-polar two-terminal part; nets copied from the fitted GRM188R71H104KA93D pin map it would replace (A21 evidence worker)"
+    }
+  ]
+}

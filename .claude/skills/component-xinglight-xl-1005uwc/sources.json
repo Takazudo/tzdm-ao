@@ -26,16 +26,16 @@
       "document_number": "XL-1005UWC",
       "revision": "not retrieved",
       "document_date": "not stated in source",
-      "authoritative_url": "UNAVAILABLE: no XINGLIGHT-hosted URL identified on 2026-12-19",
+      "authoritative_url": "UNAVAILABLE: no XINGLIGHT-hosted URL identified on 2026-12-20",
       "alternate_authoritative_url": "",
-      "retrieval_date": "2026-12-19",
+      "retrieval_date": "2026-12-20",
       "authority_class": "MANUFACTURER_PRIMARY",
       "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
       "availability": "SOURCE UNAVAILABLE",
       "physical_pdf_page_index": 0,
       "printed_page_label": "not retrieved",
       "locator": "Section not applicable: no manufacturer-hosted document row located",
-      "evidence_extract": "A 2026-12-19 web search returned only LCSC, JLCPCB and DigiKey listings."
+      "evidence_extract": "A 2026-12-19 web search returned only LCSC, JLCPCB and DigiKey listings. A21 re-search 2026-12-20 (issue #56): xinglight.cn (成兴光) lists Chip LED categories and a 资料下载 page but no XL-1005 product page or data sheet; searches return only LCSC, JLCPCB, DigiKey and elecfans copies. No same-land stocked white 0402 with a manufacturer-hosted data sheet was found: NationStar NCD0402W1 C130725 (stock 4256) has no data sheet on nationstar.com (site search: no result), Bivar SM0402UWC C6816681 has stock 0, and Kingbright APHHS1005QWF/D has no LCSC listing."
     },
     {
       "source_id": "src-xl-1005uwc-c20613596-jlcpcb",

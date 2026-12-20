@@ -26,16 +26,16 @@
       "document_number": "1N4148W",
       "revision": "not retrieved",
       "document_date": "not stated in source",
-      "authoritative_url": "UNAVAILABLE: no Semtech Electronics Ltd. hosted URL identified on 2026-12-19",
+      "authoritative_url": "UNAVAILABLE: no Semtech Electronics Ltd. hosted URL identified on 2026-12-20",
       "alternate_authoritative_url": "",
-      "retrieval_date": "2026-12-19",
+      "retrieval_date": "2026-12-20",
       "authority_class": "MANUFACTURER_PRIMARY",
       "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
       "availability": "SOURCE UNAVAILABLE",
       "physical_pdf_page_index": 0,
       "printed_page_label": "not retrieved",
       "locator": "Section not applicable: no manufacturer-hosted document row located",
-      "evidence_extract": "A 2026-12-19 web search found only distributor and aggregator copies. LCSC brand string ST(Semtech) names Semtech Electronics Ltd., not Semtech Corporation; the exact manufacturer entity is not confirmed by a manufacturer-hosted source."
+      "evidence_extract": "A 2026-12-19 web search found only distributor and aggregator copies. LCSC brand string ST(Semtech) names Semtech Electronics Ltd., not Semtech Corporation; the exact manufacturer entity is not confirmed by a manufacturer-hosted source. A21 re-search 2026-12-20 (issue #56): still only LCSC, JLCPCB, dtsheet and other aggregator copies; no Semtech Electronics Ltd. site or hosted data sheet was found. A same-land replacement with a manufacturer-hosted data sheet is audited as candidate-1n4148w-7-f (Diodes Incorporated 1N4148W-7-F, C83528)."
     },
     {
       "source_id": "src-1n4148w-c81598-jlcpcb",

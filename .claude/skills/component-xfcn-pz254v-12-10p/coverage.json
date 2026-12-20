@@ -5,17 +5,14 @@
       "coverage_id": "cov-pz254v-12-10p-exact-orderable-identity",
       "record_id": "rec-pz254v-12-10p",
       "domain": "exact orderable identity",
-      "status": "OPEN",
-      "reason": "LCSC identity confirmed; manufacturer and exact variant rest on a mirror drawing only.",
+      "status": "COVERED",
+      "reason": "Manufacturer and exact variant confirmed on XFCN's own product page and the drawing it links (A21, issue #56); LCSC identity confirmed on the distributor listing.",
       "fact_ids": [
         "fact-pz254v-12-10p-manufacturer",
         "fact-pz254v-12-10p-exact-identity",
         "fact-pz254v-12-10p-lcsc-identity"
       ],
-      "blocking_fact_ids": [
-        "fact-pz254v-12-10p-manufacturer",
-        "fact-pz254v-12-10p-exact-identity"
-      ]
+      "blocking_fact_ids": []
     },
     {
       "coverage_id": "cov-pz254v-12-10p-pinout",
@@ -34,29 +31,24 @@
       "coverage_id": "cov-pz254v-12-10p-electrical-limits",
       "record_id": "rec-pz254v-12-10p",
       "domain": "electrical limits",
-      "status": "OPEN",
-      "reason": "Ratings from the mirror drawing only.",
+      "status": "COVERED",
+      "reason": "Series ratings are primary-source confirmed on the XFCN-hosted drawing. They are connector ratings only, not a board, cable or rail-current qualification.",
       "fact_ids": [
         "fact-pz254v-12-10p-ratings"
       ],
-      "blocking_fact_ids": [
-        "fact-pz254v-12-10p-ratings"
-      ]
+      "blocking_fact_ids": []
     },
     {
       "coverage_id": "cov-pz254v-12-10p-package-and-land",
       "record_id": "rec-pz254v-12-10p",
       "domain": "package and land",
-      "status": "OPEN",
-      "reason": "Stock land inside the mirror-drawing hole; no assembled board.",
+      "status": "COVERED",
+      "reason": "Body and hole layout primary-source confirmed on the XFCN-hosted drawing; the stock 1.0 mm drill is inside the 1.02 +/-0.05 hole. Pin height above the insulator is 6.1 +/-0.20 there, not the mirror's 6.0. Assembled fit stays in the mechanical-fit domain.",
       "fact_ids": [
         "fact-pz254v-12-10p-body",
         "fact-pz254v-12-10p-land"
       ],
-      "blocking_fact_ids": [
-        "fact-pz254v-12-10p-body",
-        "fact-pz254v-12-10p-land"
-      ]
+      "blocking_fact_ids": []
     },
     {
       "coverage_id": "cov-pz254v-12-10p-harness",

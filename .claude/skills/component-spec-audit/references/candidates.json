@@ -138,6 +138,34 @@
         "line-ptv09a-4025f-b103"
       ],
       "note": "Owner decision 2026-12-20: candidate now, decide after the bench measures the detent position; stock 0 on 2026-12-20. No placements."
+    },
+    {
+      "candidate_id": "candidate-1n4148w-7-f",
+      "owner_skill": "component-diodes-1n4148w-7-f",
+      "mpn": "1N4148W-7-F",
+      "manufacturer": "Diodes Incorporated",
+      "lcsc": "C83528",
+      "package": "SOD-123",
+      "function": "indicator bridge switching diode replacement candidate (D5-D8, D10-D13, D15-D18)",
+      "status": "CANDIDATE",
+      "replaces_line_ids": [
+        "line-1n4148w"
+      ],
+      "note": "A21 (issue #56): same-land replacement with a manufacturer-hosted data sheet for the mirror-only Semtech 1N4148W C81598; Extended library, overseas stock 8608 on 2026-12-20. No placements; fit deferred to A22."
+    },
+    {
+      "candidate_id": "candidate-cc0603krx7r9bb104",
+      "owner_skill": "component-yageo-cc0603krx7r9bb104",
+      "mpn": "CC0603KRX7R9BB104",
+      "manufacturer": "YAGEO",
+      "lcsc": "C14663",
+      "package": "C0603",
+      "function": "100 nF X7R IC supply decoupling replacement candidate (C7, C8, C11, C12, C15, C16, C19-C22)",
+      "status": "CANDIDATE",
+      "replaces_line_ids": [
+        "line-grm188r71h104ka93d"
+      ],
+      "note": "A21 (issue #56): same-land replacement for GRM188R71H104KA93D, which Murata lists as planned for discontinuation; Basic library, overseas stock 29076314 on 2026-12-20. No placements; fit deferred to A22."
     }
   ]
 }

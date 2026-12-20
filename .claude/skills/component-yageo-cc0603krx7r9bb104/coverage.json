@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "coverage": [
+    {
+      "coverage_id": "cov-cc0603krx7r9bb104-identity",
+      "record_id": "rec-cc0603krx7r9bb104",
+      "domain": "identity",
+      "status": "COVERED",
+      "reason": "Manufacturer and exact orderable confirmed on the YAGEO specification sheet; LCSC identity confirmed on the distributor listing.",
+      "fact_ids": [
+        "fact-cc0603krx7r9bb104-manufacturer",
+        "fact-cc0603krx7r9bb104-lcsc-identity"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-cc0603krx7r9bb104-electrical-limits",
+      "record_id": "rec-cc0603krx7r9bb104",
+      "domain": "electrical-limits",
+      "status": "COVERED",
+      "reason": "Capacitance, tolerance, rated voltage and dielectric are primary-source confirmed.",
+      "fact_ids": [
+        "fact-cc0603krx7r9bb104-capacitance",
+        "fact-cc0603krx7r9bb104-tolerance",
+        "fact-cc0603krx7r9bb104-voltage",
+        "fact-cc0603krx7r9bb104-dielectric"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-cc0603krx7r9bb104-package",
+      "record_id": "rec-cc0603krx7r9bb104",
+      "domain": "package",
+      "status": "COVERED",
+      "reason": "Body dimensions primary-source confirmed and equal to the fitted Murata part; the land is the project C0603 footprint.",
+      "fact_ids": [
+        "fact-cc0603krx7r9bb104-dimensions"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-cc0603krx7r9bb104-dc-bias",
+      "record_id": "rec-cc0603krx7r9bb104",
+      "domain": "dc-bias",
+      "status": "OPEN",
+      "reason": "Only a simulated typical chart exists (about -6 % near 12.5 V); the effective capacitance on the 12 V rails stays NEEDS BENCH.",
+      "fact_ids": [
+        "fact-cc0603krx7r9bb104-dc-bias-rail-max"
+      ],
+      "blocking_fact_ids": [
+        "fact-cc0603krx7r9bb104-dc-bias-rail-max"
+      ]
+    },
+    {
+      "coverage_id": "cov-cc0603krx7r9bb104-procurement",
+      "record_id": "rec-cc0603krx7r9bb104",
+      "domain": "procurement",
+      "status": "OPEN",
+      "reason": "Stock is a dated catalogue observation; no allocation (UNSOURCED).",
+      "fact_ids": [
+        "fact-cc0603krx7r9bb104-procurement"
+      ],
+      "blocking_fact_ids": [
+        "fact-cc0603krx7r9bb104-procurement"
+      ]
+    },
+    {
+      "coverage_id": "cov-cc0603krx7r9bb104-selection",
+      "record_id": "rec-cc0603krx7r9bb104",
+      "domain": "selection",
+      "status": "COVERED",
+      "reason": "Candidate status recorded; adoption is the A22 manager decision.",
+      "fact_ids": [
+        "fact-cc0603krx7r9bb104-selection"
+      ],
+      "blocking_fact_ids": []
+    }
+  ]
+}

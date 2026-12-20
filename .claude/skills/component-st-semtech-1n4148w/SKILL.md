@@ -13,7 +13,7 @@ Run `pnpm circuit:check`, read every local JSON record, and cite fact/source IDs
 
 ## Open review points
 
-- Only the LCSC-hosted copy of the Semtech Electronics Ltd. data sheet was inspected; every electrical fact is mirror-only (NEEDS BENCH).
+- Only the LCSC-hosted copy of the Semtech Electronics Ltd. data sheet was inspected; every electrical fact is mirror-only (NEEDS BENCH). A21 (Takazudo/tzdm-ao#56) searched again on 2026-12-20 and found no manufacturer-hosted copy; it audited Diodes Incorporated 1N4148W-7-F C83528 (component-diodes-1n4148w-7-f) as the same-land replacement candidate, with equal guaranteed VF, IR and CT rows.
 - Never a substitute for the BAV199-7-F input clamps D3/D4 (leakage budget).
 - No VF guarantee below 1 mA; lamp symmetry and zero current at about 0.5 mA belong to A15 and bench.
 - Adopted in A17 (Takazudo/tzdm-ao#39); the pin-map nets follow the regenerated `hardware/shared/ao.kicad_sch`.

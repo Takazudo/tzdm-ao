@@ -959,8 +959,8 @@
    "assembly_class": "extended",
    "stock_state": "in stock",
    "route": "JLCPCB extended-library assembly",
-   "identity_state": "UNRESOLVED",
-   "source_state": "SOURCE UNAVAILABLE",
+   "identity_state": "VERIFIED",
+   "source_state": "AVAILABLE",
    "jlcpcb": {
     "url": "https://jlcpcb.com/partdetail/C77055",
     "sha256": "ce8ffe3d8c4c0f4f1eb1ddcc6ca9b84bbfdfc5ca5854d7f51bc0f09abfe25562",
@@ -1685,8 +1685,8 @@
    "assembly_class": "manual",
    "stock_state": "in stock",
    "route": "JLCPCB THT/manual soldering from stock",
-   "identity_state": "UNRESOLVED",
-   "source_state": "SOURCE UNAVAILABLE",
+   "identity_state": "VERIFIED",
+   "source_state": "AVAILABLE",
    "jlcpcb": {
     "url": "https://jlcpcb.com/partdetail/C492422",
     "sha256": "8191f3d56149422fb244c0893e379dd24f1ead7faf4f800a78355e8fb719b549",

@@ -65,16 +65,16 @@
       "document_number": "not identified",
       "revision": "not verified",
       "document_date": "not verified",
-      "authoritative_url": "UNAVAILABLE: no Qingpu-hosted primary URL identified on 2026-12-17",
+      "authoritative_url": "UNAVAILABLE: no Qingpu-hosted primary URL identified on 2026-12-20",
       "alternate_authoritative_url": "",
-      "retrieval_date": "2026-12-17",
+      "retrieval_date": "2026-12-20",
       "authority_class": "MANUFACTURER_PRIMARY",
       "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
       "availability": "SOURCE UNAVAILABLE",
       "physical_pdf_page_index": 0,
       "printed_page_label": "not verified",
       "locator": "Requested table: manufacturer-hosted drawing with nut, panel hole and terminal tolerances",
-      "evidence_extract": "No manufacturer-hosted copy was found; the mirror drawing remains lower-authority. No URL is invented."
+      "evidence_extract": "No manufacturer-hosted copy was found; the mirror drawing remains lower-authority. No URL is invented. A21 re-search 2026-12-20 (issue #56): qingpu.com resolves only to a DNSPod ICP-block page, and searches return Tayda, Amplified Parts/Tubes and More, LCSC (C53058333, stock 0) and a made-in-china storefront; none is a manufacturer-hosted drawing. Jacks stay unchanged by owner direction."
     },
     {
       "source_id": "src-wqp518ma-project",
