@@ -4,8 +4,7 @@
   "records": [
     {
       "record_id": "rec-cc0603krx7r9bb104",
-      "line_id": null,
-      "candidate_id": "candidate-cc0603krx7r9bb104",
+      "line_id": "line-cc0603krx7r9bb104",
       "kind": "standalone",
       "parent_record_id": null,
       "mpn": "CC0603KRX7R9BB104",

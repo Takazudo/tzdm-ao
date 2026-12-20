@@ -68,10 +68,10 @@
       "fidelity": "datasheet-fitted substitute"
     },
     {
-      "part": "1N4148W (fitted since A17, #39)",
-      "attempt": "No Semtech Electronics model or primary product page was identified on 2026-12-19; the only data sheet is the LCSC-hosted copy.",
+      "part": "1N4148W-7-F (Diodes Incorporated, fitted since A22, #57; model fitted in A17, #39)",
+      "attempt": "No Semtech Electronics model or primary product page was identified on 2026-12-19; no Diodes Incorporated SPICE model for 1N4148W-7-F was retained in A21/A22.",
       "reason": "No vendor SPICE model; a data-sheet fit like the BAS16GW one.",
-      "substitute": "models/fitted-diodes.lib D_1N4148W_MAXVF fitted to the maximum-VF table, inside subckt W1N4148W_LEAK with reverse leakage linear in V, exact at the IR maximum 25 nA at 20 V 25 C and x1000 per 125 K. Data sheet: LCSC-hosted 1N4148W (C81598), sha256 54de8e4089bb8221cf6cf191ee3acc2bdb20c9933cf59e7b5de3ef4ee291ce3f (owner bundle component-st-semtech-1n4148w).",
+      "substitute": "models/fitted-diodes.lib D_1N4148W_MAXVF fitted to the maximum-VF table, inside subckt W1N4148W_LEAK with reverse leakage linear in V, exact at the IR maximum 25 nA at 20 V 25 C and x1000 per 125 K. Data sheet: LCSC-hosted 1N4148W (C81598), sha256 54de8e4089bb8221cf6cf191ee3acc2bdb20c9933cf59e7b5de3ef4ee291ce3f (owner bundle component-st-semtech-1n4148w). A22: Diodes DS30086 (owner bundle component-diodes-1n4148w-7-f, src-1n4148w-7-f-ds) gives the same maximum VF (0.715/0.855/1.0/1.25 V at 1/10/50/150 mA), IR (25 nA at 20 V 25 C, 30 uA at 25 V 150 C), CT 2 pF and trr 4 ns, so the model is reused unchanged.",
       "fidelity": "datasheet-fitted substitute"
     },
     {

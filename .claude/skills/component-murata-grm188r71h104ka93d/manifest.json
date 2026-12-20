@@ -4,7 +4,7 @@
   "records": [
     {
       "record_id": "rec-grm188r71h104ka93d",
-      "line_id": "line-grm188r71h104ka93d",
+      "line_id": null,
       "kind": "standalone",
       "parent_record_id": null,
       "mpn": "GRM188R71H104KA93D",
@@ -16,7 +16,8 @@
         "src-grm188r71h104ka93d-numbering",
         "src-grm188r71h104ka93d-pim",
         "src-grm188r71h104ka93d-pim-dcbias",
-        "src-grm188r71h104ka93d-jlcpcb"
+        "src-grm188r71h104ka93d-jlcpcb",
+        "src-grm188r71h104ka93d-project"
       ],
       "fact_ids": [
         "fact-grm188r71h104ka93d-manufacturer",
@@ -25,12 +26,14 @@
         "fact-grm188r71h104ka93d-voltage",
         "fact-grm188r71h104ka93d-dc-bias",
         "fact-grm188r71h104ka93d-lifecycle",
-        "fact-grm188r71h104ka93d-lcsc-identity"
+        "fact-grm188r71h104ka93d-lcsc-identity",
+        "fact-grm188r71h104ka93d-rejection"
       ],
       "interaction_ids": [],
       "open_domains": [
         "dc-bias"
-      ]
+      ],
+      "candidate_id": "candidate-grm188r71h104ka93d"
     }
   ]
 }

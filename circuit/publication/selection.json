@@ -8,7 +8,6 @@
     "rec-cl31a106kbhnnne",
     "rec-cl31b475kbhnnne",
     "rec-frc32c2b2r2jtp",
-    "rec-grm188r71h104ka93d",
     "rec-rc0603fr-07100kl",
     "rec-rc0603fr-07100rl",
     "rec-rc0603fr-0710kl",
@@ -29,7 +28,6 @@
     "rec-bav199-7-f",
     "rec-cc0603jrnpo9bn100",
     "rec-cc0603jrnpo9bn220",
-    "rec-semtech-1n4148w-c81598",
     "rec-ac1210fr-07499rl",
     "rec-ptv09a-4025f-b103",
     "rec-rt0603brd07100kl",
@@ -39,7 +37,9 @@
     "rec-ao3400a",
     "rec-cl10b103kb8nnnc",
     "rec-cc0603krx7r9bb474",
-    "rec-rc0603fr-07220kl"
+    "rec-rc0603fr-07220kl",
+    "rec-cc0603krx7r9bb104",
+    "rec-diodes-1n4148w-7-f-c83528"
   ],
   "sourceIds": [
     "src-acasa1003u1003p1at-a2-limits",
@@ -59,10 +59,6 @@
     "src-cl31b475kbhnnne-spec",
     "src-frc32c2b2r2jtp-a2-limits",
     "src-frc32c2b2r2jtp-ds",
-    "src-grm188r71h104ka93d-catalog",
-    "src-grm188r71h104ka93d-jlcpcb",
-    "src-grm188r71h104ka93d-pim",
-    "src-grm188r71h104ka93d-pim-dcbias",
     "src-rc0603fr-07100kl-ds",
     "src-rc0603fr-07100kl-jlcpcb",
     "src-rc0603fr-07100rl-ds",
@@ -123,14 +119,8 @@
     "src-acasa1003u1003p1at-jlcpcb",
     "src-c0603c102j5gactu-jlcpcb",
     "src-frc32c2b2r2jtp-jlcpcb",
-    "src-grm188r71h104ka93d-numbering",
     "src-bav199-7-f-sim-rev",
     "src-bav199-7-f-sot23-package",
-    "src-1n4148w-c81598-ds",
-    "src-1n4148w-c81598-primary-unavailable",
-    "src-1n4148w-c81598-jlcpcb",
-    "src-1n4148w-c81598-a14-catalog",
-    "src-1n4148w-c81598-project",
     "src-ac1210fr-07499rl-ds",
     "src-ac1210fr-07499rl-specsheet",
     "src-ac1210fr-07499rl-jlcpcb",
@@ -169,7 +159,13 @@
     "src-cc0603krx7r9bb474-ds",
     "src-cc0603krx7r9bb474-jlcpcb",
     "src-rc0603fr-07220kl-ds",
-    "src-rc0603fr-07220kl-jlcpcb"
+    "src-rc0603fr-07220kl-jlcpcb",
+    "src-cc0603krx7r9bb104-ds",
+    "src-cc0603krx7r9bb104-jlcpcb",
+    "src-cc0603krx7r9bb104-project",
+    "src-1n4148w-7-f-ds",
+    "src-1n4148w-7-f-jlcpcb",
+    "src-1n4148w-7-f-project"
   ],
   "linkableSourceIds": [
     "src-acasa1003u1003p1at-ds",
@@ -228,12 +224,8 @@
     "src-cc0603jrnpo9bn220-ds",
     "src-cc0603jrnpo9bn220-lcsc",
     "src-cc0603jrnpo9bn220-project",
-    "src-grm188r71h104ka93d-numbering",
-    "src-grm188r71h104ka93d-pim",
     "src-bav199-7-f-sim-rev",
     "src-bav199-7-f-sot23-package",
-    "src-1n4148w-c81598-ds",
-    "src-1n4148w-c81598-project",
     "src-ac1210fr-07499rl-ds",
     "src-ac1210fr-07499rl-specsheet",
     "src-ac1210fr-07499rl-project",
@@ -254,7 +246,11 @@
     "src-cl10b103kb8nnnc-spec",
     "src-cl10b103kb8nnnc-dcbias",
     "src-cc0603krx7r9bb474-ds",
-    "src-rc0603fr-07220kl-ds"
+    "src-rc0603fr-07220kl-ds",
+    "src-cc0603krx7r9bb104-ds",
+    "src-cc0603krx7r9bb104-project",
+    "src-1n4148w-7-f-ds",
+    "src-1n4148w-7-f-project"
   ],
   "documentSelections": [
     {
@@ -393,11 +389,6 @@
       "documentKind": "specification"
     },
     {
-      "recordId": "rec-semtech-1n4148w-c81598",
-      "sourceId": "src-1n4148w-c81598-ds",
-      "documentKind": "datasheet"
-    },
-    {
       "recordId": "rec-ac1210fr-07499rl",
       "sourceId": "src-ac1210fr-07499rl-ds",
       "documentKind": "datasheet"
@@ -446,17 +437,22 @@
       "recordId": "rec-rc0603fr-07220kl",
       "sourceId": "src-rc0603fr-07220kl-ds",
       "documentKind": "datasheet"
-    }
-  ],
-  "documentExceptions": [
+    },
     {
-      "recordId": "rec-grm188r71h104ka93d",
-      "reason": "Murata no longer serves a part-specific specification PDF for GRM188R71H104KA93# (the former GRM188R71H104KA93-01 URL answers 404). Its identity, ratings, lifecycle and DC-bias data come from Murata's product data page (src-grm188r71h104ka93d-pim, retrieved 2026-12-20), which is listed under Sources; no datasheet is published for this record."
+      "recordId": "rec-cc0603krx7r9bb104",
+      "sourceId": "src-cc0603krx7r9bb104-ds",
+      "documentKind": "specification"
+    },
+    {
+      "recordId": "rec-diodes-1n4148w-7-f-c83528",
+      "sourceId": "src-1n4148w-7-f-ds",
+      "documentKind": "datasheet"
     }
   ],
+  "documentExceptions": [],
   "expect": {
     "records": 39,
-    "sources": 128,
+    "sources": 124,
     "integrationRules": 0,
     "packages": 0
   }

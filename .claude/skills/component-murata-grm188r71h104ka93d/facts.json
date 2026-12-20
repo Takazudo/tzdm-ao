@@ -103,6 +103,20 @@
       "verdict": "CONFIRMED - distributor identity only",
       "depends_on": [],
       "expression": ""
+    },
+    {
+      "fact_id": "fact-grm188r71h104ka93d-rejection",
+      "record_id": "rec-grm188r71h104ka93d",
+      "source_id": "src-grm188r71h104ka93d-project",
+      "class": "PROJECT_STATE",
+      "value": "Rejected for the 100 nF decouplers; replaced by YAGEO CC0603KRX7R9BB104 C14663 (line-cc0603krx7r9bb104) in A22 (Takazudo/tzdm-ao#57) because Murata lists GRM188R71H104KA93# as planned for discontinuation with only a 0402 alternative (A21 #56). Kept as preserved evidence; no fitted placements.",
+      "unit": "NONE",
+      "conditions": "Project selection decision; A21 audit doc research/a21-part-identities.mdx.",
+      "locator": "Section PARTS row C100N and its A22 comment (issue #57)",
+      "provenance": "PROJECT-CHOICE",
+      "verdict": "NOT APPLICABLE",
+      "depends_on": [],
+      "expression": ""
     }
   ]
 }

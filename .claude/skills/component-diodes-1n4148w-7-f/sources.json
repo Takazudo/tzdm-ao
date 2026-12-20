@@ -44,18 +44,18 @@
       "record_id": "rec-diodes-1n4148w-7-f-c83528",
       "document_title": "AO generator specification (single maintained circuit source)",
       "document_number": "hardware/shared/gen/spec.py",
-      "revision": "main 1b11acf5711f5c734180448d2ffe4c58252e756d",
+      "revision": "claude/project-thread-qmdrzk c4a3a860ecf40377b0ab8b40205ef19a09bcd482",
       "document_date": "2026-12-20",
-      "authoritative_url": "https://github.com/Takazudo/tzdm-ao/blob/1b11acf5711f5c734180448d2ffe4c58252e756d/hardware/shared/gen/spec.py",
+      "authoritative_url": "https://github.com/Takazudo/tzdm-ao/blob/c4a3a860ecf40377b0ab8b40205ef19a09bcd482/hardware/shared/gen/spec.py",
       "alternate_authoritative_url": "",
       "retrieval_date": "2026-12-20",
       "authority_class": "PROJECT_GENERATOR",
-      "sha256": "dad05b127b203836fa671d220010b354e0e55c0e0422c9901d5b18590f9901d8",
+      "sha256": "070a30fe559428a1fb7169bb854c595d28120c431a08b16bf086488b886e7fa4",
       "availability": "AVAILABLE",
       "physical_pdf_page_index": 0,
       "printed_page_label": "not paginated",
-      "locator": "Section build(): 1N4148W rows placing D5-D8, D10-D13, D15-D18 (three indicator bridges) on tzdm-ao:SOD-123",
-      "evidence_extract": "The fitted part named in these rows (Semtech Electronics 1N4148W C81598) is the one this candidate would replace; candidate nets below are the intended mapping, not a placement."
+      "locator": "Section build(): the 1N4148W-7-F diode rows placing D5-D8, D10-D13, D15-D18 (three indicator bridges)",
+      "evidence_extract": "build() places Diodes Incorporated 1N4148W-7-F C83528 on the tzdm-ao:SOD-123 land as the four bridge diodes around each indicator LED, pin 1 cathode."
     }
   ]
 }

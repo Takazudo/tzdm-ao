@@ -10,7 +10,7 @@
         "fact-1n4148w-7-f-vf",
         "fact-1n4148w-7-f-ir-ct"
       ],
-      "conditions": "Would form the four-diode bridge around each indicator LED in the U3B-D feedback (D5-D8 LIN, D10-D13 LCV, D15-D18 LOUT). Its guaranteed VF, IR and CT rows equal the fitted Semtech 1N4148W rows (0.715 V at 1 mA, 25 nA at 20 V, 2 pF), so the A15 bridge results are not expected to move, but VF matching near 0.5 mA, lamp symmetry and zero current remain A15 simulation and bench items.",
+      "conditions": "Forms the four-diode bridge around each indicator LED in the U3B-D feedback (D5-D8 LIN, D10-D13 LCV, D15-D18 LOUT). Its guaranteed VF, IR and CT rows equal the fitted Semtech 1N4148W rows (0.715 V at 1 mA, 25 nA at 20 V, 2 pF), so the A15 bridge results are not expected to move, but VF matching near 0.5 mA, lamp symmetry and zero current remain A15 simulation and bench items.",
       "verdict": "NEEDS BENCH"
     }
   ]
