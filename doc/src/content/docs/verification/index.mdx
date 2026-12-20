@@ -53,16 +53,16 @@ These studies apply the A2 corners that the gate run above leaves nominal. They 
 Margins are in ppm of unity gain. Proposed fixes and the fault, inrush
 and candidate-part results are in the [A15 corner studies](https://github.com/Takazudo/tzdm-ao/blob/main/hardware/shared/sim/README.md#a15-corner-studies-issue-37).
 
-## Board gates pass on both variants
+## Board gates wait for A22: schematic parity lists the 14 soft-start differences
 
 | Check | tzdm-ao-1u | tzdm-ao-3u |
 | --- | --- | --- |
-| KiCad DRC with schematic parity | 0 / 0 / 0 | 0 / 0 / 0 |
+| KiCad DRC with schematic parity (violations / unconnected / parity) | 0 / 0 / 14 | 0 / 0 / 14 |
 | Fit and panel axis checks | Pass | Pass |
 | BOM and CPL against netlist and inventory | Pass | Pass |
 | Mutated copies rejected | 9 of 9 | 6 of 6 |
 
-Run each with `/usr/bin/python3 hardware/tzdm-ao-{1u,3u}/test/check_board.py`.
+Run each with `/usr/bin/python3 hardware/tzdm-ao-{1u,3u}/test/check_board.py`. Both boards are still revision A18, so the A20 schematic differs from them in 14 places: the 12 soft-start footprints are missing, and R1/R2 pad 1 still sits on POS_D/NEG_D instead of POS_SOFT/NEG_SOFT. `check_board.py` fails on these until A22 ([#57](https://github.com/Takazudo/tzdm-ao/issues/57)) places the parts. Every other board check passes, and each mutation case is still rejected for its own reason.
 
 ## Docs gate checks the published BOM pages
 
