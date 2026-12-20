@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "interactions": [
+    {
+      "interaction_id": "int-ptv09a-4225f-b103-dissipation",
+      "record_ids": [
+        "rec-ptv09a-4225f-b103"
+      ],
+      "fact_ids": [
+        "fact-ptv09a-4225f-b103-ratings"
+      ],
+      "conditions": "RV2 spans REF5 to REFN5 (10 V, 10 mW); RV1 spans IN_BUFFER to AGND (up to about 12 V, 14 mW): both inside 0.05 W and 20 VDC, unchanged from the fitted part.",
+      "verdict": "NEEDS BENCH"
+    },
+    {
+      "interaction_id": "int-ptv09a-4225f-b103-centre-error",
+      "record_ids": [
+        "rec-ptv09a-4225f-b103"
+      ],
+      "fact_ids": [
+        "fact-ptv09a-4225f-b103-detent-position",
+        "fact-ptv09a-4225f-b103-centre-sensitivity"
+      ],
+      "conditions": "At the detent, RV1 gain error is 0.02 V/V and RV2 offset error 100 mV per 1 % of travel off the resistance centre; the marked-centre limits (0.05 V/V, 250 mV) need the detent within about 2.4 % of travel. A back-side offset trim could null RV2; a gain-centre trim would move one gain endpoint by the same amount.",
+      "verdict": "NEEDS BENCH"
+    }
+  ]
+}

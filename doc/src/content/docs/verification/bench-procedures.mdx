@@ -18,6 +18,7 @@ The isolation-and-faults row of LIMITS.md includes supply reversal, a lost rail 
 | WQP518MA jacks from the fitted lot, at least 10 | Hole coupon, panel fit | Consigned; no LCSC code |
 | `hardware/coupons/wqp518ma-fit/` coupon | Jack hole sizes | Fab data only |
 | Knobs for the 6 mm D/F 25 mm shaft (PTV09A-4025F-B103) | Knob seat and protrusion | No owner record |
+| PTV09A-4225F-B103 center-detent pots, a few loose samples | Detent position, before the order | Candidate; stock 0 (pre-order) |
 | Jack nuts and washers, the 3U M3 standoff and screws, light guides | Panel stack and depth | No owner record |
 | Eurorack 10-to-16 bus cable (Doepfer A-100BM10 class) with a Würth 61201023021-style socket | J4 fit, unpowered | Reference parts only |
 | Dual bench supply with independent ±12 V current limits and an adjustable rise time ≥ 2 ms | First power | Lab |
@@ -95,6 +96,16 @@ The owner adopted XL-1005UWC with a bench hold. Its data sheet gives forward vol
 3. Record whether lamp switching moves the OUT DC by more than the LIMITS.md allowance.
 
 A visibility failure reopens the lamp choice. It does not change the current limits.
+
+## Center-detent pot candidate: measure the detent position before deciding
+
+PTV09A-4225F-B103 (LCSC C5440403) is the center-detent version of the fitted RV1/RV2 pot, held as a candidate. Its data sheet does not say where the detent sits relative to the resistance centre. Measure loose samples, unpowered, before any change:
+
+1. With an ohmmeter, set the shaft into the detent and record the wiper ratio R(1–2) / R(1–3) for each sample, approaching from both directions.
+2. Record the detent play: rock the shaft to each edge where it still holds the detent, and record the ratio at both edges.
+3. Convert to the circuit: each 1 % of ratio off 0.500 is 0.02 V/V of gain on RV1 and 100 mV of offset on RV2. The marked-centre limits (0.05 V/V, 250 mV) allow about ±2.4 %.
+
+Judge each sample by its worst resting ratio: both play edges, from both directions. All samples within ±2.4 % at every edge support switching without trims. A wider spread points to an offset trim on RV2 or keeping the plain pot.
 
 ## Results go to the issues, not this page
 

@@ -124,6 +124,20 @@
       "function": "white indicator LED",
       "status": "REJECTED",
       "rejection_reason": "Superseded at D9/D14/D19 by XINGLIGHT XL-1005UWC C20613596 (A18, issue #40): APHHS1005QWF/D has no JLCPCB/LCSC listing (A14 #36). Visibility of either part at about 0.5 mA is NEEDS BENCH. Evidence kept; no placement."
+    },
+    {
+      "candidate_id": "candidate-ptv09a-4225f-b103",
+      "owner_skill": "component-bourns-ptv09a-4225f-b103",
+      "mpn": "PTV09A-4225F-B103",
+      "manufacturer": "Bourns",
+      "lcsc": "C5440403",
+      "package": "PTV09A-4 horizontal/rear mount, center detent, 25 mm F shaft",
+      "function": "center-detent panel potentiometer candidate (RV1, RV2)",
+      "status": "CANDIDATE",
+      "replaces_line_ids": [
+        "line-ptv09a-4025f-b103"
+      ],
+      "note": "Owner decision 2026-12-20: candidate now, decide after the bench measures the detent position; stock 0 on 2026-12-20. No placements."
     }
   ]
 }
