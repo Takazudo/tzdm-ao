@@ -652,7 +652,7 @@ def remove_dangling(board, overlap=False):
 
 
 def _via_layers(board, via):
-    """Copper layers on which a via meets a same-net track end or pad; fewer than two = dangling in KiCad."""
+    """Copper layers on which a via meets a same-net track end, pad or filled zone; fewer than two = dangling."""
     pos, r, net = via.GetPosition(), via.GetWidth(pcbnew.F_Cu) // 2, via.GetNetCode()
     layers = set()
     for t in board.GetTracks():
@@ -662,14 +662,18 @@ def _via_layers(board, via):
     for p in board.GetPads():
         if p.GetNetCode() == net and p.HitTest(pos):
             layers.update(ly for ly in p.GetLayerSet().CuStack() if via.IsOnLayer(ly))
+    for z in board.Zones():
+        if z.GetNetCode() == net and z.IsFilled():
+            layers.update(ly for ly in z.GetLayerSet().CuStack() if via.IsOnLayer(ly) and z.HitTestFilledArea(ly, pos, r))
     return layers
 
 
 def remove_spurs(board):
     """A22: spurs the negotiated finisher leaves with a free end (KiCad reports them as dangling tracks or vias): an
     unlocked track with a dangling end, or an unlocked via that meets copper on one layer only.
-    Each is removed only when its net stays one island without it, repeatedly, so whole spurs go. Run after the zone
-    fill, so zone contacts count."""
+    Each is removed only when its net stays one island without it (track/pad islands) and KiCad's connectivity,
+    zones included, reports no new unconnected item, repeatedly, so whole spurs go. Run after the zone fill, so zone
+    contacts count."""
     gone = []
     for _ in range(20):
         board.BuildConnectivity()
@@ -686,8 +690,12 @@ def remove_spurs(board):
         for t in sorted(cands, key=lambda t: (t.GetNetname(), t.GetClass(), t.GetStart().x, t.GetStart().y)):
             net = t.GetNetname()
             before = len(maze.islands(board, net))
+            board.BuildConnectivity()
+            open_before = board.GetConnectivity().GetUnconnectedCount(False)
             board.Remove(t)
-            if len(maze.islands(board, net)) > before:
+            board.BuildConnectivity()
+            if (len(maze.islands(board, net)) > before
+                    or board.GetConnectivity().GetUnconnectedCount(False) > open_before):
                 board.Add(t)
                 continue
             gone.append((net, t.GetClass()[4:].lower(), round(pcbnew.ToMM(t.GetLength()), 3)))

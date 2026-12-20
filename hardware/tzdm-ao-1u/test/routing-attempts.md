@@ -188,3 +188,17 @@ Strategy B moved the centre of the board (U2, then the power chain) to recover C
 - C12→U2.11 shows "not on tracks" because `routed_paths.py` splits VEE into two track groups that meet through the zone/pad, not a track; KiCad and `maze.islands` both report VEE as one island and DRC reports 0 unconnected. U2.11 faces the RV1 pins (see A18), and the scripted link runs above show it cannot be shortened without blocking the summing corner.
 
 Acceptance not met, with the reason: REF_OUT 27.7 mm (target ≈20.6) and ATTEN_SJ 17.6 mm/2 vias (A10 12.6/2) stay long because U6/U1/U2 keep their A18 sites, and every strategy that moved them (B1–B3) failed to place. IN_PROT (+10 mm) and OUT_DRV (+31 mm) grew: R7/R8 now sit at U5.16 with the precision parts, and OUT_MID no longer crosses the card. CV_PROT recovered to 13.2 mm (A10 18.0), the decoupler mean is 2.23 mm (≤4.16), C3 2.79 mm (≤2.8), OUT_SENSE unchanged at 44.53 mm/2 vias.
+
+### A22 review fixes (PR #64)
+
+- `remove_spurs` now counts a via's contact with a filled same-net zone, and keeps a removal only if KiCad's connectivity, with zones, reports no new unconnected item. `late_place` keeps each part's allowed sides; only leftover parts may be deferred, and the power chain, FET clusters, ICs and critical parts stop the run if they find no spot. The rebuilt board is byte-identical to the committed one: same placement, same 36 spurs removed, DRC 0 / 0 unconnected / parity 0.
+- C12→U2.11 has no legal routed stub. U2.11 (B) points at C12.2, 4.8 mm straight down, but the B corridor between the U2.10 AGND fanout via (128.6, 125.1) and RV1.2 (THT, Ø1.7 mm) is 0.645 mm, against 0.65 mm for a 0.25 mm power-class track at 0.20 mm clearance (trial track: DRC clearance 0.121 mm at RV1.2). Moving that via 0.1 mm up clears the gap but breaks clearance to IN_BUFFER (F, 0.131 mm) and SUM_NEG (In1, 0.166 mm). A grid search (`maze.astar`, power width, all layers except In2) finds no path from the C12.2 copper to U2.11 or to any VEE copper within 3 mm of it. There is no VEE pour; C12.2 reaches U2.11 through routed copper by way of C22.2 (U5 VEE): 47.8 mm, 7 vias (A18: 21.4 mm, 4 vias), by the copper-contact meter below.
+- Bypass mean, same ten caps and same meter for both boards. `routed_paths.py` (pad-centre paths) cannot follow VEE through overlapping copper, so the copper-contact meter (`a22` review; whole segments between touching items, pad edge to pad edge) gives the with-C12 figures:
+
+| Bypass mean | A18 | A22 |
+| --- | --- | --- |
+| `routed_paths.py`, nine caps without C12 | 2.22 | 2.23 |
+| copper-contact meter, nine caps without C12 | 1.59 | 1.53 |
+| copper-contact meter, all ten with C12 | 3.57 (C12 21.4, 4 vias) | **6.16** (C12 47.8, 7 vias) |
+
+C12 is the one bypass regression: without it the nine caps match A18; with it the mean is worse than A18. Fixing it needs the U2 centre rerouted (U2.10 fanout via, IN_BUFFER, SUM_NEG), which the routing attempts above could not close.

@@ -248,7 +248,7 @@
     "kelvin: OUT_TIP sense (U5.4) and drive (U5.9) join away from the J3 tip pad"
    ],
    "rejected": true,
-   "total": 4
+   "total": 3
   },
   "kelvin via bridge": {
    "first": [
@@ -299,7 +299,7 @@
     "plane: track on In2.Cu (/AO/REF5)"
    ],
    "rejected": true,
-   "total": 4
+   "total": 5
   },
   "wrong cpl rotation": {
    "first": [

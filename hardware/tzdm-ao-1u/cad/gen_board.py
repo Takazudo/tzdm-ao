@@ -258,9 +258,10 @@ def plan(board, comps, nets):
         # light column above each LED stays clear of other front parts
         front_rects.append((r[0] - 0.4, r[1] - 0.4, r[2] + 0.4, r[3] + 0.4))
 
-    def put(ref, tgt, rots, sides=('B', 'F'), maxdist=None, skip=0):
+    def put(ref, tgt, rots, sides=('B', 'F'), maxdist=None, skip=0, defer=False):
         """Place ref at the nearest legal grid point to tgt. With maxdist, give up (return False) beyond it; skip
-        passes over that many legal spots first (cluster search)."""
+        passes over that many legal spots first (cluster search). defer (leftover parts only, with late_place): a
+        part with no spot is placed after the refinement instead of stopping the run."""
         name = L.footprint_name(comps[ref]['footprint'])
         tx, ty = tgt
         nx = int((hi_x - lo_x) / GRID) + 1
@@ -301,9 +302,9 @@ def plan(board, comps, nets):
                 return True
         if maxdist is not None:
             return False
-        if L.ROUTINGS[L.ROUTING].get('late_place') and not ref.startswith('U'):
+        if defer and L.ROUTINGS[L.ROUTING].get('late_place'):
             print(f'{ref}: no position in the greedy pass; placed after the refinement')
-            late.append((ref, tgt, rots))
+            late.append((ref, tgt, rots, sides))
             return
         if DEBUG:
             Path(DEBUG).write_text(json.dumps(dict(placed=placed, rear=rear_rects, front=front_rects, keep=tht_keep)))
@@ -418,7 +419,7 @@ def plan(board, comps, nets):
         # A22: the rear-only, fixed-rotation test pads first, then the large leftovers
         for ref in sorted((r for r in rest if r.startswith('TP')), key=lambda r: int(r[2:])):
             rest.remove(ref)
-            put(ref, target(ref)[0], (0,), sides=('B',))
+            put(ref, target(ref)[0], (0,), sides=('B',), defer=True)
         # the large leftovers (SOD-123 bridges and the like) before the small ones, so the 0603s fill the gaps
         def big(ref):
             b, _ = local_bbox(board, L.footprint_name(comps[ref]['footprint']), 0, True)
@@ -427,16 +428,16 @@ def plan(board, comps, nets):
                            and not re.match(r'U\d (VCC|VEE) (decoupling|local)', comps[r]['role'])),
                           key=lambda r: (-round(big(r), 1), -links(r), r)):
             rest.remove(ref)
-            put(ref, target(ref)[0], (0, 90, 180, 270))
+            put(ref, target(ref)[0], (0, 90, 180, 270), defer=True)
     # local decoupling next: 100 nF first, then 1 uF, each at its IC supply pin
     decs = sorted((r for r in rest if re.match(r'U\d (VCC|VEE) (decoupling|local)', comps[r]['role'])),
                   key=lambda r: ('local' in comps[r]['role'], int(r[1:])))
     for ref in decs:
         rest.remove(ref)
-        put(ref, target(ref)[0], (0, 90, 180, 270))
+        put(ref, target(ref)[0], (0, 90, 180, 270), defer=True)
     for ref in sorted((r for r in rest if r.startswith('TP')), key=lambda r: int(r[2:])):
         rest.remove(ref)
-        put(ref, target(ref)[0], (0,), sides=('B',))
+        put(ref, target(ref)[0], (0,), sides=('B',), defer=True)
 
     def area(ref):
         b, _ = local_bbox(board, L.footprint_name(comps[ref]['footprint']), 0, True)
@@ -445,7 +446,7 @@ def plan(board, comps, nets):
         rest.sort(key=lambda r: (-area(r) if area(r) > 9 else 0, -links(r), r))
         ref = rest.pop(0)
         tgt, _ = target(ref)
-        put(ref, tgt, (0, 90, 180, 270))
+        put(ref, tgt, (0, 90, 180, 270), defer=True)
     locked = (set(ic_order) | {r for r, _ in critical} | {r for r, _ in power_entry} | {r for r, _ in soft_start}
               | set(grouped))
     is_legal = lambda ref, side, rect: legal(rect, side, rect_of, base, ref, tht_keep, front_keep,  # noqa: E731
@@ -455,8 +456,8 @@ def plan(board, comps, nets):
         refine(placed, rect_of, base, pad_pos, comps, nets, locked, is_legal, sweeps=sweeps, window=window)
     if late:
         # the refinement pulls parts onto their nets and opens gaps the greedy pass could not see
-        for ref, tgt, rots in late:
-            spot = late_spot(board, L.footprint_name(comps[ref]['footprint']), ref, tgt, rots, is_legal,
+        for ref, tgt, rots, sides in late:
+            spot = late_spot(board, L.footprint_name(comps[ref]['footprint']), ref, tgt, rots, sides, is_legal,
                              lo_x, hi_x, lo_y, hi_y)
             if spot is None:
                 if DEBUG:
@@ -475,13 +476,14 @@ def plan(board, comps, nets):
     return placed, front_rects
 
 
-def late_spot(board, name, ref, tgt, rots, is_legal, lo_x, hi_x, lo_y, hi_y):
-    """Nearest legal (side, rot, x, y, rect, pads) to tgt against the refined placement, rear first at each point."""
+def late_spot(board, name, ref, tgt, rots, sides, is_legal, lo_x, hi_x, lo_y, hi_y):
+    """Nearest legal (side, rot, x, y, rect, pads) to tgt against the refined placement, on the part's allowed sides
+    in order at each point."""
     cands = sorted((hypot(lo_x + i * GRID - tgt[0], lo_y + j * GRID - tgt[1]), lo_x + i * GRID, lo_y + j * GRID)
                    for i in range(int((hi_x - lo_x) / GRID) + 1) for j in range(int((hi_y - lo_y) / GRID) + 1))
     for _, x, y in cands:
         x, y = round(x, 3), round(y, 3)
-        for side in ('B', 'F'):
+        for side in sides:
             for rot in rots:
                 bbox, pads = local_bbox(board, name, rot, side == 'B')
                 rect = (x + bbox[0], y + bbox[1], x + bbox[2], y + bbox[3])
