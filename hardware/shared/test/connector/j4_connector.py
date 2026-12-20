@@ -106,12 +106,11 @@ VARIANTS = {
 EXPECTED_PINS = {**{n: 'NEG_RAW' for n in ('1', '2')}, **{str(n): 'AGND' for n in range(3, 9)},
                  **{n: 'POS_RAW' for n in ('9', '10')}}
 # SS14 D_SMA: pad 1 cathode, pad 2 anode. D1 in series in +12 V, D2 in series in -12 V.
+# Power entry after A20/A22: SS14 (D1/D2) -> soft-start FET (Q1/Q2) -> fusible (R1/R2) -> rail, on board and schematic.
 EXPECTED_DIODES = {'D1': {'1': 'POS_D', '2': 'POS_RAW'}, 'D2': {'1': 'NEG_RAW', '2': 'NEG_D'},
-                   'R1': {'1': 'POS_D', '2': 'VCC'}, 'R2': {'1': 'NEG_D', '2': 'VEE'}}
-# A20 (#55) put the soft-start FETs Q1/Q2 between the SS14s and R1/R2 in the schematic. The boards keep the pre-A20
-# entry until A22 (#57) places Q1/Q2, so the schematic expectation differs from the board one for R1/R2 only.
-EXPECTED_SCH = {**EXPECTED_DIODES, 'R1': {'1': 'POS_SOFT', '2': 'VCC'}, 'R2': {'1': 'NEG_SOFT', '2': 'VEE'},
-                'Q1': {'1': 'SS_GP', '2': 'POS_D', '3': 'POS_SOFT'}, 'Q2': {'1': 'SS_GN', '2': 'NEG_D', '3': 'NEG_SOFT'}}
+                   'R1': {'1': 'POS_SOFT', '2': 'VCC'}, 'R2': {'1': 'NEG_SOFT', '2': 'VEE'},
+                   'Q1': {'1': 'SS_GP', '2': 'POS_D', '3': 'POS_SOFT'}, 'Q2': {'1': 'SS_GN', '2': 'NEG_D', '3': 'NEG_SOFT'}}
+EXPECTED_SCH = EXPECTED_DIODES
 
 
 def r(v, n=3):
