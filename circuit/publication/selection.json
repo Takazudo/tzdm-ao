@@ -56,7 +56,8 @@
     "src-frc32c2b2r2jtp-ds",
     "src-grm188r71h104ka93d-catalog",
     "src-grm188r71h104ka93d-jlcpcb",
-    "src-grm188r71h104ka93d-spec",
+    "src-grm188r71h104ka93d-pim",
+    "src-grm188r71h104ka93d-pim-dcbias",
     "src-rc0603fr-07100kl-ds",
     "src-rc0603fr-07100kl-jlcpcb",
     "src-rc0603fr-07100rl-ds",
@@ -98,7 +99,8 @@
     "src-wqp518ma-primary-unavailable",
     "src-wqp518ma-project",
     "src-pz254v-12-10p-drawing",
-    "src-pz254v-12-10p-primary-unavailable",
+    "src-pz254v-12-10p-xfcn-drawing",
+    "src-pz254v-12-10p-xfcn-product",
     "src-pz254v-12-10p-lcsc",
     "src-pz254v-12-10p-doepfer-bus",
     "src-pz254v-12-10p-project",
@@ -192,6 +194,8 @@
     "src-wqp518ma-drawing",
     "src-wqp518ma-lcsc-listing",
     "src-wqp518ma-project",
+    "src-pz254v-12-10p-xfcn-drawing",
+    "src-pz254v-12-10p-xfcn-product",
     "src-pz254v-12-10p-drawing",
     "src-pz254v-12-10p-lcsc",
     "src-pz254v-12-10p-doepfer-bus",
@@ -207,6 +211,7 @@
     "src-cc0603jrnpo9bn220-lcsc",
     "src-cc0603jrnpo9bn220-project",
     "src-grm188r71h104ka93d-numbering",
+    "src-grm188r71h104ka93d-pim",
     "src-bav199-7-f-sim-rev",
     "src-bav199-7-f-sot23-package",
     "src-1n4148w-c81598-ds",
@@ -343,7 +348,7 @@
     },
     {
       "recordId": "rec-pz254v-12-10p",
-      "sourceId": "src-pz254v-12-10p-drawing",
+      "sourceId": "src-pz254v-12-10p-xfcn-drawing",
       "documentKind": "drawing"
     },
     {
@@ -395,12 +400,12 @@
   "documentExceptions": [
     {
       "recordId": "rec-grm188r71h104ka93d",
-      "reason": "Murata part-specific specification GRM188R71H104KA93-01 could not be retrieved on 2026-12-17 or 2026-12-18 (404/403/HTML). The Murata part-numbering guide (src-grm188r71h104ka93d-numbering) decodes the code but is a numbering guide, not a document for this exact part, so it is listed under Sources and no datasheet is published for this record."
+      "reason": "Murata no longer serves a part-specific specification PDF for GRM188R71H104KA93# (the former GRM188R71H104KA93-01 URL answers 404). Its identity, ratings, lifecycle and DC-bias data come from Murata's product data page (src-grm188r71h104ka93d-pim, retrieved 2026-12-20), which is listed under Sources; no datasheet is published for this record."
     }
   ],
   "expect": {
     "records": 34,
-    "sources": 113,
+    "sources": 115,
     "integrationRules": 0,
     "packages": 0
   }

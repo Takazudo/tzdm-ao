@@ -556,8 +556,8 @@
       "package": "C0603",
       "dnp": false,
       "owner_skill": "component-murata-grm188r71h104ka93d",
-      "identity_state": "UNRESOLVED",
-      "source_state": "SOURCE UNAVAILABLE",
+      "identity_state": "VERIFIED",
+      "source_state": "AVAILABLE",
       "function": "100 nF X7R IC supply decoupling capacitor",
       "placements": [
         {
@@ -1236,8 +1236,8 @@
       "package": "2x5 2.54 mm unboxed pin header, through hole, vertical",
       "dnp": false,
       "owner_skill": "component-xfcn-pz254v-12-10p",
-      "identity_state": "UNRESOLVED",
-      "source_state": "SOURCE UNAVAILABLE",
+      "identity_state": "VERIFIED",
+      "source_state": "AVAILABLE",
       "function": "Eurorack power header",
       "placements": [
         {

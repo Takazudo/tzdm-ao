@@ -6,8 +6,10 @@
       "record_id": "rec-grm188r71h104ka93d",
       "domain": "identity",
       "status": "COVERED",
-      "reason": "LCSC/JLCPCB order identity confirmed for the exact code (distributor identity only).",
+      "reason": "Manufacturer and exact orderable confirmed on Murata's own product data (GRM188R71H104KA93#, package code D); LCSC/JLCPCB order identity confirmed on the distributor listing.",
       "fact_ids": [
+        "fact-grm188r71h104ka93d-manufacturer",
+        "fact-grm188r71h104ka93d-code",
         "fact-grm188r71h104ka93d-lcsc-identity"
       ],
       "blocking_fact_ids": []
@@ -16,33 +18,37 @@
       "coverage_id": "cov-grm188r71h104ka93d-electrical-limits",
       "record_id": "rec-grm188r71h104ka93d",
       "domain": "electrical-limits",
-      "status": "OPEN",
-      "reason": "Murata part-specific specification unavailable (403/404) and the mirrored catalog does not list the exact code, so the manufacturer attribution, code decode, capacitance and rated voltage are UNSOURCED. The Murata part-numbering guide (src-grm188r71h104ka93d-numbering, retrieved 2026-12-18) decodes every field of the code consistently (0603, 0.8 mm, X7R, 50 Vdc, 100 nF, +/-10%, D = 180 mm paper taping) but does not list GRM188R71H104KA93D as an existing product, so it corroborates the decode without confirming the exact part; the facts stay UNSOURCED.",
+      "status": "COVERED",
+      "reason": "Capacitance and rated voltage are primary-source confirmed on Murata's product data (A21, issue #56).",
       "fact_ids": [
-        "fact-grm188r71h104ka93d-manufacturer",
-        "fact-grm188r71h104ka93d-code",
         "fact-grm188r71h104ka93d-capacitance",
         "fact-grm188r71h104ka93d-voltage"
       ],
-      "blocking_fact_ids": [
-        "fact-grm188r71h104ka93d-manufacturer",
-        "fact-grm188r71h104ka93d-code",
-        "fact-grm188r71h104ka93d-capacitance",
-        "fact-grm188r71h104ka93d-voltage"
-      ]
+      "blocking_fact_ids": []
     },
     {
       "coverage_id": "cov-grm188r71h104ka93d-dc-bias",
       "record_id": "rec-grm188r71h104ka93d",
       "domain": "dc-bias",
       "status": "OPEN",
-      "reason": "No retained DC-bias data for the 12 V rail decoupling use.",
+      "reason": "Murata typical C-DC bias data gives about -3.0 % at 11.5 V and -3.8 % at 12.6 V; simulated typical data, not a limit, so effective capacitance stays NEEDS BENCH.",
       "fact_ids": [
         "fact-grm188r71h104ka93d-dc-bias"
       ],
       "blocking_fact_ids": [
         "fact-grm188r71h104ka93d-dc-bias"
       ]
+    },
+    {
+      "coverage_id": "cov-grm188r71h104ka93d-lifecycle",
+      "record_id": "rec-grm188r71h104ka93d",
+      "domain": "lifecycle",
+      "status": "COVERED",
+      "reason": "Primary-source lifecycle state: Murata lists the part as planned for discontinuation and asks for an alternative; its named alternative is 0402 and does not fit this land. COVERED records the state only; it is not an approval to keep the part. A same-land replacement candidate is audited in component-yageo-cc0603krx7r9bb104 (A21, issue #56); the fit is deferred to the A22 board regeneration.",
+      "fact_ids": [
+        "fact-grm188r71h104ka93d-lifecycle"
+      ],
+      "blocking_fact_ids": []
     }
   ]
 }

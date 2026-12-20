@@ -45,9 +45,9 @@
     ]
   },
   "sources": {
-    "available": 113,
-    "selected": 113,
-    "linkable": 72,
+    "available": 115,
+    "selected": 115,
+    "linkable": 75,
     "ids": [
       "src-1n4148w-c81598-a14-catalog",
       "src-1n4148w-c81598-ds",
@@ -98,7 +98,8 @@
       "src-grm188r71h104ka93d-catalog",
       "src-grm188r71h104ka93d-jlcpcb",
       "src-grm188r71h104ka93d-numbering",
-      "src-grm188r71h104ka93d-spec",
+      "src-grm188r71h104ka93d-pim",
+      "src-grm188r71h104ka93d-pim-dcbias",
       "src-lm393bipwr-ds",
       "src-lm393bipwr-lcsc",
       "src-lm393bipwr-project",
@@ -113,8 +114,9 @@
       "src-pz254v-12-10p-doepfer-bus",
       "src-pz254v-12-10p-drawing",
       "src-pz254v-12-10p-lcsc",
-      "src-pz254v-12-10p-primary-unavailable",
       "src-pz254v-12-10p-project",
+      "src-pz254v-12-10p-xfcn-drawing",
+      "src-pz254v-12-10p-xfcn-product",
       "src-rc0603fr-07100kl-ds",
       "src-rc0603fr-07100kl-jlcpcb",
       "src-rc0603fr-07100rl-ds",
@@ -294,187 +296,187 @@
     {
       "key": "source.sourceId",
       "decision": "PUBLISH",
-      "emitted": 113,
+      "emitted": 115,
       "withheld": 0
     },
     {
       "key": "source.documentTitle",
       "decision": "PUBLISH",
-      "emitted": 113,
+      "emitted": 115,
       "withheld": 0
     },
     {
       "key": "source.documentNumber",
       "decision": "PUBLISH",
-      "emitted": 113,
+      "emitted": 115,
       "withheld": 0
     },
     {
       "key": "source.revision",
       "decision": "PUBLISH",
-      "emitted": 113,
+      "emitted": 115,
       "withheld": 0
     },
     {
       "key": "source.documentDate",
       "decision": "PUBLISH",
-      "emitted": 113,
+      "emitted": 115,
       "withheld": 0
     },
     {
       "key": "source.retrievalDate",
       "decision": "PUBLISH",
-      "emitted": 113,
+      "emitted": 115,
       "withheld": 0
     },
     {
       "key": "source.authorityClass",
       "decision": "PUBLISH",
-      "emitted": 113,
+      "emitted": 115,
       "withheld": 0
     },
     {
       "key": "source.availability",
       "decision": "PUBLISH",
-      "emitted": 113,
+      "emitted": 115,
       "withheld": 0
     },
     {
       "key": "source.locator",
       "decision": "PUBLISH",
-      "emitted": 113,
+      "emitted": 115,
       "withheld": 0
     },
     {
       "key": "source.printedPageLabel",
       "decision": "PUBLISH",
-      "emitted": 113,
+      "emitted": 115,
       "withheld": 0
     },
     {
       "key": "source.physicalPdfPageIndex",
       "decision": "DENY",
       "emitted": 0,
-      "withheld": 113
+      "withheld": 115
     },
     {
       "key": "source.authoritativeUrl",
       "decision": "PUBLISH",
-      "emitted": 72,
+      "emitted": 75,
       "withheld": 0
     },
     {
       "key": "source.alternateAuthoritativeUrl",
       "decision": "DENY",
       "emitted": 0,
-      "withheld": 113
+      "withheld": 115
     },
     {
       "key": "source.sha256",
       "decision": "DENY",
       "emitted": 0,
-      "withheld": 113
+      "withheld": 115
     },
     {
       "key": "source.evidenceExtract",
       "decision": "DENY",
       "emitted": 0,
-      "withheld": 113
+      "withheld": 115
     },
     {
       "key": "fact.factId",
       "decision": "PUBLISH",
-      "emitted": 418,
+      "emitted": 420,
       "withheld": 0
     },
     {
       "key": "fact.class",
       "decision": "PUBLISH",
-      "emitted": 418,
+      "emitted": 420,
       "withheld": 0
     },
     {
       "key": "fact.value",
       "decision": "PUBLISH",
-      "emitted": 418,
+      "emitted": 420,
       "withheld": 0
     },
     {
       "key": "fact.unit",
       "decision": "PUBLISH",
-      "emitted": 418,
+      "emitted": 420,
       "withheld": 0
     },
     {
       "key": "fact.conditions",
       "decision": "PUBLISH",
-      "emitted": 418,
+      "emitted": 420,
       "withheld": 0
     },
     {
       "key": "fact.locator",
       "decision": "PUBLISH",
-      "emitted": 418,
+      "emitted": 420,
       "withheld": 0
     },
     {
       "key": "fact.provenance",
       "decision": "PUBLISH",
-      "emitted": 418,
+      "emitted": 420,
       "withheld": 0
     },
     {
       "key": "fact.verdict",
       "decision": "PUBLISH",
-      "emitted": 418,
+      "emitted": 420,
       "withheld": 0
     },
     {
       "key": "fact.dependsOn",
       "decision": "PUBLISH",
-      "emitted": 418,
+      "emitted": 420,
       "withheld": 0
     },
     {
       "key": "fact.expression",
       "decision": "PUBLISH",
-      "emitted": 418,
+      "emitted": 420,
       "withheld": 0
     },
     {
       "key": "coverage.coverageId",
       "decision": "PUBLISH",
-      "emitted": 165,
+      "emitted": 166,
       "withheld": 0
     },
     {
       "key": "coverage.domain",
       "decision": "PUBLISH",
-      "emitted": 165,
+      "emitted": 166,
       "withheld": 0
     },
     {
       "key": "coverage.status",
       "decision": "PUBLISH",
-      "emitted": 165,
+      "emitted": 166,
       "withheld": 0
     },
     {
       "key": "coverage.reason",
       "decision": "PUBLISH",
-      "emitted": 165,
+      "emitted": 166,
       "withheld": 0
     },
     {
       "key": "coverage.factIds",
       "decision": "PUBLISH",
-      "emitted": 165,
+      "emitted": 166,
       "withheld": 0
     },
     {
       "key": "coverage.blockingFactIds",
       "decision": "PUBLISH",
-      "emitted": 165,
+      "emitted": 166,
       "withheld": 0
     },
     {
@@ -1056,7 +1058,13 @@
       "reason": "ABSOLUTE_HTTP_URL"
     },
     {
-      "sourceId": "src-grm188r71h104ka93d-spec",
+      "sourceId": "src-grm188r71h104ka93d-pim",
+      "url": "https://pim.murata.com/en-global/pim/details/?partNum=GRM188R71H104KA93%23",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-grm188r71h104ka93d-pim-dcbias",
       "url": "",
       "decision": "DENY",
       "reason": "SOURCE_NOT_LINKABLE"
@@ -1146,14 +1154,20 @@
       "reason": "ABSOLUTE_HTTP_URL"
     },
     {
-      "sourceId": "src-pz254v-12-10p-primary-unavailable",
-      "url": "",
-      "decision": "DENY",
-      "reason": "SOURCE_NOT_LINKABLE"
-    },
-    {
       "sourceId": "src-pz254v-12-10p-project",
       "url": "https://github.com/Takazudo/tzdm-ao/blob/9b2bae0ad0ccbdf5f78bb956de9be798532123a3/hardware/shared/gen/spec.py",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-pz254v-12-10p-xfcn-drawing",
+      "url": "https://www.xfconn.com/uploads/soft/20240711/4-240G1154132327.pdf",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-pz254v-12-10p-xfcn-product",
+      "url": "https://www.xfconn.com/Product/1766.html",
       "decision": "ALLOW",
       "reason": "ABSOLUTE_HTTP_URL"
     },
@@ -1442,12 +1456,12 @@
   ],
   "counts": {
     "generatedPages": 38,
-    "publishedCoverageDomains": 165,
-    "publishedFacts": 418,
+    "publishedCoverageDomains": 166,
+    "publishedFacts": 420,
     "publishedIntegrationRules": 0,
     "publishedInteractions": 19,
     "publishedPinMaps": 34,
     "publishedRecords": 34,
-    "publishedSources": 113
+    "publishedSources": 115
   }
 }

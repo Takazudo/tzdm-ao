@@ -13,7 +13,7 @@ Run `pnpm circuit:check`, read every local JSON record, and cite fact/source IDs
 
 ## Open review points
 
-- Only the LCSC-hosted XINGLIGHT data sheet was inspected; facts are mirror-only (NEEDS BENCH).
+- Only the LCSC-hosted XINGLIGHT data sheet was inspected; facts are mirror-only (NEEDS BENCH). A21 (Takazudo/tzdm-ao#56) searched again on 2026-12-20: xinglight.cn has no XL-1005 page or data sheet, and no stocked white 0402 with a manufacturer-hosted data sheet was found (NationStar NCD0402W1 has none on nationstar.com, Bivar SM0402UWC has stock 0, Kingbright APHHS1005QWF/D has no LCSC listing). The line stays UNRESOLVED.
 - The C20613596 catalogue line (1 cd at 5 mA) disagrees with the data sheet (350-1000 mcd at 20 mA).
 - Its recommended land (0.30 x 0.55 mm pads, 0.80 mm centres) is generated as `LED0402-XL-1005UWC` by hardware/shared/gen/library.py (FOOTPRINT_EDITS).
 - Adopted in A18 (Takazudo/tzdm-ao#40); the pin-map nets follow the regenerated `hardware/shared/ao.kicad_sch`. The simulation uses a bounding model (VF 3.3 V at 0.53 mA), not a fit.
