@@ -391,6 +391,43 @@
       "refresh_note": "Stock and price on these server-rendered pages are not deterministic across time; the hash identifies only the inspected bytes.",
       "identity_extract_sha256": "47ca4e006aa50fa824db9827a0c75d17b1eb6192bd3831ee30efef3a0f446fc5",
       "retained_path": ".circuit-cache/sources/src-rc0603fr-071r2l-jlcpcb/document.html"
+    },
+    {
+      "source_id": "src-rc0603fr-07220kl-ds",
+      "record_id": "rec-rc0603fr-07220kl",
+      "document_title": "YAGEO data sheet: General purpose chip resistors RC_L series, sizes 0075 to 2512",
+      "document_number": "PYu-RC_Group_51_RoHS_L",
+      "revision": "Product specification V.14",
+      "document_date": "2025-11-14",
+      "authoritative_url": "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
+      "alternate_authoritative_url": "",
+      "retrieval_date": "2026-12-17",
+      "authority_class": "MANUFACTURER_PRIMARY",
+      "sha256": "7b6f0ae72708ca4b38126f84b5407a3e970a94cb60bc1a0afdaeb25a23d839bb",
+      "availability": "AVAILABLE",
+      "physical_pdf_page_index": 4,
+      "printed_page_label": "5",
+      "locator": "Table 2/Table 3 electrical characteristics, RC0603 standard-power row; ordering information page 2; Table 1 dimensions page 4",
+      "evidence_extract": "RC0603: power 1/10 W (standard power, reel code 07), operating -55 to 155 C, maximum working voltage 75 V, maximum overload 150 V; 1% (E24/E96) range 1 Ohm to 10 MOhm; TCR +/-200 ppm/C for 1 Ohm <= R <= 10 Ohm and +/-100 ppm/C for 10 Ohm < R <= 10 MOhm. Ordering code: F = +/-1%, R = paper taping reel, 07 = 7 inch reel and standard power, L = default code. Dimensions L 1.60 +/-0.10 mm, W 0.80 +/-0.10 mm, H 0.45 +/-0.10 mm."
+    },
+    {
+      "source_id": "src-rc0603fr-07220kl-jlcpcb",
+      "record_id": "rec-rc0603fr-07220kl",
+      "document_title": "JLCPCB part detail C123420",
+      "document_number": "C123420",
+      "revision": "live page retrieved 2026-12-20",
+      "document_date": "2026-12-20",
+      "authoritative_url": "https://jlcpcb.com/partdetail/C123420",
+      "alternate_authoritative_url": "https://www.lcsc.com/product-detail/C123420.html",
+      "retrieval_date": "2026-12-20",
+      "authority_class": "DISTRIBUTOR_IDENTITY",
+      "sha256": "1efc60514f4b66a2f00637e9d4db6c05b09d70b9e98387f5b737c118c6838829",
+      "availability": "AVAILABLE",
+      "physical_pdf_page_index": 0,
+      "printed_page_label": "source",
+      "locator": "JLCPCB part detail page, title and meta description row; JLCPCB parts-search API component record row (componentCode, componentModelEn, componentBrandEn, componentLibraryType, stockCount)",
+      "evidence_extract": "JLCPCB part detail for C123420: title \"RC0603FR-07220KL | YAGEO | JLCPCB\", description \"RC0603FR-07220KL - -55C~+155C 100mW 220kOhm 75V Thick Film Resistor +-1% +-100ppm/C 0603 Chip Resistor - Surface Mount ROHS\"; parts-search row componentLibraryType Extended, stockCount 667135 on 2026-12-20. Capture in Takazudo/circuit-dev-resources distributor-captures/jlcpcb-lcsc/tzdm-ao-a20-20261220/. Identity lane only; stock is an observation, not a verdict.",
+      "identity_extract_sha256": "0628c8b7c3da9b71eaf2efef4cb22656732945c886598dc2b8bbe83940ea03df"
     }
   ]
 }

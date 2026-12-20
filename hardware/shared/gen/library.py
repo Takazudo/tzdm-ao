@@ -42,6 +42,16 @@ SYMBOLS = [
     ('BAV199-7-F', 'stock', 'Diode:BAV99', {'Footprint': f'{NAME}:SOT-23', 'Value': 'BAV199-7-F',
                                             'Description': 'Diodes Inc. BAV199-7-F low-leakage series diode pair, SOT23',
                                             '_pin_names': {'1': 'A1', '2': 'K2', '3': 'K1A2'}}),
+    # A20 (#55): soft-start pass FETs. Stock AO3400A/AO3401A symbols inherit, so the GSD base symbols are copied;
+    # AOS data sheets (Rev 3.1) show SOT23 pin 1 (dot) G, pin 2 S, pin 3 D.
+    ('AO3401A', 'stock', 'Transistor_FET:Q_PMOS_GSD', {'Footprint': f'{NAME}:SOT-23', 'Value': 'AO3401A', 'MPN': 'AO3401A',
+                                                       'Manufacturer': 'Alpha & Omega Semiconductor', 'LCSC': 'C15127',
+                                                       'Datasheet': 'https://www.aosmd.com/res/datasheets/AO3401A.pdf',
+                                                       'Description': '30 V P-channel MOSFET, SOT-23, pin 1 G, 2 S, 3 D'}),
+    ('AO3400A', 'stock', 'Transistor_FET:Q_NMOS_GSD', {'Footprint': f'{NAME}:SOT-23', 'Value': 'AO3400A', 'MPN': 'AO3400A',
+                                                       'Manufacturer': 'Alpha & Omega Semiconductor', 'LCSC': 'C20917',
+                                                       'Datasheet': 'https://www.aosmd.com/res/datasheets/AO3400A.pdf',
+                                                       'Description': '30 V N-channel MOSFET, SOT-23, pin 1 G, 2 S, 3 D'}),
     ('OPA4197IPWR', 'osc', 'OPA4197IPWR', {'Footprint': f'{NAME}:TSSOP-14_4.4x5mm_P0.65mm', 'LCSC': ''}),
     # Same die and pin numbering as the D (SOIC-8) symbols; only the package changes.
     ('REF5050AIDGKR', 'osc', 'REF5050AIDR', {'Footprint': f'{NAME}:MSOP-8_3x3mm_P0.65mm', 'MPN': 'REF5050AIDGKR', 'Value': 'REF5050AIDGKR', 'LCSC': ''}),

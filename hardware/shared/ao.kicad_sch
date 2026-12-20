@@ -20,6 +20,614 @@
            (pin passive line (at 5.08 0 180) (length 2.54) (name "K" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))
           )
          )
+    (symbol "tzdm-ao:AO3400A"
+          (pin_names
+            (offset 0)
+            (hide yes)
+          )
+          (exclude_from_sim no)
+          (in_bom yes)
+          (on_board yes)
+          (in_pos_files yes)
+          (duplicate_pin_numbers_are_jumpers no)
+          (property "LCSC" "C20917" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+          (property "Manufacturer" "Alpha & Omega Semiconductor" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+          (property "MPN" "AO3400A" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+          (property "Reference" "Q"
+            (at 5.08 1.905 0)
+            (show_name no)
+            (do_not_autoplace no)
+            (effects
+              (font
+                (size 1.27 1.27)
+              )
+              (justify left)
+            )
+          )
+          (property "Value" "AO3400A"
+            (at 5.08 0 0)
+            (show_name no)
+            (do_not_autoplace no)
+            (effects
+              (font
+                (size 1.27 1.27)
+              )
+              (justify left)
+            )
+          )
+          (property "Footprint" "tzdm-ao:SOT-23"
+            (at 5.08 2.54 0)
+            (show_name no)
+            (do_not_autoplace no)
+            (hide yes)
+            (effects
+              (font
+                (size 1.27 1.27)
+              )
+            )
+          )
+          (property "Datasheet" "https://www.aosmd.com/res/datasheets/AO3400A.pdf"
+            (at 0 0 0)
+            (show_name no)
+            (do_not_autoplace no)
+            (hide yes)
+            (effects
+              (font
+                (size 1.27 1.27)
+              )
+            )
+          )
+          (property "Description" "30 V N-channel MOSFET, SOT-23, pin 1 G, 2 S, 3 D"
+            (at 0 0 0)
+            (show_name no)
+            (do_not_autoplace no)
+            (hide yes)
+            (effects
+              (font
+                (size 1.27 1.27)
+              )
+            )
+          )
+          (property "ki_keywords" "transistor NMOS N-MOS N-MOSFET"
+            (at 0 0 0)
+            (show_name no)
+            (do_not_autoplace no)
+            (hide yes)
+            (effects
+              (font
+                (size 1.27 1.27)
+              )
+            )
+          )
+          (symbol "AO3400A_0_1"
+            (polyline
+              (pts
+                (xy 0.254 1.905) (xy 0.254 -1.905)
+              )
+              (stroke
+                (width 0.254)
+                (type default)
+              )
+              (fill
+                (type none)
+              )
+            )
+            (polyline
+              (pts
+                (xy 0.254 0) (xy -2.54 0)
+              )
+              (stroke
+                (width 0)
+                (type default)
+              )
+              (fill
+                (type none)
+              )
+            )
+            (polyline
+              (pts
+                (xy 0.762 2.286) (xy 0.762 1.27)
+              )
+              (stroke
+                (width 0.254)
+                (type default)
+              )
+              (fill
+                (type none)
+              )
+            )
+            (polyline
+              (pts
+                (xy 0.762 0.508) (xy 0.762 -0.508)
+              )
+              (stroke
+                (width 0.254)
+                (type default)
+              )
+              (fill
+                (type none)
+              )
+            )
+            (polyline
+              (pts
+                (xy 0.762 -1.27) (xy 0.762 -2.286)
+              )
+              (stroke
+                (width 0.254)
+                (type default)
+              )
+              (fill
+                (type none)
+              )
+            )
+            (polyline
+              (pts
+                (xy 0.762 -1.778) (xy 3.302 -1.778) (xy 3.302 1.778) (xy 0.762 1.778)
+              )
+              (stroke
+                (width 0)
+                (type default)
+              )
+              (fill
+                (type none)
+              )
+            )
+            (polyline
+              (pts
+                (xy 1.016 0) (xy 2.032 0.381) (xy 2.032 -0.381) (xy 1.016 0)
+              )
+              (stroke
+                (width 0)
+                (type default)
+              )
+              (fill
+                (type outline)
+              )
+            )
+            (circle
+              (center 1.651 0)
+              (radius 2.794)
+              (stroke
+                (width 0.254)
+                (type default)
+              )
+              (fill
+                (type none)
+              )
+            )
+            (polyline
+              (pts
+                (xy 2.54 2.54) (xy 2.54 1.778)
+              )
+              (stroke
+                (width 0)
+                (type default)
+              )
+              (fill
+                (type none)
+              )
+            )
+            (circle
+              (center 2.54 1.778)
+              (radius 0.254)
+              (stroke
+                (width 0)
+                (type default)
+              )
+              (fill
+                (type outline)
+              )
+            )
+            (circle
+              (center 2.54 -1.778)
+              (radius 0.254)
+              (stroke
+                (width 0)
+                (type default)
+              )
+              (fill
+                (type outline)
+              )
+            )
+            (polyline
+              (pts
+                (xy 2.54 -2.54) (xy 2.54 0) (xy 0.762 0)
+              )
+              (stroke
+                (width 0)
+                (type default)
+              )
+              (fill
+                (type none)
+              )
+            )
+            (polyline
+              (pts
+                (xy 2.921 0.381) (xy 3.683 0.381)
+              )
+              (stroke
+                (width 0)
+                (type default)
+              )
+              (fill
+                (type none)
+              )
+            )
+            (polyline
+              (pts
+                (xy 3.302 0.381) (xy 2.921 -0.254) (xy 3.683 -0.254) (xy 3.302 0.381)
+              )
+              (stroke
+                (width 0)
+                (type default)
+              )
+              (fill
+                (type none)
+              )
+            )
+          )
+          (symbol "AO3400A_1_1"
+            (pin input line
+              (at -5.08 0 0)
+              (length 2.54)
+              (name "G"
+                (effects
+                  (font
+                    (size 1.27 1.27)
+                  )
+                )
+              )
+              (number "1"
+                (effects
+                  (font
+                    (size 1.27 1.27)
+                  )
+                )
+              )
+            )
+            (pin passive line
+              (at 2.54 -5.08 90)
+              (length 2.54)
+              (name "S"
+                (effects
+                  (font
+                    (size 1.27 1.27)
+                  )
+                )
+              )
+              (number "2"
+                (effects
+                  (font
+                    (size 1.27 1.27)
+                  )
+                )
+              )
+            )
+            (pin passive line
+              (at 2.54 5.08 270)
+              (length 2.54)
+              (name "D"
+                (effects
+                  (font
+                    (size 1.27 1.27)
+                  )
+                )
+              )
+              (number "3"
+                (effects
+                  (font
+                    (size 1.27 1.27)
+                  )
+                )
+              )
+            )
+          )
+          (embedded_fonts no)
+        )
+    (symbol "tzdm-ao:AO3401A"
+          (pin_names
+            (offset 0)
+            (hide yes)
+          )
+          (exclude_from_sim no)
+          (in_bom yes)
+          (on_board yes)
+          (in_pos_files yes)
+          (duplicate_pin_numbers_are_jumpers no)
+          (property "LCSC" "C15127" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+          (property "Manufacturer" "Alpha & Omega Semiconductor" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+          (property "MPN" "AO3401A" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+          (property "Reference" "Q"
+            (at 5.08 1.905 0)
+            (show_name no)
+            (do_not_autoplace no)
+            (effects
+              (font
+                (size 1.27 1.27)
+              )
+              (justify left)
+            )
+          )
+          (property "Value" "AO3401A"
+            (at 5.08 0 0)
+            (show_name no)
+            (do_not_autoplace no)
+            (effects
+              (font
+                (size 1.27 1.27)
+              )
+              (justify left)
+            )
+          )
+          (property "Footprint" "tzdm-ao:SOT-23"
+            (at 5.08 2.54 0)
+            (show_name no)
+            (do_not_autoplace no)
+            (hide yes)
+            (effects
+              (font
+                (size 1.27 1.27)
+              )
+            )
+          )
+          (property "Datasheet" "https://www.aosmd.com/res/datasheets/AO3401A.pdf"
+            (at 0 0 0)
+            (show_name no)
+            (do_not_autoplace no)
+            (hide yes)
+            (effects
+              (font
+                (size 1.27 1.27)
+              )
+            )
+          )
+          (property "Description" "30 V P-channel MOSFET, SOT-23, pin 1 G, 2 S, 3 D"
+            (at 0 0 0)
+            (show_name no)
+            (do_not_autoplace no)
+            (hide yes)
+            (effects
+              (font
+                (size 1.27 1.27)
+              )
+            )
+          )
+          (property "ki_keywords" "transistor PMOS P-MOS P-MOSFET"
+            (at 0 0 0)
+            (show_name no)
+            (do_not_autoplace no)
+            (hide yes)
+            (effects
+              (font
+                (size 1.27 1.27)
+              )
+            )
+          )
+          (symbol "AO3401A_0_1"
+            (polyline
+              (pts
+                (xy 0.254 1.905) (xy 0.254 -1.905)
+              )
+              (stroke
+                (width 0.254)
+                (type default)
+              )
+              (fill
+                (type none)
+              )
+            )
+            (polyline
+              (pts
+                (xy 0.254 0) (xy -2.54 0)
+              )
+              (stroke
+                (width 0)
+                (type default)
+              )
+              (fill
+                (type none)
+              )
+            )
+            (polyline
+              (pts
+                (xy 0.762 2.286) (xy 0.762 1.27)
+              )
+              (stroke
+                (width 0.254)
+                (type default)
+              )
+              (fill
+                (type none)
+              )
+            )
+            (polyline
+              (pts
+                (xy 0.762 1.778) (xy 3.302 1.778) (xy 3.302 -1.778) (xy 0.762 -1.778)
+              )
+              (stroke
+                (width 0)
+                (type default)
+              )
+              (fill
+                (type none)
+              )
+            )
+            (polyline
+              (pts
+                (xy 0.762 0.508) (xy 0.762 -0.508)
+              )
+              (stroke
+                (width 0.254)
+                (type default)
+              )
+              (fill
+                (type none)
+              )
+            )
+            (polyline
+              (pts
+                (xy 0.762 -1.27) (xy 0.762 -2.286)
+              )
+              (stroke
+                (width 0.254)
+                (type default)
+              )
+              (fill
+                (type none)
+              )
+            )
+            (circle
+              (center 1.651 0)
+              (radius 2.794)
+              (stroke
+                (width 0.254)
+                (type default)
+              )
+              (fill
+                (type none)
+              )
+            )
+            (polyline
+              (pts
+                (xy 2.286 0) (xy 1.27 0.381) (xy 1.27 -0.381) (xy 2.286 0)
+              )
+              (stroke
+                (width 0)
+                (type default)
+              )
+              (fill
+                (type outline)
+              )
+            )
+            (polyline
+              (pts
+                (xy 2.54 2.54) (xy 2.54 1.778)
+              )
+              (stroke
+                (width 0)
+                (type default)
+              )
+              (fill
+                (type none)
+              )
+            )
+            (circle
+              (center 2.54 1.778)
+              (radius 0.254)
+              (stroke
+                (width 0)
+                (type default)
+              )
+              (fill
+                (type outline)
+              )
+            )
+            (circle
+              (center 2.54 -1.778)
+              (radius 0.254)
+              (stroke
+                (width 0)
+                (type default)
+              )
+              (fill
+                (type outline)
+              )
+            )
+            (polyline
+              (pts
+                (xy 2.54 -2.54) (xy 2.54 0) (xy 0.762 0)
+              )
+              (stroke
+                (width 0)
+                (type default)
+              )
+              (fill
+                (type none)
+              )
+            )
+            (polyline
+              (pts
+                (xy 2.921 -0.381) (xy 3.683 -0.381)
+              )
+              (stroke
+                (width 0)
+                (type default)
+              )
+              (fill
+                (type none)
+              )
+            )
+            (polyline
+              (pts
+                (xy 3.302 -0.381) (xy 2.921 0.254) (xy 3.683 0.254) (xy 3.302 -0.381)
+              )
+              (stroke
+                (width 0)
+                (type default)
+              )
+              (fill
+                (type none)
+              )
+            )
+          )
+          (symbol "AO3401A_1_1"
+            (pin input line
+              (at -5.08 0 0)
+              (length 2.54)
+              (name "G"
+                (effects
+                  (font
+                    (size 1.27 1.27)
+                  )
+                )
+              )
+              (number "1"
+                (effects
+                  (font
+                    (size 1.27 1.27)
+                  )
+                )
+              )
+            )
+            (pin passive line
+              (at 2.54 -5.08 90)
+              (length 2.54)
+              (name "S"
+                (effects
+                  (font
+                    (size 1.27 1.27)
+                  )
+                )
+              )
+              (number "2"
+                (effects
+                  (font
+                    (size 1.27 1.27)
+                  )
+                )
+              )
+            )
+            (pin passive line
+              (at 2.54 5.08 270)
+              (length 2.54)
+              (name "D"
+                (effects
+                  (font
+                    (size 1.27 1.27)
+                  )
+                )
+              )
+              (number "3"
+                (effects
+                  (font
+                    (size 1.27 1.27)
+                  )
+                )
+              )
+            )
+          )
+          (embedded_fonts no)
+        )
     (symbol "tzdm-ao:APG1005SEC-E-T"
               (in_bom yes)
               (on_board yes)
@@ -3264,7 +3872,7 @@
       )
     )
   )
-  (label "POS_D" (at 396.24 26.67 90) (effects (font (size 1.27 1.27)) (justify left)) (uuid "4c2df443-d108-5aa3-a129-911d7b9948fc"))
+  (label "POS_SOFT" (at 396.24 26.67 90) (effects (font (size 1.27 1.27)) (justify left)) (uuid "4c2df443-d108-5aa3-a129-911d7b9948fc"))
   (label "VCC" (at 396.24 34.29 270) (effects (font (size 1.27 1.27)) (justify right)) (uuid "ca828d2c-9cd5-5899-8a0f-324f095ad75f"))
   (symbol (lib_id "tzdm-ao:R") (at 441.96 30.48 0) (unit 1)
     (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
@@ -3293,7 +3901,7 @@
       )
     )
   )
-  (label "NEG_D" (at 441.96 26.67 90) (effects (font (size 1.27 1.27)) (justify left)) (uuid "18fb6262-6ef3-50a4-9524-866de2660cc2"))
+  (label "NEG_SOFT" (at 441.96 26.67 90) (effects (font (size 1.27 1.27)) (justify left)) (uuid "18fb6262-6ef3-50a4-9524-866de2660cc2"))
   (label "VEE" (at 441.96 34.29 270) (effects (font (size 1.27 1.27)) (justify right)) (uuid "6189dcd6-6553-5ca6-947d-5274e72db611"))
   (symbol (lib_id "tzdm-ao:C") (at 487.68 30.48 0) (unit 1)
     (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
@@ -6463,21 +7071,371 @@
   )
   (label "REF_INV" (at 304.8 257.81 90) (effects (font (size 1.27 1.27)) (justify left)) (uuid "057e121f-02bd-5d3f-8039-f8289bea3e73"))
   (label "REFN5" (at 304.8 265.43 270) (effects (font (size 1.27 1.27)) (justify right)) (uuid "cb05a095-5387-5154-b201-432c02579ce9"))
-  (symbol (lib_id "tzdm-ao:TestPoint") (at 350.52 261.62 0) (unit 1)
-    (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no)
-    (uuid "f1766347-468d-5f7f-9ebb-9b3a3de0e078")
-    (property "Reference" "TP1" (at 353.52 258.62 0) (effects (font (size 1.27 1.27))))
-    (property "Value" "VCC" (at 353.52 264.62 0) (effects (font (size 1.27 1.27))))
-    (property "Footprint" "tzdm-ao:TestPoint_Pad_D1.5mm" (at 350.52 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (symbol (lib_id "tzdm-ao:AO3401A") (at 350.52 261.62 0) (unit 1)
+    (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+    (uuid "7cb0723d-ed25-5421-ac46-e5e27d682087")
+    (property "Reference" "Q1" (at 353.52 258.62 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "AO3401A" (at 353.52 264.62 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "tzdm-ao:SOT-23" (at 350.52 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Datasheet" "" (at 350.52 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "MPN" "" (at 350.52 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Manufacturer" "" (at 350.52 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "LCSC" "" (at 350.52 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "MPN" "AO3401A" (at 350.52 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Manufacturer" "Alpha & Omega Semiconductor" (at 350.52 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "LCSC" "C15127" (at 350.52 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Block" "${SHEETNAME}" (at 350.52 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Role" "VCC test pad" (at 350.52 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Role" "positive rail soft-start pass FET" (at 350.52 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
     (property "PanelUid" "" (at 350.52 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Island" "" (at 350.52 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Sensitive" "" (at 350.52 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (pin "1" (uuid "9afa6d13-7882-55fd-a368-37a7d36bbaae"))
+    (pin "2" (uuid "b257d997-658c-572f-a55e-5198c5375461"))
+    (pin "3" (uuid "94da6288-e3a8-53a1-8a94-e1726907257b"))
+    (instances
+      (project "tzdm-ao-1u"
+        (path "/5dd5f434-a7f0-50c5-a14f-47a633da165e/30e93878-ad6f-564a-b328-c431aaf6502d" (reference "Q1") (unit 1))
+      )
+      (project "tzdm-ao-3u"
+        (path "/0dad5805-8519-5ede-9b8b-839d6eb5278f/30e93878-ad6f-564a-b328-c431aaf6502d" (reference "Q1") (unit 1))
+      )
+    )
+  )
+  (label "SS_GP" (at 345.44 261.62 0) (effects (font (size 1.27 1.27)) (justify right)) (uuid "e2f75c70-27c9-5a6e-924a-1531a5f86657"))
+  (label "POS_D" (at 353.06 266.7 270) (effects (font (size 1.27 1.27)) (justify right)) (uuid "f15187de-a346-5cb8-8144-79f17f1e3b8e"))
+  (label "POS_SOFT" (at 353.06 256.54 90) (effects (font (size 1.27 1.27)) (justify left)) (uuid "6b642340-16d6-594d-8337-bf99b8fb96a0"))
+  (symbol (lib_id "tzdm-ao:C") (at 396.24 261.62 0) (unit 1)
+    (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+    (uuid "35d493e2-236d-53a0-89e5-546b96743b93")
+    (property "Reference" "C27" (at 399.24 258.62 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "470n 50V X7R" (at 399.24 264.62 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "tzdm-ao:C_0603_1608Metric" (at 396.24 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Datasheet" "" (at 396.24 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "MPN" "CC0603KRX7R9BB474" (at 396.24 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Manufacturer" "YAGEO" (at 396.24 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "LCSC" "C513577" (at 396.24 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Block" "${SHEETNAME}" (at 396.24 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Role" "positive soft-start gate-source hold" (at 396.24 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "PanelUid" "" (at 396.24 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Island" "" (at 396.24 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Part" "C470N_X7R" (at 396.24 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Sensitive" "" (at 396.24 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (pin "1" (uuid "a2fe0a6a-55bb-5a24-9221-be1e279f3ea5"))
+    (pin "2" (uuid "37007a79-aefc-5e48-bd20-74a0845d22d1"))
+    (instances
+      (project "tzdm-ao-1u"
+        (path "/5dd5f434-a7f0-50c5-a14f-47a633da165e/30e93878-ad6f-564a-b328-c431aaf6502d" (reference "C27") (unit 1))
+      )
+      (project "tzdm-ao-3u"
+        (path "/0dad5805-8519-5ede-9b8b-839d6eb5278f/30e93878-ad6f-564a-b328-c431aaf6502d" (reference "C27") (unit 1))
+      )
+    )
+  )
+  (label "SS_GP" (at 396.24 257.81 90) (effects (font (size 1.27 1.27)) (justify left)) (uuid "f9e7d63f-709d-58f4-af26-bef16a53c21a"))
+  (label "POS_D" (at 396.24 265.43 270) (effects (font (size 1.27 1.27)) (justify right)) (uuid "2c69da09-8761-5724-8e53-b73930da31f0"))
+  (symbol (lib_id "tzdm-ao:C") (at 441.96 261.62 0) (unit 1)
+    (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+    (uuid "6194ca03-6977-5ded-93d3-b257c8b71156")
+    (property "Reference" "C28" (at 444.96 258.62 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "10n 50V X7R" (at 444.96 264.62 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "tzdm-ao:C_0603_1608Metric" (at 441.96 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Datasheet" "" (at 441.96 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "MPN" "CL10B103KB8NNNC" (at 441.96 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Manufacturer" "Samsung Electro-Mechanics" (at 441.96 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "LCSC" "C1589" (at 441.96 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Block" "${SHEETNAME}" (at 441.96 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Role" "positive soft-start gate-drain (Miller) ramp" (at 441.96 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "PanelUid" "" (at 441.96 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Island" "" (at 441.96 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Part" "C10N_X7R" (at 441.96 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Sensitive" "" (at 441.96 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (pin "1" (uuid "d3c66cf5-39c8-5388-9631-0162ef39c27c"))
+    (pin "2" (uuid "b8fec546-e68e-55a7-91c1-9112bc479b71"))
+    (instances
+      (project "tzdm-ao-1u"
+        (path "/5dd5f434-a7f0-50c5-a14f-47a633da165e/30e93878-ad6f-564a-b328-c431aaf6502d" (reference "C28") (unit 1))
+      )
+      (project "tzdm-ao-3u"
+        (path "/0dad5805-8519-5ede-9b8b-839d6eb5278f/30e93878-ad6f-564a-b328-c431aaf6502d" (reference "C28") (unit 1))
+      )
+    )
+  )
+  (label "SS_GP" (at 441.96 257.81 90) (effects (font (size 1.27 1.27)) (justify left)) (uuid "63436d6c-cd48-5915-9d2d-5cf5094bdd9a"))
+  (label "SS_MP" (at 441.96 265.43 270) (effects (font (size 1.27 1.27)) (justify right)) (uuid "9d794adc-6947-5b4a-a30b-bea1f2e8c22e"))
+  (symbol (lib_id "tzdm-ao:R") (at 487.68 261.62 0) (unit 1)
+    (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+    (uuid "1914ccba-e91e-5db4-95c2-1655b59aee4d")
+    (property "Reference" "R31" (at 490.68 258.62 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "10k 1%" (at 490.68 264.62 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "tzdm-ao:R_0603_1608Metric" (at 487.68 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Datasheet" "" (at 487.68 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "MPN" "RC0603FR-0710KL" (at 487.68 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Manufacturer" "YAGEO" (at 487.68 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "LCSC" "C98220" (at 487.68 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Block" "${SHEETNAME}" (at 487.68 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Role" "positive soft-start Miller series" (at 487.68 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "PanelUid" "" (at 487.68 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Island" "" (at 487.68 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Part" "R10K_1" (at 487.68 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Sensitive" "" (at 487.68 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (pin "1" (uuid "321e6fdd-40cc-5916-8cd8-007a5d471c2f"))
+    (pin "2" (uuid "19da278b-5c77-527c-bd38-2f48a092c088"))
+    (instances
+      (project "tzdm-ao-1u"
+        (path "/5dd5f434-a7f0-50c5-a14f-47a633da165e/30e93878-ad6f-564a-b328-c431aaf6502d" (reference "R31") (unit 1))
+      )
+      (project "tzdm-ao-3u"
+        (path "/0dad5805-8519-5ede-9b8b-839d6eb5278f/30e93878-ad6f-564a-b328-c431aaf6502d" (reference "R31") (unit 1))
+      )
+    )
+  )
+  (label "SS_MP" (at 487.68 257.81 90) (effects (font (size 1.27 1.27)) (justify left)) (uuid "0d55ad3b-dd2f-5f73-b3e0-264e29ff2c28"))
+  (label "POS_SOFT" (at 487.68 265.43 270) (effects (font (size 1.27 1.27)) (justify right)) (uuid "7681e84b-a4c5-5409-8172-46cc58661d6d"))
+  (symbol (lib_id "tzdm-ao:R") (at 533.4 261.62 0) (unit 1)
+    (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+    (uuid "127d2da1-5ef4-552a-9ff8-825e9202533f")
+    (property "Reference" "R32" (at 536.4 258.62 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "220k 1%" (at 536.4 264.62 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "tzdm-ao:R_0603_1608Metric" (at 533.4 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Datasheet" "" (at 533.4 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "MPN" "RC0603FR-07220KL" (at 533.4 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Manufacturer" "YAGEO" (at 533.4 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "LCSC" "C123420" (at 533.4 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Block" "${SHEETNAME}" (at 533.4 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Role" "positive soft-start gate pull-on" (at 533.4 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "PanelUid" "" (at 533.4 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Island" "" (at 533.4 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Part" "R220K_1" (at 533.4 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Sensitive" "" (at 533.4 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (pin "1" (uuid "131d37cb-8e33-5b99-ac90-5bed8a62553b"))
+    (pin "2" (uuid "2161ced2-15aa-5747-afcc-afbdbf9b52ad"))
+    (instances
+      (project "tzdm-ao-1u"
+        (path "/5dd5f434-a7f0-50c5-a14f-47a633da165e/30e93878-ad6f-564a-b328-c431aaf6502d" (reference "R32") (unit 1))
+      )
+      (project "tzdm-ao-3u"
+        (path "/0dad5805-8519-5ede-9b8b-839d6eb5278f/30e93878-ad6f-564a-b328-c431aaf6502d" (reference "R32") (unit 1))
+      )
+    )
+  )
+  (label "SS_GP" (at 533.4 257.81 90) (effects (font (size 1.27 1.27)) (justify left)) (uuid "417de0ec-065e-5f8d-886a-2ae1f7bca3e5"))
+  (label "AGND" (at 533.4 265.43 270) (effects (font (size 1.27 1.27)) (justify right)) (uuid "bcec8fc5-53e0-5ebc-b555-b219492e3ccf"))
+  (symbol (lib_id "tzdm-ao:R") (at 579.12 261.62 0) (unit 1)
+    (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+    (uuid "d610e62e-cbf3-5df0-b608-6c2a2ab276c6")
+    (property "Reference" "R33" (at 582.12 258.62 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "220k 1%" (at 582.12 264.62 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "tzdm-ao:R_0603_1608Metric" (at 579.12 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Datasheet" "" (at 579.12 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "MPN" "RC0603FR-07220KL" (at 579.12 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Manufacturer" "YAGEO" (at 579.12 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "LCSC" "C123420" (at 579.12 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Block" "${SHEETNAME}" (at 579.12 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Role" "positive soft-start gate-source divider" (at 579.12 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "PanelUid" "" (at 579.12 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Island" "" (at 579.12 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Part" "R220K_1" (at 579.12 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Sensitive" "" (at 579.12 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (pin "1" (uuid "49a6ef7e-f2d8-51f2-8976-08f7e45301f2"))
+    (pin "2" (uuid "0df235b3-d29f-523a-9977-b40939b731ee"))
+    (instances
+      (project "tzdm-ao-1u"
+        (path "/5dd5f434-a7f0-50c5-a14f-47a633da165e/30e93878-ad6f-564a-b328-c431aaf6502d" (reference "R33") (unit 1))
+      )
+      (project "tzdm-ao-3u"
+        (path "/0dad5805-8519-5ede-9b8b-839d6eb5278f/30e93878-ad6f-564a-b328-c431aaf6502d" (reference "R33") (unit 1))
+      )
+    )
+  )
+  (label "SS_GP" (at 579.12 257.81 90) (effects (font (size 1.27 1.27)) (justify left)) (uuid "526f5128-1437-53cf-920b-6d089659ace0"))
+  (label "POS_D" (at 579.12 265.43 270) (effects (font (size 1.27 1.27)) (justify right)) (uuid "0db68c9a-98f9-5c47-b8c6-cb9946ee0fd0"))
+  (symbol (lib_id "tzdm-ao:AO3400A") (at 624.84 261.62 0) (unit 1)
+    (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+    (uuid "729ef585-9e2e-5ec2-b823-25761ef6fe83")
+    (property "Reference" "Q2" (at 627.84 258.62 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "AO3400A" (at 627.84 264.62 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "tzdm-ao:SOT-23" (at 624.84 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Datasheet" "" (at 624.84 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "MPN" "AO3400A" (at 624.84 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Manufacturer" "Alpha & Omega Semiconductor" (at 624.84 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "LCSC" "C20917" (at 624.84 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Block" "${SHEETNAME}" (at 624.84 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Role" "negative rail soft-start pass FET" (at 624.84 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "PanelUid" "" (at 624.84 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Island" "" (at 624.84 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Sensitive" "" (at 624.84 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (pin "1" (uuid "942749a4-f628-5903-b749-c66b4b078272"))
+    (pin "2" (uuid "fef713c0-5e3f-566e-aa7f-fae2bbbb0588"))
+    (pin "3" (uuid "e06fab87-d2bc-5165-b93a-cf586f7e9f19"))
+    (instances
+      (project "tzdm-ao-1u"
+        (path "/5dd5f434-a7f0-50c5-a14f-47a633da165e/30e93878-ad6f-564a-b328-c431aaf6502d" (reference "Q2") (unit 1))
+      )
+      (project "tzdm-ao-3u"
+        (path "/0dad5805-8519-5ede-9b8b-839d6eb5278f/30e93878-ad6f-564a-b328-c431aaf6502d" (reference "Q2") (unit 1))
+      )
+    )
+  )
+  (label "SS_GN" (at 619.76 261.62 0) (effects (font (size 1.27 1.27)) (justify right)) (uuid "57491808-3343-51ad-87f4-f73f56b5a677"))
+  (label "NEG_D" (at 627.38 266.7 270) (effects (font (size 1.27 1.27)) (justify right)) (uuid "dfb2b88c-ea76-520f-b87c-bb0e4ef800d5"))
+  (label "NEG_SOFT" (at 627.38 256.54 90) (effects (font (size 1.27 1.27)) (justify left)) (uuid "337a846c-90fc-5cfc-b725-5896cfb800e6"))
+  (symbol (lib_id "tzdm-ao:C") (at 670.56 261.62 0) (unit 1)
+    (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+    (uuid "b1cb7aae-80e8-5935-858b-a21cdbc08a73")
+    (property "Reference" "C29" (at 673.56 258.62 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "470n 50V X7R" (at 673.56 264.62 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "tzdm-ao:C_0603_1608Metric" (at 670.56 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Datasheet" "" (at 670.56 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "MPN" "CC0603KRX7R9BB474" (at 670.56 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Manufacturer" "YAGEO" (at 670.56 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "LCSC" "C513577" (at 670.56 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Block" "${SHEETNAME}" (at 670.56 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Role" "negative soft-start gate-source hold" (at 670.56 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "PanelUid" "" (at 670.56 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Island" "" (at 670.56 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Part" "C470N_X7R" (at 670.56 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Sensitive" "" (at 670.56 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (pin "1" (uuid "69ef1826-7baa-51db-8bdd-bb938c368865"))
+    (pin "2" (uuid "36a3e2c7-c650-5e0a-ab8d-5851cab408be"))
+    (instances
+      (project "tzdm-ao-1u"
+        (path "/5dd5f434-a7f0-50c5-a14f-47a633da165e/30e93878-ad6f-564a-b328-c431aaf6502d" (reference "C29") (unit 1))
+      )
+      (project "tzdm-ao-3u"
+        (path "/0dad5805-8519-5ede-9b8b-839d6eb5278f/30e93878-ad6f-564a-b328-c431aaf6502d" (reference "C29") (unit 1))
+      )
+    )
+  )
+  (label "SS_GN" (at 670.56 257.81 90) (effects (font (size 1.27 1.27)) (justify left)) (uuid "cecb6fc8-b8f8-5ec6-ae26-1747c1cb013d"))
+  (label "NEG_D" (at 670.56 265.43 270) (effects (font (size 1.27 1.27)) (justify right)) (uuid "303b08bb-04c5-5277-9947-510feac35fce"))
+  (symbol (lib_id "tzdm-ao:C") (at 716.28 261.62 0) (unit 1)
+    (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+    (uuid "1500d81f-e09a-58a5-a922-8597877b5e9e")
+    (property "Reference" "C30" (at 719.28 258.62 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "10n 50V X7R" (at 719.28 264.62 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "tzdm-ao:C_0603_1608Metric" (at 716.28 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Datasheet" "" (at 716.28 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "MPN" "CL10B103KB8NNNC" (at 716.28 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Manufacturer" "Samsung Electro-Mechanics" (at 716.28 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "LCSC" "C1589" (at 716.28 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Block" "${SHEETNAME}" (at 716.28 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Role" "negative soft-start gate-drain (Miller) ramp" (at 716.28 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "PanelUid" "" (at 716.28 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Island" "" (at 716.28 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Part" "C10N_X7R" (at 716.28 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Sensitive" "" (at 716.28 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (pin "1" (uuid "1071648d-5940-504c-bc5d-b54ed5bb1313"))
+    (pin "2" (uuid "bc8919b6-9dd7-594c-a469-fa29168682fd"))
+    (instances
+      (project "tzdm-ao-1u"
+        (path "/5dd5f434-a7f0-50c5-a14f-47a633da165e/30e93878-ad6f-564a-b328-c431aaf6502d" (reference "C30") (unit 1))
+      )
+      (project "tzdm-ao-3u"
+        (path "/0dad5805-8519-5ede-9b8b-839d6eb5278f/30e93878-ad6f-564a-b328-c431aaf6502d" (reference "C30") (unit 1))
+      )
+    )
+  )
+  (label "SS_GN" (at 716.28 257.81 90) (effects (font (size 1.27 1.27)) (justify left)) (uuid "4b516948-5dbc-539f-b2d3-03687b80eb56"))
+  (label "SS_MN" (at 716.28 265.43 270) (effects (font (size 1.27 1.27)) (justify right)) (uuid "af615f18-697d-5e90-a0cd-b40dc663a11a"))
+  (symbol (lib_id "tzdm-ao:R") (at 30.48 294.64 0) (unit 1)
+    (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+    (uuid "731db7be-427b-5ae5-8846-574cada0e3d0")
+    (property "Reference" "R34" (at 33.48 291.64 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "10k 1%" (at 33.48 297.64 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "tzdm-ao:R_0603_1608Metric" (at 30.48 294.64 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Datasheet" "" (at 30.48 294.64 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "MPN" "RC0603FR-0710KL" (at 30.48 294.64 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Manufacturer" "YAGEO" (at 30.48 294.64 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "LCSC" "C98220" (at 30.48 294.64 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Block" "${SHEETNAME}" (at 30.48 294.64 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Role" "negative soft-start Miller series" (at 30.48 294.64 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "PanelUid" "" (at 30.48 294.64 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Island" "" (at 30.48 294.64 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Part" "R10K_1" (at 30.48 294.64 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Sensitive" "" (at 30.48 294.64 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (pin "1" (uuid "81356635-0971-5127-bc1c-dee26006c506"))
+    (pin "2" (uuid "bb6fc30f-6698-5ebf-afc8-fce022dfc9fb"))
+    (instances
+      (project "tzdm-ao-1u"
+        (path "/5dd5f434-a7f0-50c5-a14f-47a633da165e/30e93878-ad6f-564a-b328-c431aaf6502d" (reference "R34") (unit 1))
+      )
+      (project "tzdm-ao-3u"
+        (path "/0dad5805-8519-5ede-9b8b-839d6eb5278f/30e93878-ad6f-564a-b328-c431aaf6502d" (reference "R34") (unit 1))
+      )
+    )
+  )
+  (label "SS_MN" (at 30.48 290.83 90) (effects (font (size 1.27 1.27)) (justify left)) (uuid "2b001e7f-eb3f-53fd-aaa6-154b66b82492"))
+  (label "NEG_SOFT" (at 30.48 298.45 270) (effects (font (size 1.27 1.27)) (justify right)) (uuid "569780c1-8acd-5483-aba2-16449403602b"))
+  (symbol (lib_id "tzdm-ao:R") (at 76.2 294.64 0) (unit 1)
+    (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+    (uuid "11fd1a1b-b36c-5118-8095-5cc841da0cdc")
+    (property "Reference" "R35" (at 79.2 291.64 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "220k 1%" (at 79.2 297.64 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "tzdm-ao:R_0603_1608Metric" (at 76.2 294.64 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Datasheet" "" (at 76.2 294.64 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "MPN" "RC0603FR-07220KL" (at 76.2 294.64 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Manufacturer" "YAGEO" (at 76.2 294.64 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "LCSC" "C123420" (at 76.2 294.64 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Block" "${SHEETNAME}" (at 76.2 294.64 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Role" "negative soft-start gate pull-on" (at 76.2 294.64 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "PanelUid" "" (at 76.2 294.64 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Island" "" (at 76.2 294.64 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Part" "R220K_1" (at 76.2 294.64 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Sensitive" "" (at 76.2 294.64 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (pin "1" (uuid "831087a6-ea91-5dab-baed-482af54e2fb8"))
+    (pin "2" (uuid "b34220d8-6875-50fb-8977-e56d15b26f55"))
+    (instances
+      (project "tzdm-ao-1u"
+        (path "/5dd5f434-a7f0-50c5-a14f-47a633da165e/30e93878-ad6f-564a-b328-c431aaf6502d" (reference "R35") (unit 1))
+      )
+      (project "tzdm-ao-3u"
+        (path "/0dad5805-8519-5ede-9b8b-839d6eb5278f/30e93878-ad6f-564a-b328-c431aaf6502d" (reference "R35") (unit 1))
+      )
+    )
+  )
+  (label "SS_GN" (at 76.2 290.83 90) (effects (font (size 1.27 1.27)) (justify left)) (uuid "bd683691-052c-56dc-89c5-edf4f878ce3d"))
+  (label "AGND" (at 76.2 298.45 270) (effects (font (size 1.27 1.27)) (justify right)) (uuid "63ca1411-0cbd-5558-b5d0-6e34282c3fc0"))
+  (symbol (lib_id "tzdm-ao:R") (at 121.92 294.64 0) (unit 1)
+    (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+    (uuid "c8f0c955-bf44-5011-afef-14ab33e6696c")
+    (property "Reference" "R36" (at 124.92 291.64 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "220k 1%" (at 124.92 297.64 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "tzdm-ao:R_0603_1608Metric" (at 121.92 294.64 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Datasheet" "" (at 121.92 294.64 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "MPN" "RC0603FR-07220KL" (at 121.92 294.64 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Manufacturer" "YAGEO" (at 121.92 294.64 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "LCSC" "C123420" (at 121.92 294.64 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Block" "${SHEETNAME}" (at 121.92 294.64 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Role" "negative soft-start gate-source divider" (at 121.92 294.64 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "PanelUid" "" (at 121.92 294.64 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Island" "" (at 121.92 294.64 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Part" "R220K_1" (at 121.92 294.64 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Sensitive" "" (at 121.92 294.64 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (pin "1" (uuid "b8b894c6-66bc-506f-b360-6a61113c7d9a"))
+    (pin "2" (uuid "90dc69f2-1586-5bf7-8992-f246a347623b"))
+    (instances
+      (project "tzdm-ao-1u"
+        (path "/5dd5f434-a7f0-50c5-a14f-47a633da165e/30e93878-ad6f-564a-b328-c431aaf6502d" (reference "R36") (unit 1))
+      )
+      (project "tzdm-ao-3u"
+        (path "/0dad5805-8519-5ede-9b8b-839d6eb5278f/30e93878-ad6f-564a-b328-c431aaf6502d" (reference "R36") (unit 1))
+      )
+    )
+  )
+  (label "SS_GN" (at 121.92 290.83 90) (effects (font (size 1.27 1.27)) (justify left)) (uuid "990bdd53-9642-5ce4-8f46-919944a2ecff"))
+  (label "NEG_D" (at 121.92 298.45 270) (effects (font (size 1.27 1.27)) (justify right)) (uuid "f7622f32-97a1-5708-b1e2-31ac655718e2"))
+  (symbol (lib_id "tzdm-ao:TestPoint") (at 167.64 294.64 0) (unit 1)
+    (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no)
+    (uuid "f1766347-468d-5f7f-9ebb-9b3a3de0e078")
+    (property "Reference" "TP1" (at 170.64 291.64 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "VCC" (at 170.64 297.64 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "tzdm-ao:TestPoint_Pad_D1.5mm" (at 167.64 294.64 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Datasheet" "" (at 167.64 294.64 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "MPN" "" (at 167.64 294.64 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Manufacturer" "" (at 167.64 294.64 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "LCSC" "" (at 167.64 294.64 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Block" "${SHEETNAME}" (at 167.64 294.64 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Role" "VCC test pad" (at 167.64 294.64 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "PanelUid" "" (at 167.64 294.64 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Island" "" (at 167.64 294.64 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Sensitive" "" (at 167.64 294.64 0) (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1" (uuid "29a6798a-fef9-5ec3-bc9f-57c2350db742"))
     (instances
       (project "tzdm-ao-1u"
@@ -6488,22 +7446,22 @@
       )
     )
   )
-  (label "VCC" (at 350.52 261.62 270) (effects (font (size 1.27 1.27)) (justify right)) (uuid "cbf5e5e1-fc6f-53f1-8fae-20d2462be515"))
-  (symbol (lib_id "tzdm-ao:TestPoint") (at 396.24 261.62 0) (unit 1)
+  (label "VCC" (at 167.64 294.64 270) (effects (font (size 1.27 1.27)) (justify right)) (uuid "cbf5e5e1-fc6f-53f1-8fae-20d2462be515"))
+  (symbol (lib_id "tzdm-ao:TestPoint") (at 213.36 294.64 0) (unit 1)
     (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no)
     (uuid "91df7125-2c37-5286-a18f-d8fe4ad7e1b7")
-    (property "Reference" "TP2" (at 399.24 258.62 0) (effects (font (size 1.27 1.27))))
-    (property "Value" "VEE" (at 399.24 264.62 0) (effects (font (size 1.27 1.27))))
-    (property "Footprint" "tzdm-ao:TestPoint_Pad_D1.5mm" (at 396.24 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Datasheet" "" (at 396.24 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "MPN" "" (at 396.24 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Manufacturer" "" (at 396.24 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "LCSC" "" (at 396.24 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Block" "${SHEETNAME}" (at 396.24 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Role" "VEE test pad" (at 396.24 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "PanelUid" "" (at 396.24 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Island" "" (at 396.24 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Sensitive" "" (at 396.24 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Reference" "TP2" (at 216.36 291.64 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "VEE" (at 216.36 297.64 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "tzdm-ao:TestPoint_Pad_D1.5mm" (at 213.36 294.64 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Datasheet" "" (at 213.36 294.64 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "MPN" "" (at 213.36 294.64 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Manufacturer" "" (at 213.36 294.64 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "LCSC" "" (at 213.36 294.64 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Block" "${SHEETNAME}" (at 213.36 294.64 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Role" "VEE test pad" (at 213.36 294.64 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "PanelUid" "" (at 213.36 294.64 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Island" "" (at 213.36 294.64 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Sensitive" "" (at 213.36 294.64 0) (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1" (uuid "53a94b1d-5726-5a49-bd2b-9fcdfb9f6eb5"))
     (instances
       (project "tzdm-ao-1u"
@@ -6514,22 +7472,22 @@
       )
     )
   )
-  (label "VEE" (at 396.24 261.62 270) (effects (font (size 1.27 1.27)) (justify right)) (uuid "23dbb065-652c-5cca-acf3-adbe7aaf908c"))
-  (symbol (lib_id "tzdm-ao:TestPoint") (at 441.96 261.62 0) (unit 1)
+  (label "VEE" (at 213.36 294.64 270) (effects (font (size 1.27 1.27)) (justify right)) (uuid "23dbb065-652c-5cca-acf3-adbe7aaf908c"))
+  (symbol (lib_id "tzdm-ao:TestPoint") (at 259.08 294.64 0) (unit 1)
     (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no)
     (uuid "f259426d-08ab-5ef8-afc2-127b9629b1f1")
-    (property "Reference" "TP3" (at 444.96 258.62 0) (effects (font (size 1.27 1.27))))
-    (property "Value" "AGND" (at 444.96 264.62 0) (effects (font (size 1.27 1.27))))
-    (property "Footprint" "tzdm-ao:TestPoint_Pad_D1.5mm" (at 441.96 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Datasheet" "" (at 441.96 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "MPN" "" (at 441.96 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Manufacturer" "" (at 441.96 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "LCSC" "" (at 441.96 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Block" "${SHEETNAME}" (at 441.96 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Role" "AGND test pad" (at 441.96 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "PanelUid" "" (at 441.96 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Island" "" (at 441.96 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Sensitive" "" (at 441.96 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Reference" "TP3" (at 262.08 291.64 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "AGND" (at 262.08 297.64 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "tzdm-ao:TestPoint_Pad_D1.5mm" (at 259.08 294.64 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Datasheet" "" (at 259.08 294.64 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "MPN" "" (at 259.08 294.64 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Manufacturer" "" (at 259.08 294.64 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "LCSC" "" (at 259.08 294.64 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Block" "${SHEETNAME}" (at 259.08 294.64 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Role" "AGND test pad" (at 259.08 294.64 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "PanelUid" "" (at 259.08 294.64 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Island" "" (at 259.08 294.64 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Sensitive" "" (at 259.08 294.64 0) (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1" (uuid "39bf5602-8e66-5e41-8f9c-d36ea71e5ea4"))
     (instances
       (project "tzdm-ao-1u"
@@ -6540,22 +7498,22 @@
       )
     )
   )
-  (label "AGND" (at 441.96 261.62 270) (effects (font (size 1.27 1.27)) (justify right)) (uuid "316ea9ec-4c8f-5cc9-846a-da8cf59713bb"))
-  (symbol (lib_id "tzdm-ao:TestPoint") (at 487.68 261.62 0) (unit 1)
+  (label "AGND" (at 259.08 294.64 270) (effects (font (size 1.27 1.27)) (justify right)) (uuid "316ea9ec-4c8f-5cc9-846a-da8cf59713bb"))
+  (symbol (lib_id "tzdm-ao:TestPoint") (at 304.8 294.64 0) (unit 1)
     (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no)
     (uuid "c1b0e082-1e6c-5581-9b10-92e1ed670630")
-    (property "Reference" "TP4" (at 490.68 258.62 0) (effects (font (size 1.27 1.27))))
-    (property "Value" "REF5" (at 490.68 264.62 0) (effects (font (size 1.27 1.27))))
-    (property "Footprint" "tzdm-ao:TestPoint_Pad_D1.5mm" (at 487.68 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Datasheet" "" (at 487.68 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "MPN" "" (at 487.68 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Manufacturer" "" (at 487.68 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "LCSC" "" (at 487.68 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Block" "${SHEETNAME}" (at 487.68 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Role" "REF5 test pad" (at 487.68 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "PanelUid" "" (at 487.68 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Island" "" (at 487.68 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Sensitive" "" (at 487.68 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Reference" "TP4" (at 307.8 291.64 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "REF5" (at 307.8 297.64 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "tzdm-ao:TestPoint_Pad_D1.5mm" (at 304.8 294.64 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Datasheet" "" (at 304.8 294.64 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "MPN" "" (at 304.8 294.64 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Manufacturer" "" (at 304.8 294.64 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "LCSC" "" (at 304.8 294.64 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Block" "${SHEETNAME}" (at 304.8 294.64 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Role" "REF5 test pad" (at 304.8 294.64 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "PanelUid" "" (at 304.8 294.64 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Island" "" (at 304.8 294.64 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Sensitive" "" (at 304.8 294.64 0) (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1" (uuid "030db1f9-5524-59a6-8102-8b27083b1507"))
     (instances
       (project "tzdm-ao-1u"
@@ -6566,22 +7524,22 @@
       )
     )
   )
-  (label "REF5" (at 487.68 261.62 270) (effects (font (size 1.27 1.27)) (justify right)) (uuid "b613058f-537e-551a-aefe-c73f96f296ad"))
-  (symbol (lib_id "tzdm-ao:TestPoint") (at 533.4 261.62 0) (unit 1)
+  (label "REF5" (at 304.8 294.64 270) (effects (font (size 1.27 1.27)) (justify right)) (uuid "b613058f-537e-551a-aefe-c73f96f296ad"))
+  (symbol (lib_id "tzdm-ao:TestPoint") (at 350.52 294.64 0) (unit 1)
     (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no)
     (uuid "4b9720ed-e18f-5d53-ac91-1c21e3c8c760")
-    (property "Reference" "TP5" (at 536.4 258.62 0) (effects (font (size 1.27 1.27))))
-    (property "Value" "REFN5" (at 536.4 264.62 0) (effects (font (size 1.27 1.27))))
-    (property "Footprint" "tzdm-ao:TestPoint_Pad_D1.5mm" (at 533.4 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Datasheet" "" (at 533.4 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "MPN" "" (at 533.4 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Manufacturer" "" (at 533.4 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "LCSC" "" (at 533.4 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Block" "${SHEETNAME}" (at 533.4 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Role" "REFN5 test pad" (at 533.4 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "PanelUid" "" (at 533.4 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Island" "" (at 533.4 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Sensitive" "" (at 533.4 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Reference" "TP5" (at 353.52 291.64 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "REFN5" (at 353.52 297.64 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "tzdm-ao:TestPoint_Pad_D1.5mm" (at 350.52 294.64 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Datasheet" "" (at 350.52 294.64 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "MPN" "" (at 350.52 294.64 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Manufacturer" "" (at 350.52 294.64 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "LCSC" "" (at 350.52 294.64 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Block" "${SHEETNAME}" (at 350.52 294.64 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Role" "REFN5 test pad" (at 350.52 294.64 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "PanelUid" "" (at 350.52 294.64 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Island" "" (at 350.52 294.64 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Sensitive" "" (at 350.52 294.64 0) (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1" (uuid "e2b77771-cdf4-5e96-908c-015d6cfb891e"))
     (instances
       (project "tzdm-ao-1u"
@@ -6592,22 +7550,22 @@
       )
     )
   )
-  (label "REFN5" (at 533.4 261.62 270) (effects (font (size 1.27 1.27)) (justify right)) (uuid "549a64ca-c0fc-54c1-a040-e1a503f28fcd"))
-  (symbol (lib_id "tzdm-ao:TestPoint") (at 579.12 261.62 0) (unit 1)
+  (label "REFN5" (at 350.52 294.64 270) (effects (font (size 1.27 1.27)) (justify right)) (uuid "549a64ca-c0fc-54c1-a040-e1a503f28fcd"))
+  (symbol (lib_id "tzdm-ao:TestPoint") (at 396.24 294.64 0) (unit 1)
     (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no)
     (uuid "0ba78839-3eb9-5691-9975-77d7bb2a4045")
-    (property "Reference" "TP6" (at 582.12 258.62 0) (effects (font (size 1.27 1.27))))
-    (property "Value" "OUT_INTERNAL" (at 582.12 264.62 0) (effects (font (size 1.27 1.27))))
-    (property "Footprint" "tzdm-ao:TestPoint_Pad_D1.5mm" (at 579.12 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Datasheet" "" (at 579.12 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "MPN" "" (at 579.12 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Manufacturer" "" (at 579.12 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "LCSC" "" (at 579.12 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Block" "${SHEETNAME}" (at 579.12 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Role" "OUT_INTERNAL test pad" (at 579.12 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "PanelUid" "" (at 579.12 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Island" "" (at 579.12 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Sensitive" "" (at 579.12 261.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Reference" "TP6" (at 399.24 291.64 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "OUT_INTERNAL" (at 399.24 297.64 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "tzdm-ao:TestPoint_Pad_D1.5mm" (at 396.24 294.64 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Datasheet" "" (at 396.24 294.64 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "MPN" "" (at 396.24 294.64 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Manufacturer" "" (at 396.24 294.64 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "LCSC" "" (at 396.24 294.64 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Block" "${SHEETNAME}" (at 396.24 294.64 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Role" "OUT_INTERNAL test pad" (at 396.24 294.64 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "PanelUid" "" (at 396.24 294.64 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Island" "" (at 396.24 294.64 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Sensitive" "" (at 396.24 294.64 0) (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1" (uuid "5ca8e7a7-588c-583a-9236-a790eb17f841"))
     (instances
       (project "tzdm-ao-1u"
@@ -6618,6 +7576,6 @@
       )
     )
   )
-  (label "OUT_INTERNAL" (at 579.12 261.62 270) (effects (font (size 1.27 1.27)) (justify right)) (uuid "d9b2bb76-e394-552e-9ef7-2c221db279fe"))
+  (label "OUT_INTERNAL" (at 396.24 294.64 270) (effects (font (size 1.27 1.27)) (justify right)) (uuid "d9b2bb76-e394-552e-9ef7-2c221db279fe"))
   (embedded_fonts no)
 )

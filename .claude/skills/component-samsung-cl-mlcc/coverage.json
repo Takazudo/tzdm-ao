@@ -186,6 +186,58 @@
         "fact-cl31b475kbhnnne-dc-bias-rail",
         "fact-cl31b475kbhnnne-dc-bias-rail-max"
       ]
+    },
+    {
+      "coverage_id": "cov-cl10b103kb8nnnc-identity",
+      "record_id": "rec-cl10b103kb8nnnc",
+      "domain": "identity",
+      "status": "COVERED",
+      "reason": "Manufacturer and exact orderable confirmed on the manufacturer reference sheet; LCSC order identity confirmed on the distributor listing.",
+      "fact_ids": [
+        "fact-cl10b103kb8nnnc-manufacturer",
+        "fact-cl10b103kb8nnnc-lcsc-identity"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-cl10b103kb8nnnc-electrical-limits",
+      "record_id": "rec-cl10b103kb8nnnc",
+      "domain": "electrical-limits",
+      "status": "COVERED",
+      "reason": "Capacitance, tolerance, rated voltage and temperature characteristic are primary-source confirmed.",
+      "fact_ids": [
+        "fact-cl10b103kb8nnnc-capacitance",
+        "fact-cl10b103kb8nnnc-tolerance",
+        "fact-cl10b103kb8nnnc-voltage",
+        "fact-cl10b103kb8nnnc-tcc"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-cl10b103kb8nnnc-package",
+      "record_id": "rec-cl10b103kb8nnnc",
+      "domain": "package",
+      "status": "COVERED",
+      "reason": "Body dimensions primary-source confirmed; land pattern is the KiCad stock footprint.",
+      "fact_ids": [
+        "fact-cl10b103kb8nnnc-dimensions"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-cl10b103kb8nnnc-effective-capacitance-under-installed-bias",
+      "record_id": "rec-cl10b103kb8nnnc",
+      "domain": "effective-capacitance-under-installed-bias",
+      "status": "OPEN",
+      "reason": "Typical data gives about -3 % at 12.6 V, so the soft-start ramp rate (set by this capacitor) barely moves with bias; the curve is typical, not a limit.",
+      "fact_ids": [
+        "fact-cl10b103kb8nnnc-dc-bias-rail-max",
+        "fact-cl10b103kb8nnnc-typ-eff-rail-max"
+      ],
+      "blocking_fact_ids": [
+        "fact-cl10b103kb8nnnc-dc-bias-rail-max",
+        "fact-cl10b103kb8nnnc-typ-eff-rail-max"
+      ]
     }
   ]
 }

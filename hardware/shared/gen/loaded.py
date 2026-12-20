@@ -26,7 +26,7 @@ def resistors(out):
     values = {}
     # Index i is the i-th resistive element in spec order (discrete R or array unit).
     spec.build()
-    if len(spec.SLOTS) != 40:
+    if len(spec.SLOTS) != 46:  # 40 channel elements + 6 soft-start resistors (A20, appended after the reduction's 28)
         raise ValueError('resistive element count changed, review the reduction')
     for i, (ref, _, _) in enumerate(spec.SLOTS[:28], 1):
         value = comps[ref][2].split()[0]

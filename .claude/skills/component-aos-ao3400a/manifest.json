@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "skill": "component-aos-ao3400a",
+  "records": [
+    {
+      "record_id": "rec-ao3400a",
+      "line_id": "line-ao3400a",
+      "kind": "standalone",
+      "parent_record_id": null,
+      "mpn": "AO3400A",
+      "manufacturer": "Alpha & Omega Semiconductor",
+      "lcsc": "C20917",
+      "package": "SOT-23",
+      "source_ids": [
+        "src-ao3400a-ds",
+        "src-ao3400a-jlcpcb",
+        "src-ao3400a-a15"
+      ],
+      "fact_ids": [
+        "fact-ao3400a-manufacturer",
+        "fact-ao3400a-identity",
+        "fact-ao3400a-pinout",
+        "fact-ao3400a-absolute-maximum",
+        "fact-ao3400a-thermal",
+        "fact-ao3400a-vgs-th",
+        "fact-ao3400a-rds-on",
+        "fact-ao3400a-leakage",
+        "fact-ao3400a-dynamic",
+        "fact-ao3400a-body-diode",
+        "fact-ao3400a-soa",
+        "fact-ao3400a-vgs-in-circuit",
+        "fact-ao3400a-sim-model",
+        "fact-ao3400a-lcsc-identity",
+        "fact-ao3400a-selection",
+        "fact-ao3400a-package-land",
+        "fact-ao3400a-mechanical-fit"
+      ],
+      "interaction_ids": [
+        "int-ao3400a-softstart"
+      ],
+      "open_domains": [
+        "soft-start transient stress",
+        "package and land",
+        "mechanical fit"
+      ]
+    }
+  ]
+}

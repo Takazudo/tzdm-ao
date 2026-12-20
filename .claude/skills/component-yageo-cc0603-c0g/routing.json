@@ -54,6 +54,33 @@
       "negative": [
         "unrelated part ZZ-920138 outside this project"
       ]
+    },
+    {
+      "route_id": "route-cc0603krx7r9bb474",
+      "record_id": "rec-cc0603krx7r9bb474",
+      "aliases": {
+        "mpn": [
+          "CC0603KRX7R9BB474"
+        ],
+        "lcsc": [
+          "C513577"
+        ],
+        "manufacturer": [
+          "YAGEO"
+        ],
+        "function": [
+          "470 nF 10% 50 V X7R soft-start gate-source hold capacitor"
+        ]
+      },
+      "positive": [
+        "CC0603KRX7R9BB474",
+        "YAGEO CC0603KRX7R9BB474",
+        "470 nF 10% 50 V X7R soft-start gate-source hold capacitor CC0603KRX7R9BB474",
+        "C513577"
+      ],
+      "negative": [
+        "unrelated part ZZ-618234 outside this project"
+      ]
     }
   ]
 }

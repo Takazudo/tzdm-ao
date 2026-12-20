@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "source_id": "src-ao3401a-ds",
+      "record_id": "rec-ao3401a",
+      "document_title": "AO3401A 30V P-Channel MOSFET",
+      "document_number": "AO3401A",
+      "revision": "Rev 3.1: December 2023",
+      "document_date": "2023-12-01",
+      "authoritative_url": "https://www.aosmd.com/res/datasheets/AO3401A.pdf",
+      "alternate_authoritative_url": "",
+      "retrieval_date": "2026-12-20",
+      "authority_class": "MANUFACTURER_PRIMARY",
+      "sha256": "0d8e3261ae280e007b5837fff60c55142f2d92af71edc4d02aee6f7a760a785c",
+      "availability": "AVAILABLE",
+      "physical_pdf_page_index": 1,
+      "printed_page_label": "Page 2 of 5",
+      "locator": "Page 1 Absolute Maximum Ratings and Thermal Characteristics tables and SOT23 pin drawing; page 2 Electrical Characteristics table; page 4 Figures 9-11 (SOA, single-pulse power, transient thermal impedance)",
+      "evidence_extract": "AOS AO3401A Rev 3.1 (December 2023), %PDF- bytes, 5 pages; stored in Takazudo/circuit-dev-resources at alpha-and-omega/ao3401a/ao3401a-datasheet-rev-3.1-2023-12.pdf (sha256 matches). SOT23 top view: pin-1 dot at G, S opposite, D on the single side. VDS -30 V, VGS +-12 V, ID -4 A (25 C), PD 1.4 W (25 C), TJ -55..150 C; RthJA 70/90 C/W (t <= 10 s), 100/125 C/W steady, RthJL 63/80 C/W (1 in2 2 oz FR-4). VGS(th) -0.5/-0.9/-1.3 V at VDS=VGS, |ID| 250 uA. Ciss/Coss/Crss 645/80/55 pF typ at |VDS| 15 V. IGSS 100 nA max at +-12 V. No ordering table or package outline in the document."
+    },
+    {
+      "source_id": "src-ao3401a-jlcpcb",
+      "record_id": "rec-ao3401a",
+      "document_title": "JLCPCB part detail C15127",
+      "document_number": "C15127",
+      "revision": "live page retrieved 2026-12-20",
+      "document_date": "2026-12-20",
+      "authoritative_url": "https://jlcpcb.com/partdetail/C15127",
+      "alternate_authoritative_url": "https://www.lcsc.com/product-detail/C15127.html",
+      "retrieval_date": "2026-12-20",
+      "authority_class": "DISTRIBUTOR_IDENTITY",
+      "sha256": "d40f096a96d33ecdf71653dd1108af7800fc3bf2633931fc892e6624587725b7",
+      "availability": "AVAILABLE",
+      "physical_pdf_page_index": 0,
+      "printed_page_label": "web page",
+      "locator": "Section page head: <title> row and meta description row; JLCPCB parts-search API row for the same code",
+      "evidence_extract": "Title \"AO3401A | Alpha & Omega Semicon | JLCPCB\"; description \"AO3401A - 1 P-Channel 14nC@10V 30V 47mOhm@10V, 60mOhm@4.5V, 85mOhm@2.5V 4A 55pF 645pF 80pF 900mV SOT-23 MOSFETs ROHS\". Parts-search row: componentLibraryType base (Basic), stockCount 1730954 on 2026-12-20. Capture stored in Takazudo/circuit-dev-resources distributor-captures/jlcpcb-lcsc/tzdm-ao-a20-20261220/. Identity lane only.",
+      "identity_extract_sha256": "94360e90c19dfdc23d50bfad28305ccecaaae63e5460884e82a7b310bb1b8085"
+    },
+    {
+      "source_id": "src-ao3401a-a15",
+      "record_id": "rec-ao3401a",
+      "document_title": "A15 corner and soft-start studies (hardware/shared/sim/a15.py)",
+      "document_number": "hardware/shared/sim/a15.py",
+      "revision": "main 1b11acf5711f5c734180448d2ffe4c58252e756d",
+      "document_date": "2026-12-19",
+      "authoritative_url": "https://github.com/Takazudo/tzdm-ao/blob/1b11acf5711f5c734180448d2ffe4c58252e756d/hardware/shared/sim/a15.py",
+      "alternate_authoritative_url": "",
+      "retrieval_date": "2026-12-20",
+      "authority_class": "PROJECT_GENERATOR",
+      "sha256": "3a30bd52ee4e45d7d9fad0605d8ca37a6929d0a9f66b35878f25c2cffb51388d",
+      "availability": "AVAILABLE",
+      "physical_pdf_page_index": 0,
+      "printed_page_label": "not paginated",
+      "locator": "Section soft-start feasibility: FET_PARTS, NETWORKS['retuned'] and softstart_lines rows",
+      "evidence_extract": "Datasheet-fitted level-1 substitute (no AOS SPICE model retrievable: model URLs answered HTTP 404 on 2026-12-19). Retuned gate network 470 nF G-S, 10 nF + 10 kOhm G-D, 220 kOhm G-AGND, 220 kOhm G-S: 24 of 24 A15 rows within 150 mA peak and <40 mA at 100 ms."
+    }
+  ]
+}

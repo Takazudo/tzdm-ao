@@ -106,6 +106,36 @@
       "open_domains": [
         "effective-capacitance-under-installed-bias"
       ]
+    },
+    {
+      "record_id": "rec-cl10b103kb8nnnc",
+      "line_id": "line-cl10b103kb8nnnc",
+      "kind": "standalone",
+      "parent_record_id": null,
+      "mpn": "CL10B103KB8NNNC",
+      "manufacturer": "Samsung Electro-Mechanics",
+      "lcsc": "C1589",
+      "package": "C0603",
+      "source_ids": [
+        "src-cl10b103kb8nnnc-spec",
+        "src-cl10b103kb8nnnc-dcbias",
+        "src-cl10b103kb8nnnc-jlcpcb"
+      ],
+      "fact_ids": [
+        "fact-cl10b103kb8nnnc-manufacturer",
+        "fact-cl10b103kb8nnnc-capacitance",
+        "fact-cl10b103kb8nnnc-tolerance",
+        "fact-cl10b103kb8nnnc-voltage",
+        "fact-cl10b103kb8nnnc-tcc",
+        "fact-cl10b103kb8nnnc-dimensions",
+        "fact-cl10b103kb8nnnc-dc-bias-rail-max",
+        "fact-cl10b103kb8nnnc-typ-eff-rail-max",
+        "fact-cl10b103kb8nnnc-lcsc-identity"
+      ],
+      "interaction_ids": [],
+      "open_domains": [
+        "effective-capacitance-under-installed-bias"
+      ]
     }
   ]
 }

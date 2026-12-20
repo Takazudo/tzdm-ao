@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "routes": [
+    {
+      "route_id": "route-ao3400a",
+      "record_id": "rec-ao3400a",
+      "aliases": {
+        "mpn": [
+          "AO3400A"
+        ],
+        "lcsc": [
+          "C20917"
+        ],
+        "manufacturer": [
+          "Alpha & Omega Semiconductor"
+        ],
+        "function": [
+          "-12 V rail soft-start N-channel pass MOSFET"
+        ]
+      },
+      "positive": [
+        "AO3400A",
+        "Alpha & Omega Semiconductor AO3400A",
+        "-12 V rail soft-start N-channel pass MOSFET AO3400A",
+        "C20917"
+      ],
+      "negative": [
+        "unrelated part ZZ-552020 outside this project"
+      ]
+    }
+  ]
+}

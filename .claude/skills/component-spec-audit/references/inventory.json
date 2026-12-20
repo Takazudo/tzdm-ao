@@ -2,10 +2,10 @@
   "schema_version": 1,
   "generator_specs": [],
   "assertions": {
-    "orderable_lines": 34,
-    "fitted_lines": 34,
+    "orderable_lines": 39,
+    "fitted_lines": 39,
     "dnp_or_hand_fit_lines": 0,
-    "fitted_placements": 182,
+    "fitted_placements": 206,
     "dnp_placements": 0
   },
   "exclusions": [],
@@ -122,8 +122,28 @@
           "dnp": false
         },
         {
+          "board": "tzdm-ao-1u",
+          "refdes": "R31",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "R34",
+          "dnp": false
+        },
+        {
           "board": "tzdm-ao-3u",
           "refdes": "R3",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "R31",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "R34",
           "dnp": false
         }
       ],
@@ -1633,6 +1653,226 @@
           "board": "tzdm-ao-3u",
           "refdes": "R9",
           "dnp": false
+        }
+      ]
+    },
+    {
+      "line_id": "line-ao3401a",
+      "mpn": "AO3401A",
+      "manufacturer": "Alpha & Omega Semiconductor",
+      "lcsc": "C15127",
+      "package": "SOT-23",
+      "dnp": false,
+      "owner_skill": "component-aos-ao3401a",
+      "identity_state": "VERIFIED",
+      "source_state": "AVAILABLE",
+      "function": "+12 V rail soft-start P-channel pass MOSFET",
+      "placements": [
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "Q1",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "Q1",
+          "dnp": false
+        }
+      ],
+      "suppliers": [
+        {
+          "supplier": "LCSC",
+          "order_code": "C15127"
+        },
+        {
+          "supplier": "JLCPCB",
+          "order_code": "C15127"
+        }
+      ]
+    },
+    {
+      "line_id": "line-ao3400a",
+      "mpn": "AO3400A",
+      "manufacturer": "Alpha & Omega Semiconductor",
+      "lcsc": "C20917",
+      "package": "SOT-23",
+      "dnp": false,
+      "owner_skill": "component-aos-ao3400a",
+      "identity_state": "VERIFIED",
+      "source_state": "AVAILABLE",
+      "function": "-12 V rail soft-start N-channel pass MOSFET",
+      "placements": [
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "Q2",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "Q2",
+          "dnp": false
+        }
+      ],
+      "suppliers": [
+        {
+          "supplier": "LCSC",
+          "order_code": "C20917"
+        },
+        {
+          "supplier": "JLCPCB",
+          "order_code": "C20917"
+        }
+      ]
+    },
+    {
+      "line_id": "line-cc0603krx7r9bb474",
+      "mpn": "CC0603KRX7R9BB474",
+      "manufacturer": "YAGEO",
+      "lcsc": "C513577",
+      "package": "C0603",
+      "dnp": false,
+      "owner_skill": "component-yageo-cc0603-c0g",
+      "identity_state": "VERIFIED",
+      "source_state": "AVAILABLE",
+      "function": "470 nF 10% 50 V X7R soft-start gate-source hold capacitor",
+      "placements": [
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "C27",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "C29",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "C27",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "C29",
+          "dnp": false
+        }
+      ],
+      "suppliers": [
+        {
+          "supplier": "LCSC",
+          "order_code": "C513577"
+        },
+        {
+          "supplier": "JLCPCB",
+          "order_code": "C513577"
+        }
+      ]
+    },
+    {
+      "line_id": "line-cl10b103kb8nnnc",
+      "mpn": "CL10B103KB8NNNC",
+      "manufacturer": "Samsung Electro-Mechanics",
+      "lcsc": "C1589",
+      "package": "C0603",
+      "dnp": false,
+      "owner_skill": "component-samsung-cl-mlcc",
+      "identity_state": "VERIFIED",
+      "source_state": "AVAILABLE",
+      "function": "10 nF 10% 50 V X7R soft-start gate-drain ramp capacitor",
+      "placements": [
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "C28",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "C30",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "C28",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "C30",
+          "dnp": false
+        }
+      ],
+      "suppliers": [
+        {
+          "supplier": "LCSC",
+          "order_code": "C1589"
+        },
+        {
+          "supplier": "JLCPCB",
+          "order_code": "C1589"
+        }
+      ]
+    },
+    {
+      "line_id": "line-rc0603fr-07220kl",
+      "mpn": "RC0603FR-07220KL",
+      "manufacturer": "YAGEO",
+      "lcsc": "C123420",
+      "package": "R0603",
+      "dnp": false,
+      "owner_skill": "component-yageo-rc-l-resistors",
+      "identity_state": "VERIFIED",
+      "source_state": "AVAILABLE",
+      "function": "220 kOhm 1% soft-start gate bias resistor",
+      "placements": [
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "R32",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "R33",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "R35",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-1u",
+          "refdes": "R36",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "R32",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "R33",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "R35",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ao-3u",
+          "refdes": "R36",
+          "dnp": false
+        }
+      ],
+      "suppliers": [
+        {
+          "supplier": "LCSC",
+          "order_code": "C123420"
+        },
+        {
+          "supplier": "JLCPCB",
+          "order_code": "C123420"
         }
       ]
     }

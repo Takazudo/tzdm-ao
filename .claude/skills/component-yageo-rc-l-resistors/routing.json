@@ -270,6 +270,33 @@
       "negative": [
         "unrelated part ZZ-338241 outside this project"
       ]
+    },
+    {
+      "route_id": "route-rc0603fr-07220kl",
+      "record_id": "rec-rc0603fr-07220kl",
+      "aliases": {
+        "mpn": [
+          "RC0603FR-07220KL"
+        ],
+        "lcsc": [
+          "C123420"
+        ],
+        "manufacturer": [
+          "YAGEO"
+        ],
+        "function": [
+          "220 kOhm 1% soft-start gate bias resistor"
+        ]
+      },
+      "positive": [
+        "RC0603FR-07220KL",
+        "YAGEO RC0603FR-07220KL",
+        "220 kOhm 1% soft-start gate bias resistor RC0603FR-07220KL",
+        "C123420"
+      ],
+      "negative": [
+        "unrelated part ZZ-618235 outside this project"
+      ]
     }
   ]
 }
