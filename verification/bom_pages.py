@@ -22,6 +22,7 @@ import sys
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'verification'))
 from board_facts import BOARDS, BoardError, board_parts, summarize  # noqa: E402
+from pending import guard, pending  # noqa: E402
 REQUIRE_GIT = False
 INVENTORY = '.claude/skills/component-spec-audit/references/inventory.json'
 CANDIDATES = '.claude/skills/component-spec-audit/references/candidates.json'
@@ -29,8 +30,8 @@ SELECTION = 'circuit/publication/selection.json'
 SKILLS = '.claude/skills'
 SOURCING = 'verification/sourcing/sourcing.json'
 OUT = 'doc/src/content/docs/project/{variant}/bom.mdx'
-# Inputs commit holding the current fab CSVs and sourcing (A21 #56 identity evidence; fab CSVs unchanged since A18): the CSVs and reports linked below are the ones hashed on each page.
-PINNED = 'fc44dcc1e350810598d6451a22071cfe42cc0fd3'
+# Inputs commit holding the current fab CSVs and sourcing (A20 #55 soft-start inventory merged with A21; fab CSVs unchanged since A18): the CSVs and reports linked below are the ones hashed on each page.
+PINNED = 'ac12841556fac2bab550c1a86104a2b5a46beee3'
 REPO = f'https://github.com/Takazudo/tzdm-ao/blob/{PINNED}/'
 REPO_TREE = REPO.replace('/blob/', '/tree/')
 
@@ -199,6 +200,14 @@ def read_board(variant, conf, lines):
                 if key in by_ref:
                     fail(f'{variant} {key} is placed by two inventory lines')
                 by_ref[key] = (line['line_id'], placement['dnp'])
+    held = pending(lambda path: rel(path).read_text()).get(variant, set())
+    try:
+        on_board = set(board_parts(rel(BOARDS[variant]).read_text()))
+    except BoardError as e:
+        fail(f'{variant} board: {e}')
+    for problem in guard(variant, held, on_board, by_ref):
+        fail(problem)
+    by_ref = {r: v for r, v in by_ref.items() if r not in held}
     sides = {}
     with rel(conf['cpl']).open(newline='') as f:
         for row in csv.DictReader(f):
