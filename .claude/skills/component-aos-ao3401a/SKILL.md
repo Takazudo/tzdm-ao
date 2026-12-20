@@ -17,3 +17,11 @@ Run `pnpm circuit:check`, read every local JSON record, and cite fact/source IDs
 - SOA and transient thermal figures are chart readings for 1 in2 of 2 oz copper; the simulation model is a datasheet-fitted level-1 substitute (no AOS SPICE model was retrievable).
 - Placement, copper and thermal path belong to A22 (Takazudo/tzdm-ao#57); inrush at power-up needs a bench check.
 - Vendor bytes are stored in Takazudo/circuit-dev-resources at `alpha-and-omega/ao3401a/ao3401a-datasheet-rev-3.1-2023-12.pdf`.
+
+## Human component reference
+
+- [AO3401A](/docs/components/records/ao3401a/)
+
+See the [component catalog](/docs/components/catalog/) and
+[cross-component rules](/docs/components/integration/). These pages are generated from this
+bundle's JSON files and add nothing to them.

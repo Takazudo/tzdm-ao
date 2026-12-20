@@ -34,7 +34,12 @@
     "rec-ptv09a-4025f-b103",
     "rec-rt0603brd07100kl",
     "rec-xl-1005uwc-c20613596",
-    "rec-rt0805brd07101kl"
+    "rec-rt0805brd07101kl",
+    "rec-ao3401a",
+    "rec-ao3400a",
+    "rec-cl10b103kb8nnnc",
+    "rec-cc0603krx7r9bb474",
+    "rec-rc0603fr-07220kl"
   ],
   "sourceIds": [
     "src-acasa1003u1003p1at-a2-limits",
@@ -149,7 +154,20 @@
     "src-rt0805brd07101kl-specsheet",
     "src-rt0805brd07101kl-jlcpcb",
     "src-rt0805brd07101kl-catalog",
-    "src-rt0805brd07101kl-project"
+    "src-rt0805brd07101kl-project",
+    "src-ao3401a-ds",
+    "src-ao3401a-jlcpcb",
+    "src-ao3401a-a15",
+    "src-ao3400a-ds",
+    "src-ao3400a-jlcpcb",
+    "src-ao3400a-a15",
+    "src-cl10b103kb8nnnc-spec",
+    "src-cl10b103kb8nnnc-dcbias",
+    "src-cl10b103kb8nnnc-jlcpcb",
+    "src-cc0603krx7r9bb474-ds",
+    "src-cc0603krx7r9bb474-jlcpcb",
+    "src-rc0603fr-07220kl-ds",
+    "src-rc0603fr-07220kl-jlcpcb"
   ],
   "linkableSourceIds": [
     "src-acasa1003u1003p1at-ds",
@@ -223,7 +241,15 @@
     "src-xl-1005uwc-c20613596-project",
     "src-rt0805brd07101kl-ds",
     "src-rt0805brd07101kl-specsheet",
-    "src-rt0805brd07101kl-project"
+    "src-rt0805brd07101kl-project",
+    "src-ao3401a-ds",
+    "src-ao3401a-a15",
+    "src-ao3400a-ds",
+    "src-ao3400a-a15",
+    "src-cl10b103kb8nnnc-spec",
+    "src-cl10b103kb8nnnc-dcbias",
+    "src-cc0603krx7r9bb474-ds",
+    "src-rc0603fr-07220kl-ds"
   ],
   "documentSelections": [
     {
@@ -390,6 +416,31 @@
       "recordId": "rec-rt0805brd07101kl",
       "sourceId": "src-rt0805brd07101kl-ds",
       "documentKind": "datasheet"
+    },
+    {
+      "recordId": "rec-ao3401a",
+      "sourceId": "src-ao3401a-ds",
+      "documentKind": "datasheet"
+    },
+    {
+      "recordId": "rec-ao3400a",
+      "sourceId": "src-ao3400a-ds",
+      "documentKind": "datasheet"
+    },
+    {
+      "recordId": "rec-cl10b103kb8nnnc",
+      "sourceId": "src-cl10b103kb8nnnc-spec",
+      "documentKind": "specification"
+    },
+    {
+      "recordId": "rec-cc0603krx7r9bb474",
+      "sourceId": "src-cc0603krx7r9bb474-ds",
+      "documentKind": "specification"
+    },
+    {
+      "recordId": "rec-rc0603fr-07220kl",
+      "sourceId": "src-rc0603fr-07220kl-ds",
+      "documentKind": "datasheet"
     }
   ],
   "documentExceptions": [
@@ -399,8 +450,8 @@
     }
   ],
   "expect": {
-    "records": 34,
-    "sources": 113,
+    "records": 39,
+    "sources": 126,
     "integrationRules": 0,
     "packages": 0
   }

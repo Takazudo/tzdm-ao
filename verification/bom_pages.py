@@ -22,6 +22,7 @@ import sys
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'verification'))
 from board_facts import BOARDS, BoardError, board_parts, summarize  # noqa: E402
+from pending import guard, pending  # noqa: E402
 REQUIRE_GIT = False
 INVENTORY = '.claude/skills/component-spec-audit/references/inventory.json'
 CANDIDATES = '.claude/skills/component-spec-audit/references/candidates.json'
@@ -199,6 +200,14 @@ def read_board(variant, conf, lines):
                 if key in by_ref:
                     fail(f'{variant} {key} is placed by two inventory lines')
                 by_ref[key] = (line['line_id'], placement['dnp'])
+    held = pending(lambda path: rel(path).read_text()).get(variant, set())
+    try:
+        on_board = set(board_parts(rel(BOARDS[variant]).read_text()))
+    except BoardError as e:
+        fail(f'{variant} board: {e}')
+    for problem in guard(variant, held, on_board, by_ref):
+        fail(problem)
+    by_ref = {r: v for r, v in by_ref.items() if r not in held}
     sides = {}
     with rel(conf['cpl']).open(newline='') as f:
         for row in csv.DictReader(f):

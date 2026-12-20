@@ -12,6 +12,9 @@ import json
 import re
 import sys
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from pending import PENDING, guard, pending  # noqa: E402
+
 VARIANTS = {
     'tzdm-ao-1u': {
         'sch': 'hardware/tzdm-ao-1u/cad/tzdm-ao-1u.kicad_sch',
@@ -153,10 +156,12 @@ def cpl(read, path):
 
 def check(read):
     inventory = json.loads(read(INVENTORY))
+    waiting = pending(read)
     summary = []
     for variant, files in VARIANTS.items():
         sch = schematic(read, variant)
         pcb = board(read, files['pcb'])
+        held = waiting.get(variant, set())
         bom_rows, problems = bom(read, files['bom'])
         bom_parts = {ref: row for row in bom_rows for ref in row['refs']}
         lines = len(bom_rows)
@@ -168,6 +173,9 @@ def check(read):
                     if p['refdes'] in placed:
                         problems.append(f"inventory places {p['refdes']} twice")
                     placed[p['refdes']] = line
+        problems += guard(variant, held, pcb, set(sch) & set(placed))
+        sch = {r: p for r, p in sch.items() if r not in held}
+        placed = {r: l for r, l in placed.items() if r not in held}
 
         def same(label, left, right):
             if set(left) != set(right):
@@ -226,7 +234,8 @@ def check(read):
             raise SystemExit(f"FAIL {variant}:\n  " + '\n  '.join(problems))
         summary.append(f"{variant}: {len(sch)} schematic parts, {len(pcb)} footprints, {len(bom_parts)} BOM parts on {lines} lines, "
                        f"{len(positions)} CPL rows, {len(placed)} inventory placements, {len(bores)} panel bores; "
-                       f"sourcing holds (LCSC blank in schematic, BOM and inventory): {', '.join(holds) or 'none'}")
+                       f"sourcing holds (LCSC blank in schematic, BOM and inventory): {', '.join(holds) or 'none'}; "
+                       f"PENDING layout ({PENDING}): {', '.join(sorted(held)) or 'none'}")
     return summary
 
 
@@ -331,6 +340,10 @@ def self_test():
         v1['bom']: lambda t: t.replace(',C3,C_1206_3216Metric,C51205', ',C3,C_1206_3216Metric,', 1),
         v3['bom']: lambda t: t.replace(',C3,C_1206_3216Metric,C51205,', ',C3,C_1206_3216Metric,,', 1),
     }, 'C3')
+    expect('a pending-layout reference that is already on the board', PENDING,
+           lambda t: t.replace('"C27"', '"C1"', 1), 'already on the board')
+    expect('a pending-layout reference unknown to the schematic', PENDING,
+           lambda t: t.replace('"C27"', '"C990"', 1), 'not in the schematic or inventory')
     if failures:
         raise SystemExit(f"Self-test: {len(failures)} case(s) failed: " + '; '.join(failures))
 

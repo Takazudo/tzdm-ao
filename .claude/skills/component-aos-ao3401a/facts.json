@@ -80,18 +80,12 @@
       "source_id": "src-ao3401a-ds",
       "class": "GUARANTEED_ELECTRICAL",
       "value": {
-        "RthJA_t10s_typ_max_C_per_W": [
-          70,
-          90
-        ],
-        "RthJA_steady_typ_max_C_per_W": [
-          100,
-          125
-        ],
-        "RthJL_steady_typ_max_C_per_W": [
-          63,
-          80
-        ]
+        "RthJA_t10s_typ_C_per_W": 70,
+        "RthJA_t10s_max_C_per_W": 90,
+        "RthJA_steady_typ_C_per_W": 100,
+        "RthJA_steady_max_C_per_W": 125,
+        "RthJL_steady_typ_C_per_W": 63,
+        "RthJL_steady_max_C_per_W": 80
       },
       "unit": "C/W",
       "conditions": "Device on 1 in2 FR-4 with 2 oz copper, still air, TA 25 C (note A); the value on this board depends on its copper (not this board).",
@@ -169,11 +163,9 @@
         "Ciss_typ_pF": 645,
         "Coss_typ_pF": 80,
         "Crss_typ_pF": 55,
-        "Rg_min_typ_max_ohm": [
-          4,
-          7.8,
-          12
-        ],
+        "Rg_min_ohm": 4,
+        "Rg_typ_ohm": 7.8,
+        "Rg_max_ohm": 12,
         "Qg_10V_typ_nC": 14,
         "Qg_4V5_typ_nC": 7,
         "Qgs_typ_nC": 1.5,

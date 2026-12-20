@@ -1,6 +1,6 @@
 ---
 name: component-yageo-cc0603-c0g
-description: Resolve the exact YAGEO CC0603JRNPO9BN100 (10 pF) and CC0603JRNPO9BN220 (22 pF) 50 V C0G 0603 capacitors used as AO feedback compensation. Use whenever these MPNs, LCSC C106245 or C105620, their rating, dielectric or a substitution is relevant.
+description: Resolve the exact YAGEO CC0603 capacitors on tzdm-ao - CC0603JRNPO9BN100 (10 pF) and CC0603JRNPO9BN220 (22 pF) C0G feedback compensation, and CC0603KRX7R9BB474 (470 nF X7R, soft-start gate hold, A20). Use whenever these MPNs, LCSC C106245, C105620 or C513577, their rating, dielectric or a substitution is relevant.
 ---
 
 # YAGEO CC0603 C0G compensation capacitors
@@ -18,6 +18,7 @@ variants share it). Stock is a dated distributor observation, not a verdict.
 
 - [CC0603JRNPO9BN100](/docs/components/records/cc0603jrnpo9bn100/)
 - [CC0603JRNPO9BN220](/docs/components/records/cc0603jrnpo9bn220/)
+- [CC0603KRX7R9BB474](/docs/components/records/cc0603krx7r9bb474/) (A20 soft-start C27/C29; X7R, no DC-bias curve retained)
 
 See the [component catalog](/docs/components/catalog/) and
 [cross-component rules](/docs/components/integration/). These pages are generated from this

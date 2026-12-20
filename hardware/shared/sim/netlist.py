@@ -138,7 +138,14 @@ C_PARTS = {
     'C0603C102J5GACTU': ('1n 50V C0G', 'c0g', None),
     'CC0603JRNPO9BN100': ('10p 50V C0G', 'c0g', None),
     'CC0603JRNPO9BN220': ('22p 50V C0G', 'c0g', None),
+    # A20 soft-start gate network. CL10B103KB8NNNC: Samsung typical DC bias (component-samsung-cl-mlcc
+    # fact-cl10b103kb8nnnc-dc-bias-rail-max, plus 11.5 V from the same curve); CC0603KRX7R9BB474: no retained curve.
+    'CL10B103KB8NNNC': ('10n 50V X7R', 'mlcc', ((11.5, 1 - 0.0230), (12.6, 1 - 0.0303))),
+    'CC0603KRX7R9BB474': ('470n 50V X7R', 'mlcc', None),
 }
+# Soft-start MOSFETs (owner bundles component-aos-ao3401a / -ao3400a): symbol -> (polarity, model key). AOS SOT23
+# drawing: pin 1 G, 2 S, 3 D. The model is the datasheet-fitted level-1 substitute in circuit.FETS.
+FETS = {'AO3401A': 'P', 'AO3400A': 'N'}
 # Filled by classify(): capacitor reference -> DC-bias points (used by the inrush bench only).
 CAP_BIAS: dict = {}
 
@@ -216,6 +223,8 @@ def classify(comps: dict[str, Comp]):
             elems.append(('LED', ref, n['2'], n['1'], 'D_XL1005UWC_BOUND33'))
         elif s == 'APG1005SEC-E-T' and c.mpn == 'APG1005SEC/E-T':
             elems.append(('LED', ref, n['2'], n['1'], 'D_APG1005SEC_E_T'))
+        elif s in FETS and c.mpn == s:
+            elems.append(('MOS', ref, n['3'], n['1'], n['2'], FETS[s], s))
         elif s == 'OPA4197IPWR':
             for sec, (o, i, p) in OPA4_SECTIONS.items():
                 elems.append(('OPA', f'{ref}{sec}', n[p], n[i], n[OPA4_SUPPLY[0]], n[OPA4_SUPPLY[1]], n[o]))
@@ -242,7 +251,7 @@ def nets_of(elems):
     for e in elems:
         for x in e[2:]:
             if isinstance(x, str) and not x.startswith('D_') and x not in ('source', 'load') and '_LEAK' not in x \
-                    and x not in ('array', 'general', 'precision', 'fusible', 'c0g', 'mlcc'):
+                    and x not in ('array', 'general', 'precision', 'fusible', 'c0g', 'mlcc', 'P', 'N') and x not in FETS:
                 out.add(x)
     return out
 

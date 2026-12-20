@@ -27,6 +27,7 @@ ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).parent
 sys.path.insert(0, str(ROOT / 'verification'))
 from board_facts import BOARDS, BoardError, board_parts  # noqa: E402
+from pending import guard, pending  # noqa: E402
 INVENTORY = '.claude/skills/component-spec-audit/references/inventory.json'
 FOOTPRINTS = 'hardware/shared/lib/tzdm-ao.pretty'
 OBSERVATIONS = HERE / 'observations.json'
@@ -173,10 +174,15 @@ def build() -> tuple[dict, str]:
                        'Stock is a dated observation, not an allocation or order.'),
               'variants': {}, 'lines': [], 'unowned_mechanical': UNOWNED}
     per_line = defaultdict(dict)
+    waiting = pending(lambda path: read(path, None))
     for variant, (bom, cpl) in VARIANTS.items():
         by_ref = {p['refdes']: l['line_id'] for l in inv['lines'] for p in l['placements'] if p['board'] == variant and not p['dnp']}
         refs = bom_rows(bom, None)
         board = board_at(variant, None)
+        held = waiting.get(variant, set())
+        for problem in guard(variant, held, set(board) | set(refs), by_ref):
+            fail(problem)
+        by_ref = {r: l for r, l in by_ref.items() if r not in held}
         check_board(variant, refs, board, '')
         cpl_refs = {r['Designator'] for r in csv.DictReader(io.StringIO(read(cpl, None)))}
         if set(refs) != set(by_ref):

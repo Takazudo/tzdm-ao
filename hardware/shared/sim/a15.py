@@ -371,7 +371,8 @@ LOAD = ('BLP vcc 0 I={{{icc:.6g}*min(max(v(vcc)/11.6,0),1)}}', 'BLN 0 vee I={{{i
 
 def inrush_job(job):
     icc, iee = job.get('icc', 0.026), job.get('iee', 0.025)
-    c = Cond(vp=12.6, vn=12.6, cap_model=job.get('cap_model', 'bias'),
+    # A20: soft-start fitted; minimum |VGS(th)| is the earliest, fastest turn-on (highest peak in the softstart rows).
+    c = Cond(vp=12.6, vn=12.6, cap_model=job.get('cap_model', 'bias'), fet_vth=job.get('vth', 'min'),
              rail_spec={'pos': job['pos'], 'neg': job['neg']},
              extra=[LOAD[0].format(icc=icc), LOAD[1].format(iee=iee)])
     stop = job.get('stop', 0.12)
@@ -597,70 +598,62 @@ def reference_study(pool, out: Path, quick=False):
     return summ
 
 
-# ---------------------------------------------------------------- soft-start feasibility (REPORT; not adopted)
+# ---------------------------------------------------------------- soft-start as built (A20, #55)
 
-# Datasheet-fitted level-1 substitutes for two JLCPCB Basic-library MOSFETs (no vendor SPICE model was retrievable:
-# the AOS model URLs answer HTTP 404 on 2026-12-19). Sources, retrieved 2026-12-19:
-#   AO3401A Rev 3.1 Dec 2023 https://www.aosmd.com/res/datasheets/AO3401A.pdf
-#     sha256 0d8e3261ae280e007b5837fff60c55142f2d92af71edc4d02aee6f7a760a785c
-#   AO3400A Rev 3.1 Jul 2023 https://www.aosmd.com/res/datasheets/AO3400A.pdf
-#     sha256 9c60d0b6c1ddc7609a4b788a91181468d8ffe6c3e9ba425c3d8ffc5ba88c5033
-# VTO spans the VGS(th) min/typ/max rows; KP gives the maximum RDS(on) at |VGS| 4.5 V and maximum |VTO|
-# (1/(RDS (|VGS|-|VTO|))): AO3401A 60 mohm, 1.3 V -> 5.2 A/V^2; AO3400A 32 mohm, 1.45 V -> 10.2 A/V^2.
-# Lumped Cgs = Ciss - Crss, Cgd = Crss, Cds = Coss - Crss (typical, VDS 15 V); body diode fitted to VSD 0.7 V at 1 A.
-# Both parts are VGS +-12 V absolute maximum, so the gate network divides the rail to about 6.3 V.
-FET_PARTS = {
-    'AO3401A': {'vth': (-0.5, -0.9, -1.3), 'kp': 5.2, 'cgs': 590e-12, 'cgd': 55e-12, 'cds': 25e-12},
-    'AO3400A': {'vth': (0.65, 1.05, 1.45), 'kp': 10.2, 'cgs': 580e-12, 'cgd': 50e-12, 'cds': 25e-12},
-}
+# A20 fitted the A15 'retuned' network (470 nF G-S, 10 nF + 10 kOhm G-D, 220 kOhm G-AGND, 220 kOhm G-S) and the
+# AO3401A/AO3400A FETs; the deck now comes from the schematic (netlist.FETS, circuit.FETS hold the fitted level-1
+# substitutes). This study adds the passive tolerance corners to the run.py inrush gate:
+#   kick  C_GS -10 %, C_GD +10 %: largest capacitive divider at the J4 edge (gate pulled toward on);
+#   fast  C_GS -10 %, C_GD -10 %, R_G(AGND) -1 %, R_GS +1 %: fastest Miller ramp (highest C x dV/dt).
+TOL = {'nominal': {}, 'kick': {'cgs': -0.10, 'cgd': 0.10}, 'fast': {'cgs': -0.10, 'cgd': -0.10, 'rg': -0.01, 'rgs': 0.01}}
 
 
-# Gate networks: 'generic' is limiter.py's network (tuned for |VTO| 2 V); 'retuned' keeps the capacitive divider at the
-# J4 edge (12.6 V x CGD / (CGS + CGD) = 0.26 V) below the 0.5 V minimum VGS(th) and sets dV/dt = Ig / CGD.
-NETWORKS = {'generic': dict(cgs='220n', cgd='22n', rg='100k'), 'retuned': dict(cgs='470n', cgd='10n', rg='220k')}
-
-
-def softstart_lines(vth_idx, net='retuned'):
-    p, n = FET_PARTS['AO3401A'], FET_PARTS['AO3400A']
-    g = NETWORKS[net]
-    return [
-        f".model PSS PMOS (LEVEL=1 VTO={p['vth'][vth_idx]} KP={p['kp']} LAMBDA=0.01)",
-        f".model NSS NMOS (LEVEL=1 VTO={n['vth'][vth_idx]} KP={n['kp']} LAMBDA=0.01)",
-        '.model DBODY D (IS=1e-12 N=1.0 RS=0.05)',
-        # Positive rail (P-channel after the SS14): drain pos_l -> fusible -> VCC. Body diode anode drain, cathode source.
-        'MPS pos_l gp pos_d pos_d PSS', 'DBP pos_l pos_d DBODY',
-        f"CPGS gp pos_d {p['cgs']:.3g}", f"CPGD gp pos_l {p['cgd']:.3g}", f"CPDS pos_l pos_d {p['cds']:.3g}",
-        f"CGSP gp pos_d {g['cgs']}", f"CGDP gp mp {g['cgd']}", 'RGDP mp pos_l 10k', f"RGP gp 0 {g['rg']}", f"RGSP gp pos_d {g['rg']}",
-        # Negative rail (N-channel): source at the SS14 anode side neg_d, drain neg_l -> fusible -> VEE.
-        'MNS neg_l gn neg_d neg_d NSS', 'DBN neg_d neg_l DBODY',
-        f"CNGS gn neg_d {n['cgs']:.3g}", f"CNGD gn neg_l {n['cgd']:.3g}", f"CNDS neg_l neg_d {n['cds']:.3g}",
-        f"CGSN gn neg_d {g['cgs']}", f"CGDN gn mn {g['cgd']}", 'RGDN mn neg_l 10k', f"RGN gn 0 {g['rg']}", f"RGSN gn neg_d {g['rg']}",
-    ]
+def softstart_refs():
+    """Gate-network references by the nets they join (fail closed): {'cgs': [...], 'cgd': [...], 'rg': [...], 'rgs': [...]}."""
+    m = run.model()
+    out = {'cgs': [], 'cgd': [], 'rg': [], 'rgs': []}
+    for _, (s_, g, d) in run.soft_nets().items():
+        for e in m.sup:
+            ns = {e[2], e[3]} if e[0] in ('R', 'C') else set()
+            if e[0] == 'C' and ns == {g, s_}:
+                out['cgs'].append(e[1])
+            elif e[0] == 'C' and g in ns and ns != {g, s_}:
+                out['cgd'].append(e[1])
+            elif e[0] == 'R' and ns == {g, '0'}:
+                out['rg'].append(e[1])
+            elif e[0] == 'R' and ns == {g, s_}:
+                out['rgs'].append(e[1])
+    if any(len(v) != 2 for v in out.values()):
+        raise SystemExit(f'soft-start gate network not found as expected: {out}')
+    return out
 
 
 def softstart_job(job):
-    import limiter
     m = run.model()
-    rise, cm, vi = job['rise'], job['cap_model'], job['vth_idx']
-    elems = limiter._with_limiter(m.sup)
+    refs = softstart_refs()
+    tol = TOL[job['tol']]
+    rise, cm, vi = job['rise'], job['cap_model'], job['vth']
+    (sp, gp, dp), (sn, gn, dn) = run.soft_nets()['P'], run.soft_nets()['N']
     ramp = benches.pwl([(0, 0), (rise, 12.6)])
-    c = Cond(vp=12.6, vn=12.6, cap_model=cm, rail_spec={'pos': ramp, 'neg': ramp},
-             extra=[LOAD[0].format(icc=0.026), LOAD[1].format(iee=0.025)] + softstart_lines(vi, job['net']))
+    c = Cond(vp=12.6, vn=12.6, cap_model=cm, fet_vth=vi, rail_spec={'pos': ramp, 'neg': ramp},
+             cap={r: 1 + tol.get(k, 0) for k in ('cgs', 'cgd') for r in refs[k]},
+             dev={r: tol.get(k, 0) for k in ('rg', 'rgs') for r in refs[k]},
+             extra=[LOAD[0].format(icc=0.026), LOAD[1].format(iee=0.025)])
     an = ('.options abstol=1e-6\n' if cm == 'bias' else '') + \
         f'.control\ntran {rise / 100:.3g} 0.15 0 {max(rise / 50, 1e-7):.3g}\n' \
         'meas tran ipk max i(vpos)\nmeas tran ipmin min i(vpos)\nmeas tran ink max i(vneg)\nmeas tran inmin min i(vneg)\n' \
         'meas tran ip100 find i(vpos) at=0.1\nmeas tran in100 find i(vneg) at=0.1\n' \
-        'let pp = (v(pos_d)-v(pos_l))*(-i(vpos))\nlet pn = (v(neg_l)-v(neg_d))*(-i(vneg))\n' \
+        f'let pp = v({sp},{dp})*(-i(vpos))\nlet pn = v({dn},{sn})*(-i(vneg))\n' \
         'meas tran ppk max pp\nmeas tran pnk max pn\nmeas tran ep integ pp from=0 to=0.1\nmeas tran en integ pn from=0 to=0.1\n' \
-        'let vgp = v(gp)-v(pos_d)\nlet vgn = v(gn)-v(neg_d)\n' \
+        f'let vgp = v({gp},{sp})\nlet vgn = v({gn},{sn})\n' \
         'meas tran vgsp min vgp\nmeas tran vgsn max vgn\nmeas tran vgspx max vgp\nmeas tran vgsnx min vgn\n' \
         'meas tran t95 when v(vcc)=10.9 cross=1\nmeas tran t95n when v(vee)=-10.9 cross=1\n.endc'
     try:
-        o, _ = circuit.run(circuit.deck(elems, c, an))
+        o, _ = circuit.run(circuit.deck(m.sup, c, an))
     except RuntimeError as e:
         return {'name': job['name'], 'status': 'NOT RUN', 'error': str(e)[-200:]}
     r = benches.meas(o)
-    row = {'name': job['name'], 'network': job['net'], 'rise_s': rise, 'cap_model': cm, 'vth': ('min', 'typ', 'max')[vi],
+    row = {'name': job['name'], 'tolerance': job['tol'], 'rise_s': rise, 'cap_model': cm, 'vth': vi,
            'peak_pos_mA': max(abs(r['ipk']), abs(r['ipmin'])) * 1e3, 'peak_neg_mA': max(abs(r['ink']), abs(r['inmin'])) * 1e3,
            'pos_100ms_mA': abs(r['ip100']) * 1e3, 'neg_100ms_mA': abs(r['in100']) * 1e3,
            'fet_peak_power_W': max(r['ppk'], r['pnk']), 'fet_energy_mJ': max(r['ep'], r['en']) * 1e3,
@@ -671,44 +664,31 @@ def softstart_job(job):
     return row
 
 
-def softstart_drop(vi, net='retuned'):
-    import limiter
-    m = run.model()
-    elems = limiter._with_limiter(m.sup)
-    c = Cond(vp=11.4, vn=11.4, temp=50, dev={e[1]: 0.05 for e in elems if e[0] == 'R' and e[5] == 'fusible'},
-             extra=['ILP vcc 0 DC 0.04', 'ILN 0 vee DC 0.04'] + softstart_lines(vi, net))
-    o, _ = circuit.run(circuit.deck(elems, c, '.control\nop\necho BEGIN x\nprint v(vcc) v(vee)\necho END\n.endc'))
-    x = circuit.parse_prints(o)['x']
-    return max(11.4 - x['v(vcc)'], 11.4 + x['v(vee)'])
-
-
 def softstart_study(pool, out: Path, quick=False):
     import itertools
-    import limiter
     jobs = []
-    for net, rise, cm, vi in itertools.product(NETWORKS, (1e-6, 1e-4, 1e-3, 1e-2) if not quick else (1e-6,), ('bias', 'max'), (0, 1, 2)):
-        jobs.append({'name': f'{net} gate network, rise {rise:g} s, {cm} capacitance, VGS(th) {("min", "typ", "max")[vi]}',
-                     'rise': rise, 'cap_model': cm, 'vth_idx': vi, 'net': net})
+    for tol, rise, cm, vi in itertools.product(TOL, (1e-6, 1e-4, 1e-3, 1e-2) if not quick else (1e-6,), ('bias', 'max'),
+                                               run.FET_VTH if not quick else ('min',)):
+        jobs.append({'name': f'{tol} gate network, rise {rise:g} s, {cm} capacitance, VGS(th) {vi}',
+                     'rise': rise, 'cap_model': cm, 'vth': vi, 'tol': tol})
     rows = pmap(pool, softstart_job, jobs)
-    drops = {('min', 'typ', 'max')[vi]: softstart_drop(vi) for vi in (0, 1, 2)}
-    base = limiter.steady_drop(run.model().sup, 'series')
+    drops = {v: run.entry_drop(v) for v in run.FET_VTH}
     for r in rows:
-        r['drop_40mA_V'] = drops[r['vth']]
+        if r.get('status') != 'NOT RUN':
+            r['drop_40mA_V'] = max(drops[r['vth']]['drop_pos_V'], drops[r['vth']]['drop_neg_V'])
     write_csv(out / 'a15-softstart.csv', rows)
-    summ = []
-    for net in NETWORKS:
-        sel = [r for r in rows if r['network'] == net]
-        ok = [r for r in sel if r.get('status') != 'NOT RUN']
-        w = max(ok, key=lambda r: max(r['peak_pos_mA'], r['peak_neg_mA']))
-        summ.append({'study': 'softstart', 'case': f'AO3401A (+12 V) / AO3400A (-12 V), {net} gate network {NETWORKS[net]}, '
-                     'datasheet-fitted level-1', 'limit': '150 mA peak, <40 mA at 100 ms, |VGS| < 12 V, drop budget',
-                     'worst_peak_mA': max(w['peak_pos_mA'], w['peak_neg_mA']), 'vector': w['name'],
-                     'max_fet_energy_mJ': max(r['fet_energy_mJ'] for r in ok), 'max_fet_peak_power_W': max(r['fet_peak_power_W'] for r in ok),
-                     'max_vgs_V': max(r['vgs_extreme_V'] for r in ok), 'max_ramp_ms': max(r['ramp_to_10v9_ms'] for r in ok),
-                     'drop_40mA_V': max(drops.values()), 'present_drop_40mA_V': base, 'drop_budget_V': limiter.BUDGET_V,
-                     'rows_pass': sum(1 for r in sel if r['status'] == 'PASS'), 'rows': len(sel),
-                     'status': 'REPORT', 'not_run': sum(1 for r in sel if r.get('status') == 'NOT RUN')})
-    return summ
+    ok = [r for r in rows if r.get('status') != 'NOT RUN']
+    w = max(ok, key=lambda r: max(r['peak_pos_mA'], r['peak_neg_mA']))
+    drop = max(max(d['drop_pos_V'], d['drop_neg_V']) for d in drops.values())
+    return [{'study': 'softstart', 'case': 'AO3401A (+12 V) / AO3400A (-12 V) as built (A20), retuned gate network with nominal, '
+             'kick and fast passive tolerance corners, datasheet-fitted level-1 FETs',
+             'limit': '150 mA peak, <40 mA at 100 ms, |VGS| < 12 V, drop budget',
+             'worst_peak_mA': max(w['peak_pos_mA'], w['peak_neg_mA']), 'vector': w['name'],
+             'max_fet_energy_mJ': max(r['fet_energy_mJ'] for r in ok), 'max_fet_peak_power_W': max(r['fet_peak_power_W'] for r in ok),
+             'max_vgs_V': max(r['vgs_extreme_V'] for r in ok), 'max_ramp_ms': max(r['ramp_to_10v9_ms'] for r in ok),
+             'drop_40mA_V': drop, 'drop_budget_V': run.BUDGET_V, 'rows_pass': sum(1 for r in rows if r.get('status') == 'PASS'),
+             'rows': len(rows), 'not_run': sum(1 for r in rows if r.get('status') == 'NOT RUN'),
+             'status': 'PASS' if all(r.get('status') == 'PASS' for r in rows) and drop <= run.BUDGET_V else 'FAIL'}]
 
 
 # ---------------------------------------------------------------- A14 candidate qualification

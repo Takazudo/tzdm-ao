@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "note": "Schematic parts whose board placement is deferred. Parity checks (reconcile, sourcing, BOM pages, assembly evidence) leave these references out of the schematic-vs-board and inventory-vs-BOM comparisons and report them as PENDING. A reference that appears on its board while listed here fails the checks. The layout task removes each entry as it places the part.",
+  "added_by": "A20 soft-start (Takazudo/tzdm-ao#55)",
+  "placed_by": "A22 layout (Takazudo/tzdm-ao#57)",
+  "boards": {
+    "tzdm-ao-1u": ["C27", "C28", "C29", "C30", "Q1", "Q2", "R31", "R32", "R33", "R34", "R35", "R36"],
+    "tzdm-ao-3u": ["C27", "C28", "C29", "C30", "Q1", "Q2", "R31", "R32", "R33", "R34", "R35", "R36"]
+  }
+}
