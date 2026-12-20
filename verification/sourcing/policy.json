@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "status": "A14 planning study, updated by A17 (#39) and A18 (#40): adopted lines are current BOM lines; remaining candidates are not adopted. Not a quotation, order or fabrication authorization.",
+ "status": "A14 planning study, updated by A17 (#39), A18 (#40) and A21 (#56): adopted lines are current BOM lines; remaining candidates are not adopted. Not a quotation, order or fabrication authorization.",
  "evidence": {
   "opa4991": {
    "url": "https://www.ti.com/lit/ds/symlink/opa4991.pdf",
@@ -58,6 +58,27 @@
    "sha256": "e7dbabb0611925227ccfc429c14c8833a7b1f2c755684444124446f20b22a229",
    "authority_class": "DISTRIBUTOR_MIRROR",
    "extract": "YAGEO RC_L data sheet: RC1210 1/2 W at 70 C, 200 V working, 500 V overload; short-time overload 2.5 x RCWV for 5 s. The AC1210 automotive series is a separate YAGEO data sheet not retained this round."
+  },
+  "cc0603x7r-yageo-sheet": {
+   "url": "https://yageogroup.com/download/specsheet/CC0603KRX7R9BB104",
+   "retrieved": "2026-12-20",
+   "sha256": "aa14630c4c589daf8334930740c80dc839607d171867123c8e297ac976a05959",
+   "authority_class": "MANUFACTURER_PRIMARY",
+   "extract": "YAGEO-generated sheet for CC0603KRX7R9BB104: 0.1 uF, 10 %, 50 VDC, X7R, -55/+125 C, L 1.6 W 0.8 T 0.8 mm; page 2 K-SIM DC-bias chart (simulation, not a specification) reads about -6 % near 12.5 V. Owner bundle component-yageo-cc0603krx7r9bb104."
+  },
+  "murata-grm188-pim": {
+   "url": "https://pim.murata.com/en-global/pim/details/?partNum=GRM188R71H104KA93%23",
+   "retrieved": "2026-12-20",
+   "sha256": "a13da901e94c93ff727483a4a9a8e812f7fec960e9e6823d356aa1cb5d3f7b99",
+   "authority_class": "MANUFACTURER_PRIMARY",
+   "extract": "Murata product data GRM188R71H104KA93# (package codes D and J): productionStatus plannedDiscontinue, precautions 'Please use alternative.', alternativeProducts GRM155R71H104KE14# (0402). Owner bundle component-murata-grm188r71h104ka93d."
+  },
+  "diodes-1n4148w": {
+   "url": "https://www.diodes.com/assets/Datasheets/ds30086.pdf",
+   "retrieved": "2026-12-20",
+   "sha256": "f3bdb7a3d28c04d0148c300ddb0307000291dfce3a1deef62b3906383371a3f1",
+   "authority_class": "MANUFACTURER_PRIMARY",
+   "extract": "Diodes DS30086 Rev. 32-2 (Oct 2026) BAV16W/1N4148W: ordering row 1N4148W-7-F SOD123; VR 100 V; VF max 0.715 V at 1 mA, 0.855 V at 10 mA; IR max 25 nA at 20 V; CT max 2.0 pF; trr 4 ns; suggested pads X 0.90, X1 4.05, Y 0.95 mm. Owner bundle component-diodes-1n4148w-7-f."
   }
  },
  "lines": {
@@ -111,9 +132,25 @@
     "status": "not checked",
     "basis": "no manufacturer lifecycle source retrieved (Semtech Electronics source unavailable; LCSC-hosted data sheet only)"
    },
-   "action": "keep",
-   "note": "A17 (#39) adopted 1N4148W C81598 (Basic) in place of BAS16GW-QX, which had no JLCPCB/LCSC listing. BAS16GWX stays the documented fallback.",
+   "action": "replace-candidate",
+   "note": "A17 (#39) adopted 1N4148W C81598 (Basic) in place of BAS16GW-QX, which had no JLCPCB/LCSC listing. A21 (#56) found no Semtech Electronics hosted source and recommends Diodes 1N4148W-7-F C83528 (manufacturer-hosted data sheet, same guaranteed rows, same land; Extended). BAS16GWX stays an alternate: its Nexperia data sheet is retained only as an LCSC mirror.",
    "candidates": [
+    {
+     "mpn": "1N4148W-7-F",
+     "manufacturer": "Diodes Incorporated",
+     "lcsc": "C83528",
+     "package": "SOD-123",
+     "positions": "all 12 bridge diodes",
+     "footprint_change": false,
+     "evidence": [
+      "diodes-1n4148w"
+     ],
+     "verdict": "RECOMMENDED: manufacturer-hosted data sheet (DS30086 Rev. 32-2) with the same guaranteed VF (0.715 V at 1 mA), IR (25 nA at 20 V) and CT (2 pF) rows as the fitted part; same SOD-123 land (worst-case leads inside the project pads); Extended library, overseas stock 8608 on 2026-12-20, enough for about 350 boards.",
+     "requires": {
+      "A15": "Identity only; guaranteed rows equal the fitted 1N4148W. No VF guarantee below 1 mA for either part."
+     },
+     "recommended": true
+    },
     {
      "mpn": "BAS16GWX",
      "manufacturer": "Nexperia",
@@ -139,7 +176,7 @@
     "basis": "no manufacturer lifecycle source retrieved (XINGLIGHT data sheet is an LCSC-hosted mirror)"
    },
    "action": "keep",
-   "note": "A18 (#40) adopted XL-1005UWC C20613596 (stocked, new 0402 land) in place of APHHS1005QWF/D, which had no JLCPCB/LCSC listing. Visibility at about 0.5 mA is NEEDS BENCH for either part.",
+   "note": "A18 (#40) adopted XL-1005UWC C20613596 (stocked, new 0402 land) in place of APHHS1005QWF/D, which had no JLCPCB/LCSC listing. Visibility at about 0.5 mA is NEEDS BENCH for either part. A21 (#56) found no XINGLIGHT-hosted data sheet and no stocked white 0402 with a manufacturer-hosted data sheet (NationStar NCD0402W1: none on nationstar.com; Bivar SM0402UWC: stock 0); the line stays UNRESOLVED.",
    "candidates": []
   },
   "line-acasa1003u1003p1at": {
@@ -212,7 +249,7 @@
     "basis": "no manufacturer-hosted part list (owner bundle)"
    },
    "action": "consign",
-   "note": "Only JLCPCB Assembly consignment codes and LCSC C53058333 (WQP-WQP518MA, stock 0, pre-sale) are listed; no stocked mechanically compatible 3.5 mm vertical jack was found (PJ-398A-5A C707238 is SMD and different). Fitted-lot coupon and physical holds stay.",
+   "note": "Only JLCPCB Assembly consignment codes and LCSC C53058333 (WQP-WQP518MA, stock 0, pre-sale) are listed; no stocked mechanically compatible 3.5 mm vertical jack was found (PJ-398A-5A C707238 is SMD and different). Fitted-lot coupon and physical holds stay. A21 (#56): no Qingpu-hosted drawing exists (qingpu.com is an ICP-block page); identity stays UNRESOLVED and the jacks are unchanged by owner direction.",
    "candidates": []
   },
   "line-ac1210fr-07499rl": {
@@ -228,11 +265,11 @@
   "line-grm188r71h104ka93d": {
    "role": "C7, C8, C11, C12, C15, C16, C19-C22: 100 nF supply decoupling at U1-U5 pins",
    "lifecycle": {
-    "status": "plannedDiscontinue (Murata catalogue observation 2026-10-01 recorded in zudo-osc-hole-field design/standard/bypass-lifecycle-work-note.md; not re-read this round)",
-    "basis": "reference repository"
+    "status": "plannedDiscontinue (Murata product data read 2026-12-20, A21 #56; Murata names only the 0402 GRM155R71H104KE14# as alternative)",
+    "basis": "manufacturer primary"
    },
    "action": "replace-candidate",
-   "note": "Stocked and cheap today; lifecycle risk only.",
+   "note": "Stocked and cheap today; lifecycle risk only. A21 (#56) resolved the identity from Murata's own product data and audited the YAGEO candidate in an owner bundle; the fit is deferred to A22.",
    "candidates": [
     {
      "mpn": "CC0603KRX7R9BB104",
@@ -242,11 +279,12 @@
      "positions": "all ten 100 nF decoupling positions",
      "footprint_change": false,
      "evidence": [
+      "cc0603x7r-yageo-sheet",
       "cc0603x7r"
      ],
      "verdict": "RECOMMENDED: Basic library, stock about 29.6 M, 100 nF 50 V X7R ±10 % 0603, same land. All ten positions are supply decoupling, not filter or timing roles.",
      "requires": {
-      "A15": "Use 70 % effective capacitance at 12 V bias in the startup and inrush runs until a YAGEO DC-bias curve is retained."
+      "A15": "YAGEO gives only a simulated DC-bias chart (about -6 % near 12.5 V, Murata about -3.8 % at 12.6 V); keep the 70 % effective-capacitance assumption in the startup and inrush runs."
      },
      "recommended": true
     }

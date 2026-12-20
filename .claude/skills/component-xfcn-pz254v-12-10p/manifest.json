@@ -13,7 +13,8 @@
       "package": "2x5 2.54 mm unboxed pin header, through hole, vertical",
       "source_ids": [
         "src-pz254v-12-10p-drawing",
-        "src-pz254v-12-10p-primary-unavailable",
+        "src-pz254v-12-10p-xfcn-drawing",
+        "src-pz254v-12-10p-xfcn-product",
         "src-pz254v-12-10p-lcsc",
         "src-pz254v-12-10p-doepfer-bus",
         "src-pz254v-12-10p-project"
@@ -24,6 +25,7 @@
         "fact-pz254v-12-10p-lcsc-identity",
         "fact-pz254v-12-10p-ratings",
         "fact-pz254v-12-10p-body",
+        "fact-pz254v-12-10p-pin-above",
         "fact-pz254v-12-10p-land",
         "fact-pz254v-12-10p-pinout",
         "fact-pz254v-12-10p-cable",
@@ -34,9 +36,7 @@
         "int-pz254v-12-10p-power-entry"
       ],
       "open_domains": [
-        "exact orderable identity",
         "pinout",
-        "electrical limits",
         "package and land",
         "harness",
         "procurement",

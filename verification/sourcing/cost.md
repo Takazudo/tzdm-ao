@@ -30,18 +30,18 @@ Feeder loading applies to Basic and Extended parts alike in Standard PCBA, so mo
 | current | tzdm-ao-1u / 25 per format | 1U 27 | $1,139.44 | $164.98 | $1,304.41 | $52.18 | $1,377.95 | 7 |
 | current | tzdm-ao-3u / 25 per format | 3U 25 | $1,055.93 | $161.58 | $1,217.51 | $48.70 | $1,287.50 | 7 |
 | current | combined / 25 per format | 1U 27, 3U 25 | $2,001.10 | $241.47 | $2,242.57 | $44.85 | $2,369.51 | 8 |
-| proposed | tzdm-ao-1u / 5 per format | 1U 6 | $282.74 | $134.18 | $416.91 | $83.38 | $453.12 | 7 |
-| proposed | tzdm-ao-3u / 5 per format | 3U 5 | $237.67 | $131.66 | $369.32 | $73.86 | $404.63 | 7 |
-| proposed | combined / 5 per format | 1U 6, 3U 5 | $475.15 | $188.88 | $664.03 | $66.40 | $709.12 | 8 |
-| proposed | tzdm-ao-1u / 25 per format | 1U 27 | $1,138.29 | $164.98 | $1,303.27 | $52.13 | $1,376.81 | 7 |
-| proposed | tzdm-ao-3u / 25 per format | 3U 25 | $1,054.87 | $161.58 | $1,216.45 | $48.66 | $1,286.44 | 7 |
-| proposed | combined / 25 per format | 1U 27, 3U 25 | $1,998.88 | $241.47 | $2,240.35 | $44.81 | $2,367.29 | 8 |
-| proposed+SOIC | tzdm-ao-1u / 5 per format | 1U 6 | $161.59 | $134.18 | $295.77 | $59.15 | $331.97 | 7 |
-| proposed+SOIC | tzdm-ao-3u / 5 per format | 3U 5 | $136.71 | $131.66 | $268.36 | $53.67 | $303.68 | 7 |
-| proposed+SOIC | combined / 5 per format | 1U 6, 3U 5 | $264.44 | $188.88 | $453.32 | $45.33 | $498.41 | 8 |
-| proposed+SOIC | tzdm-ao-1u / 25 per format | 1U 27 | $621.08 | $164.98 | $786.06 | $31.44 | $859.60 | 7 |
-| proposed+SOIC | tzdm-ao-3u / 25 per format | 3U 25 | $575.98 | $161.58 | $737.56 | $29.50 | $807.54 | 7 |
-| proposed+SOIC | combined / 25 per format | 1U 27, 3U 25 | $1,077.95 | $241.47 | $1,319.42 | $26.39 | $1,446.36 | 8 |
+| proposed | tzdm-ao-1u / 5 per format | 1U 6 | $284.04 | $134.18 | $418.22 | $83.64 | $454.42 | 7 |
+| proposed | tzdm-ao-3u / 5 per format | 3U 5 | $238.77 | $131.66 | $370.43 | $74.09 | $405.74 | 7 |
+| proposed | combined / 5 per format | 1U 6, 3U 5 | $477.45 | $188.88 | $666.33 | $66.63 | $711.42 | 8 |
+| proposed | tzdm-ao-1u / 25 per format | 1U 27 | $1,141.42 | $164.98 | $1,306.39 | $52.26 | $1,379.93 | 7 |
+| proposed | tzdm-ao-3u / 25 per format | 3U 25 | $1,057.77 | $161.58 | $1,219.35 | $48.77 | $1,289.33 | 7 |
+| proposed | combined / 25 per format | 1U 27, 3U 25 | $2,004.55 | $241.47 | $2,246.01 | $44.92 | $2,372.96 | 8 |
+| proposed+SOIC | tzdm-ao-1u / 5 per format | 1U 6 | $162.89 | $134.18 | $297.07 | $59.41 | $333.27 | 7 |
+| proposed+SOIC | tzdm-ao-3u / 5 per format | 3U 5 | $137.81 | $131.66 | $269.47 | $53.89 | $304.78 | 7 |
+| proposed+SOIC | combined / 5 per format | 1U 6, 3U 5 | $266.73 | $188.88 | $455.61 | $45.56 | $500.70 | 8 |
+| proposed+SOIC | tzdm-ao-1u / 25 per format | 1U 27 | $624.21 | $164.98 | $789.18 | $31.57 | $862.72 | 7 |
+| proposed+SOIC | tzdm-ao-3u / 25 per format | 3U 25 | $578.87 | $161.58 | $740.45 | $29.62 | $810.44 | 7 |
+| proposed+SOIC | combined / 25 per format | 1U 27, 3U 25 | $1,083.62 | $241.47 | $1,325.08 | $26.50 | $1,452.03 | 8 |
 
 Unavailable items per order (current BOM, combined, 5 per format):
 
@@ -122,7 +122,7 @@ Ranked by sourcing tier (no stocked route at 5 per format, stock short at 25 per
 | 30 | RC0603FR-071ML | R18 | 1 | C105578 | Extended | 3189637 | 1 / 10 | $0.00 | stocked, Extended | not checked | keep | — |
 | 31 | RC0603FR-0722K1L | R30 | 1 | C137768 | Extended | 128162 | 1 / 10 | $0.00 | stocked, Extended | not checked | keep | — |
 | 32 | CL31A106KBHNNNE | C1, C2, C5 | 3 | C13585 | Basic | 3340110 | 1 / 4 | $0.23 | stocked, Basic | not checked | keep | — |
-| 33 | 1N4148W | D5, D6, D7, D8, D10, D11, D12, D13, D15, D16, D17, D18 | 12 | C81598 | Basic | 2980429 | 1 / 14 | $0.16 | stocked, Basic | not checked | keep | — |
+| 33 | 1N4148W | D5, D6, D7, D8, D10, D11, D12, D13, D15, D16, D17, D18 | 12 | C81598 | Basic | 2980429 | 1 / 14 | $0.16 | stocked, Basic | not checked | replace-candidate | 1N4148W-7-F C83528 |
 | 34 | CL10A105KB8NNNC | C4, C9, C10, C13, C14, C17, C18 | 7 | C15849 | Basic | 12862952 | 1 / 10 | $0.07 | stocked, Basic | not checked | keep | — |
 
 ## Candidate verdicts
@@ -142,7 +142,7 @@ Stock 0 with LCSC pre-order flagged; MOQ 98. No stocked chip fusible resistor is
 
 ### WQP518MA (J1, J2, J3)
 
-Only JLCPCB Assembly consignment codes and LCSC C53058333 (WQP-WQP518MA, stock 0, pre-sale) are listed; no stocked mechanically compatible 3.5 mm vertical jack was found (PJ-398A-5A C707238 is SMD and different). Fitted-lot coupon and physical holds stay.
+Only JLCPCB Assembly consignment codes and LCSC C53058333 (WQP-WQP518MA, stock 0, pre-sale) are listed; no stocked mechanically compatible 3.5 mm vertical jack was found (PJ-398A-5A C707238 is SMD and different). Fitted-lot coupon and physical holds stay. A21 (#56): no Qingpu-hosted drawing exists (qingpu.com is an ICP-block page); identity stays UNRESOLVED and the jacks are unchanged by owner direction.
 
 
 ### OPA4197IPWR (U1, U2, U3)
@@ -171,10 +171,10 @@ Stock 676 but JLCPCB minimum purchase 179, so each order buys at least 179.
 
 ### GRM188R71H104KA93D (C7, C8, C11, C12, C15, C16, C19, C20, C21, C22)
 
-Stocked and cheap today; lifecycle risk only.
+Stocked and cheap today; lifecycle risk only. A21 (#56) resolved the identity from Murata's own product data and audited the YAGEO candidate in an owner bundle; the fit is deferred to A22.
 
 - **CC0603KRX7R9BB104** (YAGEO; C14663 CC0603KRX7R9BB104 stock 29390416, Basic, MOQ 1): RECOMMENDED: Basic library, stock about 29.6 M, 100 nF 50 V X7R ±10 % 0603, same land. All ten positions are supply decoupling, not filter or timing roles.
-  - A15: Use 70 % effective capacitance at 12 V bias in the startup and inrush runs until a YAGEO DC-bias curve is retained.
+  - A15: YAGEO gives only a simulated DC-bias chart (about -6 % near 12.5 V, Murata about -3.8 % at 12.6 V); keep the 70 % effective-capacitance assumption in the startup and inrush runs.
 
 ### AC1210FR-07499RL (R15, R16)
 
@@ -183,12 +183,14 @@ A17 (#39) adopted AC1210FR-07499RL C230259 after the A15 pulse-rating comparison
 
 ### XL-1005UWC (D9, D14, D19)
 
-A18 (#40) adopted XL-1005UWC C20613596 (stocked, new 0402 land) in place of APHHS1005QWF/D, which had no JLCPCB/LCSC listing. Visibility at about 0.5 mA is NEEDS BENCH for either part.
+A18 (#40) adopted XL-1005UWC C20613596 (stocked, new 0402 land) in place of APHHS1005QWF/D, which had no JLCPCB/LCSC listing. Visibility at about 0.5 mA is NEEDS BENCH for either part. A21 (#56) found no XINGLIGHT-hosted data sheet and no stocked white 0402 with a manufacturer-hosted data sheet (NationStar NCD0402W1: none on nationstar.com; Bivar SM0402UWC: stock 0); the line stays UNRESOLVED.
 
 
 ### 1N4148W (D5, D6, D7, D8, D10, D11, D12, D13, D15, D16, D17, D18)
 
-A17 (#39) adopted 1N4148W C81598 (Basic) in place of BAS16GW-QX, which had no JLCPCB/LCSC listing. BAS16GWX stays the documented fallback.
+A17 (#39) adopted 1N4148W C81598 (Basic) in place of BAS16GW-QX, which had no JLCPCB/LCSC listing. A21 (#56) found no Semtech Electronics hosted source and recommends Diodes 1N4148W-7-F C83528 (manufacturer-hosted data sheet, same guaranteed rows, same land; Extended). BAS16GWX stays an alternate: its Nexperia data sheet is retained only as an LCSC mirror.
 
+- **1N4148W-7-F** (Diodes Incorporated; C83528 1N4148W-7-F stock 8153, Extended, MOQ 1): RECOMMENDED: manufacturer-hosted data sheet (DS30086 Rev. 32-2) with the same guaranteed VF (0.715 V at 1 mA), IR (25 nA at 20 V) and CT (2 pF) rows as the fitted part; same SOD-123 land (worst-case leads inside the project pads); Extended library, overseas stock 8608 on 2026-12-20, enough for about 350 boards.
+  - A15: Identity only; guaranteed rows equal the fitted 1N4148W. No VF guarantee below 1 mA for either part.
 - **BAS16GWX** (Nexperia; C179340 BAS16GWX stock 6571, Extended, MOQ 1): ALTERNATE: same Nexperia BAS16GW data sheet and limits as the fitted part; Extended library, stock about 6.5 k (enough for 25 boards per format only once). The suffix decode is not in the retained document.
   - A15: Identity only; electrical rows equal the fitted BAS16GW-QX.

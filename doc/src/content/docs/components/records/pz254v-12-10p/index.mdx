@@ -29,11 +29,11 @@ This record in the catalog: [PZ254V-12-10P](/docs/components/catalog/#rec-pz254v
 
 **Fit:** Fitted
 
-**Identity state:** UNRESOLVED
+**Identity state:** VERIFIED
 
-**Source state:** SOURCE UNAVAILABLE
+**Source state:** AVAILABLE
 
-**Coverage:** 7 open of 7 published
+**Coverage:** 5 open of 7 published
 
 ## Documents and package
 
@@ -41,11 +41,11 @@ This record in the catalog: [PZ254V-12-10P](/docs/components/catalog/#rec-pz254v
 
 <EvidenceAnchor id="component-references" />
 
-[Mechanical drawing PDF](https://datasheet.lcsc.com/datasheet/pdf/50ec9710cee52ae98bff43fbb8887c5b.pdf?productCode=C492422) — XFCN drawing PZ254V-12-XX, 2.54mm Pin Header Connectors
+[Mechanical drawing PDF](https://www.xfconn.com/uploads/soft/20240711/4-240G1154132327.pdf) — XFCN drawing PZ254V-12-XX, 2.54mm Pin Header Connectors (XFCN-hosted)
 
-**Selected source ID:** `src-pz254v-12-10p-drawing`
+**Selected source ID:** `src-pz254v-12-10p-xfcn-drawing`
 
-**Authority:** MANUFACTURER\_MIRROR
+**Authority:** MANUFACTURER\_PRIMARY
 
 **Availability:** AVAILABLE
 
@@ -68,20 +68,15 @@ Coverage is stated one domain at a time and is never rolled up. A domain marked 
 
 <EvidenceAnchor id="cov-pz254v-12-10p-exact-orderable-identity" />
 
-**Coverage ID:** `cov-pz254v-12-10p-exact-orderable-identity` · **Status:** OPEN
+**Coverage ID:** `cov-pz254v-12-10p-exact-orderable-identity` · **Status:** COVERED
 
-**Reason:** LCSC identity confirmed; manufacturer and exact variant rest on a mirror drawing only.
+**Reason:** Manufacturer and exact variant confirmed on XFCN's own product page and the drawing it links (A21, issue #56); LCSC identity confirmed on the distributor listing.
 
 **Facts in this domain:**
 
 - [`fact-pz254v-12-10p-manufacturer`](#fact-pz254v-12-10p-manufacturer)
 - [`fact-pz254v-12-10p-exact-identity`](#fact-pz254v-12-10p-exact-identity)
 - [`fact-pz254v-12-10p-lcsc-identity`](#fact-pz254v-12-10p-lcsc-identity)
-
-**Blocked by:** these facts must be resolved before the domain can close. Each is listed in full under Facts.
-
-- [`fact-pz254v-12-10p-manufacturer`](#fact-pz254v-12-10p-manufacturer)
-- [`fact-pz254v-12-10p-exact-identity`](#fact-pz254v-12-10p-exact-identity)
 
 ### pinout
 
@@ -103,15 +98,11 @@ Coverage is stated one domain at a time and is never rolled up. A domain marked 
 
 <EvidenceAnchor id="cov-pz254v-12-10p-electrical-limits" />
 
-**Coverage ID:** `cov-pz254v-12-10p-electrical-limits` · **Status:** OPEN
+**Coverage ID:** `cov-pz254v-12-10p-electrical-limits` · **Status:** COVERED
 
-**Reason:** Ratings from the mirror drawing only.
+**Reason:** Series ratings are primary-source confirmed on the XFCN-hosted drawing. They are connector ratings only, not a board, cable or rail-current qualification.
 
 **Facts in this domain:**
-
-- [`fact-pz254v-12-10p-ratings`](#fact-pz254v-12-10p-ratings)
-
-**Blocked by:** these facts must be resolved before the domain can close. Each is listed in full under Facts.
 
 - [`fact-pz254v-12-10p-ratings`](#fact-pz254v-12-10p-ratings)
 
@@ -121,17 +112,17 @@ Coverage is stated one domain at a time and is never rolled up. A domain marked 
 
 **Coverage ID:** `cov-pz254v-12-10p-package-and-land` · **Status:** OPEN
 
-**Reason:** Stock land inside the mirror-drawing hole; no assembled board.
+**Reason:** Body and hole layout primary-source confirmed where the XFCN-hosted drawing and the LCSC mirror agree; the stock 1.0 mm drill is inside the 1.02 +/-0.05 hole. The two copies of revision A1 disagree on pin height above the insulator (6.1 vs 6.0 +/-0.20), so that dimension needs a bench measurement. Assembled fit stays in the mechanical-fit domain.
 
 **Facts in this domain:**
 
 - [`fact-pz254v-12-10p-body`](#fact-pz254v-12-10p-body)
+- [`fact-pz254v-12-10p-pin-above`](#fact-pz254v-12-10p-pin-above)
 - [`fact-pz254v-12-10p-land`](#fact-pz254v-12-10p-land)
 
 **Blocked by:** these facts must be resolved before the domain can close. Each is listed in full under Facts.
 
-- [`fact-pz254v-12-10p-body`](#fact-pz254v-12-10p-body)
-- [`fact-pz254v-12-10p-land`](#fact-pz254v-12-10p-land)
+- [`fact-pz254v-12-10p-pin-above`](#fact-pz254v-12-10p-pin-above)
 
 ### harness
 
@@ -196,11 +187,11 @@ The range the manufacturer intends the part to be used in. Always narrower than 
 
   **Value:** `contact_mohm_max`=20; `current_A`=3; `insulation_Mohm_min`=1000; `temp_C`=-40..+105; `withstand_VAC_1min`=600 · **Unit:** `A / V / C`
 
-  **Conditions:** Series specification list; no derating curve or per-contact conditions stated.
+  **Conditions:** Series specification list on the XFCN-hosted drawing; no derating curve or per-contact conditions stated, so the 3 A figure is not a board or cable rating
 
-  **Verdict:** NEEDS BENCH · **Provenance:** UNVERIFIED
+  **Verdict:** PASS - primary-source confirmed · **Provenance:** PRIMARY-SPEC
 
-  **Evidence:** [`src-pz254v-12-10p-drawing`](#src-pz254v-12-10p-drawing) — SPECIFICATIONS list rows 1-5, physical PDF index 0, printed SHEET 1/1
+  **Evidence:** [`src-pz254v-12-10p-xfcn-drawing`](#src-pz254v-12-10p-xfcn-drawing) — SPECIFICATIONS list rows 1-5, physical PDF index 0, printed SHEET 1/1
 </EvidenceFact>
 
 ### PROJECT\_STATE
@@ -214,11 +205,11 @@ A value this project recorded about how the part is used here — a chosen opera
 
   **Value:** XFCN · **Unit:** `NONE`
 
-  **Conditions:** Mirror copy only; title block reads XFCN 兴飞连接器
+  **Conditions:** XFCN-hosted drawing linked from XFCN's product page; title block reads XFCN 兴飞连接器, www.xfconn.com
 
-  **Verdict:** UNSOURCED · **Provenance:** UNVERIFIED
+  **Verdict:** PASS - primary-source confirmed · **Provenance:** PRIMARY-SPEC
 
-  **Evidence:** [src-pz254v-12-10p-drawing title block row PART NO / company block, physical PDF index 0, printed SHEET 1/1](#src-pz254v-12-10p-drawing)
+  **Evidence:** [`src-pz254v-12-10p-xfcn-drawing`](#src-pz254v-12-10p-xfcn-drawing) — Title block company row and PART NO row, physical PDF index 0, printed SHEET 1/1
 </EvidenceFact>
 
 <EvidenceFact>
@@ -228,11 +219,11 @@ A value this project recorded about how the part is used here — a chosen opera
 
   **Value:** PZ254V-12-10P: ordering code PZ254V-12-XX with XX = 10 positions (2x05) · **Unit:** `NONE`
 
-  **Conditions:** Exact orderable variant needs a manufacturer-hosted document
+  **Conditions:** XFCN product page lists the exact part number and links the PZ254V-12-XX drawing; XX = 10 positions (2x05) per the drawing's Ordering Code block
 
-  **Verdict:** UNSOURCED · **Provenance:** UNVERIFIED
+  **Verdict:** PASS - primary-source confirmed · **Provenance:** PRIMARY-SPEC
 
-  **Evidence:** [`src-pz254v-12-10p-primary-unavailable`](#src-pz254v-12-10p-primary-unavailable) — Requested table: manufacturer-hosted drawing for PZ254V-12-10P; mirror ordering-code row read instead
+  **Evidence:** [`src-pz254v-12-10p-xfcn-product`](#src-pz254v-12-10p-xfcn-product) — Product detail rows 兴飞料号 and 封装规格; drawing Ordering Code block
 </EvidenceFact>
 
 <EvidenceFact>
@@ -254,13 +245,27 @@ A value this project recorded about how the part is used here — a chosen opera
 
   **Fact:** `fact-pz254v-12-10p-body`
 
-  **Value:** `contact_mm`=0.64; `insulator_mm`=2.5; `length_mm`=12.7; `pin_above_mm`=6; `tail_below_mm`=3; `width_mm`=5 · **Unit:** `mm`
+  **Value:** `contact_mm`=0.64; `insulator_mm`=2.5; `length_mm`=12.7; `tail_below_mm`=3; `width_mm`=5 · **Unit:** `mm`
 
-  **Conditions:** 2x05 row of the dimension table; tolerances +/-0.20 to +/-0.35 as drawn.
+  **Conditions:** Values on which the XFCN-hosted drawing and the LCSC mirror of the same revision (A1, 2024-06-04) agree. B = 12.70 from table row 2x05 in both; the hosted copy prints A = 70.16 in that row, a typo against the drawing formula (10.16), so A is not taken from it. Pin height above the insulator differs between the copies and is the separate fact fact-pz254v-12-10p-pin-above. Fit on a real board stays a mechanical-fit question.
 
-  **Verdict:** NEEDS BENCH · **Provenance:** UNVERIFIED
+  **Verdict:** PASS - primary-source confirmed · **Provenance:** PRIMARY-SPEC
 
-  **Evidence:** [`src-pz254v-12-10p-drawing`](#src-pz254v-12-10p-drawing) — Top/front/end view figures and dimension table row 2x05, physical PDF index 0, printed SHEET 1/1
+  **Evidence:** [`src-pz254v-12-10p-xfcn-drawing`](#src-pz254v-12-10p-xfcn-drawing) — Top/end views (width 5.0, insulator 2.5, tail 3.0, contact 0.64) and dimension table row 2x05 (B), physical PDF index 0, printed SHEET 1/1; same dimensions on the LCSC mirror
+</EvidenceFact>
+
+<EvidenceFact>
+  <EvidenceAnchor id="fact-pz254v-12-10p-pin-above" />
+
+  **Fact:** `fact-pz254v-12-10p-pin-above`
+
+  **Value:** `lcsc_mirror_mm`=6; `lcsc_mirror_sha256`=8a5b782aa1755a51939628299713db080bf6c9376f2494aa8942d31ff3f71a01; `lcsc_mirror_tol_mm`=0.2; `worst_case_max_mm`=6.3; `xfcn_hosted_mm`=6.1; `xfcn_hosted_sha256`=4657a5d813897cf094b0cbdcc729869c107d62f4f287862afc99e4901c006b00; `xfcn_hosted_tol_mm`=0.2 · **Unit:** `mm`
+
+  **Conditions:** Two copies of drawing revision A1 (2024-06-04) disagree: the XFCN-hosted copy (src-pz254v-12-10p-xfcn-drawing) prints 6.1 +/-0.20 above the insulator, the LCSC mirror (src-pz254v-12-10p-drawing) prints 6.0 +/-0.20. Neither copy is taken as authoritative; measure the pin height on received parts. hardware/shared/test/connector/j4\_connector.py uses the mirror value 6.0 pending this bench fact.
+
+  **Verdict:** NEEDS BENCH · **Provenance:** PRIMARY-SPEC
+
+  **Evidence:** [`src-pz254v-12-10p-xfcn-drawing`](#src-pz254v-12-10p-xfcn-drawing) — Front-view figure pin-above-insulator dimension, physical PDF index 0, printed SHEET 1/1, on both the XFCN-hosted copy and the LCSC mirror
 </EvidenceFact>
 
 <EvidenceFact>
@@ -270,11 +275,11 @@ A value this project recorded about how the part is used here — a chosen opera
 
   **Value:** `hole_mm`=1.02 +/-0.05; `pitch_mm`=2.54; `project`=KiCad 10.0.9 PinHeader\_2x05\_P2.54mm\_Vertical: drill 1.0, pads 1.7, pad 1 square at origin, pad 2 at +2.54 x (stock copy, not derived) · **Unit:** `mm`
 
-  **Conditions:** Project drill 1.0 is inside the drawn 1.02 +/-0.05 hole.
+  **Conditions:** Project drill 1.0 is inside the drawn 1.02 +/-0.05 hole (XFCN-hosted drawing).
 
-  **Verdict:** NEEDS BENCH · **Provenance:** UNVERIFIED
+  **Verdict:** PASS - primary-source confirmed · **Provenance:** PRIMARY-SPEC
 
-  **Evidence:** [`src-pz254v-12-10p-drawing`](#src-pz254v-12-10p-drawing) — P.C.B Hole Layout figure, physical PDF index 0, printed SHEET 1/1
+  **Evidence:** [`src-pz254v-12-10p-xfcn-drawing`](#src-pz254v-12-10p-xfcn-drawing) — P.C.B Hole Layout figure, physical PDF index 0, printed SHEET 1/1
 </EvidenceFact>
 
 <EvidenceFact>
@@ -409,25 +414,45 @@ Every document cited above, with its identification, when it was retrieved, and 
 
 **Document URL:** [https://datasheet.lcsc.com/datasheet/pdf/50ec9710cee52ae98bff43fbb8887c5b.pdf?productCode=C492422](https://datasheet.lcsc.com/datasheet/pdf/50ec9710cee52ae98bff43fbb8887c5b.pdf?productCode=C492422)
 
-### XFCN-hosted PZ254V-12-10P drawing or datasheet
+### XFCN drawing PZ254V-12-XX, 2.54mm Pin Header Connectors (XFCN-hosted)
 
-<EvidenceAnchor id="src-pz254v-12-10p-primary-unavailable" />
+<EvidenceAnchor id="src-pz254v-12-10p-xfcn-drawing" />
 
-**Source ID:** `src-pz254v-12-10p-primary-unavailable` · **Authority:** MANUFACTURER\_PRIMARY
+**Source ID:** `src-pz254v-12-10p-xfcn-drawing` · **Authority:** MANUFACTURER\_PRIMARY
 
-| Field           | Recorded value       |
-| --------------- | -------------------- |
-| Document number | not identified       |
-| Revision        | not verified         |
-| Document date   | not stated in source |
-| Retrieved       | 2026-12-18           |
-| Printed page    | not paginated        |
+| Field           | Recorded value                             |
+| --------------- | ------------------------------------------ |
+| Document number | PZ254V-12-XX                               |
+| Revision        | A1 (ECN NEW, 2024.05.24; drawn 2024.06.04) |
+| Document date   | 2024-06-04                                 |
+| Retrieved       | 2026-12-20                                 |
+| Printed page    | SHEET 1/1                                  |
 
-**Locator:** Requested table: manufacturer-hosted drawing for the exact PZ254V-12-10P orderable variant
+**Locator:** Title block rows PART NO PZ254V-12-XX and company block (XFCN 兴飞连接器, www.xfconn.com); SPECIFICATIONS list rows 1-5; Ordering Code block; front-view figure dimension 6.1 +/-0.20; dimension table row 2x05; P.C.B Hole Layout
 
-**Availability:** SOURCE UNAVAILABLE
+**Availability:** AVAILABLE
 
-**Document URL:** no link is published for this source
+**Document URL:** [https://www.xfconn.com/uploads/soft/20240711/4-240G1154132327.pdf](https://www.xfconn.com/uploads/soft/20240711/4-240G1154132327.pdf)
+
+### XFCN product page PZ254V-12-10P (排针, 东莞市兴飞连接器有限公司)
+
+<EvidenceAnchor id="src-pz254v-12-10p-xfcn-product" />
+
+**Source ID:** `src-pz254v-12-10p-xfcn-product` · **Authority:** MANUFACTURER\_PRIMARY
+
+| Field           | Recorded value                 |
+| --------------- | ------------------------------ |
+| Document number | xfconn.com Product 1766        |
+| Revision        | live page retrieved 2026-12-20 |
+| Document date   | 2026-12-20                     |
+| Retrieved       | 2026-12-20                     |
+| Printed page    | web page                       |
+
+**Locator:** Product detail section rows 兴飞料号 (XFCN part number) and 封装规格 (package), and the 数据手册PDF link
+
+**Availability:** AVAILABLE
+
+**Document URL:** [https://www.xfconn.com/Product/1766.html](https://www.xfconn.com/Product/1766.html)
 
 ### LCSC product page C492422
 
@@ -499,6 +524,7 @@ What the recorded terms on this page mean, in ordinary words. The exact terms ab
 | --------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
 | `CONFIRMED - distributor identity only` | A distributor listing confirms which part this is, and nothing more. It carries no electrical, thermal or lifetime authority. |
 | `NEEDS BENCH`                           | Cannot be settled from documents. It needs measurement on real hardware before it can be relied on.                           |
+| `PASS - primary-source confirmed`       | Confirmed against the manufacturer's own document for this exact part.                                                        |
 | `UNSOURCED`                             | No accepted source backs this value yet. Treat it as a claim, not a fact.                                                     |
 
 ### Provenance
@@ -506,6 +532,7 @@ What the recorded terms on this page mean, in ordinary words. The exact terms ab
 | Recorded term          | What it means                                                                                  |
 | ---------------------- | ---------------------------------------------------------------------------------------------- |
 | `DISTRIBUTOR-IDENTITY` | Taken from a distributor listing. Identity information only.                                   |
+| `PRIMARY-SPEC`         | Taken from the manufacturer's own specification document.                                      |
 | `PROJECT-CHOICE`       | A decision made by this project. No vendor asserts it.                                         |
 | `REFERENCE-DESIGN`     | Taken from a vendor reference design or application note rather than the device specification. |
 | `UNVERIFIED`           | Recorded, but not yet backed by an accepted source.                                            |
@@ -521,14 +548,14 @@ What the recorded terms on this page mean, in ordinary words. The exact terms ab
 
 | Recorded term | What it means                                                                                                               |
 | ------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| `COVERED`     | Every question this domain asks is answered by the facts listed against it.                                                 |
 | `OPEN`        | Unresolved. Open means the question has not been answered, not that the part is unsafe — the reason states what is missing. |
 
 ### Source availability
 
-| Recorded term        | What it means                                                                                                         |
-| -------------------- | --------------------------------------------------------------------------------------------------------------------- |
-| `AVAILABLE`          | The document was retrieved and is on record.                                                                          |
-| `SOURCE UNAVAILABLE` | The document could not be retrieved. It stays listed so the gap is visible; anything resting on it remains unsourced. |
+| Recorded term | What it means                                |
+| ------------- | -------------------------------------------- |
+| `AVAILABLE`   | The document was retrieved and is on record. |
 
 ### Source authority
 
@@ -542,15 +569,15 @@ What the recorded terms on this page mean, in ordinary words. The exact terms ab
 
 ### Identity state
 
-| Recorded term | What it means                                                                                                                    |
-| ------------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| `UNRESOLVED`  | The exact orderable part is not yet confirmed. Substituting a same-name part from another vendor is not permitted on that basis. |
+| Recorded term | What it means                                                 |
+| ------------- | ------------------------------------------------------------- |
+| `VERIFIED`    | The exact orderable part has been confirmed against a source. |
 
 ### Source state
 
-| Recorded term        | What it means                                     |
-| -------------------- | ------------------------------------------------- |
-| `SOURCE UNAVAILABLE` | No document backing this line could be retrieved. |
+| Recorded term | What it means                                          |
+| ------------- | ------------------------------------------------------ |
+| `AVAILABLE`   | At least one document backing this line was retrieved. |
 
 ### Unit
 

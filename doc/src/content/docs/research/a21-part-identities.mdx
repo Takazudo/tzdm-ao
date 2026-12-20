@@ -1,0 +1,47 @@
+---
+title: "A21 unresolved part identities"
+description: "Manufacturer-source search for the five unresolved inventory lines, and the same-land candidates that replace the two that cannot be resolved in place."
+sidebar_position: 40
+---
+
+A21 ([#56](https://github.com/Takazudo/tzdm-ao/issues/56)) searched each maker's own site on 2026-12-20 for the five inventory lines that rested on distributor mirrors. Retrieved files are stored unmodified in the private `circuit-dev-resources` repository and cited by SHA-256 in the owner bundles. Nothing here changes a board, the schematic, the simulation or the fab files. Fitting the candidates is left to the A22 board regeneration.
+
+## Two lines resolved in place: J4 and the 100 nF decouplers
+
+| Line | Maker source found | Result |
+| --- | --- | --- |
+| XFCN PZ254V-12-10P (J4) | XFCN's own product page for PZ254V-12-10P links the PZ254V-12-XX drawing, revision A1 | VERIFIED. Identity, ratings, hole layout and the body dimensions both copies agree on are now primary. Pin height needs a bench measurement. |
+| Murata GRM188R71H104KA93D (C7, C8, C11, C12, C15, C16, C19–C22) | Murata's product data for GRM188R71H104KA93# (package code D), including C-DC bias data | VERIFIED. Murata lists the part as planned for discontinuation. |
+
+The XFCN-hosted drawing has the same revision block as the LCSC mirror, but its bytes differ, and so do two values:
+
+- It gives the pin length above the insulator as 6.1 ± 0.20 mm, where the mirror shows 6.0 ± 0.20 mm.
+- In row 2x05, it prints A as 70.16. The drawing's own formula gives 10.16, so 70.16 is a typo.
+
+Two copies of one revision disagree on pin height, so neither settles it. The pin height above the insulator is now its own fact with verdict NEEDS BENCH, recording both values and both file hashes, and it keeps the package-and-land domain open until received parts are measured. The J4 connector analysis (`hardware/shared/test/connector/j4_connector.py`) uses the mirror value, 6.0 mm, pending that measurement.
+
+Murata now serves no per-part spec PDF. Its product data shows `productionStatus plannedDiscontinue` and "Please use alternative." The only alternative it names, GRM155R71H104KE14#, is a 0402 part that does not fit the land. Murata's typical DC-bias data gives about −3.0 % at 11.5 V and −3.8 % at 12.6 V.
+
+## Two lines get same-land replacement candidates
+
+| Fitted line | Candidate | Same-land check | Electrical difference | Library and stock (2026-12-20) |
+| --- | --- | --- | --- | --- |
+| Murata GRM188R71H104KA93D, C77055 | YAGEO CC0603KRX7R9BB104, C14663 | Body 1.6 × 0.8 × 0.8 mm with a 0.4 ± 0.2 mm band, equal to the Murata part, on the existing C_0603_1608Metric land | Same 100 nF, ±10 %, 50 V, X7R. The DC-bias figure comes only from a YAGEO simulation chart: about −6 % near 12.5 V, against Murata's −3.8 %. Both are typical figures. | Basic, 29.1 M. This removes one Extended line. |
+| Semtech Electronics 1N4148W, C81598 | Diodes Incorporated 1N4148W-7-F, C83528 | SOD123 outline. Diodes suggests 0.90 × 0.95 mm pads with a 4.05 mm outer span. The project pads are 0.90 × 1.20 mm at ±1.65 mm, and the worst-case lead runs from 1.375 to 1.925 mm from centre, inside the pads at 1.20–2.10 mm. | Same guaranteed rows: VF ≤ 0.715 V at 1 mA, IR ≤ 25 nA at 20 V, CT ≤ 2 pF. VR is 100 V (Semtech: 75 V). Neither part guarantees VF below 1 mA. | Extended, 8.6 k. This adds one Extended line. |
+
+Nexperia BAS16GWX (C179340) stays an alternate, not the recommendation:
+
+- It is the commercial-grade orderable of BAS16GW. BAS16GW-QX, the rejected record, is the automotive BAS16GW-Q orderable, which has its own data sheet and no LCSC listing.
+- Nexperia's site refuses automated downloads, so this repository holds only the LCSC mirror of the BAS16GW data sheet.
+- Its stock is about 6.5 k.
+
+## Three lines stay UNRESOLVED
+
+- **Semtech Electronics 1N4148W.** No manufacturer site or hosted data sheet exists; only aggregator copies do. The candidate above replaces it.
+- **XINGLIGHT XL-1005UWC.** xinglight.cn has no XL-1005 page or data sheet. No stocked, same-footprint white 0402 LED with a manufacturer-hosted data sheet was found:
+  - NationStar NCD0402W1 (C130725) has no data sheet on nationstar.com.
+  - Bivar SM0402UWC (C6816681) has stock 0.
+  - Kingbright APHHS1005QWF/D has no LCSC listing.
+
+  The line stays as adopted, with its bench hold.
+- **Qingpu WQP518MA.** qingpu.com resolves only to a hosting ICP-block page, and no Qingpu-hosted drawing exists. By owner direction, the jacks are unchanged.

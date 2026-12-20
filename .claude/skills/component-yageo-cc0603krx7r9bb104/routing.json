@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "routes": [
+    {
+      "route_id": "route-cc0603krx7r9bb104",
+      "record_id": "rec-cc0603krx7r9bb104",
+      "aliases": {
+        "mpn": [
+          "CC0603KRX7R9BB104"
+        ],
+        "lcsc": [
+          "C14663"
+        ],
+        "manufacturer": [
+          "YAGEO"
+        ],
+        "function": [
+          "100 nF X7R decoupling capacitor replacement candidate"
+        ]
+      },
+      "positive": [
+        "CC0603KRX7R9BB104",
+        "YAGEO CC0603KRX7R9BB104",
+        "C14663"
+      ],
+      "negative": [
+        "unrelated part ZZ-753365 outside this project"
+      ]
+    }
+  ]
+}

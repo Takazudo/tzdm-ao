@@ -4,7 +4,7 @@
  "catalogue_utc": "2026-12-19T12:50:19+00:00",
  "fee_page_updated": "Oct 22, 2026",
  "fee_page_sha256": "ea18da72fed51181f72eff5069bdfbbc8a75e0fefe9cf3e12fedba3d8d675665",
- "status": "A14 planning study, updated by A17 (#39) and A18 (#40): adopted lines are current BOM lines; remaining candidates are not adopted. Not a quotation, order or fabrication authorization.",
+ "status": "A14 planning study, updated by A17 (#39), A18 (#40) and A21 (#56): adopted lines are current BOM lines; remaining candidates are not adopted. Not a quotation, order or fabrication authorization.",
  "fees": {
   "setup_double": 51.12,
   "panel_double_per_extra_design": 51.12,
@@ -304,9 +304,10 @@
     "qty": 3
    },
    {
-    "mpn": "1N4148W",
-    "lcsc": "C81598",
-    "qty": 12
+    "mpn": "1N4148W-7-F",
+    "lcsc": "C83528",
+    "qty": 12,
+    "replaces": "1N4148W"
    },
    {
     "mpn": "AC1210FR-07499RL",
@@ -477,9 +478,10 @@
     "qty": 3
    },
    {
-    "mpn": "1N4148W",
-    "lcsc": "C81598",
-    "qty": 12
+    "mpn": "1N4148W-7-F",
+    "lcsc": "C83528",
+    "qty": 12,
+    "replaces": "1N4148W"
    },
    {
     "mpn": "AC1210FR-07499RL",
@@ -3189,12 +3191,12 @@
     {
      "basis": "confirmed",
      "need": 72,
-     "purchase": 86,
-     "unit": 0.0122,
-     "cost": 1.0492,
-     "stock": 2980429,
-     "mpn": "1N4148W",
-     "lcsc": "C81598"
+     "purchase": 82,
+     "unit": 0.0287,
+     "cost": 2.3534,
+     "stock": 8153,
+     "mpn": "1N4148W-7-F",
+     "lcsc": "C83528"
     },
     {
      "basis": "confirmed",
@@ -3517,7 +3519,7 @@
      "lcsc": "C2057327"
     }
    ],
-   "components_confirmed": 282.74,
+   "components_confirmed": 284.04,
    "components_listed_not_stocked": 19.78,
    "fees": [
     {
@@ -3573,9 +3575,9 @@
    ],
    "fees_confirmed": 134.18,
    "fixture_conditional": 16.42,
-   "known_total": 416.91,
-   "upper_known_total": 453.12,
-   "per_target_board_known": 83.38,
+   "known_total": 418.22,
+   "upper_known_total": 454.42,
+   "per_target_board_known": 83.64,
    "unavailable": [
     "WQP518MA (no JLCPCB listing; 18 pcs)",
     "ACASA1003U1003P1AT (stock 0 < purchase 12; listed $10.67)",
@@ -3608,12 +3610,12 @@
     {
      "basis": "confirmed",
      "need": 60,
-     "purchase": 74,
-     "unit": 0.0122,
-     "cost": 0.9028,
-     "stock": 2980429,
-     "mpn": "1N4148W",
-     "lcsc": "C81598"
+     "purchase": 70,
+     "unit": 0.0287,
+     "cost": 2.009,
+     "stock": 8153,
+     "mpn": "1N4148W-7-F",
+     "lcsc": "C83528"
     },
     {
      "basis": "confirmed",
@@ -3936,7 +3938,7 @@
      "lcsc": "C2057327"
     }
    ],
-   "components_confirmed": 237.67,
+   "components_confirmed": 238.77,
    "components_listed_not_stocked": 18.89,
    "fees": [
     {
@@ -3992,9 +3994,9 @@
    ],
    "fees_confirmed": 131.66,
    "fixture_conditional": 16.42,
-   "known_total": 369.32,
-   "upper_known_total": 404.63,
-   "per_target_board_known": 73.86,
+   "known_total": 370.43,
+   "upper_known_total": 405.74,
+   "per_target_board_known": 74.09,
    "unavailable": [
     "WQP518MA (no JLCPCB listing; 15 pcs)",
     "ACASA1003U1003P1AT (stock 0 < purchase 11; listed $9.78)",
@@ -4030,12 +4032,12 @@
     {
      "basis": "confirmed",
      "need": 132,
-     "purchase": 146,
-     "unit": 0.0122,
-     "cost": 1.7812,
-     "stock": 2980429,
-     "mpn": "1N4148W",
-     "lcsc": "C81598"
+     "purchase": 142,
+     "unit": 0.0287,
+     "cost": 4.0754,
+     "stock": 8153,
+     "mpn": "1N4148W-7-F",
+     "lcsc": "C83528"
     },
     {
      "basis": "confirmed",
@@ -4358,7 +4360,7 @@
      "lcsc": "C2057327"
     }
    ],
-   "components_confirmed": 475.15,
+   "components_confirmed": 477.45,
    "components_listed_not_stocked": 28.67,
    "fees": [
     {
@@ -4414,9 +4416,9 @@
    ],
    "fees_confirmed": 188.88,
    "fixture_conditional": 16.42,
-   "known_total": 664.03,
-   "upper_known_total": 709.12,
-   "per_target_board_known": 66.4,
+   "known_total": 666.33,
+   "upper_known_total": 711.42,
+   "per_target_board_known": 66.63,
    "unavailable": [
     "WQP518MA (no JLCPCB listing; 33 pcs)",
     "ACASA1003U1003P1AT (stock 0 < purchase 22; listed $19.56)",
@@ -4450,12 +4452,12 @@
     {
      "basis": "confirmed",
      "need": 324,
-     "purchase": 338,
-     "unit": 0.0122,
-     "cost": 4.1236,
-     "stock": 2980429,
-     "mpn": "1N4148W",
-     "lcsc": "C81598"
+     "purchase": 334,
+     "unit": 0.0217,
+     "cost": 7.2478,
+     "stock": 8153,
+     "mpn": "1N4148W-7-F",
+     "lcsc": "C83528"
     },
     {
      "basis": "confirmed",
@@ -4778,7 +4780,7 @@
      "lcsc": "C2057327"
     }
    ],
-   "components_confirmed": 1138.29,
+   "components_confirmed": 1141.42,
    "components_listed_not_stocked": 57.12,
    "fees": [
     {
@@ -4834,9 +4836,9 @@
    ],
    "fees_confirmed": 164.98,
    "fixture_conditional": 16.42,
-   "known_total": 1303.27,
-   "upper_known_total": 1376.81,
-   "per_target_board_known": 52.13,
+   "known_total": 1306.39,
+   "upper_known_total": 1379.93,
+   "per_target_board_known": 52.26,
    "unavailable": [
     "WQP518MA (no JLCPCB listing; 81 pcs)",
     "ACASA1003U1003P1AT (stock 0 < purchase 54; listed $48.01)",
@@ -4869,12 +4871,12 @@
     {
      "basis": "confirmed",
      "need": 300,
-     "purchase": 314,
-     "unit": 0.0122,
-     "cost": 3.8308,
-     "stock": 2980429,
-     "mpn": "1N4148W",
-     "lcsc": "C81598"
+     "purchase": 310,
+     "unit": 0.0217,
+     "cost": 6.727,
+     "stock": 8153,
+     "mpn": "1N4148W-7-F",
+     "lcsc": "C83528"
     },
     {
      "basis": "confirmed",
@@ -5197,7 +5199,7 @@
      "lcsc": "C2057327"
     }
    ],
-   "components_confirmed": 1054.87,
+   "components_confirmed": 1057.77,
    "components_listed_not_stocked": 53.56,
    "fees": [
     {
@@ -5253,9 +5255,9 @@
    ],
    "fees_confirmed": 161.58,
    "fixture_conditional": 16.42,
-   "known_total": 1216.45,
-   "upper_known_total": 1286.44,
-   "per_target_board_known": 48.66,
+   "known_total": 1219.35,
+   "upper_known_total": 1289.33,
+   "per_target_board_known": 48.77,
    "unavailable": [
     "WQP518MA (no JLCPCB listing; 75 pcs)",
     "ACASA1003U1003P1AT (stock 0 < purchase 50; listed $44.45)",
@@ -5291,12 +5293,12 @@
     {
      "basis": "confirmed",
      "need": 624,
-     "purchase": 638,
-     "unit": 0.0096,
-     "cost": 6.1248,
-     "stock": 2980429,
-     "mpn": "1N4148W",
-     "lcsc": "C81598"
+     "purchase": 634,
+     "unit": 0.0186,
+     "cost": 11.7924,
+     "stock": 8153,
+     "mpn": "1N4148W-7-F",
+     "lcsc": "C83528"
     },
     {
      "basis": "confirmed",
@@ -5619,7 +5621,7 @@
      "lcsc": "C2057327"
     }
    ],
-   "components_confirmed": 1998.88,
+   "components_confirmed": 2004.55,
    "components_listed_not_stocked": 102.31,
    "fees": [
     {
@@ -5675,9 +5677,9 @@
    ],
    "fees_confirmed": 241.47,
    "fixture_conditional": 24.63,
-   "known_total": 2240.35,
-   "upper_known_total": 2367.29,
-   "per_target_board_known": 44.81,
+   "known_total": 2246.01,
+   "upper_known_total": 2372.96,
+   "per_target_board_known": 44.92,
    "unavailable": [
     "WQP518MA (no JLCPCB listing; 156 pcs)",
     "ACASA1003U1003P1AT (stock 0 < purchase 104; listed $92.46)",
@@ -5711,12 +5713,12 @@
     {
      "basis": "confirmed",
      "need": 72,
-     "purchase": 86,
-     "unit": 0.0122,
-     "cost": 1.0492,
-     "stock": 2980429,
-     "mpn": "1N4148W",
-     "lcsc": "C81598"
+     "purchase": 82,
+     "unit": 0.0287,
+     "cost": 2.3534,
+     "stock": 8153,
+     "mpn": "1N4148W-7-F",
+     "lcsc": "C83528"
     },
     {
      "basis": "confirmed",
@@ -6039,7 +6041,7 @@
      "lcsc": "C2058532"
     }
    ],
-   "components_confirmed": 161.59,
+   "components_confirmed": 162.89,
    "components_listed_not_stocked": 19.78,
    "fees": [
     {
@@ -6095,9 +6097,9 @@
    ],
    "fees_confirmed": 134.18,
    "fixture_conditional": 16.42,
-   "known_total": 295.77,
-   "upper_known_total": 331.97,
-   "per_target_board_known": 59.15,
+   "known_total": 297.07,
+   "upper_known_total": 333.27,
+   "per_target_board_known": 59.41,
    "unavailable": [
     "WQP518MA (no JLCPCB listing; 18 pcs)",
     "ACASA1003U1003P1AT (stock 0 < purchase 12; listed $10.67)",
@@ -6130,12 +6132,12 @@
     {
      "basis": "confirmed",
      "need": 60,
-     "purchase": 74,
-     "unit": 0.0122,
-     "cost": 0.9028,
-     "stock": 2980429,
-     "mpn": "1N4148W",
-     "lcsc": "C81598"
+     "purchase": 70,
+     "unit": 0.0287,
+     "cost": 2.009,
+     "stock": 8153,
+     "mpn": "1N4148W-7-F",
+     "lcsc": "C83528"
     },
     {
      "basis": "confirmed",
@@ -6458,7 +6460,7 @@
      "lcsc": "C2058532"
     }
    ],
-   "components_confirmed": 136.71,
+   "components_confirmed": 137.81,
    "components_listed_not_stocked": 18.89,
    "fees": [
     {
@@ -6514,9 +6516,9 @@
    ],
    "fees_confirmed": 131.66,
    "fixture_conditional": 16.42,
-   "known_total": 268.36,
-   "upper_known_total": 303.68,
-   "per_target_board_known": 53.67,
+   "known_total": 269.47,
+   "upper_known_total": 304.78,
+   "per_target_board_known": 53.89,
    "unavailable": [
     "WQP518MA (no JLCPCB listing; 15 pcs)",
     "ACASA1003U1003P1AT (stock 0 < purchase 11; listed $9.78)",
@@ -6552,12 +6554,12 @@
     {
      "basis": "confirmed",
      "need": 132,
-     "purchase": 146,
-     "unit": 0.0122,
-     "cost": 1.7812,
-     "stock": 2980429,
-     "mpn": "1N4148W",
-     "lcsc": "C81598"
+     "purchase": 142,
+     "unit": 0.0287,
+     "cost": 4.0754,
+     "stock": 8153,
+     "mpn": "1N4148W-7-F",
+     "lcsc": "C83528"
     },
     {
      "basis": "confirmed",
@@ -6880,7 +6882,7 @@
      "lcsc": "C2058532"
     }
    ],
-   "components_confirmed": 264.44,
+   "components_confirmed": 266.73,
    "components_listed_not_stocked": 28.67,
    "fees": [
     {
@@ -6936,9 +6938,9 @@
    ],
    "fees_confirmed": 188.88,
    "fixture_conditional": 16.42,
-   "known_total": 453.32,
-   "upper_known_total": 498.41,
-   "per_target_board_known": 45.33,
+   "known_total": 455.61,
+   "upper_known_total": 500.7,
+   "per_target_board_known": 45.56,
    "unavailable": [
     "WQP518MA (no JLCPCB listing; 33 pcs)",
     "ACASA1003U1003P1AT (stock 0 < purchase 22; listed $19.56)",
@@ -6972,12 +6974,12 @@
     {
      "basis": "confirmed",
      "need": 324,
-     "purchase": 338,
-     "unit": 0.0122,
-     "cost": 4.1236,
-     "stock": 2980429,
-     "mpn": "1N4148W",
-     "lcsc": "C81598"
+     "purchase": 334,
+     "unit": 0.0217,
+     "cost": 7.2478,
+     "stock": 8153,
+     "mpn": "1N4148W-7-F",
+     "lcsc": "C83528"
     },
     {
      "basis": "confirmed",
@@ -7300,7 +7302,7 @@
      "lcsc": "C2058532"
     }
    ],
-   "components_confirmed": 621.08,
+   "components_confirmed": 624.21,
    "components_listed_not_stocked": 57.12,
    "fees": [
     {
@@ -7356,9 +7358,9 @@
    ],
    "fees_confirmed": 164.98,
    "fixture_conditional": 16.42,
-   "known_total": 786.06,
-   "upper_known_total": 859.6,
-   "per_target_board_known": 31.44,
+   "known_total": 789.18,
+   "upper_known_total": 862.72,
+   "per_target_board_known": 31.57,
    "unavailable": [
     "WQP518MA (no JLCPCB listing; 81 pcs)",
     "ACASA1003U1003P1AT (stock 0 < purchase 54; listed $48.01)",
@@ -7391,12 +7393,12 @@
     {
      "basis": "confirmed",
      "need": 300,
-     "purchase": 314,
-     "unit": 0.0122,
-     "cost": 3.8308,
-     "stock": 2980429,
-     "mpn": "1N4148W",
-     "lcsc": "C81598"
+     "purchase": 310,
+     "unit": 0.0217,
+     "cost": 6.727,
+     "stock": 8153,
+     "mpn": "1N4148W-7-F",
+     "lcsc": "C83528"
     },
     {
      "basis": "confirmed",
@@ -7719,7 +7721,7 @@
      "lcsc": "C2058532"
     }
    ],
-   "components_confirmed": 575.98,
+   "components_confirmed": 578.87,
    "components_listed_not_stocked": 53.56,
    "fees": [
     {
@@ -7775,9 +7777,9 @@
    ],
    "fees_confirmed": 161.58,
    "fixture_conditional": 16.42,
-   "known_total": 737.56,
-   "upper_known_total": 807.54,
-   "per_target_board_known": 29.5,
+   "known_total": 740.45,
+   "upper_known_total": 810.44,
+   "per_target_board_known": 29.62,
    "unavailable": [
     "WQP518MA (no JLCPCB listing; 75 pcs)",
     "ACASA1003U1003P1AT (stock 0 < purchase 50; listed $44.45)",
@@ -7813,12 +7815,12 @@
     {
      "basis": "confirmed",
      "need": 624,
-     "purchase": 638,
-     "unit": 0.0096,
-     "cost": 6.1248,
-     "stock": 2980429,
-     "mpn": "1N4148W",
-     "lcsc": "C81598"
+     "purchase": 634,
+     "unit": 0.0186,
+     "cost": 11.7924,
+     "stock": 8153,
+     "mpn": "1N4148W-7-F",
+     "lcsc": "C83528"
     },
     {
      "basis": "confirmed",
@@ -8141,7 +8143,7 @@
      "lcsc": "C2058532"
     }
    ],
-   "components_confirmed": 1077.95,
+   "components_confirmed": 1083.62,
    "components_listed_not_stocked": 102.31,
    "fees": [
     {
@@ -8197,9 +8199,9 @@
    ],
    "fees_confirmed": 241.47,
    "fixture_conditional": 24.63,
-   "known_total": 1319.42,
-   "upper_known_total": 1446.36,
-   "per_target_board_known": 26.39,
+   "known_total": 1325.08,
+   "upper_known_total": 1452.03,
+   "per_target_board_known": 26.5,
    "unavailable": [
     "WQP518MA (no JLCPCB listing; 156 pcs)",
     "ACASA1003U1003P1AT (stock 0 < purchase 104; listed $92.46)",
@@ -8551,7 +8553,7 @@
     "basis": "no manufacturer-hosted part list (owner bundle)"
    },
    "action": "consign",
-   "note": "Only JLCPCB Assembly consignment codes and LCSC C53058333 (WQP-WQP518MA, stock 0, pre-sale) are listed; no stocked mechanically compatible 3.5 mm vertical jack was found (PJ-398A-5A C707238 is SMD and different). Fitted-lot coupon and physical holds stay.",
+   "note": "Only JLCPCB Assembly consignment codes and LCSC C53058333 (WQP-WQP518MA, stock 0, pre-sale) are listed; no stocked mechanically compatible 3.5 mm vertical jack was found (PJ-398A-5A C707238 is SMD and different). Fitted-lot coupon and physical holds stay. A21 (#56): no Qingpu-hosted drawing exists (qingpu.com is an ICP-block page); identity stays UNRESOLVED and the jacks are unchanged by owner direction.",
    "candidates": [],
    "tier": 0,
    "rank": 3
@@ -9581,10 +9583,10 @@
    "role": "C7, C8, C11, C12, C15, C16, C19-C22: 100 nF supply decoupling at U1-U5 pins",
    "package": "0603",
    "lcsc": "C77055",
-   "identity": "catalogue model equals MPN; inventory UNRESOLVED",
+   "identity": "catalogue model equals MPN; inventory VERIFIED",
    "datasheet": {
     "owner_skill": "component-murata-grm188r71h104ka93d",
-    "source_state": "SOURCE UNAVAILABLE",
+    "source_state": "AVAILABLE",
     "manufacturer_sources": [
      {
       "source_id": "src-grm188r71h104ka93d-numbering",
@@ -9593,10 +9595,16 @@
       "sha256": "7bb33e2cb3583c4ea74aa00be2ce0caa0003b0b8e4289be14f4f3f8690c74c22"
      },
      {
-      "source_id": "src-grm188r71h104ka93d-spec",
-      "title": "Murata specification GRM188R71H104KA93-01 (part-specific)",
-      "availability": "SOURCE UNAVAILABLE",
-      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+      "source_id": "src-grm188r71h104ka93d-pim",
+      "title": "Murata product data GRM188R71H104KA93# (pim.murata.com product detail, products/search response)",
+      "availability": "AVAILABLE",
+      "sha256": "a13da901e94c93ff727483a4a9a8e812f7fec960e9e6823d356aa1cb5d3f7b99"
+     },
+     {
+      "source_id": "src-grm188r71h104ka93d-pim-dcbias",
+      "title": "Murata product data GRM188R71H104KA93#: characteristic data C-DC bias (pim.murata.com)",
+      "availability": "AVAILABLE",
+      "sha256": "51b702e0fb383ebcce52eb6e220df7884f218efc6b5a6e614eee724e22dd73eb"
      }
     ]
    },
@@ -9640,11 +9648,11 @@
    "route_25": "confirmed",
    "cost_per_board_5": 0.0933,
    "lifecycle": {
-    "status": "plannedDiscontinue (Murata catalogue observation 2026-10-01 recorded in zudo-osc-hole-field design/standard/bypass-lifecycle-work-note.md; not re-read this round)",
-    "basis": "reference repository"
+    "status": "plannedDiscontinue (Murata product data read 2026-12-20, A21 #56; Murata names only the 0402 GRM155R71H104KE14# as alternative)",
+    "basis": "manufacturer primary"
    },
    "action": "replace-candidate",
-   "note": "Stocked and cheap today; lifecycle risk only.",
+   "note": "Stocked and cheap today; lifecycle risk only. A21 (#56) resolved the identity from Murata's own product data and audited the YAGEO candidate in an owner bundle; the fit is deferred to A22.",
    "candidates": [
     {
      "mpn": "CC0603KRX7R9BB104",
@@ -9654,7 +9662,7 @@
      "footprint_change": false,
      "verdict": "RECOMMENDED: Basic library, stock about 29.6 M, 100 nF 50 V X7R ±10 % 0603, same land. All ten positions are supply decoupling, not filter or timing roles.",
      "requires": {
-      "A15": "Use 70 % effective capacitance at 12 V bias in the startup and inrush runs until a YAGEO DC-bias curve is retained."
+      "A15": "YAGEO gives only a simulated DC-bias chart (about -6 % near 12.5 V, Murata about -3.8 % at 12.6 V); keep the 70 % effective-capacitance assumption in the startup and inrush runs."
      },
      "recommended": true,
      "catalogue": [
@@ -9765,16 +9773,22 @@
    "role": null,
    "package": "Plugin,P=2.54mm",
    "lcsc": "C492422",
-   "identity": "catalogue model equals MPN; inventory UNRESOLVED",
+   "identity": "catalogue model equals MPN; inventory VERIFIED",
    "datasheet": {
     "owner_skill": "component-xfcn-pz254v-12-10p",
-    "source_state": "SOURCE UNAVAILABLE",
+    "source_state": "AVAILABLE",
     "manufacturer_sources": [
      {
-      "source_id": "src-pz254v-12-10p-primary-unavailable",
-      "title": "XFCN-hosted PZ254V-12-10P drawing or datasheet",
-      "availability": "SOURCE UNAVAILABLE",
-      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+      "source_id": "src-pz254v-12-10p-xfcn-drawing",
+      "title": "XFCN drawing PZ254V-12-XX, 2.54mm Pin Header Connectors (XFCN-hosted)",
+      "availability": "AVAILABLE",
+      "sha256": "4657a5d813897cf094b0cbdcc729869c107d62f4f287862afc99e4901c006b00"
+     },
+     {
+      "source_id": "src-pz254v-12-10p-xfcn-product",
+      "title": "XFCN product page PZ254V-12-10P (排针, 东莞市兴飞连接器有限公司)",
+      "availability": "AVAILABLE",
+      "sha256": "1b310421633c1faf22cc56e978146a6199d6389501a5e33815339be205fd16a8"
      }
     ]
    },
@@ -9979,7 +9993,7 @@
     "basis": "no manufacturer lifecycle source retrieved (XINGLIGHT data sheet is an LCSC-hosted mirror)"
    },
    "action": "keep",
-   "note": "A18 (#40) adopted XL-1005UWC C20613596 (stocked, new 0402 land) in place of APHHS1005QWF/D, which had no JLCPCB/LCSC listing. Visibility at about 0.5 mA is NEEDS BENCH for either part.",
+   "note": "A18 (#40) adopted XL-1005UWC C20613596 (stocked, new 0402 land) in place of APHHS1005QWF/D, which had no JLCPCB/LCSC listing. Visibility at about 0.5 mA is NEEDS BENCH for either part. A21 (#56) found no XINGLIGHT-hosted data sheet and no stocked white 0402 with a manufacturer-hosted data sheet (NationStar NCD0402W1: none on nationstar.com; Bivar SM0402UWC: stock 0); the line stays UNRESOLVED.",
    "candidates": [],
    "tier": 2,
    "rank": 20
@@ -10974,9 +10988,31 @@
     "status": "not checked",
     "basis": "no manufacturer lifecycle source retrieved (Semtech Electronics source unavailable; LCSC-hosted data sheet only)"
    },
-   "action": "keep",
-   "note": "A17 (#39) adopted 1N4148W C81598 (Basic) in place of BAS16GW-QX, which had no JLCPCB/LCSC listing. BAS16GWX stays the documented fallback.",
+   "action": "replace-candidate",
+   "note": "A17 (#39) adopted 1N4148W C81598 (Basic) in place of BAS16GW-QX, which had no JLCPCB/LCSC listing. A21 (#56) found no Semtech Electronics hosted source and recommends Diodes 1N4148W-7-F C83528 (manufacturer-hosted data sheet, same guaranteed rows, same land; Extended). BAS16GWX stays an alternate: its Nexperia data sheet is retained only as an LCSC mirror.",
    "candidates": [
+    {
+     "mpn": "1N4148W-7-F",
+     "manufacturer": "Diodes Incorporated",
+     "lcsc": "C83528",
+     "positions": "all 12 bridge diodes",
+     "footprint_change": false,
+     "verdict": "RECOMMENDED: manufacturer-hosted data sheet (DS30086 Rev. 32-2) with the same guaranteed VF (0.715 V at 1 mA), IR (25 nA at 20 V) and CT (2 pF) rows as the fitted part; same SOD-123 land (worst-case leads inside the project pads); Extended library, overseas stock 8608 on 2026-12-20, enough for about 350 boards.",
+     "requires": {
+      "A15": "Identity only; guaranteed rows equal the fitted 1N4148W. No VF guarantee below 1 mA for either part."
+     },
+     "recommended": true,
+     "catalogue": [
+      {
+       "code": "C83528",
+       "model": "1N4148W-7-F",
+       "stock": 8153,
+       "library": "expand",
+       "min_purchase": 1,
+       "loss_number": 10
+      }
+     ]
+    },
     {
      "mpn": "BAS16GWX",
      "manufacturer": "Nexperia",

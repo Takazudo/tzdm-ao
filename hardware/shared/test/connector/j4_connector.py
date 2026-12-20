@@ -76,7 +76,8 @@ SOCKET = {
                  'dimensions (600 dpi render); tolerance is a project hold'),
     'pitch': (2.54, 0.05, 'dimensioned', 'top view 2.54 +/-0.05 both directions'),
 }
-# Header and assembly values (XFCN PZ254V-12-10P owner facts; KiCad board files; project trials marked as such).
+# Header and assembly values (XFCN PZ254V-12-10P drawing; KiCad board files; project trials marked as such).
+# pin_above is the LCSC-mirror 6.0; the XFCN-hosted copy prints 6.1, pending bench fact fact-pz254v-12-10p-pin-above.
 HEADER = dict(insulator=2.5, insulator_tol=0.2, pin_above=6.0, pin_above_tol=0.2, tail=3.0, tail_tol=0.2, contact=0.64)
 ASSEMBLY = dict(
     board_t=0.8, board_t_tol=0.1,

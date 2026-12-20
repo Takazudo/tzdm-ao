@@ -15,7 +15,7 @@ See the [component catalog](/docs/components/catalog/) and [cross-component rule
 
 ## Open review points
 
-- Only a manufacturer-authored mirror drawing exists (LCSC host); identity, pinout and dimensions stay below primary authority.
+- Only a manufacturer-authored mirror drawing exists (LCSC host); identity, pinout and dimensions stay below primary authority. A21 (Takazudo/tzdm-ao#56) searched again on 2026-12-20: qingpu.com resolves only to an ICP-block page and no Qingpu-hosted drawing exists. The jacks stay unchanged by owner direction.
 - The callouts are not proven blade sections; the held drills stay on HOLD until the hardware/coupons/wqp518ma-fit measurement (see hardware/shared/test/wqp518ma-geometry.md).
 - LCSC is held blank on both boards (project decision 2026-12-18): C53058333 WQP-WQP518MA was stock 0 / pre-sale and is not adopted; JLCPCB rows are consignment only.
 - The bundled WRL is a box centred on the bushing axis; the drawing puts the axis 6 mm from the top and 4.5 mm from the bottom.

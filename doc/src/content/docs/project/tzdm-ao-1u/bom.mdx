@@ -17,7 +17,7 @@ sidebar_position: 1
 | THT top / bottom | 5 / 1 |
 | THT solder joints (plated through-hole pads) | 29 |
 | Lines without a verified LCSC code | 1 |
-| Lines with an open identity or source gap | 5 |
+| Lines with an open identity or source gap | 3 |
 | DNP placements | 0 |
 | Test pads without a part | TP1–TP6 |
 
@@ -74,15 +74,13 @@ Both variants place every line from the [shared schematic](/docs/architecture/ov
 
 The inventory marks none of this board's placements as do-not-populate.
 
-## 5 lines have open identity or source gaps; 1 have no verified LCSC code
+## 3 lines have open identity or source gaps; 1 have no verified LCSC code
 
 | MPN | Ref | Identity | Source | Record |
 |---|---|---|---|---|
-| GRM188R71H104KA93D | C7, C8, C11, C12, C15, C16, C19–C22 | UNRESOLVED | SOURCE UNAVAILABLE | [grm188r71h104ka93d](/docs/components/records/grm188r71h104ka93d/) |
 | 1N4148W | D5–D8, D10–D13, D15–D18 | UNRESOLVED | SOURCE UNAVAILABLE | [semtech-1n4148w-c81598](/docs/components/records/semtech-1n4148w-c81598/) |
 | XL-1005UWC | D9, D14, D19 | UNRESOLVED | SOURCE UNAVAILABLE | [xl-1005uwc-c20613596](/docs/components/records/xl-1005uwc-c20613596/) |
 | WQP518MA | J1–J3 | UNRESOLVED | SOURCE UNAVAILABLE | [wqp518ma](/docs/components/records/wqp518ma/) |
-| PZ254V-12-10P | J4 | UNRESOLVED | SOURCE UNAVAILABLE | [pz254v-12-10p](/docs/components/records/pz254v-12-10p/) |
 
 Order these by exact manufacturer part number, through global sourcing or consignment: [WQP518MA](#wqp518ma).
 
@@ -99,20 +97,20 @@ These have an LCSC code but were not stocked on the sourcing snapshot of 2026-12
 | Light guide, Ø1.8 in a Ø2.2 bore | 4 | Hand-fit | not verified | Unrecorded: part, retention and colour open | unrecorded |
 | Panel mounting screw (Ø3.2 holes, Ø5.5 head assumed) | 4 holes | Rack hardware | not verified | Unrecorded | unrecorded |
 
-Quantities and dimensions are the ones the [mechanical report](https://github.com/Takazudo/tzdm-ao/blob/d65cc79add35213a8e36357b83a5188a3ae5f02d/hardware/tzdm-ao-1u/test/mechanical.md) uses. They are not orders.
+Quantities and dimensions are the ones the [mechanical report](https://github.com/Takazudo/tzdm-ao/blob/fc44dcc1e350810598d6451a22071cfe42cc0fd3/hardware/tzdm-ao-1u/test/mechanical.md) uses. They are not orders.
 
 ## 8 rejected candidates keep their evidence
 
 | MPN | Manufacturer | LCSC | Package | Disposition | Evidence |
 |---|---|---|---|---|---|
-| APHHS1005QWF/D | Kingbright | not verified | 0402 (1.0 x 0.5 mm) SMD LED | Rejected for D9/D14/D19; replaced by XINGLIGHT XL-1005UWC C20613596 in A18 (Takazudo/tzdm-ao#40) because APHHS1005QWF/D has no JLCPCB/LCSC listing (A14 #36) | [Owner bundle](https://github.com/Takazudo/tzdm-ao/tree/d65cc79add35213a8e36357b83a5188a3ae5f02d/.claude/skills/component-kingbright-aphhs1005qwf-d) (not published as a record page) |
-| B3B-PH-K-S(LF)(SN) | JST | C131339 | PH 3-circuit top-entry through-hole header | Rejected as the J4 power board header: J4 is now the Eurorack 10-pin bus header XFCN PZ254V-12-10P, fed by a standard 10-to-16 pin IDC ribbon cable | [Owner bundle](https://github.com/Takazudo/tzdm-ao/tree/d65cc79add35213a8e36357b83a5188a3ae5f02d/.claude/skills/component-jst-ph) (not published as a record page) |
-| BAS16GW-QX | Nexperia | not verified | SOD123 | Rejected for the light bridges; replaced by Semtech 1N4148W C81598 in A17 (Takazudo/tzdm-ao#39) because BAS16GW-QX has no JLCPCB/LCSC listing (A14 #36) | [Owner bundle](https://github.com/Takazudo/tzdm-ao/tree/d65cc79add35213a8e36357b83a5188a3ae5f02d/.claude/skills/component-nexperia-bas16gw-qx) (not published as a record page) |
-| BAT54S,215 | Nexperia | C47546 | SOT23 | Rejected for the AO input clamps; replaced by Diodes Incorporated BAV199-7-F in commit 973a0b8 | [Owner bundle](https://github.com/Takazudo/tzdm-ao/tree/d65cc79add35213a8e36357b83a5188a3ae5f02d/.claude/skills/component-nexperia-bat54s-215) (not published as a record page) |
-| PHR-3 | JST | not verified | PH 3-circuit crimp housing (external harness) | Rejected as the J4 power cable housing: J4 is now the Eurorack 10-pin bus header XFCN PZ254V-12-10P, fed by a standard 10-to-16 pin IDC ribbon cable | [Owner bundle](https://github.com/Takazudo/tzdm-ao/tree/d65cc79add35213a8e36357b83a5188a3ae5f02d/.claude/skills/component-jst-ph) (not published as a record page) |
-| PTV09A-4020F-B103 | Bourns | C5848782 | PTV09A-4 horizontal/rear mount, bushingless, 20 mm flat shaft | Rejected for RV1/RV2; replaced by Bourns PTV09A-4025F-B103 C7262626 in A17 (Takazudo/tzdm-ao#39) because LCSC stock was 8 against two per board (A14 #36) | [Owner bundle](https://github.com/Takazudo/tzdm-ao/tree/d65cc79add35213a8e36357b83a5188a3ae5f02d/.claude/skills/component-bourns-ptv09a-4020f-b103) (not published as a record page) |
-| RC1210FR-07499RL | YAGEO | C728384 | R1210 | Rejected for R15/R16; replaced by YAGEO AC1210FR-07499RL C230259 in A17 (Takazudo/tzdm-ao#39) because the JLCPCB minimum purchase of 700 exceeded stock 45 (A14 #36) | [Owner bundle](https://github.com/Takazudo/tzdm-ao/tree/d65cc79add35213a8e36357b83a5188a3ae5f02d/.claude/skills/component-yageo-rc-l-resistors) (not published as a record page) |
-| SPH-002T-P0.5S | JST | not verified | PH crimp contact, AWG 30-24 (external harness) | Rejected as the J4 power crimp contact: J4 is now the Eurorack 10-pin bus header XFCN PZ254V-12-10P, fed by a standard 10-to-16 pin IDC ribbon cable | [Owner bundle](https://github.com/Takazudo/tzdm-ao/tree/d65cc79add35213a8e36357b83a5188a3ae5f02d/.claude/skills/component-jst-ph) (not published as a record page) |
+| APHHS1005QWF/D | Kingbright | not verified | 0402 (1.0 x 0.5 mm) SMD LED | Rejected for D9/D14/D19; replaced by XINGLIGHT XL-1005UWC C20613596 in A18 (Takazudo/tzdm-ao#40) because APHHS1005QWF/D has no JLCPCB/LCSC listing (A14 #36) | [Owner bundle](https://github.com/Takazudo/tzdm-ao/tree/fc44dcc1e350810598d6451a22071cfe42cc0fd3/.claude/skills/component-kingbright-aphhs1005qwf-d) (not published as a record page) |
+| B3B-PH-K-S(LF)(SN) | JST | C131339 | PH 3-circuit top-entry through-hole header | Rejected as the J4 power board header: J4 is now the Eurorack 10-pin bus header XFCN PZ254V-12-10P, fed by a standard 10-to-16 pin IDC ribbon cable | [Owner bundle](https://github.com/Takazudo/tzdm-ao/tree/fc44dcc1e350810598d6451a22071cfe42cc0fd3/.claude/skills/component-jst-ph) (not published as a record page) |
+| BAS16GW-QX | Nexperia | not verified | SOD123 | Rejected for the light bridges; replaced by Semtech 1N4148W C81598 in A17 (Takazudo/tzdm-ao#39) because BAS16GW-QX has no JLCPCB/LCSC listing (A14 #36) | [Owner bundle](https://github.com/Takazudo/tzdm-ao/tree/fc44dcc1e350810598d6451a22071cfe42cc0fd3/.claude/skills/component-nexperia-bas16gw-qx) (not published as a record page) |
+| BAT54S,215 | Nexperia | C47546 | SOT23 | Rejected for the AO input clamps; replaced by Diodes Incorporated BAV199-7-F in commit 973a0b8 | [Owner bundle](https://github.com/Takazudo/tzdm-ao/tree/fc44dcc1e350810598d6451a22071cfe42cc0fd3/.claude/skills/component-nexperia-bat54s-215) (not published as a record page) |
+| PHR-3 | JST | not verified | PH 3-circuit crimp housing (external harness) | Rejected as the J4 power cable housing: J4 is now the Eurorack 10-pin bus header XFCN PZ254V-12-10P, fed by a standard 10-to-16 pin IDC ribbon cable | [Owner bundle](https://github.com/Takazudo/tzdm-ao/tree/fc44dcc1e350810598d6451a22071cfe42cc0fd3/.claude/skills/component-jst-ph) (not published as a record page) |
+| PTV09A-4020F-B103 | Bourns | C5848782 | PTV09A-4 horizontal/rear mount, bushingless, 20 mm flat shaft | Rejected for RV1/RV2; replaced by Bourns PTV09A-4025F-B103 C7262626 in A17 (Takazudo/tzdm-ao#39) because LCSC stock was 8 against two per board (A14 #36) | [Owner bundle](https://github.com/Takazudo/tzdm-ao/tree/fc44dcc1e350810598d6451a22071cfe42cc0fd3/.claude/skills/component-bourns-ptv09a-4020f-b103) (not published as a record page) |
+| RC1210FR-07499RL | YAGEO | C728384 | R1210 | Rejected for R15/R16; replaced by YAGEO AC1210FR-07499RL C230259 in A17 (Takazudo/tzdm-ao#39) because the JLCPCB minimum purchase of 700 exceeded stock 45 (A14 #36) | [Owner bundle](https://github.com/Takazudo/tzdm-ao/tree/fc44dcc1e350810598d6451a22071cfe42cc0fd3/.claude/skills/component-yageo-rc-l-resistors) (not published as a record page) |
+| SPH-002T-P0.5S | JST | not verified | PH crimp contact, AWG 30-24 (external harness) | Rejected as the J4 power crimp contact: J4 is now the Eurorack 10-pin bus header XFCN PZ254V-12-10P, fed by a standard 10-to-16 pin IDC ribbon cable | [Owner bundle](https://github.com/Takazudo/tzdm-ao/tree/fc44dcc1e350810598d6451a22071cfe42cc0fd3/.claude/skills/component-jst-ph) (not published as a record page) |
 
 Passive candidates rejected during selection are on [A3 passive selection](/docs/research/a3-passive-selection/).
 
@@ -120,9 +118,9 @@ Passive candidates rejected during selection are on [A3 passive selection](/docs
 
 | Input | SHA-256 |
 |---|---|
-| [tzdm-ao-1u-bom.csv](https://github.com/Takazudo/tzdm-ao/blob/d65cc79add35213a8e36357b83a5188a3ae5f02d/hardware/tzdm-ao-1u/cad/fab/tzdm-ao-1u-bom.csv) | `dbffb5e6d62acf94` |
-| [tzdm-ao-1u-cpl.csv](https://github.com/Takazudo/tzdm-ao/blob/d65cc79add35213a8e36357b83a5188a3ae5f02d/hardware/tzdm-ao-1u/cad/fab/tzdm-ao-1u-cpl.csv) | `6ec33a5cda062c85` |
-| [inventory.json](https://github.com/Takazudo/tzdm-ao/blob/d65cc79add35213a8e36357b83a5188a3ae5f02d/.claude/skills/component-spec-audit/references/inventory.json) | `8fc02cefa0e9618e` |
-| [sourcing.json](https://github.com/Takazudo/tzdm-ao/blob/main/verification/sourcing/sourcing.json) (current report) | `b117ac332c9cab44` |
+| [tzdm-ao-1u-bom.csv](https://github.com/Takazudo/tzdm-ao/blob/fc44dcc1e350810598d6451a22071cfe42cc0fd3/hardware/tzdm-ao-1u/cad/fab/tzdm-ao-1u-bom.csv) | `dbffb5e6d62acf94` |
+| [tzdm-ao-1u-cpl.csv](https://github.com/Takazudo/tzdm-ao/blob/fc44dcc1e350810598d6451a22071cfe42cc0fd3/hardware/tzdm-ao-1u/cad/fab/tzdm-ao-1u-cpl.csv) | `6ec33a5cda062c85` |
+| [inventory.json](https://github.com/Takazudo/tzdm-ao/blob/fc44dcc1e350810598d6451a22071cfe42cc0fd3/.claude/skills/component-spec-audit/references/inventory.json) | `bf87d0940baef25d` |
+| [sourcing.json](https://github.com/Takazudo/tzdm-ao/blob/main/verification/sourcing/sourcing.json) (current report) | `d81fbc9156a1f7ff` |
 
 `python3 verification/bom_pages.py --check` fails when this page no longer matches its inputs.

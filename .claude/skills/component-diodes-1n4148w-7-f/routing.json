@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "routes": [
+    {
+      "route_id": "route-1n4148w-7-f",
+      "record_id": "rec-diodes-1n4148w-7-f-c83528",
+      "aliases": {
+        "mpn": [
+          "1N4148W-7-F"
+        ],
+        "lcsc": [
+          "C83528"
+        ],
+        "manufacturer": [
+          "Diodes Incorporated"
+        ],
+        "function": [
+          "indicator bridge switching diode replacement candidate"
+        ]
+      },
+      "positive": [
+        "check 1N4148W-7-F pinout",
+        "Diodes Incorporated 1N4148W-7-F",
+        "C83528"
+      ],
+      "negative": [
+        "check unrelated part ZZ9998 pinout"
+      ]
+    }
+  ]
+}
