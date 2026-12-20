@@ -103,8 +103,9 @@ def add_power_pours(board):
 # checked by DRC). They belong to the sessions in cad/route/: re-running route.sh means
 # re-measuring them.
 FIXUPS = [
-    # A18 decoupling: a direct 0.25 mm supply track from each capacitor pad to its IC supply pin, entering the
+    # Decoupling: a direct 0.25 mm supply track from each first decoupler pad to its IC supply pin, entering the
     # pin straight from its outer end (the router's own connection stays), so each loop is the shortest DRC-clean path.
+    # Re-measured on the A22 session (cad/route/pass1.ses); the B-side placement is the A18 one.
     ('VCC', 'B', 0.25, [('pad', 'C7', '1'), (15.15, 75.9), ('pad', 'U1', '4')]),
     ('VEE', 'B', 0.25, [('pad', 'C8', '2'), (15.15, 68.1), ('pad', 'U1', '11')]),
     ('VCC', 'B', 0.25, [('pad', 'C11', '1'), (9.9, 45.4), ('pad', 'U2', '4')]),
@@ -116,18 +117,9 @@ FIXUPS = [
     ('VCC', 'B', 0.25, [('pad', 'C19', '1'), ('pad', 'U4', '8')]),
     ('VCC', 'B', 0.25, [('pad', 'C21', '1'), ('pad', 'U5', '11')]),
     ('VEE', 'B', 0.25, [('pad', 'C22', '2'), ('pad', 'U5', '2')]),
-    # AGND return vias beside decoupler ground pads whose nearest AGND via was over 2.5 mm away on this session
-    # (C7 2.6, C16 4.62, C21 3.44 before; free spots from a clearance search, then checked by DRC).
-    ('AGND', 'B', 0.25, [('pad', 'C7', '2'), (15.925, 77.575), ('via', 15.925, 77.575)]),
-    ('AGND', 'B', 0.25, [('pad', 'C16', '1'), (14.65, 115.6), ('via', 14.65, 115.6)]),
-    ('AGND', 'B', 0.25, [('pad', 'C21', '2'), (5.275, 92.675), ('via', 5.275, 92.675)]),
-    # The router joins SW_EN at the middle of the U5 pin 14-15 tie; KiCad counts only track ends, so give it one there.
-    ('SW_EN', 'B', 0.2, [('pad', 'U5', '14'), (9.9, 91.35)]),
-    # This session routes VCC on B only, so the In1 VCC pour would touch no VCC copper: stitch it to the VCC
-    # decoupler pads left of the split.
-    ('VCC', 'B', 0.25, [('pad', 'C21', '1'), (7.225, 93.475), ('via', 7.225, 93.475)]),
-    ('VCC', 'B', 0.25, [('pad', 'C3', '1'), (1.85, 77.275), ('via', 1.85, 77.275)]),
-    ('VCC', 'B', 0.25, [('pad', 'C15', '1'), (4.7, 115.525), ('via', 4.7, 115.525)]),
+    # AGND return via beside C7's ground pad, whose nearest AGND via was 2.61 mm away on this session (spot from a
+    # clearance search on the routed board, then checked by DRC). C15 (2.62) has no free spot within 1.8 mm.
+    ('AGND', 'B', 0.25, [('pad', 'C7', '2'), (15.925, 77.5), ('via', 15.925, 77.5)]),
 ]
 
 

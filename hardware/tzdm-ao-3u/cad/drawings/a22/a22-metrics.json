@@ -1,0 +1,1503 @@
+{
+ "method": "hardware/tzdm-ao-3u/test/a18_metrics.py; before = the A18 board at 11c1a90 (numbers from ../a18/a18-metrics.json \"after\", same board), after = this revision",
+ "before": {
+  "board": "git show 11c1a90:hardware/tzdm-ao-3u/cad/tzdm-ao-3u.kicad_pcb",
+  "decoupling_paths": [
+   {
+    "cap": "C7",
+    "cap_pad": "1",
+    "ic_pin": "U1.4",
+    "net": "/AO/VCC",
+    "routed_mm": 2.13,
+    "vias": 0,
+    "straight_mm": 2.04
+   },
+   {
+    "cap": "C8",
+    "cap_pad": "2",
+    "ic_pin": "U1.11",
+    "net": "/AO/VEE",
+    "routed_mm": 2.13,
+    "vias": 0,
+    "straight_mm": 2.04
+   },
+   {
+    "cap": "C11",
+    "cap_pad": "1",
+    "ic_pin": "U2.4",
+    "net": "/AO/VCC",
+    "routed_mm": 2.13,
+    "vias": 0,
+    "straight_mm": 2.04
+   },
+   {
+    "cap": "C12",
+    "cap_pad": "2",
+    "ic_pin": "U2.11",
+    "net": "/AO/VEE",
+    "routed_mm": 2.13,
+    "vias": 0,
+    "straight_mm": 2.04
+   },
+   {
+    "cap": "C15",
+    "cap_pad": "1",
+    "ic_pin": "U3.4",
+    "net": "/AO/VCC",
+    "routed_mm": 2.17,
+    "vias": 0,
+    "straight_mm": 2.04
+   },
+   {
+    "cap": "C16",
+    "cap_pad": "2",
+    "ic_pin": "U3.11",
+    "net": "/AO/VEE",
+    "routed_mm": 2.13,
+    "vias": 0,
+    "straight_mm": 2.04
+   },
+   {
+    "cap": "C19",
+    "cap_pad": "1",
+    "ic_pin": "U4.8",
+    "net": "/AO/VCC",
+    "routed_mm": 2.25,
+    "vias": 0,
+    "straight_mm": 2.25
+   },
+   {
+    "cap": "C20",
+    "cap_pad": "2",
+    "ic_pin": "U4.4",
+    "net": "/AO/VEE",
+    "routed_mm": 1.95,
+    "vias": 1,
+    "straight_mm": 2.03
+   },
+   {
+    "cap": "C21",
+    "cap_pad": "1",
+    "ic_pin": "U5.11",
+    "net": "/AO/VCC",
+    "routed_mm": 1.81,
+    "vias": 0,
+    "straight_mm": 1.81
+   },
+   {
+    "cap": "C22",
+    "cap_pad": "2",
+    "ic_pin": "U5.2",
+    "net": "/AO/VEE",
+    "routed_mm": 1.75,
+    "vias": 0,
+    "straight_mm": 1.75
+   },
+   {
+    "cap": "C3",
+    "cap_pad": "1",
+    "ic_pin": "U6.2",
+    "net": "/AO/VCC",
+    "routed_mm": 3.03,
+    "vias": 0,
+    "straight_mm": 2.85
+   }
+  ],
+  "decoupling_summary": {
+   "mean_routed_mm": 2.06,
+   "count": 10,
+   "within_2_1_mm": 3,
+   "within_5_mm": 10,
+   "vias": 1
+  },
+  "agnd_return_via_mm": {
+   "C21@U5.11": 1.21,
+   "C22@U5.2": 1.15,
+   "C11@U2.4": 1.27,
+   "C12@U2.11": 0.86,
+   "C13@U2.4": 0.87,
+   "C14@U2.11": 1.57,
+   "C7@U1.4": 0.83,
+   "C8@U1.11": 1.65,
+   "C9@U1.4": 0.92,
+   "C10@U1.11": 0.89,
+   "C15@U3.4": 2.15,
+   "C16@U3.11": 0.82,
+   "C17@U3.4": 2.96,
+   "C18@U3.11": 1.34,
+   "C19@U4.8": 1.26,
+   "C20@U4.4": 0.87,
+   "C3@U6.2": 1.53
+  },
+  "nets": {
+   "IN_PROT": {
+    "length_mm": 29.2,
+    "vias": 4
+   },
+   "CV_PROT": {
+    "length_mm": 27.3,
+    "vias": 3
+   },
+   "IN_CLAMP": {
+    "length_mm": 11.09,
+    "vias": 2
+   },
+   "CV_CLAMP": {
+    "length_mm": 8.5,
+    "vias": 0
+   },
+   "IN_TIP": {
+    "length_mm": 25.07,
+    "vias": 1
+   },
+   "OFFSET_TIP": {
+    "length_mm": 4.18,
+    "vias": 0
+   },
+   "REF5": {
+    "length_mm": 106.01,
+    "vias": 4
+   },
+   "REFN5": {
+    "length_mm": 91.92,
+    "vias": 3
+   },
+   "REF_OUT": {
+    "length_mm": 27.78,
+    "vias": 0
+   },
+   "REF_INV": {
+    "length_mm": 17.38,
+    "vias": 0
+   },
+   "REF_RAW": {
+    "length_mm": 3.59,
+    "vias": 0
+   },
+   "REF_NR": {
+    "length_mm": 5.86,
+    "vias": 0
+   },
+   "IN_BUFFER": {
+    "length_mm": 63.0,
+    "vias": 3
+   },
+   "OFFSET_BUFFER": {
+    "length_mm": 65.33,
+    "vias": 2
+   },
+   "OUT_INTERNAL": {
+    "length_mm": 147.2,
+    "vias": 7
+   },
+   "ATTEN_SJ": {
+    "length_mm": 25.06,
+    "vias": 3
+   },
+   "SUM_SJ": {
+    "length_mm": 16.71,
+    "vias": 0
+   },
+   "INV_SJ": {
+    "length_mm": 19.86,
+    "vias": 4
+   },
+   "ATTEN_G": {
+    "length_mm": 28.67,
+    "vias": 2
+   },
+   "MANUAL_G": {
+    "length_mm": 13.55,
+    "vias": 0
+   },
+   "OUT_SENSE": {
+    "length_mm": 31.01,
+    "vias": 2
+   },
+   "OUT_FB": {
+    "length_mm": 19.6,
+    "vias": 2
+   },
+   "OUT_TIP": {
+    "length_mm": 37.71,
+    "vias": 2
+   },
+   "OUT_DRV": {
+    "length_mm": 15.29,
+    "vias": 0
+   },
+   "POS_RAW": {
+    "length_mm": 11.01,
+    "vias": 1
+   },
+   "NEG_RAW": {
+    "length_mm": 17.91,
+    "vias": 0
+   },
+   "LIN_DRV": {
+    "length_mm": 49.0,
+    "vias": 2
+   },
+   "LCV_DRV": {
+    "length_mm": 27.84,
+    "vias": 1
+   },
+   "LOUT_DRV": {
+    "length_mm": 16.13,
+    "vias": 2
+   }
+  },
+  "zones": [
+   {
+    "net": "VCC",
+    "layer": "In1.Cu",
+    "pieces": 2,
+    "filled_mm2": 305.0
+   },
+   {
+    "net": "VEE",
+    "layer": "In1.Cu",
+    "pieces": 4,
+    "filled_mm2": 425.4
+   },
+   {
+    "net": "AGND",
+    "layer": "In2.Cu",
+    "pieces": 1,
+    "filled_mm2": 1745.8
+   }
+  ],
+  "totals": {
+   "track_length_mm": 1947.2,
+   "vias": 136,
+   "layers": {
+    "B.Cu": 792.0,
+    "F.Cu": 571.0,
+    "In1.Cu": 584.2
+   }
+  },
+  "lamp_coupled_mm": {
+   "within_mm": 1.0,
+   "layers": "same layer, or F/In1 facing",
+   "nets": {
+    "CV_PROT": 1.1,
+    "IN_CLAMP": 3.35,
+    "IN_PROT": 10.81,
+    "OUT_FB": 9.09,
+    "OUT_SENSE": 11.77,
+    "REF5": 23.35,
+    "REFN5": 12.1,
+    "REF_INV": 5.98
+   }
+  }
+ },
+ "after": {
+  "board": "hardware/tzdm-ao-3u/cad/tzdm-ao-3u.kicad_pcb (A22)",
+  "decoupling_paths": [
+   {
+    "cap": "C7",
+    "cap_pad": "1",
+    "ic_pin": "U1.4",
+    "net": "/AO/VCC",
+    "routed_mm": 2.19,
+    "vias": 0,
+    "straight_mm": 2.04
+   },
+   {
+    "cap": "C8",
+    "cap_pad": "2",
+    "ic_pin": "U1.11",
+    "net": "/AO/VEE",
+    "routed_mm": 2.13,
+    "vias": 0,
+    "straight_mm": 2.04
+   },
+   {
+    "cap": "C11",
+    "cap_pad": "1",
+    "ic_pin": "U2.4",
+    "net": "/AO/VCC",
+    "routed_mm": 2.13,
+    "vias": 0,
+    "straight_mm": 2.04
+   },
+   {
+    "cap": "C12",
+    "cap_pad": "2",
+    "ic_pin": "U2.11",
+    "net": "/AO/VEE",
+    "routed_mm": 2.13,
+    "vias": 0,
+    "straight_mm": 2.04
+   },
+   {
+    "cap": "C15",
+    "cap_pad": "1",
+    "ic_pin": "U3.4",
+    "net": "/AO/VCC",
+    "routed_mm": 2.13,
+    "vias": 0,
+    "straight_mm": 2.04
+   },
+   {
+    "cap": "C16",
+    "cap_pad": "2",
+    "ic_pin": "U3.11",
+    "net": "/AO/VEE",
+    "routed_mm": 2.13,
+    "vias": 0,
+    "straight_mm": 2.04
+   },
+   {
+    "cap": "C19",
+    "cap_pad": "1",
+    "ic_pin": "U4.8",
+    "net": "/AO/VCC",
+    "routed_mm": 2.25,
+    "vias": 0,
+    "straight_mm": 2.25
+   },
+   {
+    "cap": "C20",
+    "cap_pad": "2",
+    "ic_pin": "U4.4",
+    "net": "/AO/VEE",
+    "routed_mm": 2.1,
+    "vias": 0,
+    "straight_mm": 2.03
+   },
+   {
+    "cap": "C21",
+    "cap_pad": "1",
+    "ic_pin": "U5.11",
+    "net": "/AO/VCC",
+    "routed_mm": 1.73,
+    "vias": 0,
+    "straight_mm": 1.81
+   },
+   {
+    "cap": "C22",
+    "cap_pad": "2",
+    "ic_pin": "U5.2",
+    "net": "/AO/VEE",
+    "routed_mm": 1.75,
+    "vias": 0,
+    "straight_mm": 1.75
+   },
+   {
+    "cap": "C3",
+    "cap_pad": "1",
+    "ic_pin": "U6.2",
+    "net": "/AO/VCC",
+    "routed_mm": 3.1,
+    "vias": 0,
+    "straight_mm": 2.85
+   }
+  ],
+  "decoupling_summary": {
+   "mean_routed_mm": 2.07,
+   "count": 10,
+   "within_2_1_mm": 3,
+   "within_5_mm": 10,
+   "vias": 0
+  },
+  "agnd_return_via_mm": {
+   "C21@U5.11": 0.85,
+   "C22@U5.2": 1.3,
+   "C11@U2.4": 0.97,
+   "C12@U2.11": 0.89,
+   "C13@U2.4": 0.87,
+   "C14@U2.11": 1.42,
+   "C7@U1.4": 0.75,
+   "C8@U1.11": 1.79,
+   "C9@U1.4": 0.86,
+   "C10@U1.11": 0.88,
+   "C15@U3.4": 2.62,
+   "C16@U3.11": 1.24,
+   "C17@U3.4": 0.94,
+   "C18@U3.11": 2.23,
+   "C19@U4.8": 0.86,
+   "C20@U4.4": 1.11,
+   "C3@U6.2": 1.17
+  },
+  "nets": {
+   "IN_PROT": {
+    "length_mm": 27.98,
+    "vias": 2
+   },
+   "CV_PROT": {
+    "length_mm": 22.95,
+    "vias": 2
+   },
+   "IN_CLAMP": {
+    "length_mm": 20.21,
+    "vias": 2
+   },
+   "CV_CLAMP": {
+    "length_mm": 19.08,
+    "vias": 0
+   },
+   "IN_TIP": {
+    "length_mm": 26.99,
+    "vias": 1
+   },
+   "OFFSET_TIP": {
+    "length_mm": 4.18,
+    "vias": 0
+   },
+   "REF5": {
+    "length_mm": 110.74,
+    "vias": 5
+   },
+   "REFN5": {
+    "length_mm": 98.08,
+    "vias": 4
+   },
+   "REF_OUT": {
+    "length_mm": 27.42,
+    "vias": 0
+   },
+   "REF_INV": {
+    "length_mm": 13.85,
+    "vias": 2
+   },
+   "REF_RAW": {
+    "length_mm": 3.59,
+    "vias": 0
+   },
+   "REF_NR": {
+    "length_mm": 5.88,
+    "vias": 0
+   },
+   "IN_BUFFER": {
+    "length_mm": 75.16,
+    "vias": 3
+   },
+   "OFFSET_BUFFER": {
+    "length_mm": 66.88,
+    "vias": 5
+   },
+   "OUT_INTERNAL": {
+    "length_mm": 134.16,
+    "vias": 5
+   },
+   "ATTEN_SJ": {
+    "length_mm": 20.91,
+    "vias": 3
+   },
+   "SUM_SJ": {
+    "length_mm": 16.47,
+    "vias": 2
+   },
+   "INV_SJ": {
+    "length_mm": 25.01,
+    "vias": 3
+   },
+   "ATTEN_G": {
+    "length_mm": 24.13,
+    "vias": 3
+   },
+   "MANUAL_G": {
+    "length_mm": 18.65,
+    "vias": 2
+   },
+   "OUT_SENSE": {
+    "length_mm": 25.58,
+    "vias": 3
+   },
+   "OUT_FB": {
+    "length_mm": 16.04,
+    "vias": 2
+   },
+   "OUT_TIP": {
+    "length_mm": 37.71,
+    "vias": 2
+   },
+   "OUT_DRV": {
+    "length_mm": 20.14,
+    "vias": 0
+   },
+   "POS_RAW": {
+    "length_mm": 10.59,
+    "vias": 0
+   },
+   "NEG_RAW": {
+    "length_mm": 17.9,
+    "vias": 1
+   },
+   "LIN_DRV": {
+    "length_mm": 43.17,
+    "vias": 1
+   },
+   "LCV_DRV": {
+    "length_mm": 27.38,
+    "vias": 1
+   },
+   "LOUT_DRV": {
+    "length_mm": 14.87,
+    "vias": 2
+   }
+  },
+  "zones": [
+   {
+    "net": "NEG_SOFT",
+    "layer": "F.Cu",
+    "pieces": 1,
+    "filled_mm2": 11.0
+   },
+   {
+    "net": "POS_SOFT",
+    "layer": "F.Cu",
+    "pieces": 1,
+    "filled_mm2": 10.3
+   },
+   {
+    "net": "VCC",
+    "layer": "In1.Cu",
+    "pieces": 2,
+    "filled_mm2": 154.1
+   },
+   {
+    "net": "VEE",
+    "layer": "In1.Cu",
+    "pieces": 1,
+    "filled_mm2": 222.6
+   },
+   {
+    "net": "AGND",
+    "layer": "In2.Cu",
+    "pieces": 1,
+    "filled_mm2": 1739.4
+   }
+  ],
+  "totals": {
+   "track_length_mm": 2046.0,
+   "vias": 147,
+   "layers": {
+    "B.Cu": 814.8,
+    "F.Cu": 607.2,
+    "In1.Cu": 624.0
+   }
+  },
+  "lamp_coupled_mm": {
+   "within_mm": 1.0,
+   "layers": "same layer, or F/In1 facing",
+   "nets": {
+    "CV_PROT": 7.79,
+    "IN_PROT": 6.96,
+    "OUT_FB": 2.29,
+    "OUT_SENSE": 10.73,
+    "REF5": 29.02,
+    "REFN5": 25.04,
+    "REF_INV": 3.43
+   }
+  }
+ },
+ "soic_trial": {
+  "note": "Phase 1, local only (not committed). Same placer, soft-start placed the same way, U1-U3 swapped to tzdm-ao:SOIC-14_3.9x8.7mm_P1.27mm, U2 hinted to x 9.95 (7.49 courtyard in a 7.50 gap between the RV2 mounting-pad clearances). Routed with the same driver, 100 passes, no FIXUPS. tssop_run1/tssop_run2 are the TSSOP plan routed the same way; run 2 is the committed session.",
+  "courtyard_overlaps": 0,
+  "u2_lateral_margin_mm": 0.01,
+  "straight_pad_to_pin_mm": {
+   "C7": 2.4,
+   "C8": 5.53,
+   "C11": 4.29,
+   "C12": 4.33,
+   "C15": 5.51,
+   "C16": 3.18,
+   "C19": 2.25,
+   "C20": 2.03,
+   "C21": 1.81,
+   "C22": 1.75,
+   "mean": 3.31
+  },
+  "router": {
+   "soic": {
+    "freerouting_best": 5,
+    "kicad_open": 3
+   },
+   "tssop_run1": {
+    "freerouting_best": 2,
+    "kicad_open": 0
+   },
+   "tssop_run2": {
+    "freerouting_best": 2,
+    "kicad_open": 0
+   }
+  },
+  "routed_no_fixups": {
+   "soic": {
+    "board": "/tmp/a22/run-soic/raw.kicad_pcb",
+    "decoupling_paths": [
+     {
+      "cap": "C7",
+      "cap_pad": "1",
+      "ic_pin": "U1.4",
+      "net": "/AO/VCC",
+      "routed_mm": 2.6,
+      "vias": 0,
+      "straight_mm": 2.4
+     },
+     {
+      "cap": "C8",
+      "cap_pad": "2",
+      "ic_pin": "U1.11",
+      "net": "/AO/VEE",
+      "routed_mm": 42.53,
+      "vias": 2,
+      "straight_mm": 5.53
+     },
+     {
+      "cap": "C11",
+      "cap_pad": "1",
+      "ic_pin": "U2.4",
+      "net": "/AO/VCC",
+      "routed_mm": 5.18,
+      "vias": 0,
+      "straight_mm": 4.29
+     },
+     {
+      "cap": "C12",
+      "cap_pad": "2",
+      "ic_pin": "U2.11",
+      "net": "/AO/VEE",
+      "routed_mm": 5.18,
+      "vias": 0,
+      "straight_mm": 4.33
+     },
+     {
+      "cap": "C15",
+      "cap_pad": "1",
+      "ic_pin": "U3.4",
+      "net": "/AO/VCC",
+      "routed_mm": 7.73,
+      "vias": 2,
+      "straight_mm": 5.51
+     },
+     {
+      "cap": "C16",
+      "cap_pad": "2",
+      "ic_pin": "U3.11",
+      "net": "/AO/VEE",
+      "routed_mm": 3.37,
+      "vias": 0,
+      "straight_mm": 3.18
+     },
+     {
+      "cap": "C19",
+      "cap_pad": "1",
+      "ic_pin": "U4.8",
+      "net": "/AO/VCC",
+      "routed_mm": 2.35,
+      "vias": 0,
+      "straight_mm": 2.25
+     },
+     {
+      "cap": "C20",
+      "cap_pad": "2",
+      "ic_pin": "U4.4",
+      "net": "/AO/VEE",
+      "routed_mm": 2.2,
+      "vias": 0,
+      "straight_mm": 2.03
+     },
+     {
+      "cap": "C21",
+      "cap_pad": "1",
+      "ic_pin": "U5.11",
+      "net": "/AO/VCC",
+      "routed_mm": 1.83,
+      "vias": 0,
+      "straight_mm": 1.81
+     },
+     {
+      "cap": "C22",
+      "cap_pad": "2",
+      "ic_pin": "U5.2",
+      "net": "/AO/VEE",
+      "routed_mm": 1.89,
+      "vias": 0,
+      "straight_mm": 1.75
+     },
+     {
+      "cap": "C3",
+      "cap_pad": "1",
+      "ic_pin": "U6.2",
+      "net": "/AO/VCC",
+      "routed_mm": 3.85,
+      "vias": 0,
+      "straight_mm": 3.13
+     }
+    ],
+    "decoupling_summary": {
+     "mean_routed_mm": 7.49,
+     "count": 10,
+     "within_2_1_mm": 2,
+     "within_5_mm": 6,
+     "vias": 4
+    },
+    "agnd_return_via_mm": {
+     "C21@U5.11": 0.87,
+     "C22@U5.2": 0.92,
+     "C11@U2.4": 4.38,
+     "C12@U2.11": 1.05,
+     "C13@U2.4": 3.65,
+     "C14@U2.11": 1.03,
+     "C7@U1.4": 0.97,
+     "C8@U1.11": 0.85,
+     "C9@U1.4": 1.42,
+     "C10@U1.11": 0.93,
+     "C15@U3.4": 0.93,
+     "C16@U3.11": 1.0,
+     "C17@U3.4": 1.0,
+     "C18@U3.11": 0.87,
+     "C19@U4.8": 0.88,
+     "C20@U4.4": 0.93,
+     "C3@U6.2": 0.97
+    },
+    "nets": {
+     "IN_PROT": {
+      "length_mm": 35.82,
+      "vias": 3
+     },
+     "CV_PROT": {
+      "length_mm": 46.93,
+      "vias": 5
+     },
+     "IN_CLAMP": {
+      "length_mm": 14.46,
+      "vias": 0
+     },
+     "CV_CLAMP": {
+      "length_mm": 16.49,
+      "vias": 0
+     },
+     "IN_TIP": {
+      "length_mm": 24.48,
+      "vias": 1
+     },
+     "OFFSET_TIP": {
+      "length_mm": 4.69,
+      "vias": 0
+     },
+     "REF5": {
+      "length_mm": 103.91,
+      "vias": 5
+     },
+     "REFN5": {
+      "length_mm": 71.02,
+      "vias": 3
+     },
+     "REF_OUT": {
+      "length_mm": 23.8,
+      "vias": 2
+     },
+     "REF_INV": {
+      "length_mm": 33.5,
+      "vias": 3
+     },
+     "REF_RAW": {
+      "length_mm": 7.63,
+      "vias": 0
+     },
+     "REF_NR": {
+      "length_mm": 6.85,
+      "vias": 0
+     },
+     "IN_BUFFER": {
+      "length_mm": 76.37,
+      "vias": 4
+     },
+     "OFFSET_BUFFER": {
+      "length_mm": 64.33,
+      "vias": 3
+     },
+     "OUT_INTERNAL": {
+      "length_mm": 131.94,
+      "vias": 3
+     },
+     "ATTEN_SJ": {
+      "length_mm": 28.65,
+      "vias": 4
+     },
+     "SUM_SJ": {
+      "length_mm": 14.17,
+      "vias": 0
+     },
+     "INV_SJ": {
+      "length_mm": 18.36,
+      "vias": 2
+     },
+     "ATTEN_G": {
+      "length_mm": 20.03,
+      "vias": 0
+     },
+     "MANUAL_G": {
+      "length_mm": 26.17,
+      "vias": 2
+     },
+     "OUT_SENSE": {
+      "length_mm": 29.88,
+      "vias": 2
+     },
+     "OUT_FB": {
+      "length_mm": 34.2,
+      "vias": 2
+     },
+     "OUT_TIP": {
+      "length_mm": 37.71,
+      "vias": 2
+     },
+     "OUT_DRV": {
+      "length_mm": 22.68,
+      "vias": 3
+     },
+     "POS_RAW": {
+      "length_mm": 10.59,
+      "vias": 0
+     },
+     "NEG_RAW": {
+      "length_mm": 20.63,
+      "vias": 0
+     },
+     "LIN_DRV": {
+      "length_mm": 47.57,
+      "vias": 1
+     },
+     "LCV_DRV": {
+      "length_mm": 22.16,
+      "vias": 1
+     },
+     "LOUT_DRV": {
+      "length_mm": 30.4,
+      "vias": 2
+     }
+    },
+    "zones": [
+     {
+      "net": "VCC",
+      "layer": "In1.Cu",
+      "pieces": 3,
+      "filled_mm2": 236.4
+     },
+     {
+      "net": "VEE",
+      "layer": "In1.Cu",
+      "pieces": 29,
+      "filled_mm2": 689.2
+     },
+     {
+      "net": "AGND",
+      "layer": "In2.Cu",
+      "pieces": 1,
+      "filled_mm2": 1735.9
+     }
+    ],
+    "totals": {
+     "track_length_mm": 2107.0,
+     "vias": 156,
+     "layers": {
+      "B.Cu": 869.6,
+      "F.Cu": 563.1,
+      "In1.Cu": 674.3
+     }
+    },
+    "lamp_coupled_mm": {
+     "within_mm": 1.0,
+     "layers": "same layer, or F/In1 facing",
+     "nets": {
+      "CV_PROT": 11.09,
+      "IN_PROT": 11.91,
+      "OUT_FB": 17.38,
+      "OUT_SENSE": 12.6,
+      "REF5": 19.05,
+      "REFN5": 1.52,
+      "REF_INV": 8.26,
+      "REF_OUT": 0.5
+     }
+    }
+   },
+   "tssop_run1": {
+    "board": "/tmp/a22/run-tssop/raw.kicad_pcb",
+    "decoupling_paths": [
+     {
+      "cap": "C7",
+      "cap_pad": "1",
+      "ic_pin": "U1.4",
+      "net": "/AO/VCC",
+      "routed_mm": 2.21,
+      "vias": 0,
+      "straight_mm": 2.04
+     },
+     {
+      "cap": "C8",
+      "cap_pad": "2",
+      "ic_pin": "U1.11",
+      "net": "/AO/VEE",
+      "routed_mm": 2.21,
+      "vias": 0,
+      "straight_mm": 2.04
+     },
+     {
+      "cap": "C11",
+      "cap_pad": "1",
+      "ic_pin": "U2.4",
+      "net": "/AO/VCC",
+      "routed_mm": 13.02,
+      "vias": 0,
+      "straight_mm": 2.04
+     },
+     {
+      "cap": "C12",
+      "cap_pad": "2",
+      "ic_pin": "U2.11",
+      "net": "/AO/VEE",
+      "routed_mm": 2.21,
+      "vias": 0,
+      "straight_mm": 2.04
+     },
+     {
+      "cap": "C15",
+      "cap_pad": "1",
+      "ic_pin": "U3.4",
+      "net": "/AO/VCC",
+      "routed_mm": 2.21,
+      "vias": 0,
+      "straight_mm": 2.04
+     },
+     {
+      "cap": "C16",
+      "cap_pad": "2",
+      "ic_pin": "U3.11",
+      "net": "/AO/VEE",
+      "routed_mm": 2.21,
+      "vias": 0,
+      "straight_mm": 2.04
+     },
+     {
+      "cap": "C19",
+      "cap_pad": "1",
+      "ic_pin": "U4.8",
+      "net": "/AO/VCC",
+      "routed_mm": 2.35,
+      "vias": 0,
+      "straight_mm": 2.25
+     },
+     {
+      "cap": "C20",
+      "cap_pad": "2",
+      "ic_pin": "U4.4",
+      "net": "/AO/VEE",
+      "routed_mm": 2.2,
+      "vias": 0,
+      "straight_mm": 2.03
+     },
+     {
+      "cap": "C21",
+      "cap_pad": "1",
+      "ic_pin": "U5.11",
+      "net": "/AO/VCC",
+      "routed_mm": 1.83,
+      "vias": 0,
+      "straight_mm": 1.81
+     },
+     {
+      "cap": "C22",
+      "cap_pad": "2",
+      "ic_pin": "U5.2",
+      "net": "/AO/VEE",
+      "routed_mm": 1.68,
+      "vias": 1,
+      "straight_mm": 1.75
+     },
+     {
+      "cap": "C3",
+      "cap_pad": "1",
+      "ic_pin": "U6.2",
+      "net": "/AO/VCC",
+      "routed_mm": 3.03,
+      "vias": 0,
+      "straight_mm": 2.85
+     }
+    ],
+    "decoupling_summary": {
+     "mean_routed_mm": 3.21,
+     "count": 10,
+     "within_2_1_mm": 2,
+     "within_5_mm": 9,
+     "vias": 1
+    },
+    "agnd_return_via_mm": {
+     "C21@U5.11": 0.96,
+     "C22@U5.2": 0.91,
+     "C11@U2.4": 2.53,
+     "C12@U2.11": 1.21,
+     "C13@U2.4": 0.87,
+     "C14@U2.11": 1.26,
+     "C7@U1.4": 2.61,
+     "C8@U1.11": 0.88,
+     "C9@U1.4": 0.86,
+     "C10@U1.11": 0.99,
+     "C15@U3.4": 2.62,
+     "C16@U3.11": 3.18,
+     "C17@U3.4": 0.92,
+     "C18@U3.11": 1.6,
+     "C19@U4.8": 0.97,
+     "C20@U4.4": 0.87,
+     "C3@U6.2": 1.01
+    },
+    "nets": {
+     "IN_PROT": {
+      "length_mm": 28.03,
+      "vias": 4
+     },
+     "CV_PROT": {
+      "length_mm": 26.49,
+      "vias": 3
+     },
+     "IN_CLAMP": {
+      "length_mm": 8.99,
+      "vias": 0
+     },
+     "CV_CLAMP": {
+      "length_mm": 14.29,
+      "vias": 2
+     },
+     "IN_TIP": {
+      "length_mm": 36.47,
+      "vias": 1
+     },
+     "OFFSET_TIP": {
+      "length_mm": 4.18,
+      "vias": 0
+     },
+     "REF5": {
+      "length_mm": 90.9,
+      "vias": 6
+     },
+     "REFN5": {
+      "length_mm": 87.94,
+      "vias": 5
+     },
+     "REF_OUT": {
+      "length_mm": 27.87,
+      "vias": 0
+     },
+     "REF_INV": {
+      "length_mm": 14.1,
+      "vias": 2
+     },
+     "REF_RAW": {
+      "length_mm": 3.59,
+      "vias": 0
+     },
+     "REF_NR": {
+      "length_mm": 5.87,
+      "vias": 0
+     },
+     "IN_BUFFER": {
+      "length_mm": 72.83,
+      "vias": 4
+     },
+     "OFFSET_BUFFER": {
+      "length_mm": 69.21,
+      "vias": 4
+     },
+     "OUT_INTERNAL": {
+      "length_mm": 128.03,
+      "vias": 6
+     },
+     "ATTEN_SJ": {
+      "length_mm": 18.9,
+      "vias": 2
+     },
+     "SUM_SJ": {
+      "length_mm": 16.61,
+      "vias": 2
+     },
+     "INV_SJ": {
+      "length_mm": 31.92,
+      "vias": 2
+     },
+     "ATTEN_G": {
+      "length_mm": 28.49,
+      "vias": 4
+     },
+     "MANUAL_G": {
+      "length_mm": 16.49,
+      "vias": 2
+     },
+     "OUT_SENSE": {
+      "length_mm": 25.11,
+      "vias": 3
+     },
+     "OUT_FB": {
+      "length_mm": 18.31,
+      "vias": 2
+     },
+     "OUT_TIP": {
+      "length_mm": 37.71,
+      "vias": 2
+     },
+     "OUT_DRV": {
+      "length_mm": 15.02,
+      "vias": 0
+     },
+     "POS_RAW": {
+      "length_mm": 10.6,
+      "vias": 0
+     },
+     "NEG_RAW": {
+      "length_mm": 19.3,
+      "vias": 0
+     },
+     "LIN_DRV": {
+      "length_mm": 45.96,
+      "vias": 2
+     },
+     "LCV_DRV": {
+      "length_mm": 28.21,
+      "vias": 2
+     },
+     "LOUT_DRV": {
+      "length_mm": 18.17,
+      "vias": 2
+     }
+    },
+    "zones": [
+     {
+      "net": "VCC",
+      "layer": "In1.Cu",
+      "pieces": 27,
+      "filled_mm2": 693.1
+     },
+     {
+      "net": "VEE",
+      "layer": "In1.Cu",
+      "pieces": 2,
+      "filled_mm2": 329.8
+     },
+     {
+      "net": "AGND",
+      "layer": "In2.Cu",
+      "pieces": 1,
+      "filled_mm2": 1735.1
+     }
+    ],
+    "totals": {
+     "track_length_mm": 1956.4,
+     "vias": 156,
+     "layers": {
+      "B.Cu": 744.3,
+      "F.Cu": 573.7,
+      "In1.Cu": 638.4
+     }
+    },
+    "lamp_coupled_mm": {
+     "within_mm": 1.0,
+     "layers": "same layer, or F/In1 facing",
+     "nets": {
+      "CV_PROT": 3.65,
+      "IN_PROT": 12.77,
+      "OUT_FB": 2.59,
+      "OUT_SENSE": 14.6,
+      "REF5": 14.26,
+      "REFN5": 11.58,
+      "REF_INV": 3.05
+     }
+    }
+   },
+   "tssop_run2": {
+    "board": "/tmp/a22/run-tssop2/raw.kicad_pcb",
+    "decoupling_paths": [
+     {
+      "cap": "C7",
+      "cap_pad": "1",
+      "ic_pin": "U1.4",
+      "net": "/AO/VCC",
+      "routed_mm": 2.79,
+      "vias": 0,
+      "straight_mm": 2.04
+     },
+     {
+      "cap": "C8",
+      "cap_pad": "2",
+      "ic_pin": "U1.11",
+      "net": "/AO/VEE",
+      "routed_mm": 2.21,
+      "vias": 0,
+      "straight_mm": 2.04
+     },
+     {
+      "cap": "C11",
+      "cap_pad": "1",
+      "ic_pin": "U2.4",
+      "net": "/AO/VCC",
+      "routed_mm": 2.17,
+      "vias": 0,
+      "straight_mm": 2.04
+     },
+     {
+      "cap": "C12",
+      "cap_pad": "2",
+      "ic_pin": "U2.11",
+      "net": "/AO/VEE",
+      "routed_mm": 2.21,
+      "vias": 0,
+      "straight_mm": 2.04
+     },
+     {
+      "cap": "C15",
+      "cap_pad": "1",
+      "ic_pin": "U3.4",
+      "net": "/AO/VCC",
+      "routed_mm": 2.21,
+      "vias": 0,
+      "straight_mm": 2.04
+     },
+     {
+      "cap": "C16",
+      "cap_pad": "2",
+      "ic_pin": "U3.11",
+      "net": "/AO/VEE",
+      "routed_mm": 2.21,
+      "vias": 0,
+      "straight_mm": 2.04
+     },
+     {
+      "cap": "C19",
+      "cap_pad": "1",
+      "ic_pin": "U4.8",
+      "net": "/AO/VCC",
+      "routed_mm": 2.64,
+      "vias": 0,
+      "straight_mm": 2.25
+     },
+     {
+      "cap": "C20",
+      "cap_pad": "2",
+      "ic_pin": "U4.4",
+      "net": "/AO/VEE",
+      "routed_mm": 2.2,
+      "vias": 0,
+      "straight_mm": 2.03
+     },
+     {
+      "cap": "C21",
+      "cap_pad": "1",
+      "ic_pin": "U5.11",
+      "net": "/AO/VCC",
+      "routed_mm": 1.85,
+      "vias": 0,
+      "straight_mm": 1.81
+     },
+     {
+      "cap": "C22",
+      "cap_pad": "2",
+      "ic_pin": "U5.2",
+      "net": "/AO/VEE",
+      "routed_mm": 1.89,
+      "vias": 0,
+      "straight_mm": 1.75
+     },
+     {
+      "cap": "C3",
+      "cap_pad": "1",
+      "ic_pin": "U6.2",
+      "net": "/AO/VCC",
+      "routed_mm": 3.17,
+      "vias": 0,
+      "straight_mm": 2.85
+     }
+    ],
+    "decoupling_summary": {
+     "mean_routed_mm": 2.24,
+     "count": 10,
+     "within_2_1_mm": 2,
+     "within_5_mm": 10,
+     "vias": 0
+    },
+    "agnd_return_via_mm": {
+     "C21@U5.11": 0.85,
+     "C22@U5.2": 1.3,
+     "C11@U2.4": 0.97,
+     "C12@U2.11": 0.89,
+     "C13@U2.4": 0.87,
+     "C14@U2.11": 1.42,
+     "C7@U1.4": 2.61,
+     "C8@U1.11": 1.79,
+     "C9@U1.4": 0.86,
+     "C10@U1.11": 0.88,
+     "C15@U3.4": 2.62,
+     "C16@U3.11": 1.24,
+     "C17@U3.4": 0.94,
+     "C18@U3.11": 2.23,
+     "C19@U4.8": 0.86,
+     "C20@U4.4": 1.11,
+     "C3@U6.2": 1.17
+    },
+    "nets": {
+     "IN_PROT": {
+      "length_mm": 27.98,
+      "vias": 2
+     },
+     "CV_PROT": {
+      "length_mm": 22.95,
+      "vias": 2
+     },
+     "IN_CLAMP": {
+      "length_mm": 20.21,
+      "vias": 2
+     },
+     "CV_CLAMP": {
+      "length_mm": 19.08,
+      "vias": 0
+     },
+     "IN_TIP": {
+      "length_mm": 26.99,
+      "vias": 1
+     },
+     "OFFSET_TIP": {
+      "length_mm": 4.18,
+      "vias": 0
+     },
+     "REF5": {
+      "length_mm": 110.74,
+      "vias": 5
+     },
+     "REFN5": {
+      "length_mm": 98.08,
+      "vias": 4
+     },
+     "REF_OUT": {
+      "length_mm": 27.42,
+      "vias": 0
+     },
+     "REF_INV": {
+      "length_mm": 13.85,
+      "vias": 2
+     },
+     "REF_RAW": {
+      "length_mm": 3.59,
+      "vias": 0
+     },
+     "REF_NR": {
+      "length_mm": 5.88,
+      "vias": 0
+     },
+     "IN_BUFFER": {
+      "length_mm": 75.16,
+      "vias": 3
+     },
+     "OFFSET_BUFFER": {
+      "length_mm": 66.88,
+      "vias": 5
+     },
+     "OUT_INTERNAL": {
+      "length_mm": 134.16,
+      "vias": 5
+     },
+     "ATTEN_SJ": {
+      "length_mm": 20.91,
+      "vias": 3
+     },
+     "SUM_SJ": {
+      "length_mm": 16.47,
+      "vias": 2
+     },
+     "INV_SJ": {
+      "length_mm": 25.01,
+      "vias": 3
+     },
+     "ATTEN_G": {
+      "length_mm": 24.13,
+      "vias": 3
+     },
+     "MANUAL_G": {
+      "length_mm": 18.65,
+      "vias": 2
+     },
+     "OUT_SENSE": {
+      "length_mm": 25.58,
+      "vias": 3
+     },
+     "OUT_FB": {
+      "length_mm": 16.04,
+      "vias": 2
+     },
+     "OUT_TIP": {
+      "length_mm": 37.71,
+      "vias": 2
+     },
+     "OUT_DRV": {
+      "length_mm": 20.14,
+      "vias": 0
+     },
+     "POS_RAW": {
+      "length_mm": 10.59,
+      "vias": 0
+     },
+     "NEG_RAW": {
+      "length_mm": 17.9,
+      "vias": 1
+     },
+     "LIN_DRV": {
+      "length_mm": 43.17,
+      "vias": 1
+     },
+     "LCV_DRV": {
+      "length_mm": 27.38,
+      "vias": 1
+     },
+     "LOUT_DRV": {
+      "length_mm": 14.87,
+      "vias": 2
+     }
+    },
+    "zones": [
+     {
+      "net": "VCC",
+      "layer": "In1.Cu",
+      "pieces": 2,
+      "filled_mm2": 154.1
+     },
+     {
+      "net": "VEE",
+      "layer": "In1.Cu",
+      "pieces": 1,
+      "filled_mm2": 223.2
+     },
+     {
+      "net": "AGND",
+      "layer": "In2.Cu",
+      "pieces": 1,
+      "filled_mm2": 1739.4
+     }
+    ],
+    "totals": {
+     "track_length_mm": 2021.0,
+     "vias": 146,
+     "layers": {
+      "B.Cu": 789.8,
+      "F.Cu": 607.2,
+      "In1.Cu": 624.0
+     }
+    },
+    "lamp_coupled_mm": {
+     "within_mm": 1.0,
+     "layers": "same layer, or F/In1 facing",
+     "nets": {
+      "CV_PROT": 7.79,
+      "IN_PROT": 6.96,
+      "OUT_FB": 2.29,
+      "OUT_SENSE": 10.73,
+      "REF5": 29.02,
+      "REFN5": 25.04,
+      "REF_INV": 3.43
+     }
+    }
+   }
+  },
+  "image": "soic-trial-placement.png",
+  "result": "(b) does not fit at the A18 quality: U2 decouplers cannot sit beside pins 4/11, straight-line floor 3.31 mm > 2.11"
+ }
+}

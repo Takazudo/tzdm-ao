@@ -1,12 +1,12 @@
 {
  "assembly": {
-  "board_sha256": "6b18330dd97fdc608fe3684e2c93d548fe0b9737b8f72b357709134b36d510fe",
-  "bytes": 2760148,
+  "board_sha256": "e6a97743275bf5007333a3f79371e2f143f9c1bed8018ea65b9243c3e8c3344a",
+  "bytes": 2966092,
   "geometry": "model_geometry.py",
   "geometry_sha256": "a7176028403419f2e7fcffb4279f68bc84bc78654e4d3ca879851974b67785fe",
   "glb": "assembly/tzdm-ao-3u-assembly.glb",
   "panel_sha256": "f5715e5c34ae6f883f424eb896a4c1a16bcab98136845c88ba50807cbdc3a53f",
-  "sha256": "1771a6e862a10e03811a917a7e871fdb7ff62eb8e2941f6c8d4a9efa802dfa6d",
+  "sha256": "3ecb2c880ba5cc1198bfe8e0690d7ef78a92ee3b47755e7b6cfe7f40c958db07",
   "source": "gen/assembly3d.py",
   "source_sha256": "fa7e6c0fd545679d64516e0d3eeaac1175125192a90d6d0b6c81b7a02a64c944"
  },
@@ -87,9 +87,25 @@
    "fp": "C_0603_1608Metric",
    "side": "B"
   },
+  "C27": {
+   "fp": "C_0603_1608Metric",
+   "side": "F"
+  },
+  "C28": {
+   "fp": "C_0603_1608Metric",
+   "side": "F"
+  },
+  "C29": {
+   "fp": "C_0603_1608Metric",
+   "side": "F"
+  },
   "C3": {
    "fp": "C_1206_3216Metric",
    "side": "B"
+  },
+  "C30": {
+   "fp": "C_0603_1608Metric",
+   "side": "F"
   },
   "C4": {
    "fp": "C_0603_1608Metric",
@@ -215,6 +231,14 @@
    "fp": "MH1",
    "side": "F"
   },
+  "Q1": {
+   "fp": "SOT-23",
+   "side": "F"
+  },
+  "Q2": {
+   "fp": "SOT-23",
+   "side": "F"
+  },
   "R1": {
    "fp": "R_1206_3216Metric",
    "side": "B"
@@ -310,6 +334,30 @@
   "R30": {
    "fp": "R_0603_1608Metric",
    "side": "B"
+  },
+  "R31": {
+   "fp": "R_0603_1608Metric",
+   "side": "F"
+  },
+  "R32": {
+   "fp": "R_0603_1608Metric",
+   "side": "F"
+  },
+  "R33": {
+   "fp": "R_0603_1608Metric",
+   "side": "F"
+  },
+  "R34": {
+   "fp": "R_0603_1608Metric",
+   "side": "F"
+  },
+  "R35": {
+   "fp": "R_0603_1608Metric",
+   "side": "F"
+  },
+  "R36": {
+   "fp": "R_0603_1608Metric",
+   "side": "F"
   },
   "R4": {
    "fp": "R_0603_1608Metric",

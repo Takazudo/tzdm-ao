@@ -87,7 +87,7 @@ HINTS = {
 # and its D1/D2 edge (IN_PROT, CV_PROT) faces U1.
 # U4 keeps pins 5-8 facing U5: its CLIP_N / REFN5 stubs in preroutes.py are written for that.
 FIXED_ROT = {'U5': 180, 'U4': 90}
-REVISION = 'A18'
+REVISION = 'A22'
 STEP = 0.25
 GAP = 0.02
 EDGE = 0.25      # B courtyard to card edge
