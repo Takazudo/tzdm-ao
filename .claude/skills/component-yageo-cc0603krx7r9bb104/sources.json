@@ -44,18 +44,18 @@
       "record_id": "rec-cc0603krx7r9bb104",
       "document_title": "AO generator specification (single maintained circuit source)",
       "document_number": "hardware/shared/gen/spec.py",
-      "revision": "main 1b11acf5711f5c734180448d2ffe4c58252e756d",
+      "revision": "claude/project-thread-qmdrzk c4a3a860ecf40377b0ab8b40205ef19a09bcd482",
       "document_date": "2026-12-20",
-      "authoritative_url": "https://github.com/Takazudo/tzdm-ao/blob/1b11acf5711f5c734180448d2ffe4c58252e756d/hardware/shared/gen/spec.py",
+      "authoritative_url": "https://github.com/Takazudo/tzdm-ao/blob/c4a3a860ecf40377b0ab8b40205ef19a09bcd482/hardware/shared/gen/spec.py",
       "alternate_authoritative_url": "",
       "retrieval_date": "2026-12-20",
       "authority_class": "PROJECT_GENERATOR",
-      "sha256": "dad05b127b203836fa671d220010b354e0e55c0e0422c9901d5b18590f9901d8",
+      "sha256": "070a30fe559428a1fb7169bb854c595d28120c431a08b16bf086488b886e7fa4",
       "availability": "AVAILABLE",
       "physical_pdf_page_index": 0,
       "printed_page_label": "not paginated",
-      "locator": "Section PARTS row C100N (GRM188R71H104KA93D, C0603, C77055) and the build() rows that place it",
-      "evidence_extract": "The PARTS row names the fitted Murata GRM188R71H104KA93D this candidate would replace on the same C0603 land; nets below are the intended mapping, not a placement."
+      "locator": "Section PARTS row C100N (CC0603KRX7R9BB104, C0603, C14663) and the build() rows that place C7, C8, C11, C12, C15, C16, C19-C22",
+      "evidence_extract": "The PARTS row C100N names YAGEO CC0603KRX7R9BB104 C14663 on the C0603 land; build() places it as the VCC and VEE decouplers of U1-U5."
     }
   ]
 }

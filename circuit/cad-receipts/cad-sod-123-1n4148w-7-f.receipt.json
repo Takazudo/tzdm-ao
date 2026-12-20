@@ -1,12 +1,12 @@
 {
   "receipt_version": 1,
   "identity": {
-    "asset_id": "cad-sod-123-1n4148w",
-    "record_id": "rec-semtech-1n4148w-c81598",
-    "manufacturer": "Semtech Electronics Ltd.",
-    "mpn": "1N4148W",
+    "asset_id": "cad-sod-123-1n4148w-7-f",
+    "record_id": "rec-diodes-1n4148w-7-f-c83528",
+    "manufacturer": "Diodes Incorporated",
+    "mpn": "1N4148W-7-F",
     "package": "SOD-123",
-    "variant_notes": "SOD-123 per the Semtech 1N4148W package outline (LCSC-hosted copy); pin 1 cathode"
+    "variant_notes": "SOD123 per the Diodes Incorporated DS30086 package outline; cathode band = pin 1"
   },
   "acquisition": {
     "provider": "OSC library copy of KiCad SOD-123",
@@ -39,10 +39,10 @@
   },
   "fidelity": {
     "class": "family",
-    "reason": "Pads 0.9 x 1.2 at +/-1.65 (the OSC copy of the KiCad SOD-123 land, previously checked against the Nexperia SOD123 reflow land). The 1N4148W source gives no land pattern; its outline (body 2.6-2.7 x 1.55-1.65, span HE 3.55-3.85, lead bp 0.5-0.6, A 1.05-1.15) fits that land. Pad 1 cathode matches the pinning table. WRL box 2.8 x 1.7 x 1.3 mm.",
+    "reason": "Pads 0.9 x 1.2 at +/-1.65 (the OSC copy of the KiCad SOD-123 land). DS30086 suggests 0.90 x 0.95 mm pads with X1 4.05 mm; the project pad is the same length, 0.25 mm wider, with centres 0.075 mm further out. Its outline (body E 2.55-2.85 x D 1.40-1.70, span He 3.55-3.85, lead b 0.52-0.62, L 0.25-0.40, A 1.00-1.35) puts worst-case leads (toe 1.925, heel 1.375 mm from centre) fully on the pads. Pad 1 cathode matches the cathode band. WRL box 2.8 x 1.7 x 1.3 mm.",
     "evidence": [
-      "1N4148W PACKAGE OUTLINE SOD-123 table, physical PDF index 2 (src-1n4148w-c81598-ds)",
-      "1N4148W PINNING table, physical PDF index 0",
+      "DS30086 SOD123 Package Outline Dimensions and Suggested Pad Layout tables, physical PDF index 3 (src-1n4148w-7-f-ds)",
+      "DS30086 Mechanical Data row Polarity: Cathode Band, physical PDF index 0",
       "WRL bbox"
     ]
   },

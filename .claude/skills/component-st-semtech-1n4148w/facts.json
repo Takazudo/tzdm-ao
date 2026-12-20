@@ -193,6 +193,20 @@
       "verdict": "NEEDS BENCH",
       "depends_on": [],
       "expression": ""
+    },
+    {
+      "fact_id": "fact-1n4148w-c81598-rejection",
+      "record_id": "rec-semtech-1n4148w-c81598",
+      "source_id": "src-1n4148w-c81598-a22-project",
+      "class": "PROJECT_STATE",
+      "value": "Rejected for the light bridges; replaced by Diodes Incorporated 1N4148W-7-F C83528 (line-1n4148w-7-f) in A22 (Takazudo/tzdm-ao#57) because no manufacturer site or hosted data sheet exists for the Semtech part, only an LCSC mirror (A21 #56). Kept as preserved evidence; no fitted placements.",
+      "unit": "NONE",
+      "conditions": "Project selection decision; A21 audit doc research/a21-part-identities.mdx.",
+      "locator": "Section build() bridge diode rows (issue #57)",
+      "provenance": "PROJECT-CHOICE",
+      "verdict": "NOT APPLICABLE",
+      "depends_on": [],
+      "expression": ""
     }
   ]
 }
