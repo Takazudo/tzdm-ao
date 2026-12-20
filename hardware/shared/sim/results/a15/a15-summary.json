@@ -1,18 +1,18 @@
 {
- "netlist_connectivity_sha256": "3046093b3ce6986885dc5840a4b2b7e8618bd607d7e89d40eb3f5849177bf349",
+ "netlist_connectivity_sha256": "97f62f3a48ca940eb8a3d636d72dc6705be9c6529762d2f85cbd7e7a1f5b6b7a",
  "mode": "FULL",
  "scripts_sha256": {
-  "a15.py": "442a7c48cee37b624a45276253d09ae93c4a3220adb3b84133a5357cb697481c",
+  "a15.py": "252f62f10b54a60b38dd99c406b007a9e57462fdc14f1339f012d7dbb16c42fc",
   "a15_analytic.py": "08770dd7508f2ebf29208bc24753678b38356f7a3b3220ea4116e77d2eb2292a",
   "bench.py": "430c605d9841e31d77ebd5f681833fa08ade48f8bf94487f583d0e31080aff8a",
   "benches.py": "c31f166f3110b78a8d94b17ffd0423eeb7480d3e01f165ba8461b53efa818592",
   "circuit.py": "f6da7c7e17f2a5a525c39810cad6dba4fe3e8f6e3a66a9917519c6732eb28097",
-  "netlist.py": "5322c4bc2d12aae83597e6bfe40ce7d8ed1fcd52efc385f03954a894762ad18b",
-  "run.py": "9060fd09db744c1cdccab785306c9f00348ed443d315a5e39a87aef1fec96b79"
+  "netlist.py": "1114596c72b6cc8f3806ed0a8d54d66c2875bdbd2aca14259900d6e9feb14eb7",
+  "run.py": "0fc32806eead2cedd0bef70b6fff23d7af317e5780026938460c35e6465add4f"
  },
  "rows": {
   "candidates": {
-   "seconds": 653.0,
+   "seconds": 540.2,
    "rows": [
     {
      "study": "candidates",
@@ -88,7 +88,7 @@
    ]
   },
   "softstart": {
-   "seconds": 274.9,
+   "seconds": 242.3,
    "rows": [
     {
      "study": "softstart",
@@ -110,7 +110,7 @@
    ]
   },
   "reference": {
-   "seconds": 21.7,
+   "seconds": 19.1,
    "rows": [
     {
      "study": "reference",
@@ -132,7 +132,7 @@
    ]
   },
   "gain": {
-   "seconds": 39.1,
+   "seconds": 31.8,
    "rows": [
     {
      "study": "gain",
@@ -176,7 +176,7 @@
    ]
   },
   "clip": {
-   "seconds": 586.8,
+   "seconds": 481.9,
    "rows": [
     {
      "study": "clip",
@@ -201,7 +201,7 @@
    ]
   },
   "inrush": {
-   "seconds": 108.4,
+   "seconds": 98.5,
    "rows": [
     {
      "study": "inrush",
@@ -259,7 +259,7 @@
    ]
   },
   "faults": {
-   "seconds": 20.6,
+   "seconds": 20.9,
    "rows": [
     {
      "study": "faults",
