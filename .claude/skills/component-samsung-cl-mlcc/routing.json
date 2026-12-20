@@ -81,6 +81,33 @@
       "negative": [
         "unrelated part ZZ-732244 outside this project"
       ]
+    },
+    {
+      "route_id": "route-cl10b103kb8nnnc",
+      "record_id": "rec-cl10b103kb8nnnc",
+      "aliases": {
+        "mpn": [
+          "CL10B103KB8NNNC"
+        ],
+        "lcsc": [
+          "C1589"
+        ],
+        "manufacturer": [
+          "Samsung Electro-Mechanics"
+        ],
+        "function": [
+          "10 nF 10% 50 V X7R soft-start gate-drain ramp capacitor"
+        ]
+      },
+      "positive": [
+        "CL10B103KB8NNNC",
+        "Samsung Electro-Mechanics CL10B103KB8NNNC",
+        "10 nF 10% 50 V X7R soft-start gate-drain ramp capacitor CL10B103KB8NNNC",
+        "C1589"
+      ],
+      "negative": [
+        "unrelated part ZZ-618233 outside this project"
+      ]
     }
   ]
 }

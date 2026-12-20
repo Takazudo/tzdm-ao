@@ -37,7 +37,6 @@ sys.dont_write_bytecode = True
 import bench  # noqa: E402
 import benches  # noqa: E402
 import circuit  # noqa: E402
-import limiter  # noqa: E402
 import netlist  # noqa: E402
 from circuit import Cond  # noqa: E402
 from models import fetch  # noqa: E402
@@ -173,7 +172,8 @@ _REFS: dict = {}
 def rails_for(vp, vn, temp, icc=13e-3, iee=12e-3):
     key = (vp, vn, temp, round(icc, 4), round(iee, 4))
     if key not in _RAILS:
-        _RAILS[key] = benches.supply_dc(model(), Cond(vp=vp, vn=vn, temp=temp), icc, iee)
+        # Soft-start FETs at maximum |VGS(th)| (largest on-state drop); the difference to typical is well below 1 mV.
+        _RAILS[key] = benches.supply_dc(model(), Cond(vp=vp, vn=vn, temp=temp, fet_vth='max'), icc, iee)
     return _RAILS[key]
 
 
@@ -395,11 +395,14 @@ def reference_gate(quick):
     return rows
 
 
+SOFT_RAMP = 25e-3  # A20: the soft-start stretches the rail ramp to about 10-21 ms (inrush gate); REF start uses 25 ms
+
+
 def startup_task(t):
-    vp, vn, temp, seq, ff = t
+    vp, vn, temp, seq, ff = t[:5]
     vcc, vee = rails_for(vp, vn, temp)
     r, err = None, ''
-    for ramp in (1e-3, 3e-3):  # a slower ramp is the only fallback; both are recorded
+    for ramp in (t[5], t[5] * 1.2) if len(t) > 5 else (1e-3, 3e-3):  # a slower ramp is the only fallback; ramp_s records it
         try:
             r = benches.reference_startup(model(), Cond(vp=vp, vn=vn, temp=temp), vcc, vee, seq=seq, ff_ohm=ff, ramp=ramp)
             break
@@ -416,7 +419,8 @@ def startup_jobs(quick):
     if quick:
         return [(12.0, 12.0, 25, 'sym', 1e9), (12.0, 12.0, 25, 'pos_first', 1e9)]
     return [(vp, vn, t, seq, ff) for (vp, vn), t, seq, ff in itertools.product(
-        ((11.4, 11.4), (12.6, 12.6), (11.4, 12.6), (12.6, 11.4)), (0, 50), ('sym', 'pos_first', 'neg_first'), (1e9, 70.0))]
+        ((11.4, 11.4), (12.6, 12.6), (11.4, 12.6), (12.6, 11.4)), (0, 50), ('sym', 'pos_first', 'neg_first'), (1e9, 70.0))] + \
+        [(vp, vn, t, 'sym', ff, SOFT_RAMP) for (vp, vn), t, ff in itertools.product(((11.4, 11.4), (12.6, 12.6)), (0, 50), (1e9, 70.0))]
 
 
 # ---------------------------------------------------------------- transient gates on the full signal bench
@@ -873,29 +877,57 @@ def short_job(job):
 
 
 INRUSH_RISES = (1e-6, 1e-4, 1e-3, 2e-3, 5e-3, 1e-2)
+FET_VTH = ('min', 'typ', 'max')
+# Entry-drop budget (project/a2/CORE.md, LIMITS.md): SS14 allocation 0.45 V plus 40 mA x 2.2 ohm.
+BUDGET_V = 0.45 + 0.040 * 2.2
+# AOS AO3401A/AO3400A Rev 3.1, Figures 10/11 (owner bundles, fact-*-soa): single-pulse ZthJA at 100 ms read as 0.2 x
+# RthJA 125 C/W, and single-pulse power at 100 ms read as 5 W (chart readings, 1 in2 2 oz copper, conservative side).
+ZTH_100MS = 0.2 * 125
+P_SINGLE_100MS = 5.0
+TJ_MAX = 150.0
 
 
-def inrush_case(rise, cap_model, icc, iee):
-    """Supply bench: J4 rises linearly 0 -> 12.6 V in `rise`; downstream ICs as current sinks that scale with rail
-    voltage up to the measured steady draw. The REF5050/U1C/U1D start-up current is not included."""
+def soft_nets():
+    """(source, gate, drain) of each soft-start FET from the derived netlist, keyed by polarity."""
+    fets = {e[5]: (e[4], e[3], e[2]) for e in model().sup if e[0] == 'MOS'}
+    if set(fets) != {'P', 'N'}:
+        raise SystemExit(f'expected one P and one N soft-start FET in the supply bench, found {fets}')
+    return fets
+
+
+def inrush_case(rise, cap_model, icc, iee, vth='typ'):
+    """Supply bench with the A20 soft-start: J4 rises linearly 0 -> 12.6 V in `rise`; downstream ICs as current sinks
+    that scale with rail voltage up to the measured steady draw. The REF5050/U1C/U1D start-up current is not included
+    (the A15 reference study reports it separately)."""
     m = model()
-    c = Cond(vp=12.6, vn=12.6, cap_model=cap_model,
+    (sp, gp, dp), (sn, gn, dn) = soft_nets()['P'], soft_nets()['N']
+    c = Cond(vp=12.6, vn=12.6, cap_model=cap_model, fet_vth=vth,
              rail_spec={'pos': benches.pwl([(0, 0), (rise, 12.6)]), 'neg': benches.pwl([(0, 0), (rise, 12.6)])},
              extra=[f'BLP vcc 0 I={{{icc:.6g}*min(max(v(vcc)/11.6,0),1)}}',
                     f'BLN 0 vee I={{{iee:.6g}*min(max(-v(vee)/11.6,0),1)}}'])
     # abstol 1 uA: with the expression capacitors ('bias') ngspice's charge branches stall the step control at the
     # default/1e-10 abstol once the rails settle; every gated current here is >= 1 mA.
     an = (('.options abstol=1e-6\n' if cap_model == 'bias' else '')
-          + f'.control\ntran {rise / 100:.3g} {max(0.12, 3 * rise):.3g} 0 {max(rise / 50, 1e-7):.3g}\n'
+          + f'.control\ntran {rise / 100:.3g} {max(0.15, 3 * rise):.3g} 0 {max(rise / 50, 1e-7):.3g}\n'
           'meas tran ipk max i(vpos)\nmeas tran ipmin min i(vpos)\nmeas tran ink max i(vneg)\nmeas tran inmin min i(vneg)\n'
-          'meas tran ip100 find i(vpos) at=0.1\nmeas tran in100 find i(vneg) at=0.1\n.endc')
+          'meas tran ip100 find i(vpos) at=0.1\nmeas tran in100 find i(vneg) at=0.1\n'
+          f'let pp = v({sp},{dp})*(-i(vpos))\nlet pn = v({dn},{sn})*(-i(vneg))\n'
+          'meas tran ppk max pp\nmeas tran pnk max pn\nmeas tran ep integ pp from=0 to=0.1\nmeas tran en integ pn from=0 to=0.1\n'
+          f'let vgp = v({gp},{sp})\nlet vgn = v({gn},{sn})\n'
+          'meas tran vgsp min vgp\nmeas tran vgspx max vgp\nmeas tran vgsn max vgn\nmeas tran vgsnx min vgn\n'
+          'meas tran t95 when v(vcc)=10.9 cross=1\nmeas tran t95n when v(vee)=-10.9 cross=1\n.endc')
     out, _ = circuit.run(circuit.deck(m.sup, c, an))
     r = benches.meas(out)
-    row = {'rise_s': rise, 'cap_model': cap_model, 'peak_pos_A': max(abs(r['ipk']), abs(r['ipmin'])),
+    row = {'rise_s': rise, 'cap_model': cap_model, 'vth': vth, 'peak_pos_A': max(abs(r['ipk']), abs(r['ipmin'])),
            'peak_neg_A': max(abs(r['ink']), abs(r['inmin'])),
-           'pos_at_100ms_A': abs(r['ip100']), 'neg_at_100ms_A': abs(r['in100'])}
+           'pos_at_100ms_A': abs(r['ip100']), 'neg_at_100ms_A': abs(r['in100']),
+           'fet_peak_power_W': max(r['ppk'], r['pnk']), 'fet_energy_mJ': max(r['ep'], r['en']) * 1e3,
+           'vgs_extreme_V': max(abs(r['vgsp']), abs(r['vgspx']), abs(r['vgsn']), abs(r['vgsnx'])),
+           'ramp_to_10v9_ms': max(r.get('t95', math.inf), r.get('t95n', math.inf)) * 1e3}
+    # A rail that never crosses 10.9 V has no t95/t95n; the ramp is then inf and the row fails.
     row['pass'] = int(max(row['peak_pos_A'], row['peak_neg_A']) <= 0.150
-                      and max(row['pos_at_100ms_A'], row['neg_at_100ms_A']) < 0.040)
+                      and max(row['pos_at_100ms_A'], row['neg_at_100ms_A']) < 0.040
+                      and math.isfinite(row['ramp_to_10v9_ms']))
     return row
 
 
@@ -903,33 +935,23 @@ def inrush_task(t):
     return inrush_case(*t)
 
 
-def min_passing_rise(cap_model, icc, iee, lo, hi, steps=8):
-    """Bisection on the J4 rise time between a failing `lo` and a passing `hi` (log scale)."""
-    rows = []
-    for _ in range(steps):
-        mid = math.sqrt(lo * hi)
-        r = inrush_case(mid, cap_model, icc, iee)
-        rows.append({**r, 'bisection': 1})
-        lo, hi = (lo, mid) if r['pass'] else (mid, hi)
-    return hi, rows
-
-
 def inrush_rows(pool, quick, icc=0.026, iee=0.025):
-    """Peak per rail for each listed J4 rise time with the typical DC-bias capacitance ('bias') and with every MLCC
-    at C0 x 1.1 and no bias derating ('max'), then the minimum passing rise time per model by bisection."""
-    rises = INRUSH_RISES if not quick else (1e-3, 1e-2)
-    tasks = [(r, cm, icc, iee) for cm in ('bias', 'max') for r in rises]
-    rows = pmap(pool, inrush_task, tasks)
-    mins = {}
-    for cm in ('bias', 'max'):
-        ok = sorted(r['rise_s'] for r in rows if r['cap_model'] == cm and r['pass'])
-        bad = sorted(r['rise_s'] for r in rows if r['cap_model'] == cm and not r['pass'])
-        if ok and bad and bad[-1] < ok[0] and not quick:
-            mins[cm], extra = min_passing_rise(cm, icc, iee, bad[-1], ok[0])
-            rows += extra
-        else:
-            mins[cm] = ok[0] if ok and (not bad or bad[-1] < ok[0]) else None
-    return rows, mins
+    """Peak per rail for each listed J4 rise time and soft-start VGS(th) corner, with the typical DC-bias capacitance
+    ('bias') and with every MLCC at C0 x 1.1 and no bias derating ('max')."""
+    rises = INRUSH_RISES if not quick else (1e-6, 1e-2)
+    vths = FET_VTH if not quick else ('typ',)
+    tasks = [(r, cm, icc, iee, v) for cm in ('bias', 'max') for r in rises for v in vths]
+    return pmap(pool, inrush_task, tasks)
+
+
+def entry_drop(vth, i_load=0.040, vp=11.4):
+    """Entry drop J4 -> VCC/VEE at the 40 mA steady limit (DC operating point, 50 C, fusible at +5 %)."""
+    m = model()
+    c = Cond(vp=vp, vn=vp, temp=50, fet_vth=vth, dev={e[1]: 0.05 for e in m.sup if e[0] == 'R' and e[5] == 'fusible'},
+             extra=[f'ILP vcc 0 DC {i_load}', f'ILN 0 vee DC {i_load}'])
+    out, _ = circuit.run(circuit.deck(m.sup, c, '.control\nop\necho BEGIN x\nprint v(vcc) v(vee)\necho END\n.endc'))
+    x = circuit.parse_prints(out)['x']
+    return {'vth': vth, 'drop_pos_V': vp - x['v(vcc)'], 'drop_neg_V': vp + x['v(vee)']}
 
 
 def reversal_rows():
@@ -996,7 +1018,8 @@ FID_SIG = ('OPAx197 TI vendor PSpice (noise generators neutralised); TMUX7412F b
            'datasheet-fitted substitutes; ideal VCC/VEE/REF5/REFN5 fixture values from the supply and REF5050 benches')
 FID_REF = 'REF5050 TI vendor PSpice (noise neutralised, node-62 aid); OPAx197 vendor; ideal VCC/VEE fixture'
 FID_CMP = 'LM393B via TI LM2903B vendor PSpice; ' + FID_SIG
-FID_SUP = 'SS14 datasheet-fitted substitute; downstream ICs as rail-scaled current sinks'
+FID_SUP = ('SS14 and AO3401A/AO3400A datasheet-fitted substitutes (level-1 FETs, VGS(th) min/typ/max); downstream ICs as '
+           'rail-scaled current sinks')
 
 
 BIG = ('dc-grid.csv', 'mc.csv', 'ordered-grid.csv')
@@ -1190,8 +1213,9 @@ def main():
                               f"{wt['t_within_12mV_s'] * 1e3:.1f} ms" if wt['t_within_12mV_s'] is not None else 'not reached',
                               f"vp{wt['vp']} vn{wt['vn']} T{wt['temp']} {wt['seq']} FF {wt['ff_ohm']} ohm",
                               'PASS' if all(t is not None and t <= 0.1 for t in ts) else 'FAIL', FID_REF,
-                              f'VCC ramps from {benches.START_V} V (model aborts below ~1.7 V), 1 ms ramp; time counted from '
-                              'the end of the later rail ramp.'))
+                              f'VCC ramps from {benches.START_V} V (model aborts below ~1.7 V), 1 ms ramp, plus symmetric '
+                              f'{SOFT_RAMP * 1e3:g} ms ramps for the A20 soft-start (1.2x slower ramp as the solver fallback, recorded in ramp_s); time counted from the end of the later rail ramp. '
+                              f"Slowest soft-start case {max([(r['t_within_12mV_s'] or 0) for r in st if (r.get('ramp_s') or 0) >= SOFT_RAMP] or [0]) * 1e3:.1f} ms."))
             ex = max(st, key=lambda r: max(r['ref5_max_V'], -r['refn5_min_V']))
             exv = max(ex['ref5_max_V'], -ex['refn5_min_V'])
             gates.append(gate('Reference excursion incl. asymmetric sequencing (50 ms rail skew)', 'no excursion beyond +-5.3 V',
@@ -1408,39 +1432,47 @@ def main():
             write_csv(out / 'supply.csv', sup['rows'])
             gates.append(gate('Steady supply current per rail incl. lamps and CLIP LED', '<=40 mA', sup['worst'], sup['vector'],
                               sup['status'], FID_CMP + '; plus REF bench current'))
-            inr, mins = inrush_rows(pool, a.quick, max(r['icc_A'] for r in sup['rows']), max(r['iee_A'] for r in sup['rows']))
+            inr = inrush_rows(pool, a.quick, max(r['icc_A'] for r in sup['rows']), max(r['iee_A'] for r in sup['rows']))
             write_csv(out / 'inrush.csv', inr)
             for cm, label in (('bias', 'typical DC-bias capacitance'), ('max', 'MLCC at C0 x 1.1, no bias derating')):
-                listed = [r for r in inr if r['cap_model'] == cm and not r.get('bisection')]
+                listed = [r for r in inr if r['cap_model'] == cm]
+                per = {}
+                for r in listed:
+                    per[r['rise_s']] = max(per.get(r['rise_s'], 0), r['peak_pos_A'], r['peak_neg_A'])
                 wi = max(listed, key=lambda r: max(r['peak_pos_A'], r['peak_neg_A']))
-                gates.append(gate(f'Inrush per rail vs J4 rise time ({label})', '<=150 mA, <40 mA within 100 ms',
-                                  '; '.join(f"{r['rise_s'] * 1e3:g} ms: {max(r['peak_pos_A'], r['peak_neg_A']) * 1e3:.0f} mA"
-                                            for r in listed),
-                                  f"worst {wi['rise_s'] * 1e3:g} ms rise", 'PASS' if all(r['pass'] for r in listed) else 'FAIL',
-                                  FID_SUP, 'J4 rise time is not specified in LIMITS.md: every listed rise time is gated. '
-                                  'Cable inductance and PSU current limit are not modelled.'))
-                mn = mins.get(cm)
-                gates.append(gate(f'Minimum J4 rise time that meets the inrush limit ({label}) - author decision',
-                                  'report', f'{mn * 1e3:.3g} ms' if mn else 'not found in the listed range', 'bisection, 8 steps',
-                                  'REPORT', FID_SUP, 'LIMITS.md states no J4 rise time; choosing one is a specification '
-                                  'decision, not a simulation result.'))
-            icc_s, iee_s = max(r['icc_A'] for r in sup['rows']), max(r['iee_A'] for r in sup['rows'])
-            lim = limiter.study(m.sup, (1e-3,) if a.quick else (1e-6, 1e-4, 1e-3, 2e-3), icc_s, iee_s, a.quick)
-            write_csv(out / 'limiter.csv', lim)
-            ser = [r for r in lim if r.get('kind') == 'series']
-            fet = [r for r in lim if r.get('kind') == 'softfet']
-            bjt = next(r for r in lim if r.get('kind', '').startswith('bjt'))
-            gates.append(gate('Inrush limiter feasibility within 40 mA steady and 0.45 V + 40 mA x 2.2 ohm entry drop', 'report',
-                              f"present drop {lim[0]['steady_drop_V']:.3f} V of {limiter.BUDGET_V:.3f} V; series R needs "
-                              + ', '.join(f"{r['r_series_ohm']:.3g} ohm ({r['steady_drop_V']:.2f} V) at {r['rise_s'] * 1e3:g} ms" for r in ser)
-                              + f"; soft-start FET peak {max(r['peak_A'] for r in fet) * 1e3:.0f} mA at every rise, drop "
-                              f"{fet[0]['steady_drop_V']:.3f} V; BJT limit drop {bjt['steady_drop_V']:.2f} V",
-                              'J4 rise ' + ', '.join(f"{r['rise_s'] * 1e3:g} ms" for r in fet), 'REPORT',
-                              FID_SUP + '; generic level-1 MOSFETs (see limiter.py)',
-                              'Trade-off in README. A larger series resistor only meets 150 mA at slow J4 rises and spends '
-                              'the drop budget; a gate-RC/Miller soft-start FET per rail holds the peak independent of the J4 '
-                              'rise for a few mV of drop, at the cost of about five parts per rail, a slower (~6 ms) rail '
-                              'ramp and a new evidence chain. No limiter part is chosen.'))
+                late = max(max(r['pos_at_100ms_A'], r['neg_at_100ms_A']) for r in listed)
+                gates.append(gate(f'Inrush per rail vs J4 rise time, soft-start fitted ({label})', '<=150 mA, <40 mA within 100 ms',
+                                  '; '.join(f"{k * 1e3:g} ms: {v * 1e3:.0f} mA" for k, v in sorted(per.items()))
+                                  + f'; at 100 ms {late * 1e3:.1f} mA',
+                                  f"worst {wi['rise_s'] * 1e3:g} ms rise, VGS(th) {wi['vth']}",
+                                  'PASS' if all(r['pass'] for r in listed) else 'FAIL', FID_SUP,
+                                  'Every listed J4 rise time at each soft-start VGS(th) corner (min/typ/max) is gated; LIMITS.md '
+                                  'states no rise time. Cable inductance, PSU current limit and the REF start-up current are not '
+                                  'in this bench (the A15 reference study reports the latter).'))
+            ramp = max(r['ramp_to_10v9_ms'] for r in inr)
+            gates.append(gate('Soft-start rail ramp, J4 start to |rail| 10.9 V (report)', 'report', f'{ramp:.1f} ms (longest)',
+                              'all inrush rows', 'REPORT' if math.isfinite(ramp) else 'FAIL', FID_SUP,
+                              'The REF start gate adds a 25 ms rail ramp case for this slower start.'))
+            vgs = max(r['vgs_extreme_V'] for r in inr)
+            gates.append(gate('Soft-start FET gate-source voltage', '|VGS| < 12 V (AO3401A/AO3400A absolute maximum)', f'{vgs:.2f} V',
+                              'all inrush rows', 'PASS' if vgs < 12 else 'FAIL', FID_SUP))
+            pk = max(inr, key=lambda r: r['fet_peak_power_W'])
+            tj = 50 + pk['fet_peak_power_W'] * ZTH_100MS
+            ok = pk['fet_peak_power_W'] <= P_SINGLE_100MS and tj <= TJ_MAX
+            gates.append(gate('Soft-start FET SOA during the ramp (single pulse, 50 C ambient)',
+                              f'peak power <= {P_SINGLE_100MS:g} W (Fig. 10 at 100 ms) and Tj <= {TJ_MAX:g} C',
+                              f"{pk['fet_peak_power_W']:.3f} W peak, {max(r['fet_energy_mJ'] for r in inr):.2f} mJ max, Tj {tj:.1f} C",
+                              f"rise {pk['rise_s'] * 1e3:g} ms, {pk['cap_model']} capacitance, VGS(th) {pk['vth']}",
+                              'PASS' if ok else 'FAIL', FID_SUP + '; AOS Figures 10/11 chart readings',
+                              f'Tj = 50 C + peak power x single-pulse ZthJA at 100 ms ({ZTH_100MS:g} C/W, read for 1 in2 2 oz copper); the '
+                              'whole ramp is shorter than 100 ms, so this bounds the pulse. Board copper is set in A22 (NEEDS BENCH).'))
+            drops = [entry_drop(v) for v in (FET_VTH if not a.quick else ('typ',))]
+            write_csv(out / 'entry-drop.csv', drops)
+            wd = max(drops, key=lambda r: max(r['drop_pos_V'], r['drop_neg_V']))
+            dv = max(wd['drop_pos_V'], wd['drop_neg_V'])
+            gates.append(gate('Entry drop J4 -> rail at 40 mA (SS14 + soft-start FET + fusible +5 %, 11.4 V, 50 C)',
+                              f'<= {BUDGET_V:.3f} V (0.45 V + 40 mA x 2.2 ohm)', f'{dv:.3f} V', f"VGS(th) {wd['vth']}",
+                              'PASS' if dv <= BUDGET_V else 'FAIL', FID_SUP))
             th = thermal_rows(sup)
             write_csv(out / 'thermal.csv', th)
             wt = max(th, key=lambda r: r['tj_C'])

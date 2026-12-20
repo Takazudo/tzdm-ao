@@ -52,7 +52,9 @@ The isolation-and-faults row of LIMITS.md includes supply reversal, a lost rail 
    - the inrush peak against the 150 mA limit,
    - the current at 100 ms against the 40 mA limit,
    - the actual supply rise time.
-   The inrush hold is open: simulation meets the limit only for rises of 1.52 ms or slower. A capture that touches the 200 mA limit is a FAIL, not a reading.
+   With the A20 soft-start the model stays within the limit at every rise from 1 µs to 10 ms, so also capture a hot-plug: connect the live cable to J4 by hand. A capture that touches the 200 mA limit is a FAIL, not a reading.
+   - Record the rail ramp time (the model gives up to about 22 ms) and the soft-start FET case temperature after ten hot-plugs.
+   - Re-plug after about 10 ms, 100 ms and 1 s off. The model exceeds the limit for re-plugs within about 100 ms; record each peak.
 5. Measure REF5 and REFN5 at the test pads. Each must be within 12 mV of ±5 V, settled within 100 ms of power-up, with no excursion beyond ±5.3 V.
 
 ## Signal-path measurements

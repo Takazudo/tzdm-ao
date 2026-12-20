@@ -10,7 +10,8 @@ an explicitly declared fixture net.
 """
 from __future__ import annotations
 
-SUPPLY_NETS = {'pos_raw', 'neg_raw', 'pos_d', 'neg_d'}
+# A20: soft-start FET source (pos_d/neg_d), drain (pos_soft/neg_soft), gate and Miller nodes belong to the supply entry.
+SUPPLY_NETS = {'pos_raw', 'neg_raw', 'pos_d', 'neg_d', 'pos_soft', 'neg_soft', 'ss_gp', 'ss_gn', 'ss_mp', 'ss_mn'}
 REF_NETS = {'ref_nr', 'ref_raw', 'ref_out', 'ref_inv'}
 CUT = {'vcc', 'vee', 'ref5', 'refn5'}
 
@@ -35,6 +36,8 @@ def pins(e):
         return [(e[2], 'io'), (e[3], 'io'), (e[4], 'io')]
     if k == 'REF':
         return [(x, 'io') for x in e[2:6]]
+    if k == 'MOS':
+        return [(x, 'io') for x in e[2:5]]
     if k == 'CLAMP2':
         return [(x, 'io') for x in e[2:5]]
     return [(e[2], 'io'), (e[3], 'io')]
@@ -77,7 +80,8 @@ def signal(elems):
 
 
 def supply(elems):
-    """J4 fixture, series Schottkys, fusible elements and every capacitor between VCC, VEE and AGND."""
+    """J4 fixture, series Schottkys, soft-start FETs and gate networks, fusible elements and every capacitor between
+    VCC, VEE and AGND."""
     b = [e for e in elems if is_supply(e)]
     check('supply', b, elems)
     return b

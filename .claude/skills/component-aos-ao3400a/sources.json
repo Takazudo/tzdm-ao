@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "source_id": "src-ao3400a-ds",
+      "record_id": "rec-ao3400a",
+      "document_title": "AO3400A 30V N-Channel MOSFET",
+      "document_number": "AO3400A",
+      "revision": "Rev 3.1: July 2023",
+      "document_date": "2023-07-01",
+      "authoritative_url": "https://www.aosmd.com/res/datasheets/AO3400A.pdf",
+      "alternate_authoritative_url": "",
+      "retrieval_date": "2026-12-20",
+      "authority_class": "MANUFACTURER_PRIMARY",
+      "sha256": "9c60d0b6c1ddc7609a4b788a91181468d8ffe6c3e9ba425c3d8ffc5ba88c5033",
+      "availability": "AVAILABLE",
+      "physical_pdf_page_index": 1,
+      "printed_page_label": "Page 2 of 5",
+      "locator": "Page 1 Absolute Maximum Ratings and Thermal Characteristics tables and SOT23 pin drawing; page 2 Electrical Characteristics table; page 4 Figures 9-11 (SOA, single-pulse power, transient thermal impedance)",
+      "evidence_extract": "AOS AO3400A Rev 3.1 (July 2023), %PDF- bytes, 5 pages; stored in Takazudo/circuit-dev-resources at alpha-and-omega/ao3400a/ao3400a-datasheet-rev-3.1-2023-07.pdf (sha256 matches). SOT23 top view: pin-1 dot at G, S opposite, D on the single side. VDS 30 V, VGS +-12 V, ID 5.7 A (25 C), PD 1.4 W (25 C), TJ -55..150 C; RthJA 70/90 C/W (t <= 10 s), 100/125 C/W steady, RthJL 63/80 C/W (1 in2 2 oz FR-4). VGS(th) 0.65/1.05/1.45 V at VDS=VGS, |ID| 250 uA. Ciss/Coss/Crss 630/75/50 pF typ at |VDS| 15 V. IGSS 100 nA max at +-12 V. No ordering table or package outline in the document."
+    },
+    {
+      "source_id": "src-ao3400a-jlcpcb",
+      "record_id": "rec-ao3400a",
+      "document_title": "JLCPCB part detail C20917",
+      "document_number": "C20917",
+      "revision": "live page retrieved 2026-12-20",
+      "document_date": "2026-12-20",
+      "authoritative_url": "https://jlcpcb.com/partdetail/C20917",
+      "alternate_authoritative_url": "https://www.lcsc.com/product-detail/C20917.html",
+      "retrieval_date": "2026-12-20",
+      "authority_class": "DISTRIBUTOR_IDENTITY",
+      "sha256": "3314fcaa38f9c3aef1842c3050096c2bcbbbda2f1212b5058cf3bf467b64ea7d",
+      "availability": "AVAILABLE",
+      "physical_pdf_page_index": 0,
+      "printed_page_label": "web page",
+      "locator": "Section page head: <title> row and meta description row; JLCPCB parts-search API row for the same code",
+      "evidence_extract": "Title \"AO3400A | Alpha & Omega Semicon | JLCPCB\"; description \"AO3400A - -55C~+150C 1 N-channel 1.45V 1.4W 30V 48mOhm@2.5V 5.7A 50pF 630pF 75pF 7nC@10V N-Channel SOT-23 MOSFETs ROHS\". Parts-search row: componentLibraryType base (Basic), stockCount 1383743 on 2026-12-20. Capture stored in Takazudo/circuit-dev-resources distributor-captures/jlcpcb-lcsc/tzdm-ao-a20-20261220/. Identity lane only.",
+      "identity_extract_sha256": "ba8c3593c2a4d2fa9ff8c6b162fb35e37dd7051a34664e89484eb9af19bb8429"
+    },
+    {
+      "source_id": "src-ao3400a-a15",
+      "record_id": "rec-ao3400a",
+      "document_title": "A15 corner and soft-start studies (hardware/shared/sim/a15.py)",
+      "document_number": "hardware/shared/sim/a15.py",
+      "revision": "main 1b11acf5711f5c734180448d2ffe4c58252e756d",
+      "document_date": "2026-12-19",
+      "authoritative_url": "https://github.com/Takazudo/tzdm-ao/blob/1b11acf5711f5c734180448d2ffe4c58252e756d/hardware/shared/sim/a15.py",
+      "alternate_authoritative_url": "",
+      "retrieval_date": "2026-12-20",
+      "authority_class": "PROJECT_GENERATOR",
+      "sha256": "3a30bd52ee4e45d7d9fad0605d8ca37a6929d0a9f66b35878f25c2cffb51388d",
+      "availability": "AVAILABLE",
+      "physical_pdf_page_index": 0,
+      "printed_page_label": "not paginated",
+      "locator": "Section soft-start feasibility: FET_PARTS, NETWORKS['retuned'] and softstart_lines rows",
+      "evidence_extract": "Datasheet-fitted level-1 substitute (no AOS SPICE model retrievable: model URLs answered HTTP 404 on 2026-12-19). Retuned gate network 470 nF G-S, 10 nF + 10 kOhm G-D, 220 kOhm G-AGND, 220 kOhm G-S: 24 of 24 A15 rows within 150 mA peak and <40 mA at 100 ms."
+    }
+  ]
+}

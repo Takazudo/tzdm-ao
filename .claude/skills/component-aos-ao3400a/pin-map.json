@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "pin_maps": [
+    {
+      "pin_map_id": "pinmap-ao3400a",
+      "record_id": "rec-ao3400a",
+      "symbol": "tzdm-ao:AO3400A",
+      "footprint": "tzdm-ao:SOT-23",
+      "pins": [
+        {
+          "symbol_pin": "1",
+          "name": "G",
+          "footprint_pad": "1",
+          "function": "gate (pin-1 dot)",
+          "net": "Q2: SS_GN"
+        },
+        {
+          "symbol_pin": "2",
+          "name": "S",
+          "footprint_pad": "2",
+          "function": "source",
+          "net": "Q2: NEG_D"
+        },
+        {
+          "symbol_pin": "3",
+          "name": "D",
+          "footprint_pad": "3",
+          "function": "drain",
+          "net": "Q2: NEG_SOFT"
+        }
+      ],
+      "reviewed_by": "self-review 2026-12-20: lead functions from the AOS Rev 3.1 SOT23 drawing, symbol pins 1/2/3 = G/S/D (KiCad Q_*MOS_GSD), pads from tzdm-ao:SOT-23, nets from the regenerated KiCad netlist of both variants (identical); independent second review pending"
+    }
+  ]
+}

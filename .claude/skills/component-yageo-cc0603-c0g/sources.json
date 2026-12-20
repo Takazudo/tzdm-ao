@@ -116,6 +116,43 @@
       "printed_page_label": "not paginated",
       "locator": "Section PARTS table rows C10P_C0G/C22P_C0G and build() feedback compensation rows; nets cross-checked against kicad-cli 10.0.9 kicadxml exports of tzdm-ao-1u and tzdm-ao-3u",
       "evidence_extract": "Generator places CC0603JRNPO9BN220 (YAGEO, LCSC C105620) as C26 across the REFN5 inverter feedback (C26 REF_INV-REFN5); values come from the loop analysis candidate fix in hardware/shared/sim. Both variants list identical references and nets."
+    },
+    {
+      "source_id": "src-cc0603krx7r9bb474-ds",
+      "record_id": "rec-cc0603krx7r9bb474",
+      "document_title": "YAGEO product specification sheet CC0603KRX7R9BB474 (CC X7R, Ceramic, 0.47 uF, 10%, 50 VDC, X7R, SMD, MLCC, General Purpose, 0603 / 1608)",
+      "document_number": "CC0603KRX7R9BB474",
+      "revision": "generated 12/20/2026; no document revision stated",
+      "document_date": "2026-12-20",
+      "authoritative_url": "https://yageogroup.com/download/specsheet/CC0603KRX7R9BB474",
+      "alternate_authoritative_url": "",
+      "retrieval_date": "2026-12-20",
+      "authority_class": "MANUFACTURER_PRIMARY",
+      "sha256": "81ca1c41cb977f2e55e113606fe35557b9c484cc465d0d1b33f464fa9a1fd5ff",
+      "availability": "AVAILABLE",
+      "physical_pdf_page_index": 0,
+      "printed_page_label": "not printed (page 1)",
+      "locator": "Page 1 header row, General Information table, Dimensions table, Specifications table and Packaging Specifications table",
+      "evidence_extract": "CC0603KRX7R9BB474: series CC X7R, SMD chip, tin termination, MSL 1; L 1.6 +/-0.1, W 0.8 +/-0.1, T 0.8 +/-0.1, B 0.4 +/-0.2 mm, 0603/1608; 0.47 uF, 10 %, 50 VDC, -55/+125 C, X7R, DF 10 %, IR 212 MOhm, endurance 150 % rated voltage; T&R 178 mm paper tape, 4000. The sheet points to Y-SIM for simulation data and carries no DC-bias curve. Generated on download (bytes change per day). Stored in Takazudo/circuit-dev-resources yageo/cc0603krx7r9bb474/cc0603krx7r9bb474-specsheet-generated-2026-12-20.pdf."
+    },
+    {
+      "source_id": "src-cc0603krx7r9bb474-jlcpcb",
+      "record_id": "rec-cc0603krx7r9bb474",
+      "document_title": "JLCPCB part detail C513577",
+      "document_number": "C513577",
+      "revision": "live page retrieved 2026-12-20",
+      "document_date": "2026-12-20",
+      "authoritative_url": "https://jlcpcb.com/partdetail/C513577",
+      "alternate_authoritative_url": "https://www.lcsc.com/product-detail/C513577.html",
+      "retrieval_date": "2026-12-20",
+      "authority_class": "DISTRIBUTOR_IDENTITY",
+      "sha256": "2ac0c080c1dba274cf06352d4bffddb621d5c3205b5d2d3871e7f13f444f1526",
+      "availability": "AVAILABLE",
+      "physical_pdf_page_index": 0,
+      "printed_page_label": "source",
+      "locator": "JLCPCB part detail page, title and meta description row; JLCPCB parts-search API component record row (componentCode, componentModelEn, componentBrandEn, componentLibraryType, stockCount)",
+      "evidence_extract": "JLCPCB part detail for C513577: title \"CC0603KRX7R9BB474 | YAGEO | JLCPCB\", description \"CC0603KRX7R9BB474 - 470nF 50V X7R +-10% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS\"; parts-search row componentLibraryType Extended, stockCount 1437377 on 2026-12-20. Capture in Takazudo/circuit-dev-resources distributor-captures/jlcpcb-lcsc/tzdm-ao-a20-20261220/. Identity lane only; stock is an observation, not a verdict.",
+      "identity_extract_sha256": "0dbe555ed46a2a90996a7d3de34fa1b62052f3e9b5ec5d97ac2f3cb0b7194cf7"
     }
   ]
 }

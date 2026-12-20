@@ -1,0 +1,314 @@
+{
+  "schema_version": 1,
+  "facts": [
+    {
+      "fact_id": "fact-ao3400a-manufacturer",
+      "record_id": "rec-ao3400a",
+      "source_id": "src-ao3400a-ds",
+      "class": "PROJECT_STATE",
+      "value": "Alpha & Omega Semiconductor",
+      "unit": "NONE",
+      "conditions": "exact orderable AO3400A",
+      "locator": "Page 1 (index 0) title block (ALPHA & OMEGA SEMICONDUCTOR logo, www.aosmd.com footer)",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-ao3400a-identity",
+      "record_id": "rec-ao3400a",
+      "source_id": "src-ao3400a-ds",
+      "class": "PROJECT_STATE",
+      "value": {
+        "mpn": "AO3400A",
+        "type": "30 V N-channel MOSFET",
+        "package": "SOT23"
+      },
+      "unit": "NONE",
+      "conditions": "Document title and SOT23 drawing name the exact part; the data sheet has no ordering or packing table.",
+      "locator": "Page 1 (index 0) title block and SOT23 Top View / Bottom View drawing",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-ao3400a-pinout",
+      "record_id": "rec-ao3400a",
+      "source_id": "src-ao3400a-ds",
+      "class": "PROJECT_STATE",
+      "value": {
+        "1": "G (pin-1 dot)",
+        "2": "S",
+        "3": "D"
+      },
+      "unit": "NONE",
+      "conditions": "The drawing labels the leads G, S and D and marks pin 1 with the dot at G; pin numbers 2/3 follow the generic SOT23 convention (the document prints no numbers).",
+      "locator": "Page 1 (index 0) SOT23 Top View drawing row",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-ao3400a-absolute-maximum",
+      "record_id": "rec-ao3400a",
+      "source_id": "src-ao3400a-ds",
+      "class": "ABSOLUTE_MAXIMUM",
+      "value": {
+        "VDS_V": 30,
+        "VGS_V": 12,
+        "ID_A_25C": 5.7,
+        "ID_A_70C": 4.7,
+        "IDM_A": 30,
+        "PD_W_25C": 1.4,
+        "PD_W_70C": 0.9,
+        "TJ_TSTG_C": "-55 to 150"
+      },
+      "unit": "V / A / W / C",
+      "conditions": "TA = 25 C unless noted; ID at 25/70 C; PD based on TJ(max) 150 C with the t <= 10 s RthJA (note B)",
+      "locator": "Page 1 (index 0) Absolute Maximum Ratings table",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-ao3400a-thermal",
+      "record_id": "rec-ao3400a",
+      "source_id": "src-ao3400a-ds",
+      "class": "GUARANTEED_ELECTRICAL",
+      "value": {
+        "RthJA_t10s_typ_C_per_W": 70,
+        "RthJA_t10s_max_C_per_W": 90,
+        "RthJA_steady_typ_C_per_W": 100,
+        "RthJA_steady_max_C_per_W": 125,
+        "RthJL_steady_typ_C_per_W": 63,
+        "RthJL_steady_max_C_per_W": 80
+      },
+      "unit": "C/W",
+      "conditions": "Device on 1 in2 FR-4 with 2 oz copper, still air, TA 25 C (note A); the value on this board depends on its copper (not this board).",
+      "locator": "Page 1 (index 0) Thermal Characteristics table",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-ao3400a-vgs-th",
+      "record_id": "rec-ao3400a",
+      "source_id": "src-ao3400a-ds",
+      "class": "GUARANTEED_ELECTRICAL",
+      "value": {
+        "min_V": 0.65,
+        "typ_V": 1.05,
+        "max_V": 1.45
+      },
+      "unit": "V",
+      "conditions": "VDS = VGS, |ID| = 250 uA, TJ 25 C",
+      "locator": "Page 2 (index 1) Electrical Characteristics table, VGS(th) row",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-ao3400a-rds-on",
+      "record_id": "rec-ao3400a",
+      "source_id": "src-ao3400a-ds",
+      "class": "GUARANTEED_ELECTRICAL",
+      "value": {
+        "VGS_10V_ID_5.7A_typ_mohm": 18,
+        "VGS_10V_ID_5.7A_max_mohm": 26.5,
+        "VGS_10V_TJ125_typ_mohm": 28,
+        "VGS_10V_TJ125_max_mohm": 38,
+        "VGS_4.5V_ID_5A_typ_mohm": 19,
+        "VGS_4.5V_ID_5A_max_mohm": 32,
+        "VGS_2.5V_ID_3A_typ_mohm": 24,
+        "VGS_2.5V_ID_3A_max_mohm": 48
+      },
+      "unit": "mOhm",
+      "conditions": "TJ 25 C unless noted",
+      "locator": "Page 2 (index 1) Electrical Characteristics table, RDS(ON) rows",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-ao3400a-leakage",
+      "record_id": "rec-ao3400a",
+      "source_id": "src-ao3400a-ds",
+      "class": "GUARANTEED_ELECTRICAL",
+      "value": {
+        "IDSS_max_uA_VDS_30V": 1,
+        "IDSS_max_uA_VDS_30V_TJ55": 5,
+        "IGSS_max_nA_VGS_pm12V": 100
+      },
+      "unit": "uA / nA",
+      "conditions": "VGS 0 V for IDSS; VDS 0 V for IGSS",
+      "locator": "Page 2 (index 1) Electrical Characteristics table, IDSS and IGSS rows",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-ao3400a-dynamic",
+      "record_id": "rec-ao3400a",
+      "source_id": "src-ao3400a-ds",
+      "class": "TYPICAL_CURVE",
+      "value": {
+        "Ciss_typ_pF": 630,
+        "Coss_typ_pF": 75,
+        "Crss_typ_pF": 50,
+        "Rg_min_ohm": 1.5,
+        "Rg_typ_ohm": 3,
+        "Rg_max_ohm": 4.5,
+        "Qg_4V5_typ_nC": 6,
+        "Qg_4V5_max_nC": 7,
+        "Qgs_typ_nC": 1.3,
+        "Qgd_typ_nC": 1.8
+      },
+      "unit": "pF / Ohm / nC",
+      "conditions": "Ciss/Coss/Crss at VGS 0 V, |VDS| 15 V, 1 MHz (typical only); Rg at 0 V, 1 MHz; gate charge per the table conditions",
+      "locator": "Page 2 (index 1) Electrical Characteristics table, DYNAMIC and SWITCHING PARAMETERS rows",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-ao3400a-body-diode",
+      "record_id": "rec-ao3400a",
+      "source_id": "src-ao3400a-ds",
+      "class": "GUARANTEED_ELECTRICAL",
+      "value": {
+        "VSD_typ_V_IS_1A": 0.7,
+        "VSD_max_V_IS_1A": 1,
+        "IS_max_A": 2
+      },
+      "unit": "V / A",
+      "conditions": "VGS 0 V, TJ 25 C",
+      "locator": "Page 2 (index 1) Electrical Characteristics table, VSD and IS rows",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-ao3400a-soa",
+      "record_id": "rec-ao3400a",
+      "source_id": "src-ao3400a-ds",
+      "class": "THERMAL_SOA",
+      "value": {
+        "single_pulse_power_W_at_10ms_reading": 20,
+        "single_pulse_power_W_at_100ms_reading": 5,
+        "ZthJA_single_pulse_normalized_at_100ms_reading": 0.2,
+        "RthJA_used_C_per_W": 125
+      },
+      "unit": "W / normalized",
+      "conditions": "Chart readings (log axes, about +-30 %) of the single-pulse curves; TJ(max) 150 C, TA 25 C, 1 in2 2 oz copper (note F). Lower bounds read conservatively; not guaranteed on this board.",
+      "locator": "Page 4 (index 3) Figure 10 single-pulse power rating and Figure 11 normalized transient thermal impedance, single-pulse curve",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-ao3400a-vgs-in-circuit",
+      "record_id": "rec-ao3400a",
+      "source_id": "src-ao3400a-a15",
+      "class": "PROJECT_STATE",
+      "value": {
+        "steady_abs_VGS_V_at_12V6": 6.3,
+        "limit_V": 12,
+        "edge_abs_VGS_V_at_12V6": 0.263,
+        "min_abs_VGS_th_V": 0.65
+      },
+      "unit": "V",
+      "conditions": "Gate divider 220 kOhm G-AGND / 220 kOhm G-S across the rail; capacitive divider 10 nF / (470 nF + 10 nF) at a J4 step; nominal values, tolerance and leakage in the A20 simulation rows",
+      "locator": "Section soft-start: NETWORKS retuned row (design arithmetic, no primary limit claim beyond fact vgs-th and absolute-maximum)",
+      "provenance": "PROJECT-CHOICE",
+      "verdict": "NOT APPLICABLE",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-ao3400a-sim-model",
+      "record_id": "rec-ao3400a",
+      "source_id": "src-ao3400a-a15",
+      "class": "PROJECT_STATE",
+      "value": "FET_PARTS['AO3400A'] in hardware/shared/sim/a15.py: VTO 0.65/1.05/1.45 V (VGS(th) min/typ/max), KP 10.2 A/V^2 (max RDS(on) 32 mohm at 4.5 V and VTO 1.45 V), Cgs 580 pF, Cgd 50 pF, Cds 25 pF; body diode 0.7 V at 1 A",
+      "unit": "NONE",
+      "conditions": "Datasheet-fitted level-1 substitute; vendor SPICE model unavailable (HTTP 404 on 2026-12-19). Typical capacitances; no temperature model of VGS(th) or RDS(on).",
+      "locator": "Section soft-start feasibility: FET_PARTS row",
+      "provenance": "PROJECT-CHOICE",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-ao3400a-lcsc-identity",
+      "record_id": "rec-ao3400a",
+      "source_id": "src-ao3400a-jlcpcb",
+      "class": "PROJECT_STATE",
+      "value": {
+        "lcsc": "C20917",
+        "manufacturer": "Alpha & Omega Semiconductor",
+        "mpn": "AO3400A",
+        "variant": "JLCPCB lists C20917 as AO3400A, brand Alpha & Omega Semicon, SOT-23, library Basic; stock 1383743 observed 2026-12-20 (dated observation, not an allocation)"
+      },
+      "unit": "NONE",
+      "conditions": "Distributor identity only; not stock allocation or assembly acceptance.",
+      "locator": "Section page head: src-ao3400a-jlcpcb title and meta description row",
+      "provenance": "DISTRIBUTOR-IDENTITY",
+      "verdict": "CONFIRMED - distributor identity only",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-ao3400a-selection",
+      "record_id": "rec-ao3400a",
+      "source_id": "src-ao3400a-a15",
+      "class": "PROJECT_STATE",
+      "value": "A20 (Takazudo/tzdm-ao#55) fits AO3400A at Q2 as the -12 V soft-start pass FET after the SS14, with the A15 retuned gate network; owner direction 2026-12-20 'do as your recommend'.",
+      "unit": "NONE",
+      "conditions": "Draft design selection: no layout (A22), assembly, measurement or qualification.",
+      "locator": "Section soft-start feasibility (A15 retuned network); issue #55",
+      "provenance": "PROJECT-CHOICE",
+      "verdict": "NOT APPLICABLE",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-ao3400a-package-land",
+      "record_id": "rec-ao3400a",
+      "source_id": "src-ao3400a-ds",
+      "class": "PROJECT_STATE",
+      "value": "The data sheet names SOT23 but carries no outline or land drawing; the project reuses tzdm-ao:SOT-23 (KiCad IPC SOT-23 copied from the OSC library), the land already used for BAV199-7-F.",
+      "unit": "NONE",
+      "conditions": "Package outline unavailable in the retained source.",
+      "locator": "Page 1 (index 0) SOT23 drawing row (no dimensions)",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-ao3400a-mechanical-fit",
+      "record_id": "rec-ao3400a",
+      "source_id": "src-ao3400a-a15",
+      "class": "PROJECT_STATE",
+      "value": "Q2 is in the schematic only; neither tzdm-ao-1u nor tzdm-ao-3u places it yet (A22).",
+      "unit": "NONE",
+      "conditions": "Applies to both boards; thermal copper and placement next to the SS14 are layout work.",
+      "locator": "Section/table audit: no layout with this part (issue #57)",
+      "provenance": "PROJECT-CHOICE",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    }
+  ]
+}

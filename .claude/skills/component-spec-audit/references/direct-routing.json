@@ -137,6 +137,26 @@
     {
       "line_id": "line-rt0805brd07101kl",
       "negative": "unrelated supplier 999999 item 41"
+    },
+    {
+      "line_id": "line-ao3401a",
+      "negative": "unrelated supplier 999999 part 35"
+    },
+    {
+      "line_id": "line-ao3400a",
+      "negative": "unrelated supplier 999999 part 36"
+    },
+    {
+      "line_id": "line-cc0603krx7r9bb474",
+      "negative": "unrelated supplier 999999 part 37"
+    },
+    {
+      "line_id": "line-cl10b103kb8nnnc",
+      "negative": "unrelated supplier 999999 part 38"
+    },
+    {
+      "line_id": "line-rc0603fr-07220kl",
+      "negative": "unrelated supplier 999999 part 39"
     }
   ]
 }

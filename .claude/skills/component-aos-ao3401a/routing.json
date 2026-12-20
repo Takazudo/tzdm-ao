@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "routes": [
+    {
+      "route_id": "route-ao3401a",
+      "record_id": "rec-ao3401a",
+      "aliases": {
+        "mpn": [
+          "AO3401A"
+        ],
+        "lcsc": [
+          "C15127"
+        ],
+        "manufacturer": [
+          "Alpha & Omega Semiconductor"
+        ],
+        "function": [
+          "+12 V rail soft-start P-channel pass MOSFET"
+        ]
+      },
+      "positive": [
+        "AO3401A",
+        "Alpha & Omega Semiconductor AO3401A",
+        "+12 V rail soft-start P-channel pass MOSFET AO3401A",
+        "C15127"
+      ],
+      "negative": [
+        "unrelated part ZZ-552019 outside this project"
+      ]
+    }
+  ]
+}

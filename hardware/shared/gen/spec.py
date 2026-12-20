@@ -12,7 +12,7 @@ FP = {
     'R0603': f'{LIB}:R_0603_1608Metric', 'C0603': f'{LIB}:C_0603_1608Metric', 'C1206': f'{LIB}:C_1206_3216Metric',
     'R0805': f'{LIB}:R_0805_2012Metric', 'R1206': f'{LIB}:R_1206_3216Metric', 'R1210': f'{LIB}:R_1210_3225Metric', 'RA0606': f'{LIB}:R_Array_Convex_2x0606',
     'RA0612': f'{LIB}:R_Array_Convex_4x0612', 'SMA': f'{LIB}:D_SMA', 'HDR2x5': f'{LIB}:PinHeader_2x05_P2.54mm_Vertical',
-    'TP': f'{LIB}:TestPoint_Pad_D1.5mm',
+    'TP': f'{LIB}:TestPoint_Pad_D1.5mm', 'SOT23': f'{LIB}:SOT-23',
 }
 
 # Orderable identities (value, footprint, MPN, manufacturer, LCSC). Evidence, rejected
@@ -34,6 +34,10 @@ PARTS = {
     'R100K_01': ('100k 0.1%', 'R0603', 'RT0603BRD07100KL', 'YAGEO', 'C122538'),
     # A18 (#40): A15 gain row needs 101k 0.1 % 25 ppm/K terminations; no stocked 0603 part, so 0805.
     'R101K_01': ('101k 0.1%', 'R0805', 'RT0805BRD07101KL', 'YAGEO', 'C7302896'),
+    # A20 (#55): soft-start gate network (A15 'retuned' values, hardware/shared/sim/a15.py NETWORKS).
+    'R220K_1': ('220k 1%', 'R0603', 'RC0603FR-07220KL', 'YAGEO', 'C123420'),
+    'C470N_X7R': ('470n 50V X7R', 'C0603', 'CC0603KRX7R9BB474', 'YAGEO', 'C513577'),
+    'C10N_X7R': ('10n 50V X7R', 'C0603', 'CL10B103KB8NNNC', 'Samsung Electro-Mechanics', 'C1589'),
     'C100N': ('100n 50V X7R', 'C0603', 'GRM188R71H104KA93D', 'Murata', 'C77055'),
     'C1U': ('1u 50V X5R', 'C0603', 'CL10A105KB8NNNC', 'Samsung Electro-Mechanics', 'C15849'),
     'C4U7': ('4.7u 50V X7R', 'C1206', 'CL31B475KBHNNNE', 'Samsung Electro-Mechanics', 'C51205'),
@@ -77,7 +81,7 @@ def _next(prefix: str) -> int:
 LCSC_BY_MPN = {
     'OPA4197IPWR': 'C2057327', 'LM393BIPWR': 'C2869777', 'REF5050AIDGKR': 'C194571',
     'TMUX7412FRRPR': 'C2982617', 'APG1005SEC/E-T': 'C5360599', 'PTV09A-4025F-B103': 'C7262626',
-    'PZ254V-12-10P': 'C492422', 'BAV199-7-F': 'C155248',
+    'PZ254V-12-10P': 'C492422', 'BAV199-7-F': 'C155248', 'AO3401A': 'C15127', 'AO3400A': 'C20917',
 }
 
 
@@ -166,12 +170,12 @@ def build() -> Family:
     single('RV', 'PTV09A-4025F-B103', {'1': 'AGND', '2': 'ATTEN_W', '3': 'IN_BUFFER', '4': None, '5': None}, 'RV1 ATTEN +/-', 'B103', f'{LIB}:PTV09A-4020F', 'PTV09A-4025F-B103', 'Bourns')
     single('RV', 'PTV09A-4025F-B103', {'1': 'REFN5', '2': 'MANUAL_W', '3': 'REF5', '4': None, '5': None}, 'RV2 OFFSET', 'B103', f'{LIB}:PTV09A-4020F', 'PTV09A-4025F-B103', 'Bourns')
 
-    # Supply entry: series Schottky per rail, then fusible element and bulk.
+    # Supply entry: series Schottky per rail, soft-start FET (appended below, A20), then fusible element and bulk.
     v, fp, mpn, mfr, lcsc = PARTS['SS14']
     diode('D_Schottky', 'POS_D', 'POS_RAW', 'positive rail polarity', FP[fp], mpn, mfr, v, lcsc)
     diode('D_Schottky', 'NEG_RAW', 'NEG_D', 'negative rail polarity', FP[fp], mpn, mfr, v, lcsc)
-    passive('R2R2_FUSE', 'POS_D', 'VCC', 'positive rail fusible series')
-    passive('R2R2_FUSE', 'NEG_D', 'VEE', 'negative rail fusible series')
+    passive('R2R2_FUSE', 'POS_SOFT', 'VCC', 'positive rail fusible series')
+    passive('R2R2_FUSE', 'NEG_SOFT', 'VEE', 'negative rail fusible series')
     passive('C10U', 'VCC', 'AGND', 'VCC bulk')
     passive('C10U', 'AGND', 'VEE', 'VEE bulk')
     for net in ('VCC', 'VEE', 'AGND'):
@@ -265,6 +269,20 @@ def build() -> Family:
     passive('C10P_C0G', 'SUM_SJ', 'SUM_NEG', 'summer feedback compensation')
     passive('C10P_C0G', 'INV_SJ', 'OUT_INTERNAL', 'sign restore feedback compensation')
     passive('C22P_C0G', 'REF_INV', 'REFN5', 'REFN5 inverter feedback compensation')
+
+    # A20 (#55): gate-RC/Miller soft-start after each SS14, so C x dV/dt bounds the inrush at any J4 rise.
+    # Appended last so every earlier reference designator stays put. Per rail: 470 nF G-S holds the gate at the J4
+    # edge (12.6 V x 10 nF / 480 nF = 0.26 V, below the 0.5 V minimum |VGS(th)|), 220 kOhm G-AGND pulls it on,
+    # 220 kOhm G-S sets |VGS| about 6.3 V (VGS limit +-12 V), 10 nF + 10 kOhm G-D sets the drain dV/dt.
+    for pol, (q, sym, src, drn, g, m) in (('positive', ('AO3401A', 'AO3401A', 'POS_D', 'POS_SOFT', 'SS_GP', 'SS_MP')),
+                                          ('negative', ('AO3400A', 'AO3400A', 'NEG_D', 'NEG_SOFT', 'SS_GN', 'SS_MN'))):
+        single('Q', sym, {'1': g, '2': src, '3': drn}, f'{pol} rail soft-start pass FET', q, FP['SOT23'], q,
+               'Alpha & Omega Semiconductor')
+        passive('C470N_X7R', g, src, f'{pol} soft-start gate-source hold')
+        passive('C10N_X7R', g, m, f'{pol} soft-start gate-drain (Miller) ramp')
+        passive('R10K_1', m, drn, f'{pol} soft-start Miller series')
+        passive('R220K_1', g, 'AGND', f'{pol} soft-start gate pull-on')
+        passive('R220K_1', g, src, f'{pol} soft-start gate-source divider')
 
     for net in ('VCC', 'VEE', 'AGND', 'REF5', 'REFN5', 'OUT_INTERNAL'):
         single('TP', 'TestPoint', {'1': net}, f'{net} test pad', net, FP['TP'], in_bom=False)

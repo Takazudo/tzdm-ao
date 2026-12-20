@@ -74,6 +74,30 @@ class Cond:
     pot_ctl: dict = field(default_factory=dict)  # 'RV1'/'RV2' -> spice source spec of the fraction (0..1)
     extra: list = field(default_factory=list)    # bench fixture lines (cut-net sources, loads)
     cap_model: str = 'nominal'                   # 'nominal', 'bias' (typical DC-bias curve) or 'max' (C0 x 1.1)
+    fet_vth: str = 'typ'                         # soft-start FET VGS(th) corner: 'min', 'typ' or 'max' (see FETS)
+
+
+# Datasheet-fitted level-1 substitutes for the soft-start FETs (no AOS SPICE model was retrievable; the model URLs
+# answered HTTP 404 on 2026-12-19). Owner bundles component-aos-ao3401a / -ao3400a, AOS Rev 3.1 data sheets:
+# VTO spans the VGS(th) min/typ/max rows; KP gives the maximum RDS(on) at |VGS| 4.5 V and maximum |VTO|
+# (1/(RDS (|VGS|-|VTO|))): AO3401A 60 mohm, 1.3 V -> 5.2 A/V^2; AO3400A 32 mohm, 1.45 V -> 10.2 A/V^2.
+# Lumped Cgs = Ciss - Crss, Cgd = Crss, Cds = Coss - Crss (typical, |VDS| 15 V); body diode fitted to VSD 0.7 V at 1 A.
+FETS = {
+    'AO3401A': {'vth': {'min': -0.5, 'typ': -0.9, 'max': -1.3}, 'kp': 5.2, 'cgs': 590e-12, 'cgd': 55e-12, 'cds': 25e-12},
+    'AO3400A': {'vth': {'min': 0.65, 'typ': 1.05, 'max': 1.45}, 'kp': 10.2, 'cgs': 580e-12, 'cgd': 50e-12, 'cds': 25e-12},
+}
+
+
+def fet_lines(e, c):
+    _, ref, d, g, s, pol, part = e
+    p = FETS[part]
+    m = f'{part}_{c.fet_vth}'.upper()
+    out = [f".model {m} {'PMOS' if pol == 'P' else 'NMOS'} (LEVEL=1 VTO={p['vth'][c.fet_vth]} KP={p['kp']} LAMBDA=0.01)",
+           f'M{ref} {d} {g} {s} {s} {m}',
+           # body diode: anode drain / cathode source (P), anode source / cathode drain (N)
+           f'DB{ref} {d} {s} DBODY_SS' if pol == 'P' else f'DB{ref} {s} {d} DBODY_SS',
+           f"CGS{ref} {g} {s} {p['cgs']:.3g}", f"CGD{ref} {g} {d} {p['cgd']:.3g}", f"CDS{ref} {d} {s} {p['cds']:.3g}"]
+    return out
 
 
 def bias_fit(points):
@@ -208,6 +232,12 @@ def deck(elems, c: Cond, analysis: str, title='AO channel', ideal=False, nodeset
                 L.append(f'X{ref} vin_{ref.lower()} temp_{ref.lower()} {gnd} {trim} vo_{ref.lower()} REF5050')
             L.append(f'RTEMP{ref} temp_{ref.lower()} {gnd} 1e12')
             L.append(f'VREFERR {vout} vo_{ref.lower()} DC {c.ref_err:.6g}')
+        elif k == 'MOS':
+            if not any(x.startswith('.model DBODY_SS ') for x in L):
+                L.append('.model DBODY_SS D (IS=1e-12 N=1.0 RS=0.05)')
+            for x in fet_lines(e, c):
+                if not (x.startswith('.model') and x in L):
+                    L.append(x)
         elif k == 'TMUX':
             _, ref, sup, chans = e
             flts = []

@@ -55,6 +55,35 @@
       ],
       "interaction_ids": [],
       "open_domains": []
+    },
+    {
+      "record_id": "rec-cc0603krx7r9bb474",
+      "line_id": "line-cc0603krx7r9bb474",
+      "kind": "standalone",
+      "parent_record_id": null,
+      "mpn": "CC0603KRX7R9BB474",
+      "manufacturer": "YAGEO",
+      "lcsc": "C513577",
+      "package": "C0603",
+      "source_ids": [
+        "src-cc0603krx7r9bb474-ds",
+        "src-cc0603krx7r9bb474-jlcpcb"
+      ],
+      "fact_ids": [
+        "fact-cc0603krx7r9bb474-lcsc-identity",
+        "fact-cc0603krx7r9bb474-manufacturer",
+        "fact-cc0603krx7r9bb474-identity",
+        "fact-cc0603krx7r9bb474-capacitance",
+        "fact-cc0603krx7r9bb474-tolerance",
+        "fact-cc0603krx7r9bb474-voltage",
+        "fact-cc0603krx7r9bb474-dielectric",
+        "fact-cc0603krx7r9bb474-dimensions",
+        "fact-cc0603krx7r9bb474-dc-bias"
+      ],
+      "interaction_ids": [],
+      "open_domains": [
+        "effective-capacitance-under-installed-bias"
+      ]
     }
   ]
 }

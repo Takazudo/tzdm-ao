@@ -38,6 +38,16 @@
       "source_file_sha256": "e6a8ac06651527e2700b3e1a7ca8b077a2c28ac1ebdbf57aae163f5777d4c65c"
     },
     {
+      "symbol": "AO3401A",
+      "from": "stock:Transistor_FET:Q_PMOS_GSD",
+      "source_file_sha256": "9ce0563fa47793e00c06dbfca6cb9349d080be5f23fb92676cb391acc217524b"
+    },
+    {
+      "symbol": "AO3400A",
+      "from": "stock:Transistor_FET:Q_NMOS_GSD",
+      "source_file_sha256": "9ce0563fa47793e00c06dbfca6cb9349d080be5f23fb92676cb391acc217524b"
+    },
+    {
       "symbol": "OPA4197IPWR",
       "from": "osc:OPA4197IPWR",
       "source_file_sha256": "0b51ff7f153d11413e8ff073426f4adfc92c5c9c3bc1356f6f97d0f0f0f34197"

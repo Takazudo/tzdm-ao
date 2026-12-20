@@ -1,6 +1,6 @@
 ---
 name: component-samsung-cl-mlcc
-description: Resolve the exact Samsung Electro-Mechanics MLCCs fitted on tzdm-ao (CL31A106KBHNNNE C13585, CL10A105KB8NNNC C15849, CL31B475KBHNNNE C51205) with their DC-bias effective-capacitance evidence. Use whenever one of these MPNs, a capacitor rating, bias derating or substitution is relevant.
+description: Resolve the exact Samsung Electro-Mechanics MLCCs fitted on tzdm-ao (CL31A106KBHNNNE C13585, CL10A105KB8NNNC C15849, CL31B475KBHNNNE C51205, CL10B103KB8NNNC C1589) with their DC-bias effective-capacitance evidence. Use whenever one of these MPNs, a capacitor rating, bias derating or substitution is relevant.
 ---
 
 # Samsung CL-series MLCCs
@@ -20,6 +20,7 @@ variants share it). Stock and library type are dated distributor observations, n
 - [CL31A106KBHNNNE](/docs/components/records/cl31a106kbhnnne/)
 - [CL10A105KB8NNNC](/docs/components/records/cl10a105kb8nnnc/)
 - [CL31B475KBHNNNE](/docs/components/records/cl31b475kbhnnne/)
+- [CL10B103KB8NNNC](/docs/components/records/cl10b103kb8nnnc/) (A20 soft-start Miller capacitor C28/C30)
 
 See the [component catalog](/docs/components/catalog/) and
 [cross-component rules](/docs/components/integration/). These pages are generated from this

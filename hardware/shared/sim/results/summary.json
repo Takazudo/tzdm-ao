@@ -1,5 +1,5 @@
 {
- "netlist_connectivity_sha256": "3a44fe05c6dfbd8df10e29dcfdc287b317a33d5c74bbdf1a06b17b2428a11761",
+ "netlist_connectivity_sha256": "3046093b3ce6986885dc5840a4b2b7e8618bd607d7e89d40eb3f5849177bf349",
  "vendor_models": [
   {
    "id": "SBOMA34",
@@ -53,20 +53,19 @@
   }
  ],
  "scripts_sha256": {
-  "a15.py": "3a30bd52ee4e45d7d9fad0605d8ca37a6929d0a9f66b35878f25c2cffb51388d",
+  "a15.py": "442a7c48cee37b624a45276253d09ae93c4a3220adb3b84133a5357cb697481c",
   "a15_analytic.py": "08770dd7508f2ebf29208bc24753678b38356f7a3b3220ea4116e77d2eb2292a",
-  "bench.py": "e4c7ac91e4eec33330bb52f4e77a0e2913932f41c2da5b956190ad2a85763a2d",
+  "bench.py": "430c605d9841e31d77ebd5f681833fa08ade48f8bf94487f583d0e31080aff8a",
   "benches.py": "c31f166f3110b78a8d94b17ffd0423eeb7480d3e01f165ba8461b53efa818592",
-  "circuit.py": "5da49502164d942ca5be7225ddf973509eef438424d92ac06b320285a358960b",
-  "limiter.py": "3b65af1e4dba5a93c9f9035b6eee8ef3a5ec303c7778dbb2515a291301afc649",
-  "netlist.py": "3bd453fab65e316ec7f596d4115a22af95ecf72f47fe09d17485b6d43996ef39",
-  "run.py": "d4da6b23f190b60bc4e56ddb40deed29c775f1cd4e6728767eba1d5349597bd4",
+  "circuit.py": "f6da7c7e17f2a5a525c39810cad6dba4fe3e8f6e3a66a9917519c6732eb28097",
+  "netlist.py": "5322c4bc2d12aae83597e6bfe40ce7d8ed1fcd52efc385f03954a894762ad18b",
+  "run.py": "e4168b2fce422e1cac42f71899187fee91937d3d892ca6fd4b8ec7adfd4d01ff",
   "fitted-diodes.lib": "035adb03a208f94ae85726265c861a2a519e5f39502b1d1dec0edf8af9a17090",
   "tmux7412f-behavioral.lib": "c313b62e5fef21b1d0fac28b54674699c84329dd224ebbbe22b23315d0bd09e2"
  },
  "ngspice": "** ngspice-42 : Circuit level simulation program",
  "mode": "FULL",
- "solver_fallbacks": 24,
+ "solver_fallbacks": 31,
  "gates": [
   {
    "gate": "Combined loaded error |S|<=9 V, Rs 0/100 ohm",
@@ -116,8 +115,8 @@
   {
    "gate": "Monte Carlo seed 2102, 1000 draws, nominal case, 10 vectors",
    "limit": "<=100 mV",
-   "worst": "27.45 mV",
-   "worst_vector": "id 142 | mc0457",
+   "worst": "26.89 mV",
+   "worst_vector": "id 142 | mc0865",
    "status": "PASS",
    "model_fidelity": "OPAx197 TI vendor PSpice (noise generators neutralised); TMUX7412F behavioural substitute; BAV199/1N4148W datasheet-fitted substitutes; ideal VCC/VEE/REF5/REFN5 fixture values from the supply and REF5050 benches",
    "note": "Draw parameters are reproduced from the seed by mc_draw(); see README for the subset."
@@ -144,10 +143,10 @@
    "gate": "REF start within 12 mV band (from last rail ramp end)",
    "limit": "<=100 ms",
    "worst": "47.5 ms",
-   "worst_vector": "vp11.4 vn11.4 T50 sym FF 70.0 ohm",
+   "worst_vector": "vp11.4 vn12.6 T50 sym FF 70.0 ohm",
    "status": "PASS",
    "model_fidelity": "REF5050 TI vendor PSpice (noise neutralised, node-62 aid); OPAx197 vendor; ideal VCC/VEE fixture",
-   "note": "VCC ramps from 3.0 V (model aborts below ~1.7 V), 1 ms ramp; time counted from the end of the later rail ramp."
+   "note": "VCC ramps from 3.0 V (model aborts below ~1.7 V), 1 ms ramp, plus symmetric 25 ms ramps for the A20 soft-start (1.2x slower ramp as the solver fallback, recorded in ramp_s); time counted from the end of the later rail ramp. Slowest soft-start case 47.4 ms."
   },
   {
    "gate": "Reference excursion incl. asymmetric sequencing (50 ms rail skew)",
@@ -161,7 +160,7 @@
   {
    "gate": "Clip onset (pre-isolation OUT_INTERNAL)",
    "limit": "9.90-10.10 V, >=0.5 mA sink, release within 100 mV, no extra crossings",
-   "worst": "onset 10.0124 V, release 10.0098637 V",
+   "worst": "onset 10.0124 V, release 10.0097608 V",
    "worst_vector": "clip vp12.6 vn11.4 T25 vos-1 pol-1",
    "status": "PASS",
    "model_fidelity": "LM393B via TI LM2903B vendor PSpice; OPAx197 TI vendor PSpice (noise generators neutralised); TMUX7412F behavioural substitute; BAV199/1N4148W datasheet-fitted substitutes; ideal VCC/VEE/REF5/REFN5 fixture values from the supply and REF5050 benches",
@@ -170,17 +169,17 @@
   {
    "gate": "Overload +-15 V 100 ms -> +-2 V recovery",
    "limit": "within 20 mV in <=1 ms, hold 10 ms, CLIP asserted",
-   "worst": "15.6 us (half-step 15.5 us)",
+   "worst": "15.7 us (half-step 15.4 us)",
    "worst_vector": "ov vp12.6 vn11.4 RL10000 CL0 pol+1 tgt+2",
    "status": "PASS",
    "model_fidelity": "LM393B via TI LM2903B vendor PSpice; OPAx197 TI vendor PSpice (noise generators neutralised); TMUX7412F behavioural substitute; BAV199/1N4148W datasheet-fitted substitutes; ideal VCC/VEE/REF5/REFN5 fixture values from the supply and REF5050 benches",
-   "note": "Rail limits at tip -12.142 / 12.147 V; input clamps carry no current (overload is summed internally)."
+   "note": "Rail limits at tip -12.141 / 12.146 V; input clamps carry no current (overload is summed internally)."
   },
   {
    "gate": "Overload recovery at 10 nF (stress, report)",
    "limit": "report",
    "worst": "21.8 us",
-   "worst_vector": "ov-stress vp12 vn12 RL10000 CL1e-08 pol-1 tgt+2",
+   "worst_vector": "ov-stress vp12 vn12 RL10000 CL1e-08 pol+1 tgt-2",
    "status": "REPORT",
    "model_fidelity": "LM393B via TI LM2903B vendor PSpice; OPAx197 TI vendor PSpice (noise generators neutralised); TMUX7412F behavioural substitute; BAV199/1N4148W datasheet-fitted substitutes; ideal VCC/VEE/REF5/REFN5 fixture values from the supply and REF5050 benches",
    "note": ""
@@ -188,8 +187,8 @@
   {
    "gate": "Step 0 -> +-5 V (1 us rise), g=+1",
    "limit": "<=15 % overshoot, 1 % in 100 us",
-   "worst": "2.88 %, 6.4 us",
-   "worst_vector": "step RL100000 CL2.2e-09 pol-1",
+   "worst": "2.88 %, 6.5 us",
+   "worst_vector": "step RL100000 CL2.2e-09 pol+1",
    "status": "PASS",
    "model_fidelity": "OPAx197 TI vendor PSpice (noise generators neutralised); TMUX7412F behavioural substitute; BAV199/1N4148W datasheet-fitted substitutes; ideal VCC/VEE/REF5/REFN5 fixture values from the supply and REF5050 benches",
    "note": ""
@@ -290,7 +289,7 @@
    "worst": "VCC -0.001 V, VEE 0.001 V, I 2.4 uA",
    "worst_vector": "T50",
    "status": "REPORT",
-   "model_fidelity": "SS14 datasheet-fitted substitute; downstream ICs as rail-scaled current sinks",
+   "model_fidelity": "SS14 and AO3401A/AO3400A datasheet-fitted substitutes (level-1 FETs, VGS(th) min/typ/max); downstream ICs as rail-scaled current sinks",
    "note": "Downstream IC reverse behaviour not modelled; leakage is the fitted SS14 model."
   },
   {
@@ -312,49 +311,58 @@
    "note": ""
   },
   {
-   "gate": "Inrush per rail vs J4 rise time (typical DC-bias capacitance)",
+   "gate": "Inrush per rail vs J4 rise time, soft-start fitted (typical DC-bias capacitance)",
    "limit": "<=150 mA, <40 mA within 100 ms",
-   "worst": "0.001 ms: 5298 mA; 0.1 ms: 1739 mA; 1 ms: 223 mA; 2 ms: 115 mA; 5 ms: 47 mA; 10 ms: 32 mA",
-   "worst_vector": "worst 0.001 ms rise",
-   "status": "FAIL",
-   "model_fidelity": "SS14 datasheet-fitted substitute; downstream ICs as rail-scaled current sinks",
-   "note": "J4 rise time is not specified in LIMITS.md: every listed rise time is gated. Cable inductance and PSU current limit are not modelled."
+   "worst": "0.001 ms: 74 mA; 0.1 ms: 74 mA; 1 ms: 74 mA; 2 ms: 74 mA; 5 ms: 74 mA; 10 ms: 85 mA; at 100 ms 21.3 mA",
+   "worst_vector": "worst 10 ms rise, VGS(th) min",
+   "status": "PASS",
+   "model_fidelity": "SS14 and AO3401A/AO3400A datasheet-fitted substitutes (level-1 FETs, VGS(th) min/typ/max); downstream ICs as rail-scaled current sinks",
+   "note": "Every listed J4 rise time at each soft-start VGS(th) corner (min/typ/max) is gated; LIMITS.md states no rise time. Cable inductance, PSU current limit and the REF start-up current are not in this bench (the A15 reference study reports the latter)."
   },
   {
-   "gate": "Minimum J4 rise time that meets the inrush limit (typical DC-bias capacitance) - author decision",
-   "limit": "report",
-   "worst": "1.52 ms",
-   "worst_vector": "bisection, 8 steps",
-   "status": "REPORT",
-   "model_fidelity": "SS14 datasheet-fitted substitute; downstream ICs as rail-scaled current sinks",
-   "note": "LIMITS.md states no J4 rise time; choosing one is a specification decision, not a simulation result."
-  },
-  {
-   "gate": "Inrush per rail vs J4 rise time (MLCC at C0 x 1.1, no bias derating)",
+   "gate": "Inrush per rail vs J4 rise time, soft-start fitted (MLCC at C0 x 1.1, no bias derating)",
    "limit": "<=150 mA, <40 mA within 100 ms",
-   "worst": "0.001 ms: 5303 mA; 0.1 ms: 2226 mA; 1 ms: 273 mA; 2 ms: 147 mA; 5 ms: 72 mA; 10 ms: 47 mA",
-   "worst_vector": "worst 0.001 ms rise",
-   "status": "FAIL",
-   "model_fidelity": "SS14 datasheet-fitted substitute; downstream ICs as rail-scaled current sinks",
-   "note": "J4 rise time is not specified in LIMITS.md: every listed rise time is gated. Cable inductance and PSU current limit are not modelled."
+   "worst": "0.001 ms: 100 mA; 0.1 ms: 100 mA; 1 ms: 100 mA; 2 ms: 100 mA; 5 ms: 99 mA; 10 ms: 100 mA; at 100 ms 21.3 mA",
+   "worst_vector": "worst 10 ms rise, VGS(th) min",
+   "status": "PASS",
+   "model_fidelity": "SS14 and AO3401A/AO3400A datasheet-fitted substitutes (level-1 FETs, VGS(th) min/typ/max); downstream ICs as rail-scaled current sinks",
+   "note": "Every listed J4 rise time at each soft-start VGS(th) corner (min/typ/max) is gated; LIMITS.md states no rise time. Cable inductance, PSU current limit and the REF start-up current are not in this bench (the A15 reference study reports the latter)."
   },
   {
-   "gate": "Minimum J4 rise time that meets the inrush limit (MLCC at C0 x 1.1, no bias derating) - author decision",
+   "gate": "Soft-start rail ramp, J4 start to |rail| 10.9 V (report)",
    "limit": "report",
-   "worst": "1.96 ms",
-   "worst_vector": "bisection, 8 steps",
+   "worst": "22.4 ms (longest)",
+   "worst_vector": "all inrush rows",
    "status": "REPORT",
-   "model_fidelity": "SS14 datasheet-fitted substitute; downstream ICs as rail-scaled current sinks",
-   "note": "LIMITS.md states no J4 rise time; choosing one is a specification decision, not a simulation result."
+   "model_fidelity": "SS14 and AO3401A/AO3400A datasheet-fitted substitutes (level-1 FETs, VGS(th) min/typ/max); downstream ICs as rail-scaled current sinks",
+   "note": "The REF start gate adds a 25 ms rail ramp case for this slower start."
   },
   {
-   "gate": "Inrush limiter feasibility within 40 mA steady and 0.45 V + 40 mA x 2.2 ohm entry drop",
-   "limit": "report",
-   "worst": "present drop 0.369 V of 0.538 V; series R needs 82 ohm (3.80 V) at 0.001 ms, 79.5 ohm (3.70 V) at 0.1 ms, 55.1 ohm (2.65 V) at 1 ms, 2.2 ohm (0.37 V) at 2 ms; soft-start FET peak 88 mA at every rise, drop 0.374 V; BJT limit drop 0.63 V",
-   "worst_vector": "J4 rise 0.001 ms, 0.1 ms, 1 ms, 2 ms",
-   "status": "REPORT",
-   "model_fidelity": "SS14 datasheet-fitted substitute; downstream ICs as rail-scaled current sinks; generic level-1 MOSFETs (see limiter.py)",
-   "note": "Trade-off in README. A larger series resistor only meets 150 mA at slow J4 rises and spends the drop budget; a gate-RC/Miller soft-start FET per rail holds the peak independent of the J4 rise for a few mV of drop, at the cost of about five parts per rail, a slower (~6 ms) rail ramp and a new evidence chain. No limiter part is chosen."
+   "gate": "Soft-start FET gate-source voltage",
+   "limit": "|VGS| < 12 V (AO3401A/AO3400A absolute maximum)",
+   "worst": "5.79 V",
+   "worst_vector": "all inrush rows",
+   "status": "PASS",
+   "model_fidelity": "SS14 and AO3401A/AO3400A datasheet-fitted substitutes (level-1 FETs, VGS(th) min/typ/max); downstream ICs as rail-scaled current sinks",
+   "note": ""
+  },
+  {
+   "gate": "Soft-start FET SOA during the ramp (single pulse, 50 C ambient)",
+   "limit": "peak power <= 5 W (Fig. 10 at 100 ms) and Tj <= 150 C",
+   "worst": "0.702 W peak, 1.68 mJ max, Tj 67.5 C",
+   "worst_vector": "rise 10 ms, max capacitance, VGS(th) min",
+   "status": "PASS",
+   "model_fidelity": "SS14 and AO3401A/AO3400A datasheet-fitted substitutes (level-1 FETs, VGS(th) min/typ/max); downstream ICs as rail-scaled current sinks; AOS Figures 10/11 chart readings",
+   "note": "Tj = 50 C + peak power x single-pulse ZthJA at 100 ms (25 C/W, read for 1 in2 2 oz copper); the whole ramp is shorter than 100 ms, so this bounds the pulse. Board copper is set in A22 (NEEDS BENCH)."
+  },
+  {
+   "gate": "Entry drop J4 -> rail at 40 mA (SS14 + soft-start FET + fusible +5 %, 11.4 V, 50 C)",
+   "limit": "<= 0.538 V (0.45 V + 40 mA x 2.2 ohm)",
+   "worst": "0.370 V",
+   "worst_vector": "VGS(th) max",
+   "status": "PASS",
+   "model_fidelity": "SS14 and AO3401A/AO3400A datasheet-fitted substitutes (level-1 FETs, VGS(th) min/typ/max); downstream ICs as rail-scaled current sinks",
+   "note": ""
   },
   {
    "gate": "Thermal estimate at 50 C ambient",

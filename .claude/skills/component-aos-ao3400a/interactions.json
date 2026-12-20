@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "interactions": [
+    {
+      "interaction_id": "int-ao3400a-softstart",
+      "record_ids": [
+        "rec-ao3400a"
+      ],
+      "fact_ids": [
+        "fact-ao3400a-vgs-th",
+        "fact-ao3400a-vgs-in-circuit",
+        "fact-ao3400a-soa",
+        "fact-ao3400a-sim-model"
+      ],
+      "conditions": "Q2 source on NEG_D (SS14 anode), drain NEG_SOFT to the fusible element, gate SS_GN: 470 nF G-S, 10 nF + 10 kOhm G-D, 220 kOhm G-AGND, 220 kOhm G-S. The Miller capacitor sets the rail dV/dt so the bulk and local capacitance draw at most about 110 mA at any J4 rise in the A20 simulation; the body diode conducts until the channel enhances.",
+      "verdict": "NEEDS BENCH"
+    }
+  ]
+}

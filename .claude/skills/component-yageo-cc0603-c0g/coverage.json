@@ -76,6 +76,57 @@
         "fact-cc0603jrnpo9bn220-dimensions"
       ],
       "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-cc0603krx7r9bb474-identity",
+      "record_id": "rec-cc0603krx7r9bb474",
+      "domain": "identity",
+      "status": "COVERED",
+      "reason": "Complete MPN and manufacturer named on the part-specific YAGEO sheet; JLCPCB listing confirms the order code.",
+      "fact_ids": [
+        "fact-cc0603krx7r9bb474-manufacturer",
+        "fact-cc0603krx7r9bb474-identity",
+        "fact-cc0603krx7r9bb474-lcsc-identity"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-cc0603krx7r9bb474-electrical-limits",
+      "record_id": "rec-cc0603krx7r9bb474",
+      "domain": "electrical-limits",
+      "status": "COVERED",
+      "reason": "Capacitance, tolerance, rated voltage and X7R class are primary-source confirmed.",
+      "fact_ids": [
+        "fact-cc0603krx7r9bb474-capacitance",
+        "fact-cc0603krx7r9bb474-tolerance",
+        "fact-cc0603krx7r9bb474-voltage",
+        "fact-cc0603krx7r9bb474-dielectric"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-cc0603krx7r9bb474-package",
+      "record_id": "rec-cc0603krx7r9bb474",
+      "domain": "package",
+      "status": "COVERED",
+      "reason": "Case dimensions primary-source confirmed; land pattern is the project 0603 footprint.",
+      "fact_ids": [
+        "fact-cc0603krx7r9bb474-dimensions"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-cc0603krx7r9bb474-effective-capacitance-under-installed-bias",
+      "record_id": "rec-cc0603krx7r9bb474",
+      "domain": "effective-capacitance-under-installed-bias",
+      "status": "OPEN",
+      "reason": "The retained sheet has no DC-bias curve; the A20 simulation covers +-10 % tolerance at the J4 edge, where the capacitor is unbiased.",
+      "fact_ids": [
+        "fact-cc0603krx7r9bb474-dc-bias"
+      ],
+      "blocking_fact_ids": [
+        "fact-cc0603krx7r9bb474-dc-bias"
+      ]
     }
   ]
 }

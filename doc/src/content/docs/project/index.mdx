@@ -15,12 +15,12 @@ Takazudo Modular (tzdm) builds the same attenuverter and offset channel in two h
 
 Bare depth includes the J4 Eurorack 10-pin header; installed depth adds a mated 10-pin IDC socket and its cable-bend volume. Both boards carry the same 91 fitted parts on 32 lines plus six bare test pads.
 
-## Simulation passes every gate except inrush at fast hot-plug
+## Simulation passes every gate with the A20 soft-start
 
-The schematic-derived ngspice run records 23 PASS, 9 REPORT, 2 FAIL and 1 NOT RUN. Both FAIL rows are inrush, which the author keeps as an open hold. See [verification](/docs/verification/) and [next actions](/docs/project/next-actions/).
+The schematic-derived ngspice run records 28 PASS, 7 REPORT, 0 FAIL and 1 NOT RUN. The A20 soft-start brings inrush within 150 mA at every J4 rise; a re-plug soon after a dropout still fails in the A15 corner study. The soft-start parts are in the schematic and wait for A22 to place them on the boards. See [verification](/docs/verification/) and [next actions](/docs/project/next-actions/).
 
-## Evidence covers 34 inventory lines
+## Evidence covers 39 inventory lines
 
-The [component catalog](/docs/components/) has one generated record per orderable line. Three lines have open identity or source gaps (1N4148W, WQP518MA, XL-1005UWC; see [A21 identities](/docs/research/a21-part-identities/)), WQP518MA has no LCSC code, and two coded lines were listed at stock 0 on 2026-12-19. The BOM pages list them per board.
+The [component catalog](/docs/components/) has one generated record per orderable line. Three lines have open identity or source gaps (1N4148W, WQP518MA, XL-1005UWC; see [A21 identities](/docs/research/a21-part-identities/)), WQP518MA has no LCSC code, and two coded lines were listed at stock 0 on 2026-12-19. The BOM pages list them per board. Five of the 39 lines are the A20 soft-start parts, which join the boards in A22.
 
 [tzdm hub](https://tzdm.zudolab.dev/) · [AO repository at the merged commit](https://github.com/Takazudo/tzdm-ao/tree/a88ad1f1ffccf3c2e1b212bdb3da1163dd89e0db) · [Decisions](/docs/decisions/)
