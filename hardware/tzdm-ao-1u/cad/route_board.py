@@ -32,7 +32,8 @@ SES = L.CAD / 'route' / L.ROUTINGS[L.ROUTING]['ses']
 FREEROUTING = '/opt/tools/freerouting-2.1.0.jar'
 NS = uuid.UUID('6f4b8d0e-2c55-4c41-9a1f-0a0e1a401001')
 
-POWER = ['/AO/AGND', '/AO/VCC', '/AO/VEE', '/AO/POS_RAW', '/AO/NEG_RAW', '/AO/POS_D', '/AO/NEG_D']
+POWER = ['/AO/AGND', '/AO/VCC', '/AO/VEE', '/AO/POS_RAW', '/AO/NEG_RAW', '/AO/POS_D', '/AO/NEG_D',
+         '/AO/POS_SOFT', '/AO/NEG_SOFT']
 SENSE = ['/AO/OUT_SENSE', '/AO/OUT_FB', '/AO/OUT_TIP', '/AO/REF*', '/AO/*_SJ', '/AO/*_TIP', '/AO/*_PROT',
          '/AO/*_CLAMP', '/AO/ATTEN_G', '/AO/MANUAL_G', '/AO/ATTEN_W', '/AO/MANUAL_W']
 # router width/clearance in um; the DRC minima live in tzdm-ao-1u.kicad_dru
@@ -94,6 +95,28 @@ def add_pours(board):
     # Leftovers on the routing layers become AGND copper stitched to the plane by the router's AGND vias.
     for layer in ROUTE_LAYERS:
         add_zone(board, layer, '/AO/AGND', board_rect(0.0), prio=0, clearance=0.25)
+
+
+def fet_copper(board, margin=0.8):
+    """A22: a drain-net pour around each soft-start FET on its own side, above the AGND pour, so the SOT-23 drain
+    lead has copper for the 0.7 W, ~20 ms start-up pulse (A20/A15). Full pad connection; it fills only what is free."""
+    if not L.ROUTINGS[L.ROUTING].get('soft_start'):
+        return []
+    out = []
+    for ref in ('Q1', 'Q2'):
+        fp = board.FindFootprintByReference(ref)
+        drain = next(p for p in fp.Pads() if p.GetNumber() == '3')
+        layer = pcbnew.B_Cu if fp.IsFlipped() else pcbnew.F_Cu
+        bb = fp.GetCourtyard(pcbnew.B_CrtYd if fp.IsFlipped() else pcbnew.F_CrtYd).BBox()
+        x0, y0 = pcbnew.ToMM(bb.GetLeft()) - L.ORIGIN[0] - margin, pcbnew.ToMM(bb.GetTop()) - L.ORIGIN[1] - margin
+        x1, y1 = pcbnew.ToMM(bb.GetRight()) - L.ORIGIN[0] + margin, pcbnew.ToMM(bb.GetBottom()) - L.ORIGIN[1] + margin
+        (bx0, bx1), (by0, by1) = L.BOARD_X, L.BOARD_Y
+        x0, y0, x1, y1 = max(x0, bx0), max(y0, by0), min(x1, bx1), min(y1, by1)
+        z = add_zone(board, layer, drain.GetNetname(), [(x0, y0), (x1, y0), (x1, y1), (x0, y1)], prio=1,
+                     clearance=0.20, thermal=False)
+        out.append((ref, drain.GetNetname(), board.GetLayerName(layer), round((x1 - x0) * (y1 - y0), 1)))
+        del z
+    return out
 
 
 def _sense(name):
@@ -215,7 +238,8 @@ def fanout_agnd(board):
     f = Fanout(board)
     net = '/AO/AGND'
     report, failed = [], []
-    for fp in sorted(board.GetFootprints(), key=lambda f: f.GetReference()):
+    first = L.ROUTINGS[L.ROUTING].get('agnd_first', ())   # A22: the U5 ground via before its neighbours claim the room
+    for fp in sorted(board.GetFootprints(), key=lambda f: (f.GetReference() not in first, f.GetReference())):
         for pad in sorted(fp.Pads(), key=lambda p: p.GetNumber()):
             if pad.GetNetname() != net or pad.HasHole() or not pad.GetNumber():
                 continue
@@ -341,6 +365,36 @@ def decoupler_stubs(board):
         length = sum(pcbnew.ToMM((b - a).EuclideanNorm()) for _, a, b in plan)
         done.append((fp.GetReference(), f'{u.GetReference()}.{pin.GetNumber()}', round(length, 2), int(via is not None)))
     return done, skipped
+
+
+def link_skipped(board, refs):
+    """A22: a decoupler that found no straight stub (C12, whose U2.11 tip faces the RV1 pins) is joined to its supply
+    pin by the shortest grid path before freerouting, through vias if need be, and locked."""
+    grid = maze.Grid(board, net_class)
+    out = []
+    for ref in refs:
+        fp = board.FindFootprintByReference(ref)
+        m = re.fullmatch(r'(U\d) (VCC|VEE) decoupling', _role(fp))
+        if not m:
+            continue
+        rail = '/AO/' + m.group(2)
+        u = board.FindFootprintByReference(m.group(1))
+        pin = sorted((p for p in u.Pads() if p.GetNetname() == rail), key=lambda p: p.GetNumber())[0]
+        cpad = next(p for p in fp.Pads() if p.GetNetname() == rail)
+        width = grid.width(rail)
+        blocked = [grid.mask(rail, ly, width / 2) for ly in maze.LAYERS]
+        path = maze.astar(grid, blocked, grid.via_mask(rail), [grid.copper([cpad], ly) for ly in maze.LAYERS],
+                          [grid.copper([pin], ly) for ly in maze.LAYERS])
+        if path is None:
+            out.append((ref, f'{u.GetReference()}.{pin.GetNumber()}', None, None))
+            continue
+        added = maze.commit(grid, board, rail, path, width)
+        for it in added:
+            it.SetLocked(True)
+        length = sum(pcbnew.ToMM(t.GetLength()) for t in added if t.GetClass() == 'PCB_TRACK')
+        out.append((ref, f'{u.GetReference()}.{pin.GetNumber()}', round(length, 2),
+                    sum(t.GetClass() == 'PCB_VIA' for t in added)))
+    return out
 
 
 # OUT_SENSE: R17.1 (Kelvin sense series resistor at U3) to the switch pin U5.5, pre-routed on the inner routing layer
@@ -627,6 +681,52 @@ def remove_dangling(board, overlap=False):
         removed += len(gone)
 
 
+def _via_layers(board, via):
+    """Copper layers on which a via meets a same-net track end or pad; fewer than two = dangling in KiCad."""
+    pos, r, net = via.GetPosition(), via.GetWidth(pcbnew.F_Cu) // 2, via.GetNetCode()
+    layers = set()
+    for t in board.GetTracks():
+        if t.GetClass() == 'PCB_TRACK' and t.GetNetCode() == net and \
+                min((t.GetStart() - pos).EuclideanNorm(), (t.GetEnd() - pos).EuclideanNorm()) <= r:
+            layers.add(t.GetLayer())
+    for p in board.GetPads():
+        if p.GetNetCode() == net and p.HitTest(pos):
+            layers.update(ly for ly in p.GetLayerSet().CuStack() if via.IsOnLayer(ly))
+    return layers
+
+
+def remove_spurs(board):
+    """A22: spurs the negotiated finisher leaves with a free end (KiCad reports them as dangling tracks or vias): an
+    unlocked track with a dangling end, or an unlocked via that meets copper on one layer only.
+    Each is removed only when its net stays one island without it, repeatedly, so whole spurs go. Run after the zone
+    fill, so zone contacts count."""
+    gone = []
+    for _ in range(20):
+        board.BuildConnectivity()
+        conn = board.GetConnectivity()
+        cands = []
+        for t in board.GetTracks():
+            if t.IsLocked():
+                continue
+            if t.GetClass() == 'PCB_TRACK' and conn.TestTrackEndpointDangling(t, False):
+                cands.append(t)
+            elif t.GetClass() == 'PCB_VIA' and len(_via_layers(board, t)) <= 1:
+                cands.append(t)
+        changed = False
+        for t in sorted(cands, key=lambda t: (t.GetNetname(), t.GetClass(), t.GetStart().x, t.GetStart().y)):
+            net = t.GetNetname()
+            before = len(maze.islands(board, net))
+            board.Remove(t)
+            if len(maze.islands(board, net)) > before:
+                board.Add(t)
+                continue
+            gone.append((net, t.GetClass()[4:].lower(), round(pcbnew.ToMM(t.GetLength()), 3)))
+            changed = True
+        if not changed:
+            break
+    return gone
+
+
 def remove_conflicts(board):
     """Drop unlocked router track segments that cross other-net copper within the class clearance (a stale
     best-snapshot can hold one); the maze finisher then re-joins what they leave open."""
@@ -735,6 +835,9 @@ def import_ses(board, ses):
         return pcbnew.ImportSpecctraSES(board, str(mapped))
 
 
+SKIPPED = []   # decouplers decoupler_stubs left to the router (link_skipped joins them before or after routing)
+
+
 def prepare(board):
     add_planes(board)
     stubs, skipped = decoupler_stubs(board)
@@ -746,6 +849,9 @@ def prepare(board):
     if stubs or skipped or lane:
         print(f'decoupler stubs (cap, pin, mm, vias) {stubs}; left to the router {skipped}; OUT_SENSE lane {lane}; '
               f'SW_EN bridge {bridge}')
+    SKIPPED[:] = skipped
+    if skipped and L.ROUTINGS[L.ROUTING].get('link_skipped') == 'before':
+        print('decoupler links (cap, pin, mm, vias)', link_skipped(board, skipped))
     return kel, done
 
 
@@ -791,11 +897,20 @@ def main():
     if L.ROUTINGS[L.ROUTING].get('negotiated'):
         print('dangling removed after the finisher', remove_dangling(board, overlap=True))   # stubs of partly ripped nets
         assert not maze.open_nets(board), maze.open_nets(board)
+    if L.ROUTINGS[L.ROUTING].get('link_skipped') == 'after':
+        # the skipped decouplers' dedicated paths go in last, through what the routed board leaves free
+        print('decoupler links (cap, pin, mm, vias)', link_skipped(board, SKIPPED))
+    print('FET drain copper', fet_copper(board))
     add_pours(board)
     print('silk', {k: v for k, v in silk.finish(board).items() if k != 'shown'})
     stamp_all(board)
     filler = pcbnew.ZONE_FILLER(board)
     filler.Fill(board.Zones())
+    if L.ROUTINGS[L.ROUTING].get('soft_start'):
+        cut = remove_spurs(board)
+        print('finisher spurs removed', cut)
+        if cut:
+            filler.Fill(board.Zones())
     pro = Path(a.pcb).with_suffix('.kicad_pro')
     keep = pro.read_bytes() if pro.exists() else None   # SaveBoard rewrites the shared-generator-owned project
     pcbnew.SaveBoard(a.pcb, board)

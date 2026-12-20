@@ -98,8 +98,21 @@ ROUTINGS = {'a4': dict(plane='In1.Cu', inner='In2.Cu', critical_first=False, ses
             'a18-under': dict(plane='In2.Cu', inner='In1.Cu', critical_first=True, ses='tzdm-ao-1u-a18-under.ses',
                               negotiated=True, wide_refine=[(8.0, 2), (3.0, 2)], decouple='under', sense_lane=True,
                               sw_en_bridge=True)}
-# production 'a18'; 'a4' and 'a10-plane' replay only at fb64025 (JST J4 placement), 'a10' only at 750362a (A17 lands)
-ROUTING = os.environ.get('AO1U_ROUTING', 'a18')
+# A22 (issue #57): a18 plus the A20 soft-start. soft_start: each FET sits in the power chain between its SS14 and
+# its fusible resistor, with its gate network locked within GATE_REACH of the gate on the FET's side (power entry may
+# use either side). extra_critical: the jack-protection series and termination parts locked at their U5 pins.
+# big_early: test pads, then the large leftovers before the 0603s. late_place: a part the greedy pass strands is
+# placed against the refined state. gnd_via: both sides kept clear at the U5.3 ground via, which agnd_first fans out
+# before its neighbours claim the room. link_skipped: a decoupler with no straight stub
+# gets its own grid path to the pin, added after the routing ('before' walled off the RV1 corner and did not route).
+A22 = dict(ROUTINGS['a18'], soft_start=True, late_place=True, big_early=True, agnd_first=('U5',), gnd_via=[('U5', '3')],
+           link_skipped='after',
+           extra_critical=[('R9', [('U5', '13')]), ('R10', [('U5', '13')]), ('R7', [('U5', '16')]),
+                           ('R8', [('U5', '16')])])
+ROUTINGS['a22'] = dict(A22, ses='tzdm-ao-1u-a22.ses')
+# production 'a22'; 'a18' replays only at edd48e0 (before the soft-start), 'a4' and 'a10-plane' only at fb64025 (JST
+# J4 placement), 'a10' only at 750362a (A17 lands)
+ROUTING = os.environ.get('AO1U_ROUTING', 'a22')
 PLANE_LAYER = ROUTINGS[ROUTING]['plane']          # AGND only, never tracks
 INNER_SIGNAL_LAYER = ROUTINGS[ROUTING]['inner']   # the inner routing layer; carries the Kelvin legs
 STATIONS = STATIONS_BY_HP[HP]
