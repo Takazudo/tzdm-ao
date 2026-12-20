@@ -91,6 +91,24 @@
       "printed_page_label": "not paginated",
       "locator": "Section build(): BAS16GW-QX rows placing D5-D8, D10-D13, D15-D18 (three indicator bridges)",
       "evidence_extract": "The fitted part named in these rows is the one this candidate would replace; candidate nets below are the intended mapping, not a placement."
+    },
+    {
+      "source_id": "src-1n4148w-c81598-a22-project",
+      "record_id": "rec-semtech-1n4148w-c81598",
+      "document_title": "AO generator specification (single maintained circuit source)",
+      "document_number": "hardware/shared/gen/spec.py",
+      "revision": "claude/project-thread-qmdrzk c4a3a860ecf40377b0ab8b40205ef19a09bcd482",
+      "document_date": "2026-12-20",
+      "authoritative_url": "https://github.com/Takazudo/tzdm-ao/blob/c4a3a860ecf40377b0ab8b40205ef19a09bcd482/hardware/shared/gen/spec.py",
+      "alternate_authoritative_url": "",
+      "retrieval_date": "2026-12-20",
+      "authority_class": "PROJECT_GENERATOR",
+      "sha256": "070a30fe559428a1fb7169bb854c595d28120c431a08b16bf086488b886e7fa4",
+      "availability": "AVAILABLE",
+      "physical_pdf_page_index": 0,
+      "printed_page_label": "not paginated",
+      "locator": "Section build(): the bridge diode rows, now 1N4148W-7-F C83528",
+      "evidence_extract": "build() places Diodes Incorporated 1N4148W-7-F C83528 at the bridge diodes that this record previously filled."
     }
   ]
 }

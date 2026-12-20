@@ -26,7 +26,7 @@ GROUND = 'AGND'
 NO_MODEL = {'PWR_FLAG', 'TestPoint'}
 
 # Pin functions from manufacturer pin tables (TI SBOS737C OPA4197 PW, SLCS005AH LM393B PW,
-# SBOS410O REF5050 DGK, SCDS404B TMUX7412F RRP; Diodes DS30232 BAV199 SOT23; 1N4148W SOD123; Kingbright 0402).
+# SBOS410O REF5050 DGK, SCDS404B TMUX7412F RRP; Diodes DS30232 BAV199 SOT23; DS30086 1N4148W-7-F SOD123; Kingbright 0402).
 OPA4_SECTIONS = {'A': ('1', '2', '3'), 'B': ('7', '6', '5'), 'C': ('8', '9', '10'), 'D': ('14', '13', '12')}
 OPA4_SUPPLY = ('4', '11')
 LM393_SECTIONS = {'A': ('1', '2', '3'), 'B': ('7', '6', '5')}
@@ -134,7 +134,7 @@ C_PARTS = {
     'CL31A106KBHNNNE': ('10u 50V X5R', 'mlcc', ((5.0, 1 - 0.2724), (11.5, 1 - 0.6449), (12.6, 1 - 0.6804))),
     'CL10A105KB8NNNC': ('1u 50V X5R', 'mlcc', ((11.5, 1 - 0.6952), (12.6, 1 - 0.7264))),
     'CL31B475KBHNNNE': ('4.7u 50V X7R', 'mlcc', ((11.5, 1 - 0.1948), (12.6, 1 - 0.2254))),
-    'GRM188R71H104KA93D': ('100n 50V X7R', 'mlcc', None),
+    'CC0603KRX7R9BB104': ('100n 50V X7R', 'mlcc', None),
     'C0603C102J5GACTU': ('1n 50V C0G', 'c0g', None),
     'CC0603JRNPO9BN100': ('10p 50V C0G', 'c0g', None),
     'CC0603JRNPO9BN220': ('22p 50V C0G', 'c0g', None),
@@ -217,7 +217,8 @@ def classify(comps: dict[str, Comp]):
         elif s == 'BAV199-7-F' and c.mpn == 'BAV199-7-F':
             # Diodes Inc. DS30232 internal schematic: pin 1 anode of D1, pin 3 D1 cathode / D2 anode, pin 2 D2 cathode.
             elems.append(('CLAMP2', ref, n['1'], n['3'], n['2'], 'BAV199_LEAK'))
-        elif s == '1N4148W' and c.mpn == '1N4148W':
+        elif s == '1N4148W-7-F' and c.mpn == '1N4148W-7-F':
+            # Diodes DS30086 VF/IR/CT/trr maxima equal the Semtech rows W1N4148W_LEAK was fitted to, so it is reused.
             elems.append(('DL', ref, n['2'], n['1'], 'W1N4148W_LEAK'))
         elif s == 'XL-1005UWC' and c.mpn == 'XL-1005UWC':
             elems.append(('LED', ref, n['2'], n['1'], 'D_XL1005UWC_BOUND33'))

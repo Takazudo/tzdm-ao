@@ -76,7 +76,7 @@ class CostTests(unittest.TestCase):
     def test_missing_catalogue_row_is_rejected(self):
         def drop(cat):
             for s in cat['searches'].values():
-                s['rows'] = [r for r in s['rows'] if r['code'] != 'C81598']
+                s['rows'] = [r for r in s['rows'] if r['code'] != 'C83528']
         with Inputs(catalog=drop), self.assertRaises(SystemExit):
             cost.build()
 
@@ -88,7 +88,7 @@ class CostTests(unittest.TestCase):
 
     def test_unknown_evidence_is_rejected(self):
         def bad(pol):
-            pol['lines']['line-1n4148w']['candidates'][0]['evidence'] = ['nope']
+            pol['lines']['line-1n4148w-7-f']['candidates'][0]['evidence'] = ['nope']
         with Inputs(policy=bad), self.assertRaises(SystemExit):
             cost.build()
 
