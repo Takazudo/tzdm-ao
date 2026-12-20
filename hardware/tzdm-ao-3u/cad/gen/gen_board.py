@@ -57,6 +57,11 @@ GROUPS = [
                                'R16', 'R17', 'R18']),
     ('U4', (L.AXIS_X + 5.6, 97.0), ['C19@U4.8', 'C20@U4.4', 'R28', 'R29', 'R30']),
     ('U6', (L.AXIS_X + 4.55, 73.0), ['C3@U6.2', 'C4', 'R6', 'C5']),
+    # A22: the A20 soft-start (Q1/Q2 and their gate networks) goes on the panel side in the free band
+    # between the RV2 pins and the J1 courtyard, above the B-side SS14s (D1, D2) and fusible resistors
+    # (R1, R2) it sits between, so the B-side A18 placement is unchanged. Gate parts pack at the gate pad.
+    ('Q1', (8.5, 52.5), ['C27@Q1.1', 'R33@Q1.1', 'R32@Q1.1', 'C28@Q1.1', 'R31@Q1.3'], 'F'),
+    ('Q2', (15.0, 52.5), ['C29@Q2.1', 'R36@Q2.1', 'R35@Q2.1', 'C30@Q2.1', 'R34@Q2.3'], 'F'),
     (None, (L.AXIS_X, 32.0), ['TP4', 'TP5', 'TP6']),
     # Lamp bridges sit beside their lamp on the panel side, keeping LED current loops
     # off the B side where the summing and Kelvin loops live.

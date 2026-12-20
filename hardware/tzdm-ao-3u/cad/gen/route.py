@@ -27,7 +27,7 @@ from preroutes import PREROUTES, VIA  # noqa: E402
 
 N = '/AO/'
 POWER = ['VCC', 'VEE']
-RAW = ['POS_RAW', 'NEG_RAW', 'POS_D', 'NEG_D']
+RAW = ['POS_RAW', 'NEG_RAW', 'POS_D', 'NEG_D', 'POS_SOFT', 'NEG_SOFT']  # A22: soft-start FET drains carry the rail current too
 # High-impedance nodes (summing junctions, 10 M wiper bias, clamp inputs, reference noise
 # filter) keep 0.2; low-impedance references and the output sense loop keep 0.15.
 SENSE = ['SUM_SJ', 'ATTEN_SJ', 'INV_SJ', 'ATTEN_G', 'MANUAL_G', 'IN_CLAMP', 'CV_CLAMP', 'REF_NR']
@@ -66,6 +66,17 @@ def zone(board, net, layer, poly, priority=0, thermal=True):
         o.Append(pt(x, y))
     board.Add(z)
     return z
+
+
+# A22: panel-side (F) drain copper for the soft-start FETs. Each AO340xA takes a single ~20 ms pulse of
+# about 0.7 W at plug-in (A20, hardware/shared/sim/a15.py); the fill adds drain-pad copper in the free
+# band around Q1 and Q2 without moving any routed track (zone clearance and island removal apply).
+FET_COPPER = [('POS_SOFT', (6.3, 50.1, 12.3, 54.9)), ('NEG_SOFT', (12.7, 50.1, 18.7, 54.9))]
+
+
+def add_fet_copper(board):
+    for net, (x0, y0, x1, y1) in FET_COPPER:
+        zone(board, N + net, pcbnew.F_Cu, [(x0, y0), (x1, y0), (x1, y1), (x0, y1)], thermal=False)
 
 
 def card_poly(x0=None, x1=None):
@@ -329,6 +340,7 @@ def finish(pre, out, *sessions):
     add_j4_plane_trim(board)
     if POURS:
         add_power_pours(board)
+    add_fet_copper(board)
     for z in board.Zones():
         z.UnFill()
     pcbnew.ZONE_FILLER(board).Fill(board.Zones())
