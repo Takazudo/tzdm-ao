@@ -1,5 +1,5 @@
 {
- "netlist_connectivity_sha256": "3046093b3ce6986885dc5840a4b2b7e8618bd607d7e89d40eb3f5849177bf349",
+ "netlist_connectivity_sha256": "97f62f3a48ca940eb8a3d636d72dc6705be9c6529762d2f85cbd7e7a1f5b6b7a",
  "vendor_models": [
   {
    "id": "SBOMA34",
@@ -37,8 +37,8 @@
    "fidelity": "datasheet-fitted substitute"
   },
   {
-   "part": "1N4148W (fitted since A17, #39)",
-   "substitute": "models/fitted-diodes.lib D_1N4148W_MAXVF fitted to the maximum-VF table, inside subckt W1N4148W_LEAK with reverse leakage linear in V, exact at the IR maximum 25 nA at 20 V 25 C and x1000 per 125 K. Data sheet: LCSC-hosted 1N4148W (C81598), sha256 54de8e4089bb8221cf6cf191ee3acc2bdb20c9933cf59e7b5de3ef4ee291ce3f (owner bundle component-st-semtech-1n4148w).",
+   "part": "1N4148W-7-F (Diodes Incorporated, fitted since A22, #57; model fitted in A17, #39)",
+   "substitute": "models/fitted-diodes.lib D_1N4148W_MAXVF fitted to the maximum-VF table, inside subckt W1N4148W_LEAK with reverse leakage linear in V, exact at the IR maximum 25 nA at 20 V 25 C and x1000 per 125 K. Data sheet: LCSC-hosted 1N4148W (C81598), sha256 54de8e4089bb8221cf6cf191ee3acc2bdb20c9933cf59e7b5de3ef4ee291ce3f (owner bundle component-st-semtech-1n4148w). A22: Diodes DS30086 (owner bundle component-diodes-1n4148w-7-f, src-1n4148w-7-f-ds) gives the same maximum VF (0.715/0.855/1.0/1.25 V at 1/10/50/150 mA), IR (25 nA at 20 V 25 C, 30 uA at 25 V 150 C), CT 2 pF and trr 4 ns, so the model is reused unchanged.",
    "fidelity": "datasheet-fitted substitute"
   },
   {
@@ -53,19 +53,19 @@
   }
  ],
  "scripts_sha256": {
-  "a15.py": "442a7c48cee37b624a45276253d09ae93c4a3220adb3b84133a5357cb697481c",
+  "a15.py": "252f62f10b54a60b38dd99c406b007a9e57462fdc14f1339f012d7dbb16c42fc",
   "a15_analytic.py": "08770dd7508f2ebf29208bc24753678b38356f7a3b3220ea4116e77d2eb2292a",
   "bench.py": "430c605d9841e31d77ebd5f681833fa08ade48f8bf94487f583d0e31080aff8a",
   "benches.py": "c31f166f3110b78a8d94b17ffd0423eeb7480d3e01f165ba8461b53efa818592",
   "circuit.py": "f6da7c7e17f2a5a525c39810cad6dba4fe3e8f6e3a66a9917519c6732eb28097",
-  "netlist.py": "5322c4bc2d12aae83597e6bfe40ce7d8ed1fcd52efc385f03954a894762ad18b",
-  "run.py": "e4168b2fce422e1cac42f71899187fee91937d3d892ca6fd4b8ec7adfd4d01ff",
+  "netlist.py": "1114596c72b6cc8f3806ed0a8d54d66c2875bdbd2aca14259900d6e9feb14eb7",
+  "run.py": "0fc32806eead2cedd0bef70b6fff23d7af317e5780026938460c35e6465add4f",
   "fitted-diodes.lib": "035adb03a208f94ae85726265c861a2a519e5f39502b1d1dec0edf8af9a17090",
   "tmux7412f-behavioral.lib": "c313b62e5fef21b1d0fac28b54674699c84329dd224ebbbe22b23315d0bd09e2"
  },
  "ngspice": "** ngspice-42 : Circuit level simulation program",
  "mode": "FULL",
- "solver_fallbacks": 31,
+ "solver_fallbacks": 30,
  "gates": [
   {
    "gate": "Combined loaded error |S|<=9 V, Rs 0/100 ohm",

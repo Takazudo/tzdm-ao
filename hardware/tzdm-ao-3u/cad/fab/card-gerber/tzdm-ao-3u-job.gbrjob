@@ -11,7 +11,7 @@
     "ProjectId": {
       "Name": "tzdm-ao-3u",
       "GUID": "747a646d-2d61-46f2-9d33-752e6b696361",
-      "Revision": "A18"
+      "Revision": "A22"
     },
     "Size": {
       "X": 19.25,
@@ -27,7 +27,9 @@
       "PadToPad": 0.12,
       "PadToTrack": 0.12,
       "TrackToTrack": 0.2,
-      "MinLineWidth": 0.15
+      "MinLineWidth": 0.15,
+      "TrackToRegion": 0.2,
+      "RegionToRegion": 0.2
     },
     {
       "Layers": "Inner",

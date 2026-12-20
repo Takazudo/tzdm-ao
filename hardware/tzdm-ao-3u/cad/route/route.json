@@ -2,10 +2,10 @@
  "kicad_unconnected_before_fixups": 0,
  "open_after_router": "completed by route.py FIXUPS",
  "pass1_best_incomplete": 2,
- "pass1_dsn_sha256": "7c3d7e34acba8a777a29061dab7184f9ff81235911b5636d82c1a487bd4ef22f",
+ "pass1_dsn_sha256": "0c51784ea453798463bfc762e6738861c92880180668612bc615b55b2eae2748",
  "router": "freerouting 2.1.0 via frdriver/Ao3uRoute.java, 2 threads",
  "session_sha256": {
-  "pass1.ses": "6b6771e391b608ee93ddfaa8782d362a2c2790a717a266ef9d9a6f37bd58c065"
+  "pass1.ses": "06c28645280bc52c6b7bd5764a8cc4e81ac6f20e262c3814459679f9c8f09b45"
  },
  "sessions": [
   "pass1.ses"

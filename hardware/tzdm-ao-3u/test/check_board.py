@@ -57,9 +57,13 @@ NOT_PARTS = re.compile(r'^(TP|MH)\d+$')
 # APHHS1005QWF/D 0.5 (fact-aphhs1005qwf-d-orderable-identity), APG1005SEC/E-T 0.2 (stack.py),
 # RC0603 0.45 +/-0.10 (fact-rc0603fr-07100kl-dimensions), RT0805 0.50 +/-0.10 (fact-rt0805brd07101kl-dimensions),
 # XL-1005UWC 0.4 (fact-xl-1005uwc-c20613596-polarity-land; tolerance unstated, 0.1 assumed).
+# A22 panel-side soft-start: 0603 MLCC T 0.8 +/-0.1 (fact-cc0603krx7r9bb474-dimensions, fact-cl10b103kb8nnnc-dimensions).
+# SOT-23 2.0: a PROJECT ASSUMPTION bound, not a manufacturer value; the AO3401A/AO3400A data sheets carry no outline
+# (fact-ao3401a-package-land, fact-ao3400a-package-land), so the stack uses a deliberately high ceiling.
 BODY_H = {'Jack_3.5mm_QingPu_WQP518MA': (9.0, 0.15), 'PTV09A-4020F': (6.0, 0.5), 'SOD-123': (1.15, 0.0),
           'LED0402-XL-1005UWC': (0.4, 0.10), 'LED0402-Kingbright-Red': (0.2, 0.05),
-          'R_0603_1608Metric': (0.45, 0.10), 'R_0805_2012Metric': (0.50, 0.10)}
+          'R_0603_1608Metric': (0.45, 0.10), 'R_0805_2012Metric': (0.50, 0.10),
+          'C_0603_1608Metric': (0.8, 0.10), 'SOT-23': (2.0, 0.0)}
 SEAT_DATUM = 'Jack_3.5mm_QingPu_WQP518MA'  # jack bodies clamp to the panel back: designed contact
 MIN_GAP = 0.5   # every other panel-side body to the panel back
 CRITICAL = ['OUT_TIP', 'OUT_SENSE', 'OUT_DRV', 'OUT_FB', 'OUT_AMP', 'SUM_SJ', 'ATTEN_SJ', 'INV_SJ', 'REF5',
