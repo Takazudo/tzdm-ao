@@ -96,6 +96,16 @@ The owner adopted XL-1005UWC with a bench hold. Its data sheet gives forward vol
 
 A visibility failure reopens the lamp choice. It does not change the current limits.
 
+## Center-detent pot candidate: measure the detent position before deciding
+
+PTV09A-4225F-B103 (LCSC C5440403) is the center-detent version of the fitted RV1/RV2 pot, held as a candidate. Its data sheet does not say where the detent sits relative to the resistance centre. Measure loose samples, unpowered, before any change:
+
+1. With an ohmmeter, set the shaft into the detent and record the wiper ratio R(1–2) / R(1–3) for each sample, approaching from both directions.
+2. Record the detent play: the shaft angle that still holds the detent.
+3. Convert to the circuit: each 1 % of ratio off 0.500 is 0.02 V/V of gain on RV1 and 100 mV of offset on RV2. The marked-centre limits (0.05 V/V, 250 mV) allow about ±2.4 %.
+
+All samples within ±2.4 % support switching without trims. A wider spread points to an offset trim on RV2 or keeping the plain pot.
+
 ## Results go to the issues, not this page
 
 Record each measurement with the board revision (silk "rev A18" or "A18"), serial and instrument in a comment on [#7](https://github.com/Takazudo/tzdm-ao/issues/7). Physical holds in [#4](https://github.com/Takazudo/tzdm-ao/issues/4) and [#7](https://github.com/Takazudo/tzdm-ao/issues/7) stay open until the owner reviews those records.

@@ -24,6 +24,10 @@ The 3-pin JST PH header (B3B-PH-K-S) mated no Eurorack bus cable, so J4 became t
 
 The A15 gain corner failed by 5.4 ppm with 100 kΩ 1 % input and CV terminations. R7 and R9 became YAGEO RT0805BRD07101KL (101 kΩ, 0.1 %, 25 ppm/K, LCSC C7302896) on an 0805 land. The 101 kΩ value compensates the 125 Ω source-and-switch loss, and the recorded gain corner, with R7/R9 at their 0.1 % limit, now passes with 6.9 ppm margin while the input impedance stays at 100.9–101.1 kΩ. The unstocked Kingbright APHHS1005QWF/D white lamps became XINGLIGHT XL-1005UWC (LCSC C20613596) on a 0.8 mm-pitch 0402 land. The owner adopted it with a bench hold, because the data sheet gives forward voltage only at 20 mA and lamp visibility at 0.53 mA is unmeasured. APHHS1005QWF/D keeps its evidence as a rejected candidate.
 
+## Center-detent pots: candidate until the bench measures the detent
+
+On 2026-12-20 the owner chose to keep the center-detent PTV09A-4225F-B103 (LCSC C5440403) as a candidate for RV1 and RV2, not fitted. It drops into the same land and nets, but JLCPCB had 0 in stock and its data sheet gives no detent-to-centre tolerance. The [bench procedure](/docs/verification/bench-procedures/) measures that first. Back-side trims are not added: an offset trim would work if needed, but a gain-centre trim would shift one gain endpoint by the same amount.
+
 ## Compensation: 10 pF and 22 pF feedback capacitors
 
 The schematic-derived simulation set 10 pF C0G across the attenuverter, summer and sign-restore feedback, and 22 pF across the REFN5 inverter. With them every amplifier loop meets PM ≥ 50° and GM ≥ 8 dB in the model.
