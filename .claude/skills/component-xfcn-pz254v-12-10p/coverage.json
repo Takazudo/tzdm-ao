@@ -42,13 +42,16 @@
       "coverage_id": "cov-pz254v-12-10p-package-and-land",
       "record_id": "rec-pz254v-12-10p",
       "domain": "package and land",
-      "status": "COVERED",
-      "reason": "Body and hole layout primary-source confirmed on the XFCN-hosted drawing; the stock 1.0 mm drill is inside the 1.02 +/-0.05 hole. Pin height above the insulator is 6.1 +/-0.20 there, not the mirror's 6.0. Assembled fit stays in the mechanical-fit domain.",
+      "status": "OPEN",
+      "reason": "Body and hole layout primary-source confirmed where the XFCN-hosted drawing and the LCSC mirror agree; the stock 1.0 mm drill is inside the 1.02 +/-0.05 hole. The two copies of revision A1 disagree on pin height above the insulator (6.1 vs 6.0 +/-0.20), so that dimension needs a bench measurement. Assembled fit stays in the mechanical-fit domain.",
       "fact_ids": [
         "fact-pz254v-12-10p-body",
+        "fact-pz254v-12-10p-pin-above",
         "fact-pz254v-12-10p-land"
       ],
-      "blocking_fact_ids": []
+      "blocking_fact_ids": [
+        "fact-pz254v-12-10p-pin-above"
+      ]
     },
     {
       "coverage_id": "cov-pz254v-12-10p-harness",

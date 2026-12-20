@@ -33,7 +33,7 @@ This record in the catalog: [PZ254V-12-10P](/docs/components/catalog/#rec-pz254v
 
 **Source state:** AVAILABLE
 
-**Coverage:** 4 open of 7 published
+**Coverage:** 5 open of 7 published
 
 ## Documents and package
 
@@ -110,14 +110,19 @@ Coverage is stated one domain at a time and is never rolled up. A domain marked 
 
 <EvidenceAnchor id="cov-pz254v-12-10p-package-and-land" />
 
-**Coverage ID:** `cov-pz254v-12-10p-package-and-land` · **Status:** COVERED
+**Coverage ID:** `cov-pz254v-12-10p-package-and-land` · **Status:** OPEN
 
-**Reason:** Body and hole layout primary-source confirmed on the XFCN-hosted drawing; the stock 1.0 mm drill is inside the 1.02 +/-0.05 hole. Pin height above the insulator is 6.1 +/-0.20 there, not the mirror's 6.0. Assembled fit stays in the mechanical-fit domain.
+**Reason:** Body and hole layout primary-source confirmed where the XFCN-hosted drawing and the LCSC mirror agree; the stock 1.0 mm drill is inside the 1.02 +/-0.05 hole. The two copies of revision A1 disagree on pin height above the insulator (6.1 vs 6.0 +/-0.20), so that dimension needs a bench measurement. Assembled fit stays in the mechanical-fit domain.
 
 **Facts in this domain:**
 
 - [`fact-pz254v-12-10p-body`](#fact-pz254v-12-10p-body)
+- [`fact-pz254v-12-10p-pin-above`](#fact-pz254v-12-10p-pin-above)
 - [`fact-pz254v-12-10p-land`](#fact-pz254v-12-10p-land)
+
+**Blocked by:** these facts must be resolved before the domain can close. Each is listed in full under Facts.
+
+- [`fact-pz254v-12-10p-pin-above`](#fact-pz254v-12-10p-pin-above)
 
 ### harness
 
@@ -240,13 +245,27 @@ A value this project recorded about how the part is used here — a chosen opera
 
   **Fact:** `fact-pz254v-12-10p-body`
 
-  **Value:** `contact_mm`=0.64; `insulator_mm`=2.5; `length_mm`=12.7; `pin_above_mm`=6.1; `tail_below_mm`=3; `width_mm`=5 · **Unit:** `mm`
+  **Value:** `contact_mm`=0.64; `insulator_mm`=2.5; `length_mm`=12.7; `tail_below_mm`=3; `width_mm`=5 · **Unit:** `mm`
 
-  **Conditions:** XFCN-hosted drawing; B = 12.70 from table row 2x05; pin above insulator 6.1 +/-0.20 (the LCSC mirror of the same revision prints 6.0 +/-0.20); row 2x05 prints A = 70.16, a typo against the drawing formula (10.16). Fit on a real board stays a mechanical-fit question.
+  **Conditions:** Values on which the XFCN-hosted drawing and the LCSC mirror of the same revision (A1, 2024-06-04) agree. B = 12.70 from table row 2x05 in both; the hosted copy prints A = 70.16 in that row, a typo against the drawing formula (10.16), so A is not taken from it. Pin height above the insulator differs between the copies and is the separate fact fact-pz254v-12-10p-pin-above. Fit on a real board stays a mechanical-fit question.
 
   **Verdict:** PASS - primary-source confirmed · **Provenance:** PRIMARY-SPEC
 
-  **Evidence:** [`src-pz254v-12-10p-xfcn-drawing`](#src-pz254v-12-10p-xfcn-drawing) — Front-view figure dimension 6.1 +/-0.20, top/end views and dimension table row 2x05, physical PDF index 0, printed SHEET 1/1
+  **Evidence:** [`src-pz254v-12-10p-xfcn-drawing`](#src-pz254v-12-10p-xfcn-drawing) — Top/end views (width 5.0, insulator 2.5, tail 3.0, contact 0.64) and dimension table row 2x05 (B), physical PDF index 0, printed SHEET 1/1; same dimensions on the LCSC mirror
+</EvidenceFact>
+
+<EvidenceFact>
+  <EvidenceAnchor id="fact-pz254v-12-10p-pin-above" />
+
+  **Fact:** `fact-pz254v-12-10p-pin-above`
+
+  **Value:** `lcsc_mirror_mm`=6; `lcsc_mirror_sha256`=8a5b782aa1755a51939628299713db080bf6c9376f2494aa8942d31ff3f71a01; `lcsc_mirror_tol_mm`=0.2; `worst_case_max_mm`=6.3; `xfcn_hosted_mm`=6.1; `xfcn_hosted_sha256`=4657a5d813897cf094b0cbdcc729869c107d62f4f287862afc99e4901c006b00; `xfcn_hosted_tol_mm`=0.2 · **Unit:** `mm`
+
+  **Conditions:** Two copies of drawing revision A1 (2024-06-04) disagree: the XFCN-hosted copy (src-pz254v-12-10p-xfcn-drawing) prints 6.1 +/-0.20 above the insulator, the LCSC mirror (src-pz254v-12-10p-drawing) prints 6.0 +/-0.20. Neither copy is taken as authoritative; measure the pin height on received parts. hardware/shared/test/connector/j4\_connector.py uses the mirror value 6.0 pending this bench fact.
+
+  **Verdict:** NEEDS BENCH · **Provenance:** PRIMARY-SPEC
+
+  **Evidence:** [`src-pz254v-12-10p-xfcn-drawing`](#src-pz254v-12-10p-xfcn-drawing) — Front-view figure pin-above-insulator dimension, physical PDF index 0, printed SHEET 1/1, on both the XFCN-hosted copy and the LCSC mirror
 </EvidenceFact>
 
 <EvidenceFact>

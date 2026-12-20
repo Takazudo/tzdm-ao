@@ -10,7 +10,7 @@ A21 ([#56](https://github.com/Takazudo/tzdm-ao/issues/56)) searched each maker's
 
 | Line | Maker source found | Result |
 | --- | --- | --- |
-| XFCN PZ254V-12-10P (J4) | XFCN's own product page for PZ254V-12-10P links the PZ254V-12-XX drawing, revision A1 | VERIFIED. Identity, ratings, body and hole layout are now primary. |
+| XFCN PZ254V-12-10P (J4) | XFCN's own product page for PZ254V-12-10P links the PZ254V-12-XX drawing, revision A1 | VERIFIED. Identity, ratings, hole layout and the body dimensions both copies agree on are now primary. Pin height needs a bench measurement. |
 | Murata GRM188R71H104KA93D (C7, C8, C11, C12, C15, C16, C19–C22) | Murata's product data for GRM188R71H104KA93# (package code D), including C-DC bias data | VERIFIED. Murata lists the part as planned for discontinuation. |
 
 The XFCN-hosted drawing has the same revision block as the LCSC mirror, but its bytes differ, and so do two values:
@@ -18,7 +18,7 @@ The XFCN-hosted drawing has the same revision block as the LCSC mirror, but its 
 - It gives the pin length above the insulator as 6.1 ± 0.20 mm, where the mirror shows 6.0 ± 0.20 mm.
 - In row 2x05, it prints A as 70.16. The drawing's own formula gives 10.16, so 70.16 is a typo.
 
-The J4 connector analysis (`hardware/shared/test/connector/j4_connector.py`) still uses 6.0 mm.
+Two copies of one revision disagree on pin height, so neither settles it. The pin height above the insulator is now its own fact with verdict NEEDS BENCH, recording both values and both file hashes, and it keeps the package-and-land domain open until received parts are measured. The J4 connector analysis (`hardware/shared/test/connector/j4_connector.py`) uses the mirror value, 6.0 mm, pending that measurement.
 
 Murata now serves no per-part spec PDF. Its product data shows `productionStatus plannedDiscontinue` and "Please use alternative." The only alternative it names, GRM155R71H104KE14#, is a 0402 part that does not fit the land. Murata's typical DC-bias data gives about −3.0 % at 11.5 V and −3.8 % at 12.6 V.
 

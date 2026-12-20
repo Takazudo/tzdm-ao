@@ -25,6 +25,7 @@
         "fact-pz254v-12-10p-lcsc-identity",
         "fact-pz254v-12-10p-ratings",
         "fact-pz254v-12-10p-body",
+        "fact-pz254v-12-10p-pin-above",
         "fact-pz254v-12-10p-land",
         "fact-pz254v-12-10p-pinout",
         "fact-pz254v-12-10p-cable",
@@ -36,6 +37,7 @@
       ],
       "open_domains": [
         "pinout",
+        "package and land",
         "harness",
         "procurement",
         "mechanical fit"
