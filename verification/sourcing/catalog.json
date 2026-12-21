@@ -1,11 +1,11 @@
 {
  "schema_version": 1,
- "retrieved_utc": "2026-12-20T19:57:23+00:00",
+ "retrieved_utc": "2026-12-21T03:47:35+00:00",
  "search_endpoint": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList",
  "note": "Dated public catalogue rows and published assembly fees; not performance evidence, allocation, quotation or order.",
  "fees": {
   "url": "https://jlcpcb.com/help/article/40-pcb-assembly-price",
-  "sha256": "34895793fac496cd3d1d091591c188941a0b88ee325d18ff75f4ef32a8a17d61",
+  "sha256": "152bd8727a255f55ddefe28d792973be881a8d9748b0d10af84685aa6c19ff4e",
   "last_updated": "Oct 22, 2026",
   "table": [
    [
@@ -112,7 +112,7 @@
  },
  "capabilities": {
   "url": "https://jlcpcb.com/capabilities/pcb-assembly-capabilities",
-  "sha256": "7a4d7ce8833bd4978e6da0ccffc209d50477924ba97131dfc3bae46fbd246e5a",
+  "sha256": "e5fb6f32cce62c4b22a458754dc0d47180d99053621c6aab821926bce4c7af10",
   "rows": {
    "Assembly Types": {
     "economic": "Single sided placement (SMT/Thru-hole)",
@@ -155,34 +155,34 @@
  "lifecycle": {
   "OPA4197": {
    "url": "https://www.ti.com/product/OPA4197",
-   "sha256": "d5b46a09d4f2c52d740b93c0f9f4a285355f8a0a36144ceb6c15e99315f76272",
+   "sha256": "aa7be2218fe0e8153ef2efcbe3dfda37c32ccaf693d5888be30f54340725eec0",
    "status": "ACTIVE"
   },
   "OPA4991": {
    "url": "https://www.ti.com/product/OPA4991",
-   "sha256": "d910e2fb39742a8bd82ea575d040304847cfd57a0bba728bd6f0db22c510445f",
+   "sha256": "2f4e1f3cf345ff193fe976abbe4bc48404b68333521714c4d8d9ecf6cb3ad4ba",
    "status": "ACTIVE"
   },
   "TMUX7412F": {
    "url": "https://www.ti.com/product/TMUX7412F",
-   "sha256": "ce35aca9c708e5b1b9b97c60f32f58dececedaa21469513882351ef1ca99379b",
+   "sha256": "421ee940b2ce6bacde187ac97b3e28684bfbf5287a6120ebfcd367efbdc236c7",
    "status": "ACTIVE"
   },
   "REF5050": {
    "url": "https://www.ti.com/product/REF5050",
-   "sha256": "743ecf748dec753b44eaf73fdb98cb72c34045c362135c8370eaf7b9de79100d",
+   "sha256": "6c4ea1e71a792ed851a8afdacb1129afd942d6d4fd97cf4c17e06be91f0776a8",
    "status": "ACTIVE"
   },
   "LM393B": {
    "url": "https://www.ti.com/product/LM393B",
-   "sha256": "e989224c9a8daf53ebdbb344264c00bac37e0823b52043e2ce04e0a288d439bd",
+   "sha256": "05dc8833a7bb18bbc71c88c6b69968ef30f88ea66378b43d0f7d56dd819dd791",
    "status": "ACTIVE"
   }
  },
  "searches": {
   "RC0603FR-07100KL": {
    "keyword": "RC0603FR-07100KL",
-   "sha256": "fec967aceae4196d7bea9b0a93e79ddc48a9d1faa4b1d9d04dc86f7db7ddb6b3",
+   "sha256": "0247dac483c28fd28eb6df817a8e0fd9c43368de6ff2f8b46f613f3be3ff6396",
    "rows": [
     {
      "code": "C14675",
@@ -191,7 +191,7 @@
      "package": "0603",
      "library": "expand",
      "preferred": false,
-     "stock": 10317622,
+     "stock": 10306005,
      "min_purchase": 1,
      "loss_number": 10,
      "least_patch": 20,
@@ -236,7 +236,7 @@
   },
   "RC0603FR-0710KL": {
    "keyword": "RC0603FR-0710KL",
-   "sha256": "cc7f3aff88cdfa1e5d6eeafcfaee62a8da1ce4e19840ba224e46eb291e0c70b9",
+   "sha256": "179de8eae0501603816a2205be1a9473a5ed28c8282321c9caed5a39d001faa1",
    "rows": [
     {
      "code": "C98220",
@@ -245,7 +245,7 @@
      "package": "0603",
      "library": "expand",
      "preferred": false,
-     "stock": 13099885,
+     "stock": 13003056,
      "min_purchase": 1,
      "loss_number": 15,
      "least_patch": 20,
@@ -290,7 +290,7 @@
   },
   "RC0603FR-071KL": {
    "keyword": "RC0603FR-071KL",
-   "sha256": "737810586f3ed78df33457ca11fa02e33f1a916c6c02ccc48a92f5e761ab7a81",
+   "sha256": "d50f0f981a27ff6c573f11044c61d11d16a3fde57dfc075e355649cdf1e05bb6",
    "rows": [
     {
      "code": "C22548",
@@ -299,7 +299,7 @@
      "package": "0603",
      "library": "expand",
      "preferred": false,
-     "stock": 10225863,
+     "stock": 10171497,
      "min_purchase": 1,
      "loss_number": 10,
      "least_patch": 20,
@@ -344,7 +344,7 @@
   },
   "RC0603FR-0710ML": {
    "keyword": "RC0603FR-0710ML",
-   "sha256": "824e6a7b2ea7aab91f00cfbfdb636c905d46d63062e8342c5254103855a9f4d4",
+   "sha256": "9b829b5587768c053c3eb96bc6692965ad27e524af69ff9d56e227e4be2412e4",
    "rows": [
     {
      "code": "C114606",
@@ -353,7 +353,7 @@
      "package": "0603",
      "library": "expand",
      "preferred": false,
-     "stock": 3292066,
+     "stock": 3291846,
      "min_purchase": 1,
      "loss_number": 10,
      "least_patch": 20,
@@ -398,7 +398,7 @@
   },
   "RC0603FR-071ML": {
    "keyword": "RC0603FR-071ML",
-   "sha256": "9458f2b25c375600704184397495120addcb5f47f043557cdfafa683263297ab",
+   "sha256": "0d6bcaf1d5e72d06f4782651609cc8b1f47591ed6a29767fb25af2c745a47897",
    "rows": [
     {
      "code": "C105578",
@@ -407,7 +407,7 @@
      "package": "0603",
      "library": "expand",
      "preferred": false,
-     "stock": 3187207,
+     "stock": 3183209,
      "min_purchase": 1,
      "loss_number": 10,
      "least_patch": 20,
@@ -452,7 +452,7 @@
   },
   "RC0603FR-07100RL": {
    "keyword": "RC0603FR-07100RL",
-   "sha256": "a29e30daa74b5bee674be495214608d30600f2633477fb3d1a6493a357ab240d",
+   "sha256": "5f80fc96efcfc567266a9fcfded2243118e32af0566a7ba59d2f5a92ab006623",
    "rows": [
     {
      "code": "C105588",
@@ -461,7 +461,7 @@
      "package": "0603",
      "library": "expand",
      "preferred": false,
-     "stock": 6160268,
+     "stock": 6146517,
      "min_purchase": 1,
      "loss_number": 10,
      "least_patch": 20,
@@ -506,7 +506,7 @@
   },
   "RC0603FR-074K7L": {
    "keyword": "RC0603FR-074K7L",
-   "sha256": "6c3e188e53bcfb78a92948ba4020b8869c92935ac13c59658960ae846f551c6b",
+   "sha256": "a7926f000c1abba44daa8085038364258e82bf91b4ac171d8835c433cad2ac20",
    "rows": [
     {
      "code": "C99782",
@@ -515,7 +515,7 @@
      "package": "0603",
      "library": "expand",
      "preferred": false,
-     "stock": 8725912,
+     "stock": 8717582,
      "min_purchase": 1,
      "loss_number": 10,
      "least_patch": 20,
@@ -560,7 +560,7 @@
   },
   "RC0603FR-0722K1L": {
    "keyword": "RC0603FR-0722K1L",
-   "sha256": "ce8e5600229636e96d901f023d79c4bb89c4599670f20b15a5e7ec3f1e2e1db7",
+   "sha256": "c1a68fa8b5067c5cb196cf852e5dbbd61826059cdaa08874c5242a962e8a3221",
    "rows": [
     {
      "code": "C137768",
@@ -569,7 +569,7 @@
      "package": "0603",
      "library": "expand",
      "preferred": false,
-     "stock": 127792,
+     "stock": 127572,
      "min_purchase": 1,
      "loss_number": 10,
      "least_patch": 20,
@@ -614,7 +614,7 @@
   },
   "RC0603FR-071R2L": {
    "keyword": "RC0603FR-071R2L",
-   "sha256": "bc107476ef0cdaeb812ddcb84744a859bbb21daec1e6930cf12170bff6788116",
+   "sha256": "63c633953405942df5775f71b0073b316b535936b5df493bd7fd5ef0fa36cf9e",
    "rows": [
     {
      "code": "C137771",
@@ -666,55 +666,55 @@
     }
    ]
   },
-  "C0603C102J5GACTU": {
-   "keyword": "C0603C102J5GACTU",
-   "sha256": "28165bde5aa281065b2e44205eb276b4d3ba3f4d92a006ec950839c5de4f41cc",
+  "CL10C102JB8NNNC": {
+   "keyword": "CL10C102JB8NNNC",
+   "sha256": "4229fa9a3ce3aa597e00de6eb71cce5827716b3752822c862c9426c2665f3891",
    "rows": [
     {
-     "code": "C2181873",
-     "model": "C0603C102J5GACTU",
-     "brand": "KEMET",
+     "code": "C163508",
+     "model": "CL10C102JB8NNNC",
+     "brand": "Samsung Electro-Mechanics",
      "package": "0603",
      "library": "expand",
      "preferred": false,
-     "stock": 638,
-     "min_purchase": 179,
-     "loss_number": 6,
+     "stock": 269414,
+     "min_purchase": 1,
+     "loss_number": 14,
      "least_patch": 20,
      "reel": 4000,
      "describe": "1nF 50V C0G ±5% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
      "type": "Multilayer Ceramic Capacitors MLCC - SMD/SMT",
-     "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2304140030_KEMET-C0603C102J5GACTU_C2181873.pdf",
+     "datasheet": "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_Samsung-Electro-Mechanics-CL10C102JB8NNNC_C163508.pdf",
      "tiers_usd": [
       [
        1,
-       99,
-       0.0631
-      ],
-      [
-       100,
-       299,
-       0.0505
-      ],
-      [
-       300,
        999,
-       0.0443
+       0.0071
       ],
       [
        1000,
        3999,
-       0.0398
+       0.0055
       ],
       [
        4000,
        7999,
-       0.036
+       0.0048
       ],
       [
        8000,
+       47999,
+       0.0043
+      ],
+      [
+       48000,
+       99999,
+       0.0041
+      ],
+      [
+       100000,
        -1,
-       0.0341
+       0.0039
       ]
      ]
     }
@@ -722,7 +722,7 @@
   },
   "CC0603JRNPO9BN100": {
    "keyword": "CC0603JRNPO9BN100",
-   "sha256": "d9e2d5dafd6fbbb0f87b6e0c7b19ada0464d472cbdef46ac29706c0173f7c3ea",
+   "sha256": "c65513e075e28b3280e8e5a978f37014371cea8031900a251f1ce3262b75a9da",
    "rows": [
     {
      "code": "C106245",
@@ -731,7 +731,7 @@
      "package": "0603",
      "library": "expand",
      "preferred": false,
-     "stock": 1413259,
+     "stock": 1412259,
      "min_purchase": 1,
      "loss_number": 10,
      "least_patch": 20,
@@ -776,7 +776,7 @@
   },
   "CC0603JRNPO9BN220": {
    "keyword": "CC0603JRNPO9BN220",
-   "sha256": "871ce8dd5d596bf8a28a821aa68e8dd7c0fe18452589edf4d1d29955db1b3b42",
+   "sha256": "1059707140659a7a424b78c5392a33877ae504eb7ebc271d11c780edb2107abf",
    "rows": [
     {
      "code": "C105620",
@@ -785,7 +785,7 @@
      "package": "0603",
      "library": "expand",
      "preferred": false,
-     "stock": 4395301,
+     "stock": 4378788,
      "min_purchase": 1,
      "loss_number": 10,
      "least_patch": 20,
@@ -830,7 +830,7 @@
   },
   "CC0603KRX7R9BB104": {
    "keyword": "CC0603KRX7R9BB104",
-   "sha256": "31829c6a1a1421ebc26001b1d3a8ca2c4d89dd63f4604e2c0c5b23b1e3f25723",
+   "sha256": "8d9f59a87f21614661d14dc0f5ccb392f7b4a7cce1923e328bf5af11a7d1a35e",
    "rows": [
     {
      "code": "C14663",
@@ -839,7 +839,7 @@
      "package": "0603",
      "library": "base",
      "preferred": false,
-     "stock": 29657264,
+     "stock": 30181251,
      "min_purchase": 1,
      "loss_number": 15,
      "least_patch": 20,
@@ -851,7 +851,7 @@
       [
        1,
        999,
-       0.0045
+       0.0044
       ],
       [
        1000,
@@ -968,7 +968,7 @@
   },
   "CL31A106KBHNNNE": {
    "keyword": "CL31A106KBHNNNE",
-   "sha256": "d7d2f7937bc58980bc2ca1d2ed282d9011c189baf78cd29d95e686c7dd4f2bd5",
+   "sha256": "365e7c291750a3ffba7246f9296c53c34f1a9461819a59223a81ea0071a32a12",
    "rows": [
     {
      "code": "C13585",
@@ -977,7 +977,7 @@
      "package": "1206",
      "library": "base",
      "preferred": false,
-     "stock": 3317816,
+     "stock": 3282841,
      "min_purchase": 1,
      "loss_number": 4,
      "least_patch": 5,
@@ -1050,7 +1050,7 @@
   },
   "CL10A105KB8NNNC": {
    "keyword": "CL10A105KB8NNNC",
-   "sha256": "6aef7d65f63d2036fe598ebe0da75b227303c811079ebfab0cc920fa82dd7ab8",
+   "sha256": "3e42d657370533fe861facc18432824f77d196c1947a62091a8149467cc586f0",
    "rows": [
     {
      "code": "C15849",
@@ -1059,7 +1059,7 @@
      "package": "0603",
      "library": "base",
      "preferred": false,
-     "stock": 12795445,
+     "stock": 12608299,
      "min_purchase": 1,
      "loss_number": 10,
      "least_patch": 20,
@@ -1160,7 +1160,7 @@
   },
   "CL31B475KBHNNNE": {
    "keyword": "CL31B475KBHNNNE",
-   "sha256": "149b3d68129f4b5ecc5c51fa8d9cb3c1f58ad9c1a1a7ccce41cd816e0409f784",
+   "sha256": "f9d22d443630f433c95957cb27d8096ec86a3b2ee3532cdd930abc444665338e",
    "rows": [
     {
      "code": "C51205",
@@ -1169,7 +1169,7 @@
      "package": "1206",
      "library": "expand",
      "preferred": false,
-     "stock": 164245,
+     "stock": 163269,
      "min_purchase": 1,
      "loss_number": 8,
      "least_patch": 5,
@@ -1186,7 +1186,7 @@
       [
        100,
        299,
-       0.0451
+       0.0452
       ],
       [
        300,
@@ -1214,7 +1214,7 @@
   },
   "FRC32C2B2R2JTP": {
    "keyword": "FRC32C2B2R2JTP",
-   "sha256": "796d0afe13b0e2c1473cc2f361a2a560d3d4c99e7b741fc7697c03faad0f9f1d",
+   "sha256": "124852cf9a1772288a4a20cd30b9c3b94de21ab37d10171daab35b0296c3304e",
    "rows": [
     {
      "code": "C4148360",
@@ -1268,7 +1268,7 @@
   },
   "ACASN1002U1002P1AT": {
    "keyword": "ACASN1002U1002P1AT",
-   "sha256": "481132173979f8f18a9144e7469fff7ce3f7db36f832324acbff814dbec8fdc2",
+   "sha256": "2c7c8e373a9a3642b2d50769b73584af68eee4f03c07657dd6c56b986c0af0c0",
    "rows": [
     {
      "code": "C1731904",
@@ -1289,32 +1289,32 @@
       [
        1,
        9,
-       1.8447
+       1.8449
       ],
       [
        10,
        29,
-       1.5598
+       1.56
       ],
       [
        30,
        99,
-       1.3823
+       1.3825
       ],
       [
        100,
        499,
-       1.1999
+       1.2001
       ],
       [
        500,
        999,
-       1.1169
+       1.1171
       ],
       [
        1000,
        -1,
-       1.0811
+       1.0813
       ]
      ]
     }
@@ -1322,7 +1322,7 @@
   },
   "ACASA1003U1003P1AT": {
    "keyword": "ACASA1003U1003P1AT",
-   "sha256": "8a611a359a29f134bcff83a4bb9dd19a96ef326e5ff4b9e74962bd252c87d33d",
+   "sha256": "626114dd31e595eff55ca2484079d765af26d69cd7f55c7eae68f26f11358fb0",
    "rows": [
     {
      "code": "C1731054",
@@ -1343,22 +1343,22 @@
       [
        1,
        9,
-       0.889
+       0.8891
       ],
       [
        10,
        11,
-       0.889
+       0.8891
       ],
       [
        12,
        199,
-       0.889
+       0.8891
       ],
       [
        200,
        499,
-       0.3452
+       0.3453
       ],
       [
        500,
@@ -1376,7 +1376,7 @@
   },
   "OPA4197IPWR": {
    "keyword": "OPA4197IPWR",
-   "sha256": "772c670c8b2e57d35ca6864bba66882eec41a62b382eca592c2e4c13f6f2efaf",
+   "sha256": "090d76ae9008c642046942bef38759876b8384b03af6a049b9ff898c7db37eca",
    "rows": [
     {
      "code": "C2057327",
@@ -1397,32 +1397,32 @@
       [
        1,
        9,
-       10.5549
+       10.5565
       ],
       [
        10,
        29,
-       9.5292
+       9.5306
       ],
       [
        30,
        99,
-       8.904
+       8.9054
       ],
       [
        100,
        101,
-       8.1339
+       8.1352
       ],
       [
        102,
        103,
-       8.1339
+       8.1352
       ],
       [
        104,
        -1,
-       8.1339
+       8.1352
       ]
      ]
     },
@@ -1433,7 +1433,7 @@
      "package": "TSSOP-14",
      "library": "expand",
      "preferred": false,
-     "stock": 1609,
+     "stock": 1614,
      "min_purchase": 1,
      "loss_number": 0,
      "least_patch": 0,
@@ -1445,32 +1445,32 @@
       [
        1,
        9,
-       1.3595
+       1.3597
       ],
       [
        10,
        29,
-       1.1251
+       1.1252
       ],
       [
        30,
        99,
-       0.9964
+       0.9966
       ],
       [
        100,
        499,
-       0.8499
+       0.85
       ],
       [
        500,
        999,
-       0.7848
+       0.7849
       ],
       [
        1000,
        -1,
-       0.7555
+       0.7556
       ]
      ]
     }
@@ -1478,7 +1478,7 @@
   },
   "LM393BIPWR": {
    "keyword": "LM393BIPWR",
-   "sha256": "a16502982203c32c0f8419cfff6f2d47ae7e3ad0ef526b69506bba4a0d0f119a",
+   "sha256": "ef5f5b2e4bc1f2a88fcc35a582bbc29726cbf0a987a0191ce4bae9292a805b2b",
    "rows": [
     {
      "code": "C5125489",
@@ -1504,7 +1504,7 @@
       [
        50,
        149,
-       0.0788
+       0.0789
       ],
       [
        150,
@@ -1519,7 +1519,7 @@
       [
        2500,
        4999,
-       0.0508
+       0.0509
       ],
       [
        5000,
@@ -1610,12 +1610,12 @@
       [
        500,
        2499,
-       0.0832
+       0.0833
       ],
       [
        2500,
        3999,
-       0.0749
+       0.075
       ],
       [
        4000,
@@ -1628,7 +1628,7 @@
   },
   "REF5050AIDGKR": {
    "keyword": "REF5050AIDGKR",
-   "sha256": "354a25b82a5538e0ad633bedaf296ab4928b130fffb834c7b528d00f6c92e4df",
+   "sha256": "a620997ae86fa8ee852319d67db61a9fc9b443ddf8d952ffaa36eb15225b1ccd",
    "rows": [
     {
      "code": "C194571",
@@ -1637,7 +1637,7 @@
      "package": "VSSOP-8-0.65mm",
      "library": "expand",
      "preferred": false,
-     "stock": 313,
+     "stock": 306,
      "min_purchase": 1,
      "loss_number": 0,
      "least_patch": 0,
@@ -1649,32 +1649,32 @@
       [
        1,
        9,
-       1.8723
+       1.8726
       ],
       [
        10,
        29,
-       1.6184
+       1.6186
       ],
       [
        30,
        99,
-       1.48
+       1.4802
       ],
       [
        100,
        499,
-       1.3221
+       1.3222
       ],
       [
        500,
        999,
-       1.252
+       1.2522
       ],
       [
        1000,
        -1,
-       1.2195
+       1.2197
       ]
      ]
     }
@@ -1682,7 +1682,7 @@
   },
   "TMUX7412FRRPR": {
    "keyword": "TMUX7412FRRPR",
-   "sha256": "18da0e89fcbac1b9e872aa99a08ec65b96d1ddc767fa02534d2005e249df13ea",
+   "sha256": "2dfa6679c7a2257f4e1cdef466d7697f61d021e1214e17394737e9300c916efb",
    "rows": [
     {
      "code": "C2982617",
@@ -1703,32 +1703,32 @@
       [
        1,
        9,
-       7.8083
+       7.8095
       ],
       [
        10,
        29,
-       7.2352
+       7.2363
       ],
       [
        30,
        99,
-       6.8673
+       6.8683
       ],
       [
        100,
        101,
-       6.5124
+       6.5133
       ],
       [
        102,
        103,
-       6.5124
+       6.5133
       ],
       [
        104,
        -1,
-       6.5124
+       6.5133
       ]
      ]
     }
@@ -1736,7 +1736,7 @@
   },
   "BAV199-7-F": {
    "keyword": "BAV199-7-F",
-   "sha256": "1357a29e20c7744f43c6147b5ec3caa1c63e969d4248671129b01f3d45683dc4",
+   "sha256": "bdb8cf1ee1f82154b31311d71ae318c0e8d0a216a6a74b7c0ccd4392d73961c0",
    "rows": [
     {
      "code": "C2934850",
@@ -1793,7 +1793,7 @@
      "package": "SOT-23",
      "library": "expand",
      "preferred": false,
-     "stock": 15465,
+     "stock": 15445,
      "min_purchase": 1,
      "loss_number": 5,
      "least_patch": 5,
@@ -1820,12 +1820,12 @@
       [
        500,
        2999,
-       0.0775
+       0.0776
       ],
       [
        3000,
        5999,
-       0.0648
+       0.0649
       ],
       [
        6000,
@@ -1838,7 +1838,7 @@
   },
   "SS14-E3/61T": {
    "keyword": "SS14-E3/61T",
-   "sha256": "0ab8a6901f4f104dcca7dc902abe24673d80458680de12d88032511054a2a05a",
+   "sha256": "a4250184018bce9f1736d6852cb6fbe8baa99eff870d04ebb792f533bfae2499",
    "rows": [
     {
      "code": "C2837270",
@@ -1847,7 +1847,7 @@
      "package": "SMA(DO-214AC)",
      "library": "expand",
      "preferred": false,
-     "stock": 800031,
+     "stock": 795616,
      "min_purchase": 1,
      "loss_number": 10,
      "least_patch": 15,
@@ -1991,7 +1991,7 @@
      "package": "SMA(DO-214AC)",
      "library": "expand",
      "preferred": false,
-     "stock": 40531,
+     "stock": 40250,
      "min_purchase": 1,
      "loss_number": 4,
      "least_patch": 5,
@@ -2036,7 +2036,7 @@
   },
   "APG1005SEC/E-T": {
    "keyword": "APG1005SEC/E-T",
-   "sha256": "41cc6c06289a945bd0d27b515018e44e921ef9ab4297c7beceb2ab2b2624837d",
+   "sha256": "b9f5ac2fb70e74796a8b2c2245f9b80a4eaf67c5d06002297f49a056278532a3",
    "rows": [
     {
      "code": "C5360599",
@@ -2090,7 +2090,7 @@
   },
   "WQP518MA": {
    "keyword": "WQP518MA",
-   "sha256": "80272a77a8cf9705e8f18930c000391a16fcee7a89baf9257b2895529db8aee8",
+   "sha256": "afe6663b3ca7085395e6ebaab034081640a774f9b3063134bba8518d5a4ddbe8",
    "rows": [
     {
      "code": "C9900126111",
@@ -2312,7 +2312,7 @@
   },
   "PZ254V-12-10P": {
    "keyword": "PZ254V-12-10P",
-   "sha256": "d5726b1dcfae55c9b32e9278982f24282ce9d4f635c8096c360cac91b7fb6ec5",
+   "sha256": "ecedf1e22efeef31afbcfdc54795292f73a56e9a5d2573d05823ae201b7eb887",
    "rows": [
     {
      "code": "C492422",
@@ -2321,7 +2321,7 @@
      "package": "Plugin,P=2.54mm",
      "library": "expand",
      "preferred": false,
-     "stock": 138896,
+     "stock": 137831,
      "min_purchase": 1,
      "loss_number": 0,
      "least_patch": 2,
@@ -2333,7 +2333,7 @@
       [
        1,
        99,
-       0.0578
+       0.0579
       ],
       [
        100,
@@ -2586,7 +2586,7 @@
   },
   "1N4148W-7-F": {
    "keyword": "1N4148W-7-F",
-   "sha256": "72a8a9d3e54d43cf0e5738dd9f13bce31228b8c2bd4f217a751423c098d2b197",
+   "sha256": "2cc028908a226508a83bf27648122d0aa906445ab07eec4bfb35719c5b5c2dd9",
    "rows": [
     {
      "code": "C727110",
@@ -2595,7 +2595,7 @@
      "package": "SOD-123",
      "library": "expand",
      "preferred": false,
-     "stock": 260733,
+     "stock": 260253,
      "min_purchase": 1,
      "loss_number": 10,
      "least_patch": 20,
@@ -2643,7 +2643,7 @@
      "package": "SOD-123",
      "library": "expand",
      "preferred": false,
-     "stock": 66660,
+     "stock": 66110,
      "min_purchase": 1,
      "loss_number": 10,
      "least_patch": 15,
@@ -2691,7 +2691,7 @@
      "package": "SOD-123",
      "library": "expand",
      "preferred": false,
-     "stock": 1297983,
+     "stock": 1297849,
      "min_purchase": 1,
      "loss_number": 16,
      "least_patch": 20,
@@ -2739,7 +2739,7 @@
      "package": "SOD-123",
      "library": "expand",
      "preferred": false,
-     "stock": 372769,
+     "stock": 360769,
      "min_purchase": 1,
      "loss_number": 4,
      "least_patch": 15,
@@ -2787,7 +2787,7 @@
      "package": "SOD-123",
      "library": "expand",
      "preferred": false,
-     "stock": 8418,
+     "stock": 8183,
      "min_purchase": 1,
      "loss_number": 10,
      "least_patch": 20,
@@ -2964,7 +2964,7 @@
   },
   "AC1210FR-07499RL": {
    "keyword": "AC1210FR-07499RL",
-   "sha256": "b8b5b6b8aafd9078fcdcd3e6ed31fd3e2dca7cc0aad846817c4d5d27d0ae77ae",
+   "sha256": "788e17018d8a9e944c33c01c362a132b0779c410b611cb0a6d0a5eed1cdf2f2e",
    "rows": [
     {
      "code": "C230259",
@@ -3018,7 +3018,7 @@
   },
   "PTV09A-4025F-B103": {
    "keyword": "PTV09A-4025F-B103",
-   "sha256": "b46c1de16c90b316a7eb76f160cb3c805c258076d0209a5847d1e34eefb08460",
+   "sha256": "2ee89e3b7404b7dd13f518485b549fc2d77dc90853b79614416e3089e46ab356",
    "rows": [
     {
      "code": "C7262626",
@@ -3039,32 +3039,32 @@
       [
        1,
        9,
-       1.7877
+       1.7879
       ],
       [
        10,
        29,
-       1.5256
+       1.5258
       ],
       [
        30,
        99,
-       1.3807
+       1.3809
       ],
       [
        100,
        499,
-       1.2179
+       1.218
       ],
       [
        500,
        999,
-       1.1462
+       1.1464
       ],
       [
        1000,
        -1,
-       1.1137
+       1.1138
       ]
      ]
     }
@@ -3072,7 +3072,7 @@
   },
   "RT0603BRD07100KL": {
    "keyword": "RT0603BRD07100KL",
-   "sha256": "80d829f78fe1fb2a41cb9ace921307d31ab2be117143665364ec5042c08b131f",
+   "sha256": "68ca389d8bd84e6f0c8d981c2ac401bbbb19f6ddc45ccca34746b2bc464b4420",
    "rows": [
     {
      "code": "C122538",
@@ -3081,7 +3081,7 @@
      "package": "0603",
      "library": "expand",
      "preferred": false,
-     "stock": 737385,
+     "stock": 735599,
      "min_purchase": 1,
      "loss_number": 8,
      "least_patch": 20,
@@ -3126,7 +3126,7 @@
   },
   "XL-1005UWC": {
    "keyword": "XL-1005UWC",
-   "sha256": "e8a4da05374aa0f0f6544abd1c160fed10ede4ebc2e970b028191a50256dafc4",
+   "sha256": "00c7fe2a0659f1914872a97873192520f4febe29805c4b8756f0a392438027a6",
    "rows": [
     {
      "code": "C20613596",
@@ -3135,7 +3135,7 @@
      "package": "0402",
      "library": "expand",
      "preferred": false,
-     "stock": 367641,
+     "stock": 367464,
      "min_purchase": 1,
      "loss_number": 16,
      "least_patch": 20,
@@ -3314,7 +3314,7 @@
   },
   "RT0805BRD07101KL": {
    "keyword": "RT0805BRD07101KL",
-   "sha256": "604f0220a07e3c64292cde1391e86f3c311b326467521bbc5ab89437dce4e542",
+   "sha256": "4e67cd3166295ed1744baa417f4ecf341f41d147f40757b9198abf90cf417968",
    "rows": [
     {
      "code": "C7302896",
@@ -3368,7 +3368,7 @@
   },
   "AO3401A": {
    "keyword": "AO3401A",
-   "sha256": "863a2056db296283d0a86dc5b811bd1be95a38b61c3ea97c317f0c53848a3a5d",
+   "sha256": "a0f02afe21616ab4996446d239eaca55b26eb71b8e3acf1a298a85eb2939700e",
    "rows": [
     {
      "code": "C15127",
@@ -3377,7 +3377,7 @@
      "package": "SOT-23",
      "library": "base",
      "preferred": false,
-     "stock": 1728686,
+     "stock": 1697892,
      "min_purchase": 1,
      "loss_number": 4,
      "least_patch": 5,
@@ -3389,7 +3389,7 @@
       [
        1,
        49,
-       0.0788
+       0.0789
       ],
       [
        50,
@@ -3425,7 +3425,7 @@
      "package": "SOT-23",
      "library": "expand",
      "preferred": false,
-     "stock": 119038,
+     "stock": 119446,
      "min_purchase": 1,
      "loss_number": 4,
      "least_patch": 5,
@@ -3473,7 +3473,7 @@
      "package": "SOT-23",
      "library": "expand",
      "preferred": false,
-     "stock": 1017427,
+     "stock": 1006075,
      "min_purchase": 1,
      "loss_number": 8,
      "least_patch": 10,
@@ -3495,7 +3495,7 @@
       [
        600,
        2999,
-       0.0197
+       0.0198
       ],
       [
        3000,
@@ -3548,7 +3548,7 @@
       [
        500,
        2999,
-       0.0718
+       0.0719
       ],
       [
        3000,
@@ -3569,7 +3569,7 @@
      "package": "SOT-23",
      "library": "expand",
      "preferred": false,
-     "stock": 511269,
+     "stock": 503744,
      "min_purchase": 1,
      "loss_number": 6,
      "least_patch": 5,
@@ -3601,7 +3601,7 @@
       [
        9000,
        20999,
-       0.0184
+       0.0185
       ],
       [
        21000,
@@ -3713,7 +3713,7 @@
      "package": "SOT-23",
      "library": "expand",
      "preferred": false,
-     "stock": 175927,
+     "stock": 175950,
      "min_purchase": 1,
      "loss_number": 4,
      "least_patch": 5,
@@ -3740,7 +3740,7 @@
       [
        3000,
        8999,
-       0.0197
+       0.0198
       ],
       [
        9000,
@@ -3761,7 +3761,7 @@
      "package": "SOT-23",
      "library": "expand",
      "preferred": false,
-     "stock": 54009,
+     "stock": 53953,
      "min_purchase": 1,
      "loss_number": 4,
      "least_patch": 5,
@@ -3857,7 +3857,7 @@
      "package": "SOT-23-3L",
      "library": "expand",
      "preferred": false,
-     "stock": 67575,
+     "stock": 67567,
      "min_purchase": 1,
      "loss_number": 4,
      "least_patch": 5,
@@ -3905,7 +3905,7 @@
      "package": "SOT-23",
      "library": "expand",
      "preferred": false,
-     "stock": 68699,
+     "stock": 68659,
      "min_purchase": 1,
      "loss_number": 4,
      "least_patch": 5,
@@ -3917,7 +3917,7 @@
       [
        1,
        199,
-       0.0368
+       0.0369
       ],
       [
        200,
@@ -3975,7 +3975,7 @@
       [
        300,
        2999,
-       0.0394
+       0.0395
       ],
       [
        3000,
@@ -4076,7 +4076,7 @@
       [
        3000,
        8999,
-       0.0197
+       0.0198
       ],
       [
        9000,
@@ -4129,7 +4129,7 @@
       [
        3000,
        5999,
-       0.1073
+       0.1074
       ],
       [
        6000,
@@ -4220,7 +4220,7 @@
       [
        200,
        599,
-       0.0254
+       0.0255
       ],
       [
        600,
@@ -4251,7 +4251,7 @@
      "package": "SOT-23",
      "library": "expand",
      "preferred": false,
-     "stock": 209000,
+     "stock": 208996,
      "min_purchase": 1,
      "loss_number": 4,
      "least_patch": 10,
@@ -4484,7 +4484,7 @@
   },
   "AO3400A": {
    "keyword": "AO3400A",
-   "sha256": "2c485cf762c5956b32bf2fbd12e60ab79a01a4910aac4916b60b82da3c08122d",
+   "sha256": "6699f11768ed77303d86b8ec0cefc822359c49b8638e488444b2015ee091d521",
    "rows": [
     {
      "code": "C20917",
@@ -4493,7 +4493,7 @@
      "package": "SOT-23",
      "library": "base",
      "preferred": false,
-     "stock": 1377823,
+     "stock": 1360994,
      "min_purchase": 1,
      "loss_number": 4,
      "least_patch": 5,
@@ -4525,7 +4525,7 @@
       [
        3000,
        5999,
-       0.0438
+       0.0439
       ],
       [
        6000,
@@ -4563,7 +4563,7 @@
       [
        150,
        499,
-       0.0451
+       0.0452
       ],
       [
        500,
@@ -4621,7 +4621,7 @@
       [
        6000,
        8999,
-       0.0368
+       0.0369
       ],
       [
        9000,
@@ -4637,7 +4637,7 @@
      "package": "SOT-23",
      "library": "expand",
      "preferred": false,
-     "stock": 165034,
+     "stock": 165050,
      "min_purchase": 1,
      "loss_number": 4,
      "least_patch": 5,
@@ -4649,7 +4649,7 @@
       [
        1,
        99,
-       0.0622
+       0.0623
       ],
       [
        100,
@@ -4685,7 +4685,7 @@
      "package": "SOT-23",
      "library": "expand",
      "preferred": false,
-     "stock": 612366,
+     "stock": 610963,
      "min_purchase": 1,
      "loss_number": 5,
      "least_patch": 5,
@@ -4877,7 +4877,7 @@
      "package": "SOT-23",
      "library": "expand",
      "preferred": false,
-     "stock": 8497,
+     "stock": 8506,
      "min_purchase": 1,
      "loss_number": 4,
      "least_patch": 5,
@@ -5000,7 +5000,7 @@
       [
        3000,
        8999,
-       0.0184
+       0.0185
       ],
       [
        9000,
@@ -5069,7 +5069,7 @@
      "package": "SOT-23",
      "library": "expand",
      "preferred": false,
-     "stock": 139852,
+     "stock": 140032,
      "min_purchase": 1,
      "loss_number": 4,
      "least_patch": 5,
@@ -5165,7 +5165,7 @@
      "package": "SOT-23-3L",
      "library": "expand",
      "preferred": false,
-     "stock": 1938,
+     "stock": 1898,
      "min_purchase": 1,
      "loss_number": 4,
      "least_patch": 5,
@@ -5213,7 +5213,7 @@
      "package": "SOT-23",
      "library": "expand",
      "preferred": false,
-     "stock": 47584,
+     "stock": 47574,
      "min_purchase": 1,
      "loss_number": 4,
      "least_patch": 5,
@@ -5310,7 +5310,7 @@
      "library": "expand",
      "preferred": false,
      "stock": 0,
-     "min_purchase": 291,
+     "min_purchase": 290,
      "loss_number": 5,
      "least_patch": 10,
      "reel": 3000,
@@ -5326,7 +5326,7 @@
       [
        100,
        299,
-       0.0311
+       0.0312
       ],
       [
        300,
@@ -5463,7 +5463,7 @@
      "package": "SOT-23-3L",
      "library": "expand",
      "preferred": false,
-     "stock": 57638,
+     "stock": 57654,
      "min_purchase": 1,
      "loss_number": 4,
      "least_patch": 5,
@@ -5511,7 +5511,7 @@
      "package": "SOT-23",
      "library": "expand",
      "preferred": false,
-     "stock": 20527,
+     "stock": 20467,
      "min_purchase": 1,
      "loss_number": 4,
      "least_patch": 10,
@@ -5559,7 +5559,7 @@
      "package": "SOT-23",
      "library": "expand",
      "preferred": false,
-     "stock": 31188,
+     "stock": 31203,
      "min_purchase": 1,
      "loss_number": 4,
      "least_patch": 10,
@@ -5660,7 +5660,7 @@
   },
   "CC0603KRX7R9BB474": {
    "keyword": "CC0603KRX7R9BB474",
-   "sha256": "7e305f8aef773b4f3f27f267c0d910f0e24aced1022754d10597dcde5feffde5",
+   "sha256": "b322c394252a13544cee24a4085edff3fda50f548433fc43810a433cf8be0eb8",
    "rows": [
     {
      "code": "C513577",
@@ -5669,7 +5669,7 @@
      "package": "0603",
      "library": "expand",
      "preferred": false,
-     "stock": 1436975,
+     "stock": 1430683,
      "min_purchase": 1,
      "loss_number": 6,
      "least_patch": 20,
@@ -5714,7 +5714,7 @@
   },
   "CL10B103KB8NNNC": {
    "keyword": "CL10B103KB8NNNC",
-   "sha256": "a4f95956a56420ab5253c1def7e9ada233c58386ab5fde88a31fa139b9035c77",
+   "sha256": "e4f7e43608efd4c15de4f92a000d4a0b312b3700306f4d0d19e7ab8c65d2ed07",
    "rows": [
     {
      "code": "C5137477",
@@ -5723,7 +5723,7 @@
      "package": "0603",
      "library": "expand",
      "preferred": false,
-     "stock": 2972343,
+     "stock": 2970703,
      "min_purchase": 1,
      "loss_number": 10,
      "least_patch": 20,
@@ -5771,7 +5771,7 @@
      "package": "0603",
      "library": "expand",
      "preferred": false,
-     "stock": 1082831,
+     "stock": 1068956,
      "min_purchase": 1,
      "loss_number": 16,
      "least_patch": 20,
@@ -5816,7 +5816,7 @@
   },
   "RC0603FR-07220KL": {
    "keyword": "RC0603FR-07220KL",
-   "sha256": "696edc4bddab7653ea0cb27d2090f8740c79389913007d9b85d0800b43bdeb33",
+   "sha256": "585092da994f380b54564ece5a439f26265d57e7edefda3be4b3185d7dfa60a3",
    "rows": [
     {
      "code": "C123420",
@@ -5825,7 +5825,7 @@
      "package": "0603",
      "library": "expand",
      "preferred": false,
-     "stock": 666945,
+     "stock": 667075,
      "min_purchase": 1,
      "loss_number": 10,
      "least_patch": 20,
@@ -5870,7 +5870,7 @@
   },
   "BAS16GWX": {
    "keyword": "BAS16GWX",
-   "sha256": "50053ddfe2541478156443b92d3a4574b84440b09a3de37cc7eb35ba2a4e4842",
+   "sha256": "84ffb4af52219566107988300669304eb6c0fc8024620937dac35bc8db6b93f7",
    "rows": [
     {
      "code": "C179340",
@@ -5924,7 +5924,7 @@
   },
   "BAS16GW": {
    "keyword": "BAS16GW",
-   "sha256": "a3ccffb00caa78261489c46699644bf538c2969e61a26020d66f6c51c8dbef5a",
+   "sha256": "fe69a50716e218f3f36a9ac66e9ee3c2e78fdc406c6b5717fa87a9b8a752fed2",
    "rows": [
     {
      "code": "C2840483",
@@ -6069,32 +6069,32 @@
       [
        1,
        9,
-       0.9622
+       0.9624
       ],
       [
        10,
        29,
-       0.8629
+       0.8631
       ],
       [
        30,
        99,
-       0.819
+       0.8191
       ],
       [
        100,
        499,
-       0.7669
+       0.767
       ],
       [
        500,
        999,
-       0.7425
+       0.7426
       ],
       [
        1000,
        -1,
-       0.7278
+       0.7279
       ]
      ]
     },
@@ -6117,32 +6117,32 @@
       [
        1,
        9,
-       3.2513
+       3.2518
       ],
       [
        10,
        29,
-       3.2513
+       3.2518
       ],
       [
        30,
        199,
-       3.2513
+       3.2518
       ],
       [
        200,
        499,
-       1.2976
+       1.2978
       ],
       [
        500,
        999,
-       1.2537
+       1.2539
       ],
       [
        1000,
        -1,
-       1.2325
+       1.2327
       ]
      ]
     },
@@ -6165,32 +6165,32 @@
       [
        1,
        9,
-       2.8443
+       2.8447
       ],
       [
        10,
        29,
-       2.8443
+       2.8447
       ],
       [
        30,
        199,
-       2.8443
+       2.8447
       ],
       [
        200,
        499,
-       1.1348
+       1.135
       ],
       [
        500,
        999,
-       1.0974
+       1.0975
       ],
       [
        1000,
        -1,
-       1.0795
+       1.0796
       ]
      ]
     }
@@ -6198,7 +6198,7 @@
   },
   "1N4148W": {
    "keyword": "1N4148W",
-   "sha256": "0a259c3af13d36642d686a5bc74dff52978cd604560c3c6967f2dde049a14295",
+   "sha256": "85ac59b1a3c5bc2aab61351ddafb2468920634669146bbe3a122f85228974deb",
    "rows": [
     {
      "code": "C2099",
@@ -6207,7 +6207,7 @@
      "package": "SOD-123",
      "library": "expand",
      "preferred": false,
-     "stock": 1037856,
+     "stock": 1021110,
      "min_purchase": 1,
      "loss_number": 16,
      "least_patch": 15,
@@ -6255,7 +6255,7 @@
      "package": "SOD-123",
      "library": "expand",
      "preferred": false,
-     "stock": 88883,
+     "stock": 88858,
      "min_purchase": 1,
      "loss_number": 10,
      "least_patch": 15,
@@ -6351,7 +6351,7 @@
      "package": "SOD-123",
      "library": "base",
      "preferred": false,
-     "stock": 2942130,
+     "stock": 2948259,
      "min_purchase": 1,
      "loss_number": 14,
      "least_patch": 15,
@@ -6399,7 +6399,7 @@
      "package": "SOD-123",
      "library": "expand",
      "preferred": false,
-     "stock": 8418,
+     "stock": 8183,
      "min_purchase": 1,
      "loss_number": 10,
      "least_patch": 20,
@@ -6447,7 +6447,7 @@
      "package": "SOD-123",
      "library": "expand",
      "preferred": false,
-     "stock": 911250,
+     "stock": 910805,
      "min_purchase": 1,
      "loss_number": 12,
      "least_patch": 15,
@@ -6591,7 +6591,7 @@
      "package": "SOD-123",
      "library": "expand",
      "preferred": false,
-     "stock": 365763,
+     "stock": 365609,
      "min_purchase": 1,
      "loss_number": 10,
      "least_patch": 20,
@@ -6651,12 +6651,12 @@
       [
        1,
        49,
-       0.325
+       0.3251
       ],
       [
        50,
        149,
-       0.261
+       0.2611
       ],
       [
        150,
@@ -6671,7 +6671,7 @@
       [
        2500,
        4999,
-       0.1843
+       0.1844
       ],
       [
        5000,
@@ -6783,7 +6783,7 @@
      "package": "SOD-123",
      "library": "expand",
      "preferred": false,
-     "stock": 10071,
+     "stock": 10031,
      "min_purchase": 1,
      "loss_number": 8,
      "least_patch": 15,
@@ -6879,7 +6879,7 @@
      "package": "SOD-123",
      "library": "expand",
      "preferred": false,
-     "stock": 233796,
+     "stock": 233781,
      "min_purchase": 1,
      "loss_number": 10,
      "least_patch": 15,
@@ -6975,7 +6975,7 @@
      "package": "SOD-123",
      "library": "expand",
      "preferred": false,
-     "stock": 94128,
+     "stock": 94126,
      "min_purchase": 1,
      "loss_number": 8,
      "least_patch": 20,
@@ -7215,7 +7215,7 @@
      "package": "SOD-123",
      "library": "expand",
      "preferred": false,
-     "stock": 75187,
+     "stock": 75201,
      "min_purchase": 1,
      "loss_number": 10,
      "least_patch": 20,
@@ -7404,7 +7404,7 @@
   },
   "1N4148WS": {
    "keyword": "1N4148WS",
-   "sha256": "ebb0c4825ff1f7ce0cfe91f54bfd27b8f4475e1e8e6698075fae819df607e2b2",
+   "sha256": "491dec11f0da18841d90e2eac5a519436ad15bcd2aebe74d1bcba074e764e45b",
    "rows": [
     {
      "code": "C2128",
@@ -7413,7 +7413,7 @@
      "package": "SOD-323",
      "library": "base",
      "preferred": false,
-     "stock": 4748407,
+     "stock": 4695523,
      "min_purchase": 1,
      "loss_number": 12,
      "least_patch": 20,
@@ -7509,7 +7509,7 @@
      "package": "SOD-323",
      "library": "expand",
      "preferred": false,
-     "stock": 491682,
+     "stock": 489552,
      "min_purchase": 1,
      "loss_number": 10,
      "least_patch": 20,
@@ -7605,7 +7605,7 @@
      "package": "SOD-323",
      "library": "expand",
      "preferred": false,
-     "stock": 252666,
+     "stock": 252496,
      "min_purchase": 1,
      "loss_number": 10,
      "least_patch": 20,
@@ -7617,7 +7617,7 @@
       [
        1,
        999,
-       0.0085
+       0.0086
       ],
       [
        1000,
@@ -7653,7 +7653,7 @@
      "package": "SOD-323",
      "library": "expand",
      "preferred": false,
-     "stock": 48566,
+     "stock": 45566,
      "min_purchase": 1,
      "loss_number": 6,
      "least_patch": 20,
@@ -7749,7 +7749,7 @@
      "package": "SOD-323",
      "library": "expand",
      "preferred": false,
-     "stock": 60041,
+     "stock": 60003,
      "min_purchase": 1,
      "loss_number": 4,
      "least_patch": 5,
@@ -7809,7 +7809,7 @@
       [
        1,
        9,
-       0.5715
+       0.5716
       ],
       [
        10,
@@ -7824,7 +7824,7 @@
       [
        100,
        499,
-       0.3517
+       0.3518
       ],
       [
        500,
@@ -7845,7 +7845,7 @@
      "package": "SOD-323",
      "library": "expand",
      "preferred": false,
-     "stock": 251164,
+     "stock": 250647,
      "min_purchase": 1,
      "loss_number": 4,
      "least_patch": 5,
@@ -7862,7 +7862,7 @@
       [
        100,
        299,
-       0.0508
+       0.0509
       ],
       [
        300,
@@ -7905,7 +7905,7 @@
       [
        1,
        49,
-       0.1661
+       0.1662
       ],
       [
        50,
@@ -7989,7 +7989,7 @@
      "package": "SOD-323",
      "library": "expand",
      "preferred": false,
-     "stock": 235434,
+     "stock": 235279,
      "min_purchase": 1,
      "loss_number": 10,
      "least_patch": 20,
@@ -8246,7 +8246,7 @@
       [
        50,
        149,
-       0.1309
+       0.131
       ],
       [
        150,
@@ -8610,7 +8610,7 @@
   },
   "BAS316": {
    "keyword": "BAS316",
-   "sha256": "d6f67c60456c4bb6aa49f53263df7664bb085a53e5ff1b9126b73c95ade8ecf7",
+   "sha256": "756b0ce0443f6fcafd07899dbf34e8e59413354d61eab3c6ecbfbb0fb4b02eef",
    "rows": [
     {
      "code": "C8488",
@@ -8619,7 +8619,7 @@
      "package": "SOD-323",
      "library": "expand",
      "preferred": false,
-     "stock": 21452,
+     "stock": 21402,
      "min_purchase": 1,
      "loss_number": 6,
      "least_patch": 20,
@@ -8679,32 +8679,32 @@
       [
        1,
        499,
-       0.0153
+       0.0152
       ],
       [
        500,
        2999,
-       0.0122
+       0.0121
       ],
       [
        3000,
        5999,
-       0.0085
+       0.0084
       ],
       [
        6000,
        23999,
-       0.0075
+       0.0074
       ],
       [
        24000,
        50999,
-       0.0066
+       0.0065
       ],
       [
        51000,
        -1,
-       0.0061
+       0.006
       ]
      ]
     },
@@ -8715,7 +8715,7 @@
      "package": "SOD-323",
      "library": "expand",
      "preferred": false,
-     "stock": 485543,
+     "stock": 485333,
      "min_purchase": 1,
      "loss_number": 10,
      "least_patch": 20,
@@ -8763,7 +8763,7 @@
      "package": "SOD-323",
      "library": "expand",
      "preferred": false,
-     "stock": 59661,
+     "stock": 59626,
      "min_purchase": 1,
      "loss_number": 10,
      "least_patch": 20,
@@ -9531,7 +9531,7 @@
      "package": "SOD-323",
      "library": "expand",
      "preferred": true,
-     "stock": 741869,
+     "stock": 742241,
      "min_purchase": 1,
      "loss_number": 10,
      "least_patch": 20,
@@ -9676,7 +9676,7 @@
      "library": "expand",
      "preferred": false,
      "stock": 0,
-     "min_purchase": 356,
+     "min_purchase": 354,
      "loss_number": 6,
      "least_patch": 20,
      "reel": 3000,
@@ -9692,7 +9692,7 @@
       [
        200,
        599,
-       0.0254
+       0.0255
       ],
       [
        600,
@@ -9821,7 +9821,7 @@
   },
   "ACASA1003": {
    "keyword": "ACASA1003",
-   "sha256": "168610365536de1e204d28bb490a470fa32e2cbc36b509d1834b289cb716e450",
+   "sha256": "c7f8c60022b07317f0688eba6c1fbfccc1c88d691cd031c9b0a13dcad45a194b",
    "rows": [
     {
      "code": "C1731054",
@@ -9842,22 +9842,22 @@
       [
        1,
        9,
-       0.889
+       0.8891
       ],
       [
        10,
        11,
-       0.889
+       0.8891
       ],
       [
        12,
        199,
-       0.889
+       0.8891
       ],
       [
        200,
        499,
-       0.3452
+       0.3453
       ],
       [
        500,
@@ -9890,17 +9890,17 @@
       [
        1,
        9,
-       0.2636
+       0.2637
       ],
       [
        10,
        11,
-       0.2636
+       0.2637
       ],
       [
        12,
        199,
-       0.2636
+       0.2637
       ],
       [
        200,
@@ -9938,17 +9938,17 @@
       [
        1,
        9,
-       0.9818
+       0.9819
       ],
       [
        10,
        29,
-       0.7946
+       0.7947
       ],
       [
        30,
        99,
-       0.7018
+       0.7019
       ],
       [
        100,
@@ -9958,12 +9958,12 @@
       [
        500,
        999,
-       0.552
+       0.5521
       ],
       [
        1000,
        -1,
-       0.5243
+       0.5244
       ]
      ]
     },
@@ -9986,17 +9986,17 @@
       [
        1,
        9,
-       0.6187
+       0.6188
       ],
       [
        10,
        11,
-       0.6187
+       0.6188
       ],
       [
        12,
        199,
-       0.6187
+       0.6188
       ],
       [
        200,
@@ -10006,7 +10006,7 @@
       [
        500,
        999,
-       0.2312
+       0.2313
       ],
       [
        1000,
@@ -10034,17 +10034,17 @@
       [
        1,
        9,
-       0.7864
+       0.7865
       ],
       [
        10,
        11,
-       0.7864
+       0.7865
       ],
       [
        12,
        199,
-       0.7864
+       0.7865
       ],
       [
        200,
@@ -10054,12 +10054,12 @@
       [
        500,
        999,
-       0.2947
+       0.2948
       ],
       [
        1000,
        -1,
-       0.2898
+       0.2899
       ]
      ]
     },
@@ -10082,32 +10082,32 @@
       [
        1,
        9,
-       1.1478
+       1.148
       ],
       [
        10,
        29,
-       0.9395
+       0.9396
       ],
       [
        30,
        99,
-       0.8255
+       0.8256
       ],
       [
        100,
        499,
-       0.6969
+       0.697
       ],
       [
        500,
        999,
-       0.6399
+       0.64
       ],
       [
        1000,
        -1,
-       0.6138
+       0.6139
       ]
      ]
     }
@@ -10115,7 +10115,7 @@
   },
   "ACASN1003": {
    "keyword": "ACASN1003",
-   "sha256": "72fc51934615606fe6848e99ef15a1944792e66b0a1dc11b8f405aa72d3a9310",
+   "sha256": "7a4bb3fe17783950ba37214b332ca108f1d26875d8f95edff195ed10cff2f17a",
    "rows": [
     {
      "code": "C1732388",
@@ -10136,32 +10136,32 @@
       [
        1,
        9,
-       3.1781
+       3.1785
       ],
       [
        10,
        29,
-       3.1032
+       3.1036
       ],
       [
        30,
        99,
-       3.0527
+       3.0532
       ],
       [
        100,
        101,
-       3.0022
+       3.0027
       ],
       [
        102,
        103,
-       3.0022
+       3.0027
       ],
       [
        104,
        -1,
-       3.0022
+       3.0027
       ]
      ]
     }
@@ -10169,7 +10169,7 @@
   },
   "MORNTA1003QT5": {
    "keyword": "MORNTA1003QT5",
-   "sha256": "40ae7d68f3243fcdd0b25ace076ebbab7bb52267ed043d530a7196a50ca22550",
+   "sha256": "8e81f641e907f595c625e0bad8ab22bd28154672c2c17eceab9114b757a72a03",
    "rows": [
     {
      "code": "C1731669",
@@ -10190,32 +10190,32 @@
       [
        1,
        9,
-       4.8354
+       4.8362
       ],
       [
        10,
        11,
-       4.8354
+       4.8362
       ],
       [
        12,
        199,
-       4.8354
+       4.8362
       ],
       [
        200,
        499,
-       1.8723
+       1.8726
       ],
       [
        500,
        999,
-       1.8056
+       1.8059
       ],
       [
        1000,
        -1,
-       1.773
+       1.7733
       ]
      ]
     }
@@ -10223,7 +10223,7 @@
   },
   "RM2012B-104/104-NWXL10": {
    "keyword": "RM2012B-104/104-NWXL10",
-   "sha256": "02e85a8bcb673ef32871a87f8df5c611cef2f54f8327af186a5504f03f3be1fe",
+   "sha256": "916643372cfd573bfa7db8a2b1a965d2768d2e266eb81fd86eddf35342c6c3de",
    "rows": [
     {
      "code": "C1739807",
@@ -10244,32 +10244,32 @@
       [
        1,
        9,
-       2.3868
+       2.3872
       ],
       [
        10,
        11,
-       2.3868
+       2.3872
       ],
       [
        12,
        199,
-       2.3868
+       2.3872
       ],
       [
        200,
        499,
-       0.9232
+       0.9233
       ],
       [
        500,
        999,
-       0.8922
+       0.8924
       ],
       [
        1000,
        -1,
-       0.876
+       0.8761
       ]
      ]
     }
@@ -10277,7 +10277,7 @@
   },
   "LT5400": {
    "keyword": "LT5400",
-   "sha256": "8383d5e87fa25aec330f25335558d5522fae0c39675ee25542636a44986c58e4",
+   "sha256": "3588fc4d23fc97fb6bac53f9f0f3ffb1946068c7e1fb804b1489d519d65cc156",
    "rows": [
     {
      "code": "C9900305065",
@@ -10466,32 +10466,32 @@
       [
        1,
        9,
-       11.7222
+       11.724
       ],
       [
        10,
        29,
-       11.3331
+       11.3348
       ],
       [
        30,
        99,
-       11.3331
+       11.3348
       ],
       [
        100,
        499,
-       11.3331
+       11.3348
       ],
       [
        500,
        999,
-       11.3331
+       11.3348
       ],
       [
        1000,
        -1,
-       11.3331
+       11.3348
       ]
      ]
     },
@@ -10514,32 +10514,32 @@
       [
        1,
        9,
-       16.442
+       16.4445
       ],
       [
        10,
        29,
-       15.7534
+       15.7557
       ],
       [
        30,
        99,
-       14.5583
+       14.5605
       ],
       [
        100,
        101,
-       13.5164
+       13.5184
       ],
       [
        102,
        103,
-       13.5164
+       13.5184
       ],
       [
        104,
        -1,
-       13.5164
+       13.5184
       ]
      ]
     },
@@ -10562,32 +10562,32 @@
       [
        1,
        9,
-       10.7714
+       10.773
       ],
       [
        10,
        29,
-       10.4084
+       10.4099
       ],
       [
        30,
        99,
-       10.4084
+       10.4099
       ],
       [
        100,
        499,
-       10.4084
+       10.4099
       ],
       [
        500,
        999,
-       10.4084
+       10.4099
       ],
       [
        1000,
        -1,
-       10.4084
+       10.4099
       ]
      ]
     },
@@ -10610,32 +10610,32 @@
       [
        1,
        9,
-       13.2852
+       13.2872
       ],
       [
        10,
        29,
-       12.66
+       12.6619
       ],
       [
        30,
        99,
-       11.579
+       11.5807
       ],
       [
        100,
        101,
-       10.6363
+       10.6379
       ],
       [
        102,
        103,
-       10.6363
+       10.6379
       ],
       [
        104,
        -1,
-       10.6363
+       10.6379
       ]
      ]
     },
@@ -10658,32 +10658,32 @@
       [
        1,
        9,
-       16.3981
+       16.4005
       ],
       [
        10,
        29,
-       15.628
+       15.6303
       ],
       [
        30,
        99,
-       14.2946
+       14.2967
       ],
       [
        100,
        101,
-       13.1321
+       13.1341
       ],
       [
        102,
        103,
-       13.1321
+       13.1341
       ],
       [
        104,
        -1,
-       13.1321
+       13.1341
       ]
      ]
     },
@@ -10706,32 +10706,32 @@
       [
        1,
        9,
-       14.4558
+       14.4579
       ],
       [
        10,
        29,
-       13.7671
+       13.7692
       ],
       [
        30,
        99,
-       12.5753
+       12.5772
       ],
       [
        100,
        101,
-       11.5366
+       11.5384
       ],
       [
        102,
        103,
-       11.5366
+       11.5384
       ],
       [
        104,
        -1,
-       11.5366
+       11.5384
       ]
      ]
     },
@@ -10754,32 +10754,32 @@
       [
        1,
        9,
-       15.9943
+       15.9967
       ],
       [
        10,
        29,
-       15.4733
+       15.4756
       ],
       [
        30,
        99,
-       15.4733
+       15.4756
       ],
       [
        100,
        499,
-       15.4733
+       15.4756
       ],
       [
        500,
        999,
-       15.4733
+       15.4756
       ],
       [
        1000,
        -1,
-       15.4733
+       15.4756
       ]
      ]
     },
@@ -10790,7 +10790,7 @@
      "package": "EMSOP-8-EP",
      "library": "expand",
      "preferred": false,
-     "stock": 39,
+     "stock": 35,
      "min_purchase": 1,
      "loss_number": 0,
      "least_patch": 0,
@@ -10802,32 +10802,32 @@
       [
        1,
        9,
-       16.7514
+       16.7539
       ],
       [
        10,
        29,
-       15.9406
+       15.943
       ],
       [
        30,
        99,
-       14.5372
+       14.5394
       ],
       [
        100,
        101,
-       13.3112
+       13.3132
       ],
       [
        102,
        103,
-       13.3112
+       13.3132
       ],
       [
        104,
        -1,
-       13.3112
+       13.3132
       ]
      ]
     },
@@ -10850,32 +10850,32 @@
       [
        1,
        9,
-       15.4245
+       15.4268
       ],
       [
        10,
        29,
-       14.6805
+       14.6826
       ],
       [
        30,
        99,
-       13.3894
+       13.3914
       ],
       [
        100,
        101,
-       12.2644
+       12.2662
       ],
       [
        102,
        103,
-       12.2644
+       12.2662
       ],
       [
        104,
        -1,
-       12.2644
+       12.2662
       ]
      ]
     },
@@ -10886,7 +10886,7 @@
      "package": "MSOP-8",
      "library": "expand",
      "preferred": false,
-     "stock": 13,
+     "stock": 18,
      "min_purchase": 1,
      "loss_number": 0,
      "least_patch": 0,
@@ -10898,32 +10898,32 @@
       [
        1,
        9,
-       12.0902
+       12.092
       ],
       [
        10,
        29,
-       10.2537
+       10.2552
       ],
       [
        30,
        99,
-       9.1352
+       9.1366
       ],
       [
        100,
        101,
-       8.1974
+       8.1987
       ],
       [
        102,
        103,
-       8.1974
+       8.1987
       ],
       [
        104,
        -1,
-       8.1974
+       8.1987
       ]
      ]
     },
@@ -10946,32 +10946,32 @@
       [
        1,
        9,
-       18.8597
+       18.8626
       ],
       [
        10,
        29,
-       18.2948
+       18.2975
       ],
       [
        30,
        99,
-       18.2948
+       18.2975
       ],
       [
        100,
        499,
-       18.2948
+       18.2975
       ],
       [
        500,
        999,
-       18.2948
+       18.2975
       ],
       [
        1000,
        -1,
-       18.2948
+       18.2975
       ]
      ]
     },
@@ -10994,32 +10994,32 @@
       [
        1,
        9,
-       14.7765
+       14.7787
       ],
       [
        10,
        29,
-       14.026
+       14.0281
       ],
       [
        30,
        99,
-       12.7251
+       12.727
       ],
       [
        100,
        101,
-       11.5904
+       11.5921
       ],
       [
        102,
        103,
-       11.5904
+       11.5921
       ],
       [
        104,
        -1,
-       11.5904
+       11.5921
       ]
      ]
     },
@@ -11042,32 +11042,32 @@
       [
        1,
        9,
-       10.8398
+       10.8414
       ],
       [
        10,
        11,
-       10.4865
+       10.4881
       ],
       [
        12,
        13,
-       10.4865
+       10.4881
       ],
       [
        14,
        15,
-       10.4865
+       10.4881
       ],
       [
        16,
        17,
-       10.4865
+       10.4881
       ],
       [
        18,
        -1,
-       10.4865
+       10.4881
       ]
      ]
     },
@@ -11078,7 +11078,7 @@
      "package": "MSOP-8-EP",
      "library": "expand",
      "preferred": false,
-     "stock": 8,
+     "stock": 4,
      "min_purchase": 1,
      "loss_number": 0,
      "least_patch": 0,
@@ -11090,32 +11090,32 @@
       [
        1,
        9,
-       14.2539
+       14.256
       ],
       [
        10,
        49,
-       13.5652
+       13.5672
       ],
       [
        50,
        99,
-       12.3735
+       12.3753
       ],
       [
        100,
        101,
-       11.3331
+       11.3348
       ],
       [
        102,
        103,
-       11.3331
+       11.3348
       ],
       [
        104,
        -1,
-       11.3331
+       11.3348
       ]
      ]
     },
@@ -11138,32 +11138,32 @@
       [
        1,
        9,
-       12.787
+       12.7889
       ],
       [
        10,
        11,
-       12.3637
+       12.3655
       ],
       [
        12,
        13,
-       12.3637
+       12.3655
       ],
       [
        14,
        15,
-       12.3637
+       12.3655
       ],
       [
        16,
        17,
-       12.3637
+       12.3655
       ],
       [
        18,
        -1,
-       12.3637
+       12.3655
       ]
      ]
     },
@@ -11186,32 +11186,32 @@
       [
        1,
        9,
-       12.8586
+       12.8606
       ],
       [
        10,
        29,
-       11.058
+       11.0596
       ],
       [
        30,
        99,
-       9.9606
+       9.9621
       ],
       [
        100,
        101,
-       9.0408
+       9.0421
       ],
       [
        102,
        103,
-       9.0408
+       9.0421
       ],
       [
        104,
        -1,
-       9.0408
+       9.0421
       ]
      ]
     },
@@ -11234,32 +11234,32 @@
       [
        1,
        9,
-       12.5884
+       12.5903
       ],
       [
        10,
        29,
-       10.8072
+       10.8089
       ],
       [
        30,
        99,
-       9.7197
+       9.7211
       ],
       [
        100,
        101,
-       8.8096
+       8.8109
       ],
       [
        102,
        103,
-       8.8096
+       8.8109
       ],
       [
        104,
        -1,
-       8.8096
+       8.8109
       ]
      ]
     },
@@ -11282,32 +11282,32 @@
       [
        1,
        9,
-       17.23
+       17.2326
       ],
       [
        10,
        29,
-       16.4111
+       16.4136
       ],
       [
        30,
        99,
-       14.9898
+       14.992
       ],
       [
        100,
        101,
-       13.7508
+       13.7529
       ],
       [
        102,
        103,
-       13.7508
+       13.7529
       ],
       [
        104,
        -1,
-       13.7508
+       13.7529
       ]
      ]
     },
@@ -11330,32 +11330,32 @@
       [
        1,
        9,
-       14.3646
+       14.3668
       ],
       [
        10,
        29,
-       13.7394
+       13.7415
       ],
       [
        30,
        99,
-       12.6551
+       12.657
       ],
       [
        100,
        101,
-       11.7108
+       11.7126
       ],
       [
        102,
        103,
-       11.7108
+       11.7126
       ],
       [
        104,
        -1,
-       11.7108
+       11.7126
       ]
      ]
     }
@@ -11363,7 +11363,7 @@
   },
   "RT0603BRB07100KL": {
    "keyword": "RT0603BRB07100KL",
-   "sha256": "da4d2847cd92b606c089d2cf15390b3fab282df503af9582b7d3d680edde2eda",
+   "sha256": "fcb96f8acbd0c3b8de85be77dd1a2aa19b84a443b3ed285e2045cc9871a2e972",
    "rows": [
     {
      "code": "C860056",
@@ -11404,7 +11404,7 @@
       [
        2500,
        4999,
-       0.0902
+       0.0903
       ],
       [
        5000,
@@ -11417,7 +11417,7 @@
   },
   "RT0603WRD07100KL": {
    "keyword": "RT0603WRD07100KL",
-   "sha256": "548dedb6f1d35a074e5d906898d9ccb2970c06ae9101b9d15b43ff4a4094627a",
+   "sha256": "ea0675d8b1dfcd20613be686f944d4b197f349ab4bacd7775ef2e9ea76a4d72d",
    "rows": [
     {
      "code": "C1722128",
@@ -11463,7 +11463,7 @@
       [
        1000,
        -1,
-       0.0863
+       0.0864
       ]
      ]
     }
@@ -11471,7 +11471,7 @@
   },
   "RT0603WRB07100KL": {
    "keyword": "RT0603WRB07100KL",
-   "sha256": "cfc55a3129cb5ca5b987750d5595b2070889120b1a4da960a37f96c8ea0d6bf0",
+   "sha256": "99715005871d242293c66bfae9bddb39d83783259c589c86bcc7ae524d559498",
    "rows": [
     {
      "code": "C863991",
@@ -11492,17 +11492,17 @@
       [
        1,
        9,
-       0.692
+       0.6921
       ],
       [
        10,
        11,
-       0.692
+       0.6921
       ],
       [
        12,
        199,
-       0.692
+       0.6921
       ],
       [
        200,
@@ -11512,12 +11512,12 @@
       [
        500,
        999,
-       0.2589
+       0.259
       ],
       [
        1000,
        -1,
-       0.254
+       0.2541
       ]
      ]
     }
@@ -11525,7 +11525,7 @@
   },
   "RT0603WRC07100KL": {
    "keyword": "RT0603WRC07100KL",
-   "sha256": "e72533e648d985c89c82d2ea3dbc8ed1691eab028c49a3c37ef8e92590bc1237",
+   "sha256": "1ba47f428d4dbed9b14d8d714dcebc3e97d4cdb4832f22c0871f72330d7cfe69",
    "rows": [
     {
      "code": "C1730626",
@@ -11546,17 +11546,17 @@
       [
        1,
        9,
-       0.3162
+       0.3163
       ],
       [
        10,
        11,
-       0.3162
+       0.3163
       ],
       [
        12,
        199,
-       0.3162
+       0.3163
       ],
       [
        200,
@@ -11579,7 +11579,7 @@
   },
   "FRC32C2B": {
    "keyword": "FRC32C2B",
-   "sha256": "8527467117bc8db2d540174a03d3131b22b11fbc1768e28f2c73ad64201257f5",
+   "sha256": "816a7b5558134c1864a69f8091898b5e166bbf64393213e5c3c0f799684392b6",
    "rows": [
     {
      "code": "C3920628",
@@ -12113,7 +12113,7 @@
   },
   "fuse resistor": {
    "keyword": "fuse resistor",
-   "sha256": "78cf0aa0a17f157620d492624afae7ee702915ae08564d42db2a741592622816",
+   "sha256": "e96fbae3d0eadafed3bb75906726aeffb02bdb8b9b7799eddf4ec4a3d6df60d6",
    "rows": [
     {
      "code": "C140538",
@@ -12134,27 +12134,27 @@
       [
        1,
        49,
-       0.0857
+       0.0624
       ],
       [
        50,
        149,
-       0.0684
+       0.0553
       ],
       [
        150,
        499,
-       0.06
+       0.0517
       ],
       [
        500,
        1999,
-       0.0535
+       0.0489
       ],
       [
        2000,
        3999,
-       0.0455
+       0.044
       ],
       [
        4000,
@@ -12240,7 +12240,7 @@
       [
        150,
        499,
-       0.0622
+       0.0623
       ],
       [
        500,
@@ -12250,7 +12250,7 @@
       [
        2000,
        3999,
-       0.0451
+       0.0452
       ],
       [
        4000,
@@ -12283,7 +12283,7 @@
       [
        50,
        149,
-       0.0622
+       0.0623
       ],
       [
        150,
@@ -12303,7 +12303,7 @@
       [
        4000,
        -1,
-       0.0394
+       0.0395
       ]
      ]
     },
@@ -12336,7 +12336,7 @@
       [
        150,
        499,
-       0.0495
+       0.0496
       ],
       [
        500,
@@ -12374,7 +12374,7 @@
       [
        1,
        49,
-       0.0858
+       0.0859
       ],
       [
        50,
@@ -12470,32 +12470,32 @@
       [
        1,
        9,
-       1.519
+       1.5193
       ],
       [
        10,
        29,
-       1.2667
+       1.2669
       ],
       [
        30,
        99,
-       1.1283
+       1.1285
       ],
       [
        100,
        499,
-       0.9704
+       0.9705
       ],
       [
        500,
        999,
-       0.9004
+       0.9005
       ],
       [
        1000,
        -1,
-       0.8694
+       0.8696
       ]
      ]
     },
@@ -12518,12 +12518,12 @@
       [
        1,
        49,
-       0.7555
+       0.7556
       ],
       [
        50,
        149,
-       0.6155
+       0.6156
       ],
       [
        150,
@@ -12538,7 +12538,7 @@
       [
        2000,
        4999,
-       0.4347
+       0.4348
       ],
       [
        5000,
@@ -12566,12 +12566,12 @@
       [
        1,
        49,
-       0.303
+       0.3031
       ],
       [
        50,
        149,
-       0.2348
+       0.2349
       ],
       [
        150,
@@ -12581,7 +12581,7 @@
       [
        1000,
        1999,
-       0.1692
+       0.1693
       ],
       [
        2000,
@@ -12614,17 +12614,17 @@
       [
        1,
        49,
-       0.389
+       0.3891
       ],
       [
        50,
        149,
-       0.3126
+       0.3127
       ],
       [
        150,
        999,
-       0.2799
+       0.28
       ],
       [
        1000,
@@ -12662,7 +12662,7 @@
       [
        1,
        49,
-       0.1861
+       0.1862
       ],
       [
        50,
@@ -12698,7 +12698,7 @@
      "package": "Plugin,D2.8xL7.1mm",
      "library": "expand",
      "preferred": false,
-     "stock": 682,
+     "stock": 684,
      "min_purchase": 1,
      "loss_number": 0,
      "least_patch": 2,
@@ -12710,17 +12710,17 @@
       [
        1,
        9,
-       0.5813
+       0.5814
       ],
       [
        10,
        29,
-       0.4608
+       0.4609
       ],
       [
        30,
        99,
-       0.4087
+       0.4088
       ],
       [
        100,
@@ -12735,7 +12735,7 @@
       [
        1000,
        -1,
-       0.2833
+       0.2834
       ]
      ]
     },
@@ -12746,7 +12746,7 @@
      "package": "Plugin,D2.8xL7.1mm",
      "library": "expand",
      "preferred": false,
-     "stock": 5729,
+     "stock": 5731,
      "min_purchase": 1,
      "loss_number": 0,
      "least_patch": 2,
@@ -12763,7 +12763,7 @@
       [
        50,
        149,
-       0.155
+       0.1551
       ],
       [
        150,
@@ -12806,32 +12806,32 @@
       [
        1,
        9,
-       1.2488
+       1.249
       ],
       [
        10,
        29,
-       1.055
+       1.0552
       ],
       [
        30,
        99,
-       0.959
+       0.9591
       ],
       [
        100,
        499,
-       0.8629
+       0.8631
       ],
       [
        500,
        999,
-       0.8043
+       0.8044
       ],
       [
        1000,
        -1,
-       0.775
+       0.7751
       ]
      ]
     },
@@ -12842,7 +12842,7 @@
      "package": "Plugin,D2.8xL7.1mm",
      "library": "expand",
      "preferred": false,
-     "stock": 21538,
+     "stock": 18538,
      "min_purchase": 1,
      "loss_number": 0,
      "least_patch": 2,
@@ -12869,7 +12869,7 @@
       [
        500,
        2499,
-       0.204
+       0.2041
       ],
       [
        2500,
@@ -12902,12 +12902,12 @@
       [
        1,
        49,
-       0.2815
+       0.2816
       ],
       [
        50,
        149,
-       0.2229
+       0.223
       ],
       [
        150,
@@ -12917,12 +12917,12 @@
       [
        500,
        2499,
-       0.1663
+       0.1664
       ],
       [
        2500,
        4999,
-       0.1524
+       0.1525
       ],
       [
        5000,
@@ -12960,7 +12960,7 @@
       [
        150,
        499,
-       0.2641
+       0.2642
       ],
       [
        500,
@@ -13018,7 +13018,7 @@
       [
        2000,
        4999,
-       0.1187
+       0.1188
       ],
       [
        5000,
@@ -13034,7 +13034,7 @@
      "package": "Plugin,D2.8xL7.1mm",
      "library": "expand",
      "preferred": false,
-     "stock": 4338,
+     "stock": 4342,
      "min_purchase": 1,
      "loss_number": 0,
      "least_patch": 2,
@@ -13046,7 +13046,7 @@
       [
        1,
        49,
-       0.2457
+       0.2458
       ],
       [
        50,
@@ -13094,12 +13094,12 @@
       [
        1,
        49,
-       0.184
+       0.1841
       ],
       [
        50,
        149,
-       0.1666
+       0.1667
       ],
       [
        150,
@@ -13109,7 +13109,7 @@
       [
        500,
        2499,
-       0.1498
+       0.1499
       ],
       [
        2500,
@@ -13152,7 +13152,7 @@
       [
        150,
        499,
-       0.1415
+       0.1416
       ],
       [
        500,
@@ -13162,7 +13162,7 @@
       [
        2500,
        4999,
-       0.1296
+       0.1297
       ],
       [
        5000,
@@ -13200,7 +13200,7 @@
       [
        150,
        499,
-       0.162
+       0.1621
       ],
       [
        500,
@@ -13238,7 +13238,7 @@
       [
        1,
        49,
-       0.2475
+       0.2476
       ],
       [
        50,
@@ -13253,12 +13253,12 @@
       [
        500,
        2499,
-       0.1428
+       0.1429
       ],
       [
        2500,
        4999,
-       0.1301
+       0.1302
       ],
       [
        5000,
@@ -13286,7 +13286,7 @@
       [
        1,
        49,
-       0.1371
+       0.1372
       ],
       [
        50,
@@ -13319,7 +13319,7 @@
   },
   "0466.250NRHF": {
    "keyword": "0466.250NRHF",
-   "sha256": "dd7e210610fd6aa2661164985f8a48c3e259a7dfdc71e52755d362bb7f11aceb",
+   "sha256": "d144b7abcdf7d6caa59375d5f7a96b6c195f8668384467d5c3da10a4f76b2ca8",
    "rows": [
     {
      "code": "C83557",
@@ -13328,7 +13328,7 @@
      "package": "1206",
      "library": "expand",
      "preferred": false,
-     "stock": 23139,
+     "stock": 23125,
      "min_purchase": 1,
      "loss_number": 2,
      "least_patch": 5,
@@ -13355,7 +13355,7 @@
       [
        500,
        2499,
-       0.0775
+       0.0776
       ],
       [
        2500,
@@ -13373,7 +13373,7 @@
   },
   "0466.500NRHF": {
    "keyword": "0466.500NRHF",
-   "sha256": "0ed8ccbcb8d638fdad124d124ca3a0a88bbd47967a2ac2a7f3d86bf9b7a36045",
+   "sha256": "34da3ac64789c180fb4f8a14798c5cbc042f98cf3acff7a161280b17848ef4a3",
    "rows": [
     {
      "code": "C151133",
@@ -13382,7 +13382,7 @@
      "package": "1206",
      "library": "expand",
      "preferred": false,
-     "stock": 192021,
+     "stock": 192228,
      "min_purchase": 1,
      "loss_number": 2,
      "least_patch": 5,
@@ -13404,12 +13404,12 @@
       [
        150,
        499,
-       0.0451
+       0.0452
       ],
       [
        500,
        2499,
-       0.0394
+       0.0395
       ],
       [
        2500,
@@ -13427,7 +13427,7 @@
   },
   "RC1206FR-072R2L": {
    "keyword": "RC1206FR-072R2L",
-   "sha256": "f46da57aa45f59bf9ca8f636890a99a45646997a619fecd6bf0e37e5ca1d7284",
+   "sha256": "02e81d826ad96f2c21e1788cdd1667a341e3dcbf4c9a124bf1bf1e92b09dedff",
    "rows": [
     {
      "code": "C137327",
@@ -13436,7 +13436,7 @@
      "package": "1206",
      "library": "expand",
      "preferred": false,
-     "stock": 64869,
+     "stock": 64817,
      "min_purchase": 1,
      "loss_number": 10,
      "least_patch": 15,
@@ -13481,7 +13481,7 @@
   },
   "PTV09A-4020U-B103": {
    "keyword": "PTV09A-4020U-B103",
-   "sha256": "b8727891788f67e146a97e5f01119e6776483299697c0e367954e5be10a5d072",
+   "sha256": "64f007f214b1b2dbb9ad50bcfe55e306741d6a5ece3aa71b7c9b8fa1cc94bec6",
    "rows": [
     {
      "code": "C5357831",
@@ -13502,32 +13502,32 @@
       [
        1,
        9,
-       1.3855
+       1.3858
       ],
       [
        10,
        29,
-       1.1348
+       1.135
       ],
       [
        30,
        99,
-       0.9964
+       0.9966
       ],
       [
        100,
        499,
-       0.8401
+       0.8403
       ],
       [
        500,
        999,
-       0.7718
+       0.7719
       ],
       [
        1000,
        -1,
-       0.7408
+       0.7409
       ]
      ]
     }
@@ -13535,7 +13535,7 @@
   },
   "PTV09A-4015F-B103": {
    "keyword": "PTV09A-4015F-B103",
-   "sha256": "45b4966ec0396a49985cb73bb660ac2552936ac28a2456c1a30e1c7c60537354",
+   "sha256": "13e21e5cda34718c57eba396e6de9eae2b282db0d5a7b69973cd80c16057ae17",
    "rows": [
     {
      "code": "C5710902",
@@ -13545,7 +13545,7 @@
      "library": "expand",
      "preferred": false,
      "stock": 11,
-     "min_purchase": 6,
+     "min_purchase": 1,
      "loss_number": 0,
      "least_patch": 2,
      "reel": 100,
@@ -13556,32 +13556,32 @@
       [
        1,
        9,
-       1.576
+       1.5763
       ],
       [
        10,
        29,
-       1.3269
+       1.3271
       ],
       [
        30,
        99,
-       1.1902
+       1.1904
       ],
       [
        100,
        499,
-       1.0355
+       1.0357
       ],
       [
        500,
        999,
-       0.9671
+       0.9673
       ],
       [
        1000,
        -1,
-       0.9362
+       0.9363
       ]
      ]
     }
@@ -13589,7 +13589,7 @@
   },
   "PTV09A-4030F-B103": {
    "keyword": "PTV09A-4030F-B103",
-   "sha256": "e22fbbe3965de709c476b30dcb158cf1f5c88078ea43c16f3e06a0bf5b06362a",
+   "sha256": "2b96009d6f23acdeec69d3daf35709f3d6ec33387054a3fd50190783f52b3e7d",
    "rows": [
     {
      "code": "C5710914",
@@ -13610,32 +13610,32 @@
       [
        1,
        9,
-       0.9557
+       0.9559
       ],
       [
        10,
        11,
-       0.9557
+       0.9559
       ],
       [
        12,
        199,
-       0.9557
+       0.9559
       ],
       [
        200,
        499,
-       0.3826
+       0.3827
       ],
       [
        500,
        999,
-       0.3696
+       0.3697
       ],
       [
        1000,
        -1,
-       0.3631
+       0.3632
       ]
      ]
     }
@@ -13643,7 +13643,7 @@
   },
   "RK09K1110": {
    "keyword": "RK09K1110",
-   "sha256": "c199c033ab1a014b68e44b0b93e7dcb74a5acf22e503de12fe2a8f2bf8995b39",
+   "sha256": "5e444256ab6d00bdebaffcd338db95711634852bbcdd286aeafacb88431915ce",
    "rows": [
     {
      "code": "C209767",
@@ -13664,22 +13664,22 @@
       [
        1,
        9,
-       0.9167
+       0.9168
       ],
       [
        10,
        29,
-       0.7571
+       0.7572
       ],
       [
        30,
        99,
-       0.679
+       0.6791
       ],
       [
        100,
        499,
-       0.5357
+       0.5358
       ],
       [
        500,
@@ -13712,22 +13712,22 @@
       [
        1,
        9,
-       0.9899
+       0.9901
       ],
       [
        10,
        29,
-       0.8157
+       0.8158
       ],
       [
        30,
        99,
-       0.7294
+       0.7295
       ],
       [
        100,
        499,
-       0.5845
+       0.5846
       ],
       [
        500,
@@ -13737,7 +13737,7 @@
       [
        1000,
        1999,
-       0.5064
+       0.5065
       ],
       [
        2000,
@@ -13747,7 +13747,7 @@
       [
        4000,
        -1,
-       0.4966
+       0.4967
       ]
      ]
     },
@@ -13770,17 +13770,17 @@
       [
        1,
        9,
-       0.6969
+       0.697
       ],
       [
        10,
        29,
-       0.5796
+       0.5797
       ],
       [
        30,
        99,
-       0.521
+       0.5211
       ],
       [
        100,
@@ -13818,32 +13818,32 @@
       [
        1,
        9,
-       0.9525
+       0.9526
       ],
       [
        10,
        29,
-       0.788
+       0.7882
       ],
       [
        30,
        99,
-       0.705
+       0.7051
       ],
       [
        100,
        499,
-       0.5438
+       0.5439
       ],
       [
        500,
        999,
-       0.495
+       0.4951
       ],
       [
        1000,
        -1,
-       0.4689
+       0.469
       ]
      ]
     },
@@ -13866,22 +13866,22 @@
       [
        1,
        9,
-       1.1495
+       1.1496
       ],
       [
        10,
        29,
-       0.9508
+       0.951
       ],
       [
        30,
        99,
-       0.8515
+       0.8517
       ],
       [
        100,
        499,
-       0.6562
+       0.6563
       ],
       [
        500,
@@ -13891,7 +13891,7 @@
       [
        1000,
        -1,
-       0.5666
+       0.5667
       ]
      ]
     },
@@ -13914,17 +13914,17 @@
       [
        1,
        9,
-       0.9802
+       0.9803
       ],
       [
        10,
        29,
-       0.7978
+       0.7979
       ],
       [
        30,
        99,
-       0.7066
+       0.7067
       ],
       [
        100,
@@ -13934,12 +13934,12 @@
       [
        500,
        999,
-       0.5015
+       0.5016
       ],
       [
        1000,
        -1,
-       0.4738
+       0.4739
       ]
      ]
     },
@@ -13962,32 +13962,32 @@
       [
        1,
        9,
-       0.7506
+       0.7507
       ],
       [
        10,
        29,
-       0.6741
+       0.6742
       ],
       [
        30,
        99,
-       0.635
+       0.6351
       ],
       [
        100,
        499,
-       0.5096
+       0.5097
       ],
       [
        500,
        999,
-       0.4868
+       0.4869
       ],
       [
        1000,
        -1,
-       0.4754
+       0.4755
       ]
      ]
     },
@@ -14010,27 +14010,27 @@
       [
        1,
        9,
-       0.8027
+       0.8028
       ],
       [
        10,
        29,
-       0.6708
+       0.6709
       ],
       [
        30,
        99,
-       0.6041
+       0.6042
       ],
       [
        100,
        499,
-       0.5389
+       0.539
       ],
       [
        500,
        999,
-       0.394
+       0.3941
       ],
       [
        1000,
@@ -14058,32 +14058,32 @@
       [
        1,
        9,
-       0.3647
+       0.3648
       ],
       [
        10,
        29,
-       0.3582
+       0.3583
       ],
       [
        30,
        99,
-       0.3517
+       0.3518
       ],
       [
        100,
        101,
-       0.3468
+       0.3469
       ],
       [
        102,
        103,
-       0.3468
+       0.3469
       ],
       [
        104,
        -1,
-       0.3468
+       0.3469
       ]
      ]
     },
@@ -14106,7 +14106,7 @@
       [
        1,
        9,
-       0.6041
+       0.6042
       ],
       [
        10,
@@ -14116,12 +14116,12 @@
       [
        30,
        99,
-       0.438
+       0.4381
       ],
       [
        100,
        499,
-       0.3826
+       0.3827
       ],
       [
        500,
@@ -14131,12 +14131,12 @@
       [
        1000,
        1999,
-       0.3338
+       0.3339
       ],
       [
        2000,
        3999,
-       0.3289
+       0.329
       ],
       [
        4000,
@@ -14164,32 +14164,32 @@
       [
        1,
        9,
-       0.3647
+       0.3648
       ],
       [
        10,
        29,
-       0.3582
+       0.3583
       ],
       [
        30,
        99,
-       0.3517
+       0.3518
       ],
       [
        100,
        101,
-       0.3468
+       0.3469
       ],
       [
        102,
        103,
-       0.3468
+       0.3469
       ],
       [
        104,
        -1,
-       0.3468
+       0.3469
       ]
      ]
     },
@@ -14217,27 +14217,27 @@
       [
        10,
        29,
-       0.4103
+       0.4104
       ],
       [
        30,
        99,
-       0.4054
+       0.4055
       ],
       [
        100,
        101,
-       0.3989
+       0.399
       ],
       [
        102,
        103,
-       0.3989
+       0.399
       ],
       [
        104,
        -1,
-       0.3989
+       0.399
       ]
      ]
     },
@@ -14260,27 +14260,27 @@
       [
        1,
        9,
-       0.4787
+       0.4788
       ],
       [
        10,
        29,
-       0.3859
+       0.386
       ],
       [
        30,
        99,
-       0.3468
+       0.3469
       ],
       [
        100,
        499,
-       0.254
+       0.2541
       ],
       [
        500,
        999,
-       0.2312
+       0.2313
       ],
       [
        1000,
@@ -14295,7 +14295,7 @@
       [
        4000,
        -1,
-       0.2133
+       0.2134
       ]
      ]
     }
@@ -14303,7 +14303,7 @@
   },
   "WQP-WQP518MA": {
    "keyword": "WQP-WQP518MA",
-   "sha256": "5d44fedd2ce9808eac2f2ebc67bd73aae46a6d084526a1436b804fb671f1dabf",
+   "sha256": "79dedd0f828205fa479aa1a37dd30eb0859b842e6df0d4e77f11cfff64434da5",
    "rows": [
     {
      "code": "C9900052034",
@@ -14531,7 +14531,7 @@
   },
   "PJ398": {
    "keyword": "PJ398",
-   "sha256": "eee94e1da7e29906257712d86f11b392ca11d52754518589215313b0f3961082",
+   "sha256": "58c3a2e70cd0bcde987b3bf4e908029932104dba351e719137880d9f097fe2b0",
    "rows": [
     {
      "code": "C707238",
@@ -14557,12 +14557,12 @@
       [
        50,
        149,
-       0.1843
+       0.1844
       ],
       [
        150,
        999,
-       0.1625
+       0.1626
       ],
       [
        1000,
@@ -14613,7 +14613,7 @@
   },
   "FRC1210F4990TS": {
    "keyword": "FRC1210F4990TS",
-   "sha256": "4ae10b69a62f4113b60a843e82c5fc35bcb25327ae367dc9ad13545f2e765ecb",
+   "sha256": "6b2d94483aa78fa85853fc6d60171fcdcbaf15a62f6859c5a745cf1ed798dba6",
    "rows": [
     {
      "code": "C5126184",
@@ -14622,7 +14622,7 @@
      "package": "1210",
      "library": "expand",
      "preferred": false,
-     "stock": 62517,
+     "stock": 62487,
      "min_purchase": 1,
      "loss_number": 4,
      "least_patch": 15,
@@ -14667,7 +14667,7 @@
   },
   "1210W2F4990T5E": {
    "keyword": "1210W2F4990T5E",
-   "sha256": "eae79c47dc1d6c26586ccef5895bb97f78c9d5c1bed57b2c807cbefb6d5d5199",
+   "sha256": "8deb3ff25e13bd2308d794a9210da4fba4dca4f7a72ccc72bf584d94b1fc86ea",
    "rows": [
     {
      "code": "C474181",
@@ -14676,7 +14676,7 @@
      "package": "1210",
      "library": "expand",
      "preferred": false,
-     "stock": 82,
+     "stock": 67,
      "min_purchase": 1088,
      "loss_number": 10,
      "least_patch": 15,
@@ -14721,7 +14721,7 @@
   },
   "CL10B104KB8NNNC": {
    "keyword": "CL10B104KB8NNNC",
-   "sha256": "c5fbc172cf45d91150d02f1cea4710173646c48b57320ab27d822efa90ae709a",
+   "sha256": "4eee26ef6e14c20effc5209a6558f20c40bf6396e802535d068e2bd4c7445fc7",
    "rows": [
     {
      "code": "C1591",
@@ -14730,7 +14730,7 @@
      "package": "0603",
      "library": "expand",
      "preferred": false,
-     "stock": 2961415,
+     "stock": 2830177,
      "min_purchase": 1,
      "loss_number": 14,
      "least_patch": 20,
@@ -14859,7 +14859,7 @@
   },
   "0603CG100J500NT": {
    "keyword": "0603CG100J500NT",
-   "sha256": "ab5fa7f421c2764d63f966fcd2f9c7ff383d0b309cd51f043521ade3d25a45e5",
+   "sha256": "1fa1bc01504e2c24d72b2b2072a962105b9be2c8fe84ed54fd7e526ed51085f9",
    "rows": [
     {
      "code": "C91367",
@@ -14868,7 +14868,7 @@
      "package": "0603",
      "library": "expand",
      "preferred": false,
-     "stock": 172229,
+     "stock": 171854,
      "min_purchase": 1,
      "loss_number": 10,
      "least_patch": 20,
@@ -14913,7 +14913,7 @@
   },
   "0603CG220J500NT": {
    "keyword": "0603CG220J500NT",
-   "sha256": "3a9d51316e203c6d6477e80e8f0e9d1427f0f8c340067b17625f893a25c2af10",
+   "sha256": "7bd241d661566d45156562b3f83df8c021775ce59eccc209f8dac930873b5ae7",
    "rows": [
     {
      "code": "C91701",
@@ -14922,7 +14922,7 @@
      "package": "0603",
      "library": "expand",
      "preferred": false,
-     "stock": 205947,
+     "stock": 206417,
      "min_purchase": 1,
      "loss_number": 10,
      "least_patch": 20,
@@ -14967,7 +14967,7 @@
   },
   "0603CG102J500NT": {
    "keyword": "0603CG102J500NT",
-   "sha256": "26f480e44406c384e3556caeb750195a07ec01ac13600e65646d902e2c8e3403",
+   "sha256": "92d0aa76a66193e3bcea2a96068efb0f65dbb7e9ab99b12bc9b960bb90df4f01",
    "rows": [
     {
      "code": "C1636",
@@ -14976,7 +14976,7 @@
      "package": "0603",
      "library": "expand",
      "preferred": false,
-     "stock": 50971,
+     "stock": 49256,
      "min_purchase": 1,
      "loss_number": 10,
      "least_patch": 20,
@@ -15049,7 +15049,7 @@
   },
   "0603WAF1003T5E": {
    "keyword": "0603WAF1003T5E",
-   "sha256": "2be200b8678cb7a1ff302fbce3b41e7eab83446856fd258ee8d2d53988a26599",
+   "sha256": "b2b0611b927a905c85f85253d614faa800019b632acb39717fc0d02db6b349d8",
    "rows": [
     {
      "code": "C25803",
@@ -15058,7 +15058,7 @@
      "package": "0603",
      "library": "base",
      "preferred": false,
-     "stock": 17548682,
+     "stock": 17456140,
      "min_purchase": 1,
      "loss_number": 10,
      "least_patch": 20,
@@ -15187,7 +15187,7 @@
   },
   "0603WAF1002T5E": {
    "keyword": "0603WAF1002T5E",
-   "sha256": "89f5e39b2cb35d4c1c96c0ec2dbbdbcc28ec0ff36d0c17036b0c738b653cc29b",
+   "sha256": "435b2d52891dbacbe52ef9e480ab7dfda133b264ccd439ddec86c13f70d06c6e",
    "rows": [
     {
      "code": "C25804",
@@ -15196,7 +15196,7 @@
      "package": "0603",
      "library": "base",
      "preferred": false,
-     "stock": 47390417,
+     "stock": 46973846,
      "min_purchase": 1,
      "loss_number": 10,
      "least_patch": 20,
@@ -15297,7 +15297,7 @@
   },
   "0603WAF1001T5E": {
    "keyword": "0603WAF1001T5E",
-   "sha256": "26983e3fde15f5984232a0d1d80418eda4d34185d1a8b699d2ec782c113d2727",
+   "sha256": "93bea49c1ca43a47f91f92a8513d3dc2f7cfed7c5f78b8c6ab3e07a992c0707e",
    "rows": [
     {
      "code": "C21190",
@@ -15306,7 +15306,7 @@
      "package": "0603",
      "library": "base",
      "preferred": false,
-     "stock": 33602621,
+     "stock": 33136424,
      "min_purchase": 1,
      "loss_number": 10,
      "least_patch": 20,
@@ -15435,7 +15435,7 @@
   },
   "0603WAF1005T5E": {
    "keyword": "0603WAF1005T5E",
-   "sha256": "65dc9dbc70dbec72092b0ba5dff5dc30f356a988846ee83062c1952e99457e04",
+   "sha256": "4f6b4df4523bdfa845787aefea09fb9c8829c59ae02cbd0ebb9e21abbce14c68",
    "rows": [
     {
      "code": "C7250",
@@ -15444,7 +15444,7 @@
      "package": "0603",
      "library": "base",
      "preferred": false,
-     "stock": 496940,
+     "stock": 495867,
      "min_purchase": 1,
      "loss_number": 10,
      "least_patch": 20,
@@ -15489,7 +15489,7 @@
   },
   "0603WAF1004T5E": {
    "keyword": "0603WAF1004T5E",
-   "sha256": "0876e5808a139e7dc89ebb87481244d2342f313f7feb66eaf88eed734dfcc784",
+   "sha256": "61c783ef4dec1039c92109d4b6ec6a26a2f3a3333c7caeb8c9302839523c01d0",
    "rows": [
     {
      "code": "C22935",
@@ -15498,7 +15498,7 @@
      "package": "0603",
      "library": "base",
      "preferred": false,
-     "stock": 5117042,
+     "stock": 5099677,
      "min_purchase": 1,
      "loss_number": 10,
      "least_patch": 20,
@@ -15599,7 +15599,7 @@
   },
   "0603WAF1000T5E": {
    "keyword": "0603WAF1000T5E",
-   "sha256": "0cd17d86f0dc5d64a4581aac437a0a3fc98c34da72da3382225bfe3e83945087",
+   "sha256": "38ee60a72c2036c8202870fd921e1ed0818e52cbdc7db524766ca87eb7a066b3",
    "rows": [
     {
      "code": "C22775",
@@ -15608,7 +15608,7 @@
      "package": "0603",
      "library": "base",
      "preferred": false,
-     "stock": 12583446,
+     "stock": 12445497,
      "min_purchase": 1,
      "loss_number": 10,
      "least_patch": 20,
@@ -15681,7 +15681,7 @@
   },
   "0603WAF4701T5E": {
    "keyword": "0603WAF4701T5E",
-   "sha256": "beb4005fef0b77acca85700286326524a0a4cf1b32d2c44615cee3b9978d7b84",
+   "sha256": "e48f16d2a4cf58deb7ab693fb378ea912d75be3d12bae0cbeeca7d3372178aa1",
    "rows": [
     {
      "code": "C23162",
@@ -15690,7 +15690,7 @@
      "package": "0603",
      "library": "base",
      "preferred": false,
-     "stock": 23746335,
+     "stock": 23434373,
      "min_purchase": 1,
      "loss_number": 10,
      "least_patch": 20,
@@ -15819,7 +15819,7 @@
   },
   "0603WAF2212T5E": {
    "keyword": "0603WAF2212T5E",
-   "sha256": "516ad8fbde59fec11d7a9c2616758c57f4f793e0f77fcb43f2c1cad54975787f",
+   "sha256": "999d43ea1f0c20232a5c0d7339682fcffa06157a4b9ad77407ccd5406f852592",
    "rows": [
     {
      "code": "C25961",
@@ -15828,7 +15828,7 @@
      "package": "0603",
      "library": "expand",
      "preferred": false,
-     "stock": 248447,
+     "stock": 245664,
      "min_purchase": 1,
      "loss_number": 10,
      "least_patch": 20,
@@ -15873,7 +15873,7 @@
   },
   "SS14": {
    "keyword": "SS14",
-   "sha256": "59f7470777c5b0d59ed61f7768b11e1895a2702dcc6ec6337926596a07b37065",
+   "sha256": "70bea16950576cc4450536aad94f472d32639e9538aaa73048fb020c0c82a1e0",
    "rows": [
     {
      "code": "C2480",
@@ -15882,7 +15882,7 @@
      "package": "SMA(DO-214AC)",
      "library": "base",
      "preferred": false,
-     "stock": 2737444,
+     "stock": 2731450,
      "min_purchase": 1,
      "loss_number": 10,
      "least_patch": 5,
@@ -15930,7 +15930,7 @@
      "package": "SMA(DO-214AC)",
      "library": "expand",
      "preferred": false,
-     "stock": 40531,
+     "stock": 40250,
      "min_purchase": 1,
      "loss_number": 4,
      "least_patch": 5,
@@ -16026,7 +16026,7 @@
      "package": "SMAF",
      "library": "expand",
      "preferred": false,
-     "stock": 74340,
+     "stock": 74240,
      "min_purchase": 1,
      "loss_number": 10,
      "least_patch": 15,
@@ -16122,7 +16122,7 @@
      "package": "SMA(DO-214AC)",
      "library": "expand",
      "preferred": false,
-     "stock": 114505,
+     "stock": 114442,
      "min_purchase": 1,
      "loss_number": 2,
      "least_patch": 5,
@@ -16149,7 +16149,7 @@
       [
        500,
        2499,
-       0.0679
+       0.068
       ],
       [
        2500,
@@ -16230,7 +16230,7 @@
       [
        1,
        199,
-       0.0254
+       0.0255
       ],
       [
        200,
@@ -16362,7 +16362,7 @@
      "package": "SMAF",
      "library": "expand",
      "preferred": false,
-     "stock": 4112,
+     "stock": 4097,
      "min_purchase": 1,
      "loss_number": 8,
      "least_patch": 15,
@@ -16470,7 +16470,7 @@
       [
        1,
        499,
-       0.0184
+       0.0185
       ],
       [
        500,
@@ -16506,7 +16506,7 @@
      "package": "SMA(DO-214AC)",
      "library": "expand",
      "preferred": false,
-     "stock": 39784,
+     "stock": 39734,
      "min_purchase": 1,
      "loss_number": 2,
      "least_patch": 5,
@@ -16614,7 +16614,7 @@
       [
        1,
        99,
-       0.0495
+       0.0496
       ],
       [
        100,
@@ -16672,7 +16672,7 @@
       [
        1,
        49,
-       0.0819
+       0.082
       ],
       [
        50,
@@ -16804,7 +16804,7 @@
      "package": "SOD-123FL",
      "library": "expand",
      "preferred": false,
-     "stock": 202527,
+     "stock": 199247,
      "min_purchase": 1,
      "loss_number": 10,
      "least_patch": 20,
@@ -16852,7 +16852,7 @@
      "package": "SMA(DO-214AC)",
      "library": "expand",
      "preferred": false,
-     "stock": 140731,
+     "stock": 151510,
      "min_purchase": 1,
      "loss_number": 8,
      "least_patch": 5,
@@ -17089,7 +17089,7 @@
   },
   "OPA4197IDR": {
    "keyword": "OPA4197IDR",
-   "sha256": "09bc79c65107daf16e83065aa95aad2ae761afdde282fff75cb5ab24f136d9c6",
+   "sha256": "2308e93c74c3a0a29c4a55ee2c9d7bf125adf3fb1d82ba6b5c566fa9b679df02",
    "rows": [
     {
      "code": "C2058532",
@@ -17110,32 +17110,32 @@
       [
        1,
        9,
-       3.2464
+       3.2469
       ],
       [
        10,
        29,
-       2.7987
+       2.7991
       ],
       [
        30,
        99,
-       2.5187
+       2.5191
       ],
       [
        100,
        499,
-       2.2305
+       2.2309
       ],
       [
        500,
        999,
-       2.1019
+       2.1022
       ],
       [
        1000,
        -1,
-       2.0449
+       2.0452
       ]
      ]
     }
@@ -17143,7 +17143,7 @@
   },
   "OPA4991IPWR": {
    "keyword": "OPA4991IPWR",
-   "sha256": "5574912d53bbca95bf456abe799dfb206436773937546c27ed488a89c0cee381",
+   "sha256": "d78d1023afe17499e7f39e6e4e2e849f24124a2efa753974b5593aef60afbe8f",
    "rows": [
     {
      "code": "C2873620",
@@ -17152,7 +17152,7 @@
      "package": "TSSOP-14",
      "library": "expand",
      "preferred": false,
-     "stock": 3365,
+     "stock": 3360,
      "min_purchase": 1,
      "loss_number": 0,
      "least_patch": 0,
@@ -17164,32 +17164,32 @@
       [
        1,
        9,
-       1.1918
+       1.192
       ],
       [
        10,
        29,
-       1.0029
+       1.0031
       ],
       [
        30,
        99,
-       0.9004
+       0.9005
       ],
       [
        100,
        499,
-       0.7832
+       0.7833
       ],
       [
        500,
        999,
-       0.7311
+       0.7312
       ],
       [
        1000,
        -1,
-       0.7083
+       0.7084
       ]
      ]
     }
@@ -17197,7 +17197,7 @@
   },
   "OPA4991IDR": {
    "keyword": "OPA4991IDR",
-   "sha256": "b6d0844599b00fc9af2c13672aff2176f9a8a91ea69c07c3e4b4002de41353d1",
+   "sha256": "1470847accac4749567d3edca1619c7f0c9e71d423667367a89e3ed051eb0734",
    "rows": [
     {
      "code": "C2860973",
@@ -17218,32 +17218,32 @@
       [
        1,
        9,
-       2.7027
+       2.7031
       ],
       [
        10,
        29,
-       2.395
+       2.3953
       ],
       [
        30,
        99,
-       2.2387
+       2.239
       ],
       [
        100,
        499,
-       2.0286
+       2.0289
       ],
       [
        500,
        999,
-       1.9521
+       1.9524
       ],
       [
        1000,
        -1,
-       1.9212
+       1.9215
       ]
      ]
     }
