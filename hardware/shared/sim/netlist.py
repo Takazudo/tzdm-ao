@@ -135,7 +135,7 @@ C_PARTS = {
     'CL10A105KB8NNNC': ('1u 50V X5R', 'mlcc', ((11.5, 1 - 0.6952), (12.6, 1 - 0.7264))),
     'CL31B475KBHNNNE': ('4.7u 50V X7R', 'mlcc', ((11.5, 1 - 0.1948), (12.6, 1 - 0.2254))),
     'CC0603KRX7R9BB104': ('100n 50V X7R', 'mlcc', None),
-    'C0603C102J5GACTU': ('1n 50V C0G', 'c0g', None),
+    'CL10C102JB8NNNC': ('1n 50V C0G', 'c0g', None),
     'CC0603JRNPO9BN100': ('10p 50V C0G', 'c0g', None),
     'CC0603JRNPO9BN220': ('22p 50V C0G', 'c0g', None),
     # A20 soft-start gate network. CL10B103KB8NNNC: Samsung typical DC bias (component-samsung-cl-mlcc
