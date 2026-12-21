@@ -1,10 +1,10 @@
 {
  "schema_version": 1,
  "generator": "verification/sourcing/cost.py",
- "catalogue_utc": "2026-12-19T12:50:19+00:00",
+ "catalogue_utc": "2026-12-20T19:57:23+00:00",
  "fee_page_updated": "Oct 22, 2026",
- "fee_page_sha256": "ea18da72fed51181f72eff5069bdfbbc8a75e0fefe9cf3e12fedba3d8d675665",
- "status": "A14 planning study, updated by A17 (#39), A18 (#40) and A21 (#56): adopted lines are current BOM lines; remaining candidates are not adopted. Not a quotation, order or fabrication authorization.",
+ "fee_page_sha256": "34895793fac496cd3d1d091591c188941a0b88ee325d18ff75f4ef32a8a17d61",
+ "status": "A14 planning study, updated by A17 (#39), A18 (#40), A21 (#56) and A22 (#57): adopted lines are current BOM lines; remaining candidates are not adopted. Not a quotation, order or fabrication authorization.",
  "fees": {
   "setup_double": 51.12,
   "panel_double_per_extra_design": 51.12,
@@ -121,8 +121,8 @@
   "standard_min_size": "70x70mm - 460x500mm"
  },
  "smt_pads": {
-  "tzdm-ao-1u": 253,
-  "tzdm-ao-3u": 253
+  "tzdm-ao-1u": 279,
+  "tzdm-ao-3u": 279
  },
  "boms": {
   "current": [
@@ -132,8 +132,8 @@
     "qty": 3
    },
    {
-    "mpn": "1N4148W",
-    "lcsc": "C81598",
+    "mpn": "1N4148W-7-F",
+    "lcsc": "C83528",
     "qty": 12
    },
    {
@@ -149,6 +149,16 @@
    {
     "mpn": "ACASN1002U1002P1AT",
     "lcsc": "C1731904",
+    "qty": 1
+   },
+   {
+    "mpn": "AO3400A",
+    "lcsc": "C20917",
+    "qty": 1
+   },
+   {
+    "mpn": "AO3401A",
+    "lcsc": "C15127",
     "qty": 1
    },
    {
@@ -177,9 +187,24 @@
     "qty": 1
    },
    {
+    "mpn": "CC0603KRX7R9BB104",
+    "lcsc": "C14663",
+    "qty": 10
+   },
+   {
+    "mpn": "CC0603KRX7R9BB474",
+    "lcsc": "C513577",
+    "qty": 2
+   },
+   {
     "mpn": "CL10A105KB8NNNC",
     "lcsc": "C15849",
     "qty": 7
+   },
+   {
+    "mpn": "CL10B103KB8NNNC",
+    "lcsc": "C1589",
+    "qty": 2
    },
    {
     "mpn": "CL31A106KBHNNNE",
@@ -195,11 +220,6 @@
     "mpn": "FRC32C2B2R2JTP",
     "lcsc": "C4148360",
     "qty": 2
-   },
-   {
-    "mpn": "GRM188R71H104KA93D",
-    "lcsc": "C77055",
-    "qty": 10
    },
    {
     "mpn": "LM393BIPWR",
@@ -224,7 +244,7 @@
    {
     "mpn": "RC0603FR-0710KL",
     "lcsc": "C98220",
-    "qty": 1
+    "qty": 3
    },
    {
     "mpn": "RC0603FR-0710ML",
@@ -245,6 +265,11 @@
     "mpn": "RC0603FR-071R2L",
     "lcsc": "C137771",
     "qty": 1
+   },
+   {
+    "mpn": "RC0603FR-07220KL",
+    "lcsc": "C123420",
+    "qty": 4
    },
    {
     "mpn": "RC0603FR-0722K1L",
@@ -306,8 +331,7 @@
    {
     "mpn": "1N4148W-7-F",
     "lcsc": "C83528",
-    "qty": 12,
-    "replaces": "1N4148W"
+    "qty": 12
    },
    {
     "mpn": "AC1210FR-07499RL",
@@ -322,6 +346,16 @@
    {
     "mpn": "ACASN1002U1002P1AT",
     "lcsc": "C1731904",
+    "qty": 1
+   },
+   {
+    "mpn": "AO3400A",
+    "lcsc": "C20917",
+    "qty": 1
+   },
+   {
+    "mpn": "AO3401A",
+    "lcsc": "C15127",
     "qty": 1
    },
    {
@@ -350,9 +384,24 @@
     "qty": 1
    },
    {
+    "mpn": "CC0603KRX7R9BB104",
+    "lcsc": "C14663",
+    "qty": 10
+   },
+   {
+    "mpn": "CC0603KRX7R9BB474",
+    "lcsc": "C513577",
+    "qty": 2
+   },
+   {
     "mpn": "CL10A105KB8NNNC",
     "lcsc": "C15849",
     "qty": 7
+   },
+   {
+    "mpn": "CL10B103KB8NNNC",
+    "lcsc": "C1589",
+    "qty": 2
    },
    {
     "mpn": "CL31A106KBHNNNE",
@@ -368,12 +417,6 @@
     "mpn": "FRC32C2B2R2JTP",
     "lcsc": "C4148360",
     "qty": 2
-   },
-   {
-    "mpn": "CC0603KRX7R9BB104",
-    "lcsc": "C14663",
-    "qty": 10,
-    "replaces": "GRM188R71H104KA93D"
    },
    {
     "mpn": "LM393BIPWR",
@@ -393,7 +436,7 @@
    {
     "mpn": "RC0603FR-0710KL",
     "lcsc": "C98220",
-    "qty": 1
+    "qty": 3
    },
    {
     "mpn": "RC0603FR-0710ML",
@@ -414,6 +457,11 @@
     "mpn": "RC0603FR-071R2L",
     "lcsc": "C137771",
     "qty": 1
+   },
+   {
+    "mpn": "RC0603FR-07220KL",
+    "lcsc": "C123420",
+    "qty": 4
    },
    {
     "mpn": "RC0603FR-0722K1L",
@@ -480,8 +528,7 @@
    {
     "mpn": "1N4148W-7-F",
     "lcsc": "C83528",
-    "qty": 12,
-    "replaces": "1N4148W"
+    "qty": 12
    },
    {
     "mpn": "AC1210FR-07499RL",
@@ -496,6 +543,16 @@
    {
     "mpn": "ACASN1002U1002P1AT",
     "lcsc": "C1731904",
+    "qty": 1
+   },
+   {
+    "mpn": "AO3400A",
+    "lcsc": "C20917",
+    "qty": 1
+   },
+   {
+    "mpn": "AO3401A",
+    "lcsc": "C15127",
     "qty": 1
    },
    {
@@ -524,9 +581,24 @@
     "qty": 1
    },
    {
+    "mpn": "CC0603KRX7R9BB104",
+    "lcsc": "C14663",
+    "qty": 10
+   },
+   {
+    "mpn": "CC0603KRX7R9BB474",
+    "lcsc": "C513577",
+    "qty": 2
+   },
+   {
     "mpn": "CL10A105KB8NNNC",
     "lcsc": "C15849",
     "qty": 7
+   },
+   {
+    "mpn": "CL10B103KB8NNNC",
+    "lcsc": "C1589",
+    "qty": 2
    },
    {
     "mpn": "CL31A106KBHNNNE",
@@ -542,12 +614,6 @@
     "mpn": "FRC32C2B2R2JTP",
     "lcsc": "C4148360",
     "qty": 2
-   },
-   {
-    "mpn": "CC0603KRX7R9BB104",
-    "lcsc": "C14663",
-    "qty": 10,
-    "replaces": "GRM188R71H104KA93D"
    },
    {
     "mpn": "LM393BIPWR",
@@ -567,7 +633,7 @@
    {
     "mpn": "RC0603FR-0710KL",
     "lcsc": "C98220",
-    "qty": 1
+    "qty": 3
    },
    {
     "mpn": "RC0603FR-0710ML",
@@ -588,6 +654,11 @@
     "mpn": "RC0603FR-071R2L",
     "lcsc": "C137771",
     "qty": 1
+   },
+   {
+    "mpn": "RC0603FR-07220KL",
+    "lcsc": "C123420",
+    "qty": 4
    },
    {
     "mpn": "RC0603FR-0722K1L",
@@ -669,12 +740,12 @@
     {
      "basis": "confirmed",
      "need": 72,
-     "purchase": 86,
-     "unit": 0.0122,
-     "cost": 1.0492,
-     "stock": 2980429,
-     "mpn": "1N4148W",
-     "lcsc": "C81598"
+     "purchase": 82,
+     "unit": 0.0287,
+     "cost": 2.3534,
+     "stock": 8418,
+     "mpn": "1N4148W-7-F",
+     "lcsc": "C83528"
     },
     {
      "basis": "confirmed",
@@ -709,6 +780,26 @@
     {
      "basis": "confirmed",
      "need": 6,
+     "purchase": 10,
+     "unit": 0.078,
+     "cost": 0.78,
+     "stock": 1377823,
+     "mpn": "AO3400A",
+     "lcsc": "C20917"
+    },
+    {
+     "basis": "confirmed",
+     "need": 6,
+     "purchase": 10,
+     "unit": 0.0788,
+     "cost": 0.788,
+     "stock": 1728686,
+     "mpn": "AO3401A",
+     "lcsc": "C15127"
+    },
+    {
+     "basis": "confirmed",
+     "need": 6,
      "purchase": 6,
      "unit": 0.2145,
      "cost": 1.287,
@@ -722,7 +813,7 @@
      "purchase": 17,
      "unit": 0.1155,
      "cost": 1.9635,
-     "stock": 15470,
+     "stock": 15465,
      "mpn": "BAV199-7-F",
      "lcsc": "C155248"
     },
@@ -732,7 +823,7 @@
      "purchase": 179,
      "unit": 0.0505,
      "cost": 9.0395,
-     "stock": 676,
+     "stock": 638,
      "mpn": "C0603C102J5GACTU",
      "lcsc": "C2181873"
     },
@@ -742,7 +833,7 @@
      "purchase": 28,
      "unit": 0.0028,
      "cost": 0.0784,
-     "stock": 1423669,
+     "stock": 1413259,
      "mpn": "CC0603JRNPO9BN100",
      "lcsc": "C106245"
     },
@@ -752,9 +843,29 @@
      "purchase": 16,
      "unit": 0.0036,
      "cost": 0.0576,
-     "stock": 4404906,
+     "stock": 4395301,
      "mpn": "CC0603JRNPO9BN220",
      "lcsc": "C105620"
+    },
+    {
+     "basis": "confirmed",
+     "need": 60,
+     "purchase": 75,
+     "unit": 0.0045,
+     "cost": 0.3375,
+     "stock": 29657264,
+     "mpn": "CC0603KRX7R9BB104",
+     "lcsc": "C14663"
+    },
+    {
+     "basis": "confirmed",
+     "need": 12,
+     "purchase": 18,
+     "unit": 0.0138,
+     "cost": 0.2484,
+     "stock": 1436975,
+     "mpn": "CC0603KRX7R9BB474",
+     "lcsc": "C513577"
     },
     {
      "basis": "confirmed",
@@ -762,9 +873,19 @@
      "purchase": 52,
      "unit": 0.0087,
      "cost": 0.4524,
-     "stock": 12862952,
+     "stock": 12795445,
      "mpn": "CL10A105KB8NNNC",
      "lcsc": "C15849"
+    },
+    {
+     "basis": "confirmed",
+     "need": 12,
+     "purchase": 28,
+     "unit": 0.0066,
+     "cost": 0.1848,
+     "stock": 1082831,
+     "mpn": "CL10B103KB8NNNC",
+     "lcsc": "C1589"
     },
     {
      "basis": "confirmed",
@@ -772,7 +893,7 @@
      "purchase": 22,
      "unit": 0.0665,
      "cost": 1.463,
-     "stock": 3340110,
+     "stock": 3317816,
      "mpn": "CL31A106KBHNNNE",
      "lcsc": "C13585"
     },
@@ -782,7 +903,7 @@
      "purchase": 14,
      "unit": 0.0567,
      "cost": 0.7938,
-     "stock": 166396,
+     "stock": 164245,
      "mpn": "CL31B475KBHNNNE",
      "lcsc": "C51205"
     },
@@ -795,16 +916,6 @@
      "stock": 0,
      "mpn": "FRC32C2B2R2JTP",
      "lcsc": "C4148360"
-    },
-    {
-     "basis": "confirmed",
-     "need": 60,
-     "purchase": 66,
-     "unit": 0.0088,
-     "cost": 0.5808,
-     "stock": 2342506,
-     "mpn": "GRM188R71H104KA93D",
-     "lcsc": "C77055"
     },
     {
      "basis": "confirmed",
@@ -832,7 +943,7 @@
      "purchase": 52,
      "unit": 0.0018,
      "cost": 0.0936,
-     "stock": 10339454,
+     "stock": 10317622,
      "mpn": "RC0603FR-07100KL",
      "lcsc": "C14675"
     },
@@ -842,17 +953,17 @@
      "purchase": 16,
      "unit": 0.002,
      "cost": 0.032,
-     "stock": 6168469,
+     "stock": 6160268,
      "mpn": "RC0603FR-07100RL",
      "lcsc": "C105588"
     },
     {
      "basis": "confirmed",
-     "need": 6,
-     "purchase": 21,
+     "need": 18,
+     "purchase": 33,
      "unit": 0.0017,
-     "cost": 0.0357,
-     "stock": 13225443,
+     "cost": 0.0561,
+     "stock": 13099885,
      "mpn": "RC0603FR-0710KL",
      "lcsc": "C98220"
     },
@@ -862,7 +973,7 @@
      "purchase": 22,
      "unit": 0.0017,
      "cost": 0.0374,
-     "stock": 3292608,
+     "stock": 3292066,
      "mpn": "RC0603FR-0710ML",
      "lcsc": "C114606"
     },
@@ -872,7 +983,7 @@
      "purchase": 40,
      "unit": 0.0018,
      "cost": 0.072,
-     "stock": 10259914,
+     "stock": 10225863,
      "mpn": "RC0603FR-071KL",
      "lcsc": "C22548"
     },
@@ -882,7 +993,7 @@
      "purchase": 16,
      "unit": 0.002,
      "cost": 0.032,
-     "stock": 3189637,
+     "stock": 3187207,
      "mpn": "RC0603FR-071ML",
      "lcsc": "C105578"
     },
@@ -898,11 +1009,21 @@
     },
     {
      "basis": "confirmed",
+     "need": 24,
+     "purchase": 34,
+     "unit": 0.0024,
+     "cost": 0.0816,
+     "stock": 666945,
+     "mpn": "RC0603FR-07220KL",
+     "lcsc": "C123420"
+    },
+    {
+     "basis": "confirmed",
      "need": 6,
      "purchase": 16,
      "unit": 0.002,
      "cost": 0.032,
-     "stock": 128162,
+     "stock": 127792,
      "mpn": "RC0603FR-0722K1L",
      "lcsc": "C137768"
     },
@@ -912,7 +1033,7 @@
      "purchase": 28,
      "unit": 0.0031,
      "cost": 0.0868,
-     "stock": 8732205,
+     "stock": 8725912,
      "mpn": "RC0603FR-074K7L",
      "lcsc": "C99782"
     },
@@ -920,9 +1041,9 @@
      "basis": "confirmed",
      "need": 6,
      "purchase": 6,
-     "unit": 2.1393,
-     "cost": 12.8358,
-     "stock": 315,
+     "unit": 1.8723,
+     "cost": 11.2338,
+     "stock": 313,
      "mpn": "REF5050AIDGKR",
      "lcsc": "C194571"
     },
@@ -932,7 +1053,7 @@
      "purchase": 20,
      "unit": 0.0196,
      "cost": 0.392,
-     "stock": 740259,
+     "stock": 737385,
      "mpn": "RT0603BRD07100KL",
      "lcsc": "C122538"
     },
@@ -952,7 +1073,7 @@
      "purchase": 16,
      "unit": 0.0842,
      "cost": 1.3472,
-     "stock": 40685,
+     "stock": 40531,
      "mpn": "SS14-E3/61T",
      "lcsc": "C47460"
     },
@@ -972,7 +1093,7 @@
      "purchase": 34,
      "unit": 0.0113,
      "cost": 0.3842,
-     "stock": 371647,
+     "stock": 367641,
      "mpn": "XL-1005UWC",
      "lcsc": "C20613596"
     },
@@ -992,12 +1113,12 @@
      "purchase": 6,
      "unit": 0.0578,
      "cost": 0.3468,
-     "stock": 139100,
+     "stock": 138896,
      "mpn": "PZ254V-12-10P",
      "lcsc": "C492422"
     }
    ],
-   "components_confirmed": 282.98,
+   "components_confirmed": 284.54,
    "components_listed_not_stocked": 19.78,
    "fees": [
     {
@@ -1016,13 +1137,13 @@
      "basis": "confirmed"
     },
     {
-     "item": "Feeder loading, 31 SMT lines",
-     "usd": 47.43,
+     "item": "Feeder loading, 36 SMT lines",
+     "usd": 55.08,
      "basis": "confirmed"
     },
     {
-     "item": "SMT joints, 1518",
-     "usd": 2.43,
+     "item": "SMT joints, 1674",
+     "usd": 2.68,
      "basis": "confirmed"
     },
     {
@@ -1051,11 +1172,11 @@
      "basis": "confirmed"
     }
    ],
-   "fees_confirmed": 134.18,
+   "fees_confirmed": 142.08,
    "fixture_conditional": 16.42,
-   "known_total": 417.16,
-   "upper_known_total": 453.36,
-   "per_target_board_known": 83.43,
+   "known_total": 426.62,
+   "upper_known_total": 462.82,
+   "per_target_board_known": 85.32,
    "unavailable": [
     "WQP518MA (no JLCPCB listing; 18 pcs)",
     "ACASA1003U1003P1AT (stock 0 < purchase 12; listed $10.67)",
@@ -1088,12 +1209,12 @@
     {
      "basis": "confirmed",
      "need": 60,
-     "purchase": 74,
-     "unit": 0.0122,
-     "cost": 0.9028,
-     "stock": 2980429,
-     "mpn": "1N4148W",
-     "lcsc": "C81598"
+     "purchase": 70,
+     "unit": 0.0287,
+     "cost": 2.009,
+     "stock": 8418,
+     "mpn": "1N4148W-7-F",
+     "lcsc": "C83528"
     },
     {
      "basis": "confirmed",
@@ -1128,6 +1249,26 @@
     {
      "basis": "confirmed",
      "need": 5,
+     "purchase": 9,
+     "unit": 0.078,
+     "cost": 0.702,
+     "stock": 1377823,
+     "mpn": "AO3400A",
+     "lcsc": "C20917"
+    },
+    {
+     "basis": "confirmed",
+     "need": 5,
+     "purchase": 9,
+     "unit": 0.0788,
+     "cost": 0.7092,
+     "stock": 1728686,
+     "mpn": "AO3401A",
+     "lcsc": "C15127"
+    },
+    {
+     "basis": "confirmed",
+     "need": 5,
      "purchase": 5,
      "unit": 0.2145,
      "cost": 1.0725,
@@ -1141,7 +1282,7 @@
      "purchase": 15,
      "unit": 0.1155,
      "cost": 1.7325,
-     "stock": 15470,
+     "stock": 15465,
      "mpn": "BAV199-7-F",
      "lcsc": "C155248"
     },
@@ -1151,7 +1292,7 @@
      "purchase": 179,
      "unit": 0.0505,
      "cost": 9.0395,
-     "stock": 676,
+     "stock": 638,
      "mpn": "C0603C102J5GACTU",
      "lcsc": "C2181873"
     },
@@ -1161,7 +1302,7 @@
      "purchase": 25,
      "unit": 0.0028,
      "cost": 0.07,
-     "stock": 1423669,
+     "stock": 1413259,
      "mpn": "CC0603JRNPO9BN100",
      "lcsc": "C106245"
     },
@@ -1171,9 +1312,29 @@
      "purchase": 15,
      "unit": 0.0036,
      "cost": 0.054,
-     "stock": 4404906,
+     "stock": 4395301,
      "mpn": "CC0603JRNPO9BN220",
      "lcsc": "C105620"
+    },
+    {
+     "basis": "confirmed",
+     "need": 50,
+     "purchase": 65,
+     "unit": 0.0045,
+     "cost": 0.2925,
+     "stock": 29657264,
+     "mpn": "CC0603KRX7R9BB104",
+     "lcsc": "C14663"
+    },
+    {
+     "basis": "confirmed",
+     "need": 10,
+     "purchase": 16,
+     "unit": 0.0138,
+     "cost": 0.2208,
+     "stock": 1436975,
+     "mpn": "CC0603KRX7R9BB474",
+     "lcsc": "C513577"
     },
     {
      "basis": "confirmed",
@@ -1181,9 +1342,19 @@
      "purchase": 45,
      "unit": 0.0087,
      "cost": 0.3915,
-     "stock": 12862952,
+     "stock": 12795445,
      "mpn": "CL10A105KB8NNNC",
      "lcsc": "C15849"
+    },
+    {
+     "basis": "confirmed",
+     "need": 10,
+     "purchase": 26,
+     "unit": 0.0066,
+     "cost": 0.1716,
+     "stock": 1082831,
+     "mpn": "CL10B103KB8NNNC",
+     "lcsc": "C1589"
     },
     {
      "basis": "confirmed",
@@ -1191,7 +1362,7 @@
      "purchase": 19,
      "unit": 0.0665,
      "cost": 1.2635,
-     "stock": 3340110,
+     "stock": 3317816,
      "mpn": "CL31A106KBHNNNE",
      "lcsc": "C13585"
     },
@@ -1201,7 +1372,7 @@
      "purchase": 13,
      "unit": 0.0567,
      "cost": 0.7371,
-     "stock": 166396,
+     "stock": 164245,
      "mpn": "CL31B475KBHNNNE",
      "lcsc": "C51205"
     },
@@ -1214,16 +1385,6 @@
      "stock": 0,
      "mpn": "FRC32C2B2R2JTP",
      "lcsc": "C4148360"
-    },
-    {
-     "basis": "confirmed",
-     "need": 50,
-     "purchase": 56,
-     "unit": 0.0088,
-     "cost": 0.4928,
-     "stock": 2342506,
-     "mpn": "GRM188R71H104KA93D",
-     "lcsc": "C77055"
     },
     {
      "basis": "confirmed",
@@ -1251,7 +1412,7 @@
      "purchase": 45,
      "unit": 0.0018,
      "cost": 0.081,
-     "stock": 10339454,
+     "stock": 10317622,
      "mpn": "RC0603FR-07100KL",
      "lcsc": "C14675"
     },
@@ -1261,17 +1422,17 @@
      "purchase": 15,
      "unit": 0.002,
      "cost": 0.03,
-     "stock": 6168469,
+     "stock": 6160268,
      "mpn": "RC0603FR-07100RL",
      "lcsc": "C105588"
     },
     {
      "basis": "confirmed",
-     "need": 5,
-     "purchase": 20,
+     "need": 15,
+     "purchase": 30,
      "unit": 0.0017,
-     "cost": 0.034,
-     "stock": 13225443,
+     "cost": 0.051,
+     "stock": 13099885,
      "mpn": "RC0603FR-0710KL",
      "lcsc": "C98220"
     },
@@ -1281,7 +1442,7 @@
      "purchase": 20,
      "unit": 0.0017,
      "cost": 0.034,
-     "stock": 3292608,
+     "stock": 3292066,
      "mpn": "RC0603FR-0710ML",
      "lcsc": "C114606"
     },
@@ -1291,7 +1452,7 @@
      "purchase": 35,
      "unit": 0.0018,
      "cost": 0.063,
-     "stock": 10259914,
+     "stock": 10225863,
      "mpn": "RC0603FR-071KL",
      "lcsc": "C22548"
     },
@@ -1301,7 +1462,7 @@
      "purchase": 15,
      "unit": 0.002,
      "cost": 0.03,
-     "stock": 3189637,
+     "stock": 3187207,
      "mpn": "RC0603FR-071ML",
      "lcsc": "C105578"
     },
@@ -1317,11 +1478,21 @@
     },
     {
      "basis": "confirmed",
+     "need": 20,
+     "purchase": 30,
+     "unit": 0.0024,
+     "cost": 0.072,
+     "stock": 666945,
+     "mpn": "RC0603FR-07220KL",
+     "lcsc": "C123420"
+    },
+    {
+     "basis": "confirmed",
      "need": 5,
      "purchase": 15,
      "unit": 0.002,
      "cost": 0.03,
-     "stock": 128162,
+     "stock": 127792,
      "mpn": "RC0603FR-0722K1L",
      "lcsc": "C137768"
     },
@@ -1331,7 +1502,7 @@
      "purchase": 25,
      "unit": 0.0031,
      "cost": 0.0775,
-     "stock": 8732205,
+     "stock": 8725912,
      "mpn": "RC0603FR-074K7L",
      "lcsc": "C99782"
     },
@@ -1339,9 +1510,9 @@
      "basis": "confirmed",
      "need": 5,
      "purchase": 5,
-     "unit": 2.1393,
-     "cost": 10.6965,
-     "stock": 315,
+     "unit": 1.8723,
+     "cost": 9.3615,
+     "stock": 313,
      "mpn": "REF5050AIDGKR",
      "lcsc": "C194571"
     },
@@ -1351,7 +1522,7 @@
      "purchase": 18,
      "unit": 0.0196,
      "cost": 0.3528,
-     "stock": 740259,
+     "stock": 737385,
      "mpn": "RT0603BRD07100KL",
      "lcsc": "C122538"
     },
@@ -1371,7 +1542,7 @@
      "purchase": 14,
      "unit": 0.0842,
      "cost": 1.1788,
-     "stock": 40685,
+     "stock": 40531,
      "mpn": "SS14-E3/61T",
      "lcsc": "C47460"
     },
@@ -1391,7 +1562,7 @@
      "purchase": 31,
      "unit": 0.0113,
      "cost": 0.3503,
-     "stock": 371647,
+     "stock": 367641,
      "mpn": "XL-1005UWC",
      "lcsc": "C20613596"
     },
@@ -1411,12 +1582,12 @@
      "purchase": 5,
      "unit": 0.0578,
      "cost": 0.289,
-     "stock": 139100,
+     "stock": 138896,
      "mpn": "PZ254V-12-10P",
      "lcsc": "C492422"
     }
    ],
-   "components_confirmed": 237.87,
+   "components_confirmed": 239.33,
    "components_listed_not_stocked": 18.89,
    "fees": [
     {
@@ -1435,13 +1606,13 @@
      "basis": "confirmed"
     },
     {
-     "item": "Feeder loading, 31 SMT lines",
-     "usd": 47.43,
+     "item": "Feeder loading, 36 SMT lines",
+     "usd": 55.08,
      "basis": "confirmed"
     },
     {
-     "item": "SMT joints, 1265",
-     "usd": 2.02,
+     "item": "SMT joints, 1395",
+     "usd": 2.23,
      "basis": "confirmed"
     },
     {
@@ -1470,11 +1641,11 @@
      "basis": "confirmed"
     }
    ],
-   "fees_confirmed": 131.66,
+   "fees_confirmed": 139.51,
    "fixture_conditional": 16.42,
-   "known_total": 369.52,
-   "upper_known_total": 404.84,
-   "per_target_board_known": 73.9,
+   "known_total": 378.84,
+   "upper_known_total": 414.16,
+   "per_target_board_known": 75.77,
    "unavailable": [
     "WQP518MA (no JLCPCB listing; 15 pcs)",
     "ACASA1003U1003P1AT (stock 0 < purchase 11; listed $9.78)",
@@ -1510,12 +1681,12 @@
     {
      "basis": "confirmed",
      "need": 132,
-     "purchase": 146,
-     "unit": 0.0122,
-     "cost": 1.7812,
-     "stock": 2980429,
-     "mpn": "1N4148W",
-     "lcsc": "C81598"
+     "purchase": 142,
+     "unit": 0.0287,
+     "cost": 4.0754,
+     "stock": 8418,
+     "mpn": "1N4148W-7-F",
+     "lcsc": "C83528"
     },
     {
      "basis": "confirmed",
@@ -1550,6 +1721,26 @@
     {
      "basis": "confirmed",
      "need": 11,
+     "purchase": 15,
+     "unit": 0.078,
+     "cost": 1.17,
+     "stock": 1377823,
+     "mpn": "AO3400A",
+     "lcsc": "C20917"
+    },
+    {
+     "basis": "confirmed",
+     "need": 11,
+     "purchase": 15,
+     "unit": 0.0788,
+     "cost": 1.182,
+     "stock": 1728686,
+     "mpn": "AO3401A",
+     "lcsc": "C15127"
+    },
+    {
+     "basis": "confirmed",
+     "need": 11,
      "purchase": 11,
      "unit": 0.2145,
      "cost": 2.3595,
@@ -1563,7 +1754,7 @@
      "purchase": 27,
      "unit": 0.1155,
      "cost": 3.1185,
-     "stock": 15470,
+     "stock": 15465,
      "mpn": "BAV199-7-F",
      "lcsc": "C155248"
     },
@@ -1573,7 +1764,7 @@
      "purchase": 179,
      "unit": 0.0505,
      "cost": 9.0395,
-     "stock": 676,
+     "stock": 638,
      "mpn": "C0603C102J5GACTU",
      "lcsc": "C2181873"
     },
@@ -1583,7 +1774,7 @@
      "purchase": 43,
      "unit": 0.0028,
      "cost": 0.1204,
-     "stock": 1423669,
+     "stock": 1413259,
      "mpn": "CC0603JRNPO9BN100",
      "lcsc": "C106245"
     },
@@ -1593,9 +1784,29 @@
      "purchase": 21,
      "unit": 0.0036,
      "cost": 0.0756,
-     "stock": 4404906,
+     "stock": 4395301,
      "mpn": "CC0603JRNPO9BN220",
      "lcsc": "C105620"
+    },
+    {
+     "basis": "confirmed",
+     "need": 110,
+     "purchase": 125,
+     "unit": 0.0045,
+     "cost": 0.5625,
+     "stock": 29657264,
+     "mpn": "CC0603KRX7R9BB104",
+     "lcsc": "C14663"
+    },
+    {
+     "basis": "confirmed",
+     "need": 22,
+     "purchase": 28,
+     "unit": 0.0138,
+     "cost": 0.3864,
+     "stock": 1436975,
+     "mpn": "CC0603KRX7R9BB474",
+     "lcsc": "C513577"
     },
     {
      "basis": "confirmed",
@@ -1603,9 +1814,19 @@
      "purchase": 87,
      "unit": 0.0087,
      "cost": 0.7569,
-     "stock": 12862952,
+     "stock": 12795445,
      "mpn": "CL10A105KB8NNNC",
      "lcsc": "C15849"
+    },
+    {
+     "basis": "confirmed",
+     "need": 22,
+     "purchase": 38,
+     "unit": 0.0066,
+     "cost": 0.2508,
+     "stock": 1082831,
+     "mpn": "CL10B103KB8NNNC",
+     "lcsc": "C1589"
     },
     {
      "basis": "confirmed",
@@ -1613,7 +1834,7 @@
      "purchase": 37,
      "unit": 0.0665,
      "cost": 2.4605,
-     "stock": 3340110,
+     "stock": 3317816,
      "mpn": "CL31A106KBHNNNE",
      "lcsc": "C13585"
     },
@@ -1623,7 +1844,7 @@
      "purchase": 19,
      "unit": 0.0567,
      "cost": 1.0773,
-     "stock": 166396,
+     "stock": 164245,
      "mpn": "CL31B475KBHNNNE",
      "lcsc": "C51205"
     },
@@ -1636,16 +1857,6 @@
      "stock": 0,
      "mpn": "FRC32C2B2R2JTP",
      "lcsc": "C4148360"
-    },
-    {
-     "basis": "confirmed",
-     "need": 110,
-     "purchase": 116,
-     "unit": 0.0088,
-     "cost": 1.0208,
-     "stock": 2342506,
-     "mpn": "GRM188R71H104KA93D",
-     "lcsc": "C77055"
     },
     {
      "basis": "confirmed",
@@ -1673,7 +1884,7 @@
      "purchase": 87,
      "unit": 0.0018,
      "cost": 0.1566,
-     "stock": 10339454,
+     "stock": 10317622,
      "mpn": "RC0603FR-07100KL",
      "lcsc": "C14675"
     },
@@ -1683,17 +1894,17 @@
      "purchase": 21,
      "unit": 0.002,
      "cost": 0.042,
-     "stock": 6168469,
+     "stock": 6160268,
      "mpn": "RC0603FR-07100RL",
      "lcsc": "C105588"
     },
     {
      "basis": "confirmed",
-     "need": 11,
-     "purchase": 26,
+     "need": 33,
+     "purchase": 48,
      "unit": 0.0017,
-     "cost": 0.0442,
-     "stock": 13225443,
+     "cost": 0.0816,
+     "stock": 13099885,
      "mpn": "RC0603FR-0710KL",
      "lcsc": "C98220"
     },
@@ -1703,7 +1914,7 @@
      "purchase": 32,
      "unit": 0.0017,
      "cost": 0.0544,
-     "stock": 3292608,
+     "stock": 3292066,
      "mpn": "RC0603FR-0710ML",
      "lcsc": "C114606"
     },
@@ -1713,7 +1924,7 @@
      "purchase": 65,
      "unit": 0.0018,
      "cost": 0.117,
-     "stock": 10259914,
+     "stock": 10225863,
      "mpn": "RC0603FR-071KL",
      "lcsc": "C22548"
     },
@@ -1723,7 +1934,7 @@
      "purchase": 21,
      "unit": 0.002,
      "cost": 0.042,
-     "stock": 3189637,
+     "stock": 3187207,
      "mpn": "RC0603FR-071ML",
      "lcsc": "C105578"
     },
@@ -1739,11 +1950,21 @@
     },
     {
      "basis": "confirmed",
+     "need": 44,
+     "purchase": 54,
+     "unit": 0.0024,
+     "cost": 0.1296,
+     "stock": 666945,
+     "mpn": "RC0603FR-07220KL",
+     "lcsc": "C123420"
+    },
+    {
+     "basis": "confirmed",
      "need": 11,
      "purchase": 21,
      "unit": 0.002,
      "cost": 0.042,
-     "stock": 128162,
+     "stock": 127792,
      "mpn": "RC0603FR-0722K1L",
      "lcsc": "C137768"
     },
@@ -1753,7 +1974,7 @@
      "purchase": 43,
      "unit": 0.0031,
      "cost": 0.1333,
-     "stock": 8732205,
+     "stock": 8725912,
      "mpn": "RC0603FR-074K7L",
      "lcsc": "C99782"
     },
@@ -1761,9 +1982,9 @@
      "basis": "confirmed",
      "need": 11,
      "purchase": 11,
-     "unit": 1.8772,
-     "cost": 20.6492,
-     "stock": 315,
+     "unit": 1.6184,
+     "cost": 17.8024,
+     "stock": 313,
      "mpn": "REF5050AIDGKR",
      "lcsc": "C194571"
     },
@@ -1773,7 +1994,7 @@
      "purchase": 30,
      "unit": 0.0196,
      "cost": 0.588,
-     "stock": 740259,
+     "stock": 737385,
      "mpn": "RT0603BRD07100KL",
      "lcsc": "C122538"
     },
@@ -1793,7 +2014,7 @@
      "purchase": 26,
      "unit": 0.0842,
      "cost": 2.1892,
-     "stock": 40685,
+     "stock": 40531,
      "mpn": "SS14-E3/61T",
      "lcsc": "C47460"
     },
@@ -1813,7 +2034,7 @@
      "purchase": 49,
      "unit": 0.0113,
      "cost": 0.5537,
-     "stock": 371647,
+     "stock": 367641,
      "mpn": "XL-1005UWC",
      "lcsc": "C20613596"
     },
@@ -1833,12 +2054,12 @@
      "purchase": 11,
      "unit": 0.0578,
      "cost": 0.6358,
-     "stock": 139100,
+     "stock": 138896,
      "mpn": "PZ254V-12-10P",
      "lcsc": "C492422"
     }
    ],
-   "components_confirmed": 475.61,
+   "components_confirmed": 477.75,
    "components_listed_not_stocked": 28.67,
    "fees": [
     {
@@ -1857,13 +2078,13 @@
      "basis": "confirmed"
     },
     {
-     "item": "Feeder loading, 31 SMT lines",
-     "usd": 47.43,
+     "item": "Feeder loading, 36 SMT lines",
+     "usd": 55.08,
      "basis": "confirmed"
     },
     {
-     "item": "SMT joints, 2783",
-     "usd": 4.45,
+     "item": "SMT joints, 3069",
+     "usd": 4.91,
      "basis": "confirmed"
     },
     {
@@ -1892,11 +2113,11 @@
      "basis": "confirmed"
     }
    ],
-   "fees_confirmed": 188.88,
+   "fees_confirmed": 196.99,
    "fixture_conditional": 16.42,
-   "known_total": 664.49,
-   "upper_known_total": 709.58,
-   "per_target_board_known": 66.45,
+   "known_total": 674.74,
+   "upper_known_total": 719.84,
+   "per_target_board_known": 67.47,
    "unavailable": [
     "WQP518MA (no JLCPCB listing; 33 pcs)",
     "ACASA1003U1003P1AT (stock 0 < purchase 22; listed $19.56)",
@@ -1930,12 +2151,12 @@
     {
      "basis": "confirmed",
      "need": 324,
-     "purchase": 338,
-     "unit": 0.0122,
-     "cost": 4.1236,
-     "stock": 2980429,
-     "mpn": "1N4148W",
-     "lcsc": "C81598"
+     "purchase": 334,
+     "unit": 0.0217,
+     "cost": 7.2478,
+     "stock": 8418,
+     "mpn": "1N4148W-7-F",
+     "lcsc": "C83528"
     },
     {
      "basis": "confirmed",
@@ -1970,6 +2191,26 @@
     {
      "basis": "confirmed",
      "need": 27,
+     "purchase": 31,
+     "unit": 0.078,
+     "cost": 2.418,
+     "stock": 1377823,
+     "mpn": "AO3400A",
+     "lcsc": "C20917"
+    },
+    {
+     "basis": "confirmed",
+     "need": 27,
+     "purchase": 31,
+     "unit": 0.0788,
+     "cost": 2.4428,
+     "stock": 1728686,
+     "mpn": "AO3401A",
+     "lcsc": "C15127"
+    },
+    {
+     "basis": "confirmed",
+     "need": 27,
      "purchase": 27,
      "unit": 0.2145,
      "cost": 5.7915,
@@ -1983,7 +2224,7 @@
      "purchase": 59,
      "unit": 0.0951,
      "cost": 5.6109,
-     "stock": 15470,
+     "stock": 15465,
      "mpn": "BAV199-7-F",
      "lcsc": "C155248"
     },
@@ -1993,7 +2234,7 @@
      "purchase": 179,
      "unit": 0.0505,
      "cost": 9.0395,
-     "stock": 676,
+     "stock": 638,
      "mpn": "C0603C102J5GACTU",
      "lcsc": "C2181873"
     },
@@ -2003,7 +2244,7 @@
      "purchase": 91,
      "unit": 0.0028,
      "cost": 0.2548,
-     "stock": 1423669,
+     "stock": 1413259,
      "mpn": "CC0603JRNPO9BN100",
      "lcsc": "C106245"
     },
@@ -2013,9 +2254,29 @@
      "purchase": 37,
      "unit": 0.0036,
      "cost": 0.1332,
-     "stock": 4404906,
+     "stock": 4395301,
      "mpn": "CC0603JRNPO9BN220",
      "lcsc": "C105620"
+    },
+    {
+     "basis": "confirmed",
+     "need": 270,
+     "purchase": 285,
+     "unit": 0.0045,
+     "cost": 1.2825,
+     "stock": 29657264,
+     "mpn": "CC0603KRX7R9BB104",
+     "lcsc": "C14663"
+    },
+    {
+     "basis": "confirmed",
+     "need": 54,
+     "purchase": 60,
+     "unit": 0.0138,
+     "cost": 0.828,
+     "stock": 1436975,
+     "mpn": "CC0603KRX7R9BB474",
+     "lcsc": "C513577"
     },
     {
      "basis": "confirmed",
@@ -2023,9 +2284,19 @@
      "purchase": 199,
      "unit": 0.0087,
      "cost": 1.7313,
-     "stock": 12862952,
+     "stock": 12795445,
      "mpn": "CL10A105KB8NNNC",
      "lcsc": "C15849"
+    },
+    {
+     "basis": "confirmed",
+     "need": 54,
+     "purchase": 70,
+     "unit": 0.0066,
+     "cost": 0.462,
+     "stock": 1082831,
+     "mpn": "CL10B103KB8NNNC",
+     "lcsc": "C1589"
     },
     {
      "basis": "confirmed",
@@ -2033,7 +2304,7 @@
      "purchase": 85,
      "unit": 0.0665,
      "cost": 5.6525,
-     "stock": 3340110,
+     "stock": 3317816,
      "mpn": "CL31A106KBHNNNE",
      "lcsc": "C13585"
     },
@@ -2043,7 +2314,7 @@
      "purchase": 35,
      "unit": 0.0567,
      "cost": 1.9845,
-     "stock": 166396,
+     "stock": 164245,
      "mpn": "CL31B475KBHNNNE",
      "lcsc": "C51205"
     },
@@ -2056,16 +2327,6 @@
      "stock": 0,
      "mpn": "FRC32C2B2R2JTP",
      "lcsc": "C4148360"
-    },
-    {
-     "basis": "confirmed",
-     "need": 270,
-     "purchase": 276,
-     "unit": 0.0088,
-     "cost": 2.4288,
-     "stock": 2342506,
-     "mpn": "GRM188R71H104KA93D",
-     "lcsc": "C77055"
     },
     {
      "basis": "confirmed",
@@ -2093,7 +2354,7 @@
      "purchase": 199,
      "unit": 0.0018,
      "cost": 0.3582,
-     "stock": 10339454,
+     "stock": 10317622,
      "mpn": "RC0603FR-07100KL",
      "lcsc": "C14675"
     },
@@ -2103,17 +2364,17 @@
      "purchase": 37,
      "unit": 0.002,
      "cost": 0.074,
-     "stock": 6168469,
+     "stock": 6160268,
      "mpn": "RC0603FR-07100RL",
      "lcsc": "C105588"
     },
     {
      "basis": "confirmed",
-     "need": 27,
-     "purchase": 42,
+     "need": 81,
+     "purchase": 96,
      "unit": 0.0017,
-     "cost": 0.0714,
-     "stock": 13225443,
+     "cost": 0.1632,
+     "stock": 13099885,
      "mpn": "RC0603FR-0710KL",
      "lcsc": "C98220"
     },
@@ -2123,7 +2384,7 @@
      "purchase": 64,
      "unit": 0.0017,
      "cost": 0.1088,
-     "stock": 3292608,
+     "stock": 3292066,
      "mpn": "RC0603FR-0710ML",
      "lcsc": "C114606"
     },
@@ -2133,7 +2394,7 @@
      "purchase": 145,
      "unit": 0.0018,
      "cost": 0.261,
-     "stock": 10259914,
+     "stock": 10225863,
      "mpn": "RC0603FR-071KL",
      "lcsc": "C22548"
     },
@@ -2143,7 +2404,7 @@
      "purchase": 37,
      "unit": 0.002,
      "cost": 0.074,
-     "stock": 3189637,
+     "stock": 3187207,
      "mpn": "RC0603FR-071ML",
      "lcsc": "C105578"
     },
@@ -2159,11 +2420,21 @@
     },
     {
      "basis": "confirmed",
+     "need": 108,
+     "purchase": 118,
+     "unit": 0.0024,
+     "cost": 0.2832,
+     "stock": 666945,
+     "mpn": "RC0603FR-07220KL",
+     "lcsc": "C123420"
+    },
+    {
+     "basis": "confirmed",
      "need": 27,
      "purchase": 37,
      "unit": 0.002,
      "cost": 0.074,
-     "stock": 128162,
+     "stock": 127792,
      "mpn": "RC0603FR-0722K1L",
      "lcsc": "C137768"
     },
@@ -2173,7 +2444,7 @@
      "purchase": 91,
      "unit": 0.0031,
      "cost": 0.2821,
-     "stock": 8732205,
+     "stock": 8725912,
      "mpn": "RC0603FR-074K7L",
      "lcsc": "C99782"
     },
@@ -2181,9 +2452,9 @@
      "basis": "confirmed",
      "need": 27,
      "purchase": 27,
-     "unit": 1.8772,
-     "cost": 50.6844,
-     "stock": 315,
+     "unit": 1.6184,
+     "cost": 43.6968,
+     "stock": 313,
      "mpn": "REF5050AIDGKR",
      "lcsc": "C194571"
     },
@@ -2193,7 +2464,7 @@
      "purchase": 62,
      "unit": 0.0196,
      "cost": 1.2152,
-     "stock": 740259,
+     "stock": 737385,
      "mpn": "RT0603BRD07100KL",
      "lcsc": "C122538"
     },
@@ -2213,7 +2484,7 @@
      "purchase": 58,
      "unit": 0.0658,
      "cost": 3.8164,
-     "stock": 40685,
+     "stock": 40531,
      "mpn": "SS14-E3/61T",
      "lcsc": "C47460"
     },
@@ -2233,7 +2504,7 @@
      "purchase": 97,
      "unit": 0.0113,
      "cost": 1.0961,
-     "stock": 371647,
+     "stock": 367641,
      "mpn": "XL-1005UWC",
      "lcsc": "C20613596"
     },
@@ -2253,12 +2524,12 @@
      "purchase": 27,
      "unit": 0.0578,
      "cost": 1.5606,
-     "stock": 139100,
+     "stock": 138896,
      "mpn": "PZ254V-12-10P",
      "lcsc": "C492422"
     }
    ],
-   "components_confirmed": 1139.44,
+   "components_confirmed": 1140.95,
    "components_listed_not_stocked": 57.12,
    "fees": [
     {
@@ -2277,13 +2548,13 @@
      "basis": "confirmed"
     },
     {
-     "item": "Feeder loading, 31 SMT lines",
-     "usd": 47.43,
+     "item": "Feeder loading, 36 SMT lines",
+     "usd": 55.08,
      "basis": "confirmed"
     },
     {
-     "item": "SMT joints, 6831",
-     "usd": 10.93,
+     "item": "SMT joints, 7533",
+     "usd": 12.05,
      "basis": "confirmed"
     },
     {
@@ -2312,11 +2583,11 @@
      "basis": "confirmed"
     }
    ],
-   "fees_confirmed": 164.98,
+   "fees_confirmed": 173.75,
    "fixture_conditional": 16.42,
-   "known_total": 1304.41,
-   "upper_known_total": 1377.95,
-   "per_target_board_known": 52.18,
+   "known_total": 1314.7,
+   "upper_known_total": 1388.24,
+   "per_target_board_known": 52.59,
    "unavailable": [
     "WQP518MA (no JLCPCB listing; 81 pcs)",
     "ACASA1003U1003P1AT (stock 0 < purchase 54; listed $48.01)",
@@ -2349,12 +2620,12 @@
     {
      "basis": "confirmed",
      "need": 300,
-     "purchase": 314,
-     "unit": 0.0122,
-     "cost": 3.8308,
-     "stock": 2980429,
-     "mpn": "1N4148W",
-     "lcsc": "C81598"
+     "purchase": 310,
+     "unit": 0.0217,
+     "cost": 6.727,
+     "stock": 8418,
+     "mpn": "1N4148W-7-F",
+     "lcsc": "C83528"
     },
     {
      "basis": "confirmed",
@@ -2389,6 +2660,26 @@
     {
      "basis": "confirmed",
      "need": 25,
+     "purchase": 29,
+     "unit": 0.078,
+     "cost": 2.262,
+     "stock": 1377823,
+     "mpn": "AO3400A",
+     "lcsc": "C20917"
+    },
+    {
+     "basis": "confirmed",
+     "need": 25,
+     "purchase": 29,
+     "unit": 0.0788,
+     "cost": 2.2852,
+     "stock": 1728686,
+     "mpn": "AO3401A",
+     "lcsc": "C15127"
+    },
+    {
+     "basis": "confirmed",
+     "need": 25,
      "purchase": 25,
      "unit": 0.2145,
      "cost": 5.3625,
@@ -2402,7 +2693,7 @@
      "purchase": 55,
      "unit": 0.0951,
      "cost": 5.2305,
-     "stock": 15470,
+     "stock": 15465,
      "mpn": "BAV199-7-F",
      "lcsc": "C155248"
     },
@@ -2412,7 +2703,7 @@
      "purchase": 179,
      "unit": 0.0505,
      "cost": 9.0395,
-     "stock": 676,
+     "stock": 638,
      "mpn": "C0603C102J5GACTU",
      "lcsc": "C2181873"
     },
@@ -2422,7 +2713,7 @@
      "purchase": 85,
      "unit": 0.0028,
      "cost": 0.238,
-     "stock": 1423669,
+     "stock": 1413259,
      "mpn": "CC0603JRNPO9BN100",
      "lcsc": "C106245"
     },
@@ -2432,9 +2723,29 @@
      "purchase": 35,
      "unit": 0.0036,
      "cost": 0.126,
-     "stock": 4404906,
+     "stock": 4395301,
      "mpn": "CC0603JRNPO9BN220",
      "lcsc": "C105620"
+    },
+    {
+     "basis": "confirmed",
+     "need": 250,
+     "purchase": 265,
+     "unit": 0.0045,
+     "cost": 1.1925,
+     "stock": 29657264,
+     "mpn": "CC0603KRX7R9BB104",
+     "lcsc": "C14663"
+    },
+    {
+     "basis": "confirmed",
+     "need": 50,
+     "purchase": 56,
+     "unit": 0.0138,
+     "cost": 0.7728,
+     "stock": 1436975,
+     "mpn": "CC0603KRX7R9BB474",
+     "lcsc": "C513577"
     },
     {
      "basis": "confirmed",
@@ -2442,9 +2753,19 @@
      "purchase": 185,
      "unit": 0.0087,
      "cost": 1.6095,
-     "stock": 12862952,
+     "stock": 12795445,
      "mpn": "CL10A105KB8NNNC",
      "lcsc": "C15849"
+    },
+    {
+     "basis": "confirmed",
+     "need": 50,
+     "purchase": 66,
+     "unit": 0.0066,
+     "cost": 0.4356,
+     "stock": 1082831,
+     "mpn": "CL10B103KB8NNNC",
+     "lcsc": "C1589"
     },
     {
      "basis": "confirmed",
@@ -2452,7 +2773,7 @@
      "purchase": 79,
      "unit": 0.0665,
      "cost": 5.2535,
-     "stock": 3340110,
+     "stock": 3317816,
      "mpn": "CL31A106KBHNNNE",
      "lcsc": "C13585"
     },
@@ -2462,7 +2783,7 @@
      "purchase": 33,
      "unit": 0.0567,
      "cost": 1.8711,
-     "stock": 166396,
+     "stock": 164245,
      "mpn": "CL31B475KBHNNNE",
      "lcsc": "C51205"
     },
@@ -2475,16 +2796,6 @@
      "stock": 0,
      "mpn": "FRC32C2B2R2JTP",
      "lcsc": "C4148360"
-    },
-    {
-     "basis": "confirmed",
-     "need": 250,
-     "purchase": 256,
-     "unit": 0.0088,
-     "cost": 2.2528,
-     "stock": 2342506,
-     "mpn": "GRM188R71H104KA93D",
-     "lcsc": "C77055"
     },
     {
      "basis": "confirmed",
@@ -2512,7 +2823,7 @@
      "purchase": 185,
      "unit": 0.0018,
      "cost": 0.333,
-     "stock": 10339454,
+     "stock": 10317622,
      "mpn": "RC0603FR-07100KL",
      "lcsc": "C14675"
     },
@@ -2522,17 +2833,17 @@
      "purchase": 35,
      "unit": 0.002,
      "cost": 0.07,
-     "stock": 6168469,
+     "stock": 6160268,
      "mpn": "RC0603FR-07100RL",
      "lcsc": "C105588"
     },
     {
      "basis": "confirmed",
-     "need": 25,
-     "purchase": 40,
+     "need": 75,
+     "purchase": 90,
      "unit": 0.0017,
-     "cost": 0.068,
-     "stock": 13225443,
+     "cost": 0.153,
+     "stock": 13099885,
      "mpn": "RC0603FR-0710KL",
      "lcsc": "C98220"
     },
@@ -2542,7 +2853,7 @@
      "purchase": 60,
      "unit": 0.0017,
      "cost": 0.102,
-     "stock": 3292608,
+     "stock": 3292066,
      "mpn": "RC0603FR-0710ML",
      "lcsc": "C114606"
     },
@@ -2552,7 +2863,7 @@
      "purchase": 135,
      "unit": 0.0018,
      "cost": 0.243,
-     "stock": 10259914,
+     "stock": 10225863,
      "mpn": "RC0603FR-071KL",
      "lcsc": "C22548"
     },
@@ -2562,7 +2873,7 @@
      "purchase": 35,
      "unit": 0.002,
      "cost": 0.07,
-     "stock": 3189637,
+     "stock": 3187207,
      "mpn": "RC0603FR-071ML",
      "lcsc": "C105578"
     },
@@ -2578,11 +2889,21 @@
     },
     {
      "basis": "confirmed",
+     "need": 100,
+     "purchase": 110,
+     "unit": 0.0024,
+     "cost": 0.264,
+     "stock": 666945,
+     "mpn": "RC0603FR-07220KL",
+     "lcsc": "C123420"
+    },
+    {
+     "basis": "confirmed",
      "need": 25,
      "purchase": 35,
      "unit": 0.002,
      "cost": 0.07,
-     "stock": 128162,
+     "stock": 127792,
      "mpn": "RC0603FR-0722K1L",
      "lcsc": "C137768"
     },
@@ -2592,7 +2913,7 @@
      "purchase": 85,
      "unit": 0.0031,
      "cost": 0.2635,
-     "stock": 8732205,
+     "stock": 8725912,
      "mpn": "RC0603FR-074K7L",
      "lcsc": "C99782"
     },
@@ -2600,9 +2921,9 @@
      "basis": "confirmed",
      "need": 25,
      "purchase": 25,
-     "unit": 1.8772,
-     "cost": 46.93,
-     "stock": 315,
+     "unit": 1.6184,
+     "cost": 40.46,
+     "stock": 313,
      "mpn": "REF5050AIDGKR",
      "lcsc": "C194571"
     },
@@ -2612,7 +2933,7 @@
      "purchase": 58,
      "unit": 0.0196,
      "cost": 1.1368,
-     "stock": 740259,
+     "stock": 737385,
      "mpn": "RT0603BRD07100KL",
      "lcsc": "C122538"
     },
@@ -2632,7 +2953,7 @@
      "purchase": 54,
      "unit": 0.0658,
      "cost": 3.5532,
-     "stock": 40685,
+     "stock": 40531,
      "mpn": "SS14-E3/61T",
      "lcsc": "C47460"
     },
@@ -2652,7 +2973,7 @@
      "purchase": 91,
      "unit": 0.0113,
      "cost": 1.0283,
-     "stock": 371647,
+     "stock": 367641,
      "mpn": "XL-1005UWC",
      "lcsc": "C20613596"
     },
@@ -2672,12 +2993,12 @@
      "purchase": 25,
      "unit": 0.0578,
      "cost": 1.445,
-     "stock": 139100,
+     "stock": 138896,
      "mpn": "PZ254V-12-10P",
      "lcsc": "C492422"
     }
    ],
-   "components_confirmed": 1055.93,
+   "components_confirmed": 1057.4,
    "components_listed_not_stocked": 53.56,
    "fees": [
     {
@@ -2696,13 +3017,13 @@
      "basis": "confirmed"
     },
     {
-     "item": "Feeder loading, 31 SMT lines",
-     "usd": 47.43,
+     "item": "Feeder loading, 36 SMT lines",
+     "usd": 55.08,
      "basis": "confirmed"
     },
     {
-     "item": "SMT joints, 6325",
-     "usd": 10.12,
+     "item": "SMT joints, 6975",
+     "usd": 11.16,
      "basis": "confirmed"
     },
     {
@@ -2731,11 +3052,11 @@
      "basis": "confirmed"
     }
    ],
-   "fees_confirmed": 161.58,
+   "fees_confirmed": 170.27,
    "fixture_conditional": 16.42,
-   "known_total": 1217.51,
-   "upper_known_total": 1287.5,
-   "per_target_board_known": 48.7,
+   "known_total": 1227.67,
+   "upper_known_total": 1297.66,
+   "per_target_board_known": 49.11,
    "unavailable": [
     "WQP518MA (no JLCPCB listing; 75 pcs)",
     "ACASA1003U1003P1AT (stock 0 < purchase 50; listed $44.45)",
@@ -2771,12 +3092,12 @@
     {
      "basis": "confirmed",
      "need": 624,
-     "purchase": 638,
-     "unit": 0.0096,
-     "cost": 6.1248,
-     "stock": 2980429,
-     "mpn": "1N4148W",
-     "lcsc": "C81598"
+     "purchase": 634,
+     "unit": 0.0186,
+     "cost": 11.7924,
+     "stock": 8418,
+     "mpn": "1N4148W-7-F",
+     "lcsc": "C83528"
     },
     {
      "basis": "confirmed",
@@ -2811,6 +3132,26 @@
     {
      "basis": "confirmed",
      "need": 52,
+     "purchase": 56,
+     "unit": 0.0618,
+     "cost": 3.4608,
+     "stock": 1377823,
+     "mpn": "AO3400A",
+     "lcsc": "C20917"
+    },
+    {
+     "basis": "confirmed",
+     "need": 52,
+     "purchase": 56,
+     "unit": 0.0621,
+     "cost": 3.4776,
+     "stock": 1728686,
+     "mpn": "AO3401A",
+     "lcsc": "C15127"
+    },
+    {
+     "basis": "confirmed",
+     "need": 52,
      "purchase": 52,
      "unit": 0.1682,
      "cost": 8.7464,
@@ -2824,7 +3165,7 @@
      "purchase": 109,
      "unit": 0.0951,
      "cost": 10.3659,
-     "stock": 15470,
+     "stock": 15465,
      "mpn": "BAV199-7-F",
      "lcsc": "C155248"
     },
@@ -2834,7 +3175,7 @@
      "purchase": 179,
      "unit": 0.0505,
      "cost": 9.0395,
-     "stock": 676,
+     "stock": 638,
      "mpn": "C0603C102J5GACTU",
      "lcsc": "C2181873"
     },
@@ -2844,7 +3185,7 @@
      "purchase": 166,
      "unit": 0.0028,
      "cost": 0.4648,
-     "stock": 1423669,
+     "stock": 1413259,
      "mpn": "CC0603JRNPO9BN100",
      "lcsc": "C106245"
     },
@@ -2854,9 +3195,29 @@
      "purchase": 62,
      "unit": 0.0036,
      "cost": 0.2232,
-     "stock": 4404906,
+     "stock": 4395301,
      "mpn": "CC0603JRNPO9BN220",
      "lcsc": "C105620"
+    },
+    {
+     "basis": "confirmed",
+     "need": 520,
+     "purchase": 535,
+     "unit": 0.0045,
+     "cost": 2.4075,
+     "stock": 29657264,
+     "mpn": "CC0603KRX7R9BB104",
+     "lcsc": "C14663"
+    },
+    {
+     "basis": "confirmed",
+     "need": 104,
+     "purchase": 110,
+     "unit": 0.0138,
+     "cost": 1.518,
+     "stock": 1436975,
+     "mpn": "CC0603KRX7R9BB474",
+     "lcsc": "C513577"
     },
     {
      "basis": "confirmed",
@@ -2864,9 +3225,19 @@
      "purchase": 374,
      "unit": 0.0087,
      "cost": 3.2538,
-     "stock": 12862952,
+     "stock": 12795445,
      "mpn": "CL10A105KB8NNNC",
      "lcsc": "C15849"
+    },
+    {
+     "basis": "confirmed",
+     "need": 104,
+     "purchase": 120,
+     "unit": 0.0066,
+     "cost": 0.792,
+     "stock": 1082831,
+     "mpn": "CL10B103KB8NNNC",
+     "lcsc": "C1589"
     },
     {
      "basis": "confirmed",
@@ -2874,7 +3245,7 @@
      "purchase": 160,
      "unit": 0.0543,
      "cost": 8.688,
-     "stock": 3340110,
+     "stock": 3317816,
      "mpn": "CL31A106KBHNNNE",
      "lcsc": "C13585"
     },
@@ -2884,7 +3255,7 @@
      "purchase": 60,
      "unit": 0.0567,
      "cost": 3.402,
-     "stock": 166396,
+     "stock": 164245,
      "mpn": "CL31B475KBHNNNE",
      "lcsc": "C51205"
     },
@@ -2897,16 +3268,6 @@
      "stock": 0,
      "mpn": "FRC32C2B2R2JTP",
      "lcsc": "C4148360"
-    },
-    {
-     "basis": "confirmed",
-     "need": 520,
-     "purchase": 526,
-     "unit": 0.0088,
-     "cost": 4.6288,
-     "stock": 2342506,
-     "mpn": "GRM188R71H104KA93D",
-     "lcsc": "C77055"
     },
     {
      "basis": "confirmed",
@@ -2934,7 +3295,7 @@
      "purchase": 374,
      "unit": 0.0018,
      "cost": 0.6732,
-     "stock": 10339454,
+     "stock": 10317622,
      "mpn": "RC0603FR-07100KL",
      "lcsc": "C14675"
     },
@@ -2944,17 +3305,17 @@
      "purchase": 62,
      "unit": 0.002,
      "cost": 0.124,
-     "stock": 6168469,
+     "stock": 6160268,
      "mpn": "RC0603FR-07100RL",
      "lcsc": "C105588"
     },
     {
      "basis": "confirmed",
-     "need": 52,
-     "purchase": 67,
+     "need": 156,
+     "purchase": 171,
      "unit": 0.0017,
-     "cost": 0.1139,
-     "stock": 13225443,
+     "cost": 0.2907,
+     "stock": 13099885,
      "mpn": "RC0603FR-0710KL",
      "lcsc": "C98220"
     },
@@ -2964,7 +3325,7 @@
      "purchase": 114,
      "unit": 0.0017,
      "cost": 0.1938,
-     "stock": 3292608,
+     "stock": 3292066,
      "mpn": "RC0603FR-0710ML",
      "lcsc": "C114606"
     },
@@ -2974,7 +3335,7 @@
      "purchase": 270,
      "unit": 0.0018,
      "cost": 0.486,
-     "stock": 10259914,
+     "stock": 10225863,
      "mpn": "RC0603FR-071KL",
      "lcsc": "C22548"
     },
@@ -2984,7 +3345,7 @@
      "purchase": 62,
      "unit": 0.002,
      "cost": 0.124,
-     "stock": 3189637,
+     "stock": 3187207,
      "mpn": "RC0603FR-071ML",
      "lcsc": "C105578"
     },
@@ -3000,11 +3361,21 @@
     },
     {
      "basis": "confirmed",
+     "need": 208,
+     "purchase": 218,
+     "unit": 0.0024,
+     "cost": 0.5232,
+     "stock": 666945,
+     "mpn": "RC0603FR-07220KL",
+     "lcsc": "C123420"
+    },
+    {
+     "basis": "confirmed",
      "need": 52,
      "purchase": 62,
      "unit": 0.002,
      "cost": 0.124,
-     "stock": 128162,
+     "stock": 127792,
      "mpn": "RC0603FR-0722K1L",
      "lcsc": "C137768"
     },
@@ -3014,7 +3385,7 @@
      "purchase": 166,
      "unit": 0.0031,
      "cost": 0.5146,
-     "stock": 8732205,
+     "stock": 8725912,
      "mpn": "RC0603FR-074K7L",
      "lcsc": "C99782"
     },
@@ -3022,9 +3393,9 @@
      "basis": "confirmed",
      "need": 52,
      "purchase": 52,
-     "unit": 1.734,
-     "cost": 90.168,
-     "stock": 315,
+     "unit": 1.48,
+     "cost": 76.96,
+     "stock": 313,
      "mpn": "REF5050AIDGKR",
      "lcsc": "C194571"
     },
@@ -3034,7 +3405,7 @@
      "purchase": 112,
      "unit": 0.0196,
      "cost": 2.1952,
-     "stock": 740259,
+     "stock": 737385,
      "mpn": "RT0603BRD07100KL",
      "lcsc": "C122538"
     },
@@ -3054,7 +3425,7 @@
      "purchase": 108,
      "unit": 0.0567,
      "cost": 6.1236,
-     "stock": 40685,
+     "stock": 40531,
      "mpn": "SS14-E3/61T",
      "lcsc": "C47460"
     },
@@ -3074,7 +3445,7 @@
      "purchase": 172,
      "unit": 0.0113,
      "cost": 1.9436,
-     "stock": 371647,
+     "stock": 367641,
      "mpn": "XL-1005UWC",
      "lcsc": "C20613596"
     },
@@ -3094,12 +3465,12 @@
      "purchase": 52,
      "unit": 0.0578,
      "cost": 3.0056,
-     "stock": 139100,
+     "stock": 138896,
      "mpn": "PZ254V-12-10P",
      "lcsc": "C492422"
     }
    ],
-   "components_confirmed": 2001.1,
+   "components_confirmed": 2001.29,
    "components_listed_not_stocked": 102.31,
    "fees": [
     {
@@ -3118,13 +3489,13 @@
      "basis": "confirmed"
     },
     {
-     "item": "Feeder loading, 31 SMT lines",
-     "usd": 47.43,
+     "item": "Feeder loading, 36 SMT lines",
+     "usd": 55.08,
      "basis": "confirmed"
     },
     {
-     "item": "SMT joints, 13156",
-     "usd": 21.05,
+     "item": "SMT joints, 14508",
+     "usd": 23.21,
      "basis": "confirmed"
     },
     {
@@ -3153,11 +3524,11 @@
      "basis": "confirmed"
     }
    ],
-   "fees_confirmed": 241.47,
+   "fees_confirmed": 251.28,
    "fixture_conditional": 24.63,
-   "known_total": 2242.57,
-   "upper_known_total": 2369.51,
-   "per_target_board_known": 44.85,
+   "known_total": 2252.57,
+   "upper_known_total": 2379.51,
+   "per_target_board_known": 45.05,
    "unavailable": [
     "WQP518MA (no JLCPCB listing; 156 pcs)",
     "ACASA1003U1003P1AT (stock 0 < purchase 104; listed $92.46)",
@@ -3194,7 +3565,7 @@
      "purchase": 82,
      "unit": 0.0287,
      "cost": 2.3534,
-     "stock": 8153,
+     "stock": 8418,
      "mpn": "1N4148W-7-F",
      "lcsc": "C83528"
     },
@@ -3231,6 +3602,26 @@
     {
      "basis": "confirmed",
      "need": 6,
+     "purchase": 10,
+     "unit": 0.078,
+     "cost": 0.78,
+     "stock": 1377823,
+     "mpn": "AO3400A",
+     "lcsc": "C20917"
+    },
+    {
+     "basis": "confirmed",
+     "need": 6,
+     "purchase": 10,
+     "unit": 0.0788,
+     "cost": 0.788,
+     "stock": 1728686,
+     "mpn": "AO3401A",
+     "lcsc": "C15127"
+    },
+    {
+     "basis": "confirmed",
+     "need": 6,
      "purchase": 6,
      "unit": 0.2145,
      "cost": 1.287,
@@ -3244,7 +3635,7 @@
      "purchase": 17,
      "unit": 0.1155,
      "cost": 1.9635,
-     "stock": 15470,
+     "stock": 15465,
      "mpn": "BAV199-7-F",
      "lcsc": "C155248"
     },
@@ -3254,7 +3645,7 @@
      "purchase": 179,
      "unit": 0.0505,
      "cost": 9.0395,
-     "stock": 676,
+     "stock": 638,
      "mpn": "C0603C102J5GACTU",
      "lcsc": "C2181873"
     },
@@ -3264,7 +3655,7 @@
      "purchase": 28,
      "unit": 0.0028,
      "cost": 0.0784,
-     "stock": 1423669,
+     "stock": 1413259,
      "mpn": "CC0603JRNPO9BN100",
      "lcsc": "C106245"
     },
@@ -3274,9 +3665,29 @@
      "purchase": 16,
      "unit": 0.0036,
      "cost": 0.0576,
-     "stock": 4404906,
+     "stock": 4395301,
      "mpn": "CC0603JRNPO9BN220",
      "lcsc": "C105620"
+    },
+    {
+     "basis": "confirmed",
+     "need": 60,
+     "purchase": 75,
+     "unit": 0.0045,
+     "cost": 0.3375,
+     "stock": 29657264,
+     "mpn": "CC0603KRX7R9BB104",
+     "lcsc": "C14663"
+    },
+    {
+     "basis": "confirmed",
+     "need": 12,
+     "purchase": 18,
+     "unit": 0.0138,
+     "cost": 0.2484,
+     "stock": 1436975,
+     "mpn": "CC0603KRX7R9BB474",
+     "lcsc": "C513577"
     },
     {
      "basis": "confirmed",
@@ -3284,9 +3695,19 @@
      "purchase": 52,
      "unit": 0.0087,
      "cost": 0.4524,
-     "stock": 12862952,
+     "stock": 12795445,
      "mpn": "CL10A105KB8NNNC",
      "lcsc": "C15849"
+    },
+    {
+     "basis": "confirmed",
+     "need": 12,
+     "purchase": 28,
+     "unit": 0.0066,
+     "cost": 0.1848,
+     "stock": 1082831,
+     "mpn": "CL10B103KB8NNNC",
+     "lcsc": "C1589"
     },
     {
      "basis": "confirmed",
@@ -3294,7 +3715,7 @@
      "purchase": 22,
      "unit": 0.0665,
      "cost": 1.463,
-     "stock": 3340110,
+     "stock": 3317816,
      "mpn": "CL31A106KBHNNNE",
      "lcsc": "C13585"
     },
@@ -3304,7 +3725,7 @@
      "purchase": 14,
      "unit": 0.0567,
      "cost": 0.7938,
-     "stock": 166396,
+     "stock": 164245,
      "mpn": "CL31B475KBHNNNE",
      "lcsc": "C51205"
     },
@@ -3317,16 +3738,6 @@
      "stock": 0,
      "mpn": "FRC32C2B2R2JTP",
      "lcsc": "C4148360"
-    },
-    {
-     "basis": "confirmed",
-     "need": 60,
-     "purchase": 75,
-     "unit": 0.0045,
-     "cost": 0.3375,
-     "stock": 29390416,
-     "mpn": "CC0603KRX7R9BB104",
-     "lcsc": "C14663"
     },
     {
      "basis": "confirmed",
@@ -3344,7 +3755,7 @@
      "purchase": 52,
      "unit": 0.0018,
      "cost": 0.0936,
-     "stock": 10339454,
+     "stock": 10317622,
      "mpn": "RC0603FR-07100KL",
      "lcsc": "C14675"
     },
@@ -3354,17 +3765,17 @@
      "purchase": 16,
      "unit": 0.002,
      "cost": 0.032,
-     "stock": 6168469,
+     "stock": 6160268,
      "mpn": "RC0603FR-07100RL",
      "lcsc": "C105588"
     },
     {
      "basis": "confirmed",
-     "need": 6,
-     "purchase": 21,
+     "need": 18,
+     "purchase": 33,
      "unit": 0.0017,
-     "cost": 0.0357,
-     "stock": 13225443,
+     "cost": 0.0561,
+     "stock": 13099885,
      "mpn": "RC0603FR-0710KL",
      "lcsc": "C98220"
     },
@@ -3374,7 +3785,7 @@
      "purchase": 22,
      "unit": 0.0017,
      "cost": 0.0374,
-     "stock": 3292608,
+     "stock": 3292066,
      "mpn": "RC0603FR-0710ML",
      "lcsc": "C114606"
     },
@@ -3384,7 +3795,7 @@
      "purchase": 40,
      "unit": 0.0018,
      "cost": 0.072,
-     "stock": 10259914,
+     "stock": 10225863,
      "mpn": "RC0603FR-071KL",
      "lcsc": "C22548"
     },
@@ -3394,7 +3805,7 @@
      "purchase": 16,
      "unit": 0.002,
      "cost": 0.032,
-     "stock": 3189637,
+     "stock": 3187207,
      "mpn": "RC0603FR-071ML",
      "lcsc": "C105578"
     },
@@ -3410,11 +3821,21 @@
     },
     {
      "basis": "confirmed",
+     "need": 24,
+     "purchase": 34,
+     "unit": 0.0024,
+     "cost": 0.0816,
+     "stock": 666945,
+     "mpn": "RC0603FR-07220KL",
+     "lcsc": "C123420"
+    },
+    {
+     "basis": "confirmed",
      "need": 6,
      "purchase": 16,
      "unit": 0.002,
      "cost": 0.032,
-     "stock": 128162,
+     "stock": 127792,
      "mpn": "RC0603FR-0722K1L",
      "lcsc": "C137768"
     },
@@ -3424,7 +3845,7 @@
      "purchase": 28,
      "unit": 0.0031,
      "cost": 0.0868,
-     "stock": 8732205,
+     "stock": 8725912,
      "mpn": "RC0603FR-074K7L",
      "lcsc": "C99782"
     },
@@ -3432,9 +3853,9 @@
      "basis": "confirmed",
      "need": 6,
      "purchase": 6,
-     "unit": 2.1393,
-     "cost": 12.8358,
-     "stock": 315,
+     "unit": 1.8723,
+     "cost": 11.2338,
+     "stock": 313,
      "mpn": "REF5050AIDGKR",
      "lcsc": "C194571"
     },
@@ -3444,7 +3865,7 @@
      "purchase": 20,
      "unit": 0.0196,
      "cost": 0.392,
-     "stock": 740259,
+     "stock": 737385,
      "mpn": "RT0603BRD07100KL",
      "lcsc": "C122538"
     },
@@ -3464,7 +3885,7 @@
      "purchase": 16,
      "unit": 0.0842,
      "cost": 1.3472,
-     "stock": 40685,
+     "stock": 40531,
      "mpn": "SS14-E3/61T",
      "lcsc": "C47460"
     },
@@ -3484,7 +3905,7 @@
      "purchase": 34,
      "unit": 0.0113,
      "cost": 0.3842,
-     "stock": 371647,
+     "stock": 367641,
      "mpn": "XL-1005UWC",
      "lcsc": "C20613596"
     },
@@ -3504,7 +3925,7 @@
      "purchase": 6,
      "unit": 0.0578,
      "cost": 0.3468,
-     "stock": 139100,
+     "stock": 138896,
      "mpn": "PZ254V-12-10P",
      "lcsc": "C492422"
     },
@@ -3519,7 +3940,7 @@
      "lcsc": "C2057327"
     }
    ],
-   "components_confirmed": 284.04,
+   "components_confirmed": 284.54,
    "components_listed_not_stocked": 19.78,
    "fees": [
     {
@@ -3538,13 +3959,13 @@
      "basis": "confirmed"
     },
     {
-     "item": "Feeder loading, 31 SMT lines",
-     "usd": 47.43,
+     "item": "Feeder loading, 36 SMT lines",
+     "usd": 55.08,
      "basis": "confirmed"
     },
     {
-     "item": "SMT joints, 1518",
-     "usd": 2.43,
+     "item": "SMT joints, 1674",
+     "usd": 2.68,
      "basis": "confirmed"
     },
     {
@@ -3573,11 +3994,11 @@
      "basis": "confirmed"
     }
    ],
-   "fees_confirmed": 134.18,
+   "fees_confirmed": 142.08,
    "fixture_conditional": 16.42,
-   "known_total": 418.22,
-   "upper_known_total": 454.42,
-   "per_target_board_known": 83.64,
+   "known_total": 426.62,
+   "upper_known_total": 462.82,
+   "per_target_board_known": 85.32,
    "unavailable": [
     "WQP518MA (no JLCPCB listing; 18 pcs)",
     "ACASA1003U1003P1AT (stock 0 < purchase 12; listed $10.67)",
@@ -3613,7 +4034,7 @@
      "purchase": 70,
      "unit": 0.0287,
      "cost": 2.009,
-     "stock": 8153,
+     "stock": 8418,
      "mpn": "1N4148W-7-F",
      "lcsc": "C83528"
     },
@@ -3650,6 +4071,26 @@
     {
      "basis": "confirmed",
      "need": 5,
+     "purchase": 9,
+     "unit": 0.078,
+     "cost": 0.702,
+     "stock": 1377823,
+     "mpn": "AO3400A",
+     "lcsc": "C20917"
+    },
+    {
+     "basis": "confirmed",
+     "need": 5,
+     "purchase": 9,
+     "unit": 0.0788,
+     "cost": 0.7092,
+     "stock": 1728686,
+     "mpn": "AO3401A",
+     "lcsc": "C15127"
+    },
+    {
+     "basis": "confirmed",
+     "need": 5,
      "purchase": 5,
      "unit": 0.2145,
      "cost": 1.0725,
@@ -3663,7 +4104,7 @@
      "purchase": 15,
      "unit": 0.1155,
      "cost": 1.7325,
-     "stock": 15470,
+     "stock": 15465,
      "mpn": "BAV199-7-F",
      "lcsc": "C155248"
     },
@@ -3673,7 +4114,7 @@
      "purchase": 179,
      "unit": 0.0505,
      "cost": 9.0395,
-     "stock": 676,
+     "stock": 638,
      "mpn": "C0603C102J5GACTU",
      "lcsc": "C2181873"
     },
@@ -3683,7 +4124,7 @@
      "purchase": 25,
      "unit": 0.0028,
      "cost": 0.07,
-     "stock": 1423669,
+     "stock": 1413259,
      "mpn": "CC0603JRNPO9BN100",
      "lcsc": "C106245"
     },
@@ -3693,9 +4134,29 @@
      "purchase": 15,
      "unit": 0.0036,
      "cost": 0.054,
-     "stock": 4404906,
+     "stock": 4395301,
      "mpn": "CC0603JRNPO9BN220",
      "lcsc": "C105620"
+    },
+    {
+     "basis": "confirmed",
+     "need": 50,
+     "purchase": 65,
+     "unit": 0.0045,
+     "cost": 0.2925,
+     "stock": 29657264,
+     "mpn": "CC0603KRX7R9BB104",
+     "lcsc": "C14663"
+    },
+    {
+     "basis": "confirmed",
+     "need": 10,
+     "purchase": 16,
+     "unit": 0.0138,
+     "cost": 0.2208,
+     "stock": 1436975,
+     "mpn": "CC0603KRX7R9BB474",
+     "lcsc": "C513577"
     },
     {
      "basis": "confirmed",
@@ -3703,9 +4164,19 @@
      "purchase": 45,
      "unit": 0.0087,
      "cost": 0.3915,
-     "stock": 12862952,
+     "stock": 12795445,
      "mpn": "CL10A105KB8NNNC",
      "lcsc": "C15849"
+    },
+    {
+     "basis": "confirmed",
+     "need": 10,
+     "purchase": 26,
+     "unit": 0.0066,
+     "cost": 0.1716,
+     "stock": 1082831,
+     "mpn": "CL10B103KB8NNNC",
+     "lcsc": "C1589"
     },
     {
      "basis": "confirmed",
@@ -3713,7 +4184,7 @@
      "purchase": 19,
      "unit": 0.0665,
      "cost": 1.2635,
-     "stock": 3340110,
+     "stock": 3317816,
      "mpn": "CL31A106KBHNNNE",
      "lcsc": "C13585"
     },
@@ -3723,7 +4194,7 @@
      "purchase": 13,
      "unit": 0.0567,
      "cost": 0.7371,
-     "stock": 166396,
+     "stock": 164245,
      "mpn": "CL31B475KBHNNNE",
      "lcsc": "C51205"
     },
@@ -3736,16 +4207,6 @@
      "stock": 0,
      "mpn": "FRC32C2B2R2JTP",
      "lcsc": "C4148360"
-    },
-    {
-     "basis": "confirmed",
-     "need": 50,
-     "purchase": 65,
-     "unit": 0.0045,
-     "cost": 0.2925,
-     "stock": 29390416,
-     "mpn": "CC0603KRX7R9BB104",
-     "lcsc": "C14663"
     },
     {
      "basis": "confirmed",
@@ -3763,7 +4224,7 @@
      "purchase": 45,
      "unit": 0.0018,
      "cost": 0.081,
-     "stock": 10339454,
+     "stock": 10317622,
      "mpn": "RC0603FR-07100KL",
      "lcsc": "C14675"
     },
@@ -3773,17 +4234,17 @@
      "purchase": 15,
      "unit": 0.002,
      "cost": 0.03,
-     "stock": 6168469,
+     "stock": 6160268,
      "mpn": "RC0603FR-07100RL",
      "lcsc": "C105588"
     },
     {
      "basis": "confirmed",
-     "need": 5,
-     "purchase": 20,
+     "need": 15,
+     "purchase": 30,
      "unit": 0.0017,
-     "cost": 0.034,
-     "stock": 13225443,
+     "cost": 0.051,
+     "stock": 13099885,
      "mpn": "RC0603FR-0710KL",
      "lcsc": "C98220"
     },
@@ -3793,7 +4254,7 @@
      "purchase": 20,
      "unit": 0.0017,
      "cost": 0.034,
-     "stock": 3292608,
+     "stock": 3292066,
      "mpn": "RC0603FR-0710ML",
      "lcsc": "C114606"
     },
@@ -3803,7 +4264,7 @@
      "purchase": 35,
      "unit": 0.0018,
      "cost": 0.063,
-     "stock": 10259914,
+     "stock": 10225863,
      "mpn": "RC0603FR-071KL",
      "lcsc": "C22548"
     },
@@ -3813,7 +4274,7 @@
      "purchase": 15,
      "unit": 0.002,
      "cost": 0.03,
-     "stock": 3189637,
+     "stock": 3187207,
      "mpn": "RC0603FR-071ML",
      "lcsc": "C105578"
     },
@@ -3829,11 +4290,21 @@
     },
     {
      "basis": "confirmed",
+     "need": 20,
+     "purchase": 30,
+     "unit": 0.0024,
+     "cost": 0.072,
+     "stock": 666945,
+     "mpn": "RC0603FR-07220KL",
+     "lcsc": "C123420"
+    },
+    {
+     "basis": "confirmed",
      "need": 5,
      "purchase": 15,
      "unit": 0.002,
      "cost": 0.03,
-     "stock": 128162,
+     "stock": 127792,
      "mpn": "RC0603FR-0722K1L",
      "lcsc": "C137768"
     },
@@ -3843,7 +4314,7 @@
      "purchase": 25,
      "unit": 0.0031,
      "cost": 0.0775,
-     "stock": 8732205,
+     "stock": 8725912,
      "mpn": "RC0603FR-074K7L",
      "lcsc": "C99782"
     },
@@ -3851,9 +4322,9 @@
      "basis": "confirmed",
      "need": 5,
      "purchase": 5,
-     "unit": 2.1393,
-     "cost": 10.6965,
-     "stock": 315,
+     "unit": 1.8723,
+     "cost": 9.3615,
+     "stock": 313,
      "mpn": "REF5050AIDGKR",
      "lcsc": "C194571"
     },
@@ -3863,7 +4334,7 @@
      "purchase": 18,
      "unit": 0.0196,
      "cost": 0.3528,
-     "stock": 740259,
+     "stock": 737385,
      "mpn": "RT0603BRD07100KL",
      "lcsc": "C122538"
     },
@@ -3883,7 +4354,7 @@
      "purchase": 14,
      "unit": 0.0842,
      "cost": 1.1788,
-     "stock": 40685,
+     "stock": 40531,
      "mpn": "SS14-E3/61T",
      "lcsc": "C47460"
     },
@@ -3903,7 +4374,7 @@
      "purchase": 31,
      "unit": 0.0113,
      "cost": 0.3503,
-     "stock": 371647,
+     "stock": 367641,
      "mpn": "XL-1005UWC",
      "lcsc": "C20613596"
     },
@@ -3923,7 +4394,7 @@
      "purchase": 5,
      "unit": 0.0578,
      "cost": 0.289,
-     "stock": 139100,
+     "stock": 138896,
      "mpn": "PZ254V-12-10P",
      "lcsc": "C492422"
     },
@@ -3938,7 +4409,7 @@
      "lcsc": "C2057327"
     }
    ],
-   "components_confirmed": 238.77,
+   "components_confirmed": 239.33,
    "components_listed_not_stocked": 18.89,
    "fees": [
     {
@@ -3957,13 +4428,13 @@
      "basis": "confirmed"
     },
     {
-     "item": "Feeder loading, 31 SMT lines",
-     "usd": 47.43,
+     "item": "Feeder loading, 36 SMT lines",
+     "usd": 55.08,
      "basis": "confirmed"
     },
     {
-     "item": "SMT joints, 1265",
-     "usd": 2.02,
+     "item": "SMT joints, 1395",
+     "usd": 2.23,
      "basis": "confirmed"
     },
     {
@@ -3992,11 +4463,11 @@
      "basis": "confirmed"
     }
    ],
-   "fees_confirmed": 131.66,
+   "fees_confirmed": 139.51,
    "fixture_conditional": 16.42,
-   "known_total": 370.43,
-   "upper_known_total": 405.74,
-   "per_target_board_known": 74.09,
+   "known_total": 378.84,
+   "upper_known_total": 414.16,
+   "per_target_board_known": 75.77,
    "unavailable": [
     "WQP518MA (no JLCPCB listing; 15 pcs)",
     "ACASA1003U1003P1AT (stock 0 < purchase 11; listed $9.78)",
@@ -4035,7 +4506,7 @@
      "purchase": 142,
      "unit": 0.0287,
      "cost": 4.0754,
-     "stock": 8153,
+     "stock": 8418,
      "mpn": "1N4148W-7-F",
      "lcsc": "C83528"
     },
@@ -4072,6 +4543,26 @@
     {
      "basis": "confirmed",
      "need": 11,
+     "purchase": 15,
+     "unit": 0.078,
+     "cost": 1.17,
+     "stock": 1377823,
+     "mpn": "AO3400A",
+     "lcsc": "C20917"
+    },
+    {
+     "basis": "confirmed",
+     "need": 11,
+     "purchase": 15,
+     "unit": 0.0788,
+     "cost": 1.182,
+     "stock": 1728686,
+     "mpn": "AO3401A",
+     "lcsc": "C15127"
+    },
+    {
+     "basis": "confirmed",
+     "need": 11,
      "purchase": 11,
      "unit": 0.2145,
      "cost": 2.3595,
@@ -4085,7 +4576,7 @@
      "purchase": 27,
      "unit": 0.1155,
      "cost": 3.1185,
-     "stock": 15470,
+     "stock": 15465,
      "mpn": "BAV199-7-F",
      "lcsc": "C155248"
     },
@@ -4095,7 +4586,7 @@
      "purchase": 179,
      "unit": 0.0505,
      "cost": 9.0395,
-     "stock": 676,
+     "stock": 638,
      "mpn": "C0603C102J5GACTU",
      "lcsc": "C2181873"
     },
@@ -4105,7 +4596,7 @@
      "purchase": 43,
      "unit": 0.0028,
      "cost": 0.1204,
-     "stock": 1423669,
+     "stock": 1413259,
      "mpn": "CC0603JRNPO9BN100",
      "lcsc": "C106245"
     },
@@ -4115,9 +4606,29 @@
      "purchase": 21,
      "unit": 0.0036,
      "cost": 0.0756,
-     "stock": 4404906,
+     "stock": 4395301,
      "mpn": "CC0603JRNPO9BN220",
      "lcsc": "C105620"
+    },
+    {
+     "basis": "confirmed",
+     "need": 110,
+     "purchase": 125,
+     "unit": 0.0045,
+     "cost": 0.5625,
+     "stock": 29657264,
+     "mpn": "CC0603KRX7R9BB104",
+     "lcsc": "C14663"
+    },
+    {
+     "basis": "confirmed",
+     "need": 22,
+     "purchase": 28,
+     "unit": 0.0138,
+     "cost": 0.3864,
+     "stock": 1436975,
+     "mpn": "CC0603KRX7R9BB474",
+     "lcsc": "C513577"
     },
     {
      "basis": "confirmed",
@@ -4125,9 +4636,19 @@
      "purchase": 87,
      "unit": 0.0087,
      "cost": 0.7569,
-     "stock": 12862952,
+     "stock": 12795445,
      "mpn": "CL10A105KB8NNNC",
      "lcsc": "C15849"
+    },
+    {
+     "basis": "confirmed",
+     "need": 22,
+     "purchase": 38,
+     "unit": 0.0066,
+     "cost": 0.2508,
+     "stock": 1082831,
+     "mpn": "CL10B103KB8NNNC",
+     "lcsc": "C1589"
     },
     {
      "basis": "confirmed",
@@ -4135,7 +4656,7 @@
      "purchase": 37,
      "unit": 0.0665,
      "cost": 2.4605,
-     "stock": 3340110,
+     "stock": 3317816,
      "mpn": "CL31A106KBHNNNE",
      "lcsc": "C13585"
     },
@@ -4145,7 +4666,7 @@
      "purchase": 19,
      "unit": 0.0567,
      "cost": 1.0773,
-     "stock": 166396,
+     "stock": 164245,
      "mpn": "CL31B475KBHNNNE",
      "lcsc": "C51205"
     },
@@ -4158,16 +4679,6 @@
      "stock": 0,
      "mpn": "FRC32C2B2R2JTP",
      "lcsc": "C4148360"
-    },
-    {
-     "basis": "confirmed",
-     "need": 110,
-     "purchase": 125,
-     "unit": 0.0045,
-     "cost": 0.5625,
-     "stock": 29390416,
-     "mpn": "CC0603KRX7R9BB104",
-     "lcsc": "C14663"
     },
     {
      "basis": "confirmed",
@@ -4185,7 +4696,7 @@
      "purchase": 87,
      "unit": 0.0018,
      "cost": 0.1566,
-     "stock": 10339454,
+     "stock": 10317622,
      "mpn": "RC0603FR-07100KL",
      "lcsc": "C14675"
     },
@@ -4195,17 +4706,17 @@
      "purchase": 21,
      "unit": 0.002,
      "cost": 0.042,
-     "stock": 6168469,
+     "stock": 6160268,
      "mpn": "RC0603FR-07100RL",
      "lcsc": "C105588"
     },
     {
      "basis": "confirmed",
-     "need": 11,
-     "purchase": 26,
+     "need": 33,
+     "purchase": 48,
      "unit": 0.0017,
-     "cost": 0.0442,
-     "stock": 13225443,
+     "cost": 0.0816,
+     "stock": 13099885,
      "mpn": "RC0603FR-0710KL",
      "lcsc": "C98220"
     },
@@ -4215,7 +4726,7 @@
      "purchase": 32,
      "unit": 0.0017,
      "cost": 0.0544,
-     "stock": 3292608,
+     "stock": 3292066,
      "mpn": "RC0603FR-0710ML",
      "lcsc": "C114606"
     },
@@ -4225,7 +4736,7 @@
      "purchase": 65,
      "unit": 0.0018,
      "cost": 0.117,
-     "stock": 10259914,
+     "stock": 10225863,
      "mpn": "RC0603FR-071KL",
      "lcsc": "C22548"
     },
@@ -4235,7 +4746,7 @@
      "purchase": 21,
      "unit": 0.002,
      "cost": 0.042,
-     "stock": 3189637,
+     "stock": 3187207,
      "mpn": "RC0603FR-071ML",
      "lcsc": "C105578"
     },
@@ -4251,11 +4762,21 @@
     },
     {
      "basis": "confirmed",
+     "need": 44,
+     "purchase": 54,
+     "unit": 0.0024,
+     "cost": 0.1296,
+     "stock": 666945,
+     "mpn": "RC0603FR-07220KL",
+     "lcsc": "C123420"
+    },
+    {
+     "basis": "confirmed",
      "need": 11,
      "purchase": 21,
      "unit": 0.002,
      "cost": 0.042,
-     "stock": 128162,
+     "stock": 127792,
      "mpn": "RC0603FR-0722K1L",
      "lcsc": "C137768"
     },
@@ -4265,7 +4786,7 @@
      "purchase": 43,
      "unit": 0.0031,
      "cost": 0.1333,
-     "stock": 8732205,
+     "stock": 8725912,
      "mpn": "RC0603FR-074K7L",
      "lcsc": "C99782"
     },
@@ -4273,9 +4794,9 @@
      "basis": "confirmed",
      "need": 11,
      "purchase": 11,
-     "unit": 1.8772,
-     "cost": 20.6492,
-     "stock": 315,
+     "unit": 1.6184,
+     "cost": 17.8024,
+     "stock": 313,
      "mpn": "REF5050AIDGKR",
      "lcsc": "C194571"
     },
@@ -4285,7 +4806,7 @@
      "purchase": 30,
      "unit": 0.0196,
      "cost": 0.588,
-     "stock": 740259,
+     "stock": 737385,
      "mpn": "RT0603BRD07100KL",
      "lcsc": "C122538"
     },
@@ -4305,7 +4826,7 @@
      "purchase": 26,
      "unit": 0.0842,
      "cost": 2.1892,
-     "stock": 40685,
+     "stock": 40531,
      "mpn": "SS14-E3/61T",
      "lcsc": "C47460"
     },
@@ -4325,7 +4846,7 @@
      "purchase": 49,
      "unit": 0.0113,
      "cost": 0.5537,
-     "stock": 371647,
+     "stock": 367641,
      "mpn": "XL-1005UWC",
      "lcsc": "C20613596"
     },
@@ -4345,7 +4866,7 @@
      "purchase": 11,
      "unit": 0.0578,
      "cost": 0.6358,
-     "stock": 139100,
+     "stock": 138896,
      "mpn": "PZ254V-12-10P",
      "lcsc": "C492422"
     },
@@ -4360,7 +4881,7 @@
      "lcsc": "C2057327"
     }
    ],
-   "components_confirmed": 477.45,
+   "components_confirmed": 477.75,
    "components_listed_not_stocked": 28.67,
    "fees": [
     {
@@ -4379,13 +4900,13 @@
      "basis": "confirmed"
     },
     {
-     "item": "Feeder loading, 31 SMT lines",
-     "usd": 47.43,
+     "item": "Feeder loading, 36 SMT lines",
+     "usd": 55.08,
      "basis": "confirmed"
     },
     {
-     "item": "SMT joints, 2783",
-     "usd": 4.45,
+     "item": "SMT joints, 3069",
+     "usd": 4.91,
      "basis": "confirmed"
     },
     {
@@ -4414,11 +4935,11 @@
      "basis": "confirmed"
     }
    ],
-   "fees_confirmed": 188.88,
+   "fees_confirmed": 196.99,
    "fixture_conditional": 16.42,
-   "known_total": 666.33,
-   "upper_known_total": 711.42,
-   "per_target_board_known": 66.63,
+   "known_total": 674.74,
+   "upper_known_total": 719.84,
+   "per_target_board_known": 67.47,
    "unavailable": [
     "WQP518MA (no JLCPCB listing; 33 pcs)",
     "ACASA1003U1003P1AT (stock 0 < purchase 22; listed $19.56)",
@@ -4455,7 +4976,7 @@
      "purchase": 334,
      "unit": 0.0217,
      "cost": 7.2478,
-     "stock": 8153,
+     "stock": 8418,
      "mpn": "1N4148W-7-F",
      "lcsc": "C83528"
     },
@@ -4492,6 +5013,26 @@
     {
      "basis": "confirmed",
      "need": 27,
+     "purchase": 31,
+     "unit": 0.078,
+     "cost": 2.418,
+     "stock": 1377823,
+     "mpn": "AO3400A",
+     "lcsc": "C20917"
+    },
+    {
+     "basis": "confirmed",
+     "need": 27,
+     "purchase": 31,
+     "unit": 0.0788,
+     "cost": 2.4428,
+     "stock": 1728686,
+     "mpn": "AO3401A",
+     "lcsc": "C15127"
+    },
+    {
+     "basis": "confirmed",
+     "need": 27,
      "purchase": 27,
      "unit": 0.2145,
      "cost": 5.7915,
@@ -4505,7 +5046,7 @@
      "purchase": 59,
      "unit": 0.0951,
      "cost": 5.6109,
-     "stock": 15470,
+     "stock": 15465,
      "mpn": "BAV199-7-F",
      "lcsc": "C155248"
     },
@@ -4515,7 +5056,7 @@
      "purchase": 179,
      "unit": 0.0505,
      "cost": 9.0395,
-     "stock": 676,
+     "stock": 638,
      "mpn": "C0603C102J5GACTU",
      "lcsc": "C2181873"
     },
@@ -4525,7 +5066,7 @@
      "purchase": 91,
      "unit": 0.0028,
      "cost": 0.2548,
-     "stock": 1423669,
+     "stock": 1413259,
      "mpn": "CC0603JRNPO9BN100",
      "lcsc": "C106245"
     },
@@ -4535,9 +5076,29 @@
      "purchase": 37,
      "unit": 0.0036,
      "cost": 0.1332,
-     "stock": 4404906,
+     "stock": 4395301,
      "mpn": "CC0603JRNPO9BN220",
      "lcsc": "C105620"
+    },
+    {
+     "basis": "confirmed",
+     "need": 270,
+     "purchase": 285,
+     "unit": 0.0045,
+     "cost": 1.2825,
+     "stock": 29657264,
+     "mpn": "CC0603KRX7R9BB104",
+     "lcsc": "C14663"
+    },
+    {
+     "basis": "confirmed",
+     "need": 54,
+     "purchase": 60,
+     "unit": 0.0138,
+     "cost": 0.828,
+     "stock": 1436975,
+     "mpn": "CC0603KRX7R9BB474",
+     "lcsc": "C513577"
     },
     {
      "basis": "confirmed",
@@ -4545,9 +5106,19 @@
      "purchase": 199,
      "unit": 0.0087,
      "cost": 1.7313,
-     "stock": 12862952,
+     "stock": 12795445,
      "mpn": "CL10A105KB8NNNC",
      "lcsc": "C15849"
+    },
+    {
+     "basis": "confirmed",
+     "need": 54,
+     "purchase": 70,
+     "unit": 0.0066,
+     "cost": 0.462,
+     "stock": 1082831,
+     "mpn": "CL10B103KB8NNNC",
+     "lcsc": "C1589"
     },
     {
      "basis": "confirmed",
@@ -4555,7 +5126,7 @@
      "purchase": 85,
      "unit": 0.0665,
      "cost": 5.6525,
-     "stock": 3340110,
+     "stock": 3317816,
      "mpn": "CL31A106KBHNNNE",
      "lcsc": "C13585"
     },
@@ -4565,7 +5136,7 @@
      "purchase": 35,
      "unit": 0.0567,
      "cost": 1.9845,
-     "stock": 166396,
+     "stock": 164245,
      "mpn": "CL31B475KBHNNNE",
      "lcsc": "C51205"
     },
@@ -4578,16 +5149,6 @@
      "stock": 0,
      "mpn": "FRC32C2B2R2JTP",
      "lcsc": "C4148360"
-    },
-    {
-     "basis": "confirmed",
-     "need": 270,
-     "purchase": 285,
-     "unit": 0.0045,
-     "cost": 1.2825,
-     "stock": 29390416,
-     "mpn": "CC0603KRX7R9BB104",
-     "lcsc": "C14663"
     },
     {
      "basis": "confirmed",
@@ -4605,7 +5166,7 @@
      "purchase": 199,
      "unit": 0.0018,
      "cost": 0.3582,
-     "stock": 10339454,
+     "stock": 10317622,
      "mpn": "RC0603FR-07100KL",
      "lcsc": "C14675"
     },
@@ -4615,17 +5176,17 @@
      "purchase": 37,
      "unit": 0.002,
      "cost": 0.074,
-     "stock": 6168469,
+     "stock": 6160268,
      "mpn": "RC0603FR-07100RL",
      "lcsc": "C105588"
     },
     {
      "basis": "confirmed",
-     "need": 27,
-     "purchase": 42,
+     "need": 81,
+     "purchase": 96,
      "unit": 0.0017,
-     "cost": 0.0714,
-     "stock": 13225443,
+     "cost": 0.1632,
+     "stock": 13099885,
      "mpn": "RC0603FR-0710KL",
      "lcsc": "C98220"
     },
@@ -4635,7 +5196,7 @@
      "purchase": 64,
      "unit": 0.0017,
      "cost": 0.1088,
-     "stock": 3292608,
+     "stock": 3292066,
      "mpn": "RC0603FR-0710ML",
      "lcsc": "C114606"
     },
@@ -4645,7 +5206,7 @@
      "purchase": 145,
      "unit": 0.0018,
      "cost": 0.261,
-     "stock": 10259914,
+     "stock": 10225863,
      "mpn": "RC0603FR-071KL",
      "lcsc": "C22548"
     },
@@ -4655,7 +5216,7 @@
      "purchase": 37,
      "unit": 0.002,
      "cost": 0.074,
-     "stock": 3189637,
+     "stock": 3187207,
      "mpn": "RC0603FR-071ML",
      "lcsc": "C105578"
     },
@@ -4671,11 +5232,21 @@
     },
     {
      "basis": "confirmed",
+     "need": 108,
+     "purchase": 118,
+     "unit": 0.0024,
+     "cost": 0.2832,
+     "stock": 666945,
+     "mpn": "RC0603FR-07220KL",
+     "lcsc": "C123420"
+    },
+    {
+     "basis": "confirmed",
      "need": 27,
      "purchase": 37,
      "unit": 0.002,
      "cost": 0.074,
-     "stock": 128162,
+     "stock": 127792,
      "mpn": "RC0603FR-0722K1L",
      "lcsc": "C137768"
     },
@@ -4685,7 +5256,7 @@
      "purchase": 91,
      "unit": 0.0031,
      "cost": 0.2821,
-     "stock": 8732205,
+     "stock": 8725912,
      "mpn": "RC0603FR-074K7L",
      "lcsc": "C99782"
     },
@@ -4693,9 +5264,9 @@
      "basis": "confirmed",
      "need": 27,
      "purchase": 27,
-     "unit": 1.8772,
-     "cost": 50.6844,
-     "stock": 315,
+     "unit": 1.6184,
+     "cost": 43.6968,
+     "stock": 313,
      "mpn": "REF5050AIDGKR",
      "lcsc": "C194571"
     },
@@ -4705,7 +5276,7 @@
      "purchase": 62,
      "unit": 0.0196,
      "cost": 1.2152,
-     "stock": 740259,
+     "stock": 737385,
      "mpn": "RT0603BRD07100KL",
      "lcsc": "C122538"
     },
@@ -4725,7 +5296,7 @@
      "purchase": 58,
      "unit": 0.0658,
      "cost": 3.8164,
-     "stock": 40685,
+     "stock": 40531,
      "mpn": "SS14-E3/61T",
      "lcsc": "C47460"
     },
@@ -4745,7 +5316,7 @@
      "purchase": 97,
      "unit": 0.0113,
      "cost": 1.0961,
-     "stock": 371647,
+     "stock": 367641,
      "mpn": "XL-1005UWC",
      "lcsc": "C20613596"
     },
@@ -4765,7 +5336,7 @@
      "purchase": 27,
      "unit": 0.0578,
      "cost": 1.5606,
-     "stock": 139100,
+     "stock": 138896,
      "mpn": "PZ254V-12-10P",
      "lcsc": "C492422"
     },
@@ -4780,7 +5351,7 @@
      "lcsc": "C2057327"
     }
    ],
-   "components_confirmed": 1141.42,
+   "components_confirmed": 1140.95,
    "components_listed_not_stocked": 57.12,
    "fees": [
     {
@@ -4799,13 +5370,13 @@
      "basis": "confirmed"
     },
     {
-     "item": "Feeder loading, 31 SMT lines",
-     "usd": 47.43,
+     "item": "Feeder loading, 36 SMT lines",
+     "usd": 55.08,
      "basis": "confirmed"
     },
     {
-     "item": "SMT joints, 6831",
-     "usd": 10.93,
+     "item": "SMT joints, 7533",
+     "usd": 12.05,
      "basis": "confirmed"
     },
     {
@@ -4834,11 +5405,11 @@
      "basis": "confirmed"
     }
    ],
-   "fees_confirmed": 164.98,
+   "fees_confirmed": 173.75,
    "fixture_conditional": 16.42,
-   "known_total": 1306.39,
-   "upper_known_total": 1379.93,
-   "per_target_board_known": 52.26,
+   "known_total": 1314.7,
+   "upper_known_total": 1388.24,
+   "per_target_board_known": 52.59,
    "unavailable": [
     "WQP518MA (no JLCPCB listing; 81 pcs)",
     "ACASA1003U1003P1AT (stock 0 < purchase 54; listed $48.01)",
@@ -4874,7 +5445,7 @@
      "purchase": 310,
      "unit": 0.0217,
      "cost": 6.727,
-     "stock": 8153,
+     "stock": 8418,
      "mpn": "1N4148W-7-F",
      "lcsc": "C83528"
     },
@@ -4911,6 +5482,26 @@
     {
      "basis": "confirmed",
      "need": 25,
+     "purchase": 29,
+     "unit": 0.078,
+     "cost": 2.262,
+     "stock": 1377823,
+     "mpn": "AO3400A",
+     "lcsc": "C20917"
+    },
+    {
+     "basis": "confirmed",
+     "need": 25,
+     "purchase": 29,
+     "unit": 0.0788,
+     "cost": 2.2852,
+     "stock": 1728686,
+     "mpn": "AO3401A",
+     "lcsc": "C15127"
+    },
+    {
+     "basis": "confirmed",
+     "need": 25,
      "purchase": 25,
      "unit": 0.2145,
      "cost": 5.3625,
@@ -4924,7 +5515,7 @@
      "purchase": 55,
      "unit": 0.0951,
      "cost": 5.2305,
-     "stock": 15470,
+     "stock": 15465,
      "mpn": "BAV199-7-F",
      "lcsc": "C155248"
     },
@@ -4934,7 +5525,7 @@
      "purchase": 179,
      "unit": 0.0505,
      "cost": 9.0395,
-     "stock": 676,
+     "stock": 638,
      "mpn": "C0603C102J5GACTU",
      "lcsc": "C2181873"
     },
@@ -4944,7 +5535,7 @@
      "purchase": 85,
      "unit": 0.0028,
      "cost": 0.238,
-     "stock": 1423669,
+     "stock": 1413259,
      "mpn": "CC0603JRNPO9BN100",
      "lcsc": "C106245"
     },
@@ -4954,9 +5545,29 @@
      "purchase": 35,
      "unit": 0.0036,
      "cost": 0.126,
-     "stock": 4404906,
+     "stock": 4395301,
      "mpn": "CC0603JRNPO9BN220",
      "lcsc": "C105620"
+    },
+    {
+     "basis": "confirmed",
+     "need": 250,
+     "purchase": 265,
+     "unit": 0.0045,
+     "cost": 1.1925,
+     "stock": 29657264,
+     "mpn": "CC0603KRX7R9BB104",
+     "lcsc": "C14663"
+    },
+    {
+     "basis": "confirmed",
+     "need": 50,
+     "purchase": 56,
+     "unit": 0.0138,
+     "cost": 0.7728,
+     "stock": 1436975,
+     "mpn": "CC0603KRX7R9BB474",
+     "lcsc": "C513577"
     },
     {
      "basis": "confirmed",
@@ -4964,9 +5575,19 @@
      "purchase": 185,
      "unit": 0.0087,
      "cost": 1.6095,
-     "stock": 12862952,
+     "stock": 12795445,
      "mpn": "CL10A105KB8NNNC",
      "lcsc": "C15849"
+    },
+    {
+     "basis": "confirmed",
+     "need": 50,
+     "purchase": 66,
+     "unit": 0.0066,
+     "cost": 0.4356,
+     "stock": 1082831,
+     "mpn": "CL10B103KB8NNNC",
+     "lcsc": "C1589"
     },
     {
      "basis": "confirmed",
@@ -4974,7 +5595,7 @@
      "purchase": 79,
      "unit": 0.0665,
      "cost": 5.2535,
-     "stock": 3340110,
+     "stock": 3317816,
      "mpn": "CL31A106KBHNNNE",
      "lcsc": "C13585"
     },
@@ -4984,7 +5605,7 @@
      "purchase": 33,
      "unit": 0.0567,
      "cost": 1.8711,
-     "stock": 166396,
+     "stock": 164245,
      "mpn": "CL31B475KBHNNNE",
      "lcsc": "C51205"
     },
@@ -4997,16 +5618,6 @@
      "stock": 0,
      "mpn": "FRC32C2B2R2JTP",
      "lcsc": "C4148360"
-    },
-    {
-     "basis": "confirmed",
-     "need": 250,
-     "purchase": 265,
-     "unit": 0.0045,
-     "cost": 1.1925,
-     "stock": 29390416,
-     "mpn": "CC0603KRX7R9BB104",
-     "lcsc": "C14663"
     },
     {
      "basis": "confirmed",
@@ -5024,7 +5635,7 @@
      "purchase": 185,
      "unit": 0.0018,
      "cost": 0.333,
-     "stock": 10339454,
+     "stock": 10317622,
      "mpn": "RC0603FR-07100KL",
      "lcsc": "C14675"
     },
@@ -5034,17 +5645,17 @@
      "purchase": 35,
      "unit": 0.002,
      "cost": 0.07,
-     "stock": 6168469,
+     "stock": 6160268,
      "mpn": "RC0603FR-07100RL",
      "lcsc": "C105588"
     },
     {
      "basis": "confirmed",
-     "need": 25,
-     "purchase": 40,
+     "need": 75,
+     "purchase": 90,
      "unit": 0.0017,
-     "cost": 0.068,
-     "stock": 13225443,
+     "cost": 0.153,
+     "stock": 13099885,
      "mpn": "RC0603FR-0710KL",
      "lcsc": "C98220"
     },
@@ -5054,7 +5665,7 @@
      "purchase": 60,
      "unit": 0.0017,
      "cost": 0.102,
-     "stock": 3292608,
+     "stock": 3292066,
      "mpn": "RC0603FR-0710ML",
      "lcsc": "C114606"
     },
@@ -5064,7 +5675,7 @@
      "purchase": 135,
      "unit": 0.0018,
      "cost": 0.243,
-     "stock": 10259914,
+     "stock": 10225863,
      "mpn": "RC0603FR-071KL",
      "lcsc": "C22548"
     },
@@ -5074,7 +5685,7 @@
      "purchase": 35,
      "unit": 0.002,
      "cost": 0.07,
-     "stock": 3189637,
+     "stock": 3187207,
      "mpn": "RC0603FR-071ML",
      "lcsc": "C105578"
     },
@@ -5090,11 +5701,21 @@
     },
     {
      "basis": "confirmed",
+     "need": 100,
+     "purchase": 110,
+     "unit": 0.0024,
+     "cost": 0.264,
+     "stock": 666945,
+     "mpn": "RC0603FR-07220KL",
+     "lcsc": "C123420"
+    },
+    {
+     "basis": "confirmed",
      "need": 25,
      "purchase": 35,
      "unit": 0.002,
      "cost": 0.07,
-     "stock": 128162,
+     "stock": 127792,
      "mpn": "RC0603FR-0722K1L",
      "lcsc": "C137768"
     },
@@ -5104,7 +5725,7 @@
      "purchase": 85,
      "unit": 0.0031,
      "cost": 0.2635,
-     "stock": 8732205,
+     "stock": 8725912,
      "mpn": "RC0603FR-074K7L",
      "lcsc": "C99782"
     },
@@ -5112,9 +5733,9 @@
      "basis": "confirmed",
      "need": 25,
      "purchase": 25,
-     "unit": 1.8772,
-     "cost": 46.93,
-     "stock": 315,
+     "unit": 1.6184,
+     "cost": 40.46,
+     "stock": 313,
      "mpn": "REF5050AIDGKR",
      "lcsc": "C194571"
     },
@@ -5124,7 +5745,7 @@
      "purchase": 58,
      "unit": 0.0196,
      "cost": 1.1368,
-     "stock": 740259,
+     "stock": 737385,
      "mpn": "RT0603BRD07100KL",
      "lcsc": "C122538"
     },
@@ -5144,7 +5765,7 @@
      "purchase": 54,
      "unit": 0.0658,
      "cost": 3.5532,
-     "stock": 40685,
+     "stock": 40531,
      "mpn": "SS14-E3/61T",
      "lcsc": "C47460"
     },
@@ -5164,7 +5785,7 @@
      "purchase": 91,
      "unit": 0.0113,
      "cost": 1.0283,
-     "stock": 371647,
+     "stock": 367641,
      "mpn": "XL-1005UWC",
      "lcsc": "C20613596"
     },
@@ -5184,7 +5805,7 @@
      "purchase": 25,
      "unit": 0.0578,
      "cost": 1.445,
-     "stock": 139100,
+     "stock": 138896,
      "mpn": "PZ254V-12-10P",
      "lcsc": "C492422"
     },
@@ -5199,7 +5820,7 @@
      "lcsc": "C2057327"
     }
    ],
-   "components_confirmed": 1057.77,
+   "components_confirmed": 1057.4,
    "components_listed_not_stocked": 53.56,
    "fees": [
     {
@@ -5218,13 +5839,13 @@
      "basis": "confirmed"
     },
     {
-     "item": "Feeder loading, 31 SMT lines",
-     "usd": 47.43,
+     "item": "Feeder loading, 36 SMT lines",
+     "usd": 55.08,
      "basis": "confirmed"
     },
     {
-     "item": "SMT joints, 6325",
-     "usd": 10.12,
+     "item": "SMT joints, 6975",
+     "usd": 11.16,
      "basis": "confirmed"
     },
     {
@@ -5253,11 +5874,11 @@
      "basis": "confirmed"
     }
    ],
-   "fees_confirmed": 161.58,
+   "fees_confirmed": 170.27,
    "fixture_conditional": 16.42,
-   "known_total": 1219.35,
-   "upper_known_total": 1289.33,
-   "per_target_board_known": 48.77,
+   "known_total": 1227.67,
+   "upper_known_total": 1297.66,
+   "per_target_board_known": 49.11,
    "unavailable": [
     "WQP518MA (no JLCPCB listing; 75 pcs)",
     "ACASA1003U1003P1AT (stock 0 < purchase 50; listed $44.45)",
@@ -5296,7 +5917,7 @@
      "purchase": 634,
      "unit": 0.0186,
      "cost": 11.7924,
-     "stock": 8153,
+     "stock": 8418,
      "mpn": "1N4148W-7-F",
      "lcsc": "C83528"
     },
@@ -5333,6 +5954,26 @@
     {
      "basis": "confirmed",
      "need": 52,
+     "purchase": 56,
+     "unit": 0.0618,
+     "cost": 3.4608,
+     "stock": 1377823,
+     "mpn": "AO3400A",
+     "lcsc": "C20917"
+    },
+    {
+     "basis": "confirmed",
+     "need": 52,
+     "purchase": 56,
+     "unit": 0.0621,
+     "cost": 3.4776,
+     "stock": 1728686,
+     "mpn": "AO3401A",
+     "lcsc": "C15127"
+    },
+    {
+     "basis": "confirmed",
+     "need": 52,
      "purchase": 52,
      "unit": 0.1682,
      "cost": 8.7464,
@@ -5346,7 +5987,7 @@
      "purchase": 109,
      "unit": 0.0951,
      "cost": 10.3659,
-     "stock": 15470,
+     "stock": 15465,
      "mpn": "BAV199-7-F",
      "lcsc": "C155248"
     },
@@ -5356,7 +5997,7 @@
      "purchase": 179,
      "unit": 0.0505,
      "cost": 9.0395,
-     "stock": 676,
+     "stock": 638,
      "mpn": "C0603C102J5GACTU",
      "lcsc": "C2181873"
     },
@@ -5366,7 +6007,7 @@
      "purchase": 166,
      "unit": 0.0028,
      "cost": 0.4648,
-     "stock": 1423669,
+     "stock": 1413259,
      "mpn": "CC0603JRNPO9BN100",
      "lcsc": "C106245"
     },
@@ -5376,9 +6017,29 @@
      "purchase": 62,
      "unit": 0.0036,
      "cost": 0.2232,
-     "stock": 4404906,
+     "stock": 4395301,
      "mpn": "CC0603JRNPO9BN220",
      "lcsc": "C105620"
+    },
+    {
+     "basis": "confirmed",
+     "need": 520,
+     "purchase": 535,
+     "unit": 0.0045,
+     "cost": 2.4075,
+     "stock": 29657264,
+     "mpn": "CC0603KRX7R9BB104",
+     "lcsc": "C14663"
+    },
+    {
+     "basis": "confirmed",
+     "need": 104,
+     "purchase": 110,
+     "unit": 0.0138,
+     "cost": 1.518,
+     "stock": 1436975,
+     "mpn": "CC0603KRX7R9BB474",
+     "lcsc": "C513577"
     },
     {
      "basis": "confirmed",
@@ -5386,9 +6047,19 @@
      "purchase": 374,
      "unit": 0.0087,
      "cost": 3.2538,
-     "stock": 12862952,
+     "stock": 12795445,
      "mpn": "CL10A105KB8NNNC",
      "lcsc": "C15849"
+    },
+    {
+     "basis": "confirmed",
+     "need": 104,
+     "purchase": 120,
+     "unit": 0.0066,
+     "cost": 0.792,
+     "stock": 1082831,
+     "mpn": "CL10B103KB8NNNC",
+     "lcsc": "C1589"
     },
     {
      "basis": "confirmed",
@@ -5396,7 +6067,7 @@
      "purchase": 160,
      "unit": 0.0543,
      "cost": 8.688,
-     "stock": 3340110,
+     "stock": 3317816,
      "mpn": "CL31A106KBHNNNE",
      "lcsc": "C13585"
     },
@@ -5406,7 +6077,7 @@
      "purchase": 60,
      "unit": 0.0567,
      "cost": 3.402,
-     "stock": 166396,
+     "stock": 164245,
      "mpn": "CL31B475KBHNNNE",
      "lcsc": "C51205"
     },
@@ -5419,16 +6090,6 @@
      "stock": 0,
      "mpn": "FRC32C2B2R2JTP",
      "lcsc": "C4148360"
-    },
-    {
-     "basis": "confirmed",
-     "need": 520,
-     "purchase": 535,
-     "unit": 0.0045,
-     "cost": 2.4075,
-     "stock": 29390416,
-     "mpn": "CC0603KRX7R9BB104",
-     "lcsc": "C14663"
     },
     {
      "basis": "confirmed",
@@ -5446,7 +6107,7 @@
      "purchase": 374,
      "unit": 0.0018,
      "cost": 0.6732,
-     "stock": 10339454,
+     "stock": 10317622,
      "mpn": "RC0603FR-07100KL",
      "lcsc": "C14675"
     },
@@ -5456,17 +6117,17 @@
      "purchase": 62,
      "unit": 0.002,
      "cost": 0.124,
-     "stock": 6168469,
+     "stock": 6160268,
      "mpn": "RC0603FR-07100RL",
      "lcsc": "C105588"
     },
     {
      "basis": "confirmed",
-     "need": 52,
-     "purchase": 67,
+     "need": 156,
+     "purchase": 171,
      "unit": 0.0017,
-     "cost": 0.1139,
-     "stock": 13225443,
+     "cost": 0.2907,
+     "stock": 13099885,
      "mpn": "RC0603FR-0710KL",
      "lcsc": "C98220"
     },
@@ -5476,7 +6137,7 @@
      "purchase": 114,
      "unit": 0.0017,
      "cost": 0.1938,
-     "stock": 3292608,
+     "stock": 3292066,
      "mpn": "RC0603FR-0710ML",
      "lcsc": "C114606"
     },
@@ -5486,7 +6147,7 @@
      "purchase": 270,
      "unit": 0.0018,
      "cost": 0.486,
-     "stock": 10259914,
+     "stock": 10225863,
      "mpn": "RC0603FR-071KL",
      "lcsc": "C22548"
     },
@@ -5496,7 +6157,7 @@
      "purchase": 62,
      "unit": 0.002,
      "cost": 0.124,
-     "stock": 3189637,
+     "stock": 3187207,
      "mpn": "RC0603FR-071ML",
      "lcsc": "C105578"
     },
@@ -5512,11 +6173,21 @@
     },
     {
      "basis": "confirmed",
+     "need": 208,
+     "purchase": 218,
+     "unit": 0.0024,
+     "cost": 0.5232,
+     "stock": 666945,
+     "mpn": "RC0603FR-07220KL",
+     "lcsc": "C123420"
+    },
+    {
+     "basis": "confirmed",
      "need": 52,
      "purchase": 62,
      "unit": 0.002,
      "cost": 0.124,
-     "stock": 128162,
+     "stock": 127792,
      "mpn": "RC0603FR-0722K1L",
      "lcsc": "C137768"
     },
@@ -5526,7 +6197,7 @@
      "purchase": 166,
      "unit": 0.0031,
      "cost": 0.5146,
-     "stock": 8732205,
+     "stock": 8725912,
      "mpn": "RC0603FR-074K7L",
      "lcsc": "C99782"
     },
@@ -5534,9 +6205,9 @@
      "basis": "confirmed",
      "need": 52,
      "purchase": 52,
-     "unit": 1.734,
-     "cost": 90.168,
-     "stock": 315,
+     "unit": 1.48,
+     "cost": 76.96,
+     "stock": 313,
      "mpn": "REF5050AIDGKR",
      "lcsc": "C194571"
     },
@@ -5546,7 +6217,7 @@
      "purchase": 112,
      "unit": 0.0196,
      "cost": 2.1952,
-     "stock": 740259,
+     "stock": 737385,
      "mpn": "RT0603BRD07100KL",
      "lcsc": "C122538"
     },
@@ -5566,7 +6237,7 @@
      "purchase": 108,
      "unit": 0.0567,
      "cost": 6.1236,
-     "stock": 40685,
+     "stock": 40531,
      "mpn": "SS14-E3/61T",
      "lcsc": "C47460"
     },
@@ -5586,7 +6257,7 @@
      "purchase": 172,
      "unit": 0.0113,
      "cost": 1.9436,
-     "stock": 371647,
+     "stock": 367641,
      "mpn": "XL-1005UWC",
      "lcsc": "C20613596"
     },
@@ -5606,7 +6277,7 @@
      "purchase": 52,
      "unit": 0.0578,
      "cost": 3.0056,
-     "stock": 139100,
+     "stock": 138896,
      "mpn": "PZ254V-12-10P",
      "lcsc": "C492422"
     },
@@ -5621,7 +6292,7 @@
      "lcsc": "C2057327"
     }
    ],
-   "components_confirmed": 2004.55,
+   "components_confirmed": 2001.29,
    "components_listed_not_stocked": 102.31,
    "fees": [
     {
@@ -5640,13 +6311,13 @@
      "basis": "confirmed"
     },
     {
-     "item": "Feeder loading, 31 SMT lines",
-     "usd": 47.43,
+     "item": "Feeder loading, 36 SMT lines",
+     "usd": 55.08,
      "basis": "confirmed"
     },
     {
-     "item": "SMT joints, 13156",
-     "usd": 21.05,
+     "item": "SMT joints, 14508",
+     "usd": 23.21,
      "basis": "confirmed"
     },
     {
@@ -5675,11 +6346,11 @@
      "basis": "confirmed"
     }
    ],
-   "fees_confirmed": 241.47,
+   "fees_confirmed": 251.28,
    "fixture_conditional": 24.63,
-   "known_total": 2246.01,
-   "upper_known_total": 2372.96,
-   "per_target_board_known": 44.92,
+   "known_total": 2252.57,
+   "upper_known_total": 2379.51,
+   "per_target_board_known": 45.05,
    "unavailable": [
     "WQP518MA (no JLCPCB listing; 156 pcs)",
     "ACASA1003U1003P1AT (stock 0 < purchase 104; listed $92.46)",
@@ -5716,7 +6387,7 @@
      "purchase": 82,
      "unit": 0.0287,
      "cost": 2.3534,
-     "stock": 8153,
+     "stock": 8418,
      "mpn": "1N4148W-7-F",
      "lcsc": "C83528"
     },
@@ -5753,6 +6424,26 @@
     {
      "basis": "confirmed",
      "need": 6,
+     "purchase": 10,
+     "unit": 0.078,
+     "cost": 0.78,
+     "stock": 1377823,
+     "mpn": "AO3400A",
+     "lcsc": "C20917"
+    },
+    {
+     "basis": "confirmed",
+     "need": 6,
+     "purchase": 10,
+     "unit": 0.0788,
+     "cost": 0.788,
+     "stock": 1728686,
+     "mpn": "AO3401A",
+     "lcsc": "C15127"
+    },
+    {
+     "basis": "confirmed",
+     "need": 6,
      "purchase": 6,
      "unit": 0.2145,
      "cost": 1.287,
@@ -5766,7 +6457,7 @@
      "purchase": 17,
      "unit": 0.1155,
      "cost": 1.9635,
-     "stock": 15470,
+     "stock": 15465,
      "mpn": "BAV199-7-F",
      "lcsc": "C155248"
     },
@@ -5776,7 +6467,7 @@
      "purchase": 179,
      "unit": 0.0505,
      "cost": 9.0395,
-     "stock": 676,
+     "stock": 638,
      "mpn": "C0603C102J5GACTU",
      "lcsc": "C2181873"
     },
@@ -5786,7 +6477,7 @@
      "purchase": 28,
      "unit": 0.0028,
      "cost": 0.0784,
-     "stock": 1423669,
+     "stock": 1413259,
      "mpn": "CC0603JRNPO9BN100",
      "lcsc": "C106245"
     },
@@ -5796,9 +6487,29 @@
      "purchase": 16,
      "unit": 0.0036,
      "cost": 0.0576,
-     "stock": 4404906,
+     "stock": 4395301,
      "mpn": "CC0603JRNPO9BN220",
      "lcsc": "C105620"
+    },
+    {
+     "basis": "confirmed",
+     "need": 60,
+     "purchase": 75,
+     "unit": 0.0045,
+     "cost": 0.3375,
+     "stock": 29657264,
+     "mpn": "CC0603KRX7R9BB104",
+     "lcsc": "C14663"
+    },
+    {
+     "basis": "confirmed",
+     "need": 12,
+     "purchase": 18,
+     "unit": 0.0138,
+     "cost": 0.2484,
+     "stock": 1436975,
+     "mpn": "CC0603KRX7R9BB474",
+     "lcsc": "C513577"
     },
     {
      "basis": "confirmed",
@@ -5806,9 +6517,19 @@
      "purchase": 52,
      "unit": 0.0087,
      "cost": 0.4524,
-     "stock": 12862952,
+     "stock": 12795445,
      "mpn": "CL10A105KB8NNNC",
      "lcsc": "C15849"
+    },
+    {
+     "basis": "confirmed",
+     "need": 12,
+     "purchase": 28,
+     "unit": 0.0066,
+     "cost": 0.1848,
+     "stock": 1082831,
+     "mpn": "CL10B103KB8NNNC",
+     "lcsc": "C1589"
     },
     {
      "basis": "confirmed",
@@ -5816,7 +6537,7 @@
      "purchase": 22,
      "unit": 0.0665,
      "cost": 1.463,
-     "stock": 3340110,
+     "stock": 3317816,
      "mpn": "CL31A106KBHNNNE",
      "lcsc": "C13585"
     },
@@ -5826,7 +6547,7 @@
      "purchase": 14,
      "unit": 0.0567,
      "cost": 0.7938,
-     "stock": 166396,
+     "stock": 164245,
      "mpn": "CL31B475KBHNNNE",
      "lcsc": "C51205"
     },
@@ -5839,16 +6560,6 @@
      "stock": 0,
      "mpn": "FRC32C2B2R2JTP",
      "lcsc": "C4148360"
-    },
-    {
-     "basis": "confirmed",
-     "need": 60,
-     "purchase": 75,
-     "unit": 0.0045,
-     "cost": 0.3375,
-     "stock": 29390416,
-     "mpn": "CC0603KRX7R9BB104",
-     "lcsc": "C14663"
     },
     {
      "basis": "confirmed",
@@ -5866,7 +6577,7 @@
      "purchase": 52,
      "unit": 0.0018,
      "cost": 0.0936,
-     "stock": 10339454,
+     "stock": 10317622,
      "mpn": "RC0603FR-07100KL",
      "lcsc": "C14675"
     },
@@ -5876,17 +6587,17 @@
      "purchase": 16,
      "unit": 0.002,
      "cost": 0.032,
-     "stock": 6168469,
+     "stock": 6160268,
      "mpn": "RC0603FR-07100RL",
      "lcsc": "C105588"
     },
     {
      "basis": "confirmed",
-     "need": 6,
-     "purchase": 21,
+     "need": 18,
+     "purchase": 33,
      "unit": 0.0017,
-     "cost": 0.0357,
-     "stock": 13225443,
+     "cost": 0.0561,
+     "stock": 13099885,
      "mpn": "RC0603FR-0710KL",
      "lcsc": "C98220"
     },
@@ -5896,7 +6607,7 @@
      "purchase": 22,
      "unit": 0.0017,
      "cost": 0.0374,
-     "stock": 3292608,
+     "stock": 3292066,
      "mpn": "RC0603FR-0710ML",
      "lcsc": "C114606"
     },
@@ -5906,7 +6617,7 @@
      "purchase": 40,
      "unit": 0.0018,
      "cost": 0.072,
-     "stock": 10259914,
+     "stock": 10225863,
      "mpn": "RC0603FR-071KL",
      "lcsc": "C22548"
     },
@@ -5916,7 +6627,7 @@
      "purchase": 16,
      "unit": 0.002,
      "cost": 0.032,
-     "stock": 3189637,
+     "stock": 3187207,
      "mpn": "RC0603FR-071ML",
      "lcsc": "C105578"
     },
@@ -5932,11 +6643,21 @@
     },
     {
      "basis": "confirmed",
+     "need": 24,
+     "purchase": 34,
+     "unit": 0.0024,
+     "cost": 0.0816,
+     "stock": 666945,
+     "mpn": "RC0603FR-07220KL",
+     "lcsc": "C123420"
+    },
+    {
+     "basis": "confirmed",
      "need": 6,
      "purchase": 16,
      "unit": 0.002,
      "cost": 0.032,
-     "stock": 128162,
+     "stock": 127792,
      "mpn": "RC0603FR-0722K1L",
      "lcsc": "C137768"
     },
@@ -5946,7 +6667,7 @@
      "purchase": 28,
      "unit": 0.0031,
      "cost": 0.0868,
-     "stock": 8732205,
+     "stock": 8725912,
      "mpn": "RC0603FR-074K7L",
      "lcsc": "C99782"
     },
@@ -5954,9 +6675,9 @@
      "basis": "confirmed",
      "need": 6,
      "purchase": 6,
-     "unit": 2.1393,
-     "cost": 12.8358,
-     "stock": 315,
+     "unit": 1.8723,
+     "cost": 11.2338,
+     "stock": 313,
      "mpn": "REF5050AIDGKR",
      "lcsc": "C194571"
     },
@@ -5966,7 +6687,7 @@
      "purchase": 20,
      "unit": 0.0196,
      "cost": 0.392,
-     "stock": 740259,
+     "stock": 737385,
      "mpn": "RT0603BRD07100KL",
      "lcsc": "C122538"
     },
@@ -5986,7 +6707,7 @@
      "purchase": 16,
      "unit": 0.0842,
      "cost": 1.3472,
-     "stock": 40685,
+     "stock": 40531,
      "mpn": "SS14-E3/61T",
      "lcsc": "C47460"
     },
@@ -6006,7 +6727,7 @@
      "purchase": 34,
      "unit": 0.0113,
      "cost": 0.3842,
-     "stock": 371647,
+     "stock": 367641,
      "mpn": "XL-1005UWC",
      "lcsc": "C20613596"
     },
@@ -6026,7 +6747,7 @@
      "purchase": 6,
      "unit": 0.0578,
      "cost": 0.3468,
-     "stock": 139100,
+     "stock": 138896,
      "mpn": "PZ254V-12-10P",
      "lcsc": "C492422"
     },
@@ -6036,12 +6757,12 @@
      "purchase": 18,
      "unit": 2.7987,
      "cost": 50.3766,
-     "stock": 4175,
+     "stock": 4165,
      "mpn": "OPA4197IDR",
      "lcsc": "C2058532"
     }
    ],
-   "components_confirmed": 162.89,
+   "components_confirmed": 163.4,
    "components_listed_not_stocked": 19.78,
    "fees": [
     {
@@ -6060,13 +6781,13 @@
      "basis": "confirmed"
     },
     {
-     "item": "Feeder loading, 31 SMT lines",
-     "usd": 47.43,
+     "item": "Feeder loading, 36 SMT lines",
+     "usd": 55.08,
      "basis": "confirmed"
     },
     {
-     "item": "SMT joints, 1518",
-     "usd": 2.43,
+     "item": "SMT joints, 1674",
+     "usd": 2.68,
      "basis": "confirmed"
     },
     {
@@ -6095,11 +6816,11 @@
      "basis": "confirmed"
     }
    ],
-   "fees_confirmed": 134.18,
+   "fees_confirmed": 142.08,
    "fixture_conditional": 16.42,
-   "known_total": 297.07,
-   "upper_known_total": 333.27,
-   "per_target_board_known": 59.41,
+   "known_total": 305.47,
+   "upper_known_total": 341.67,
+   "per_target_board_known": 61.09,
    "unavailable": [
     "WQP518MA (no JLCPCB listing; 18 pcs)",
     "ACASA1003U1003P1AT (stock 0 < purchase 12; listed $10.67)",
@@ -6135,7 +6856,7 @@
      "purchase": 70,
      "unit": 0.0287,
      "cost": 2.009,
-     "stock": 8153,
+     "stock": 8418,
      "mpn": "1N4148W-7-F",
      "lcsc": "C83528"
     },
@@ -6172,6 +6893,26 @@
     {
      "basis": "confirmed",
      "need": 5,
+     "purchase": 9,
+     "unit": 0.078,
+     "cost": 0.702,
+     "stock": 1377823,
+     "mpn": "AO3400A",
+     "lcsc": "C20917"
+    },
+    {
+     "basis": "confirmed",
+     "need": 5,
+     "purchase": 9,
+     "unit": 0.0788,
+     "cost": 0.7092,
+     "stock": 1728686,
+     "mpn": "AO3401A",
+     "lcsc": "C15127"
+    },
+    {
+     "basis": "confirmed",
+     "need": 5,
      "purchase": 5,
      "unit": 0.2145,
      "cost": 1.0725,
@@ -6185,7 +6926,7 @@
      "purchase": 15,
      "unit": 0.1155,
      "cost": 1.7325,
-     "stock": 15470,
+     "stock": 15465,
      "mpn": "BAV199-7-F",
      "lcsc": "C155248"
     },
@@ -6195,7 +6936,7 @@
      "purchase": 179,
      "unit": 0.0505,
      "cost": 9.0395,
-     "stock": 676,
+     "stock": 638,
      "mpn": "C0603C102J5GACTU",
      "lcsc": "C2181873"
     },
@@ -6205,7 +6946,7 @@
      "purchase": 25,
      "unit": 0.0028,
      "cost": 0.07,
-     "stock": 1423669,
+     "stock": 1413259,
      "mpn": "CC0603JRNPO9BN100",
      "lcsc": "C106245"
     },
@@ -6215,9 +6956,29 @@
      "purchase": 15,
      "unit": 0.0036,
      "cost": 0.054,
-     "stock": 4404906,
+     "stock": 4395301,
      "mpn": "CC0603JRNPO9BN220",
      "lcsc": "C105620"
+    },
+    {
+     "basis": "confirmed",
+     "need": 50,
+     "purchase": 65,
+     "unit": 0.0045,
+     "cost": 0.2925,
+     "stock": 29657264,
+     "mpn": "CC0603KRX7R9BB104",
+     "lcsc": "C14663"
+    },
+    {
+     "basis": "confirmed",
+     "need": 10,
+     "purchase": 16,
+     "unit": 0.0138,
+     "cost": 0.2208,
+     "stock": 1436975,
+     "mpn": "CC0603KRX7R9BB474",
+     "lcsc": "C513577"
     },
     {
      "basis": "confirmed",
@@ -6225,9 +6986,19 @@
      "purchase": 45,
      "unit": 0.0087,
      "cost": 0.3915,
-     "stock": 12862952,
+     "stock": 12795445,
      "mpn": "CL10A105KB8NNNC",
      "lcsc": "C15849"
+    },
+    {
+     "basis": "confirmed",
+     "need": 10,
+     "purchase": 26,
+     "unit": 0.0066,
+     "cost": 0.1716,
+     "stock": 1082831,
+     "mpn": "CL10B103KB8NNNC",
+     "lcsc": "C1589"
     },
     {
      "basis": "confirmed",
@@ -6235,7 +7006,7 @@
      "purchase": 19,
      "unit": 0.0665,
      "cost": 1.2635,
-     "stock": 3340110,
+     "stock": 3317816,
      "mpn": "CL31A106KBHNNNE",
      "lcsc": "C13585"
     },
@@ -6245,7 +7016,7 @@
      "purchase": 13,
      "unit": 0.0567,
      "cost": 0.7371,
-     "stock": 166396,
+     "stock": 164245,
      "mpn": "CL31B475KBHNNNE",
      "lcsc": "C51205"
     },
@@ -6258,16 +7029,6 @@
      "stock": 0,
      "mpn": "FRC32C2B2R2JTP",
      "lcsc": "C4148360"
-    },
-    {
-     "basis": "confirmed",
-     "need": 50,
-     "purchase": 65,
-     "unit": 0.0045,
-     "cost": 0.2925,
-     "stock": 29390416,
-     "mpn": "CC0603KRX7R9BB104",
-     "lcsc": "C14663"
     },
     {
      "basis": "confirmed",
@@ -6285,7 +7046,7 @@
      "purchase": 45,
      "unit": 0.0018,
      "cost": 0.081,
-     "stock": 10339454,
+     "stock": 10317622,
      "mpn": "RC0603FR-07100KL",
      "lcsc": "C14675"
     },
@@ -6295,17 +7056,17 @@
      "purchase": 15,
      "unit": 0.002,
      "cost": 0.03,
-     "stock": 6168469,
+     "stock": 6160268,
      "mpn": "RC0603FR-07100RL",
      "lcsc": "C105588"
     },
     {
      "basis": "confirmed",
-     "need": 5,
-     "purchase": 20,
+     "need": 15,
+     "purchase": 30,
      "unit": 0.0017,
-     "cost": 0.034,
-     "stock": 13225443,
+     "cost": 0.051,
+     "stock": 13099885,
      "mpn": "RC0603FR-0710KL",
      "lcsc": "C98220"
     },
@@ -6315,7 +7076,7 @@
      "purchase": 20,
      "unit": 0.0017,
      "cost": 0.034,
-     "stock": 3292608,
+     "stock": 3292066,
      "mpn": "RC0603FR-0710ML",
      "lcsc": "C114606"
     },
@@ -6325,7 +7086,7 @@
      "purchase": 35,
      "unit": 0.0018,
      "cost": 0.063,
-     "stock": 10259914,
+     "stock": 10225863,
      "mpn": "RC0603FR-071KL",
      "lcsc": "C22548"
     },
@@ -6335,7 +7096,7 @@
      "purchase": 15,
      "unit": 0.002,
      "cost": 0.03,
-     "stock": 3189637,
+     "stock": 3187207,
      "mpn": "RC0603FR-071ML",
      "lcsc": "C105578"
     },
@@ -6351,11 +7112,21 @@
     },
     {
      "basis": "confirmed",
+     "need": 20,
+     "purchase": 30,
+     "unit": 0.0024,
+     "cost": 0.072,
+     "stock": 666945,
+     "mpn": "RC0603FR-07220KL",
+     "lcsc": "C123420"
+    },
+    {
+     "basis": "confirmed",
      "need": 5,
      "purchase": 15,
      "unit": 0.002,
      "cost": 0.03,
-     "stock": 128162,
+     "stock": 127792,
      "mpn": "RC0603FR-0722K1L",
      "lcsc": "C137768"
     },
@@ -6365,7 +7136,7 @@
      "purchase": 25,
      "unit": 0.0031,
      "cost": 0.0775,
-     "stock": 8732205,
+     "stock": 8725912,
      "mpn": "RC0603FR-074K7L",
      "lcsc": "C99782"
     },
@@ -6373,9 +7144,9 @@
      "basis": "confirmed",
      "need": 5,
      "purchase": 5,
-     "unit": 2.1393,
-     "cost": 10.6965,
-     "stock": 315,
+     "unit": 1.8723,
+     "cost": 9.3615,
+     "stock": 313,
      "mpn": "REF5050AIDGKR",
      "lcsc": "C194571"
     },
@@ -6385,7 +7156,7 @@
      "purchase": 18,
      "unit": 0.0196,
      "cost": 0.3528,
-     "stock": 740259,
+     "stock": 737385,
      "mpn": "RT0603BRD07100KL",
      "lcsc": "C122538"
     },
@@ -6405,7 +7176,7 @@
      "purchase": 14,
      "unit": 0.0842,
      "cost": 1.1788,
-     "stock": 40685,
+     "stock": 40531,
      "mpn": "SS14-E3/61T",
      "lcsc": "C47460"
     },
@@ -6425,7 +7196,7 @@
      "purchase": 31,
      "unit": 0.0113,
      "cost": 0.3503,
-     "stock": 371647,
+     "stock": 367641,
      "mpn": "XL-1005UWC",
      "lcsc": "C20613596"
     },
@@ -6445,7 +7216,7 @@
      "purchase": 5,
      "unit": 0.0578,
      "cost": 0.289,
-     "stock": 139100,
+     "stock": 138896,
      "mpn": "PZ254V-12-10P",
      "lcsc": "C492422"
     },
@@ -6455,12 +7226,12 @@
      "purchase": 15,
      "unit": 2.7987,
      "cost": 41.9805,
-     "stock": 4175,
+     "stock": 4165,
      "mpn": "OPA4197IDR",
      "lcsc": "C2058532"
     }
    ],
-   "components_confirmed": 137.81,
+   "components_confirmed": 138.37,
    "components_listed_not_stocked": 18.89,
    "fees": [
     {
@@ -6479,13 +7250,13 @@
      "basis": "confirmed"
     },
     {
-     "item": "Feeder loading, 31 SMT lines",
-     "usd": 47.43,
+     "item": "Feeder loading, 36 SMT lines",
+     "usd": 55.08,
      "basis": "confirmed"
     },
     {
-     "item": "SMT joints, 1265",
-     "usd": 2.02,
+     "item": "SMT joints, 1395",
+     "usd": 2.23,
      "basis": "confirmed"
     },
     {
@@ -6514,11 +7285,11 @@
      "basis": "confirmed"
     }
    ],
-   "fees_confirmed": 131.66,
+   "fees_confirmed": 139.51,
    "fixture_conditional": 16.42,
-   "known_total": 269.47,
-   "upper_known_total": 304.78,
-   "per_target_board_known": 53.89,
+   "known_total": 277.89,
+   "upper_known_total": 313.2,
+   "per_target_board_known": 55.58,
    "unavailable": [
     "WQP518MA (no JLCPCB listing; 15 pcs)",
     "ACASA1003U1003P1AT (stock 0 < purchase 11; listed $9.78)",
@@ -6557,7 +7328,7 @@
      "purchase": 142,
      "unit": 0.0287,
      "cost": 4.0754,
-     "stock": 8153,
+     "stock": 8418,
      "mpn": "1N4148W-7-F",
      "lcsc": "C83528"
     },
@@ -6594,6 +7365,26 @@
     {
      "basis": "confirmed",
      "need": 11,
+     "purchase": 15,
+     "unit": 0.078,
+     "cost": 1.17,
+     "stock": 1377823,
+     "mpn": "AO3400A",
+     "lcsc": "C20917"
+    },
+    {
+     "basis": "confirmed",
+     "need": 11,
+     "purchase": 15,
+     "unit": 0.0788,
+     "cost": 1.182,
+     "stock": 1728686,
+     "mpn": "AO3401A",
+     "lcsc": "C15127"
+    },
+    {
+     "basis": "confirmed",
+     "need": 11,
      "purchase": 11,
      "unit": 0.2145,
      "cost": 2.3595,
@@ -6607,7 +7398,7 @@
      "purchase": 27,
      "unit": 0.1155,
      "cost": 3.1185,
-     "stock": 15470,
+     "stock": 15465,
      "mpn": "BAV199-7-F",
      "lcsc": "C155248"
     },
@@ -6617,7 +7408,7 @@
      "purchase": 179,
      "unit": 0.0505,
      "cost": 9.0395,
-     "stock": 676,
+     "stock": 638,
      "mpn": "C0603C102J5GACTU",
      "lcsc": "C2181873"
     },
@@ -6627,7 +7418,7 @@
      "purchase": 43,
      "unit": 0.0028,
      "cost": 0.1204,
-     "stock": 1423669,
+     "stock": 1413259,
      "mpn": "CC0603JRNPO9BN100",
      "lcsc": "C106245"
     },
@@ -6637,9 +7428,29 @@
      "purchase": 21,
      "unit": 0.0036,
      "cost": 0.0756,
-     "stock": 4404906,
+     "stock": 4395301,
      "mpn": "CC0603JRNPO9BN220",
      "lcsc": "C105620"
+    },
+    {
+     "basis": "confirmed",
+     "need": 110,
+     "purchase": 125,
+     "unit": 0.0045,
+     "cost": 0.5625,
+     "stock": 29657264,
+     "mpn": "CC0603KRX7R9BB104",
+     "lcsc": "C14663"
+    },
+    {
+     "basis": "confirmed",
+     "need": 22,
+     "purchase": 28,
+     "unit": 0.0138,
+     "cost": 0.3864,
+     "stock": 1436975,
+     "mpn": "CC0603KRX7R9BB474",
+     "lcsc": "C513577"
     },
     {
      "basis": "confirmed",
@@ -6647,9 +7458,19 @@
      "purchase": 87,
      "unit": 0.0087,
      "cost": 0.7569,
-     "stock": 12862952,
+     "stock": 12795445,
      "mpn": "CL10A105KB8NNNC",
      "lcsc": "C15849"
+    },
+    {
+     "basis": "confirmed",
+     "need": 22,
+     "purchase": 38,
+     "unit": 0.0066,
+     "cost": 0.2508,
+     "stock": 1082831,
+     "mpn": "CL10B103KB8NNNC",
+     "lcsc": "C1589"
     },
     {
      "basis": "confirmed",
@@ -6657,7 +7478,7 @@
      "purchase": 37,
      "unit": 0.0665,
      "cost": 2.4605,
-     "stock": 3340110,
+     "stock": 3317816,
      "mpn": "CL31A106KBHNNNE",
      "lcsc": "C13585"
     },
@@ -6667,7 +7488,7 @@
      "purchase": 19,
      "unit": 0.0567,
      "cost": 1.0773,
-     "stock": 166396,
+     "stock": 164245,
      "mpn": "CL31B475KBHNNNE",
      "lcsc": "C51205"
     },
@@ -6680,16 +7501,6 @@
      "stock": 0,
      "mpn": "FRC32C2B2R2JTP",
      "lcsc": "C4148360"
-    },
-    {
-     "basis": "confirmed",
-     "need": 110,
-     "purchase": 125,
-     "unit": 0.0045,
-     "cost": 0.5625,
-     "stock": 29390416,
-     "mpn": "CC0603KRX7R9BB104",
-     "lcsc": "C14663"
     },
     {
      "basis": "confirmed",
@@ -6707,7 +7518,7 @@
      "purchase": 87,
      "unit": 0.0018,
      "cost": 0.1566,
-     "stock": 10339454,
+     "stock": 10317622,
      "mpn": "RC0603FR-07100KL",
      "lcsc": "C14675"
     },
@@ -6717,17 +7528,17 @@
      "purchase": 21,
      "unit": 0.002,
      "cost": 0.042,
-     "stock": 6168469,
+     "stock": 6160268,
      "mpn": "RC0603FR-07100RL",
      "lcsc": "C105588"
     },
     {
      "basis": "confirmed",
-     "need": 11,
-     "purchase": 26,
+     "need": 33,
+     "purchase": 48,
      "unit": 0.0017,
-     "cost": 0.0442,
-     "stock": 13225443,
+     "cost": 0.0816,
+     "stock": 13099885,
      "mpn": "RC0603FR-0710KL",
      "lcsc": "C98220"
     },
@@ -6737,7 +7548,7 @@
      "purchase": 32,
      "unit": 0.0017,
      "cost": 0.0544,
-     "stock": 3292608,
+     "stock": 3292066,
      "mpn": "RC0603FR-0710ML",
      "lcsc": "C114606"
     },
@@ -6747,7 +7558,7 @@
      "purchase": 65,
      "unit": 0.0018,
      "cost": 0.117,
-     "stock": 10259914,
+     "stock": 10225863,
      "mpn": "RC0603FR-071KL",
      "lcsc": "C22548"
     },
@@ -6757,7 +7568,7 @@
      "purchase": 21,
      "unit": 0.002,
      "cost": 0.042,
-     "stock": 3189637,
+     "stock": 3187207,
      "mpn": "RC0603FR-071ML",
      "lcsc": "C105578"
     },
@@ -6773,11 +7584,21 @@
     },
     {
      "basis": "confirmed",
+     "need": 44,
+     "purchase": 54,
+     "unit": 0.0024,
+     "cost": 0.1296,
+     "stock": 666945,
+     "mpn": "RC0603FR-07220KL",
+     "lcsc": "C123420"
+    },
+    {
+     "basis": "confirmed",
      "need": 11,
      "purchase": 21,
      "unit": 0.002,
      "cost": 0.042,
-     "stock": 128162,
+     "stock": 127792,
      "mpn": "RC0603FR-0722K1L",
      "lcsc": "C137768"
     },
@@ -6787,7 +7608,7 @@
      "purchase": 43,
      "unit": 0.0031,
      "cost": 0.1333,
-     "stock": 8732205,
+     "stock": 8725912,
      "mpn": "RC0603FR-074K7L",
      "lcsc": "C99782"
     },
@@ -6795,9 +7616,9 @@
      "basis": "confirmed",
      "need": 11,
      "purchase": 11,
-     "unit": 1.8772,
-     "cost": 20.6492,
-     "stock": 315,
+     "unit": 1.6184,
+     "cost": 17.8024,
+     "stock": 313,
      "mpn": "REF5050AIDGKR",
      "lcsc": "C194571"
     },
@@ -6807,7 +7628,7 @@
      "purchase": 30,
      "unit": 0.0196,
      "cost": 0.588,
-     "stock": 740259,
+     "stock": 737385,
      "mpn": "RT0603BRD07100KL",
      "lcsc": "C122538"
     },
@@ -6827,7 +7648,7 @@
      "purchase": 26,
      "unit": 0.0842,
      "cost": 2.1892,
-     "stock": 40685,
+     "stock": 40531,
      "mpn": "SS14-E3/61T",
      "lcsc": "C47460"
     },
@@ -6847,7 +7668,7 @@
      "purchase": 49,
      "unit": 0.0113,
      "cost": 0.5537,
-     "stock": 371647,
+     "stock": 367641,
      "mpn": "XL-1005UWC",
      "lcsc": "C20613596"
     },
@@ -6867,7 +7688,7 @@
      "purchase": 11,
      "unit": 0.0578,
      "cost": 0.6358,
-     "stock": 139100,
+     "stock": 138896,
      "mpn": "PZ254V-12-10P",
      "lcsc": "C492422"
     },
@@ -6877,12 +7698,12 @@
      "purchase": 33,
      "unit": 2.5187,
      "cost": 83.1171,
-     "stock": 4175,
+     "stock": 4165,
      "mpn": "OPA4197IDR",
      "lcsc": "C2058532"
     }
    ],
-   "components_confirmed": 266.73,
+   "components_confirmed": 267.04,
    "components_listed_not_stocked": 28.67,
    "fees": [
     {
@@ -6901,13 +7722,13 @@
      "basis": "confirmed"
     },
     {
-     "item": "Feeder loading, 31 SMT lines",
-     "usd": 47.43,
+     "item": "Feeder loading, 36 SMT lines",
+     "usd": 55.08,
      "basis": "confirmed"
     },
     {
-     "item": "SMT joints, 2783",
-     "usd": 4.45,
+     "item": "SMT joints, 3069",
+     "usd": 4.91,
      "basis": "confirmed"
     },
     {
@@ -6936,11 +7757,11 @@
      "basis": "confirmed"
     }
    ],
-   "fees_confirmed": 188.88,
+   "fees_confirmed": 196.99,
    "fixture_conditional": 16.42,
-   "known_total": 455.61,
-   "upper_known_total": 500.7,
-   "per_target_board_known": 45.56,
+   "known_total": 464.03,
+   "upper_known_total": 509.12,
+   "per_target_board_known": 46.4,
    "unavailable": [
     "WQP518MA (no JLCPCB listing; 33 pcs)",
     "ACASA1003U1003P1AT (stock 0 < purchase 22; listed $19.56)",
@@ -6977,7 +7798,7 @@
      "purchase": 334,
      "unit": 0.0217,
      "cost": 7.2478,
-     "stock": 8153,
+     "stock": 8418,
      "mpn": "1N4148W-7-F",
      "lcsc": "C83528"
     },
@@ -7014,6 +7835,26 @@
     {
      "basis": "confirmed",
      "need": 27,
+     "purchase": 31,
+     "unit": 0.078,
+     "cost": 2.418,
+     "stock": 1377823,
+     "mpn": "AO3400A",
+     "lcsc": "C20917"
+    },
+    {
+     "basis": "confirmed",
+     "need": 27,
+     "purchase": 31,
+     "unit": 0.0788,
+     "cost": 2.4428,
+     "stock": 1728686,
+     "mpn": "AO3401A",
+     "lcsc": "C15127"
+    },
+    {
+     "basis": "confirmed",
+     "need": 27,
      "purchase": 27,
      "unit": 0.2145,
      "cost": 5.7915,
@@ -7027,7 +7868,7 @@
      "purchase": 59,
      "unit": 0.0951,
      "cost": 5.6109,
-     "stock": 15470,
+     "stock": 15465,
      "mpn": "BAV199-7-F",
      "lcsc": "C155248"
     },
@@ -7037,7 +7878,7 @@
      "purchase": 179,
      "unit": 0.0505,
      "cost": 9.0395,
-     "stock": 676,
+     "stock": 638,
      "mpn": "C0603C102J5GACTU",
      "lcsc": "C2181873"
     },
@@ -7047,7 +7888,7 @@
      "purchase": 91,
      "unit": 0.0028,
      "cost": 0.2548,
-     "stock": 1423669,
+     "stock": 1413259,
      "mpn": "CC0603JRNPO9BN100",
      "lcsc": "C106245"
     },
@@ -7057,9 +7898,29 @@
      "purchase": 37,
      "unit": 0.0036,
      "cost": 0.1332,
-     "stock": 4404906,
+     "stock": 4395301,
      "mpn": "CC0603JRNPO9BN220",
      "lcsc": "C105620"
+    },
+    {
+     "basis": "confirmed",
+     "need": 270,
+     "purchase": 285,
+     "unit": 0.0045,
+     "cost": 1.2825,
+     "stock": 29657264,
+     "mpn": "CC0603KRX7R9BB104",
+     "lcsc": "C14663"
+    },
+    {
+     "basis": "confirmed",
+     "need": 54,
+     "purchase": 60,
+     "unit": 0.0138,
+     "cost": 0.828,
+     "stock": 1436975,
+     "mpn": "CC0603KRX7R9BB474",
+     "lcsc": "C513577"
     },
     {
      "basis": "confirmed",
@@ -7067,9 +7928,19 @@
      "purchase": 199,
      "unit": 0.0087,
      "cost": 1.7313,
-     "stock": 12862952,
+     "stock": 12795445,
      "mpn": "CL10A105KB8NNNC",
      "lcsc": "C15849"
+    },
+    {
+     "basis": "confirmed",
+     "need": 54,
+     "purchase": 70,
+     "unit": 0.0066,
+     "cost": 0.462,
+     "stock": 1082831,
+     "mpn": "CL10B103KB8NNNC",
+     "lcsc": "C1589"
     },
     {
      "basis": "confirmed",
@@ -7077,7 +7948,7 @@
      "purchase": 85,
      "unit": 0.0665,
      "cost": 5.6525,
-     "stock": 3340110,
+     "stock": 3317816,
      "mpn": "CL31A106KBHNNNE",
      "lcsc": "C13585"
     },
@@ -7087,7 +7958,7 @@
      "purchase": 35,
      "unit": 0.0567,
      "cost": 1.9845,
-     "stock": 166396,
+     "stock": 164245,
      "mpn": "CL31B475KBHNNNE",
      "lcsc": "C51205"
     },
@@ -7100,16 +7971,6 @@
      "stock": 0,
      "mpn": "FRC32C2B2R2JTP",
      "lcsc": "C4148360"
-    },
-    {
-     "basis": "confirmed",
-     "need": 270,
-     "purchase": 285,
-     "unit": 0.0045,
-     "cost": 1.2825,
-     "stock": 29390416,
-     "mpn": "CC0603KRX7R9BB104",
-     "lcsc": "C14663"
     },
     {
      "basis": "confirmed",
@@ -7127,7 +7988,7 @@
      "purchase": 199,
      "unit": 0.0018,
      "cost": 0.3582,
-     "stock": 10339454,
+     "stock": 10317622,
      "mpn": "RC0603FR-07100KL",
      "lcsc": "C14675"
     },
@@ -7137,17 +7998,17 @@
      "purchase": 37,
      "unit": 0.002,
      "cost": 0.074,
-     "stock": 6168469,
+     "stock": 6160268,
      "mpn": "RC0603FR-07100RL",
      "lcsc": "C105588"
     },
     {
      "basis": "confirmed",
-     "need": 27,
-     "purchase": 42,
+     "need": 81,
+     "purchase": 96,
      "unit": 0.0017,
-     "cost": 0.0714,
-     "stock": 13225443,
+     "cost": 0.1632,
+     "stock": 13099885,
      "mpn": "RC0603FR-0710KL",
      "lcsc": "C98220"
     },
@@ -7157,7 +8018,7 @@
      "purchase": 64,
      "unit": 0.0017,
      "cost": 0.1088,
-     "stock": 3292608,
+     "stock": 3292066,
      "mpn": "RC0603FR-0710ML",
      "lcsc": "C114606"
     },
@@ -7167,7 +8028,7 @@
      "purchase": 145,
      "unit": 0.0018,
      "cost": 0.261,
-     "stock": 10259914,
+     "stock": 10225863,
      "mpn": "RC0603FR-071KL",
      "lcsc": "C22548"
     },
@@ -7177,7 +8038,7 @@
      "purchase": 37,
      "unit": 0.002,
      "cost": 0.074,
-     "stock": 3189637,
+     "stock": 3187207,
      "mpn": "RC0603FR-071ML",
      "lcsc": "C105578"
     },
@@ -7193,11 +8054,21 @@
     },
     {
      "basis": "confirmed",
+     "need": 108,
+     "purchase": 118,
+     "unit": 0.0024,
+     "cost": 0.2832,
+     "stock": 666945,
+     "mpn": "RC0603FR-07220KL",
+     "lcsc": "C123420"
+    },
+    {
+     "basis": "confirmed",
      "need": 27,
      "purchase": 37,
      "unit": 0.002,
      "cost": 0.074,
-     "stock": 128162,
+     "stock": 127792,
      "mpn": "RC0603FR-0722K1L",
      "lcsc": "C137768"
     },
@@ -7207,7 +8078,7 @@
      "purchase": 91,
      "unit": 0.0031,
      "cost": 0.2821,
-     "stock": 8732205,
+     "stock": 8725912,
      "mpn": "RC0603FR-074K7L",
      "lcsc": "C99782"
     },
@@ -7215,9 +8086,9 @@
      "basis": "confirmed",
      "need": 27,
      "purchase": 27,
-     "unit": 1.8772,
-     "cost": 50.6844,
-     "stock": 315,
+     "unit": 1.6184,
+     "cost": 43.6968,
+     "stock": 313,
      "mpn": "REF5050AIDGKR",
      "lcsc": "C194571"
     },
@@ -7227,7 +8098,7 @@
      "purchase": 62,
      "unit": 0.0196,
      "cost": 1.2152,
-     "stock": 740259,
+     "stock": 737385,
      "mpn": "RT0603BRD07100KL",
      "lcsc": "C122538"
     },
@@ -7247,7 +8118,7 @@
      "purchase": 58,
      "unit": 0.0658,
      "cost": 3.8164,
-     "stock": 40685,
+     "stock": 40531,
      "mpn": "SS14-E3/61T",
      "lcsc": "C47460"
     },
@@ -7267,7 +8138,7 @@
      "purchase": 97,
      "unit": 0.0113,
      "cost": 1.0961,
-     "stock": 371647,
+     "stock": 367641,
      "mpn": "XL-1005UWC",
      "lcsc": "C20613596"
     },
@@ -7287,7 +8158,7 @@
      "purchase": 27,
      "unit": 0.0578,
      "cost": 1.5606,
-     "stock": 139100,
+     "stock": 138896,
      "mpn": "PZ254V-12-10P",
      "lcsc": "C492422"
     },
@@ -7297,12 +8168,12 @@
      "purchase": 81,
      "unit": 2.5187,
      "cost": 204.0147,
-     "stock": 4175,
+     "stock": 4165,
      "mpn": "OPA4197IDR",
      "lcsc": "C2058532"
     }
    ],
-   "components_confirmed": 624.21,
+   "components_confirmed": 623.75,
    "components_listed_not_stocked": 57.12,
    "fees": [
     {
@@ -7321,13 +8192,13 @@
      "basis": "confirmed"
     },
     {
-     "item": "Feeder loading, 31 SMT lines",
-     "usd": 47.43,
+     "item": "Feeder loading, 36 SMT lines",
+     "usd": 55.08,
      "basis": "confirmed"
     },
     {
-     "item": "SMT joints, 6831",
-     "usd": 10.93,
+     "item": "SMT joints, 7533",
+     "usd": 12.05,
      "basis": "confirmed"
     },
     {
@@ -7356,11 +8227,11 @@
      "basis": "confirmed"
     }
    ],
-   "fees_confirmed": 164.98,
+   "fees_confirmed": 173.75,
    "fixture_conditional": 16.42,
-   "known_total": 789.18,
-   "upper_known_total": 862.72,
-   "per_target_board_known": 31.57,
+   "known_total": 797.49,
+   "upper_known_total": 871.03,
+   "per_target_board_known": 31.9,
    "unavailable": [
     "WQP518MA (no JLCPCB listing; 81 pcs)",
     "ACASA1003U1003P1AT (stock 0 < purchase 54; listed $48.01)",
@@ -7396,7 +8267,7 @@
      "purchase": 310,
      "unit": 0.0217,
      "cost": 6.727,
-     "stock": 8153,
+     "stock": 8418,
      "mpn": "1N4148W-7-F",
      "lcsc": "C83528"
     },
@@ -7433,6 +8304,26 @@
     {
      "basis": "confirmed",
      "need": 25,
+     "purchase": 29,
+     "unit": 0.078,
+     "cost": 2.262,
+     "stock": 1377823,
+     "mpn": "AO3400A",
+     "lcsc": "C20917"
+    },
+    {
+     "basis": "confirmed",
+     "need": 25,
+     "purchase": 29,
+     "unit": 0.0788,
+     "cost": 2.2852,
+     "stock": 1728686,
+     "mpn": "AO3401A",
+     "lcsc": "C15127"
+    },
+    {
+     "basis": "confirmed",
+     "need": 25,
      "purchase": 25,
      "unit": 0.2145,
      "cost": 5.3625,
@@ -7446,7 +8337,7 @@
      "purchase": 55,
      "unit": 0.0951,
      "cost": 5.2305,
-     "stock": 15470,
+     "stock": 15465,
      "mpn": "BAV199-7-F",
      "lcsc": "C155248"
     },
@@ -7456,7 +8347,7 @@
      "purchase": 179,
      "unit": 0.0505,
      "cost": 9.0395,
-     "stock": 676,
+     "stock": 638,
      "mpn": "C0603C102J5GACTU",
      "lcsc": "C2181873"
     },
@@ -7466,7 +8357,7 @@
      "purchase": 85,
      "unit": 0.0028,
      "cost": 0.238,
-     "stock": 1423669,
+     "stock": 1413259,
      "mpn": "CC0603JRNPO9BN100",
      "lcsc": "C106245"
     },
@@ -7476,9 +8367,29 @@
      "purchase": 35,
      "unit": 0.0036,
      "cost": 0.126,
-     "stock": 4404906,
+     "stock": 4395301,
      "mpn": "CC0603JRNPO9BN220",
      "lcsc": "C105620"
+    },
+    {
+     "basis": "confirmed",
+     "need": 250,
+     "purchase": 265,
+     "unit": 0.0045,
+     "cost": 1.1925,
+     "stock": 29657264,
+     "mpn": "CC0603KRX7R9BB104",
+     "lcsc": "C14663"
+    },
+    {
+     "basis": "confirmed",
+     "need": 50,
+     "purchase": 56,
+     "unit": 0.0138,
+     "cost": 0.7728,
+     "stock": 1436975,
+     "mpn": "CC0603KRX7R9BB474",
+     "lcsc": "C513577"
     },
     {
      "basis": "confirmed",
@@ -7486,9 +8397,19 @@
      "purchase": 185,
      "unit": 0.0087,
      "cost": 1.6095,
-     "stock": 12862952,
+     "stock": 12795445,
      "mpn": "CL10A105KB8NNNC",
      "lcsc": "C15849"
+    },
+    {
+     "basis": "confirmed",
+     "need": 50,
+     "purchase": 66,
+     "unit": 0.0066,
+     "cost": 0.4356,
+     "stock": 1082831,
+     "mpn": "CL10B103KB8NNNC",
+     "lcsc": "C1589"
     },
     {
      "basis": "confirmed",
@@ -7496,7 +8417,7 @@
      "purchase": 79,
      "unit": 0.0665,
      "cost": 5.2535,
-     "stock": 3340110,
+     "stock": 3317816,
      "mpn": "CL31A106KBHNNNE",
      "lcsc": "C13585"
     },
@@ -7506,7 +8427,7 @@
      "purchase": 33,
      "unit": 0.0567,
      "cost": 1.8711,
-     "stock": 166396,
+     "stock": 164245,
      "mpn": "CL31B475KBHNNNE",
      "lcsc": "C51205"
     },
@@ -7519,16 +8440,6 @@
      "stock": 0,
      "mpn": "FRC32C2B2R2JTP",
      "lcsc": "C4148360"
-    },
-    {
-     "basis": "confirmed",
-     "need": 250,
-     "purchase": 265,
-     "unit": 0.0045,
-     "cost": 1.1925,
-     "stock": 29390416,
-     "mpn": "CC0603KRX7R9BB104",
-     "lcsc": "C14663"
     },
     {
      "basis": "confirmed",
@@ -7546,7 +8457,7 @@
      "purchase": 185,
      "unit": 0.0018,
      "cost": 0.333,
-     "stock": 10339454,
+     "stock": 10317622,
      "mpn": "RC0603FR-07100KL",
      "lcsc": "C14675"
     },
@@ -7556,17 +8467,17 @@
      "purchase": 35,
      "unit": 0.002,
      "cost": 0.07,
-     "stock": 6168469,
+     "stock": 6160268,
      "mpn": "RC0603FR-07100RL",
      "lcsc": "C105588"
     },
     {
      "basis": "confirmed",
-     "need": 25,
-     "purchase": 40,
+     "need": 75,
+     "purchase": 90,
      "unit": 0.0017,
-     "cost": 0.068,
-     "stock": 13225443,
+     "cost": 0.153,
+     "stock": 13099885,
      "mpn": "RC0603FR-0710KL",
      "lcsc": "C98220"
     },
@@ -7576,7 +8487,7 @@
      "purchase": 60,
      "unit": 0.0017,
      "cost": 0.102,
-     "stock": 3292608,
+     "stock": 3292066,
      "mpn": "RC0603FR-0710ML",
      "lcsc": "C114606"
     },
@@ -7586,7 +8497,7 @@
      "purchase": 135,
      "unit": 0.0018,
      "cost": 0.243,
-     "stock": 10259914,
+     "stock": 10225863,
      "mpn": "RC0603FR-071KL",
      "lcsc": "C22548"
     },
@@ -7596,7 +8507,7 @@
      "purchase": 35,
      "unit": 0.002,
      "cost": 0.07,
-     "stock": 3189637,
+     "stock": 3187207,
      "mpn": "RC0603FR-071ML",
      "lcsc": "C105578"
     },
@@ -7612,11 +8523,21 @@
     },
     {
      "basis": "confirmed",
+     "need": 100,
+     "purchase": 110,
+     "unit": 0.0024,
+     "cost": 0.264,
+     "stock": 666945,
+     "mpn": "RC0603FR-07220KL",
+     "lcsc": "C123420"
+    },
+    {
+     "basis": "confirmed",
      "need": 25,
      "purchase": 35,
      "unit": 0.002,
      "cost": 0.07,
-     "stock": 128162,
+     "stock": 127792,
      "mpn": "RC0603FR-0722K1L",
      "lcsc": "C137768"
     },
@@ -7626,7 +8547,7 @@
      "purchase": 85,
      "unit": 0.0031,
      "cost": 0.2635,
-     "stock": 8732205,
+     "stock": 8725912,
      "mpn": "RC0603FR-074K7L",
      "lcsc": "C99782"
     },
@@ -7634,9 +8555,9 @@
      "basis": "confirmed",
      "need": 25,
      "purchase": 25,
-     "unit": 1.8772,
-     "cost": 46.93,
-     "stock": 315,
+     "unit": 1.6184,
+     "cost": 40.46,
+     "stock": 313,
      "mpn": "REF5050AIDGKR",
      "lcsc": "C194571"
     },
@@ -7646,7 +8567,7 @@
      "purchase": 58,
      "unit": 0.0196,
      "cost": 1.1368,
-     "stock": 740259,
+     "stock": 737385,
      "mpn": "RT0603BRD07100KL",
      "lcsc": "C122538"
     },
@@ -7666,7 +8587,7 @@
      "purchase": 54,
      "unit": 0.0658,
      "cost": 3.5532,
-     "stock": 40685,
+     "stock": 40531,
      "mpn": "SS14-E3/61T",
      "lcsc": "C47460"
     },
@@ -7686,7 +8607,7 @@
      "purchase": 91,
      "unit": 0.0113,
      "cost": 1.0283,
-     "stock": 371647,
+     "stock": 367641,
      "mpn": "XL-1005UWC",
      "lcsc": "C20613596"
     },
@@ -7706,7 +8627,7 @@
      "purchase": 25,
      "unit": 0.0578,
      "cost": 1.445,
-     "stock": 139100,
+     "stock": 138896,
      "mpn": "PZ254V-12-10P",
      "lcsc": "C492422"
     },
@@ -7716,12 +8637,12 @@
      "purchase": 75,
      "unit": 2.5187,
      "cost": 188.9025,
-     "stock": 4175,
+     "stock": 4165,
      "mpn": "OPA4197IDR",
      "lcsc": "C2058532"
     }
    ],
-   "components_confirmed": 578.87,
+   "components_confirmed": 578.51,
    "components_listed_not_stocked": 53.56,
    "fees": [
     {
@@ -7740,13 +8661,13 @@
      "basis": "confirmed"
     },
     {
-     "item": "Feeder loading, 31 SMT lines",
-     "usd": 47.43,
+     "item": "Feeder loading, 36 SMT lines",
+     "usd": 55.08,
      "basis": "confirmed"
     },
     {
-     "item": "SMT joints, 6325",
-     "usd": 10.12,
+     "item": "SMT joints, 6975",
+     "usd": 11.16,
      "basis": "confirmed"
     },
     {
@@ -7775,11 +8696,11 @@
      "basis": "confirmed"
     }
    ],
-   "fees_confirmed": 161.58,
+   "fees_confirmed": 170.27,
    "fixture_conditional": 16.42,
-   "known_total": 740.45,
-   "upper_known_total": 810.44,
-   "per_target_board_known": 29.62,
+   "known_total": 748.78,
+   "upper_known_total": 818.76,
+   "per_target_board_known": 29.95,
    "unavailable": [
     "WQP518MA (no JLCPCB listing; 75 pcs)",
     "ACASA1003U1003P1AT (stock 0 < purchase 50; listed $44.45)",
@@ -7818,7 +8739,7 @@
      "purchase": 634,
      "unit": 0.0186,
      "cost": 11.7924,
-     "stock": 8153,
+     "stock": 8418,
      "mpn": "1N4148W-7-F",
      "lcsc": "C83528"
     },
@@ -7855,6 +8776,26 @@
     {
      "basis": "confirmed",
      "need": 52,
+     "purchase": 56,
+     "unit": 0.0618,
+     "cost": 3.4608,
+     "stock": 1377823,
+     "mpn": "AO3400A",
+     "lcsc": "C20917"
+    },
+    {
+     "basis": "confirmed",
+     "need": 52,
+     "purchase": 56,
+     "unit": 0.0621,
+     "cost": 3.4776,
+     "stock": 1728686,
+     "mpn": "AO3401A",
+     "lcsc": "C15127"
+    },
+    {
+     "basis": "confirmed",
+     "need": 52,
      "purchase": 52,
      "unit": 0.1682,
      "cost": 8.7464,
@@ -7868,7 +8809,7 @@
      "purchase": 109,
      "unit": 0.0951,
      "cost": 10.3659,
-     "stock": 15470,
+     "stock": 15465,
      "mpn": "BAV199-7-F",
      "lcsc": "C155248"
     },
@@ -7878,7 +8819,7 @@
      "purchase": 179,
      "unit": 0.0505,
      "cost": 9.0395,
-     "stock": 676,
+     "stock": 638,
      "mpn": "C0603C102J5GACTU",
      "lcsc": "C2181873"
     },
@@ -7888,7 +8829,7 @@
      "purchase": 166,
      "unit": 0.0028,
      "cost": 0.4648,
-     "stock": 1423669,
+     "stock": 1413259,
      "mpn": "CC0603JRNPO9BN100",
      "lcsc": "C106245"
     },
@@ -7898,9 +8839,29 @@
      "purchase": 62,
      "unit": 0.0036,
      "cost": 0.2232,
-     "stock": 4404906,
+     "stock": 4395301,
      "mpn": "CC0603JRNPO9BN220",
      "lcsc": "C105620"
+    },
+    {
+     "basis": "confirmed",
+     "need": 520,
+     "purchase": 535,
+     "unit": 0.0045,
+     "cost": 2.4075,
+     "stock": 29657264,
+     "mpn": "CC0603KRX7R9BB104",
+     "lcsc": "C14663"
+    },
+    {
+     "basis": "confirmed",
+     "need": 104,
+     "purchase": 110,
+     "unit": 0.0138,
+     "cost": 1.518,
+     "stock": 1436975,
+     "mpn": "CC0603KRX7R9BB474",
+     "lcsc": "C513577"
     },
     {
      "basis": "confirmed",
@@ -7908,9 +8869,19 @@
      "purchase": 374,
      "unit": 0.0087,
      "cost": 3.2538,
-     "stock": 12862952,
+     "stock": 12795445,
      "mpn": "CL10A105KB8NNNC",
      "lcsc": "C15849"
+    },
+    {
+     "basis": "confirmed",
+     "need": 104,
+     "purchase": 120,
+     "unit": 0.0066,
+     "cost": 0.792,
+     "stock": 1082831,
+     "mpn": "CL10B103KB8NNNC",
+     "lcsc": "C1589"
     },
     {
      "basis": "confirmed",
@@ -7918,7 +8889,7 @@
      "purchase": 160,
      "unit": 0.0543,
      "cost": 8.688,
-     "stock": 3340110,
+     "stock": 3317816,
      "mpn": "CL31A106KBHNNNE",
      "lcsc": "C13585"
     },
@@ -7928,7 +8899,7 @@
      "purchase": 60,
      "unit": 0.0567,
      "cost": 3.402,
-     "stock": 166396,
+     "stock": 164245,
      "mpn": "CL31B475KBHNNNE",
      "lcsc": "C51205"
     },
@@ -7941,16 +8912,6 @@
      "stock": 0,
      "mpn": "FRC32C2B2R2JTP",
      "lcsc": "C4148360"
-    },
-    {
-     "basis": "confirmed",
-     "need": 520,
-     "purchase": 535,
-     "unit": 0.0045,
-     "cost": 2.4075,
-     "stock": 29390416,
-     "mpn": "CC0603KRX7R9BB104",
-     "lcsc": "C14663"
     },
     {
      "basis": "confirmed",
@@ -7968,7 +8929,7 @@
      "purchase": 374,
      "unit": 0.0018,
      "cost": 0.6732,
-     "stock": 10339454,
+     "stock": 10317622,
      "mpn": "RC0603FR-07100KL",
      "lcsc": "C14675"
     },
@@ -7978,17 +8939,17 @@
      "purchase": 62,
      "unit": 0.002,
      "cost": 0.124,
-     "stock": 6168469,
+     "stock": 6160268,
      "mpn": "RC0603FR-07100RL",
      "lcsc": "C105588"
     },
     {
      "basis": "confirmed",
-     "need": 52,
-     "purchase": 67,
+     "need": 156,
+     "purchase": 171,
      "unit": 0.0017,
-     "cost": 0.1139,
-     "stock": 13225443,
+     "cost": 0.2907,
+     "stock": 13099885,
      "mpn": "RC0603FR-0710KL",
      "lcsc": "C98220"
     },
@@ -7998,7 +8959,7 @@
      "purchase": 114,
      "unit": 0.0017,
      "cost": 0.1938,
-     "stock": 3292608,
+     "stock": 3292066,
      "mpn": "RC0603FR-0710ML",
      "lcsc": "C114606"
     },
@@ -8008,7 +8969,7 @@
      "purchase": 270,
      "unit": 0.0018,
      "cost": 0.486,
-     "stock": 10259914,
+     "stock": 10225863,
      "mpn": "RC0603FR-071KL",
      "lcsc": "C22548"
     },
@@ -8018,7 +8979,7 @@
      "purchase": 62,
      "unit": 0.002,
      "cost": 0.124,
-     "stock": 3189637,
+     "stock": 3187207,
      "mpn": "RC0603FR-071ML",
      "lcsc": "C105578"
     },
@@ -8034,11 +8995,21 @@
     },
     {
      "basis": "confirmed",
+     "need": 208,
+     "purchase": 218,
+     "unit": 0.0024,
+     "cost": 0.5232,
+     "stock": 666945,
+     "mpn": "RC0603FR-07220KL",
+     "lcsc": "C123420"
+    },
+    {
+     "basis": "confirmed",
      "need": 52,
      "purchase": 62,
      "unit": 0.002,
      "cost": 0.124,
-     "stock": 128162,
+     "stock": 127792,
      "mpn": "RC0603FR-0722K1L",
      "lcsc": "C137768"
     },
@@ -8048,7 +9019,7 @@
      "purchase": 166,
      "unit": 0.0031,
      "cost": 0.5146,
-     "stock": 8732205,
+     "stock": 8725912,
      "mpn": "RC0603FR-074K7L",
      "lcsc": "C99782"
     },
@@ -8056,9 +9027,9 @@
      "basis": "confirmed",
      "need": 52,
      "purchase": 52,
-     "unit": 1.734,
-     "cost": 90.168,
-     "stock": 315,
+     "unit": 1.48,
+     "cost": 76.96,
+     "stock": 313,
      "mpn": "REF5050AIDGKR",
      "lcsc": "C194571"
     },
@@ -8068,7 +9039,7 @@
      "purchase": 112,
      "unit": 0.0196,
      "cost": 2.1952,
-     "stock": 740259,
+     "stock": 737385,
      "mpn": "RT0603BRD07100KL",
      "lcsc": "C122538"
     },
@@ -8088,7 +9059,7 @@
      "purchase": 108,
      "unit": 0.0567,
      "cost": 6.1236,
-     "stock": 40685,
+     "stock": 40531,
      "mpn": "SS14-E3/61T",
      "lcsc": "C47460"
     },
@@ -8108,7 +9079,7 @@
      "purchase": 172,
      "unit": 0.0113,
      "cost": 1.9436,
-     "stock": 371647,
+     "stock": 367641,
      "mpn": "XL-1005UWC",
      "lcsc": "C20613596"
     },
@@ -8128,7 +9099,7 @@
      "purchase": 52,
      "unit": 0.0578,
      "cost": 3.0056,
-     "stock": 139100,
+     "stock": 138896,
      "mpn": "PZ254V-12-10P",
      "lcsc": "C492422"
     },
@@ -8138,12 +9109,12 @@
      "purchase": 156,
      "unit": 2.2305,
      "cost": 347.958,
-     "stock": 4175,
+     "stock": 4165,
      "mpn": "OPA4197IDR",
      "lcsc": "C2058532"
     }
    ],
-   "components_confirmed": 1083.62,
+   "components_confirmed": 1080.36,
    "components_listed_not_stocked": 102.31,
    "fees": [
     {
@@ -8162,13 +9133,13 @@
      "basis": "confirmed"
     },
     {
-     "item": "Feeder loading, 31 SMT lines",
-     "usd": 47.43,
+     "item": "Feeder loading, 36 SMT lines",
+     "usd": 55.08,
      "basis": "confirmed"
     },
     {
-     "item": "SMT joints, 13156",
-     "usd": 21.05,
+     "item": "SMT joints, 14508",
+     "usd": 23.21,
      "basis": "confirmed"
     },
     {
@@ -8197,11 +9168,11 @@
      "basis": "confirmed"
     }
    ],
-   "fees_confirmed": 241.47,
+   "fees_confirmed": 251.28,
    "fixture_conditional": 24.63,
-   "known_total": 1325.08,
-   "upper_known_total": 1452.03,
-   "per_target_board_known": 26.5,
+   "known_total": 1331.64,
+   "upper_known_total": 1458.58,
+   "per_target_board_known": 26.63,
    "unavailable": [
     "WQP518MA (no JLCPCB listing; 156 pcs)",
     "ACASA1003U1003P1AT (stock 0 < purchase 104; listed $92.46)",
@@ -8309,7 +9280,7 @@
     "5": 7.56,
     "25": 6.69
    },
-   "verdict": "ENGINEERING: footprint migration gated by A18"
+   "verdict": "REJECTED: SOIC-14 does not fit the 3U card (A22 #57)"
   },
   {
    "config": "E",
@@ -8327,7 +9298,7 @@
     "5": 6.6,
     "25": 5.36
    },
-   "verdict": "ENGINEERING: footprint migration (A18) plus OPA4991 U3 checks (A15)"
+   "verdict": "REJECTED: SOIC-14 does not fit the 3U card (A22 #57)"
   }
  ],
  "ranked_bom": [
@@ -8494,7 +9465,7 @@
       {
        "code": "C83557",
        "model": "0466.250NRHF",
-       "stock": 23166,
+       "stock": 23139,
        "library": "expand",
        "min_purchase": 1,
        "loss_number": 2
@@ -8502,7 +9473,7 @@
       {
        "code": "C137327",
        "model": "RC1206FR-072R2L",
-       "stock": 65135,
+       "stock": 64869,
        "library": "expand",
        "min_purchase": 1,
        "loss_number": 10
@@ -8637,17 +9608,17 @@
      "lcsc": "C2058532",
      "positions": "U1, U2, U3",
      "footprint_change": true,
-     "verdict": "ENGINEERING CANDIDATE: same die and data sheet, so offset, noise, GBW, slew, drive and model are unchanged and IB over temperature improves (±5 nA vs the ±15 nA PW row). Requires the SOIC-14 land (8.65 x 3.9 mm body, 6.0 mm lead span) in place of TSSOP-14 on both boards.",
+     "verdict": "REJECTED (A22, #57): same die and data sheet, but three SOIC-14 bodies do not fit the 3U card at its width. U2 lands between the RV2 mounting pads with 0.01 mm spare, and the straight bypass mean rises to 3.31 mm against the 2.11 mm acceptance (routed 7.49 mm). Moving the pots or widening the card is excluded.",
      "requires": {
       "A18": "Placement feasibility of three SOIC-14 bodies on the 70 x 21.6 mm 1U card and the 19.2 mm wide 3U card, with bypass routing at least as short as the TSSOP layout.",
       "A15": "None beyond the existing model; same OPA4197 macromodel."
      },
-     "recommended": true,
+     "recommended": false,
      "catalogue": [
       {
        "code": "C2058532",
        "model": "OPA4197IDR",
-       "stock": 4175,
+       "stock": 4165,
        "library": "expand",
        "min_purchase": 1,
        "loss_number": 0
@@ -8669,7 +9640,7 @@
       {
        "code": "C2873620",
        "model": "OPA4991IPWR",
-       "stock": 3445,
+       "stock": 3365,
        "library": "expand",
        "min_purchase": 1,
        "loss_number": 0
@@ -8841,7 +9812,7 @@
       {
        "code": "C5357831",
        "model": "PTV09A-4020U-B103",
-       "stock": 123,
+       "stock": 121,
        "library": "expand",
        "min_purchase": 1,
        "loss_number": 0
@@ -8878,44 +9849,44 @@
     ]
    },
    "library": "Extended",
-   "stock": 315,
+   "stock": 313,
    "moq": 1,
    "attrition": 0,
    "tiers_usd": [
     [
      1,
      9,
-     2.1393
+     1.8723
     ],
     [
      10,
      29,
-     1.8772
+     1.6184
     ],
     [
      30,
      99,
-     1.734
+     1.48
     ],
     [
      100,
      499,
-     1.5711
+     1.3221
     ],
     [
      500,
      999,
-     1.4995
+     1.252
     ],
     [
      1000,
      -1,
-     1.4653
+     1.2195
     ]
    ],
    "route_5": "confirmed",
    "route_25": "confirmed",
-   "cost_per_board_5": 1.8772,
+   "cost_per_board_5": 1.6184,
    "lifecycle": {
     "status": "ACTIVE",
     "basis": "https://www.ti.com/product/REF5050"
@@ -9026,7 +9997,7 @@
     ]
    },
    "library": "Extended",
-   "stock": 676,
+   "stock": 638,
    "moq": 179,
    "attrition": 6,
    "tiers_usd": [
@@ -9086,7 +10057,7 @@
       {
        "code": "C1636",
        "model": "0603CG102J500NT",
-       "stock": 51320,
+       "stock": 50971,
        "library": "expand",
        "min_purchase": 1,
        "loss_number": 10
@@ -9096,6 +10067,114 @@
    ],
    "tier": 2,
    "rank": 9
+  },
+  {
+   "line_id": "line-1n4148w-7-f",
+   "mpn": "1N4148W-7-F",
+   "manufacturer": "Diodes Incorporated",
+   "refs": [
+    "D5",
+    "D6",
+    "D7",
+    "D8",
+    "D10",
+    "D11",
+    "D12",
+    "D13",
+    "D15",
+    "D16",
+    "D17",
+    "D18"
+   ],
+   "qty_per_board": 12,
+   "mount": "SMT",
+   "role": "D5-D8, D10-D13, D15-D18: magnitude-lamp precision bridges in U3B-D feedback (0.5-1 mA)",
+   "package": "SOD-123",
+   "lcsc": "C83528",
+   "identity": "catalogue model equals MPN; inventory VERIFIED",
+   "datasheet": {
+    "owner_skill": "component-diodes-1n4148w-7-f",
+    "source_state": "AVAILABLE",
+    "manufacturer_sources": [
+     {
+      "source_id": "src-1n4148w-7-f-ds",
+      "title": "BAV16W/1N4148W Surface-Mount Fast Switching Diode",
+      "availability": "AVAILABLE",
+      "sha256": "f3bdb7a3d28c04d0148c300ddb0307000291dfce3a1deef62b3906383371a3f1"
+     }
+    ]
+   },
+   "library": "Extended",
+   "stock": 8418,
+   "moq": 1,
+   "attrition": 10,
+   "tiers_usd": [
+    [
+     1,
+     199,
+     0.0287
+    ],
+    [
+     200,
+     599,
+     0.0217
+    ],
+    [
+     600,
+     2999,
+     0.0186
+    ],
+    [
+     3000,
+     8999,
+     0.0162
+    ],
+    [
+     9000,
+     20999,
+     0.0153
+    ],
+    [
+     21000,
+     -1,
+     0.0147
+    ]
+   ],
+   "route_5": "confirmed",
+   "route_25": "confirmed",
+   "cost_per_board_5": 0.3731,
+   "lifecycle": {
+    "status": "not checked",
+    "basis": "no manufacturer lifecycle source retrieved (Diodes Incorporated product page not read)"
+   },
+   "action": "keep",
+   "note": "A22 (#57) adopted Diodes 1N4148W-7-F C83528 (Extended; manufacturer-hosted DS30086 with the same guaranteed rows and land) in place of Semtech 1N4148W C81598 (Basic; LCSC-hosted data sheet only, A21 #56). A17 (#39) had adopted the Semtech part in place of BAS16GW-QX. BAS16GWX stays an alternate: its Nexperia data sheet is retained only as an LCSC mirror.",
+   "candidates": [
+    {
+     "mpn": "BAS16GWX",
+     "manufacturer": "Nexperia",
+     "lcsc": "C179340",
+     "positions": "all 12 bridge diodes",
+     "footprint_change": false,
+     "verdict": "ALTERNATE: same Nexperia BAS16GW data sheet and limits as the fitted part; Extended library, stock about 6.5 k (enough for 25 boards per format only once). The suffix decode is not in the retained document.",
+     "requires": {
+      "A15": "Identity only; electrical rows equal the fitted BAS16GW-QX."
+     },
+     "recommended": false,
+     "catalogue": [
+      {
+       "code": "C179340",
+       "model": "BAS16GWX",
+       "stock": 6571,
+       "library": "expand",
+       "min_purchase": 1,
+       "loss_number": 4
+      }
+     ]
+    }
+   ],
+   "tier": 2,
+   "rank": 10
   },
   {
    "line_id": "line-bav199-7-f",
@@ -9130,7 +10209,7 @@
     ]
    },
    "library": "Extended",
-   "stock": 15470,
+   "stock": 15465,
    "moq": 1,
    "attrition": 5,
    "tiers_usd": [
@@ -9176,7 +10255,7 @@
    "note": null,
    "candidates": [],
    "tier": 2,
-   "rank": 10
+   "rank": 11
   },
   {
    "line_id": "line-lm393bipwr",
@@ -9250,7 +10329,7 @@
    "note": null,
    "candidates": [],
    "tier": 2,
-   "rank": 11
+   "rank": 12
   },
   {
    "line_id": "line-apg1005sec-e-t",
@@ -9324,7 +10403,7 @@
    "note": null,
    "candidates": [],
    "tier": 2,
-   "rank": 12
+   "rank": 13
   },
   {
    "line_id": "line-ss14-e3-61t",
@@ -9353,7 +10432,7 @@
     ]
    },
    "library": "Extended",
-   "stock": 40685,
+   "stock": 40531,
    "moq": 1,
    "attrition": 4,
    "tiers_usd": [
@@ -9399,7 +10478,7 @@
    "note": null,
    "candidates": [],
    "tier": 2,
-   "rank": 13
+   "rank": 14
   },
   {
    "line_id": "line-cl31b475kbhnnne",
@@ -9433,7 +10512,7 @@
     ]
    },
    "library": "Extended",
-   "stock": 166396,
+   "stock": 164245,
    "moq": 1,
    "attrition": 8,
    "tiers_usd": [
@@ -9479,7 +10558,7 @@
    "note": null,
    "candidates": [],
    "tier": 2,
-   "rank": 14
+   "rank": 15
   },
   {
    "line_id": "line-rt0805brd07101kl",
@@ -9559,124 +10638,6 @@
    "action": "keep",
    "note": null,
    "candidates": [],
-   "tier": 2,
-   "rank": 15
-  },
-  {
-   "line_id": "line-grm188r71h104ka93d",
-   "mpn": "GRM188R71H104KA93D",
-   "manufacturer": "Murata",
-   "refs": [
-    "C7",
-    "C8",
-    "C11",
-    "C12",
-    "C15",
-    "C16",
-    "C19",
-    "C20",
-    "C21",
-    "C22"
-   ],
-   "qty_per_board": 10,
-   "mount": "SMT",
-   "role": "C7, C8, C11, C12, C15, C16, C19-C22: 100 nF supply decoupling at U1-U5 pins",
-   "package": "0603",
-   "lcsc": "C77055",
-   "identity": "catalogue model equals MPN; inventory VERIFIED",
-   "datasheet": {
-    "owner_skill": "component-murata-grm188r71h104ka93d",
-    "source_state": "AVAILABLE",
-    "manufacturer_sources": [
-     {
-      "source_id": "src-grm188r71h104ka93d-numbering",
-      "title": "Murata Manufacturing: Part Numbering, chip multilayer ceramic capacitors (SMD)",
-      "availability": "AVAILABLE",
-      "sha256": "7bb33e2cb3583c4ea74aa00be2ce0caa0003b0b8e4289be14f4f3f8690c74c22"
-     },
-     {
-      "source_id": "src-grm188r71h104ka93d-pim",
-      "title": "Murata product data GRM188R71H104KA93# (pim.murata.com product detail, products/search response)",
-      "availability": "AVAILABLE",
-      "sha256": "a13da901e94c93ff727483a4a9a8e812f7fec960e9e6823d356aa1cb5d3f7b99"
-     },
-     {
-      "source_id": "src-grm188r71h104ka93d-pim-dcbias",
-      "title": "Murata product data GRM188R71H104KA93#: characteristic data C-DC bias (pim.murata.com)",
-      "availability": "AVAILABLE",
-      "sha256": "51b702e0fb383ebcce52eb6e220df7884f218efc6b5a6e614eee724e22dd73eb"
-     }
-    ]
-   },
-   "library": "Extended",
-   "stock": 2342506,
-   "moq": 1,
-   "attrition": 6,
-   "tiers_usd": [
-    [
-     1,
-     999,
-     0.0088
-    ],
-    [
-     1000,
-     3999,
-     0.007
-    ],
-    [
-     4000,
-     7999,
-     0.006
-    ],
-    [
-     8000,
-     47999,
-     0.0054
-    ],
-    [
-     48000,
-     99999,
-     0.0049
-    ],
-    [
-     100000,
-     -1,
-     0.0047
-    ]
-   ],
-   "route_5": "confirmed",
-   "route_25": "confirmed",
-   "cost_per_board_5": 0.0933,
-   "lifecycle": {
-    "status": "plannedDiscontinue (Murata product data read 2026-12-20, A21 #56; Murata names only the 0402 GRM155R71H104KE14# as alternative)",
-    "basis": "manufacturer primary"
-   },
-   "action": "replace-candidate",
-   "note": "Stocked and cheap today; lifecycle risk only. A21 (#56) resolved the identity from Murata's own product data and audited the YAGEO candidate in an owner bundle; the fit is deferred to A22.",
-   "candidates": [
-    {
-     "mpn": "CC0603KRX7R9BB104",
-     "manufacturer": "YAGEO",
-     "lcsc": "C14663",
-     "positions": "all ten 100 nF decoupling positions",
-     "footprint_change": false,
-     "verdict": "RECOMMENDED: Basic library, stock about 29.6 M, 100 nF 50 V X7R ±10 % 0603, same land. All ten positions are supply decoupling, not filter or timing roles.",
-     "requires": {
-      "A15": "YAGEO gives only a simulated DC-bias chart (about -6 % near 12.5 V, Murata about -3.8 % at 12.6 V); keep the 70 % effective-capacitance assumption in the startup and inrush runs."
-     },
-     "recommended": true,
-     "catalogue": [
-      {
-       "code": "C14663",
-       "model": "CC0603KRX7R9BB104",
-       "stock": 29390416,
-       "library": "base",
-       "min_purchase": 1,
-       "loss_number": 15
-      }
-     ]
-    }
-   ],
    "tier": 2,
    "rank": 16
   },
@@ -9793,7 +10754,7 @@
     ]
    },
    "library": "Extended",
-   "stock": 139100,
+   "stock": 138896,
    "moq": 1,
    "attrition": 0,
    "tiers_usd": [
@@ -9874,7 +10835,7 @@
     ]
    },
    "library": "Extended",
-   "stock": 740259,
+   "stock": 737385,
    "moq": 1,
    "attrition": 8,
    "tiers_usd": [
@@ -9950,7 +10911,7 @@
     ]
    },
    "library": "Extended",
-   "stock": 371647,
+   "stock": 367641,
    "moq": 1,
    "attrition": 16,
    "tiers_usd": [
@@ -9999,6 +10960,162 @@
    "rank": 20
   },
   {
+   "line_id": "line-cc0603krx7r9bb474",
+   "mpn": "CC0603KRX7R9BB474",
+   "manufacturer": "YAGEO",
+   "refs": [
+    "C27",
+    "C29"
+   ],
+   "qty_per_board": 2,
+   "mount": "SMT",
+   "role": null,
+   "package": "0603",
+   "lcsc": "C513577",
+   "identity": "catalogue model equals MPN; inventory VERIFIED",
+   "datasheet": {
+    "owner_skill": "component-yageo-cc0603-c0g",
+    "source_state": "AVAILABLE",
+    "manufacturer_sources": [
+     {
+      "source_id": "src-cc0603krx7r9bb474-ds",
+      "title": "YAGEO product specification sheet CC0603KRX7R9BB474 (CC X7R, Ceramic, 0.47 uF, 10%, 50 VDC, X7R, SMD, MLCC, General Purpose, 0603 / 1608)",
+      "availability": "AVAILABLE",
+      "sha256": "81ca1c41cb977f2e55e113606fe35557b9c484cc465d0d1b33f464fa9a1fd5ff"
+     }
+    ]
+   },
+   "library": "Extended",
+   "stock": 1436975,
+   "moq": 1,
+   "attrition": 6,
+   "tiers_usd": [
+    [
+     1,
+     499,
+     0.0138
+    ],
+    [
+     500,
+     1499,
+     0.01
+    ],
+    [
+     1500,
+     3999,
+     0.0084
+    ],
+    [
+     4000,
+     23999,
+     0.0071
+    ],
+    [
+     24000,
+     47999,
+     0.0066
+    ],
+    [
+     48000,
+     -1,
+     0.0063
+    ]
+   ],
+   "route_5": "confirmed",
+   "route_25": "confirmed",
+   "cost_per_board_5": 0.0359,
+   "lifecycle": {
+    "status": "not checked",
+    "basis": "no manufacturer lifecycle source retrieved"
+   },
+   "action": "keep",
+   "note": null,
+   "candidates": [],
+   "tier": 2,
+   "rank": 21
+  },
+  {
+   "line_id": "line-cl10b103kb8nnnc",
+   "mpn": "CL10B103KB8NNNC",
+   "manufacturer": "Samsung Electro-Mechanics",
+   "refs": [
+    "C28",
+    "C30"
+   ],
+   "qty_per_board": 2,
+   "mount": "SMT",
+   "role": null,
+   "package": "0603",
+   "lcsc": "C1589",
+   "identity": "catalogue model equals MPN; inventory VERIFIED",
+   "datasheet": {
+    "owner_skill": "component-samsung-cl-mlcc",
+    "source_state": "AVAILABLE",
+    "manufacturer_sources": [
+     {
+      "source_id": "src-cl10b103kb8nnnc-spec",
+      "title": "Samsung Electro-Mechanics SPECIFICATION (Reference Sheet) for CL10B103KB8NNNC",
+      "availability": "AVAILABLE",
+      "sha256": "fdf7553a8329affae516d6dd16c1ac91a32f71f61b38c14152e45760b959e172"
+     },
+     {
+      "source_id": "src-cl10b103kb8nnnc-dcbias",
+      "title": "Samsung Electro-Mechanics MLCC product detail CL10B103KB8NNN: characteristic data (DC bias)",
+      "availability": "AVAILABLE",
+      "sha256": "9b690e01cd37bcda8eba3325d32a771de942d54b19dc11f4c5a23320e54a3868"
+     }
+    ]
+   },
+   "library": "Extended",
+   "stock": 1082831,
+   "moq": 1,
+   "attrition": 16,
+   "tiers_usd": [
+    [
+     1,
+     499,
+     0.0066
+    ],
+    [
+     500,
+     1499,
+     0.0051
+    ],
+    [
+     1500,
+     3999,
+     0.0045
+    ],
+    [
+     4000,
+     23999,
+     0.0033
+    ],
+    [
+     24000,
+     47999,
+     0.0031
+    ],
+    [
+     48000,
+     -1,
+     0.003
+    ]
+   ],
+   "route_5": "confirmed",
+   "route_25": "confirmed",
+   "cost_per_board_5": 0.0238,
+   "lifecycle": {
+    "status": "not checked",
+    "basis": "no manufacturer lifecycle source retrieved"
+   },
+   "action": "keep",
+   "note": null,
+   "candidates": [],
+   "tier": 2,
+   "rank": 22
+  },
+  {
    "line_id": "line-rc0603fr-07100kl",
    "mpn": "RC0603FR-07100KL",
    "manufacturer": "YAGEO",
@@ -10030,7 +11147,7 @@
     ]
    },
    "library": "Extended",
-   "stock": 10339454,
+   "stock": 10317622,
    "moq": 1,
    "attrition": 10,
    "tiers_usd": [
@@ -10076,7 +11193,7 @@
    "note": null,
    "candidates": [],
    "tier": 2,
-   "rank": 21
+   "rank": 23
   },
   {
    "line_id": "line-rc0603fr-071r2l",
@@ -10150,7 +11267,7 @@
    "note": null,
    "candidates": [],
    "tier": 2,
-   "rank": 22
+   "rank": 24
   },
   {
    "line_id": "line-rc0603fr-074k7l",
@@ -10180,7 +11297,7 @@
     ]
    },
    "library": "Extended",
-   "stock": 8732205,
+   "stock": 8725912,
    "moq": 1,
    "attrition": 10,
    "tiers_usd": [
@@ -10226,7 +11343,84 @@
    "note": null,
    "candidates": [],
    "tier": 2,
-   "rank": 23
+   "rank": 25
+  },
+  {
+   "line_id": "line-rc0603fr-07220kl",
+   "mpn": "RC0603FR-07220KL",
+   "manufacturer": "YAGEO",
+   "refs": [
+    "R32",
+    "R33",
+    "R35",
+    "R36"
+   ],
+   "qty_per_board": 4,
+   "mount": "SMT",
+   "role": null,
+   "package": "0603",
+   "lcsc": "C123420",
+   "identity": "catalogue model equals MPN; inventory VERIFIED",
+   "datasheet": {
+    "owner_skill": "component-yageo-rc-l-resistors",
+    "source_state": "AVAILABLE",
+    "manufacturer_sources": [
+     {
+      "source_id": "src-rc0603fr-07220kl-ds",
+      "title": "YAGEO data sheet: General purpose chip resistors RC_L series, sizes 0075 to 2512",
+      "availability": "AVAILABLE",
+      "sha256": "7b6f0ae72708ca4b38126f84b5407a3e970a94cb60bc1a0afdaeb25a23d839bb"
+     }
+    ]
+   },
+   "library": "Extended",
+   "stock": 666945,
+   "moq": 1,
+   "attrition": 10,
+   "tiers_usd": [
+    [
+     1,
+     999,
+     0.0024
+    ],
+    [
+     1000,
+     4999,
+     0.0018
+    ],
+    [
+     5000,
+     9999,
+     0.0015
+    ],
+    [
+     10000,
+     49999,
+     0.0013
+    ],
+    [
+     50000,
+     50199,
+     0.0011
+    ],
+    [
+     50200,
+     -1,
+     0.0011
+    ]
+   ],
+   "route_5": "confirmed",
+   "route_25": "confirmed",
+   "cost_per_board_5": 0.012,
+   "lifecycle": {
+    "status": "not checked",
+    "basis": "no manufacturer lifecycle source retrieved"
+   },
+   "action": "keep",
+   "note": null,
+   "candidates": [],
+   "tier": 2,
+   "rank": 26
   },
   {
    "line_id": "line-cc0603jrnpo9bn100",
@@ -10256,7 +11450,7 @@
     ]
    },
    "library": "Extended",
-   "stock": 1423669,
+   "stock": 1413259,
    "moq": 1,
    "attrition": 10,
    "tiers_usd": [
@@ -10302,7 +11496,7 @@
    "note": null,
    "candidates": [],
    "tier": 2,
-   "rank": 24
+   "rank": 27
   },
   {
    "line_id": "line-rc0603fr-071kl",
@@ -10334,7 +11528,7 @@
     ]
    },
    "library": "Extended",
-   "stock": 10259914,
+   "stock": 10225863,
    "moq": 1,
    "attrition": 10,
    "tiers_usd": [
@@ -10380,7 +11574,83 @@
    "note": null,
    "candidates": [],
    "tier": 2,
-   "rank": 25
+   "rank": 28
+  },
+  {
+   "line_id": "line-rc0603fr-0710kl",
+   "mpn": "RC0603FR-0710KL",
+   "manufacturer": "YAGEO",
+   "refs": [
+    "R3",
+    "R31",
+    "R34"
+   ],
+   "qty_per_board": 3,
+   "mount": "SMT",
+   "role": null,
+   "package": "0603",
+   "lcsc": "C98220",
+   "identity": "catalogue model equals MPN; inventory VERIFIED",
+   "datasheet": {
+    "owner_skill": "component-yageo-rc-l-resistors",
+    "source_state": "AVAILABLE",
+    "manufacturer_sources": [
+     {
+      "source_id": "src-rc0603fr-0710kl-ds",
+      "title": "YAGEO data sheet: General purpose chip resistors RC_L series, sizes 0075 to 2512",
+      "availability": "AVAILABLE",
+      "sha256": "7b6f0ae72708ca4b38126f84b5407a3e970a94cb60bc1a0afdaeb25a23d839bb"
+     }
+    ]
+   },
+   "library": "Extended",
+   "stock": 13099885,
+   "moq": 1,
+   "attrition": 15,
+   "tiers_usd": [
+    [
+     1,
+     999,
+     0.0017
+    ],
+    [
+     1000,
+     4999,
+     0.0013
+    ],
+    [
+     5000,
+     9999,
+     0.0011
+    ],
+    [
+     10000,
+     49999,
+     0.0009
+    ],
+    [
+     50000,
+     50199,
+     0.0008
+    ],
+    [
+     50200,
+     -1,
+     0.0008
+    ]
+   ],
+   "route_5": "confirmed",
+   "route_25": "confirmed",
+   "cost_per_board_5": 0.0076,
+   "lifecycle": {
+    "status": "not checked",
+    "basis": "no manufacturer lifecycle source retrieved"
+   },
+   "action": "keep",
+   "note": null,
+   "candidates": [],
+   "tier": 2,
+   "rank": 29
   },
   {
    "line_id": "line-cc0603jrnpo9bn220",
@@ -10408,7 +11678,7 @@
     ]
    },
    "library": "Extended",
-   "stock": 4404906,
+   "stock": 4395301,
    "moq": 1,
    "attrition": 10,
    "tiers_usd": [
@@ -10454,7 +11724,7 @@
    "note": null,
    "candidates": [],
    "tier": 2,
-   "rank": 26
+   "rank": 30
   },
   {
    "line_id": "line-rc0603fr-0710ml",
@@ -10483,7 +11753,7 @@
     ]
    },
    "library": "Extended",
-   "stock": 3292608,
+   "stock": 3292066,
    "moq": 1,
    "attrition": 10,
    "tiers_usd": [
@@ -10529,81 +11799,7 @@
    "note": null,
    "candidates": [],
    "tier": 2,
-   "rank": 27
-  },
-  {
-   "line_id": "line-rc0603fr-0710kl",
-   "mpn": "RC0603FR-0710KL",
-   "manufacturer": "YAGEO",
-   "refs": [
-    "R3"
-   ],
-   "qty_per_board": 1,
-   "mount": "SMT",
-   "role": null,
-   "package": "0603",
-   "lcsc": "C98220",
-   "identity": "catalogue model equals MPN; inventory VERIFIED",
-   "datasheet": {
-    "owner_skill": "component-yageo-rc-l-resistors",
-    "source_state": "AVAILABLE",
-    "manufacturer_sources": [
-     {
-      "source_id": "src-rc0603fr-0710kl-ds",
-      "title": "YAGEO data sheet: General purpose chip resistors RC_L series, sizes 0075 to 2512",
-      "availability": "AVAILABLE",
-      "sha256": "7b6f0ae72708ca4b38126f84b5407a3e970a94cb60bc1a0afdaeb25a23d839bb"
-     }
-    ]
-   },
-   "library": "Extended",
-   "stock": 13225443,
-   "moq": 1,
-   "attrition": 15,
-   "tiers_usd": [
-    [
-     1,
-     999,
-     0.0017
-    ],
-    [
-     1000,
-     4999,
-     0.0013
-    ],
-    [
-     5000,
-     9999,
-     0.0011
-    ],
-    [
-     10000,
-     49999,
-     0.0009
-    ],
-    [
-     50000,
-     50199,
-     0.0008
-    ],
-    [
-     50200,
-     -1,
-     0.0008
-    ]
-   ],
-   "route_5": "confirmed",
-   "route_25": "confirmed",
-   "cost_per_board_5": 0.0043,
-   "lifecycle": {
-    "status": "not checked",
-    "basis": "no manufacturer lifecycle source retrieved"
-   },
-   "action": "keep",
-   "note": null,
-   "candidates": [],
-   "tier": 2,
-   "rank": 28
+   "rank": 31
   },
   {
    "line_id": "line-rc0603fr-07100rl",
@@ -10631,7 +11827,7 @@
     ]
    },
    "library": "Extended",
-   "stock": 6168469,
+   "stock": 6160268,
    "moq": 1,
    "attrition": 10,
    "tiers_usd": [
@@ -10677,7 +11873,7 @@
    "note": null,
    "candidates": [],
    "tier": 2,
-   "rank": 29
+   "rank": 32
   },
   {
    "line_id": "line-rc0603fr-071ml",
@@ -10705,7 +11901,7 @@
     ]
    },
    "library": "Extended",
-   "stock": 3189637,
+   "stock": 3187207,
    "moq": 1,
    "attrition": 10,
    "tiers_usd": [
@@ -10751,7 +11947,7 @@
    "note": null,
    "candidates": [],
    "tier": 2,
-   "rank": 30
+   "rank": 33
   },
   {
    "line_id": "line-rc0603fr-0722k1l",
@@ -10779,7 +11975,7 @@
     ]
    },
    "library": "Extended",
-   "stock": 128162,
+   "stock": 127792,
    "moq": 1,
    "attrition": 10,
    "tiers_usd": [
@@ -10825,7 +12021,7 @@
    "note": null,
    "candidates": [],
    "tier": 2,
-   "rank": 31
+   "rank": 34
   },
   {
    "line_id": "line-cl31a106kbhnnne",
@@ -10861,7 +12057,7 @@
     ]
    },
    "library": "Basic",
-   "stock": 3340110,
+   "stock": 3317816,
    "moq": 1,
    "attrition": 4,
    "tiers_usd": [
@@ -10883,7 +12079,7 @@
     [
      2000,
      3999,
-     0.0427
+     0.0429
     ],
     [
      4000,
@@ -10907,137 +12103,155 @@
    "note": null,
    "candidates": [],
    "tier": 3,
-   "rank": 32
+   "rank": 35
   },
   {
-   "line_id": "line-1n4148w",
-   "mpn": "1N4148W",
-   "manufacturer": "Semtech Electronics Ltd.",
+   "line_id": "line-ao3401a",
+   "mpn": "AO3401A",
+   "manufacturer": "Alpha & Omega Semiconductor",
    "refs": [
-    "D5",
-    "D6",
-    "D7",
-    "D8",
-    "D10",
-    "D11",
-    "D12",
-    "D13",
-    "D15",
-    "D16",
-    "D17",
-    "D18"
+    "Q1"
    ],
-   "qty_per_board": 12,
+   "qty_per_board": 1,
    "mount": "SMT",
-   "role": "D5-D8, D10-D13, D15-D18: magnitude-lamp precision bridges in U3B-D feedback (0.5-1 mA)",
-   "package": "SOD-123",
-   "lcsc": "C81598",
-   "identity": "catalogue model equals MPN; inventory UNRESOLVED",
+   "role": null,
+   "package": "SOT-23",
+   "lcsc": "C15127",
+   "identity": "catalogue model equals MPN; inventory VERIFIED",
    "datasheet": {
-    "owner_skill": "component-st-semtech-1n4148w",
-    "source_state": "SOURCE UNAVAILABLE",
+    "owner_skill": "component-aos-ao3401a",
+    "source_state": "AVAILABLE",
     "manufacturer_sources": [
      {
-      "source_id": "src-1n4148w-c81598-primary-unavailable",
-      "title": "1N4148W manufacturer-hosted data sheet",
-      "availability": "SOURCE UNAVAILABLE",
-      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+      "source_id": "src-ao3401a-ds",
+      "title": "AO3401A 30V P-Channel MOSFET",
+      "availability": "AVAILABLE",
+      "sha256": "0d8e3261ae280e007b5837fff60c55142f2d92af71edc4d02aee6f7a760a785c"
      }
     ]
    },
    "library": "Basic",
-   "stock": 2980429,
+   "stock": 1728686,
    "moq": 1,
-   "attrition": 14,
+   "attrition": 4,
    "tiers_usd": [
     [
      1,
+     49,
+     0.0788
+    ],
+    [
+     50,
+     149,
+     0.0621
+    ],
+    [
+     150,
      499,
-     0.0122
+     0.0536
     ],
     [
      500,
      2999,
-     0.0096
+     0.0465
     ],
     [
      3000,
      5999,
-     0.0074
+     0.044
     ],
     [
      6000,
-     23999,
-     0.0065
-    ],
-    [
-     24000,
-     50999,
-     0.0062
-    ],
-    [
-     51000,
      -1,
-     0.006
+     0.0424
     ]
    ],
    "route_5": "confirmed",
    "route_25": "confirmed",
-   "cost_per_board_5": 0.1635,
+   "cost_per_board_5": 0.1103,
    "lifecycle": {
     "status": "not checked",
-    "basis": "no manufacturer lifecycle source retrieved (Semtech Electronics source unavailable; LCSC-hosted data sheet only)"
+    "basis": "no manufacturer lifecycle source retrieved"
    },
-   "action": "replace-candidate",
-   "note": "A17 (#39) adopted 1N4148W C81598 (Basic) in place of BAS16GW-QX, which had no JLCPCB/LCSC listing. A21 (#56) found no Semtech Electronics hosted source and recommends Diodes 1N4148W-7-F C83528 (manufacturer-hosted data sheet, same guaranteed rows, same land; Extended). BAS16GWX stays an alternate: its Nexperia data sheet is retained only as an LCSC mirror.",
-   "candidates": [
-    {
-     "mpn": "1N4148W-7-F",
-     "manufacturer": "Diodes Incorporated",
-     "lcsc": "C83528",
-     "positions": "all 12 bridge diodes",
-     "footprint_change": false,
-     "verdict": "RECOMMENDED: manufacturer-hosted data sheet (DS30086 Rev. 32-2) with the same guaranteed VF (0.715 V at 1 mA), IR (25 nA at 20 V) and CT (2 pF) rows as the fitted part; same SOD-123 land (worst-case leads inside the project pads); Extended library, overseas stock 8608 on 2026-12-20, enough for about 350 boards.",
-     "requires": {
-      "A15": "Identity only; guaranteed rows equal the fitted 1N4148W. No VF guarantee below 1 mA for either part."
-     },
-     "recommended": true,
-     "catalogue": [
-      {
-       "code": "C83528",
-       "model": "1N4148W-7-F",
-       "stock": 8153,
-       "library": "expand",
-       "min_purchase": 1,
-       "loss_number": 10
-      }
-     ]
-    },
-    {
-     "mpn": "BAS16GWX",
-     "manufacturer": "Nexperia",
-     "lcsc": "C179340",
-     "positions": "all 12 bridge diodes",
-     "footprint_change": false,
-     "verdict": "ALTERNATE: same Nexperia BAS16GW data sheet and limits as the fitted part; Extended library, stock about 6.5 k (enough for 25 boards per format only once). The suffix decode is not in the retained document.",
-     "requires": {
-      "A15": "Identity only; electrical rows equal the fitted BAS16GW-QX."
-     },
-     "recommended": false,
-     "catalogue": [
-      {
-       "code": "C179340",
-       "model": "BAS16GWX",
-       "stock": 6571,
-       "library": "expand",
-       "min_purchase": 1,
-       "loss_number": 4
-      }
-     ]
-    }
-   ],
+   "action": "keep",
+   "note": null,
+   "candidates": [],
    "tier": 3,
-   "rank": 33
+   "rank": 36
+  },
+  {
+   "line_id": "line-ao3400a",
+   "mpn": "AO3400A",
+   "manufacturer": "Alpha & Omega Semiconductor",
+   "refs": [
+    "Q2"
+   ],
+   "qty_per_board": 1,
+   "mount": "SMT",
+   "role": null,
+   "package": "SOT-23",
+   "lcsc": "C20917",
+   "identity": "catalogue model equals MPN; inventory VERIFIED",
+   "datasheet": {
+    "owner_skill": "component-aos-ao3400a",
+    "source_state": "AVAILABLE",
+    "manufacturer_sources": [
+     {
+      "source_id": "src-ao3400a-ds",
+      "title": "AO3400A 30V N-Channel MOSFET",
+      "availability": "AVAILABLE",
+      "sha256": "9c60d0b6c1ddc7609a4b788a91181468d8ffe6c3e9ba425c3d8ffc5ba88c5033"
+     }
+    ]
+   },
+   "library": "Basic",
+   "stock": 1377823,
+   "moq": 1,
+   "attrition": 4,
+   "tiers_usd": [
+    [
+     1,
+     49,
+     0.078
+    ],
+    [
+     50,
+     149,
+     0.0618
+    ],
+    [
+     150,
+     499,
+     0.0533
+    ],
+    [
+     500,
+     2999,
+     0.0463
+    ],
+    [
+     3000,
+     5999,
+     0.0438
+    ],
+    [
+     6000,
+     -1,
+     0.0422
+    ]
+   ],
+   "route_5": "confirmed",
+   "route_25": "confirmed",
+   "cost_per_board_5": 0.1092,
+   "lifecycle": {
+    "status": "not checked",
+    "basis": "no manufacturer lifecycle source retrieved"
+   },
+   "action": "keep",
+   "note": null,
+   "candidates": [],
+   "tier": 3,
+   "rank": 37
   },
   {
    "line_id": "line-cl10a105kb8nnnc",
@@ -11077,7 +12291,7 @@
     ]
    },
    "library": "Basic",
-   "stock": 12862952,
+   "stock": 12795445,
    "moq": 1,
    "attrition": 10,
    "tiers_usd": [
@@ -11123,7 +12337,90 @@
    "note": null,
    "candidates": [],
    "tier": 3,
-   "rank": 34
+   "rank": 38
+  },
+  {
+   "line_id": "line-cc0603krx7r9bb104",
+   "mpn": "CC0603KRX7R9BB104",
+   "manufacturer": "YAGEO",
+   "refs": [
+    "C7",
+    "C8",
+    "C11",
+    "C12",
+    "C15",
+    "C16",
+    "C19",
+    "C20",
+    "C21",
+    "C22"
+   ],
+   "qty_per_board": 10,
+   "mount": "SMT",
+   "role": "C7, C8, C11, C12, C15, C16, C19-C22: 100 nF supply decoupling at U1-U5 pins",
+   "package": "0603",
+   "lcsc": "C14663",
+   "identity": "catalogue model equals MPN; inventory VERIFIED",
+   "datasheet": {
+    "owner_skill": "component-yageo-cc0603krx7r9bb104",
+    "source_state": "AVAILABLE",
+    "manufacturer_sources": [
+     {
+      "source_id": "src-cc0603krx7r9bb104-ds",
+      "title": "YAGEO specification sheet CC0603KRX7R9BB104 (CC X7R, 0.1 uF, 10%, 50 VDC, 0603/1608)",
+      "availability": "AVAILABLE",
+      "sha256": "aa14630c4c589daf8334930740c80dc839607d171867123c8e297ac976a05959"
+     }
+    ]
+   },
+   "library": "Basic",
+   "stock": 29657264,
+   "moq": 1,
+   "attrition": 15,
+   "tiers_usd": [
+    [
+     1,
+     999,
+     0.0045
+    ],
+    [
+     1000,
+     3999,
+     0.0034
+    ],
+    [
+     4000,
+     7999,
+     0.0029
+    ],
+    [
+     8000,
+     47999,
+     0.0025
+    ],
+    [
+     48000,
+     99999,
+     0.0022
+    ],
+    [
+     100000,
+     -1,
+     0.0021
+    ]
+   ],
+   "route_5": "confirmed",
+   "route_25": "confirmed",
+   "cost_per_board_5": 0.0517,
+   "lifecycle": {
+    "status": "not checked",
+    "basis": "no YAGEO lifecycle source retrieved"
+   },
+   "action": "keep",
+   "note": "A22 (#57) adopted YAGEO CC0603KRX7R9BB104 C14663 (Basic) in place of Murata GRM188R71H104KA93D C77055 (Extended), which Murata lists as plannedDiscontinue with only the 0402 GRM155R71H104KE14# as alternative (A21 #56).",
+   "candidates": [],
+   "tier": 3,
+   "rank": 39
   }
  ],
  "assumptions": {

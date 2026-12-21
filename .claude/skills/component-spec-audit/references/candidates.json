@@ -75,11 +75,9 @@
       "lcsc": "C2058532",
       "package": "SOIC-14 D",
       "function": "precision quad op amp package candidate (U1-U3)",
-      "status": "CANDIDATE",
-      "replaces_line_ids": [
-        "line-opa4197ipwr"
-      ],
-      "note": "Audited A17 candidate (issue #39); not adopted, no placements."
+      "status": "REJECTED",
+      "note": "Audited A17 candidate (issue #39); not adopted, no placements.",
+      "rejection_reason": "A22 (issue #57) SOIC-14 fit trial: three SOIC-14 bodies do not fit the 3U card at its width. U2 lands between the RV2 mounting pads with 0.01 mm spare, the straight bypass mean rises to 3.31 mm against the 2.11 mm acceptance, and a first autoroute left 3 nets open. Moving the pots or widening the card is excluded. Evidence kept; no placement."
     },
     {
       "candidate_id": "candidate-bas16gw-qx",

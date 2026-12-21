@@ -3612,19 +3612,10 @@
     "rear_silk_near_j4": [
      {
       "at": [
-       148.15,
-       128.725
-      ],
-      "distance_to_pin1": 12.422,
-      "layer": "B.SilkS",
-      "text": "tzdm ao-1u"
-     },
-     {
-      "at": [
        145.15,
-       115.325
+       115.075
       ],
-      "distance_to_pin1": 13.022,
+      "distance_to_pin1": 13.207,
       "layer": "B.SilkS",
       "text": "+12\\nGND\\n-12 STRIPE"
      }

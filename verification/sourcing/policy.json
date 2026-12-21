@@ -101,12 +101,12 @@
      "evidence": [
       "opa4197"
      ],
-     "verdict": "ENGINEERING CANDIDATE: same die and data sheet, so offset, noise, GBW, slew, drive and model are unchanged and IB over temperature improves (±5 nA vs the ±15 nA PW row). Requires the SOIC-14 land (8.65 x 3.9 mm body, 6.0 mm lead span) in place of TSSOP-14 on both boards.",
+     "verdict": "REJECTED (A22, #57): same die and data sheet, but three SOIC-14 bodies do not fit the 3U card at its width. U2 lands between the RV2 mounting pads with 0.01 mm spare, and the straight bypass mean rises to 3.31 mm against the 2.11 mm acceptance (routed 7.49 mm). Moving the pots or widening the card is excluded.",
      "requires": {
       "A18": "Placement feasibility of three SOIC-14 bodies on the 70 x 21.6 mm 1U card and the 19.2 mm wide 3U card, with bypass routing at least as short as the TSSOP layout.",
       "A15": "None beyond the existing model; same OPA4197 macromodel."
      },
-     "recommended": true
+     "recommended": false
     },
     {
      "mpn": "OPA4991IPWR",

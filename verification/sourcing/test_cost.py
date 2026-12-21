@@ -77,7 +77,7 @@ class CostTests(unittest.TestCase):
         def drop(cat):
             for s in cat['searches'].values():
                 s['rows'] = [r for r in s['rows'] if r['code'] != 'C83528']
-        with Inputs(catalog=drop), self.assertRaises(SystemExit):
+        with Inputs(catalog=drop), self.assertRaisesRegex(SystemExit, 'LCSC C83528 has no row in catalog.json'):
             cost.build()
 
     def test_changed_fee_table_is_rejected(self):
@@ -89,7 +89,7 @@ class CostTests(unittest.TestCase):
     def test_unknown_evidence_is_rejected(self):
         def bad(pol):
             pol['lines']['line-1n4148w-7-f']['candidates'][0]['evidence'] = ['nope']
-        with Inputs(policy=bad), self.assertRaises(SystemExit):
+        with Inputs(policy=bad), self.assertRaisesRegex(SystemExit, 'cites unknown evidence nope'):
             cost.build()
 
     def test_policy_for_retired_line_is_rejected(self):
