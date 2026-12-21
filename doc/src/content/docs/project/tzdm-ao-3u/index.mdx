@@ -4,7 +4,7 @@ description: "Eurorack 3U at 4HP: routed four-layer card, FR-4 panel, depth stac
 sidebar_position: 4
 ---
 
-One [shared channel](/docs/architecture/overview/) on ±12 V. **Unverified · physical hold**. Card revision A18 (title block and silk "A18"), routed and DRC-clean, with fab data for review. Nothing is ordered, fitted or bench-proven. [Parts list (BOM)](/docs/project/tzdm-ao-3u/bom/)
+One [shared channel](/docs/architecture/overview/) on ±12 V. **Unverified · physical hold**. Card revision A22 (title block and silk "A22"), routed and DRC-clean, with fab data for review. Nothing is ordered, fitted or bench-proven. [Parts list (BOM)](/docs/project/tzdm-ao-3u/bom/)
 
 ## 4HP selected: 2HP is 2.55 mm short and 3HP did not route
 
@@ -15,10 +15,26 @@ At 2HP the pot courtyard margin to the card edge is −2.55 mm per side. 3HP pas
 | Item | Value |
 | --- | --- |
 | Card | 19.20 × 108.00 mm, 4 layers, 0.8 mm (JLC04081H-3313), In2 one AGND plane over 85 % of the card |
-| Parts | 91 fitted on 32 lines plus 6 test pads; 30 on the panel side, 67 rear |
+| Parts | 103 fitted on 39 lines plus 6 test pads; 42 on the panel side, 67 rear |
 | Panel | 20.00 × 128.50 mm, 1.6 mm FR-4, black mask, all openings NPTH |
 | Support | Three jack nuts and one M3 × 9.0 mm hex standoff at MH1 |
 | Assembly | JLC Standard PCBA in a 5 × 1 array; 29 THT joints, selective or hand soldered |
+
+## A22: soft-start placed on the panel side with the A18 routes kept
+
+A22 ([#57](https://github.com/Takazudo/tzdm-ao/issues/57)) put all twelve soft-start parts on the panel side, in the free band between the RV2 pins and the J1 courtyard, above D1/D2 and R1/R2. The rear placement is unchanged from A18. Measured on the routed copper:
+
+| Path | A18 | A22 |
+| --- | --- | --- |
+| Bypass-route mean | 2.06 mm | 2.06 mm |
+| IN_PROT | 29.2 mm | 28.0 mm |
+| CV_PROT | 27.3 mm | 26.5 mm |
+| REF_OUT | 27.8 mm | 27.9 mm |
+| REF5 / REFN5 length within 1 mm of lamp copper | 23.4 / 12.1 mm | 14.3 / 13.5 mm |
+| CV_CLAMP | 8.5 mm | 14.3 mm (accepted) |
+| C11 / C15 return to AGND | 1.27 / 2.15 mm | 2.53 / 2.62 mm (accepted) |
+
+The OPA4197IDR SOIC-14 trial failed on this card: U2 fits between the RV2 mounting pads only with 0.01 mm spare, and the straight bypass mean rises to 3.31 mm against the 2.11 mm acceptance, so U1–U3 stay TSSOP-14. Design notes are in `hardware/tzdm-ao-3u/cad/BOARD-REVIEW.md`.
 
 ## A18 layout: U1 moved beside the jacks and the input paths shortened
 
@@ -32,11 +48,11 @@ A18 moved U1 next to J1–J3 and re-routed the card ([#40](https://github.com/Ta
 
 Both A16 J4 end-stop zones are now clear, and the silk adds a RED STRIPE legend beside J4. Images: [U1 area before and after](https://github.com/Takazudo/tzdm-ao/blob/a88ad1f1ffccf3c2e1b212bdb3da1163dd89e0db/hardware/tzdm-ao-3u/cad/drawings/a18/before-after-u1-area.png) · [protected input nets before and after](https://github.com/Takazudo/tzdm-ao/blob/a88ad1f1ffccf3c2e1b212bdb3da1163dd89e0db/hardware/tzdm-ao-3u/cad/drawings/a18/before-after-nets.png)
 
-## 3D view: the A18 assembly with drawing-derived pots, jacks and header
+## 3D view: the A22 assembly with drawing-derived pots, jacks and header
 
 <iframe src="/viewer/tzdm-ao-3u/" title="tzdm-ao-3u interactive 3D viewer" loading="lazy" width="100%" height="760" style={{ border: "0", display: "block" }} />
 
-The viewer opens on the A18 assembly: card and panel from KiCad, the PTV09A-4025F pots, WQP518MA jacks, PZ254V-12-10P header and 0402 lamps built from their manufacturer drawings, and every other part, the M3 standoff and the mated socket as labelled envelopes. None of these are manufacturer models; scaled dimensions are listed as holds, and the model is a fit-check aid, not fit proof. The card-and-panel view is the plain KiCad export with pads, mask and silkscreen, the panel 9.0 mm in front of the card face. Nothing is downloaded until you press **Load 3D model**. The viewer recomputes each file's SHA-256 and refuses one that differs from the hash pinned at build time. Without WebGL it shows the KiCad renders. [Open the larger viewer](/viewer/tzdm-ao-3u/)
+The viewer opens on the A22 assembly: card and panel from KiCad, the PTV09A-4025F pots, WQP518MA jacks, PZ254V-12-10P header and 0402 lamps built from their manufacturer drawings, and every other part, the M3 standoff and the mated socket as labelled envelopes. None of these are manufacturer models; scaled dimensions are listed as holds, and the model is a fit-check aid, not fit proof. The card-and-panel view is the plain KiCad export with pads, mask and silkscreen, the panel 9.0 mm in front of the card face. Nothing is downloaded until you press **Load 3D model**. The viewer recomputes each file's SHA-256 and refuses one that differs from the hash pinned at build time. Without WebGL it shows the KiCad renders. [Open the larger viewer](/viewer/tzdm-ao-3u/)
 
 ## Depth: 18.3 mm bare, 38.0 mm installed (nominal)
 

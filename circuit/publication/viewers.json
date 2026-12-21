@@ -11,7 +11,7 @@
       "route": "viewer/tzdm-ao-1u/",
       "info": [
         ["Format", "Intellijel 1U, 14HP"],
-        ["Revision", "A22 board (14HP, A22 re-pack with the soft-start, AGND plane on In2), silk \"rev A18\"; the KiCad title blocks carry no revision field. Status: physical hold"],
+        ["Revision", "A22 board (14HP, A22 re-pack with the soft-start, AGND plane on In2), silk \"rev A22\"; the KiCad title blocks carry no revision field. Status: physical hold"],
         ["Panel", "70.80 × 39.65 mm, 1.6 mm FR-4, 13 NPTH holes"],
         ["Board", "70.00 × 21.60 mm, 4 layers, 0.8 mm"],
         ["Board front face behind panel rear", "9.0 mm (jack body seat)"],

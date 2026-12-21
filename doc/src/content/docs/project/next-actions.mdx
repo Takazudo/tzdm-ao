@@ -1,24 +1,18 @@
 ---
 title: "Next actions"
-description: "Current state, the A20 soft-start, remaining evidence gaps and the next task."
+description: "Current state after A20–A22, remaining evidence gaps and the next task."
 sidebar_position: 2
 ---
 
-## Third engineering revision (A13–A19) merged at rev A18; physical hold stays
+## Fab-readiness round (A20–A22) merged at rev A22; physical hold stays
 
-- Both boards are revision A18 and pass KiCad DRC with schematic parity. [tzdm-ao-1u](/docs/project/tzdm-ao-1u/) was re-placed with decoupler groups: the bypass-route mean fell from 6.12 to 4.16 mm, C3→U6.2 from 11.8 to 2.8 mm, and OUT_SENSE from 61 mm with 8 vias to 44.5 mm with 2. On [tzdm-ao-3u](/docs/project/tzdm-ao-3u/), U1 moved beside the jacks: IN_PROT and CV_PROT fell from 99 and 106 mm to 29 and 27 mm, and REF_OUT from 80 to 28 mm ([#40](https://github.com/Takazudo/tzdm-ao/issues/40)).
-- The round fitted stocked parts:
-  - 1N4148W at the lamp bridges, AC1210FR-07499RL at R15/R16 and PTV09A-4025F-B103 pots (A17).
-  - RT0603BRD07100KL at R28/R29 and RT0805BRD07101KL at R7/R9, which close the A15 clip and gain corners.
-  - XL-1005UWC lamps (A18), with a bench hold on visibility.
-- J4 stays the unshrouded XFCN PZ254V-12-10P. 3U now keeps both A16 end-stop zones clear and adds a RED STRIPE legend. On 1U, both zones are still occupied (TP2/TP4 and C4/TP3).
-- Per board: 91 placements, 85 SMT (1U 30 top / 55 bottom, 3U 25 / 60), 6 THT and 29 THT joints. The known cost of a combined 5 + 5 order is $664.49 ([A14 sourcing and cost](/docs/research/a14-sourcing-cost/)).
-- Usage exports for tzdm-central were cut at rev A18 (1U `main/a18`, 3U `card/a18`, merged commit 7c3a1df). The pinned central importer accepts both; nothing is imported into central.
-- Fab data exists for review only. Nothing is ordered.
-
-## Soft-start fitted in the schematic; boards place it in A22
-
-A20 ([#55](https://github.com/Takazudo/tzdm-ao/issues/55)) adds an AO3401A/AO3400A soft-start after each SS14 (Q1, Q2, C27–C30, R31–R36). In the model, inrush now passes at every J4 rise from 1 µs to 10 ms. The twelve parts are in the shared schematic and the inventory but not yet on either board. `hardware/shared/pending-layout.json` lists them, and the parity checks report them as PENDING until A22 ([#57](https://github.com/Takazudo/tzdm-ao/issues/57)) places them. The fab files and BOM pages still show the A18 boards.
+- A20 ([#55](https://github.com/Takazudo/tzdm-ao/issues/55)) adds an AO3401A/AO3400A soft-start after each SS14 (Q1, Q2, C27–C30, R31–R36). In the model, inrush now passes at every J4 rise from 1 µs to 10 ms: worst 85 mA with typical bias capacitance and 100 mA at C0 × 1.1, against 150 mA. The entry drop at 40 mA is 0.370 V of 0.538 V.
+- A21 ([#56](https://github.com/Takazudo/tzdm-ao/issues/56)) resolved PZ254V-12-10P and GRM188R71H104KA93D from maker sources. A22 ([#57](https://github.com/Takazudo/tzdm-ao/issues/57)) fitted YAGEO CC0603KRX7R9BB104 (C14663, Basic) on the ten 100 nF decouplers and Diodes 1N4148W-7-F (C83528) on the twelve bridge diodes. Both use the same land.
+- A22 placed the soft-start on both boards and re-packed [tzdm-ao-1u](/docs/project/tzdm-ao-1u/): the bypass-route mean fell from 4.16 to 2.56 mm, C12→U2.11 from 21.7 mm with 4 vias to 5.5 mm with none, and CV_PROT from 38.8 to 13.2 mm. [tzdm-ao-3u](/docs/project/tzdm-ao-3u/) kept its A18 routes with the soft-start on the panel side.
+- OPA4197IDR (SOIC-14) is rejected because it does not fit the 3U card at its width. U1–U3 stay OPA4197IPWR.
+- The simulation was re-recorded on the A22 netlist: 28 PASS, 7 REPORT, 0 FAIL and 1 NOT RUN, with every result unchanged.
+- Per board: 103 placements on 39 lines, 6 THT parts and 29 THT joints. The known cost of a combined 5 + 5 order is $674.74 ([A14 sourcing and cost](/docs/research/a14-sourcing-cost/)).
+- The usage exports for tzdm-central are still the A18 cut (1U `main/a18`, 3U `card/a18`). Fab data exists for review only. Nothing is ordered.
 
 ## Evidence gaps remain before release
 
@@ -26,20 +20,20 @@ A20 ([#55](https://github.com/Takazudo/tzdm-ao/issues/55)) adds an AO3401A/AO340
 | --- | --- |
 | Unpowered isolation, rail loss, missing wiper, open sense and latch: NOT RUN | [Verification](/docs/verification/) |
 | Re-plug within about 100 ms of a J4 dropout still exceeds 150 mA (A15: 1.39 / 3.99 / 0.19 A after 1 / 10 / 100 ms), because the 470 nF gate capacitor keeps the soft-start FET on | [Verification](/docs/verification/) |
-| Soft-start FET SOA and transient thermal impedance are chart readings for 1 in² copper; the A22 land and copper set the real value: NEEDS BENCH | [AO3401A record](/docs/components/records/ao3401a/), [AO3400A record](/docs/components/records/ao3400a/) |
-| Identity or source unresolved in the inventory: WQP518MA, 1N4148W and XL-1005UWC (manufacturer documents only as mirrors). A21 resolved PZ254V-12-10P and GRM188R71H104KA93D from maker sources; GRM188R71H104KA93D is planned for discontinuation. Same-land candidates YAGEO CC0603KRX7R9BB104 and Diodes 1N4148W-7-F wait for the A22 fit ([A21 identities](/docs/research/a21-part-identities/)). The A18 usage exports predate A21 | [1U BOM](/docs/project/tzdm-ao-1u/bom/), [3U BOM](/docs/project/tzdm-ao-3u/bom/) |
+| Soft-start FET SOA and transient thermal impedance are chart readings for 1 in² copper; the placed drain pours are 29.5 mm² (1U) and 8.1 / 5.2 mm² (3U), and the 3U stack uses a 2.0 mm SOT-23 height as a project assumption: NEEDS BENCH | [AO3401A record](/docs/components/records/ao3401a/), [AO3400A record](/docs/components/records/ao3400a/) |
+| Identity or source unresolved in the inventory: WQP518MA and XL-1005UWC (manufacturer documents only as mirrors). A22 replaced 1N4148W and GRM188R71H104KA93D with maker-documented same-land parts ([A21 identities](/docs/research/a21-part-identities/)). J4 pin height above the insulator differs between two copies of the same drawing (6.0 vs 6.1 mm): NEEDS BENCH. The A18 usage exports predate A20–A22 | [1U BOM](/docs/project/tzdm-ao-1u/bom/), [3U BOM](/docs/project/tzdm-ao-3u/bom/) |
 | WQP518MA has no LCSC code and stays consigned; ACASA1003U1003P1AT and FRC32C2B2R2JTP are listed at stock 0 (pre-order). A17 replaced BAS16GW-QX, PTV09A-4020F-B103 and RC1210FR-07499RL, and A18 replaced APHHS1005QWF/D with stocked parts. On the 2026-12-19 snapshot 81 of 85 SMT placements per board list positive stock; the other four are R1/R2 and RN2/RN3 | BOM pages, `verification/sourcing/sourcing.md` |
 | RV1/RV2 center detent: PTV09A-4225F-B103 (C5440403, stock 0) is a candidate; measure the detent position on loose samples, then the owner decides: NEEDS BENCH | [Bench procedures](/docs/verification/bench-procedures/), [Decisions](/docs/decisions/) |
 | XL-1005UWC (D9/D14/D19) is adopted with a bench hold: the data sheet gives VF only at 20 mA, and visibility at the 0.53 mA lamp current: NEEDS BENCH | [XL-1005UWC record](/docs/components/records/xl-1005uwc-c20613596/) |
-| A18 1U layout regressions kept for a later re-pack: C12→U2.11 21.7 mm with 4 vias (RV1 pins block the pin), ATTEN_SJ 17.7 mm with 3 vias, CV_PROT 38.8 mm, REF_OUT 30.9 mm | `hardware/tzdm-ao-1u/test/routing-attempts.md`, [#40](https://github.com/Takazudo/tzdm-ao/issues/40) |
+| A22 accepted layout regressions: 1U REF_OUT 27.7 mm (A10 20.6), ATTEN_SJ 17.6 mm with 2 vias (A10 12.6), IN_PROT 22.2 mm (A18 12.3); 3U CV_CLAMP 14.3 mm (A18 8.5), REFN5 lamp-coupled length 13.5 mm (A18 12.1), C11/C15 returns 2.53/2.62 mm | Each variant's `test/routing-attempts.md` or `cad/route/ROUTING.md`, [#57](https://github.com/Takazudo/tzdm-ao/issues/57) |
 | Summing ratio about 43.8 mV against a 35.04 mV allocation; bulk 10 µF effective wording | [A3 passive selection](/docs/research/a3-passive-selection/) |
 | Knobs, jack nuts and washers, light guides, screws and the 3U standoff have no owner record | BOM pages |
 | 1U card stiffness on three jack nuts and LED visibility without guides: NEEDS BENCH | [1U mechanical report](https://github.com/Takazudo/tzdm-ao/blob/a88ad1f1ffccf3c2e1b212bdb3da1163dd89e0db/hardware/tzdm-ao-1u/test/mechanical.md) |
 | WQP518MA hole sizes are held: the drawing callouts are not proven blade sizes; measure jacks from the fitted lot on the fit coupon | `hardware/coupons/wqp518ma-fit/README.md` |
 | PTV09A housing depth conflict (drawing 6.8 + 1.2 mm vs 6.0 in the depth stacks) and scaled model dimensions are holds; models are previews, not fit proof | Each variant's `test/assembly3d.json` |
-| 1U: 5 of 10 100 nF decouplers within 2.1 mm of their pin and 9 of 10 within 5 mm; signal over tight AGND 72.7 % (79.1 % before the J4 change) | `hardware/tzdm-ao-1u/test/routing-attempts.md` |
+| 1U: 5 of 10 100 nF decouplers within 2.1 mm of their pin and 9 of 10 within 5 mm; signal over tight AGND 68.8 % (79.1 % before the J4 change) | `hardware/tzdm-ao-1u/test/routing-attempts.md` |
 | J4 is unshrouded: D1/D2 block a reversed cable, but a one-row shift joins a rail to AGND ahead of them. No position clears a shroud; the 3U end-stop zones are clear, the 1U zones are occupied by TP2/TP4 and C4/TP3; the 3U outward key sits 0.73 mm beyond the panel face; 1U tab cut must be 1.6 mm or shorter. Real-cable fit: NEEDS BENCH | [J4 power connector](/docs/verification/j4-power-connector/) |
 
-## Next: place the soft-start (A22), then measure
+## Next: verify and label A22 (A23), then measure
 
-A22 places the soft-start parts and re-packs the 1U board. Then, before any first prototype order: measure WQP518MA terminals from the fitted lot on the coupon, settle supply for the uncoded WQP518MA line and the two stock-0 lines, fit the A21 replacement candidates with the A22 regeneration, record owners for the mechanical accessories, measure center-detent pot samples and decide RV1/RV2, and hand release review to Moya. Bench work follows the first build, using the [bench and mechanical procedures](/docs/verification/bench-procedures/).
+A23 ([#58](https://github.com/Takazudo/tzdm-ao/issues/58)) runs the full verification on the merged A22 revision and cuts new usage exports. Then, before any first prototype order: measure WQP518MA terminals from the fitted lot on the coupon, settle supply for the uncoded WQP518MA line and the two stock-0 lines, record owners for the mechanical accessories, measure center-detent pot samples and decide RV1/RV2, and hand release review to Moya. Bench work follows the first build, using the [bench and mechanical procedures](/docs/verification/bench-procedures/).
