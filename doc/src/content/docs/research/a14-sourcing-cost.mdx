@@ -1,6 +1,6 @@
 ---
 title: "A14 sourcing and cost"
-description: "JLCPCB stock, price and assembly-fee study for both variants, with ranked candidates for A17, and the figures after A17 and A18 adopted six of them and A21 recommended one more."
+description: "JLCPCB stock, price and assembly-fee study for both variants, with ranked candidates for A17, and the figures after A17 and A18 adopted six of them, A21 recommended two more and A22 fitted them."
 sidebar_position: 20
 ---
 
@@ -8,7 +8,22 @@ This is an engineering study for [A14](https://github.com/Takazudo/tzdm-ao/issue
 
 The reproducible data lives in `verification/sourcing/`. `catalog_fetch.py` takes the dated catalogue, published-fee and TI-lifecycle snapshot (`catalog.json`). `policy.json` holds the authored roles, candidates and verdicts. The offline `cost.py` writes the [full report](https://github.com/Takazudo/tzdm-ao/blob/main/verification/sourcing/cost.md) and `cost.json`, and CI runs `cost.py --check` and `test_cost.py`.
 
-## A21 recommends Diodes 1N4148W-7-F, which adds \$2.30 to the combined 5 + 5 order
+## A22 fitted the A21 parts and the soft-start; SOIC is rejected
+
+[A22](https://github.com/Takazudo/tzdm-ao/issues/57) fitted YAGEO CC0603KRX7R9BB104 C14663 on the ten 100 nF decouplers and Diodes 1N4148W-7-F C83528 on the twelve bridge diodes. It also placed the [A20](https://github.com/Takazudo/tzdm-ao/issues/55) soft-start on both boards: AO3401A C15127, AO3400A C20917 and ten 0603 passives. "Proposed" now equals "Current". OPA4197IDR is rejected, because three SOIC-14 bodies do not fit the 3U card at its width. The "SOIC (rejected)" rows below are kept for comparison only. Each board now has 39 BOM lines and 103 placements. Stock and prices come from the catalogue on 2026-12-20.
+
+| BOM | Order | Known total | Known per target board | Unavailable items |
+|---|---|---|---|---|
+| Current | 1U, 5 boards | $426.62 | $85.32 | 7 |
+| Current | 3U, 5 boards | $378.84 | $75.77 | 7 |
+| Current | Combined, 5 + 5 | $674.74 | $67.47 | 8 |
+| Current | Combined, 25 + 25 | $2,252.57 | $45.05 | 8 |
+| SOIC (rejected) | 1U, 5 boards | $305.47 | $61.09 | 7 |
+| SOIC (rejected) | 3U, 5 boards | $277.89 | $55.58 | 7 |
+| SOIC (rejected) | Combined, 5 + 5 | $464.03 | $46.40 | 8 |
+| SOIC (rejected) | Combined, 25 + 25 | $1,331.64 | $26.63 | 8 |
+
+## A21 recommended Diodes 1N4148W-7-F, which adds \$2.30 to the combined 5 + 5 order
 
 [A21](https://github.com/Takazudo/tzdm-ao/issues/56) adds Diodes 1N4148W-7-F C83528 as the recommended candidate for the twelve bridge diodes. The fitted Semtech 1N4148W has no data sheet hosted by its manufacturer. The candidate has the same guaranteed rows and land, but it is an Extended part with a higher unit price.
 

@@ -1,11 +1,11 @@
 {
  "schema_version": 1,
- "retrieved_utc": "2026-12-19T12:50:19+00:00",
+ "retrieved_utc": "2026-12-20T19:57:23+00:00",
  "search_endpoint": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList",
  "note": "Dated public catalogue rows and published assembly fees; not performance evidence, allocation, quotation or order.",
  "fees": {
   "url": "https://jlcpcb.com/help/article/40-pcb-assembly-price",
-  "sha256": "ea18da72fed51181f72eff5069bdfbbc8a75e0fefe9cf3e12fedba3d8d675665",
+  "sha256": "34895793fac496cd3d1d091591c188941a0b88ee325d18ff75f4ef32a8a17d61",
   "last_updated": "Oct 22, 2026",
   "table": [
    [
@@ -112,7 +112,7 @@
  },
  "capabilities": {
   "url": "https://jlcpcb.com/capabilities/pcb-assembly-capabilities",
-  "sha256": "44b26788bb789b1149725c4489d225110bd489a6c5d87de38e72847550395aba",
+  "sha256": "7a4d7ce8833bd4978e6da0ccffc209d50477924ba97131dfc3bae46fbd246e5a",
   "rows": {
    "Assembly Types": {
     "economic": "Single sided placement (SMT/Thru-hole)",
@@ -155,34 +155,34 @@
  "lifecycle": {
   "OPA4197": {
    "url": "https://www.ti.com/product/OPA4197",
-   "sha256": "b2fb00cba68a9559c59a19718d838cc89cc062389089ec91e03ac20daa4bdb45",
+   "sha256": "d5b46a09d4f2c52d740b93c0f9f4a285355f8a0a36144ceb6c15e99315f76272",
    "status": "ACTIVE"
   },
   "OPA4991": {
    "url": "https://www.ti.com/product/OPA4991",
-   "sha256": "218970f74747fdbacc331d51db0180bafc9f4f3a8496306a3ced81f49a24c4b5",
+   "sha256": "d910e2fb39742a8bd82ea575d040304847cfd57a0bba728bd6f0db22c510445f",
    "status": "ACTIVE"
   },
   "TMUX7412F": {
    "url": "https://www.ti.com/product/TMUX7412F",
-   "sha256": "d6e63d3a60cdbeeecab2722e3cf4875275588ffc7799a1ff2e2a4ba672b9be06",
+   "sha256": "ce35aca9c708e5b1b9b97c60f32f58dececedaa21469513882351ef1ca99379b",
    "status": "ACTIVE"
   },
   "REF5050": {
    "url": "https://www.ti.com/product/REF5050",
-   "sha256": "38f92c64230c18068dd76454ef31bfa47d317ebe2d3f2e2ce136b2f902161389",
+   "sha256": "743ecf748dec753b44eaf73fdb98cb72c34045c362135c8370eaf7b9de79100d",
    "status": "ACTIVE"
   },
   "LM393B": {
    "url": "https://www.ti.com/product/LM393B",
-   "sha256": "715da9a61c61361e4293e978a85d95aa674fc3c15670c17dcc6c1a147fee05b2",
+   "sha256": "e989224c9a8daf53ebdbb344264c00bac37e0823b52043e2ce04e0a288d439bd",
    "status": "ACTIVE"
   }
  },
  "searches": {
   "RC0603FR-07100KL": {
    "keyword": "RC0603FR-07100KL",
-   "sha256": "35b0146af7a7d631cb6f8fbd3cadbad44f26c6885d98ffb71a48235338b507a1",
+   "sha256": "fec967aceae4196d7bea9b0a93e79ddc48a9d1faa4b1d9d04dc86f7db7ddb6b3",
    "rows": [
     {
      "code": "C14675",
@@ -191,7 +191,7 @@
      "package": "0603",
      "library": "expand",
      "preferred": false,
-     "stock": 10339454,
+     "stock": 10317622,
      "min_purchase": 1,
      "loss_number": 10,
      "least_patch": 20,
@@ -236,7 +236,7 @@
   },
   "RC0603FR-0710KL": {
    "keyword": "RC0603FR-0710KL",
-   "sha256": "689f9c217cd10aca6fb4831ae9f607b18d5e9b55ff09bfad45091386b189bb6e",
+   "sha256": "cc7f3aff88cdfa1e5d6eeafcfaee62a8da1ce4e19840ba224e46eb291e0c70b9",
    "rows": [
     {
      "code": "C98220",
@@ -245,7 +245,7 @@
      "package": "0603",
      "library": "expand",
      "preferred": false,
-     "stock": 13225443,
+     "stock": 13099885,
      "min_purchase": 1,
      "loss_number": 15,
      "least_patch": 20,
@@ -290,7 +290,7 @@
   },
   "RC0603FR-071KL": {
    "keyword": "RC0603FR-071KL",
-   "sha256": "09d09f57f087ec65da1fcd922c0db48e01e3f7770afce83a4dc1d4195f028a4b",
+   "sha256": "737810586f3ed78df33457ca11fa02e33f1a916c6c02ccc48a92f5e761ab7a81",
    "rows": [
     {
      "code": "C22548",
@@ -299,7 +299,7 @@
      "package": "0603",
      "library": "expand",
      "preferred": false,
-     "stock": 10259914,
+     "stock": 10225863,
      "min_purchase": 1,
      "loss_number": 10,
      "least_patch": 20,
@@ -344,7 +344,7 @@
   },
   "RC0603FR-0710ML": {
    "keyword": "RC0603FR-0710ML",
-   "sha256": "ea335ec7501072e31f7b4f11ce71307bf97dd867cbe5bd7afce2a538660b00e8",
+   "sha256": "824e6a7b2ea7aab91f00cfbfdb636c905d46d63062e8342c5254103855a9f4d4",
    "rows": [
     {
      "code": "C114606",
@@ -353,7 +353,7 @@
      "package": "0603",
      "library": "expand",
      "preferred": false,
-     "stock": 3292608,
+     "stock": 3292066,
      "min_purchase": 1,
      "loss_number": 10,
      "least_patch": 20,
@@ -398,7 +398,7 @@
   },
   "RC0603FR-071ML": {
    "keyword": "RC0603FR-071ML",
-   "sha256": "ae784e29e73b2530fcc2b67f4972bbd517ec4793492c98c93777cf0382c31b05",
+   "sha256": "9458f2b25c375600704184397495120addcb5f47f043557cdfafa683263297ab",
    "rows": [
     {
      "code": "C105578",
@@ -407,7 +407,7 @@
      "package": "0603",
      "library": "expand",
      "preferred": false,
-     "stock": 3189637,
+     "stock": 3187207,
      "min_purchase": 1,
      "loss_number": 10,
      "least_patch": 20,
@@ -452,7 +452,7 @@
   },
   "RC0603FR-07100RL": {
    "keyword": "RC0603FR-07100RL",
-   "sha256": "64edde2c56d4fc85e09a8b2e0ebb489db27c60a160578d86fc6f38fbd32c4630",
+   "sha256": "a29e30daa74b5bee674be495214608d30600f2633477fb3d1a6493a357ab240d",
    "rows": [
     {
      "code": "C105588",
@@ -461,7 +461,7 @@
      "package": "0603",
      "library": "expand",
      "preferred": false,
-     "stock": 6168469,
+     "stock": 6160268,
      "min_purchase": 1,
      "loss_number": 10,
      "least_patch": 20,
@@ -506,7 +506,7 @@
   },
   "RC0603FR-074K7L": {
    "keyword": "RC0603FR-074K7L",
-   "sha256": "f861ae3db86d435087434de3ed3b59ff7dc461a6c8ba05a251f104af9b31ead0",
+   "sha256": "6c3e188e53bcfb78a92948ba4020b8869c92935ac13c59658960ae846f551c6b",
    "rows": [
     {
      "code": "C99782",
@@ -515,7 +515,7 @@
      "package": "0603",
      "library": "expand",
      "preferred": false,
-     "stock": 8732205,
+     "stock": 8725912,
      "min_purchase": 1,
      "loss_number": 10,
      "least_patch": 20,
@@ -560,7 +560,7 @@
   },
   "RC0603FR-0722K1L": {
    "keyword": "RC0603FR-0722K1L",
-   "sha256": "059c2117b0404c454d3a73704a5fd47cf4c09d3bf27f9c98457d13bd89fa650d",
+   "sha256": "ce8e5600229636e96d901f023d79c4bb89c4599670f20b15a5e7ec3f1e2e1db7",
    "rows": [
     {
      "code": "C137768",
@@ -569,7 +569,7 @@
      "package": "0603",
      "library": "expand",
      "preferred": false,
-     "stock": 128162,
+     "stock": 127792,
      "min_purchase": 1,
      "loss_number": 10,
      "least_patch": 20,
@@ -614,7 +614,7 @@
   },
   "RC0603FR-071R2L": {
    "keyword": "RC0603FR-071R2L",
-   "sha256": "22130f0fd07549bb34ff4ca327d96ac558093b51bc458a60f1e222bafa9e7aff",
+   "sha256": "bc107476ef0cdaeb812ddcb84744a859bbb21daec1e6930cf12170bff6788116",
    "rows": [
     {
      "code": "C137771",
@@ -668,7 +668,7 @@
   },
   "C0603C102J5GACTU": {
    "keyword": "C0603C102J5GACTU",
-   "sha256": "502a792ff9601c40e04a176981a4611f4343367420fed970bc88d91c5e24cc1d",
+   "sha256": "28165bde5aa281065b2e44205eb276b4d3ba3f4d92a006ec950839c5de4f41cc",
    "rows": [
     {
      "code": "C2181873",
@@ -677,7 +677,7 @@
      "package": "0603",
      "library": "expand",
      "preferred": false,
-     "stock": 676,
+     "stock": 638,
      "min_purchase": 179,
      "loss_number": 6,
      "least_patch": 20,
@@ -722,7 +722,7 @@
   },
   "CC0603JRNPO9BN100": {
    "keyword": "CC0603JRNPO9BN100",
-   "sha256": "b3004882689ae00bdeffc8c745c97e98fc98849fcde123e2d44a70ee68a1606c",
+   "sha256": "d9e2d5dafd6fbbb0f87b6e0c7b19ada0464d472cbdef46ac29706c0173f7c3ea",
    "rows": [
     {
      "code": "C106245",
@@ -731,7 +731,7 @@
      "package": "0603",
      "library": "expand",
      "preferred": false,
-     "stock": 1423669,
+     "stock": 1413259,
      "min_purchase": 1,
      "loss_number": 10,
      "least_patch": 20,
@@ -776,7 +776,7 @@
   },
   "CC0603JRNPO9BN220": {
    "keyword": "CC0603JRNPO9BN220",
-   "sha256": "f517a061eef0430033260a85436736ffcb8537f4546ef768b27a065a7072f629",
+   "sha256": "871ce8dd5d596bf8a28a821aa68e8dd7c0fe18452589edf4d1d29955db1b3b42",
    "rows": [
     {
      "code": "C105620",
@@ -785,7 +785,7 @@
      "package": "0603",
      "library": "expand",
      "preferred": false,
-     "stock": 4404906,
+     "stock": 4395301,
      "min_purchase": 1,
      "loss_number": 10,
      "least_patch": 20,
@@ -828,55 +828,139 @@
     }
    ]
   },
-  "GRM188R71H104KA93D": {
-   "keyword": "GRM188R71H104KA93D",
-   "sha256": "4d3ee1b1a50441fdefae8d39cfe2314bcea1e00a1c1a0340765a21431d5d33d5",
+  "CC0603KRX7R9BB104": {
+   "keyword": "CC0603KRX7R9BB104",
+   "sha256": "31829c6a1a1421ebc26001b1d3a8ca2c4d89dd63f4604e2c0c5b23b1e3f25723",
    "rows": [
     {
-     "code": "C77055",
-     "model": "GRM188R71H104KA93D",
-     "brand": "Murata Electronics",
+     "code": "C14663",
+     "model": "CC0603KRX7R9BB104",
+     "brand": "YAGEO",
      "package": "0603",
-     "library": "expand",
+     "library": "base",
      "preferred": false,
-     "stock": 2342506,
+     "stock": 29657264,
      "min_purchase": 1,
-     "loss_number": 6,
+     "loss_number": 15,
      "least_patch": 20,
      "reel": 4000,
      "describe": "100nF 50V X7R ±10% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
      "type": "Multilayer Ceramic Capacitors MLCC - SMD/SMT",
-     "datasheet": "https://www.lcsc.com/datasheet/lcsc_datasheet_2410010301_Murata-Electronics-GRM188R71H104KA93D_C77055.pdf",
+     "datasheet": "https://www.lcsc.com/datasheet/lcsc_datasheet_2211101700_YAGEO-CC0603KRX7R9BB104_C14663.pdf",
      "tiers_usd": [
       [
        1,
        999,
-       0.0088
+       0.0045
       ],
       [
        1000,
        3999,
-       0.007
+       0.0034
       ],
       [
        4000,
        7999,
-       0.006
+       0.0029
       ],
       [
        8000,
        47999,
-       0.0054
+       0.0025
       ],
       [
        48000,
        99999,
-       0.0049
+       0.0022
       ],
       [
        100000,
        -1,
-       0.0047
+       0.0021
+      ]
+     ]
+    },
+    {
+     "code": "C9900097451",
+     "model": "CC0603KRX7R9BB104",
+     "brand": "JLCPCB Assembly",
+     "package": "0603",
+     "library": "expand",
+     "preferred": false,
+     "stock": 0,
+     "min_purchase": 10,
+     "loss_number": 4,
+     "least_patch": 5,
+     "reel": 10,
+     "describe": "0603 New Arrivals ROHS",
+     "type": "New Arrivals",
+     "datasheet": "",
+     "tiers_usd": [
+      [
+       1,
+       99,
+       0.0396
+      ],
+      [
+       100,
+       -1,
+       0.0204
+      ]
+     ]
+    },
+    {
+     "code": "C9900299837",
+     "model": "CC0603KRX7R9BB104",
+     "brand": "JLCPCB Assembly",
+     "package": "0603",
+     "library": "expand",
+     "preferred": false,
+     "stock": 0,
+     "min_purchase": 443,
+     "loss_number": 4,
+     "least_patch": 5,
+     "reel": 3000,
+     "describe": "0603 SMT ROHS",
+     "type": "SMT",
+     "datasheet": "",
+     "tiers_usd": [
+      [
+       1,
+       99,
+       0.0396
+      ],
+      [
+       100,
+       -1,
+       0.0204
+      ]
+     ]
+    },
+    {
+     "code": "C9900018395",
+     "model": "CC0603KRX7R9BB104-YJLTY",
+     "brand": "JLCPCB Assembly",
+     "package": "C0603",
+     "library": "expand",
+     "preferred": false,
+     "stock": 0,
+     "min_purchase": 443,
+     "loss_number": 4,
+     "least_patch": 5,
+     "reel": 1500,
+     "describe": "R0603 SMT ROHS",
+     "type": "SMT",
+     "datasheet": "",
+     "tiers_usd": [
+      [
+       1,
+       99,
+       0.0396
+      ],
+      [
+       100,
+       -1,
+       0.0204
       ]
      ]
     }
@@ -884,7 +968,7 @@
   },
   "CL31A106KBHNNNE": {
    "keyword": "CL31A106KBHNNNE",
-   "sha256": "262a0e93a6ec2785d3b29ecf44cc2f74241136ff99416ae5d0280b6ed0d0e848",
+   "sha256": "d7d2f7937bc58980bc2ca1d2ed282d9011c189baf78cd29d95e686c7dd4f2bd5",
    "rows": [
     {
      "code": "C13585",
@@ -893,7 +977,7 @@
      "package": "1206",
      "library": "base",
      "preferred": false,
-     "stock": 3340110,
+     "stock": 3317816,
      "min_purchase": 1,
      "loss_number": 4,
      "least_patch": 5,
@@ -920,7 +1004,7 @@
       [
        2000,
        3999,
-       0.0427
+       0.0429
       ],
       [
        4000,
@@ -966,7 +1050,7 @@
   },
   "CL10A105KB8NNNC": {
    "keyword": "CL10A105KB8NNNC",
-   "sha256": "9f6c11eb392d34d1e50b16b1e814c4fdef34a00ce2cd5c9cf3bca2cfd0343305",
+   "sha256": "6aef7d65f63d2036fe598ebe0da75b227303c811079ebfab0cc920fa82dd7ab8",
    "rows": [
     {
      "code": "C15849",
@@ -975,7 +1059,7 @@
      "package": "0603",
      "library": "base",
      "preferred": false,
-     "stock": 12862952,
+     "stock": 12795445,
      "min_purchase": 1,
      "loss_number": 10,
      "least_patch": 20,
@@ -1076,7 +1160,7 @@
   },
   "CL31B475KBHNNNE": {
    "keyword": "CL31B475KBHNNNE",
-   "sha256": "98b55826db689a91a4a541fe684328984e6ac09c6df84bae23f5915c21021b13",
+   "sha256": "149b3d68129f4b5ecc5c51fa8d9cb3c1f58ad9c1a1a7ccce41cd816e0409f784",
    "rows": [
     {
      "code": "C51205",
@@ -1085,7 +1169,7 @@
      "package": "1206",
      "library": "expand",
      "preferred": false,
-     "stock": 166396,
+     "stock": 164245,
      "min_purchase": 1,
      "loss_number": 8,
      "least_patch": 5,
@@ -1130,7 +1214,7 @@
   },
   "FRC32C2B2R2JTP": {
    "keyword": "FRC32C2B2R2JTP",
-   "sha256": "f24631210a393ca502419da031673ab828b5487b32a1fdfa9c3e601e74bac6a2",
+   "sha256": "796d0afe13b0e2c1473cc2f361a2a560d3d4c99e7b741fc7697c03faad0f9f1d",
    "rows": [
     {
      "code": "C4148360",
@@ -1184,7 +1268,7 @@
   },
   "ACASN1002U1002P1AT": {
    "keyword": "ACASN1002U1002P1AT",
-   "sha256": "388bffbfa28b3d257728c08fc089f43636d132dbff1a762da441ec729281023d",
+   "sha256": "481132173979f8f18a9144e7469fff7ce3f7db36f832324acbff814dbec8fdc2",
    "rows": [
     {
      "code": "C1731904",
@@ -1238,7 +1322,7 @@
   },
   "ACASA1003U1003P1AT": {
    "keyword": "ACASA1003U1003P1AT",
-   "sha256": "1d032e8a8a15291db7e7a6400cb6c9859eedc8dd46bab0b8eda59fb5932e72af",
+   "sha256": "8a611a359a29f134bcff83a4bb9dd19a96ef326e5ff4b9e74962bd252c87d33d",
    "rows": [
     {
      "code": "C1731054",
@@ -1292,7 +1376,7 @@
   },
   "OPA4197IPWR": {
    "keyword": "OPA4197IPWR",
-   "sha256": "6ee63bddc4bb30390cd541b03170bee2b221ca3c18ca12d7bafea0eaf4ec7e36",
+   "sha256": "772c670c8b2e57d35ca6864bba66882eec41a62b382eca592c2e4c13f6f2efaf",
    "rows": [
     {
      "code": "C2057327",
@@ -1349,7 +1433,7 @@
      "package": "TSSOP-14",
      "library": "expand",
      "preferred": false,
-     "stock": 1614,
+     "stock": 1609,
      "min_purchase": 1,
      "loss_number": 0,
      "least_patch": 0,
@@ -1394,7 +1478,7 @@
   },
   "LM393BIPWR": {
    "keyword": "LM393BIPWR",
-   "sha256": "04e8e8cdb825197fd7f3d2a6c311ec2eb90738f171971bf254355a66f8cd03b5",
+   "sha256": "a16502982203c32c0f8419cfff6f2d47ae7e3ad0ef526b69506bba4a0d0f119a",
    "rows": [
     {
      "code": "C5125489",
@@ -1544,7 +1628,7 @@
   },
   "REF5050AIDGKR": {
    "keyword": "REF5050AIDGKR",
-   "sha256": "d648589aff608ad51d7e1abafcf178cf0751aa0f4f85538e1dc09c563a95bc7a",
+   "sha256": "354a25b82a5538e0ad633bedaf296ab4928b130fffb834c7b528d00f6c92e4df",
    "rows": [
     {
      "code": "C194571",
@@ -1553,7 +1637,7 @@
      "package": "VSSOP-8-0.65mm",
      "library": "expand",
      "preferred": false,
-     "stock": 315,
+     "stock": 313,
      "min_purchase": 1,
      "loss_number": 0,
      "least_patch": 0,
@@ -1565,32 +1649,32 @@
       [
        1,
        9,
-       2.1393
+       1.8723
       ],
       [
        10,
        29,
-       1.8772
+       1.6184
       ],
       [
        30,
        99,
-       1.734
+       1.48
       ],
       [
        100,
        499,
-       1.5711
+       1.3221
       ],
       [
        500,
        999,
-       1.4995
+       1.252
       ],
       [
        1000,
        -1,
-       1.4653
+       1.2195
       ]
      ]
     }
@@ -1598,7 +1682,7 @@
   },
   "TMUX7412FRRPR": {
    "keyword": "TMUX7412FRRPR",
-   "sha256": "5d1563a730c0ffa8a562fc4b590908100770724805ea9a072910a3a941b2f443",
+   "sha256": "18da0e89fcbac1b9e872aa99a08ec65b96d1ddc767fa02534d2005e249df13ea",
    "rows": [
     {
      "code": "C2982617",
@@ -1652,7 +1736,7 @@
   },
   "BAV199-7-F": {
    "keyword": "BAV199-7-F",
-   "sha256": "d6a425f3c23b2b71cf9cd0b3c3b5eedd60e8f431fe85c55f23c0f1266fdc7968",
+   "sha256": "1357a29e20c7744f43c6147b5ec3caa1c63e969d4248671129b01f3d45683dc4",
    "rows": [
     {
      "code": "C2934850",
@@ -1709,7 +1793,7 @@
      "package": "SOT-23",
      "library": "expand",
      "preferred": false,
-     "stock": 15470,
+     "stock": 15465,
      "min_purchase": 1,
      "loss_number": 5,
      "least_patch": 5,
@@ -1754,7 +1838,7 @@
   },
   "SS14-E3/61T": {
    "keyword": "SS14-E3/61T",
-   "sha256": "a550f0b016bcfe224d0bc6067235241c2b693fcff5bd20a54f50f970d4fd9638",
+   "sha256": "0ab8a6901f4f104dcca7dc902abe24673d80458680de12d88032511054a2a05a",
    "rows": [
     {
      "code": "C2837270",
@@ -1763,7 +1847,7 @@
      "package": "SMA(DO-214AC)",
      "library": "expand",
      "preferred": false,
-     "stock": 800151,
+     "stock": 800031,
      "min_purchase": 1,
      "loss_number": 10,
      "least_patch": 15,
@@ -1907,7 +1991,7 @@
      "package": "SMA(DO-214AC)",
      "library": "expand",
      "preferred": false,
-     "stock": 40685,
+     "stock": 40531,
      "min_purchase": 1,
      "loss_number": 4,
      "least_patch": 5,
@@ -1952,7 +2036,7 @@
   },
   "APG1005SEC/E-T": {
    "keyword": "APG1005SEC/E-T",
-   "sha256": "64bc90b3f64294216ec2a2626e0e30e76f0583e1fa22b762603aa7774c354900",
+   "sha256": "41cc6c06289a945bd0d27b515018e44e921ef9ab4297c7beceb2ab2b2624837d",
    "rows": [
     {
      "code": "C5360599",
@@ -2228,7 +2312,7 @@
   },
   "PZ254V-12-10P": {
    "keyword": "PZ254V-12-10P",
-   "sha256": "846ece64a912c9c53252fb1d93e812bb696177ebaa1adc9ead5b42f96746c223",
+   "sha256": "d5726b1dcfae55c9b32e9278982f24282ce9d4f635c8096c360cac91b7fb6ec5",
    "rows": [
     {
      "code": "C492422",
@@ -2237,7 +2321,7 @@
      "package": "Plugin,P=2.54mm",
      "library": "expand",
      "preferred": false,
-     "stock": 139100,
+     "stock": 138896,
      "min_purchase": 1,
      "loss_number": 0,
      "least_patch": 2,
@@ -2500,199 +2584,199 @@
     }
    ]
   },
-  "1N4148W": {
-   "keyword": "1N4148W",
-   "sha256": "9f7ded1a6021032d31dedfb8f666d5a8e56dc897ec1cf97b8a2c2c2b626de01b",
+  "1N4148W-7-F": {
+   "keyword": "1N4148W-7-F",
+   "sha256": "72a8a9d3e54d43cf0e5738dd9f13bce31228b8c2bd4f217a751423c098d2b197",
    "rows": [
     {
-     "code": "C2099",
+     "code": "C727110",
      "model": "1N4148W",
-     "brand": "Jiangsu Changjing Electronics Technology Co., Ltd.",
+     "brand": "TWGMC",
      "package": "SOD-123",
      "library": "expand",
      "preferred": false,
-     "stock": 920386,
-     "min_purchase": 1,
-     "loss_number": 16,
-     "least_patch": 15,
-     "reel": 3000,
-     "describe": "1.25V@150mA 100V 150mA 1uA@75V 2A 4ns 500mW Standalone SOD-123 Switching Diodes ROHS",
-     "type": "Switching Diodes",
-     "datasheet": "https://www.lcsc.com/datasheet/lcsc_datasheet_1810101111_Jiangsu-Changjing-Electronics-Technology-Co---Ltd--1N4148W_C2099.pdf",
-     "tiers_usd": [
-      [
-       1,
-       499,
-       0.0103
-      ],
-      [
-       500,
-       2999,
-       0.0079
-      ],
-      [
-       3000,
-       5999,
-       0.0069
-      ],
-      [
-       6000,
-       23999,
-       0.0061
-      ],
-      [
-       24000,
-       50999,
-       0.0058
-      ],
-      [
-       51000,
-       -1,
-       0.0056
-      ]
-     ]
-    },
-    {
-     "code": "C77978",
-     "model": "1N4148W-TP",
-     "brand": "MCC(Micro Commercial Components)",
-     "package": "SOD-123",
-     "library": "expand",
-     "preferred": false,
-     "stock": 88898,
-     "min_purchase": 1,
-     "loss_number": 10,
-     "least_patch": 15,
-     "reel": 3000,
-     "describe": "-65℃~+150℃@(Tj) 1.25V@150mA 100V 150mA 1uA@75V 2A 400mW 4ns SOD-123 Switching Diodes ROHS",
-     "type": "Switching Diodes",
-     "datasheet": "https://www.lcsc.com/datasheet/lcsc_datasheet_1811142111_MCC-Micro-Commercial-Components-1N4148W-TP_C77978.pdf",
-     "tiers_usd": [
-      [
-       1,
-       499,
-       0.0126
-      ],
-      [
-       500,
-       2999,
-       0.0104
-      ],
-      [
-       3000,
-       5999,
-       0.0071
-      ],
-      [
-       6000,
-       23999,
-       0.0064
-      ],
-      [
-       24000,
-       50999,
-       0.0058
-      ],
-      [
-       51000,
-       -1,
-       0.0054
-      ]
-     ]
-    },
-    {
-     "code": "C78740",
-     "model": "1N4148WX-TP",
-     "brand": "MCC(Micro Commercial Components)",
-     "package": "SOD-323",
-     "library": "expand",
-     "preferred": false,
-     "stock": 124701,
+     "stock": 260733,
      "min_purchase": 1,
      "loss_number": 10,
      "least_patch": 20,
      "reel": 3000,
-     "describe": "-55℃~+150℃@(Tj) 1 Independent 150mA 1V@50mA 1uA@75V 200mW 2A 4ns 75V SOD-323 Switching Diodes ROHS",
+     "describe": "-55℃~+150℃@(Tj) 100V 1uA 300mA 400mW 4A 8ns Independent SOD-123 Switching Diodes ROHS",
      "type": "Switching Diodes",
-     "datasheet": "https://www.lcsc.com/datasheet/lcsc_datasheet_2410010231_MCC-Micro-Commercial-Components-1N4148WX-TP_C78740.pdf",
+     "datasheet": "https://www.lcsc.com/datasheet/lcsc_datasheet_2008281134_TWGMC-1N4148W_C727110.pdf",
      "tiers_usd": [
       [
        1,
        499,
-       0.0106
+       0.01
       ],
       [
        500,
        2999,
-       0.0083
+       0.0082
       ],
       [
        3000,
        5999,
-       0.0067
+       0.0061
       ],
       [
        6000,
        23999,
-       0.006
+       0.0055
       ],
       [
        24000,
        50999,
-       0.0053
+       0.005
       ],
       [
        51000,
        -1,
-       0.005
+       0.0047
       ]
      ]
     },
     {
-     "code": "C81598",
+     "code": "C908248",
      "model": "1N4148W",
-     "brand": "ST(Semtech)",
+     "brand": "FUXINSEMI",
      "package": "SOD-123",
-     "library": "base",
+     "library": "expand",
      "preferred": false,
-     "stock": 2980429,
+     "stock": 66660,
      "min_purchase": 1,
-     "loss_number": 14,
+     "loss_number": 10,
      "least_patch": 15,
      "reel": 3000,
-     "describe": "150mA 1A 1V@50mA 1uA@75V 400mW 4ns 75V Independent SOD-123 Switching Diodes ROHS",
+     "describe": "-55℃~+150℃@(Tj) 1.25V@150mA 150mA 2.5uA@75V 2A 400mW 75V 8ns Independent SOD-123 Switching Diodes ROHS",
      "type": "Switching Diodes",
-     "datasheet": "https://www.lcsc.com/datasheet/lcsc_datasheet_1811061725_ST-Semtech-1N4148W_C81598.pdf",
+     "datasheet": "https://www.lcsc.com/datasheet/lcsc_datasheet_2010271837_FUXINSEMI-1N4148W_C908248.pdf",
      "tiers_usd": [
       [
        1,
        499,
-       0.0122
+       0.0092
       ],
       [
        500,
        2999,
-       0.0096
+       0.0073
       ],
       [
        3000,
        5999,
-       0.0074
+       0.0059
       ],
       [
        6000,
        23999,
-       0.0065
+       0.0053
       ],
       [
        24000,
        50999,
-       0.0062
+       0.0047
       ],
       [
        51000,
        -1,
-       0.006
+       0.0044
+      ]
+     ]
+    },
+    {
+     "code": "C917030",
+     "model": "1N4148W",
+     "brand": "JSMSEMI",
+     "package": "SOD-123",
+     "library": "expand",
+     "preferred": false,
+     "stock": 1297983,
+     "min_purchase": 1,
+     "loss_number": 16,
+     "least_patch": 20,
+     "reel": 3000,
+     "describe": "-55℃~+150℃ 1.25V@150mA 100V 1uA@75V 300mA 400mW 4A 8ns Standalone SOD-123 Switching Diodes ROHS",
+     "type": "Switching Diodes",
+     "datasheet": "https://www.lcsc.com/datasheet/lcsc_datasheet_2308071513_JSMSEMI-1N4148W_C917030.pdf",
+     "tiers_usd": [
+      [
+       1,
+       999,
+       0.0068
+      ],
+      [
+       1000,
+       2999,
+       0.0052
+      ],
+      [
+       3000,
+       8999,
+       0.0042
+      ],
+      [
+       9000,
+       44999,
+       0.0037
+      ],
+      [
+       45000,
+       89999,
+       0.0035
+      ],
+      [
+       90000,
+       -1,
+       0.0034
+      ]
+     ]
+    },
+    {
+     "code": "C5381435",
+     "model": "1N4148W",
+     "brand": "FOSAN",
+     "package": "SOD-123",
+     "library": "expand",
+     "preferred": false,
+     "stock": 372769,
+     "min_purchase": 1,
+     "loss_number": 4,
+     "least_patch": 15,
+     "reel": 3000,
+     "describe": "-50℃~+150℃ 1 Independent 1.25V@150mA 1uA@75V 200mA 350mW 75V SOD-123 Switching Diodes ROHS",
+     "type": "Switching Diodes",
+     "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2303300930_FOSAN-1N4148W_C5381435.pdf",
+     "tiers_usd": [
+      [
+       1,
+       999,
+       0.0064
+      ],
+      [
+       1000,
+       2999,
+       0.005
+      ],
+      [
+       3000,
+       8999,
+       0.0043
+      ],
+      [
+       9000,
+       50999,
+       0.0038
+      ],
+      [
+       51000,
+       98999,
+       0.0035
+      ],
+      [
+       99000,
+       -1,
+       0.0032
       ]
      ]
     },
@@ -2703,7 +2787,7 @@
      "package": "SOD-123",
      "library": "expand",
      "preferred": false,
-     "stock": 8153,
+     "stock": 8418,
      "min_purchase": 1,
      "loss_number": 10,
      "least_patch": 20,
@@ -2745,962 +2829,134 @@
      ]
     },
     {
-     "code": "C84367",
-     "model": "1N4148W",
-     "brand": "MDD(Microdiode Semiconductor)",
+     "code": "C9900323121",
+     "model": "1N4148W-7-F",
+     "brand": "JLCPCB Assembly",
      "package": "SOD-123",
      "library": "expand",
      "preferred": false,
-     "stock": 911445,
-     "min_purchase": 1,
-     "loss_number": 12,
+     "stock": 0,
+     "min_purchase": 443,
+     "loss_number": 4,
      "least_patch": 15,
      "reel": 3000,
-     "describe": "-55℃~+150℃ 1.25V@150mA 100V 150mA 25nA@20V 400mW 4ns Independent SOD-123 Switching Diodes ROHS",
-     "type": "Switching Diodes",
-     "datasheet": "https://www.lcsc.com/datasheet/lcsc_datasheet_2407291942_MDD-Microdiode-Semiconductor-1N4148W_C84367.pdf",
+     "describe": "SOD-123 SMT ROHS",
+     "type": "SMT",
+     "datasheet": "",
      "tiers_usd": [
       [
        1,
-       499,
-       0.0102
+       99,
+       0.0396
       ],
       [
-       500,
-       2999,
-       0.0088
-      ],
-      [
-       3000,
-       5999,
-       0.0051
-      ],
-      [
-       6000,
-       23999,
-       0.0046
-      ],
-      [
-       24000,
-       50999,
-       0.0042
-      ],
-      [
-       51000,
+       100,
        -1,
-       0.004
+       0.0204
       ]
      ]
     },
     {
-     "code": "C89641",
-     "model": "1N4148W",
-     "brand": "Changzhou Starsea Elec",
+     "code": "C42458951",
+     "model": "1N4148W-7-F-CN",
+     "brand": "ChipNobo",
      "package": "SOD-123",
      "library": "expand",
      "preferred": false,
-     "stock": 3053,
-     "min_purchase": 1,
-     "loss_number": 10,
-     "least_patch": 15,
-     "reel": 3000,
-     "describe": "1 Independent 1.25V@150mA 150mA 1uA@75V 2A 400mW 4ns 75V SOD-123 Switching Diodes ROHS",
-     "type": "Switching Diodes",
-     "datasheet": "https://www.lcsc.com/datasheet/lcsc_datasheet_1809191954_Changzhou-Starsea-Elec-1N4148W_C89641.pdf",
-     "tiers_usd": [
-      [
-       1,
-       499,
-       0.0109
-      ],
-      [
-       500,
-       2999,
-       0.0085
-      ],
-      [
-       3000,
-       5999,
-       0.007
-      ],
-      [
-       6000,
-       23999,
-       0.0062
-      ],
-      [
-       24000,
-       50999,
-       0.0055
-      ],
-      [
-       51000,
-       -1,
-       0.0051
-      ]
-     ]
-    },
-    {
-     "code": "C108804",
-     "model": "1N4148WL",
-     "brand": "Shandong Jingdao Microelectronics",
-     "package": "SOD-123F",
-     "library": "expand",
-     "preferred": false,
-     "stock": 21207,
-     "min_purchase": 1,
-     "loss_number": 10,
-     "least_patch": 20,
-     "reel": 3000,
-     "describe": "-55℃~+150℃ 1.5V@300mA 100V 1uA@75V 300mA 400mW 4A 8ns Standalone SOD-123F Switching Diodes ROHS",
-     "type": "Switching Diodes",
-     "datasheet": "https://www.lcsc.com/datasheet/lcsc_datasheet_1810181726_Shandong-Jingdao-Microelectronics-1N4148WL_C108804.pdf",
-     "tiers_usd": [
-      [
-       1,
-       499,
-       0.0111
-      ],
-      [
-       500,
-       2999,
-       0.0087
-      ],
-      [
-       3000,
-       5999,
-       0.0074
-      ],
-      [
-       6000,
-       23999,
-       0.0066
-      ],
-      [
-       24000,
-       50999,
-       0.0059
-      ],
-      [
-       51000,
-       -1,
-       0.0056
-      ]
-     ]
-    },
-    {
-     "code": "C109203",
-     "model": "1N4148W",
-     "brand": "Shikues",
-     "package": "SOD-123",
-     "library": "expand",
-     "preferred": false,
-     "stock": 365763,
-     "min_purchase": 1,
-     "loss_number": 10,
-     "least_patch": 20,
-     "reel": 3000,
-     "describe": "1.25V@150mA 150mA 1uA@75V 2A 4ns 500mW 75V Independent SOD-123 Switching Diodes ROHS",
-     "type": "Switching Diodes",
-     "datasheet": "https://www.lcsc.com/datasheet/lcsc_datasheet_1811131721_Shikues-1N4148W_C109203.pdf",
-     "tiers_usd": [
-      [
-       1,
-       499,
-       0.0116
-      ],
-      [
-       500,
-       2999,
-       0.0094
-      ],
-      [
-       3000,
-       5999,
-       0.0072
-      ],
-      [
-       6000,
-       23999,
-       0.0065
-      ],
-      [
-       24000,
-       50999,
-       0.0058
-      ],
-      [
-       51000,
-       -1,
-       0.0055
-      ]
-     ]
-    },
-    {
-     "code": "C112342",
-     "model": "1N4148W-13-F",
-     "brand": "Diodes Incorporated",
-     "package": "SOD-123",
-     "library": "expand",
-     "preferred": false,
-     "stock": 4,
-     "min_purchase": 28,
-     "loss_number": 8,
-     "least_patch": 5,
-     "reel": 10000,
-     "describe": "-65℃~+150℃@(Tj) 1.25V@150mA 100V 1uA@75V 300mA 4ns Independent SOD-123 Switching Diodes ROHS",
-     "type": "Switching Diodes",
-     "datasheet": "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_Diodes-Incorporated-1N4148W-13-F_C112342.pdf",
-     "tiers_usd": [
-      [
-       1,
-       49,
-       0.325
-      ],
-      [
-       50,
-       149,
-       0.261
-      ],
-      [
-       150,
-       499,
-       0.2337
-      ],
-      [
-       500,
-       2499,
-       0.1995
-      ],
-      [
-       2500,
-       4999,
-       0.1843
-      ],
-      [
-       5000,
-       -1,
-       0.1752
-      ]
-     ]
-    },
-    {
-     "code": "C117823",
-     "model": "1N4148W-HE3-08",
-     "brand": "Vishay Intertech",
-     "package": "SOD-123",
-     "library": "expand",
-     "preferred": false,
-     "stock": 333042,
-     "min_purchase": 1,
-     "loss_number": 8,
-     "least_patch": 15,
-     "reel": 3000,
-     "describe": "1 Independent 1.2V@100mA 100uA@100V 150mA 2A 350mW 4ns 75V SOD-123 Switching Diodes ROHS",
-     "type": "Switching Diodes",
-     "datasheet": "https://www.lcsc.com/datasheet/lcsc_datasheet_2104091804_Vishay-Intertech-1N4148W-HE3-08_C117823.pdf",
-     "tiers_usd": [
-      [
-       1,
-       199,
-       0.0264
-      ],
-      [
-       200,
-       599,
-       0.0228
-      ],
-      [
-       600,
-       2999,
-       0.0211
-      ],
-      [
-       3000,
-       8999,
-       0.0199
-      ],
-      [
-       9000,
-       20999,
-       0.0188
-      ],
-      [
-       21000,
-       -1,
-       0.0183
-      ]
-     ]
-    },
-    {
-     "code": "C129869",
-     "model": "1N4148W",
-     "brand": "DIYI Elec Tech",
-     "package": "SOD-123",
-     "library": "expand",
-     "preferred": false,
-     "stock": 4,
-     "min_purchase": 1,
-     "loss_number": 10,
-     "least_patch": 20,
-     "reel": 3000,
-     "describe": "-55℃~+150℃ 1 Independent 100V 150mA 1V@10mA 2A 400mW 4ns 5uA@75V SOD-123 Switching Diodes ROHS",
-     "type": "Switching Diodes",
-     "datasheet": "https://www.lcsc.com/datasheet/lcsc_datasheet_1809211422_DIYI-Elec-Tech-1N4148W_C129869.pdf",
-     "tiers_usd": [
-      [
-       1,
-       499,
-       0.0117
-      ],
-      [
-       500,
-       2999,
-       0.0092
-      ],
-      [
-       3000,
-       5999,
-       0.0071
-      ],
-      [
-       6000,
-       23999,
-       0.0063
-      ],
-      [
-       24000,
-       50999,
-       0.0056
-      ],
-      [
-       51000,
-       -1,
-       0.0052
-      ]
-     ]
-    },
-    {
-     "code": "C176288",
-     "model": "1N4148W",
-     "brand": "SMC(Sangdest Microelectronicstronic (Nanjing))",
-     "package": "SOD-123",
-     "library": "expand",
-     "preferred": false,
-     "stock": 10091,
-     "min_purchase": 1,
-     "loss_number": 8,
-     "least_patch": 15,
-     "reel": 3000,
-     "describe": "-55℃~+125℃@(Tj) 1.25V@150mA 150mA 2.5uA@75V 2A 400mW 4ns 75V Independent SOD-123 Switching Diodes ROHS",
-     "type": "Switching Diodes",
-     "datasheet": "https://www.lcsc.com/datasheet/lcsc_datasheet_1810191413_SMC-Sangdest-Microelectronicstronic--Nanjing-1N4148W_C176288.pdf",
-     "tiers_usd": [
-      [
-       1,
-       199,
-       0.0246
-      ],
-      [
-       200,
-       599,
-       0.0194
-      ],
-      [
-       600,
-       2999,
-       0.0165
-      ],
-      [
-       3000,
-       8999,
-       0.0139
-      ],
-      [
-       9000,
-       20999,
-       0.0124
-      ],
-      [
-       21000,
-       -1,
-       0.0116
-      ]
-     ]
-    },
-    {
-     "code": "C179717",
-     "model": "1N4148W",
-     "brand": "HT(Shenzhen Jinyu Semicon)",
-     "package": "SOD-123",
-     "library": "expand",
-     "preferred": false,
-     "stock": 1820,
-     "min_purchase": 1,
-     "loss_number": 10,
-     "least_patch": 15,
-     "reel": 3000,
-     "describe": "1.25V@150mA 100V 150mA 1uA@75V 2A 4ns 500mW Independent SOD-123 Switching Diodes ROHS",
-     "type": "Switching Diodes",
-     "datasheet": "https://datasheet.lcsc.com/lcsc/1810201711_HT-Shenzhen-Jinyu-Semicon-1N4148W_C179717.pdf",
-     "tiers_usd": [
-      [
-       1,
-       499,
-       0.0102
-      ],
-      [
-       500,
-       2999,
-       0.0081
-      ],
-      [
-       3000,
-       5999,
-       0.0069
-      ],
-      [
-       6000,
-       23999,
-       0.0062
-      ],
-      [
-       24000,
-       50999,
-       0.0056
-      ],
-      [
-       51000,
-       -1,
-       0.0053
-      ]
-     ]
-    },
-    {
-     "code": "C181134",
-     "model": "1N4148W-T4",
-     "brand": "Guangdong Hottech",
-     "package": "SOD-123",
-     "library": "expand",
-     "preferred": false,
-     "stock": 234076,
-     "min_purchase": 1,
-     "loss_number": 10,
-     "least_patch": 15,
-     "reel": 3000,
-     "describe": "1.25V@150mA 150mA 1uA@75V 2A 4ns 500mW 75V Standalone SOD-123 Switching Diodes ROHS",
-     "type": "Switching Diodes",
-     "datasheet": "https://www.lcsc.com/datasheet/lcsc_datasheet_1809211232_Guangdong-Hottech-1N4148W-T4_C181134.pdf",
-     "tiers_usd": [
-      [
-       1,
-       49,
-       0.0066
-      ],
-      [
-       50,
-       149,
-       0.0059
-      ],
-      [
-       150,
-       499,
-       0.0055
-      ],
-      [
-       500,
-       2999,
-       0.0053
-      ],
-      [
-       3000,
-       5999,
-       0.0046
-      ],
-      [
-       6000,
-       -1,
-       0.0044
-      ]
-     ]
-    },
-    {
-     "code": "C191428",
-     "model": "1N4148W-E3-18",
-     "brand": "Vishay Intertech",
-     "package": "SOD-123",
-     "library": "expand",
-     "preferred": false,
-     "stock": 7132,
-     "min_purchase": 1,
-     "loss_number": 8,
-     "least_patch": 20,
-     "reel": 10000,
-     "describe": "1 Independent 1.2V@100mA 100uA@100V 150mA 2A 350mW 4ns 75V SOD-123 Switching Diodes ROHS",
-     "type": "Switching Diodes",
-     "datasheet": "https://www.lcsc.com/datasheet/lcsc_datasheet_1811151440_Vishay-Intertech-1N4148W-E3-18_C191428.pdf",
-     "tiers_usd": [
-      [
-       1,
-       49,
-       0.0676
-      ],
-      [
-       50,
-       149,
-       0.0551
-      ],
-      [
-       150,
-       499,
-       0.0487
-      ],
-      [
-       500,
-       2499,
-       0.044
-      ],
-      [
-       2500,
-       4999,
-       0.0403
-      ],
-      [
-       5000,
-       -1,
-       0.0342
-      ]
-     ]
-    },
-    {
-     "code": "C241939",
-     "model": "1N4148W-E3-08",
-     "brand": "Vishay Intertech",
-     "package": "SOD-123",
-     "library": "expand",
-     "preferred": false,
-     "stock": 94143,
-     "min_purchase": 1,
-     "loss_number": 8,
-     "least_patch": 20,
-     "reel": 3000,
-     "describe": "1 Independent 1.2V@100mA 100uA@100V 150mA 2A 350mW 4ns 75V SOD-123 Switching Diodes ROHS",
-     "type": "Switching Diodes",
-     "datasheet": "https://www.lcsc.com/datasheet/lcsc_datasheet_1811141522_Vishay-Intertech-1N4148W-E3-08_C241939.pdf",
-     "tiers_usd": [
-      [
-       1,
-       49,
-       0.0666
-      ],
-      [
-       50,
-       149,
-       0.0538
-      ],
-      [
-       150,
-       499,
-       0.0474
-      ],
-      [
-       500,
-       2999,
-       0.0425
-      ],
-      [
-       3000,
-       5999,
-       0.0339
-      ],
-      [
-       6000,
-       -1,
-       0.032
-      ]
-     ]
-    },
-    {
-     "code": "C305437",
-     "model": "1N4148W",
-     "brand": "Foshan Blue Rocket Elec",
-     "package": "SOD-123",
-     "library": "expand",
-     "preferred": false,
-     "stock": 10339,
+     "stock": 5169,
      "min_purchase": 1,
      "loss_number": 4,
      "least_patch": 15,
      "reel": 3000,
-     "describe": "150mA 1V@10mA 25nA@20V 2A 400mW 75V 8ns Independent SOD-123 Switching Diodes ROHS",
+     "describe": "SOD-123 Switching Diodes ROHS",
      "type": "Switching Diodes",
-     "datasheet": "https://www.lcsc.com/datasheet/lcsc_datasheet_1810311521_Foshan-Blue-Rocket-Elec-1N4148W_C305437.pdf",
-     "tiers_usd": [
-      [
-       1,
-       499,
-       0.0142
-      ],
-      [
-       500,
-       2999,
-       0.011
-      ],
-      [
-       3000,
-       5999,
-       0.0093
-      ],
-      [
-       6000,
-       23999,
-       0.0083
-      ],
-      [
-       24000,
-       50999,
-       0.0073
-      ],
-      [
-       51000,
-       -1,
-       0.0069
-      ]
-     ]
-    },
-    {
-     "code": "C306858",
-     "model": "1N4148W-2",
-     "brand": "BORN",
-     "package": "SOD-123",
-     "library": "expand",
-     "preferred": false,
-     "stock": 4210,
-     "min_purchase": 1,
-     "loss_number": 10,
-     "least_patch": 15,
-     "reel": 3000,
-     "describe": "1.25V@100mA 150mA 2A 4ns 500mW 5uA@75V 75V Independent SOD-123 Switching Diodes ROHS",
-     "type": "Switching Diodes",
-     "datasheet": "https://www.lcsc.com/datasheet/lcsc_datasheet_1810140923_BORN-1N4148W-2_C306858.pdf",
-     "tiers_usd": [
-      [
-       1,
-       499,
-       0.0104
-      ],
-      [
-       500,
-       2999,
-       0.0081
-      ],
-      [
-       3000,
-       5999,
-       0.0065
-      ],
-      [
-       6000,
-       23999,
-       0.0057
-      ],
-      [
-       24000,
-       50999,
-       0.0051
-      ],
-      [
-       51000,
-       -1,
-       0.0047
-      ]
-     ]
-    },
-    {
-     "code": "C369920",
-     "model": "1N4148W",
-     "brand": "KEXIN",
-     "package": "SOD-123FL",
-     "library": "expand",
-     "preferred": false,
-     "stock": 2277,
-     "min_purchase": 1,
-     "loss_number": 10,
-     "least_patch": 20,
-     "reel": 3000,
-     "describe": "1 Independent 1.25V@150mA 100V 150mA 1uA@75V 2A 4ns 500mW SOD-123FL Switching Diodes ROHS",
-     "type": "Switching Diodes",
-     "datasheet": "https://www.lcsc.com/datasheet/lcsc_datasheet_1912111437_KEXIN-1N4148W_C369920.pdf",
-     "tiers_usd": [
-      [
-       1,
-       499,
-       0.0089
-      ],
-      [
-       500,
-       2999,
-       0.0069
-      ],
-      [
-       3000,
-       5999,
-       0.0054
-      ],
-      [
-       6000,
-       23999,
-       0.0047
-      ],
-      [
-       24000,
-       50999,
-       0.0042
-      ],
-      [
-       51000,
-       -1,
-       0.0039
-      ]
-     ]
-    },
-    {
-     "code": "C380927",
-     "model": "1N4148WG",
-     "brand": "Galaxy Microelectronics",
-     "package": "SOD-123",
-     "library": "expand",
-     "preferred": false,
-     "stock": 845,
-     "min_purchase": 1,
-     "loss_number": 10,
-     "least_patch": 20,
-     "reel": 3000,
-     "describe": "-65℃~+150℃@(Tj) 1.25V@150mA 2.5uA@75V 200mA 2A 350mW 4ns 75V Independent SOD-123 Switching Diodes ROHS",
-     "type": "Switching Diodes",
-     "datasheet": "https://datasheet.lcsc.com/lcsc/1912111437_Galaxy-1N4148WG_C380927.pdf",
-     "tiers_usd": [
-      [
-       1,
-       499,
-       0.0148
-      ],
-      [
-       500,
-       2999,
-       0.0113
-      ],
-      [
-       3000,
-       5999,
-       0.0093
-      ],
-      [
-       6000,
-       23999,
-       0.0081
-      ],
-      [
-       24000,
-       50999,
-       0.0071
-      ],
-      [
-       51000,
-       -1,
-       0.0066
-      ]
-     ]
-    },
-    {
-     "code": "C391324",
-     "model": "1N4148W_R1_00001",
-     "brand": "PANJIT International",
-     "package": "SOD-123",
-     "library": "expand",
-     "preferred": false,
-     "stock": 75237,
-     "min_purchase": 1,
-     "loss_number": 10,
-     "least_patch": 20,
-     "reel": 3000,
-     "describe": "-55℃~+150℃ 1 Independent 1.25V@150mA 2.5uA@75V 200mA 410mW 4A 4ns 75V SOD-123 Switching Diodes ROHS",
-     "type": "Switching Diodes",
-     "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2302061909_PANJIT-International-1N4148W-R1-00001_C391324.pdf",
-     "tiers_usd": [
-      [
-       1,
-       499,
-       0.0146
-      ],
-      [
-       500,
-       2999,
-       0.0115
-      ],
-      [
-       3000,
-       5999,
-       0.0098
-      ],
-      [
-       6000,
-       23999,
-       0.0087
-      ],
-      [
-       24000,
-       50999,
-       0.0078
-      ],
-      [
-       51000,
-       -1,
-       0.0073
-      ]
-     ]
-    },
-    {
-     "code": "C393414",
-     "model": "1N4148W-AU_R1_00001",
-     "brand": "PANJIT International",
-     "package": "SOD-123",
-     "library": "expand",
-     "preferred": false,
-     "stock": 342,
-     "min_purchase": 1,
-     "loss_number": 8,
-     "least_patch": 20,
-     "reel": 3000,
-     "describe": "-55℃~+150℃@(Tj) 1.25V@150mA 2.5uA@75V 200mA 410mW 4A 4ns 75V Independent SOD-123 Switching Diodes ROHS",
-     "type": "Switching Diodes",
-     "datasheet": "https://www.lcsc.com/datasheet/lcsc_datasheet_1912111437_PANJIT-International-1N4148W-AU-R1-00001_C393414.pdf",
-     "tiers_usd": [
-      [
-       1,
-       199,
-       0.0313
-      ],
-      [
-       200,
-       599,
-       0.0261
-      ],
-      [
-       600,
-       2999,
-       0.0232
-      ],
-      [
-       3000,
-       8999,
-       0.0146
-      ],
-      [
-       9000,
-       20999,
-       0.0131
-      ],
-      [
-       21000,
-       -1,
-       0.0122
-      ]
-     ]
-    },
-    {
-     "code": "C402213",
-     "model": "1N4148W",
-     "brand": "LGE",
-     "package": "SOD-123",
-     "library": "expand",
-     "preferred": false,
-     "stock": 42033,
-     "min_purchase": 1,
-     "loss_number": 10,
-     "least_patch": 20,
-     "reel": 3000,
-     "describe": "-65℃~+150℃@(Tj) 1 Independent 1.25V@150mA 150mA 2.5uA@75V 2A 350mW 4ns 75V SOD-123 Switching Diodes ROHS",
-     "type": "Switching Diodes",
-     "datasheet": "https://www.lcsc.com/datasheet/lcsc_datasheet_1912111437_LGE-1N4148W_C402213.pdf",
-     "tiers_usd": [
-      [
-       1,
-       499,
-       0.0118
-      ],
-      [
-       500,
-       2999,
-       0.0092
-      ],
-      [
-       3000,
-       5999,
-       0.0075
-      ],
-      [
-       6000,
-       23999,
-       0.0066
-      ],
-      [
-       24000,
-       50999,
-       0.0059
-      ],
-      [
-       51000,
-       -1,
-       0.0055
-      ]
-     ]
-    },
-    {
-     "code": "C444720",
-     "model": "1N4148W",
-     "brand": "Slkor(SLKORMICRO Elec.)",
-     "package": "SOD-123",
-     "library": "expand",
-     "preferred": false,
-     "stock": 401388,
-     "min_purchase": 1,
-     "loss_number": 10,
-     "least_patch": 20,
-     "reel": 3000,
-     "describe": "-65℃~+150℃@(Tj) 1 Independent 150mA 1V 2A 410mW 4ns 5uA 75V SOD-123 Switching Diodes ROHS",
-     "type": "Switching Diodes",
-     "datasheet": "https://www.lcsc.com/datasheet/lcsc_datasheet_1912111437_Slkor-SLKORMICRO-Elec--1N4148W_C444720.pdf",
+     "datasheet": "",
      "tiers_usd": [
       [
        1,
        999,
-       0.0088
+       0.0067
       ],
       [
        1000,
        2999,
-       0.007
+       0.0051
       ],
       [
        3000,
        8999,
-       0.0052
+       0.0042
       ],
       [
        9000,
        50999,
-       0.0046
+       0.0037
       ],
       [
        51000,
        98999,
-       0.0041
+       0.0035
       ],
       [
        99000,
        -1,
-       0.0039
+       0.0033
+      ]
+     ]
+    },
+    {
+     "code": "C9900318251",
+     "model": "D/CD/1N4148W-7-F/GOOD-ARK/100V/0.3A/SOD-123",
+     "brand": "JLCPCB Assembly",
+     "package": "SOD-123",
+     "library": "expand",
+     "preferred": false,
+     "stock": 0,
+     "min_purchase": 10,
+     "loss_number": 4,
+     "least_patch": 5,
+     "reel": 10,
+     "describe": "SOD-123 SMT ROHS",
+     "type": "SMT",
+     "datasheet": "",
+     "tiers_usd": [
+      [
+       1,
+       99,
+       0.0396
+      ],
+      [
+       100,
+       -1,
+       0.0204
+      ]
+     ]
+    },
+    {
+     "code": "C9900318910",
+     "model": "MMSD4148T1G(200mA-100V)/1N4148W-7-F(300mA-100V)/1N4148W(200mA-100V)",
+     "brand": "JLCPCB Assembly",
+     "package": "SOD-123",
+     "library": "expand",
+     "preferred": false,
+     "stock": 0,
+     "min_purchase": 443,
+     "loss_number": 4,
+     "least_patch": 15,
+     "reel": 3000,
+     "describe": "SOD-123 SMT ROHS",
+     "type": "SMT",
+     "datasheet": "",
+     "tiers_usd": [
+      [
+       1,
+       99,
+       0.0396
+      ],
+      [
+       100,
+       -1,
+       0.0204
       ]
      ]
     }
@@ -3708,7 +2964,7 @@
   },
   "AC1210FR-07499RL": {
    "keyword": "AC1210FR-07499RL",
-   "sha256": "82402d0f3be22ba86f84613570956d60d6ca223fc915cecc5caabd6e19ddff94",
+   "sha256": "b8b5b6b8aafd9078fcdcd3e6ed31fd3e2dca7cc0aad846817c4d5d27d0ae77ae",
    "rows": [
     {
      "code": "C230259",
@@ -3762,7 +3018,7 @@
   },
   "PTV09A-4025F-B103": {
    "keyword": "PTV09A-4025F-B103",
-   "sha256": "9885f0e7bc7b1ede43bbf29c13f97707d17aec68bfdebdfdcc05d8395db3f05e",
+   "sha256": "b46c1de16c90b316a7eb76f160cb3c805c258076d0209a5847d1e34eefb08460",
    "rows": [
     {
      "code": "C7262626",
@@ -3816,7 +3072,7 @@
   },
   "RT0603BRD07100KL": {
    "keyword": "RT0603BRD07100KL",
-   "sha256": "7e1fff982b5602b0d07eb5b984953caab1caea9fac823f0be3651ab1c9919adc",
+   "sha256": "80d829f78fe1fb2a41cb9ace921307d31ab2be117143665364ec5042c08b131f",
    "rows": [
     {
      "code": "C122538",
@@ -3825,7 +3081,7 @@
      "package": "0603",
      "library": "expand",
      "preferred": false,
-     "stock": 740259,
+     "stock": 737385,
      "min_purchase": 1,
      "loss_number": 8,
      "least_patch": 20,
@@ -3870,7 +3126,7 @@
   },
   "XL-1005UWC": {
    "keyword": "XL-1005UWC",
-   "sha256": "2d106c383b1b2ab9df19c502e98f782296854a6131bfa8f274f2db7216afecd3",
+   "sha256": "e8a4da05374aa0f0f6544abd1c160fed10ede4ebc2e970b028191a50256dafc4",
    "rows": [
     {
      "code": "C20613596",
@@ -3879,7 +3135,7 @@
      "package": "0402",
      "library": "expand",
      "preferred": false,
-     "stock": 371647,
+     "stock": 367641,
      "min_purchase": 1,
      "loss_number": 16,
      "least_patch": 20,
@@ -4058,7 +3314,7 @@
   },
   "RT0805BRD07101KL": {
    "keyword": "RT0805BRD07101KL",
-   "sha256": "abfc9840d068498320f3a48d43887f984b2af0eb124feb2cf09e4f509357b7ae",
+   "sha256": "604f0220a07e3c64292cde1391e86f3c311b326467521bbc5ab89437dce4e542",
    "rows": [
     {
      "code": "C7302896",
@@ -4110,9 +3366,2511 @@
     }
    ]
   },
+  "AO3401A": {
+   "keyword": "AO3401A",
+   "sha256": "863a2056db296283d0a86dc5b811bd1be95a38b61c3ea97c317f0c53848a3a5d",
+   "rows": [
+    {
+     "code": "C15127",
+     "model": "AO3401A",
+     "brand": "Alpha & Omega Semicon",
+     "package": "SOT-23",
+     "library": "base",
+     "preferred": false,
+     "stock": 1728686,
+     "min_purchase": 1,
+     "loss_number": 4,
+     "least_patch": 5,
+     "reel": 3000,
+     "describe": "1 P-Channel 14nC@10V 30V 47mΩ@10V、60mΩ@4.5V、85mΩ@2.5V 4A 55pF 645pF 80pF 900mV SOT-23 MOSFETs ROHS",
+     "type": "MOSFETs",
+     "datasheet": "https://www.lcsc.com/datasheet/lcsc_datasheet_2412061733_Alpha---Omega-Semicon-AO3401A_C15127.pdf",
+     "tiers_usd": [
+      [
+       1,
+       49,
+       0.0788
+      ],
+      [
+       50,
+       149,
+       0.0621
+      ],
+      [
+       150,
+       499,
+       0.0536
+      ],
+      [
+       500,
+       2999,
+       0.0465
+      ],
+      [
+       3000,
+       5999,
+       0.044
+      ],
+      [
+       6000,
+       -1,
+       0.0424
+      ]
+     ]
+    },
+    {
+     "code": "C306862",
+     "model": "AO3401A",
+     "brand": "BORN",
+     "package": "SOT-23",
+     "library": "expand",
+     "preferred": false,
+     "stock": 119038,
+     "min_purchase": 1,
+     "loss_number": 4,
+     "least_patch": 5,
+     "reel": 3000,
+     "describe": "1 P-Channel 1.4W 115pF 2V 30V 4.2A 85mΩ@2.5V 954pF P-Channel SOT-23 MOSFETs ROHS",
+     "type": "MOSFETs",
+     "datasheet": "https://www.lcsc.com/datasheet/lcsc_datasheet_1912111437_BORN-AO3401A_C306862.pdf",
+     "tiers_usd": [
+      [
+       1,
+       199,
+       0.0642
+      ],
+      [
+       200,
+       599,
+       0.0535
+      ],
+      [
+       600,
+       2999,
+       0.0482
+      ],
+      [
+       3000,
+       8999,
+       0.0336
+      ],
+      [
+       9000,
+       20999,
+       0.0305
+      ],
+      [
+       21000,
+       -1,
+       0.0289
+      ]
+     ]
+    },
+    {
+     "code": "C347476",
+     "model": "AO3401A",
+     "brand": "UMW(Youtai Semiconductor Co., Ltd.)",
+     "package": "SOT-23",
+     "library": "expand",
+     "preferred": false,
+     "stock": 1017427,
+     "min_purchase": 1,
+     "loss_number": 8,
+     "least_patch": 10,
+     "reel": 3000,
+     "describe": "-55℃~+150℃ 1 P-Channel 1.3V 1.4W 115pF 30V 4.2A 50mΩ@10V 77pF 9.4nC@4.5V 954pF P-Channel SOT-23 MOSFETs ROHS",
+     "type": "MOSFETs",
+     "datasheet": "https://www.lcsc.com/datasheet/lcsc_datasheet_2411121106_UMW-Youtai-Semiconductor-Co---Ltd--AO3401A_C347476.pdf",
+     "tiers_usd": [
+      [
+       1,
+       199,
+       0.0316
+      ],
+      [
+       200,
+       599,
+       0.0235
+      ],
+      [
+       600,
+       2999,
+       0.0197
+      ],
+      [
+       3000,
+       8999,
+       0.017
+      ],
+      [
+       9000,
+       20999,
+       0.0159
+      ],
+      [
+       21000,
+       -1,
+       0.0152
+      ]
+     ]
+    },
+    {
+     "code": "C693260",
+     "model": "AO3401A-VB",
+     "brand": "VBsemi Elec",
+     "package": "SOT-23(TO-236)",
+     "library": "expand",
+     "preferred": false,
+     "stock": 1245,
+     "min_purchase": 1,
+     "loss_number": 2,
+     "least_patch": 5,
+     "reel": 3000,
+     "describe": "-55℃~+150℃ 1 P-Channel 1.295nF 130pF 150pF 2.5W 24nC@10V 2V 30V 46mΩ@10V 5.6A P-Channel SOT-23(TO-236) MOSFETs ROHS",
+     "type": "MOSFETs",
+     "datasheet": "https://www.lcsc.com/datasheet/lcsc_datasheet_2408051412_VBsemi-Elec-AO3401A-VB_C693260.pdf",
+     "tiers_usd": [
+      [
+       1,
+       49,
+       0.1106
+      ],
+      [
+       50,
+       149,
+       0.0899
+      ],
+      [
+       150,
+       499,
+       0.0795
+      ],
+      [
+       500,
+       2999,
+       0.0718
+      ],
+      [
+       3000,
+       5999,
+       0.0489
+      ],
+      [
+       6000,
+       -1,
+       0.0458
+      ]
+     ]
+    },
+    {
+     "code": "C727156",
+     "model": "AO3401",
+     "brand": "TWGMC",
+     "package": "SOT-23",
+     "library": "expand",
+     "preferred": false,
+     "stock": 511269,
+     "min_purchase": 1,
+     "loss_number": 6,
+     "least_patch": 5,
+     "reel": 3000,
+     "describe": "-55℃~+150℃ 1 P-Channel 1.3V 115pF 30V 350mW 4.2A 65mΩ@10V 77pF 954pF P-Channel SOT-23 MOSFETs ROHS",
+     "type": "MOSFETs",
+     "datasheet": "https://www.lcsc.com/datasheet/lcsc_datasheet_2008301206_TWGMC-AO3401_C727156.pdf",
+     "tiers_usd": [
+      [
+       1,
+       199,
+       0.0406
+      ],
+      [
+       200,
+       599,
+       0.0328
+      ],
+      [
+       600,
+       2999,
+       0.0292
+      ],
+      [
+       3000,
+       8999,
+       0.0194
+      ],
+      [
+       9000,
+       20999,
+       0.0184
+      ],
+      [
+       21000,
+       -1,
+       0.0176
+      ]
+     ]
+    },
+    {
+     "code": "C2926127",
+     "model": "FS3401",
+     "brand": "FOSAN",
+     "package": "SOT-23-3L",
+     "library": "expand",
+     "preferred": false,
+     "stock": 1110,
+     "min_purchase": 1,
+     "loss_number": 4,
+     "least_patch": 5,
+     "reel": 3000,
+     "describe": "-55℃~+150℃ 1 P-Channel 1.5W 2V 30V 4.5A 85mΩ@2.5V 954pF P-Channel SOT-23-3L MOSFETs ROHS",
+     "type": "MOSFETs",
+     "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2112031830_FOSAN-FS3401_C2926127.pdf",
+     "tiers_usd": [
+      [
+       1,
+       199,
+       0.0367
+      ],
+      [
+       200,
+       599,
+       0.029
+      ],
+      [
+       600,
+       2999,
+       0.0248
+      ],
+      [
+       3000,
+       8999,
+       0.0214
+      ],
+      [
+       9000,
+       20999,
+       0.0191
+      ],
+      [
+       21000,
+       -1,
+       0.018
+      ]
+     ]
+    },
+    {
+     "code": "C2936839",
+     "model": "FS3401M",
+     "brand": "FOSAN",
+     "package": "SOT-23",
+     "library": "expand",
+     "preferred": false,
+     "stock": 37267,
+     "min_purchase": 1,
+     "loss_number": 5,
+     "least_patch": 10,
+     "reel": 3000,
+     "describe": "-55℃~+150℃ 1 P-Channel 1.4W 2V 30V 4.1A 50mΩ@10V 954pF P-Channel SOT-23 MOSFETs ROHS",
+     "type": "MOSFETs",
+     "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2201121800_FOSAN-FS3401M_C2936839.pdf",
+     "tiers_usd": [
+      [
+       1,
+       199,
+       0.0228
+      ],
+      [
+       200,
+       599,
+       0.0199
+      ],
+      [
+       600,
+       2999,
+       0.0183
+      ],
+      [
+       3000,
+       8999,
+       0.0173
+      ],
+      [
+       9000,
+       20999,
+       0.0165
+      ],
+      [
+       21000,
+       -1,
+       0.016
+      ]
+     ]
+    },
+    {
+     "code": "C2938368",
+     "model": "AO3401A",
+     "brand": "GOODWORK",
+     "package": "SOT-23",
+     "library": "expand",
+     "preferred": false,
+     "stock": 175927,
+     "min_purchase": 1,
+     "loss_number": 4,
+     "least_patch": 5,
+     "reel": 3000,
+     "describe": "-55℃~+150℃ 1 P-Channel 1.05nF 1.2W 1.3V 30V 4.2A 85mΩ@2.5V 85pF P-Channel SOT-23 MOSFETs ROHS",
+     "type": "MOSFETs",
+     "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2201121800_GOODWORK-AO3401A_C2938368.pdf",
+     "tiers_usd": [
+      [
+       1,
+       199,
+       0.0367
+      ],
+      [
+       200,
+       599,
+       0.0297
+      ],
+      [
+       600,
+       2999,
+       0.0258
+      ],
+      [
+       3000,
+       8999,
+       0.0197
+      ],
+      [
+       9000,
+       29999,
+       0.0176
+      ],
+      [
+       30000,
+       -1,
+       0.0167
+      ]
+     ]
+    },
+    {
+     "code": "C5122001",
+     "model": "AO3401A",
+     "brand": "TECH PUBLIC",
+     "package": "SOT-23",
+     "library": "expand",
+     "preferred": false,
+     "stock": 54009,
+     "min_purchase": 1,
+     "loss_number": 4,
+     "least_patch": 5,
+     "reel": 3000,
+     "describe": "-55℃~+150℃ 1 P-Channel 1.2W 30V 4.2A 55mΩ@10V 65pF 8.5nC 880pF SOT-23 MOSFETs ROHS",
+     "type": "MOSFETs",
+     "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2208111730_TECH-PUBLIC-AO3401A_C5122001.pdf",
+     "tiers_usd": [
+      [
+       1,
+       199,
+       0.0458
+      ],
+      [
+       200,
+       599,
+       0.0357
+      ],
+      [
+       600,
+       2999,
+       0.0302
+      ],
+      [
+       3000,
+       8999,
+       0.025
+      ],
+      [
+       9000,
+       20999,
+       0.022
+      ],
+      [
+       21000,
+       -1,
+       0.0204
+      ]
+     ]
+    },
+    {
+     "code": "C5137089",
+     "model": "RC3401",
+     "brand": "RealChip",
+     "package": "SOT-23-3",
+     "library": "expand",
+     "preferred": false,
+     "stock": 3565,
+     "min_purchase": 1,
+     "loss_number": 5,
+     "least_patch": 10,
+     "reel": 3000,
+     "describe": "-55℃~+150℃ 1 P-Channel 1.3V 1.4W 115pF 30V 4.2A 50mΩ@10V 77pF 9.4nC@4.5V 954pF P-Channel ±12V SOT-23-3 MOSFETs ROHS",
+     "type": "MOSFETs",
+     "datasheet": "https://datasheet.lcsc.com/lcsc/2208111800_RealChip-RC3401_C5137089.pdf",
+     "tiers_usd": [
+      [
+       1,
+       199,
+       0.0336
+      ],
+      [
+       200,
+       599,
+       0.0261
+      ],
+      [
+       600,
+       2999,
+       0.022
+      ],
+      [
+       3000,
+       8999,
+       0.0186
+      ],
+      [
+       9000,
+       20999,
+       0.0165
+      ],
+      [
+       21000,
+       -1,
+       0.0153
+      ]
+     ]
+    },
+    {
+     "code": "C5224202",
+     "model": "AO3401A",
+     "brand": "ElecSuper",
+     "package": "SOT-23-3L",
+     "library": "expand",
+     "preferred": false,
+     "stock": 67575,
+     "min_purchase": 1,
+     "loss_number": 4,
+     "least_patch": 5,
+     "reel": 3000,
+     "describe": "-55℃~+150℃ 1 P-Channel 1.4W 30V 4.2A 44mΩ@10V 54pF 77pF 800mV 9.4nC@4.5V 954pF P-Channel SOT-23-3L MOSFETs ROHS",
+     "type": "MOSFETs",
+     "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2210271630_ElecSuper-AO3401A_C5224202.pdf",
+     "tiers_usd": [
+      [
+       1,
+       199,
+       0.0419
+      ],
+      [
+       200,
+       599,
+       0.0316
+      ],
+      [
+       600,
+       2999,
+       0.0259
+      ],
+      [
+       3000,
+       8999,
+       0.0225
+      ],
+      [
+       9000,
+       20999,
+       0.0196
+      ],
+      [
+       21000,
+       -1,
+       0.018
+      ]
+     ]
+    },
+    {
+     "code": "C5296722",
+     "model": "AO3401",
+     "brand": "JSMSEMI",
+     "package": "SOT-23",
+     "library": "expand",
+     "preferred": false,
+     "stock": 68699,
+     "min_purchase": 1,
+     "loss_number": 4,
+     "least_patch": 5,
+     "reel": 3000,
+     "describe": "-55℃~+150℃ 1 P-Channel 1.3V 10nC@4.5V 30V 350mW 4.2A 75mΩ@4.5V 77pF 954pF SOT-23 MOSFETs ROHS",
+     "type": "MOSFETs",
+     "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2401050929_JSMSEMI-AO3401_C5296722.pdf",
+     "tiers_usd": [
+      [
+       1,
+       199,
+       0.0368
+      ],
+      [
+       200,
+       599,
+       0.029
+      ],
+      [
+       600,
+       2999,
+       0.0246
+      ],
+      [
+       3000,
+       8999,
+       0.0209
+      ],
+      [
+       9000,
+       20999,
+       0.0186
+      ],
+      [
+       21000,
+       -1,
+       0.0173
+      ]
+     ]
+    },
+    {
+     "code": "C5379091",
+     "model": "AO3401A",
+     "brand": "MSKSEMI",
+     "package": "SOT-23-3L",
+     "library": "expand",
+     "preferred": false,
+     "stock": 2842,
+     "min_purchase": 1,
+     "loss_number": 4,
+     "least_patch": 5,
+     "reel": 3000,
+     "describe": "-55℃~+150℃ 1 P-Channel 1.56W 30V 4A 50pF 51mΩ@10V 810pF 85pF 8nC@4.5V 900mV SOT-23-3L MOSFETs ROHS",
+     "type": "MOSFETs",
+     "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2304170930_MSKSEMI-AO3401A_C5379091.pdf",
+     "tiers_usd": [
+      [
+       1,
+       99,
+       0.0535
+      ],
+      [
+       100,
+       299,
+       0.044
+      ],
+      [
+       300,
+       2999,
+       0.0394
+      ],
+      [
+       3000,
+       5999,
+       0.0307
+      ],
+      [
+       6000,
+       8999,
+       0.0279
+      ],
+      [
+       9000,
+       -1,
+       0.0264
+      ]
+     ]
+    },
+    {
+     "code": "C5380686",
+     "model": "AO3401A",
+     "brand": "FUXINSEMI",
+     "package": "SOT-23",
+     "library": "expand",
+     "preferred": false,
+     "stock": 9053,
+     "min_purchase": 1,
+     "loss_number": 4,
+     "least_patch": 5,
+     "reel": 3000,
+     "describe": "-55℃~+150℃ 1 P-Channel 1.4V 105pF 30V 350mW 4.2A 65pF 7.2nC 880pF 90mΩ@2.5V P-Channel ±12V SOT-23 MOSFETs ROHS",
+     "type": "MOSFETs",
+     "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2303230930_FUXINSEMI-AO3401A_C5380686.pdf",
+     "tiers_usd": [
+      [
+       1,
+       199,
+       0.0396
+      ],
+      [
+       200,
+       599,
+       0.0318
+      ],
+      [
+       600,
+       2999,
+       0.0274
+      ],
+      [
+       3000,
+       8999,
+       0.0233
+      ],
+      [
+       9000,
+       20999,
+       0.0211
+      ],
+      [
+       21000,
+       -1,
+       0.0199
+      ]
+     ]
+    },
+    {
+     "code": "C22451423",
+     "model": "AO3401(XBLW)",
+     "brand": "XBLW",
+     "package": "SOT-23-3L",
+     "library": "expand",
+     "preferred": false,
+     "stock": 1747,
+     "min_purchase": 1,
+     "loss_number": 4,
+     "least_patch": 5,
+     "reel": 3000,
+     "describe": "-55℃~+150℃ 1 P-Channel 1.2W 1.3V 105pF 130mΩ@2.5V 30V 4.2A 65pF 8.5nC@4.5V 880pF P-Channel SOT-23-3L MOSFETs ROHS",
+     "type": "MOSFETs",
+     "datasheet": "https://www.lcsc.com/datasheet/lcsc_datasheet_2406041449_XBLW-AO3401-XBLW_C22451423.pdf",
+     "tiers_usd": [
+      [
+       1,
+       199,
+       0.0339
+      ],
+      [
+       200,
+       599,
+       0.0264
+      ],
+      [
+       600,
+       2999,
+       0.0222
+      ],
+      [
+       3000,
+       8999,
+       0.0197
+      ],
+      [
+       9000,
+       20999,
+       0.0176
+      ],
+      [
+       21000,
+       -1,
+       0.0165
+      ]
+     ]
+    },
+    {
+     "code": "C2835230",
+     "model": "AO3401A_2C1",
+     "brand": "Alpha & Omega Semicon",
+     "package": "SOP-4",
+     "library": "expand",
+     "preferred": false,
+     "stock": 0,
+     "min_purchase": 67,
+     "loss_number": 2,
+     "least_patch": 5,
+     "reel": 3000,
+     "describe": "SOP-4 MOSFETs ROHS",
+     "type": "MOSFETs",
+     "datasheet": "",
+     "tiers_usd": [
+      [
+       1,
+       49,
+       0.1598
+      ],
+      [
+       50,
+       149,
+       0.1357
+      ],
+      [
+       150,
+       499,
+       0.1236
+      ],
+      [
+       500,
+       2999,
+       0.1147
+      ],
+      [
+       3000,
+       5999,
+       0.1073
+      ],
+      [
+       6000,
+       -1,
+       0.1038
+      ]
+     ]
+    },
+    {
+     "code": "C5119710",
+     "model": "FS3401LT1 X1FS21",
+     "brand": "FOSAN",
+     "package": "SOT-23-3L",
+     "library": "expand",
+     "preferred": false,
+     "stock": 0,
+     "min_purchase": 215,
+     "loss_number": 4,
+     "least_patch": 5,
+     "reel": 3000,
+     "describe": "-55℃~+150℃ 1 P-Channel 1.5W 2V 30V 4.5A 85mΩ@2.5V 954pF SOT-23-3L MOSFETs ROHS",
+     "type": "MOSFETs",
+     "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2207281800_FOSAN-FS3401LT1-X1FS21_C5119710.pdf",
+     "tiers_usd": [
+      [
+       1,
+       99,
+       0.0528
+      ],
+      [
+       100,
+       299,
+       0.0421
+      ],
+      [
+       300,
+       2999,
+       0.0365
+      ],
+      [
+       3000,
+       5999,
+       0.032
+      ],
+      [
+       6000,
+       8999,
+       0.0287
+      ],
+      [
+       9000,
+       20999,
+       0.0271
+      ],
+      [
+       21000,
+       38999,
+       0.0268
+      ],
+      [
+       39000,
+       -1,
+       0.0264
+      ]
+     ]
+    },
+    {
+     "code": "C48678024",
+     "model": "AO3401A",
+     "brand": "baocheng(Shandong Baocheng Elec)",
+     "package": "SOT-23",
+     "library": "expand",
+     "preferred": false,
+     "stock": 46063,
+     "min_purchase": 1,
+     "loss_number": 4,
+     "least_patch": 10,
+     "reel": 3000,
+     "describe": "1 P-Channel 1.3V 1.4W 115pF 30V 4.2A 50mΩ@10V 77pF 9.4nC@4.5V 954pF P-Channel SOT-23 MOSFETs ROHS",
+     "type": "MOSFETs",
+     "datasheet": "",
+     "tiers_usd": [
+      [
+       1,
+       199,
+       0.0328
+      ],
+      [
+       200,
+       599,
+       0.0254
+      ],
+      [
+       600,
+       2999,
+       0.0214
+      ],
+      [
+       3000,
+       8999,
+       0.0191
+      ],
+      [
+       9000,
+       20999,
+       0.017
+      ],
+      [
+       21000,
+       -1,
+       0.0158
+      ]
+     ]
+    },
+    {
+     "code": "C49396278",
+     "model": "AO3401A",
+     "brand": "YONGYUTAI",
+     "package": "SOT-23",
+     "library": "expand",
+     "preferred": false,
+     "stock": 209000,
+     "min_purchase": 1,
+     "loss_number": 4,
+     "least_patch": 10,
+     "reel": 3000,
+     "describe": "-55℃~+150℃ 1 P-Channel 30V 35pF 45mΩ@10V 4A 553pF 57pF 6.5nC 900mV P-Channel ±12V SOT-23 MOSFETs ROHS",
+     "type": "MOSFETs",
+     "datasheet": "",
+     "tiers_usd": [
+      [
+       1,
+       199,
+       0.0285
+      ],
+      [
+       200,
+       599,
+       0.0225
+      ],
+      [
+       600,
+       2999,
+       0.0191
+      ],
+      [
+       3000,
+       8999,
+       0.017
+      ],
+      [
+       9000,
+       20999,
+       0.0152
+      ],
+      [
+       21000,
+       -1,
+       0.0142
+      ]
+     ]
+    },
+    {
+     "code": "C53477312",
+     "model": "AO3401A",
+     "brand": "YTL",
+     "package": "SOT-23",
+     "library": "expand",
+     "preferred": false,
+     "stock": 1,
+     "min_purchase": 1,
+     "loss_number": 4,
+     "least_patch": 5,
+     "reel": 3000,
+     "describe": "1 P-Channel 30V 48mΩ@10V 4A 53pF 655pF 65pF 7.2nC 800mV P-Channel ±12V SOT-23 MOSFETs ROHS",
+     "type": "MOSFETs",
+     "datasheet": "",
+     "tiers_usd": [
+      [
+       1,
+       199,
+       0.0331
+      ],
+      [
+       200,
+       599,
+       0.0256
+      ],
+      [
+       600,
+       2999,
+       0.0215
+      ],
+      [
+       3000,
+       8999,
+       0.0191
+      ],
+      [
+       9000,
+       20999,
+       0.0168
+      ],
+      [
+       21000,
+       -1,
+       0.0157
+      ]
+     ]
+    },
+    {
+     "code": "C37323930",
+     "model": "AO3401A",
+     "brand": "KEXIN",
+     "package": "SOT-23-3",
+     "library": "expand",
+     "preferred": false,
+     "stock": 0,
+     "min_purchase": 443,
+     "loss_number": 4,
+     "least_patch": 5,
+     "reel": 3000,
+     "describe": "SOT-23-3 New Arrivals ROHS",
+     "type": "New Arrivals",
+     "datasheet": "",
+     "tiers_usd": [
+      [
+       1,
+       99,
+       0.0396
+      ],
+      [
+       100,
+       -1,
+       0.0204
+      ]
+     ]
+    },
+    {
+     "code": "C9900144638",
+     "model": "AO3401A",
+     "brand": "JLCPCB Assembly",
+     "package": "SOT-23-3",
+     "library": "expand",
+     "preferred": false,
+     "stock": 0,
+     "min_purchase": 10,
+     "loss_number": 4,
+     "least_patch": 5,
+     "reel": 10,
+     "describe": "SOT-23-3 New Arrivals ROHS",
+     "type": "New Arrivals",
+     "datasheet": "",
+     "tiers_usd": [
+      [
+       1,
+       99,
+       0.0396
+      ],
+      [
+       100,
+       -1,
+       0.0204
+      ]
+     ]
+    },
+    {
+     "code": "C9900157971",
+     "model": "AO3401A",
+     "brand": "JLCPCB Assembly",
+     "package": "SOT-23-3",
+     "library": "expand",
+     "preferred": false,
+     "stock": 0,
+     "min_purchase": 443,
+     "loss_number": 4,
+     "least_patch": 5,
+     "reel": 1000,
+     "describe": "SOT-23-3 New Arrivals ROHS",
+     "type": "New Arrivals",
+     "datasheet": "",
+     "tiers_usd": [
+      [
+       1,
+       99,
+       0.0396
+      ],
+      [
+       100,
+       -1,
+       0.0204
+      ]
+     ]
+    },
+    {
+     "code": "C9900183535",
+     "model": "AO3401A",
+     "brand": "JLCPCB Assembly",
+     "package": "SOT-23",
+     "library": "expand",
+     "preferred": false,
+     "stock": 0,
+     "min_purchase": 10,
+     "loss_number": 4,
+     "least_patch": 5,
+     "reel": 10,
+     "describe": "SOT-23 SMT ROHS",
+     "type": "SMT",
+     "datasheet": "",
+     "tiers_usd": [
+      [
+       1,
+       99,
+       0.0396
+      ],
+      [
+       100,
+       -1,
+       0.0204
+      ]
+     ]
+    },
+    {
+     "code": "C9900202551",
+     "model": "AO3401A",
+     "brand": "JLCPCB Assembly",
+     "package": "SOT-23-3",
+     "library": "expand",
+     "preferred": false,
+     "stock": 0,
+     "min_purchase": 443,
+     "loss_number": 4,
+     "least_patch": 5,
+     "reel": 1000,
+     "describe": "SOT-23-3 SMT ROHS",
+     "type": "SMT",
+     "datasheet": "",
+     "tiers_usd": [
+      [
+       1,
+       99,
+       0.0396
+      ],
+      [
+       100,
+       -1,
+       0.0204
+      ]
+     ]
+    }
+   ]
+  },
+  "AO3400A": {
+   "keyword": "AO3400A",
+   "sha256": "2c485cf762c5956b32bf2fbd12e60ab79a01a4910aac4916b60b82da3c08122d",
+   "rows": [
+    {
+     "code": "C20917",
+     "model": "AO3400A",
+     "brand": "Alpha & Omega Semicon",
+     "package": "SOT-23",
+     "library": "base",
+     "preferred": false,
+     "stock": 1377823,
+     "min_purchase": 1,
+     "loss_number": 4,
+     "least_patch": 5,
+     "reel": 3000,
+     "describe": "-55℃~+150℃ 1 N-channel 1.45V 1.4W 30V 48mΩ@2.5V 5.7A 50pF 630pF 75pF 7nC@10V N-Channel SOT-23 MOSFETs ROHS",
+     "type": "MOSFETs",
+     "datasheet": "https://www.lcsc.com/datasheet/lcsc_datasheet_1811081213_Alpha---Omega-Semicon-AO3400A_C20917.pdf",
+     "tiers_usd": [
+      [
+       1,
+       49,
+       0.078
+      ],
+      [
+       50,
+       149,
+       0.0618
+      ],
+      [
+       150,
+       499,
+       0.0533
+      ],
+      [
+       500,
+       2999,
+       0.0463
+      ],
+      [
+       3000,
+       5999,
+       0.0438
+      ],
+      [
+       6000,
+       -1,
+       0.0422
+      ]
+     ]
+    },
+    {
+     "code": "C86883",
+     "model": "WST3400",
+     "brand": "Winsok Semicon",
+     "package": "SOT-23-3L",
+     "library": "expand",
+     "preferred": false,
+     "stock": 14849,
+     "min_purchase": 1,
+     "loss_number": 4,
+     "least_patch": 5,
+     "reel": 3000,
+     "describe": "-55℃~+150℃ 1 N-channel 1.2V 18mΩ@4.5V 1W 30V 7A 8.4nC@4.5V 800pF 81pF 91pF N-Channel SOT-23-3L MOSFETs ROHS",
+     "type": "MOSFETs",
+     "datasheet": "https://www.lcsc.com/datasheet/lcsc_datasheet_1809211425_Winsok-Semicon-WST3400_C86883.pdf",
+     "tiers_usd": [
+      [
+       1,
+       49,
+       0.0609
+      ],
+      [
+       50,
+       149,
+       0.0505
+      ],
+      [
+       150,
+       499,
+       0.0451
+      ],
+      [
+       500,
+       2999,
+       0.0412
+      ],
+      [
+       3000,
+       5999,
+       0.0354
+      ],
+      [
+       6000,
+       -1,
+       0.0338
+      ]
+     ]
+    },
+    {
+     "code": "C105164",
+     "model": "WST3400S",
+     "brand": "Winsok Semicon",
+     "package": "SOT-23",
+     "library": "expand",
+     "preferred": false,
+     "stock": 2969,
+     "min_purchase": 1,
+     "loss_number": 4,
+     "least_patch": 5,
+     "reel": 3000,
+     "describe": "-55℃~+150℃ 1 N-channel 112pF 1V 1W 30V 45mΩ@2.5V 5.6A 600pF 8.4nC@4.5V 91pF N-Channel SOT-23 MOSFETs ROHS",
+     "type": "MOSFETs",
+     "datasheet": "https://www.lcsc.com/datasheet/lcsc_datasheet_1811101610_Winsok-Semicon-WST3400S_C105164.pdf",
+     "tiers_usd": [
+      [
+       1,
+       99,
+       0.0818
+      ],
+      [
+       100,
+       299,
+       0.0678
+      ],
+      [
+       300,
+       2999,
+       0.0608
+      ],
+      [
+       3000,
+       5999,
+       0.0411
+      ],
+      [
+       6000,
+       8999,
+       0.0368
+      ],
+      [
+       9000,
+       -1,
+       0.0347
+      ]
+     ]
+    },
+    {
+     "code": "C344010",
+     "model": "AO3400A",
+     "brand": "BORN",
+     "package": "SOT-23",
+     "library": "expand",
+     "preferred": false,
+     "stock": 165034,
+     "min_purchase": 1,
+     "loss_number": 4,
+     "least_patch": 5,
+     "reel": 3000,
+     "describe": "-55℃~+150℃ 1 N-channel 1.4V 1.4W 30V 32mΩ@10V 5.8A 823pF SOT-23 MOSFETs ROHS",
+     "type": "MOSFETs",
+     "datasheet": "https://www.lcsc.com/datasheet/lcsc_datasheet_1912111437_BORN-AO3400A_C344010.pdf",
+     "tiers_usd": [
+      [
+       1,
+       99,
+       0.0622
+      ],
+      [
+       100,
+       299,
+       0.0517
+      ],
+      [
+       300,
+       2999,
+       0.0465
+      ],
+      [
+       3000,
+       5999,
+       0.0323
+      ],
+      [
+       6000,
+       8999,
+       0.0292
+      ],
+      [
+       9000,
+       -1,
+       0.0276
+      ]
+     ]
+    },
+    {
+     "code": "C347475",
+     "model": "AO3400A",
+     "brand": "UMW(Youtai Semiconductor Co., Ltd.)",
+     "package": "SOT-23",
+     "library": "expand",
+     "preferred": false,
+     "stock": 612366,
+     "min_purchase": 1,
+     "loss_number": 5,
+     "least_patch": 5,
+     "reel": 3000,
+     "describe": "-55℃~+150℃ 1 N-channel 1.1V 1.4W 17mΩ@10V 30V 5.8A 77pF 823pF 9.7nC@4.5V 99pF SOT-23 MOSFETs ROHS",
+     "type": "MOSFETs",
+     "datasheet": "https://www.lcsc.com/datasheet/lcsc_datasheet_2311091734_UMW-Youtai-Semiconductor-Co---Ltd--AO3400A_C347475.pdf",
+     "tiers_usd": [
+      [
+       1,
+       199,
+       0.0328
+      ],
+      [
+       200,
+       599,
+       0.0241
+      ],
+      [
+       600,
+       2999,
+       0.0204
+      ],
+      [
+       3000,
+       8999,
+       0.0171
+      ],
+      [
+       9000,
+       20999,
+       0.016
+      ],
+      [
+       21000,
+       -1,
+       0.0152
+      ]
+     ]
+    },
+    {
+     "code": "C727155",
+     "model": "AO3400",
+     "brand": "TWGMC",
+     "package": "SOT-23",
+     "library": "expand",
+     "preferred": false,
+     "stock": 24940,
+     "min_purchase": 1,
+     "loss_number": 4,
+     "least_patch": 5,
+     "reel": 3000,
+     "describe": "-55℃~+150℃ 1 N-channel 1.05nF 1.4V 30V 350mW 40mΩ@4.5V 5.8A 77pF 99pF N-Channel SOT-23 MOSFETs ROHS",
+     "type": "MOSFETs",
+     "datasheet": "https://www.lcsc.com/datasheet/lcsc_datasheet_2008301206_TWGMC-AO3400_C727155.pdf",
+     "tiers_usd": [
+      [
+       1,
+       199,
+       0.0386
+      ],
+      [
+       200,
+       599,
+       0.0307
+      ],
+      [
+       600,
+       2999,
+       0.0263
+      ],
+      [
+       3000,
+       8999,
+       0.0233
+      ],
+      [
+       9000,
+       20999,
+       0.0211
+      ],
+      [
+       21000,
+       -1,
+       0.0199
+      ]
+     ]
+    },
+    {
+     "code": "C916411",
+     "model": "JSM3400",
+     "brand": "JSMSEMI",
+     "package": "SOT-23",
+     "library": "expand",
+     "preferred": false,
+     "stock": 5403,
+     "min_purchase": 1,
+     "loss_number": 4,
+     "least_patch": 10,
+     "reel": 3000,
+     "describe": "-55℃~+150℃ 1 N-channel 1.05nF 1.4V 30V 350mW 40mΩ@4.5V 5.8A 77pF SOT-23 MOSFETs ROHS",
+     "type": "MOSFETs",
+     "datasheet": "https://www.lcsc.com/datasheet/lcsc_datasheet_2308071512_JSMSEMI-JSM3400_C916411.pdf",
+     "tiers_usd": [
+      [
+       1,
+       199,
+       0.0285
+      ],
+      [
+       200,
+       599,
+       0.0219
+      ],
+      [
+       600,
+       2999,
+       0.0183
+      ],
+      [
+       3000,
+       8999,
+       0.017
+      ],
+      [
+       9000,
+       20999,
+       0.0151
+      ],
+      [
+       21000,
+       -1,
+       0.0141
+      ]
+     ]
+    },
+    {
+     "code": "C2926126",
+     "model": "FS3400",
+     "brand": "FOSAN",
+     "package": "SOT-23-3L",
+     "library": "expand",
+     "preferred": false,
+     "stock": 2712,
+     "min_purchase": 1,
+     "loss_number": 4,
+     "least_patch": 5,
+     "reel": 3000,
+     "describe": "-55℃~+150℃ 1 N-channel 1.5W 2V 30V 40mΩ@10V 5.8A 545pF 66pF N-Channel SOT-23-3L MOSFETs ROHS",
+     "type": "MOSFETs",
+     "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2112031830_FOSAN-FS3400_C2926126.pdf",
+     "tiers_usd": [
+      [
+       1,
+       199,
+       0.0326
+      ],
+      [
+       200,
+       599,
+       0.0256
+      ],
+      [
+       600,
+       2999,
+       0.0219
+      ],
+      [
+       3000,
+       8999,
+       0.0194
+      ],
+      [
+       9000,
+       20999,
+       0.0175
+      ],
+      [
+       21000,
+       -1,
+       0.0165
+      ]
+     ]
+    },
+    {
+     "code": "C5122000",
+     "model": "AO3400A",
+     "brand": "TECH PUBLIC",
+     "package": "SOT-23",
+     "library": "expand",
+     "preferred": false,
+     "stock": 8497,
+     "min_purchase": 1,
+     "loss_number": 4,
+     "least_patch": 5,
+     "reel": 3000,
+     "describe": "-55℃~+150℃ 1 N-channel 1.4V 1.4W 30V 5.8A 59mΩ@2.5V 77pF 820pF 9.5nC@15V 99pF SOT-23 MOSFETs ROHS",
+     "type": "MOSFETs",
+     "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2208111730_TECH-PUBLIC-AO3400A_C5122000.pdf",
+     "tiers_usd": [
+      [
+       1,
+       99,
+       0.0427
+      ],
+      [
+       100,
+       299,
+       0.0341
+      ],
+      [
+       300,
+       2999,
+       0.0298
+      ],
+      [
+       3000,
+       5999,
+       0.0258
+      ],
+      [
+       6000,
+       8999,
+       0.0232
+      ],
+      [
+       9000,
+       -1,
+       0.0219
+      ]
+     ]
+    },
+    {
+     "code": "C5137076",
+     "model": "RC3400A",
+     "brand": "RealChip",
+     "package": "SOT-23",
+     "library": "expand",
+     "preferred": false,
+     "stock": 1948,
+     "min_purchase": 1,
+     "loss_number": 4,
+     "least_patch": 10,
+     "reel": 3000,
+     "describe": "1 N-channel 1.5V 30V 5.8A 55mΩ@2.5V 8.5nC@10V N-Channel ±12V SOT-23 MOSFETs ROHS",
+     "type": "MOSFETs",
+     "datasheet": "https://datasheet.lcsc.com/lcsc/2208111730_RealChip-RC3400A_C5137076.pdf",
+     "tiers_usd": [
+      [
+       1,
+       199,
+       0.0237
+      ],
+      [
+       200,
+       599,
+       0.0186
+      ],
+      [
+       600,
+       2999,
+       0.0158
+      ],
+      [
+       3000,
+       8999,
+       0.0135
+      ],
+      [
+       9000,
+       20999,
+       0.012
+      ],
+      [
+       21000,
+       -1,
+       0.0112
+      ]
+     ]
+    },
+    {
+     "code": "C5224194",
+     "model": "AO3400A",
+     "brand": "ElecSuper",
+     "package": "SOT23-3L",
+     "library": "expand",
+     "preferred": false,
+     "stock": 55986,
+     "min_purchase": 1,
+     "loss_number": 4,
+     "least_patch": 5,
+     "reel": 3000,
+     "describe": "-55℃~+150℃ 1 N-channel 1.4W 1V 21mΩ@10V 30V 48pF 5.8A 550pF 6.7nC@4.5V 62pF N-Channel SOT23-3L MOSFETs ROHS",
+     "type": "MOSFETs",
+     "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2210271630_ElecSuper-AO3400A_C5224194.pdf",
+     "tiers_usd": [
+      [
+       1,
+       199,
+       0.0323
+      ],
+      [
+       200,
+       599,
+       0.0253
+      ],
+      [
+       600,
+       2999,
+       0.0214
+      ],
+      [
+       3000,
+       8999,
+       0.0184
+      ],
+      [
+       9000,
+       20999,
+       0.0165
+      ],
+      [
+       21000,
+       -1,
+       0.0153
+      ]
+     ]
+    },
+    {
+     "code": "C5240534",
+     "model": "AO3400A-VB",
+     "brand": "VBsemi Elec",
+     "package": "SOT-23(TO-236)",
+     "library": "expand",
+     "preferred": false,
+     "stock": 165,
+     "min_purchase": 1,
+     "loss_number": 2,
+     "least_patch": 5,
+     "reel": 3000,
+     "describe": "-55℃~+150℃ 1 N-channel 1.1V 1.1W 17pF 2.1nC@4.5V、4.5nC@10V 30V 30mΩ@10V、33mΩ@4.5V 335pF 45pF 6.5A N-Channel SOT-23(TO-236) MOSFETs ROHS",
+     "type": "MOSFETs",
+     "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2305051403_VBsemi-Elec-AO3400A-VB_C5240534.pdf",
+     "tiers_usd": [
+      [
+       1,
+       49,
+       0.122
+      ],
+      [
+       50,
+       149,
+       0.1013
+      ],
+      [
+       150,
+       499,
+       0.0909
+      ],
+      [
+       500,
+       2999,
+       0.0831
+      ],
+      [
+       3000,
+       5999,
+       0.057
+      ],
+      [
+       6000,
+       -1,
+       0.0539
+      ]
+     ]
+    },
+    {
+     "code": "C5296723",
+     "model": "AO3400",
+     "brand": "JSMSEMI",
+     "package": "SOT-23",
+     "library": "expand",
+     "preferred": false,
+     "stock": 139852,
+     "min_purchase": 1,
+     "loss_number": 4,
+     "least_patch": 5,
+     "reel": 3000,
+     "describe": "-55℃~+150℃ 1 N-channel 1.05nF 1.4V 30V 350mW 40mΩ@4.5V 5.8A 77pF 99pF N-Channel ±12V SOT-23 MOSFETs ROHS",
+     "type": "MOSFETs",
+     "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2401051657_JSMSEMI-AO3400_C5296723.pdf",
+     "tiers_usd": [
+      [
+       1,
+       199,
+       0.0264
+      ],
+      [
+       200,
+       599,
+       0.023
+      ],
+      [
+       600,
+       2999,
+       0.0211
+      ],
+      [
+       3000,
+       8999,
+       0.0199
+      ],
+      [
+       9000,
+       20999,
+       0.0189
+      ],
+      [
+       21000,
+       -1,
+       0.0183
+      ]
+     ]
+    },
+    {
+     "code": "C5296724",
+     "model": "AO3400A",
+     "brand": "JSMSEMI",
+     "package": "SOT-23-3L",
+     "library": "expand",
+     "preferred": false,
+     "stock": 9394,
+     "min_purchase": 1,
+     "loss_number": 4,
+     "least_patch": 5,
+     "reel": 3000,
+     "describe": "-55℃~+150℃ 1 N-channel 1.03nF 1.4W 12nC@10V 1V 30V 5.8A 52mΩ@2.5V 77pF SOT-23-3L MOSFETs ROHS",
+     "type": "MOSFETs",
+     "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2401051657_JSMSEMI-AO3400A_C5296724.pdf",
+     "tiers_usd": [
+      [
+       1,
+       199,
+       0.0401
+      ],
+      [
+       200,
+       599,
+       0.0318
+      ],
+      [
+       600,
+       2999,
+       0.0271
+      ],
+      [
+       3000,
+       8999,
+       0.022
+      ],
+      [
+       9000,
+       20999,
+       0.0196
+      ],
+      [
+       21000,
+       -1,
+       0.0183
+      ]
+     ]
+    },
+    {
+     "code": "C5379092",
+     "model": "AO3400A",
+     "brand": "MSKSEMI",
+     "package": "SOT-23-3L",
+     "library": "expand",
+     "preferred": false,
+     "stock": 1938,
+     "min_purchase": 1,
+     "loss_number": 4,
+     "least_patch": 5,
+     "reel": 3000,
+     "describe": "-55℃~+150℃ 1 N-channel 1.4W 20mΩ@10V 30V 32pF 345pF 4.1nC@4.5V 5.8A 55pF 900mV SOT-23-3L MOSFETs ROHS",
+     "type": "MOSFETs",
+     "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2303221800_MSKSEMI-AO3400A_C5379092.pdf",
+     "tiers_usd": [
+      [
+       1,
+       199,
+       0.0494
+      ],
+      [
+       200,
+       599,
+       0.0416
+      ],
+      [
+       600,
+       2999,
+       0.0377
+      ],
+      [
+       3000,
+       8999,
+       0.0251
+      ],
+      [
+       9000,
+       20999,
+       0.0227
+      ],
+      [
+       21000,
+       -1,
+       0.0215
+      ]
+     ]
+    },
+    {
+     "code": "C5380685",
+     "model": "AO3400A",
+     "brand": "FUXINSEMI",
+     "package": "SOT-23",
+     "library": "expand",
+     "preferred": false,
+     "stock": 47584,
+     "min_purchase": 1,
+     "loss_number": 4,
+     "least_patch": 5,
+     "reel": 3000,
+     "describe": "-55℃~+150℃ 1 N-channel 1.2W 17.5nC 30V 5.8A 52mΩ@2.5V 55pF 630pF 700mV 70pF N-Channel ±12V SOT-23 MOSFETs ROHS",
+     "type": "MOSFETs",
+     "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2303230930_FUXINSEMI-AO3400A_C5380685.pdf",
+     "tiers_usd": [
+      [
+       1,
+       99,
+       0.0408
+      ],
+      [
+       100,
+       299,
+       0.0328
+      ],
+      [
+       300,
+       2999,
+       0.0284
+      ],
+      [
+       3000,
+       5999,
+       0.0258
+      ],
+      [
+       6000,
+       8999,
+       0.0235
+      ],
+      [
+       9000,
+       -1,
+       0.0224
+      ]
+     ]
+    },
+    {
+     "code": "C22451422",
+     "model": "AO3400(XBLW)",
+     "brand": "XBLW",
+     "package": "SOT-23-3L",
+     "library": "expand",
+     "preferred": false,
+     "stock": 6586,
+     "min_purchase": 1,
+     "loss_number": 4,
+     "least_patch": 5,
+     "reel": 3000,
+     "describe": "-55℃~+150℃ 1 N-channel 1.4V 1.4W 100pF 10nC 30V 5.8A 55mΩ@2.5V 78pF 825pF N-Channel SOT-23-3L MOSFETs ROHS",
+     "type": "MOSFETs",
+     "datasheet": "https://www.lcsc.com/datasheet/lcsc_datasheet_2406041448_XBLW-AO3400-XBLW_C22451422.pdf",
+     "tiers_usd": [
+      [
+       1,
+       199,
+       0.0378
+      ],
+      [
+       200,
+       599,
+       0.0295
+      ],
+      [
+       600,
+       2999,
+       0.0248
+      ],
+      [
+       3000,
+       8999,
+       0.022
+      ],
+      [
+       9000,
+       20999,
+       0.0196
+      ],
+      [
+       21000,
+       -1,
+       0.0183
+      ]
+     ]
+    },
+    {
+     "code": "C3033394",
+     "model": "HXY3400MI",
+     "brand": "HXY MOSFET",
+     "package": "SOT-23-3L",
+     "library": "expand",
+     "preferred": false,
+     "stock": 0,
+     "min_purchase": 291,
+     "loss_number": 5,
+     "least_patch": 10,
+     "reel": 3000,
+     "describe": "-55℃~+150℃ 1 N-channel 1.4V 1.4W 100pF 10nC@4.5V 30V 34mΩ@4.5V 5.8A 78pF 825pF SOT-23-3L MOSFETs ROHS",
+     "type": "MOSFETs",
+     "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2212160808_HXY-MOSFET-HXY3400MI_C3033394.pdf",
+     "tiers_usd": [
+      [
+       1,
+       99,
+       0.0393
+      ],
+      [
+       100,
+       299,
+       0.0311
+      ],
+      [
+       300,
+       2999,
+       0.0271
+      ],
+      [
+       3000,
+       5999,
+       0.0228
+      ],
+      [
+       6000,
+       8999,
+       0.0204
+      ],
+      [
+       9000,
+       -1,
+       0.0193
+      ]
+     ]
+    },
+    {
+     "code": "C5119711",
+     "model": "FS3400 X0FS22",
+     "brand": "FOSAN",
+     "package": "SOT-23-3L",
+     "library": "expand",
+     "preferred": false,
+     "stock": 0,
+     "min_purchase": 215,
+     "loss_number": 4,
+     "least_patch": 5,
+     "reel": 3000,
+     "describe": "-55℃~+150℃ 1 N-channel 1.5W 2V 30V 30mΩ@10V 5.8A 545pF SOT-23-3L MOSFETs ROHS",
+     "type": "MOSFETs",
+     "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2207271730_FOSAN-FS3400-X0FS22_C5119711.pdf",
+     "tiers_usd": [
+      [
+       1,
+       99,
+       0.0528
+      ],
+      [
+       100,
+       299,
+       0.0421
+      ],
+      [
+       300,
+       2999,
+       0.0365
+      ],
+      [
+       3000,
+       5999,
+       0.032
+      ],
+      [
+       6000,
+       8999,
+       0.0287
+      ],
+      [
+       9000,
+       20999,
+       0.0271
+      ],
+      [
+       21000,
+       38999,
+       0.0268
+      ],
+      [
+       39000,
+       -1,
+       0.0264
+      ]
+     ]
+    },
+    {
+     "code": "C5119712",
+     "model": "FS3400MLT1 A09T",
+     "brand": "FOSAN",
+     "package": "SOT-23",
+     "library": "expand",
+     "preferred": false,
+     "stock": 0,
+     "min_purchase": 528,
+     "loss_number": 5,
+     "least_patch": 10,
+     "reel": 3000,
+     "describe": "-55℃~+150℃ 1 N-channel 1.3W 22nC@15V 25mΩ@4.5V 30V 5.8A 55pF 630pF 71pF 900mV N-Channel SOT-23 MOSFETs ROHS",
+     "type": "MOSFETs",
+     "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2207281800_FOSAN-FS3400MLT1-A09T_C5119712.pdf",
+     "tiers_usd": [
+      [
+       1,
+       199,
+       0.022
+      ],
+      [
+       200,
+       599,
+       0.0171
+      ],
+      [
+       600,
+       2999,
+       0.0145
+      ],
+      [
+       3000,
+       8999,
+       0.0125
+      ],
+      [
+       9000,
+       20999,
+       0.0111
+      ],
+      [
+       21000,
+       -1,
+       0.0104
+      ]
+     ]
+    },
+    {
+     "code": "C21713968",
+     "model": "AO3400A",
+     "brand": "GOODWORK",
+     "package": "SOT-23-3L",
+     "library": "expand",
+     "preferred": false,
+     "stock": 57638,
+     "min_purchase": 1,
+     "loss_number": 4,
+     "least_patch": 5,
+     "reel": 3000,
+     "describe": "-55℃~+150℃ 1 N-channel 1.05nF 1.4V 1.5W 30V 5.8A 52mΩ@2.5V 77pF N-Channel SOT-23-3L MOSFETs ROHS",
+     "type": "MOSFETs",
+     "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2403201433_GOODWORK-AO3400A_C21713968.pdf",
+     "tiers_usd": [
+      [
+       1,
+       199,
+       0.0388
+      ],
+      [
+       200,
+       599,
+       0.031
+      ],
+      [
+       600,
+       2999,
+       0.0266
+      ],
+      [
+       3000,
+       8999,
+       0.0224
+      ],
+      [
+       9000,
+       29999,
+       0.0201
+      ],
+      [
+       30000,
+       -1,
+       0.0188
+      ]
+     ]
+    },
+    {
+     "code": "C48678023",
+     "model": "AO3400A",
+     "brand": "baocheng(Shandong Baocheng Elec)",
+     "package": "SOT-23",
+     "library": "expand",
+     "preferred": false,
+     "stock": 20527,
+     "min_purchase": 1,
+     "loss_number": 4,
+     "least_patch": 10,
+     "reel": 3000,
+     "describe": "1 N-channel 1.45V 1.4W 26.5mΩ@10V 30V 5.7A 50pF 630pF 75pF 7nC@4.5V N-Channel SOT-23 MOSFETs ROHS",
+     "type": "MOSFETs",
+     "datasheet": "",
+     "tiers_usd": [
+      [
+       1,
+       199,
+       0.029
+      ],
+      [
+       200,
+       599,
+       0.0225
+      ],
+      [
+       600,
+       2999,
+       0.0189
+      ],
+      [
+       3000,
+       8999,
+       0.0168
+      ],
+      [
+       9000,
+       20999,
+       0.015
+      ],
+      [
+       21000,
+       -1,
+       0.014
+      ]
+     ]
+    },
+    {
+     "code": "C49195711",
+     "model": "AO3400A",
+     "brand": "YONGYUTAI",
+     "package": "SOT-23",
+     "library": "expand",
+     "preferred": false,
+     "stock": 31188,
+     "min_purchase": 1,
+     "loss_number": 4,
+     "least_patch": 10,
+     "reel": 3000,
+     "describe": "-55℃~+150℃ 1 N-channel 1.36W 19mΩ@10V 30V 5.8A 52pF 66pF 7.5nC@4.5V 702pF 900mV N-Channel SOT-23 MOSFETs ROHS",
+     "type": "MOSFETs",
+     "datasheet": "https://www.lcsc.com/datasheet/lcsc_datasheet_2506171640_YONGYUTAI-AO3400A_C49195711.pdf",
+     "tiers_usd": [
+      [
+       1,
+       199,
+       0.0298
+      ],
+      [
+       200,
+       599,
+       0.0238
+      ],
+      [
+       600,
+       2999,
+       0.0204
+      ],
+      [
+       3000,
+       8999,
+       0.0183
+      ],
+      [
+       9000,
+       20999,
+       0.0151
+      ],
+      [
+       21000,
+       -1,
+       0.0142
+      ]
+     ]
+    },
+    {
+     "code": "C9900031169",
+     "model": "AO3400A",
+     "brand": "JLCPCB Assembly",
+     "package": "SOT23-3",
+     "library": "expand",
+     "preferred": false,
+     "stock": 0,
+     "min_purchase": 443,
+     "loss_number": 4,
+     "least_patch": 5,
+     "reel": 3000,
+     "describe": "SOT23-3-W1.6 New Arrivals ROHS",
+     "type": "New Arrivals",
+     "datasheet": "",
+     "tiers_usd": [
+      [
+       1,
+       99,
+       0.0396
+      ],
+      [
+       100,
+       -1,
+       0.0204
+      ]
+     ]
+    },
+    {
+     "code": "C9900089444",
+     "model": "ao3400a",
+     "brand": "JLCPCB Assembly",
+     "package": "SOT-23",
+     "library": "expand",
+     "preferred": false,
+     "stock": 0,
+     "min_purchase": 10,
+     "loss_number": 4,
+     "least_patch": 5,
+     "reel": 10,
+     "describe": "SOT-23 New Arrivals ROHS",
+     "type": "New Arrivals",
+     "datasheet": "",
+     "tiers_usd": [
+      [
+       1,
+       99,
+       0.0396
+      ],
+      [
+       100,
+       -1,
+       0.0204
+      ]
+     ]
+    }
+   ]
+  },
+  "CC0603KRX7R9BB474": {
+   "keyword": "CC0603KRX7R9BB474",
+   "sha256": "7e305f8aef773b4f3f27f267c0d910f0e24aced1022754d10597dcde5feffde5",
+   "rows": [
+    {
+     "code": "C513577",
+     "model": "CC0603KRX7R9BB474",
+     "brand": "YAGEO",
+     "package": "0603",
+     "library": "expand",
+     "preferred": false,
+     "stock": 1436975,
+     "min_purchase": 1,
+     "loss_number": 6,
+     "least_patch": 20,
+     "reel": 4000,
+     "describe": "470nF 50V X7R ±10% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
+     "type": "Multilayer Ceramic Capacitors MLCC - SMD/SMT",
+     "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2304140030_YAGEO-CC0603KRX7R9BB474_C513577.pdf",
+     "tiers_usd": [
+      [
+       1,
+       499,
+       0.0138
+      ],
+      [
+       500,
+       1499,
+       0.01
+      ],
+      [
+       1500,
+       3999,
+       0.0084
+      ],
+      [
+       4000,
+       23999,
+       0.0071
+      ],
+      [
+       24000,
+       47999,
+       0.0066
+      ],
+      [
+       48000,
+       -1,
+       0.0063
+      ]
+     ]
+    }
+   ]
+  },
+  "CL10B103KB8NNNC": {
+   "keyword": "CL10B103KB8NNNC",
+   "sha256": "a4f95956a56420ab5253c1def7e9ada233c58386ab5fde88a31fa139b9035c77",
+   "rows": [
+    {
+     "code": "C5137477",
+     "model": "FCC0603B103K500CT",
+     "brand": "FOJAN",
+     "package": "0603",
+     "library": "expand",
+     "preferred": false,
+     "stock": 2972343,
+     "min_purchase": 1,
+     "loss_number": 10,
+     "least_patch": 20,
+     "reel": 4000,
+     "describe": "-55℃~+125℃ 10nF 50V X7R ±10% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
+     "type": "Multilayer Ceramic Capacitors MLCC - SMD/SMT",
+     "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2208181800_FOJAN-FCC0603B103K500CT_C5137477.pdf",
+     "tiers_usd": [
+      [
+       1,
+       999,
+       0.0036
+      ],
+      [
+       1000,
+       3999,
+       0.0028
+      ],
+      [
+       4000,
+       7999,
+       0.0022
+      ],
+      [
+       8000,
+       47999,
+       0.0019
+      ],
+      [
+       48000,
+       48199,
+       0.0018
+      ],
+      [
+       48200,
+       -1,
+       0.0018
+      ]
+     ]
+    },
+    {
+     "code": "C1589",
+     "model": "CL10B103KB8NNNC",
+     "brand": "Samsung Electro-Mechanics",
+     "package": "0603",
+     "library": "expand",
+     "preferred": false,
+     "stock": 1082831,
+     "min_purchase": 1,
+     "loss_number": 16,
+     "least_patch": 20,
+     "reel": 4000,
+     "describe": "10nF 50V X7R ±10% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
+     "type": "Multilayer Ceramic Capacitors MLCC - SMD/SMT",
+     "datasheet": "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_Samsung-Electro-Mechanics-CL10B103KB8NNNC_C1589.pdf",
+     "tiers_usd": [
+      [
+       1,
+       499,
+       0.0066
+      ],
+      [
+       500,
+       1499,
+       0.0051
+      ],
+      [
+       1500,
+       3999,
+       0.0045
+      ],
+      [
+       4000,
+       23999,
+       0.0033
+      ],
+      [
+       24000,
+       47999,
+       0.0031
+      ],
+      [
+       48000,
+       -1,
+       0.003
+      ]
+     ]
+    }
+   ]
+  },
+  "RC0603FR-07220KL": {
+   "keyword": "RC0603FR-07220KL",
+   "sha256": "696edc4bddab7653ea0cb27d2090f8740c79389913007d9b85d0800b43bdeb33",
+   "rows": [
+    {
+     "code": "C123420",
+     "model": "RC0603FR-07220KL",
+     "brand": "YAGEO",
+     "package": "0603",
+     "library": "expand",
+     "preferred": false,
+     "stock": 666945,
+     "min_purchase": 1,
+     "loss_number": 10,
+     "least_patch": 20,
+     "reel": 5000,
+     "describe": "-55℃~+155℃ 100mW 220kΩ 75V Thick Film Resistor ±1% ±100ppm/℃ 0603 Chip Resistor - Surface Mount ROHS",
+     "type": "Chip Resistor - Surface Mount",
+     "datasheet": "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_YAGEO-RC0603FR-07220KL_C123420.pdf",
+     "tiers_usd": [
+      [
+       1,
+       999,
+       0.0024
+      ],
+      [
+       1000,
+       4999,
+       0.0018
+      ],
+      [
+       5000,
+       9999,
+       0.0015
+      ],
+      [
+       10000,
+       49999,
+       0.0013
+      ],
+      [
+       50000,
+       50199,
+       0.0011
+      ],
+      [
+       50200,
+       -1,
+       0.0011
+      ]
+     ]
+    }
+   ]
+  },
   "BAS16GWX": {
    "keyword": "BAS16GWX",
-   "sha256": "fd2d9d895f6425238afcafd6e8436712817e7228e3c9dd8e55ed1f66a2692285",
+   "sha256": "50053ddfe2541478156443b92d3a4574b84440b09a3de37cc7eb35ba2a4e4842",
    "rows": [
     {
      "code": "C179340",
@@ -4166,7 +5924,7 @@
   },
   "BAS16GW": {
    "keyword": "BAS16GW",
-   "sha256": "40b53887053d676a71a509ca2fbf7cc4f096d7e7052fc6b711a96868ec4c1c86",
+   "sha256": "a3ccffb00caa78261489c46699644bf538c2969e61a26020d66f6c51c8dbef5a",
    "rows": [
     {
      "code": "C2840483",
@@ -4438,9 +6196,1215 @@
     }
    ]
   },
+  "1N4148W": {
+   "keyword": "1N4148W",
+   "sha256": "0a259c3af13d36642d686a5bc74dff52978cd604560c3c6967f2dde049a14295",
+   "rows": [
+    {
+     "code": "C2099",
+     "model": "1N4148W",
+     "brand": "Jiangsu Changjing Electronics Technology Co., Ltd.",
+     "package": "SOD-123",
+     "library": "expand",
+     "preferred": false,
+     "stock": 1037856,
+     "min_purchase": 1,
+     "loss_number": 16,
+     "least_patch": 15,
+     "reel": 3000,
+     "describe": "1.25V@150mA 100V 150mA 1uA@75V 2A 4ns 500mW Standalone SOD-123 Switching Diodes ROHS",
+     "type": "Switching Diodes",
+     "datasheet": "https://www.lcsc.com/datasheet/lcsc_datasheet_1810101111_Jiangsu-Changjing-Electronics-Technology-Co---Ltd--1N4148W_C2099.pdf",
+     "tiers_usd": [
+      [
+       1,
+       499,
+       0.0103
+      ],
+      [
+       500,
+       2999,
+       0.0079
+      ],
+      [
+       3000,
+       5999,
+       0.0069
+      ],
+      [
+       6000,
+       23999,
+       0.0061
+      ],
+      [
+       24000,
+       50999,
+       0.0058
+      ],
+      [
+       51000,
+       -1,
+       0.0056
+      ]
+     ]
+    },
+    {
+     "code": "C77978",
+     "model": "1N4148W-TP",
+     "brand": "MCC(Micro Commercial Components)",
+     "package": "SOD-123",
+     "library": "expand",
+     "preferred": false,
+     "stock": 88883,
+     "min_purchase": 1,
+     "loss_number": 10,
+     "least_patch": 15,
+     "reel": 3000,
+     "describe": "-65℃~+150℃@(Tj) 1.25V@150mA 100V 150mA 1uA@75V 2A 400mW 4ns SOD-123 Switching Diodes ROHS",
+     "type": "Switching Diodes",
+     "datasheet": "https://www.lcsc.com/datasheet/lcsc_datasheet_1811142111_MCC-Micro-Commercial-Components-1N4148W-TP_C77978.pdf",
+     "tiers_usd": [
+      [
+       1,
+       499,
+       0.0126
+      ],
+      [
+       500,
+       2999,
+       0.0104
+      ],
+      [
+       3000,
+       5999,
+       0.0071
+      ],
+      [
+       6000,
+       23999,
+       0.0064
+      ],
+      [
+       24000,
+       50999,
+       0.0058
+      ],
+      [
+       51000,
+       -1,
+       0.0054
+      ]
+     ]
+    },
+    {
+     "code": "C78740",
+     "model": "1N4148WX-TP",
+     "brand": "MCC(Micro Commercial Components)",
+     "package": "SOD-323",
+     "library": "expand",
+     "preferred": false,
+     "stock": 124701,
+     "min_purchase": 1,
+     "loss_number": 10,
+     "least_patch": 20,
+     "reel": 3000,
+     "describe": "-55℃~+150℃@(Tj) 1 Independent 150mA 1V@50mA 1uA@75V 200mW 2A 4ns 75V SOD-323 Switching Diodes ROHS",
+     "type": "Switching Diodes",
+     "datasheet": "https://www.lcsc.com/datasheet/lcsc_datasheet_2410010231_MCC-Micro-Commercial-Components-1N4148WX-TP_C78740.pdf",
+     "tiers_usd": [
+      [
+       1,
+       499,
+       0.0106
+      ],
+      [
+       500,
+       2999,
+       0.0083
+      ],
+      [
+       3000,
+       5999,
+       0.0067
+      ],
+      [
+       6000,
+       23999,
+       0.006
+      ],
+      [
+       24000,
+       50999,
+       0.0053
+      ],
+      [
+       51000,
+       -1,
+       0.005
+      ]
+     ]
+    },
+    {
+     "code": "C81598",
+     "model": "1N4148W",
+     "brand": "ST(Semtech)",
+     "package": "SOD-123",
+     "library": "base",
+     "preferred": false,
+     "stock": 2942130,
+     "min_purchase": 1,
+     "loss_number": 14,
+     "least_patch": 15,
+     "reel": 3000,
+     "describe": "150mA 1A 1V@50mA 1uA@75V 400mW 4ns 75V Independent SOD-123 Switching Diodes ROHS",
+     "type": "Switching Diodes",
+     "datasheet": "https://www.lcsc.com/datasheet/lcsc_datasheet_1811061725_ST-Semtech-1N4148W_C81598.pdf",
+     "tiers_usd": [
+      [
+       1,
+       499,
+       0.0122
+      ],
+      [
+       500,
+       2999,
+       0.0096
+      ],
+      [
+       3000,
+       5999,
+       0.0074
+      ],
+      [
+       6000,
+       23999,
+       0.0065
+      ],
+      [
+       24000,
+       50999,
+       0.0062
+      ],
+      [
+       51000,
+       -1,
+       0.006
+      ]
+     ]
+    },
+    {
+     "code": "C83528",
+     "model": "1N4148W-7-F",
+     "brand": "Diodes Incorporated",
+     "package": "SOD-123",
+     "library": "expand",
+     "preferred": false,
+     "stock": 8418,
+     "min_purchase": 1,
+     "loss_number": 10,
+     "least_patch": 20,
+     "reel": 3000,
+     "describe": "-65℃~+150℃@(Tj) 1.25V@150mA 100V 1uA@75V 300mA 4ns Standalone SOD-123 Switching Diodes ROHS",
+     "type": "Switching Diodes",
+     "datasheet": "https://www.lcsc.com/datasheet/lcsc_datasheet_1809282109_Diodes-Incorporated-1N4148W-7-F_C83528.pdf",
+     "tiers_usd": [
+      [
+       1,
+       199,
+       0.0287
+      ],
+      [
+       200,
+       599,
+       0.0217
+      ],
+      [
+       600,
+       2999,
+       0.0186
+      ],
+      [
+       3000,
+       8999,
+       0.0162
+      ],
+      [
+       9000,
+       20999,
+       0.0153
+      ],
+      [
+       21000,
+       -1,
+       0.0147
+      ]
+     ]
+    },
+    {
+     "code": "C84367",
+     "model": "1N4148W",
+     "brand": "MDD(Microdiode Semiconductor)",
+     "package": "SOD-123",
+     "library": "expand",
+     "preferred": false,
+     "stock": 911250,
+     "min_purchase": 1,
+     "loss_number": 12,
+     "least_patch": 15,
+     "reel": 3000,
+     "describe": "-55℃~+150℃ 1.25V@150mA 100V 150mA 25nA@20V 400mW 4ns Independent SOD-123 Switching Diodes ROHS",
+     "type": "Switching Diodes",
+     "datasheet": "https://www.lcsc.com/datasheet/lcsc_datasheet_2407291942_MDD-Microdiode-Semiconductor-1N4148W_C84367.pdf",
+     "tiers_usd": [
+      [
+       1,
+       499,
+       0.0102
+      ],
+      [
+       500,
+       2999,
+       0.0088
+      ],
+      [
+       3000,
+       5999,
+       0.0051
+      ],
+      [
+       6000,
+       23999,
+       0.0046
+      ],
+      [
+       24000,
+       50999,
+       0.0042
+      ],
+      [
+       51000,
+       -1,
+       0.004
+      ]
+     ]
+    },
+    {
+     "code": "C89641",
+     "model": "1N4148W",
+     "brand": "Changzhou Starsea Elec",
+     "package": "SOD-123",
+     "library": "expand",
+     "preferred": false,
+     "stock": 3053,
+     "min_purchase": 1,
+     "loss_number": 10,
+     "least_patch": 15,
+     "reel": 3000,
+     "describe": "1 Independent 1.25V@150mA 150mA 1uA@75V 2A 400mW 4ns 75V SOD-123 Switching Diodes ROHS",
+     "type": "Switching Diodes",
+     "datasheet": "https://www.lcsc.com/datasheet/lcsc_datasheet_1809191954_Changzhou-Starsea-Elec-1N4148W_C89641.pdf",
+     "tiers_usd": [
+      [
+       1,
+       499,
+       0.0109
+      ],
+      [
+       500,
+       2999,
+       0.0085
+      ],
+      [
+       3000,
+       5999,
+       0.007
+      ],
+      [
+       6000,
+       23999,
+       0.0062
+      ],
+      [
+       24000,
+       50999,
+       0.0055
+      ],
+      [
+       51000,
+       -1,
+       0.0051
+      ]
+     ]
+    },
+    {
+     "code": "C108804",
+     "model": "1N4148WL",
+     "brand": "Shandong Jingdao Microelectronics",
+     "package": "SOD-123F",
+     "library": "expand",
+     "preferred": false,
+     "stock": 21207,
+     "min_purchase": 1,
+     "loss_number": 10,
+     "least_patch": 20,
+     "reel": 3000,
+     "describe": "-55℃~+150℃ 1.5V@300mA 100V 1uA@75V 300mA 400mW 4A 8ns Standalone SOD-123F Switching Diodes ROHS",
+     "type": "Switching Diodes",
+     "datasheet": "https://www.lcsc.com/datasheet/lcsc_datasheet_1810181726_Shandong-Jingdao-Microelectronics-1N4148WL_C108804.pdf",
+     "tiers_usd": [
+      [
+       1,
+       499,
+       0.0111
+      ],
+      [
+       500,
+       2999,
+       0.0087
+      ],
+      [
+       3000,
+       5999,
+       0.0074
+      ],
+      [
+       6000,
+       23999,
+       0.0066
+      ],
+      [
+       24000,
+       50999,
+       0.0059
+      ],
+      [
+       51000,
+       -1,
+       0.0056
+      ]
+     ]
+    },
+    {
+     "code": "C109203",
+     "model": "1N4148W",
+     "brand": "Shikues",
+     "package": "SOD-123",
+     "library": "expand",
+     "preferred": false,
+     "stock": 365763,
+     "min_purchase": 1,
+     "loss_number": 10,
+     "least_patch": 20,
+     "reel": 3000,
+     "describe": "1.25V@150mA 150mA 1uA@75V 2A 4ns 500mW 75V Independent SOD-123 Switching Diodes ROHS",
+     "type": "Switching Diodes",
+     "datasheet": "https://www.lcsc.com/datasheet/lcsc_datasheet_1811131721_Shikues-1N4148W_C109203.pdf",
+     "tiers_usd": [
+      [
+       1,
+       499,
+       0.0116
+      ],
+      [
+       500,
+       2999,
+       0.0094
+      ],
+      [
+       3000,
+       5999,
+       0.0072
+      ],
+      [
+       6000,
+       23999,
+       0.0065
+      ],
+      [
+       24000,
+       50999,
+       0.0058
+      ],
+      [
+       51000,
+       -1,
+       0.0055
+      ]
+     ]
+    },
+    {
+     "code": "C112342",
+     "model": "1N4148W-13-F",
+     "brand": "Diodes Incorporated",
+     "package": "SOD-123",
+     "library": "expand",
+     "preferred": false,
+     "stock": 4,
+     "min_purchase": 28,
+     "loss_number": 8,
+     "least_patch": 5,
+     "reel": 10000,
+     "describe": "-65℃~+150℃@(Tj) 1.25V@150mA 100V 1uA@75V 300mA 4ns Independent SOD-123 Switching Diodes ROHS",
+     "type": "Switching Diodes",
+     "datasheet": "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_Diodes-Incorporated-1N4148W-13-F_C112342.pdf",
+     "tiers_usd": [
+      [
+       1,
+       49,
+       0.325
+      ],
+      [
+       50,
+       149,
+       0.261
+      ],
+      [
+       150,
+       499,
+       0.2337
+      ],
+      [
+       500,
+       2499,
+       0.1995
+      ],
+      [
+       2500,
+       4999,
+       0.1843
+      ],
+      [
+       5000,
+       -1,
+       0.1752
+      ]
+     ]
+    },
+    {
+     "code": "C117823",
+     "model": "1N4148W-HE3-08",
+     "brand": "Vishay Intertech",
+     "package": "SOD-123",
+     "library": "expand",
+     "preferred": false,
+     "stock": 333017,
+     "min_purchase": 1,
+     "loss_number": 8,
+     "least_patch": 15,
+     "reel": 3000,
+     "describe": "1 Independent 1.2V@100mA 100uA@100V 150mA 2A 350mW 4ns 75V SOD-123 Switching Diodes ROHS",
+     "type": "Switching Diodes",
+     "datasheet": "https://www.lcsc.com/datasheet/lcsc_datasheet_2104091804_Vishay-Intertech-1N4148W-HE3-08_C117823.pdf",
+     "tiers_usd": [
+      [
+       1,
+       199,
+       0.0264
+      ],
+      [
+       200,
+       599,
+       0.0228
+      ],
+      [
+       600,
+       2999,
+       0.0211
+      ],
+      [
+       3000,
+       8999,
+       0.0199
+      ],
+      [
+       9000,
+       20999,
+       0.0188
+      ],
+      [
+       21000,
+       -1,
+       0.0183
+      ]
+     ]
+    },
+    {
+     "code": "C129869",
+     "model": "1N4148W",
+     "brand": "DIYI Elec Tech",
+     "package": "SOD-123",
+     "library": "expand",
+     "preferred": false,
+     "stock": 4,
+     "min_purchase": 1,
+     "loss_number": 10,
+     "least_patch": 20,
+     "reel": 3000,
+     "describe": "-55℃~+150℃ 1 Independent 100V 150mA 1V@10mA 2A 400mW 4ns 5uA@75V SOD-123 Switching Diodes ROHS",
+     "type": "Switching Diodes",
+     "datasheet": "https://www.lcsc.com/datasheet/lcsc_datasheet_1809211422_DIYI-Elec-Tech-1N4148W_C129869.pdf",
+     "tiers_usd": [
+      [
+       1,
+       499,
+       0.0117
+      ],
+      [
+       500,
+       2999,
+       0.0092
+      ],
+      [
+       3000,
+       5999,
+       0.0071
+      ],
+      [
+       6000,
+       23999,
+       0.0063
+      ],
+      [
+       24000,
+       50999,
+       0.0056
+      ],
+      [
+       51000,
+       -1,
+       0.0052
+      ]
+     ]
+    },
+    {
+     "code": "C176288",
+     "model": "1N4148W",
+     "brand": "SMC(Sangdest Microelectronicstronic (Nanjing))",
+     "package": "SOD-123",
+     "library": "expand",
+     "preferred": false,
+     "stock": 10071,
+     "min_purchase": 1,
+     "loss_number": 8,
+     "least_patch": 15,
+     "reel": 3000,
+     "describe": "-55℃~+125℃@(Tj) 1.25V@150mA 150mA 2.5uA@75V 2A 400mW 4ns 75V Independent SOD-123 Switching Diodes ROHS",
+     "type": "Switching Diodes",
+     "datasheet": "https://www.lcsc.com/datasheet/lcsc_datasheet_1810191413_SMC-Sangdest-Microelectronicstronic--Nanjing-1N4148W_C176288.pdf",
+     "tiers_usd": [
+      [
+       1,
+       199,
+       0.0246
+      ],
+      [
+       200,
+       599,
+       0.0194
+      ],
+      [
+       600,
+       2999,
+       0.0165
+      ],
+      [
+       3000,
+       8999,
+       0.0139
+      ],
+      [
+       9000,
+       20999,
+       0.0124
+      ],
+      [
+       21000,
+       -1,
+       0.0116
+      ]
+     ]
+    },
+    {
+     "code": "C179717",
+     "model": "1N4148W",
+     "brand": "HT(Shenzhen Jinyu Semicon)",
+     "package": "SOD-123",
+     "library": "expand",
+     "preferred": false,
+     "stock": 1820,
+     "min_purchase": 1,
+     "loss_number": 10,
+     "least_patch": 15,
+     "reel": 3000,
+     "describe": "1.25V@150mA 100V 150mA 1uA@75V 2A 4ns 500mW Independent SOD-123 Switching Diodes ROHS",
+     "type": "Switching Diodes",
+     "datasheet": "https://datasheet.lcsc.com/lcsc/1810201711_HT-Shenzhen-Jinyu-Semicon-1N4148W_C179717.pdf",
+     "tiers_usd": [
+      [
+       1,
+       499,
+       0.0102
+      ],
+      [
+       500,
+       2999,
+       0.0081
+      ],
+      [
+       3000,
+       5999,
+       0.0069
+      ],
+      [
+       6000,
+       23999,
+       0.0062
+      ],
+      [
+       24000,
+       50999,
+       0.0056
+      ],
+      [
+       51000,
+       -1,
+       0.0053
+      ]
+     ]
+    },
+    {
+     "code": "C181134",
+     "model": "1N4148W-T4",
+     "brand": "Guangdong Hottech",
+     "package": "SOD-123",
+     "library": "expand",
+     "preferred": false,
+     "stock": 233796,
+     "min_purchase": 1,
+     "loss_number": 10,
+     "least_patch": 15,
+     "reel": 3000,
+     "describe": "1.25V@150mA 150mA 1uA@75V 2A 4ns 500mW 75V Standalone SOD-123 Switching Diodes ROHS",
+     "type": "Switching Diodes",
+     "datasheet": "https://www.lcsc.com/datasheet/lcsc_datasheet_1809211232_Guangdong-Hottech-1N4148W-T4_C181134.pdf",
+     "tiers_usd": [
+      [
+       1,
+       49,
+       0.0066
+      ],
+      [
+       50,
+       149,
+       0.0059
+      ],
+      [
+       150,
+       499,
+       0.0055
+      ],
+      [
+       500,
+       2999,
+       0.0053
+      ],
+      [
+       3000,
+       5999,
+       0.0046
+      ],
+      [
+       6000,
+       -1,
+       0.0044
+      ]
+     ]
+    },
+    {
+     "code": "C191428",
+     "model": "1N4148W-E3-18",
+     "brand": "Vishay Intertech",
+     "package": "SOD-123",
+     "library": "expand",
+     "preferred": false,
+     "stock": 7112,
+     "min_purchase": 1,
+     "loss_number": 8,
+     "least_patch": 20,
+     "reel": 10000,
+     "describe": "1 Independent 1.2V@100mA 100uA@100V 150mA 2A 350mW 4ns 75V SOD-123 Switching Diodes ROHS",
+     "type": "Switching Diodes",
+     "datasheet": "https://www.lcsc.com/datasheet/lcsc_datasheet_1811151440_Vishay-Intertech-1N4148W-E3-18_C191428.pdf",
+     "tiers_usd": [
+      [
+       1,
+       49,
+       0.0676
+      ],
+      [
+       50,
+       149,
+       0.0551
+      ],
+      [
+       150,
+       499,
+       0.0487
+      ],
+      [
+       500,
+       2499,
+       0.044
+      ],
+      [
+       2500,
+       4999,
+       0.0403
+      ],
+      [
+       5000,
+       -1,
+       0.0342
+      ]
+     ]
+    },
+    {
+     "code": "C241939",
+     "model": "1N4148W-E3-08",
+     "brand": "Vishay Intertech",
+     "package": "SOD-123",
+     "library": "expand",
+     "preferred": false,
+     "stock": 94128,
+     "min_purchase": 1,
+     "loss_number": 8,
+     "least_patch": 20,
+     "reel": 3000,
+     "describe": "1 Independent 1.2V@100mA 100uA@100V 150mA 2A 350mW 4ns 75V SOD-123 Switching Diodes ROHS",
+     "type": "Switching Diodes",
+     "datasheet": "https://www.lcsc.com/datasheet/lcsc_datasheet_1811141522_Vishay-Intertech-1N4148W-E3-08_C241939.pdf",
+     "tiers_usd": [
+      [
+       1,
+       49,
+       0.0666
+      ],
+      [
+       50,
+       149,
+       0.0538
+      ],
+      [
+       150,
+       499,
+       0.0474
+      ],
+      [
+       500,
+       2999,
+       0.0425
+      ],
+      [
+       3000,
+       5999,
+       0.0339
+      ],
+      [
+       6000,
+       -1,
+       0.032
+      ]
+     ]
+    },
+    {
+     "code": "C305437",
+     "model": "1N4148W",
+     "brand": "Foshan Blue Rocket Elec",
+     "package": "SOD-123",
+     "library": "expand",
+     "preferred": false,
+     "stock": 10339,
+     "min_purchase": 1,
+     "loss_number": 4,
+     "least_patch": 15,
+     "reel": 3000,
+     "describe": "150mA 1V@10mA 25nA@20V 2A 400mW 75V 8ns Independent SOD-123 Switching Diodes ROHS",
+     "type": "Switching Diodes",
+     "datasheet": "https://www.lcsc.com/datasheet/lcsc_datasheet_1810311521_Foshan-Blue-Rocket-Elec-1N4148W_C305437.pdf",
+     "tiers_usd": [
+      [
+       1,
+       499,
+       0.0142
+      ],
+      [
+       500,
+       2999,
+       0.011
+      ],
+      [
+       3000,
+       5999,
+       0.0093
+      ],
+      [
+       6000,
+       23999,
+       0.0083
+      ],
+      [
+       24000,
+       50999,
+       0.0073
+      ],
+      [
+       51000,
+       -1,
+       0.0069
+      ]
+     ]
+    },
+    {
+     "code": "C306858",
+     "model": "1N4148W-2",
+     "brand": "BORN",
+     "package": "SOD-123",
+     "library": "expand",
+     "preferred": false,
+     "stock": 4210,
+     "min_purchase": 1,
+     "loss_number": 10,
+     "least_patch": 15,
+     "reel": 3000,
+     "describe": "1.25V@100mA 150mA 2A 4ns 500mW 5uA@75V 75V Independent SOD-123 Switching Diodes ROHS",
+     "type": "Switching Diodes",
+     "datasheet": "https://www.lcsc.com/datasheet/lcsc_datasheet_1810140923_BORN-1N4148W-2_C306858.pdf",
+     "tiers_usd": [
+      [
+       1,
+       499,
+       0.0104
+      ],
+      [
+       500,
+       2999,
+       0.0081
+      ],
+      [
+       3000,
+       5999,
+       0.0065
+      ],
+      [
+       6000,
+       23999,
+       0.0057
+      ],
+      [
+       24000,
+       50999,
+       0.0051
+      ],
+      [
+       51000,
+       -1,
+       0.0047
+      ]
+     ]
+    },
+    {
+     "code": "C369920",
+     "model": "1N4148W",
+     "brand": "KEXIN",
+     "package": "SOD-123FL",
+     "library": "expand",
+     "preferred": false,
+     "stock": 2277,
+     "min_purchase": 1,
+     "loss_number": 10,
+     "least_patch": 20,
+     "reel": 3000,
+     "describe": "1 Independent 1.25V@150mA 100V 150mA 1uA@75V 2A 4ns 500mW SOD-123FL Switching Diodes ROHS",
+     "type": "Switching Diodes",
+     "datasheet": "https://www.lcsc.com/datasheet/lcsc_datasheet_1912111437_KEXIN-1N4148W_C369920.pdf",
+     "tiers_usd": [
+      [
+       1,
+       499,
+       0.0089
+      ],
+      [
+       500,
+       2999,
+       0.0069
+      ],
+      [
+       3000,
+       5999,
+       0.0054
+      ],
+      [
+       6000,
+       23999,
+       0.0047
+      ],
+      [
+       24000,
+       50999,
+       0.0042
+      ],
+      [
+       51000,
+       -1,
+       0.0039
+      ]
+     ]
+    },
+    {
+     "code": "C380927",
+     "model": "1N4148WG",
+     "brand": "Galaxy Microelectronics",
+     "package": "SOD-123",
+     "library": "expand",
+     "preferred": false,
+     "stock": 845,
+     "min_purchase": 1,
+     "loss_number": 10,
+     "least_patch": 20,
+     "reel": 3000,
+     "describe": "-65℃~+150℃@(Tj) 1.25V@150mA 2.5uA@75V 200mA 2A 350mW 4ns 75V Independent SOD-123 Switching Diodes ROHS",
+     "type": "Switching Diodes",
+     "datasheet": "https://datasheet.lcsc.com/lcsc/1912111437_Galaxy-1N4148WG_C380927.pdf",
+     "tiers_usd": [
+      [
+       1,
+       499,
+       0.0148
+      ],
+      [
+       500,
+       2999,
+       0.0113
+      ],
+      [
+       3000,
+       5999,
+       0.0093
+      ],
+      [
+       6000,
+       23999,
+       0.0081
+      ],
+      [
+       24000,
+       50999,
+       0.0071
+      ],
+      [
+       51000,
+       -1,
+       0.0066
+      ]
+     ]
+    },
+    {
+     "code": "C391324",
+     "model": "1N4148W_R1_00001",
+     "brand": "PANJIT International",
+     "package": "SOD-123",
+     "library": "expand",
+     "preferred": false,
+     "stock": 75187,
+     "min_purchase": 1,
+     "loss_number": 10,
+     "least_patch": 20,
+     "reel": 3000,
+     "describe": "-55℃~+150℃ 1 Independent 1.25V@150mA 2.5uA@75V 200mA 410mW 4A 4ns 75V SOD-123 Switching Diodes ROHS",
+     "type": "Switching Diodes",
+     "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2302061909_PANJIT-International-1N4148W-R1-00001_C391324.pdf",
+     "tiers_usd": [
+      [
+       1,
+       499,
+       0.0146
+      ],
+      [
+       500,
+       2999,
+       0.0115
+      ],
+      [
+       3000,
+       5999,
+       0.0098
+      ],
+      [
+       6000,
+       23999,
+       0.0087
+      ],
+      [
+       24000,
+       50999,
+       0.0078
+      ],
+      [
+       51000,
+       -1,
+       0.0073
+      ]
+     ]
+    },
+    {
+     "code": "C393414",
+     "model": "1N4148W-AU_R1_00001",
+     "brand": "PANJIT International",
+     "package": "SOD-123",
+     "library": "expand",
+     "preferred": false,
+     "stock": 342,
+     "min_purchase": 1,
+     "loss_number": 8,
+     "least_patch": 20,
+     "reel": 3000,
+     "describe": "-55℃~+150℃@(Tj) 1.25V@150mA 2.5uA@75V 200mA 410mW 4A 4ns 75V Independent SOD-123 Switching Diodes ROHS",
+     "type": "Switching Diodes",
+     "datasheet": "https://www.lcsc.com/datasheet/lcsc_datasheet_1912111437_PANJIT-International-1N4148W-AU-R1-00001_C393414.pdf",
+     "tiers_usd": [
+      [
+       1,
+       199,
+       0.0313
+      ],
+      [
+       200,
+       599,
+       0.0261
+      ],
+      [
+       600,
+       2999,
+       0.0232
+      ],
+      [
+       3000,
+       8999,
+       0.0146
+      ],
+      [
+       9000,
+       20999,
+       0.0131
+      ],
+      [
+       21000,
+       -1,
+       0.0122
+      ]
+     ]
+    },
+    {
+     "code": "C402213",
+     "model": "1N4148W",
+     "brand": "LGE",
+     "package": "SOD-123",
+     "library": "expand",
+     "preferred": false,
+     "stock": 42033,
+     "min_purchase": 1,
+     "loss_number": 10,
+     "least_patch": 20,
+     "reel": 3000,
+     "describe": "-65℃~+150℃@(Tj) 1 Independent 1.25V@150mA 150mA 2.5uA@75V 2A 350mW 4ns 75V SOD-123 Switching Diodes ROHS",
+     "type": "Switching Diodes",
+     "datasheet": "https://www.lcsc.com/datasheet/lcsc_datasheet_1912111437_LGE-1N4148W_C402213.pdf",
+     "tiers_usd": [
+      [
+       1,
+       499,
+       0.0118
+      ],
+      [
+       500,
+       2999,
+       0.0092
+      ],
+      [
+       3000,
+       5999,
+       0.0075
+      ],
+      [
+       6000,
+       23999,
+       0.0066
+      ],
+      [
+       24000,
+       50999,
+       0.0059
+      ],
+      [
+       51000,
+       -1,
+       0.0055
+      ]
+     ]
+    },
+    {
+     "code": "C444720",
+     "model": "1N4148W",
+     "brand": "Slkor(SLKORMICRO Elec.)",
+     "package": "SOD-123",
+     "library": "expand",
+     "preferred": false,
+     "stock": 400856,
+     "min_purchase": 1,
+     "loss_number": 10,
+     "least_patch": 20,
+     "reel": 3000,
+     "describe": "-65℃~+150℃@(Tj) 1 Independent 150mA 1V 2A 410mW 4ns 5uA 75V SOD-123 Switching Diodes ROHS",
+     "type": "Switching Diodes",
+     "datasheet": "https://www.lcsc.com/datasheet/lcsc_datasheet_1912111437_Slkor-SLKORMICRO-Elec--1N4148W_C444720.pdf",
+     "tiers_usd": [
+      [
+       1,
+       999,
+       0.0088
+      ],
+      [
+       1000,
+       2999,
+       0.007
+      ],
+      [
+       3000,
+       8999,
+       0.0052
+      ],
+      [
+       9000,
+       50999,
+       0.0046
+      ],
+      [
+       51000,
+       98999,
+       0.0041
+      ],
+      [
+       99000,
+       -1,
+       0.0039
+      ]
+     ]
+    }
+   ]
+  },
   "1N4148WS": {
    "keyword": "1N4148WS",
-   "sha256": "e1bea9295da7692958b9f376213e661c7c09a2b51c9d66750d42d8d3b2de4370",
+   "sha256": "ebb0c4825ff1f7ce0cfe91f54bfd27b8f4475e1e8e6698075fae819df607e2b2",
    "rows": [
     {
      "code": "C2128",
@@ -4449,7 +7413,7 @@
      "package": "SOD-323",
      "library": "base",
      "preferred": false,
-     "stock": 4761212,
+     "stock": 4748407,
      "min_purchase": 1,
      "loss_number": 12,
      "least_patch": 20,
@@ -4497,7 +7461,7 @@
      "package": "SOD-323",
      "library": "expand",
      "preferred": false,
-     "stock": 182644,
+     "stock": 173844,
      "min_purchase": 1,
      "loss_number": 10,
      "least_patch": 20,
@@ -4545,7 +7509,7 @@
      "package": "SOD-323",
      "library": "expand",
      "preferred": false,
-     "stock": 491990,
+     "stock": 491682,
      "min_purchase": 1,
      "loss_number": 10,
      "least_patch": 20,
@@ -4593,7 +7557,7 @@
      "package": "SOD-323",
      "library": "expand",
      "preferred": false,
-     "stock": 2270,
+     "stock": 2160,
      "min_purchase": 1,
      "loss_number": 6,
      "least_patch": 20,
@@ -4785,7 +7749,7 @@
      "package": "SOD-323",
      "library": "expand",
      "preferred": false,
-     "stock": 39105,
+     "stock": 60041,
      "min_purchase": 1,
      "loss_number": 4,
      "least_patch": 5,
@@ -4797,32 +7761,32 @@
       [
        1,
        99,
-       0.0401
+       0.0412
       ],
       [
        100,
        299,
-       0.0313
+       0.0323
       ],
       [
        300,
        2999,
-       0.0271
+       0.0277
       ],
       [
        3000,
        5999,
-       0.0237
+       0.0243
       ],
       [
        6000,
        8999,
-       0.0211
+       0.0217
       ],
       [
        9000,
        -1,
-       0.0197
+       0.0202
       ]
      ]
     },
@@ -4833,7 +7797,7 @@
      "package": "SOD-323F",
      "library": "expand",
      "preferred": false,
-     "stock": 8550,
+     "stock": 8512,
      "min_purchase": 1,
      "loss_number": 8,
      "least_patch": 20,
@@ -4881,7 +7845,7 @@
      "package": "SOD-323",
      "library": "expand",
      "preferred": false,
-     "stock": 250165,
+     "stock": 251164,
      "min_purchase": 1,
      "loss_number": 4,
      "least_patch": 5,
@@ -4929,7 +7893,7 @@
      "package": "SOD-323",
      "library": "expand",
      "preferred": false,
-     "stock": 10525,
+     "stock": 10449,
      "min_purchase": 1,
      "loss_number": 6,
      "least_patch": 20,
@@ -4977,7 +7941,7 @@
      "package": "SOD-323",
      "library": "expand",
      "preferred": false,
-     "stock": 11319,
+     "stock": 11269,
      "min_purchase": 1,
      "loss_number": 10,
      "least_patch": 20,
@@ -5025,7 +7989,7 @@
      "package": "SOD-323",
      "library": "expand",
      "preferred": false,
-     "stock": 235599,
+     "stock": 235434,
      "min_purchase": 1,
      "loss_number": 10,
      "least_patch": 20,
@@ -5646,7 +8610,7 @@
   },
   "BAS316": {
    "keyword": "BAS316",
-   "sha256": "f70ee2e15db563aa6821071b8aa8dee325d2110581b1958f981da64dd48e70cc",
+   "sha256": "d6f67c60456c4bb6aa49f53263df7664bb085a53e5ff1b9126b73c95ade8ecf7",
    "rows": [
     {
      "code": "C8488",
@@ -5655,7 +8619,7 @@
      "package": "SOD-323",
      "library": "expand",
      "preferred": false,
-     "stock": 21401,
+     "stock": 21452,
      "min_purchase": 1,
      "loss_number": 6,
      "least_patch": 20,
@@ -5715,32 +8679,32 @@
       [
        1,
        499,
-       0.0152
+       0.0153
       ],
       [
        500,
        2999,
-       0.0121
+       0.0122
       ],
       [
        3000,
        5999,
-       0.0084
+       0.0085
       ],
       [
        6000,
        23999,
-       0.0074
+       0.0075
       ],
       [
        24000,
        50999,
-       0.0065
+       0.0066
       ],
       [
        51000,
        -1,
-       0.006
+       0.0061
       ]
      ]
     },
@@ -5751,7 +8715,7 @@
      "package": "SOD-323",
      "library": "expand",
      "preferred": false,
-     "stock": 486675,
+     "stock": 485543,
      "min_purchase": 1,
      "loss_number": 10,
      "least_patch": 20,
@@ -6375,7 +9339,7 @@
      "package": "SOD-323",
      "library": "expand",
      "preferred": false,
-     "stock": 29494,
+     "stock": 29394,
      "min_purchase": 1,
      "loss_number": 6,
      "least_patch": 20,
@@ -6423,7 +9387,7 @@
      "package": "SOD-323",
      "library": "expand",
      "preferred": false,
-     "stock": 180420,
+     "stock": 178242,
      "min_purchase": 1,
      "loss_number": 8,
      "least_patch": 5,
@@ -6567,7 +9531,7 @@
      "package": "SOD-323",
      "library": "expand",
      "preferred": true,
-     "stock": 742201,
+     "stock": 741869,
      "min_purchase": 1,
      "loss_number": 10,
      "least_patch": 20,
@@ -6857,7 +9821,7 @@
   },
   "ACASA1003": {
    "keyword": "ACASA1003",
-   "sha256": "b58f11a095b9e2c4ae4afdce40b8be3a7001709ae7a145cfaaf8f5b897387dc4",
+   "sha256": "168610365536de1e204d28bb490a470fa32e2cbc36b509d1834b289cb716e450",
    "rows": [
     {
      "code": "C1731054",
@@ -7151,7 +10115,7 @@
   },
   "ACASN1003": {
    "keyword": "ACASN1003",
-   "sha256": "9878997f49f69bdce2848b18534d3264f53228d9b7d5167d3de3e56ad6453648",
+   "sha256": "72fc51934615606fe6848e99ef15a1944792e66b0a1dc11b8f405aa72d3a9310",
    "rows": [
     {
      "code": "C1732388",
@@ -7205,7 +10169,7 @@
   },
   "MORNTA1003QT5": {
    "keyword": "MORNTA1003QT5",
-   "sha256": "b474cbb91f7f6ae0813a0308cd5d6ae44d8712108984da6e27791e91b76d6710",
+   "sha256": "40ae7d68f3243fcdd0b25ace076ebbab7bb52267ed043d530a7196a50ca22550",
    "rows": [
     {
      "code": "C1731669",
@@ -7259,7 +10223,7 @@
   },
   "RM2012B-104/104-NWXL10": {
    "keyword": "RM2012B-104/104-NWXL10",
-   "sha256": "da651a8cc77976aba05143ac41c6a5a837a4b20ba90728c4e4e9355388719c36",
+   "sha256": "02e85a8bcb673ef32871a87f8df5c611cef2f54f8327af186a5504f03f3be1fe",
    "rows": [
     {
      "code": "C1739807",
@@ -7313,7 +10277,7 @@
   },
   "LT5400": {
    "keyword": "LT5400",
-   "sha256": "a92f8fe519f0aa5ba472602b5b090528fc65c2286647da943c1d78aa963f937e",
+   "sha256": "8383d5e87fa25aec330f25335558d5522fae0c39675ee25542636a44986c58e4",
    "rows": [
     {
      "code": "C9900305065",
@@ -7922,7 +10886,7 @@
      "package": "MSOP-8",
      "library": "expand",
      "preferred": false,
-     "stock": 23,
+     "stock": 13,
      "min_purchase": 1,
      "loss_number": 0,
      "least_patch": 0,
@@ -7934,17 +10898,17 @@
       [
        1,
        9,
-       9.1694
+       12.0902
       ],
       [
        10,
        29,
-       8.7119
+       10.2537
       ],
       [
        30,
        99,
-       8.4319
+       9.1352
       ],
       [
        100,
@@ -8399,7 +11363,7 @@
   },
   "RT0603BRB07100KL": {
    "keyword": "RT0603BRB07100KL",
-   "sha256": "7ee3e5581d453259a3a25402415a325dd4cc44e49ee32c25189e12b124d82120",
+   "sha256": "da4d2847cd92b606c089d2cf15390b3fab282df503af9582b7d3d680edde2eda",
    "rows": [
     {
      "code": "C860056",
@@ -8408,7 +11372,7 @@
      "package": "0603",
      "library": "expand",
      "preferred": false,
-     "stock": 48141,
+     "stock": 48065,
      "min_purchase": 1,
      "loss_number": 2,
      "least_patch": 5,
@@ -8453,7 +11417,7 @@
   },
   "RT0603WRD07100KL": {
    "keyword": "RT0603WRD07100KL",
-   "sha256": "99af1d39d35ae82a7f074f9c5170debb95017f9d0932742f711e9b7fd5b04b0b",
+   "sha256": "548dedb6f1d35a074e5d906898d9ccb2970c06ae9101b9d15b43ff4a4094627a",
    "rows": [
     {
      "code": "C1722128",
@@ -8507,7 +11471,7 @@
   },
   "RT0603WRB07100KL": {
    "keyword": "RT0603WRB07100KL",
-   "sha256": "b6f7151cfdf1ce3ba34231588b242f193c936d0e27ee7a55cc35aa7854c91ab1",
+   "sha256": "cfc55a3129cb5ca5b987750d5595b2070889120b1a4da960a37f96c8ea0d6bf0",
    "rows": [
     {
      "code": "C863991",
@@ -8561,7 +11525,7 @@
   },
   "RT0603WRC07100KL": {
    "keyword": "RT0603WRC07100KL",
-   "sha256": "fb8117793870c215ae6e01bb6cfe920c2364486771cd93c59170fc5708244e7b",
+   "sha256": "e72533e648d985c89c82d2ea3dbc8ed1691eab028c49a3c37ef8e92590bc1237",
    "rows": [
     {
      "code": "C1730626",
@@ -8615,7 +11579,7 @@
   },
   "FRC32C2B": {
    "keyword": "FRC32C2B",
-   "sha256": "a0ae3c5eb7a3c6148fe84aff961fbbdd40c6b0bfbf238255525da4ba462f7422",
+   "sha256": "8527467117bc8db2d540174a03d3131b22b11fbc1768e28f2c73ad64201257f5",
    "rows": [
     {
      "code": "C3920628",
@@ -9149,7 +12113,7 @@
   },
   "fuse resistor": {
    "keyword": "fuse resistor",
-   "sha256": "0459481880ee470c6887b56d9782a0acd1b3180dbf84a1f3290a0aa540f3f2ca",
+   "sha256": "78cf0aa0a17f157620d492624afae7ee702915ae08564d42db2a741592622816",
    "rows": [
     {
      "code": "C140538",
@@ -9734,7 +12698,7 @@
      "package": "Plugin,D2.8xL7.1mm",
      "library": "expand",
      "preferred": false,
-     "stock": 689,
+     "stock": 682,
      "min_purchase": 1,
      "loss_number": 0,
      "least_patch": 2,
@@ -9782,7 +12746,7 @@
      "package": "Plugin,D2.8xL7.1mm",
      "library": "expand",
      "preferred": false,
-     "stock": 5731,
+     "stock": 5729,
      "min_purchase": 1,
      "loss_number": 0,
      "least_patch": 2,
@@ -10070,7 +13034,7 @@
      "package": "Plugin,D2.8xL7.1mm",
      "library": "expand",
      "preferred": false,
-     "stock": 4342,
+     "stock": 4338,
      "min_purchase": 1,
      "loss_number": 0,
      "least_patch": 2,
@@ -10355,7 +13319,7 @@
   },
   "0466.250NRHF": {
    "keyword": "0466.250NRHF",
-   "sha256": "3c53c11e5f33760f5ab3ff1970643d265781a522c9f1f5b5a23e8395383b45a9",
+   "sha256": "dd7e210610fd6aa2661164985f8a48c3e259a7dfdc71e52755d362bb7f11aceb",
    "rows": [
     {
      "code": "C83557",
@@ -10364,7 +13328,7 @@
      "package": "1206",
      "library": "expand",
      "preferred": false,
-     "stock": 23166,
+     "stock": 23139,
      "min_purchase": 1,
      "loss_number": 2,
      "least_patch": 5,
@@ -10409,7 +13373,7 @@
   },
   "0466.500NRHF": {
    "keyword": "0466.500NRHF",
-   "sha256": "e598c15425f527482e8064cf672c27332b905eb328a3236214d82f9b8b80f6aa",
+   "sha256": "0ed8ccbcb8d638fdad124d124ca3a0a88bbd47967a2ac2a7f3d86bf9b7a36045",
    "rows": [
     {
      "code": "C151133",
@@ -10418,7 +13382,7 @@
      "package": "1206",
      "library": "expand",
      "preferred": false,
-     "stock": 197066,
+     "stock": 192021,
      "min_purchase": 1,
      "loss_number": 2,
      "least_patch": 5,
@@ -10463,7 +13427,7 @@
   },
   "RC1206FR-072R2L": {
    "keyword": "RC1206FR-072R2L",
-   "sha256": "f5ce1c49a19f373ae189e0e189153f31254d5abc25b4eeb9081e04e54d3648df",
+   "sha256": "f46da57aa45f59bf9ca8f636890a99a45646997a619fecd6bf0e37e5ca1d7284",
    "rows": [
     {
      "code": "C137327",
@@ -10472,7 +13436,7 @@
      "package": "1206",
      "library": "expand",
      "preferred": false,
-     "stock": 65135,
+     "stock": 64869,
      "min_purchase": 1,
      "loss_number": 10,
      "least_patch": 15,
@@ -10517,7 +13481,7 @@
   },
   "PTV09A-4020U-B103": {
    "keyword": "PTV09A-4020U-B103",
-   "sha256": "05319007b7c5da1d4cbf841dacac98bd18ea4a05d210a0b0c47a49e4aa00193e",
+   "sha256": "b8727891788f67e146a97e5f01119e6776483299697c0e367954e5be10a5d072",
    "rows": [
     {
      "code": "C5357831",
@@ -10526,7 +13490,7 @@
      "package": "Plugin,P=2.5mm",
      "library": "expand",
      "preferred": false,
-     "stock": 123,
+     "stock": 121,
      "min_purchase": 1,
      "loss_number": 0,
      "least_patch": 0,
@@ -10571,7 +13535,7 @@
   },
   "PTV09A-4015F-B103": {
    "keyword": "PTV09A-4015F-B103",
-   "sha256": "ca71163a08c711f7248100ac53f91732edf702f440ce8b76ef7461c6c19f39da",
+   "sha256": "45b4966ec0396a49985cb73bb660ac2552936ac28a2456c1a30e1c7c60537354",
    "rows": [
     {
      "code": "C5710902",
@@ -10625,7 +13589,7 @@
   },
   "PTV09A-4030F-B103": {
    "keyword": "PTV09A-4030F-B103",
-   "sha256": "b9b3f95cfc5a8f34ca9e5bf630895de98c5cf25acdfff1926b06ff472e135944",
+   "sha256": "e22fbbe3965de709c476b30dcb158cf1f5c88078ea43c16f3e06a0bf5b06362a",
    "rows": [
     {
      "code": "C5710914",
@@ -10679,7 +13643,7 @@
   },
   "RK09K1110": {
    "keyword": "RK09K1110",
-   "sha256": "34c46b2d9c7ddcfa26c9baebd4a1396f78ed29b17e416444e3e065623b1cdfc3",
+   "sha256": "c199c033ab1a014b68e44b0b93e7dcb74a5acf22e503de12fe2a8f2bf8995b39",
    "rows": [
     {
      "code": "C209767",
@@ -10736,7 +13700,7 @@
      "package": "Plugin",
      "library": "expand",
      "preferred": false,
-     "stock": 11,
+     "stock": 10,
      "min_purchase": 12,
      "loss_number": 0,
      "least_patch": 0,
@@ -11567,7 +14531,7 @@
   },
   "PJ398": {
    "keyword": "PJ398",
-   "sha256": "a461c493802548994d783b8842982a1e8f020a0c7c22f505f8d1ffe6cf5e3f40",
+   "sha256": "eee94e1da7e29906257712d86f11b392ca11d52754518589215313b0f3961082",
    "rows": [
     {
      "code": "C707238",
@@ -11649,7 +14613,7 @@
   },
   "FRC1210F4990TS": {
    "keyword": "FRC1210F4990TS",
-   "sha256": "f233892175726f9a10d9a19b881ed47abb909a662c8cfd0087bd95f7a244e30a",
+   "sha256": "4ae10b69a62f4113b60a843e82c5fc35bcb25327ae367dc9ad13545f2e765ecb",
    "rows": [
     {
      "code": "C5126184",
@@ -11703,7 +14667,7 @@
   },
   "1210W2F4990T5E": {
    "keyword": "1210W2F4990T5E",
-   "sha256": "e58c06afb810b6b062f02d116d1f6680d7505397cdda5818ae935c42b0609ab1",
+   "sha256": "eae79c47dc1d6c26586ccef5895bb97f78c9d5c1bed57b2c807cbefb6d5d5199",
    "rows": [
     {
      "code": "C474181",
@@ -11755,147 +14719,9 @@
     }
    ]
   },
-  "CC0603KRX7R9BB104": {
-   "keyword": "CC0603KRX7R9BB104",
-   "sha256": "5a1613ffc3990824630d903d352708300baa1d253a38e84b331c9b7c275c08d3",
-   "rows": [
-    {
-     "code": "C14663",
-     "model": "CC0603KRX7R9BB104",
-     "brand": "YAGEO",
-     "package": "0603",
-     "library": "base",
-     "preferred": false,
-     "stock": 29390416,
-     "min_purchase": 1,
-     "loss_number": 15,
-     "least_patch": 20,
-     "reel": 4000,
-     "describe": "100nF 50V X7R ±10% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
-     "type": "Multilayer Ceramic Capacitors MLCC - SMD/SMT",
-     "datasheet": "https://www.lcsc.com/datasheet/lcsc_datasheet_2211101700_YAGEO-CC0603KRX7R9BB104_C14663.pdf",
-     "tiers_usd": [
-      [
-       1,
-       999,
-       0.0045
-      ],
-      [
-       1000,
-       3999,
-       0.0035
-      ],
-      [
-       4000,
-       7999,
-       0.0029
-      ],
-      [
-       8000,
-       47999,
-       0.0026
-      ],
-      [
-       48000,
-       99999,
-       0.0023
-      ],
-      [
-       100000,
-       -1,
-       0.0021
-      ]
-     ]
-    },
-    {
-     "code": "C9900097451",
-     "model": "CC0603KRX7R9BB104",
-     "brand": "JLCPCB Assembly",
-     "package": "0603",
-     "library": "expand",
-     "preferred": false,
-     "stock": 0,
-     "min_purchase": 10,
-     "loss_number": 4,
-     "least_patch": 5,
-     "reel": 10,
-     "describe": "0603 New Arrivals ROHS",
-     "type": "New Arrivals",
-     "datasheet": "",
-     "tiers_usd": [
-      [
-       1,
-       99,
-       0.0396
-      ],
-      [
-       100,
-       -1,
-       0.0204
-      ]
-     ]
-    },
-    {
-     "code": "C9900299837",
-     "model": "CC0603KRX7R9BB104",
-     "brand": "JLCPCB Assembly",
-     "package": "0603",
-     "library": "expand",
-     "preferred": false,
-     "stock": 0,
-     "min_purchase": 443,
-     "loss_number": 4,
-     "least_patch": 5,
-     "reel": 3000,
-     "describe": "0603 SMT ROHS",
-     "type": "SMT",
-     "datasheet": "",
-     "tiers_usd": [
-      [
-       1,
-       99,
-       0.0396
-      ],
-      [
-       100,
-       -1,
-       0.0204
-      ]
-     ]
-    },
-    {
-     "code": "C9900018395",
-     "model": "CC0603KRX7R9BB104-YJLTY",
-     "brand": "JLCPCB Assembly",
-     "package": "C0603",
-     "library": "expand",
-     "preferred": false,
-     "stock": 0,
-     "min_purchase": 443,
-     "loss_number": 4,
-     "least_patch": 5,
-     "reel": 1500,
-     "describe": "R0603 SMT ROHS",
-     "type": "SMT",
-     "datasheet": "",
-     "tiers_usd": [
-      [
-       1,
-       99,
-       0.0396
-      ],
-      [
-       100,
-       -1,
-       0.0204
-      ]
-     ]
-    }
-   ]
-  },
   "CL10B104KB8NNNC": {
    "keyword": "CL10B104KB8NNNC",
-   "sha256": "c4d14642d3b76beb08f87013918f7ebff28905929c4662edd8b88be180a403e0",
+   "sha256": "c5fbc172cf45d91150d02f1cea4710173646c48b57320ab27d822efa90ae709a",
    "rows": [
     {
      "code": "C1591",
@@ -11904,7 +14730,7 @@
      "package": "0603",
      "library": "expand",
      "preferred": false,
-     "stock": 1901782,
+     "stock": 2961415,
      "min_purchase": 1,
      "loss_number": 14,
      "least_patch": 20,
@@ -12033,7 +14859,7 @@
   },
   "0603CG100J500NT": {
    "keyword": "0603CG100J500NT",
-   "sha256": "f41f1615037c2100730f62c32ac258dad9e4daa21866fe0bc8827d642e31ec86",
+   "sha256": "ab5fa7f421c2764d63f966fcd2f9c7ff383d0b309cd51f043521ade3d25a45e5",
    "rows": [
     {
      "code": "C91367",
@@ -12042,7 +14868,7 @@
      "package": "0603",
      "library": "expand",
      "preferred": false,
-     "stock": 172569,
+     "stock": 172229,
      "min_purchase": 1,
      "loss_number": 10,
      "least_patch": 20,
@@ -12087,7 +14913,7 @@
   },
   "0603CG220J500NT": {
    "keyword": "0603CG220J500NT",
-   "sha256": "7e848492454995211c27e3f6af99a315e799fc30550078dc9d81723226b83cd1",
+   "sha256": "3a9d51316e203c6d6477e80e8f0e9d1427f0f8c340067b17625f893a25c2af10",
    "rows": [
     {
      "code": "C91701",
@@ -12096,7 +14922,7 @@
      "package": "0603",
      "library": "expand",
      "preferred": false,
-     "stock": 207163,
+     "stock": 205947,
      "min_purchase": 1,
      "loss_number": 10,
      "least_patch": 20,
@@ -12141,7 +14967,7 @@
   },
   "0603CG102J500NT": {
    "keyword": "0603CG102J500NT",
-   "sha256": "56e5cfb1616ceb3058be60839f4efbc771de4bd9447790685a1937f0b2819f53",
+   "sha256": "26f480e44406c384e3556caeb750195a07ec01ac13600e65646d902e2c8e3403",
    "rows": [
     {
      "code": "C1636",
@@ -12150,7 +14976,7 @@
      "package": "0603",
      "library": "expand",
      "preferred": false,
-     "stock": 51320,
+     "stock": 50971,
      "min_purchase": 1,
      "loss_number": 10,
      "least_patch": 20,
@@ -12223,7 +15049,7 @@
   },
   "0603WAF1003T5E": {
    "keyword": "0603WAF1003T5E",
-   "sha256": "32e5b38e9b64542fe6c9aed8dc64dd1fa232b63d1186e18f3ec9bca11a4363b6",
+   "sha256": "2be200b8678cb7a1ff302fbce3b41e7eab83446856fd258ee8d2d53988a26599",
    "rows": [
     {
      "code": "C25803",
@@ -12232,7 +15058,7 @@
      "package": "0603",
      "library": "base",
      "preferred": false,
-     "stock": 17660258,
+     "stock": 17548682,
      "min_purchase": 1,
      "loss_number": 10,
      "least_patch": 20,
@@ -12361,7 +15187,7 @@
   },
   "0603WAF1002T5E": {
    "keyword": "0603WAF1002T5E",
-   "sha256": "046860feb7a709c3a040cd3d7e98f4d5512d995c6d45bdf161ab8d28c8188eab",
+   "sha256": "89f5e39b2cb35d4c1c96c0ec2dbbdbcc28ec0ff36d0c17036b0c738b653cc29b",
    "rows": [
     {
      "code": "C25804",
@@ -12370,7 +15196,7 @@
      "package": "0603",
      "library": "base",
      "preferred": false,
-     "stock": 47729329,
+     "stock": 47390417,
      "min_purchase": 1,
      "loss_number": 10,
      "least_patch": 20,
@@ -12471,7 +15297,7 @@
   },
   "0603WAF1001T5E": {
    "keyword": "0603WAF1001T5E",
-   "sha256": "86ef42ff0dacadecd288a072a4bdd2f9f310c3ba99d8e218b2661f5096ff6d24",
+   "sha256": "26983e3fde15f5984232a0d1d80418eda4d34185d1a8b699d2ec782c113d2727",
    "rows": [
     {
      "code": "C21190",
@@ -12480,7 +15306,7 @@
      "package": "0603",
      "library": "base",
      "preferred": false,
-     "stock": 33622070,
+     "stock": 33602621,
      "min_purchase": 1,
      "loss_number": 10,
      "least_patch": 20,
@@ -12609,7 +15435,7 @@
   },
   "0603WAF1005T5E": {
    "keyword": "0603WAF1005T5E",
-   "sha256": "8058f1543c0175752dbc164816ab29ab4930b86ade19da788666d1ceb9151d34",
+   "sha256": "65dc9dbc70dbec72092b0ba5dff5dc30f356a988846ee83062c1952e99457e04",
    "rows": [
     {
      "code": "C7250",
@@ -12618,7 +15444,7 @@
      "package": "0603",
      "library": "base",
      "preferred": false,
-     "stock": 498291,
+     "stock": 496940,
      "min_purchase": 1,
      "loss_number": 10,
      "least_patch": 20,
@@ -12663,7 +15489,7 @@
   },
   "0603WAF1004T5E": {
    "keyword": "0603WAF1004T5E",
-   "sha256": "aba26c875618efa695c217155baadc106ca5419074bb13f9ffcf4d16cc1e0ddd",
+   "sha256": "0876e5808a139e7dc89ebb87481244d2342f313f7feb66eaf88eed734dfcc784",
    "rows": [
     {
      "code": "C22935",
@@ -12672,7 +15498,7 @@
      "package": "0603",
      "library": "base",
      "preferred": false,
-     "stock": 5145866,
+     "stock": 5117042,
      "min_purchase": 1,
      "loss_number": 10,
      "least_patch": 20,
@@ -12773,7 +15599,7 @@
   },
   "0603WAF1000T5E": {
    "keyword": "0603WAF1000T5E",
-   "sha256": "f6a5a6f2f0d84f2452f07ae2522d984b4df528cdb99b164bd859f4313565308c",
+   "sha256": "0cd17d86f0dc5d64a4581aac437a0a3fc98c34da72da3382225bfe3e83945087",
    "rows": [
     {
      "code": "C22775",
@@ -12782,7 +15608,7 @@
      "package": "0603",
      "library": "base",
      "preferred": false,
-     "stock": 12674445,
+     "stock": 12583446,
      "min_purchase": 1,
      "loss_number": 10,
      "least_patch": 20,
@@ -12855,7 +15681,7 @@
   },
   "0603WAF4701T5E": {
    "keyword": "0603WAF4701T5E",
-   "sha256": "5feaf80ccbda8a66df01f580dadbdc154bc46ee9ab75a5f5ff5510d97f9f250f",
+   "sha256": "beb4005fef0b77acca85700286326524a0a4cf1b32d2c44615cee3b9978d7b84",
    "rows": [
     {
      "code": "C23162",
@@ -12864,7 +15690,7 @@
      "package": "0603",
      "library": "base",
      "preferred": false,
-     "stock": 21857542,
+     "stock": 23746335,
      "min_purchase": 1,
      "loss_number": 10,
      "least_patch": 20,
@@ -12993,7 +15819,7 @@
   },
   "0603WAF2212T5E": {
    "keyword": "0603WAF2212T5E",
-   "sha256": "c49176d36a9ef0a2dc417eef3be636ef5ce70b19c0428fd99625e14b18939a88",
+   "sha256": "516ad8fbde59fec11d7a9c2616758c57f4f793e0f77fcb43f2c1cad54975787f",
    "rows": [
     {
      "code": "C25961",
@@ -13002,7 +15828,7 @@
      "package": "0603",
      "library": "expand",
      "preferred": false,
-     "stock": 249687,
+     "stock": 248447,
      "min_purchase": 1,
      "loss_number": 10,
      "least_patch": 20,
@@ -13047,7 +15873,7 @@
   },
   "SS14": {
    "keyword": "SS14",
-   "sha256": "1cffaff2804eb8c1063d5db7232568136eccc18b73937b6cbad52ab4b73e5700",
+   "sha256": "59f7470777c5b0d59ed61f7768b11e1895a2702dcc6ec6337926596a07b37065",
    "rows": [
     {
      "code": "C2480",
@@ -13056,7 +15882,7 @@
      "package": "SMA(DO-214AC)",
      "library": "base",
      "preferred": false,
-     "stock": 2746938,
+     "stock": 2737444,
      "min_purchase": 1,
      "loss_number": 10,
      "least_patch": 5,
@@ -13104,7 +15930,7 @@
      "package": "SMA(DO-214AC)",
      "library": "expand",
      "preferred": false,
-     "stock": 40685,
+     "stock": 40531,
      "min_purchase": 1,
      "loss_number": 4,
      "least_patch": 5,
@@ -13296,7 +16122,7 @@
      "package": "SMA(DO-214AC)",
      "library": "expand",
      "preferred": false,
-     "stock": 116081,
+     "stock": 114505,
      "min_purchase": 1,
      "loss_number": 2,
      "least_patch": 5,
@@ -13440,7 +16266,7 @@
      "package": "SMA(DO-214AC)",
      "library": "expand",
      "preferred": false,
-     "stock": 69992,
+     "stock": 69972,
      "min_purchase": 1,
      "loss_number": 8,
      "least_patch": 5,
@@ -13680,7 +16506,7 @@
      "package": "SMA(DO-214AC)",
      "library": "expand",
      "preferred": false,
-     "stock": 39806,
+     "stock": 39784,
      "min_purchase": 1,
      "loss_number": 2,
      "least_patch": 5,
@@ -13978,7 +16804,7 @@
      "package": "SOD-123FL",
      "library": "expand",
      "preferred": false,
-     "stock": 202637,
+     "stock": 202527,
      "min_purchase": 1,
      "loss_number": 10,
      "least_patch": 20,
@@ -14026,7 +16852,7 @@
      "package": "SMA(DO-214AC)",
      "library": "expand",
      "preferred": false,
-     "stock": 151578,
+     "stock": 140731,
      "min_purchase": 1,
      "loss_number": 8,
      "least_patch": 5,
@@ -14218,7 +17044,7 @@
      "package": "SMAJ",
      "library": "expand",
      "preferred": false,
-     "stock": 22921,
+     "stock": 22881,
      "min_purchase": 1,
      "loss_number": 8,
      "least_patch": 20,
@@ -14263,7 +17089,7 @@
   },
   "OPA4197IDR": {
    "keyword": "OPA4197IDR",
-   "sha256": "de558b72a07d0a33c5023589b12fa0dc9b23602817aea173ae8ca6e6956aaf57",
+   "sha256": "09bc79c65107daf16e83065aa95aad2ae761afdde282fff75cb5ab24f136d9c6",
    "rows": [
     {
      "code": "C2058532",
@@ -14272,7 +17098,7 @@
      "package": "SOIC-14",
      "library": "expand",
      "preferred": false,
-     "stock": 4175,
+     "stock": 4165,
      "min_purchase": 1,
      "loss_number": 0,
      "least_patch": 0,
@@ -14317,7 +17143,7 @@
   },
   "OPA4991IPWR": {
    "keyword": "OPA4991IPWR",
-   "sha256": "12ba2e3b30699d8c82bd2b2894a881c8e7fd64025133fbbca2871659c4981fad",
+   "sha256": "5574912d53bbca95bf456abe799dfb206436773937546c27ed488a89c0cee381",
    "rows": [
     {
      "code": "C2873620",
@@ -14326,7 +17152,7 @@
      "package": "TSSOP-14",
      "library": "expand",
      "preferred": false,
-     "stock": 3445,
+     "stock": 3365,
      "min_purchase": 1,
      "loss_number": 0,
      "least_patch": 0,
@@ -14371,7 +17197,7 @@
   },
   "OPA4991IDR": {
    "keyword": "OPA4991IDR",
-   "sha256": "f72529aba7e09676ca4400fb987e575e6e5678940e4fce46c7dd653b42d17638",
+   "sha256": "b6d0844599b00fc9af2c13672aff2176f9a8a91ea69c07c3e4b4002de41353d1",
    "rows": [
     {
      "code": "C2860973",

@@ -28,7 +28,7 @@
       "source_file_sha256": "0b51ff7f153d11413e8ff073426f4adfc92c5c9c3bc1356f6f97d0f0f0f34197"
     },
     {
-      "symbol": "1N4148W",
+      "symbol": "1N4148W-7-F",
       "from": "osc:BAS16GW_QX",
       "source_file_sha256": "0b51ff7f153d11413e8ff073426f4adfc92c5c9c3bc1356f6f97d0f0f0f34197"
     },
@@ -207,6 +207,14 @@
       "source_sha256": "b3b1082ff89af06488785595322b89f9c3b28cf847da06658f13abd5d7888f4b",
       "models": [
         "${KICAD10_3DMODEL_DIR}/Package_SO.3dshapes/TSSOP-8_4.4x3mm_P0.65mm.step"
+      ]
+    },
+    {
+      "footprint": "SOIC-14_3.9x8.7mm_P1.27mm",
+      "from": "stock:Package_SO.pretty/SOIC-14_3.9x8.7mm_P1.27mm",
+      "source_sha256": "a885b619b22880c9559522d2bf865b059d80453b95a98defc9e6ceef284da1fc",
+      "models": [
+        "${KICAD10_3DMODEL_DIR}/Package_SO.3dshapes/SOIC-14_3.9x8.7mm_P1.27mm.step"
       ]
     },
     {

@@ -245,6 +245,20 @@
       "verdict": "NEEDS BENCH",
       "depends_on": [],
       "expression": ""
+    },
+    {
+      "fact_id": "fact-opa4197idr-rejection",
+      "record_id": "rec-opa4197idr",
+      "source_id": "src-opa4197idr-project",
+      "class": "PROJECT_STATE",
+      "value": "Rejected for U1-U3 in A22 (Takazudo/tzdm-ao#57): three SOIC-14 bodies do not fit the 3U card at its width. U2 sits between the RV2 mounting pads with 0.01 mm spare and the straight bypass mean rises to 3.31 mm against the 2.11 mm acceptance. U1-U3 stay OPA4197IPWR (line-opa4197ipwr). Kept as preserved evidence; no placements.",
+      "unit": "NONE",
+      "conditions": "Project selection decision from the A22 3U SOIC-14 fit trial; moving the pots or widening the card is excluded by the owner.",
+      "locator": "Section A22 SOIC decision comment on issue #57 (row U2 between RV2 pads)",
+      "provenance": "PROJECT-CHOICE",
+      "verdict": "NOT APPLICABLE",
+      "depends_on": [],
+      "expression": ""
     }
   ]
 }

@@ -2,10 +2,10 @@
  "design": {
   "fails": [],
   "info": {
-   "agnd_vias": 39,
+   "agnd_vias": 40,
    "assembly3d": {
     "bare_depth_from_panel_rear": 18.3,
-    "envelopes": 97,
+    "envelopes": 109,
     "front_gap_min": 1.0,
     "front_gap_worst_part": "RV1",
     "light_column_intrusions": []
@@ -27,77 +27,75 @@
     70.4,
     30.625
    ],
-   "bom_lines": 32,
-   "bom_parts": 91,
+   "bom_lines": 39,
+   "bom_parts": 103,
    "bom_without_lcsc": [
-    "APHHS1005QWF/D",
-    "BAS16GW-QX",
     "WQP518MA"
    ],
-   "cpl_rows": 91,
+   "cpl_rows": 103,
    "critical_nets": {
     "/AO/ATTEN_SJ": {
-     "length_mm": 12.56,
+     "length_mm": 17.61,
      "vias": 2
     },
     "/AO/INV_SJ": {
-     "length_mm": 11.81,
+     "length_mm": 12.82,
      "vias": 0
     },
     "/AO/OUT_DRV": {
-     "length_mm": 59.42,
+     "length_mm": 36.54,
      "vias": 2
     },
     "/AO/OUT_FB": {
-     "length_mm": 15.03,
-     "vias": 2
+     "length_mm": 13.92,
+     "vias": 0
     },
     "/AO/OUT_SENSE": {
-     "length_mm": 61.16,
-     "vias": 8
+     "length_mm": 44.53,
+     "vias": 2
     },
     "/AO/OUT_TIP": {
-     "length_mm": 128.56,
+     "length_mm": 116.76,
      "vias": 2
     },
     "/AO/REF5": {
-     "length_mm": 68.21,
-     "vias": 4
+     "length_mm": 86.78,
+     "vias": 5
     },
     "/AO/REFN5": {
-     "length_mm": 60.82,
-     "vias": 2
+     "length_mm": 59.14,
+     "vias": 3
     },
     "/AO/REF_OUT": {
-     "length_mm": 20.6,
+     "length_mm": 27.74,
      "vias": 2
     },
     "/AO/SUM_SJ": {
-     "length_mm": 16.08,
+     "length_mm": 13.25,
      "vias": 0
     },
     "/AO/VCC": {
-     "length_mm": 163.24,
+     "length_mm": 168.38,
      "vias": 7
     },
     "/AO/VEE": {
-     "length_mm": 115.7,
-     "vias": 7
+     "length_mm": 153.32,
+     "vias": 11
     }
    },
    "decoupling": {
     "C10": {
-     "gnd_pad_to_agnd_via_mm": 1.1,
+     "gnd_pad_to_agnd_via_mm": 0.8,
      "ic": "U1",
      "kind": "local",
-     "pad_to_ic_pin_mm": 3.29,
+     "pad_to_ic_pin_mm": 6.28,
      "rail": "VEE"
     },
     "C11": {
      "gnd_pad_to_agnd_via_mm": 0.8,
      "ic": "U2",
      "kind": "decoupling",
-     "pad_to_ic_pin_mm": 2.34,
+     "pad_to_ic_pin_mm": 2.1,
      "rail": "VCC"
     },
     "C12": {
@@ -111,109 +109,109 @@
      "gnd_pad_to_agnd_via_mm": 0.8,
      "ic": "U2",
      "kind": "local",
-     "pad_to_ic_pin_mm": 3.66,
+     "pad_to_ic_pin_mm": 11.04,
      "rail": "VCC"
     },
     "C14": {
      "gnd_pad_to_agnd_via_mm": 0.8,
      "ic": "U2",
      "kind": "local",
-     "pad_to_ic_pin_mm": 5.42,
+     "pad_to_ic_pin_mm": 7.42,
      "rail": "VEE"
     },
     "C15": {
      "gnd_pad_to_agnd_via_mm": 0.8,
      "ic": "U3",
      "kind": "decoupling",
-     "pad_to_ic_pin_mm": 4.33,
+     "pad_to_ic_pin_mm": 1.5,
      "rail": "VCC"
     },
     "C16": {
      "gnd_pad_to_agnd_via_mm": 0.8,
      "ic": "U3",
      "kind": "decoupling",
-     "pad_to_ic_pin_mm": 2.14,
+     "pad_to_ic_pin_mm": 2.15,
      "rail": "VEE"
     },
     "C17": {
      "gnd_pad_to_agnd_via_mm": 0.8,
      "ic": "U3",
      "kind": "local",
-     "pad_to_ic_pin_mm": 5.59,
+     "pad_to_ic_pin_mm": 2.46,
      "rail": "VCC"
     },
     "C18": {
      "gnd_pad_to_agnd_via_mm": 0.8,
      "ic": "U3",
      "kind": "local",
-     "pad_to_ic_pin_mm": 2.2,
+     "pad_to_ic_pin_mm": 4.33,
      "rail": "VEE"
     },
     "C19": {
      "gnd_pad_to_agnd_via_mm": 0.8,
      "ic": "U4",
      "kind": "decoupling",
-     "pad_to_ic_pin_mm": 4.66,
+     "pad_to_ic_pin_mm": 2.13,
      "rail": "VCC"
     },
     "C20": {
      "gnd_pad_to_agnd_via_mm": 0.8,
      "ic": "U4",
      "kind": "decoupling",
-     "pad_to_ic_pin_mm": 2.14,
+     "pad_to_ic_pin_mm": 2.13,
      "rail": "VEE"
     },
     "C21": {
-     "gnd_pad_to_agnd_via_mm": 0.9,
+     "gnd_pad_to_agnd_via_mm": 0.8,
      "ic": "U5",
      "kind": "decoupling",
-     "pad_to_ic_pin_mm": 2.13,
+     "pad_to_ic_pin_mm": 1.65,
      "rail": "VCC"
     },
     "C22": {
      "gnd_pad_to_agnd_via_mm": 0.8,
      "ic": "U5",
      "kind": "decoupling",
-     "pad_to_ic_pin_mm": 0.09,
+     "pad_to_ic_pin_mm": 1.82,
      "rail": "VEE"
     },
     "C7": {
      "gnd_pad_to_agnd_via_mm": 0.8,
      "ic": "U1",
      "kind": "decoupling",
-     "pad_to_ic_pin_mm": 2.14,
+     "pad_to_ic_pin_mm": 2.1,
      "rail": "VCC"
     },
     "C8": {
      "gnd_pad_to_agnd_via_mm": 0.8,
      "ic": "U1",
      "kind": "decoupling",
-     "pad_to_ic_pin_mm": 2.66,
+     "pad_to_ic_pin_mm": 2.1,
      "rail": "VEE"
     },
     "C9": {
      "gnd_pad_to_agnd_via_mm": 0.8,
      "ic": "U1",
      "kind": "local",
-     "pad_to_ic_pin_mm": 3.46,
+     "pad_to_ic_pin_mm": 2.91,
      "rail": "VCC"
     }
    },
    "drc_types": [],
    "drc_violations": 0,
    "face_margin": 0.4,
-   "footprints": 97,
-   "front": 36,
+   "footprints": 109,
+   "front": 35,
    "j4_pinout": {
     "at": [
      45.15,
-     15.325
+     15.075
     ],
     "gap_to_j4_courtyard_mm": 0.19,
     "layer": "B.Silkscreen"
    },
    "kelvin_legs_mm": {
-    "drive": 63.17,
+    "drive": 51.37,
     "sense": 65.39
    },
    "panel": [
@@ -223,15 +221,15 @@
    "panel_drc_violations": 0,
    "parity": 0,
    "plane": {
-    "area_mm2": 1271.9,
-    "fraction": 0.839,
+    "area_mm2": 1267.2,
+    "fraction": 0.836,
     "layer": "In2.Cu",
     "net": "/AO/AGND",
     "outlines": 1
    },
    "rail_margin": 0.45,
-   "rear": 61,
-   "silk_texts_checked": 27,
+   "rear": 74,
+   "silk_texts_checked": 17,
    "tht": [
     "J1",
     "J2",
@@ -250,14 +248,14 @@
     "kelvin: OUT_TIP sense (U5.4) and drive (U5.9) join away from the J3 tip pad"
    ],
    "rejected": true,
-   "total": 1
+   "total": 5
   },
   "kelvin via bridge": {
    "first": [
     "kelvin: OUT_TIP sense (U5.4) and drive (U5.9) join away from the J3 tip pad"
    ],
    "rejected": true,
-   "total": 8
+   "total": 18
   },
   "missing part": {
    "first": [
@@ -265,7 +263,7 @@
     "placement.json: C24 not on the board"
    ],
    "rejected": true,
-   "total": 5
+   "total": 6
   },
   "moved panel hole": {
    "first": [
@@ -279,14 +277,14 @@
     "unrouted: 1 unconnected items"
    ],
    "rejected": true,
-   "total": 2
+   "total": 1
   },
   "shifted jack": {
    "first": [
     "axis: J3 is 0.300 mm from panel hole B_J3"
    ],
    "rejected": true,
-   "total": 26
+   "total": 27
   },
   "silk under body": {
    "first": [

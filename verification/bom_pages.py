@@ -30,8 +30,8 @@ SELECTION = 'circuit/publication/selection.json'
 SKILLS = '.claude/skills'
 SOURCING = 'verification/sourcing/sourcing.json'
 OUT = 'doc/src/content/docs/project/{variant}/bom.mdx'
-# Inputs commit holding the current fab CSVs and sourcing (A20 #55 soft-start inventory merged with A21; fab CSVs unchanged since A18): the CSVs and reports linked below are the ones hashed on each page.
-PINNED = 'ac12841556fac2bab550c1a86104a2b5a46beee3'
+# Inputs commit holding the current fab CSVs and sourcing (A22 #57: soft-start placed, A21 parts fitted): the CSVs and reports linked below are the ones hashed on each page.
+PINNED = '0d8b3272307d4b792aa3f09edecb2311a67b932b'
 REPO = f'https://github.com/Takazudo/tzdm-ao/blob/{PINNED}/'
 REPO_TREE = REPO.replace('/blob/', '/tree/')
 

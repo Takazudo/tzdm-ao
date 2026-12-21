@@ -20,7 +20,7 @@
           "function": "capacitor terminal 2; nets from regenerated schematic C7: AGND; C8: VEE; C11: AGND; C12: VEE; C15: AGND; C16: VEE; C19: AGND; C20: VEE; C21: AGND; C22: VEE"
         }
       ],
-      "reviewed_by": "not independently reviewed; non-polar two-terminal part; nets copied from the fitted GRM188R71H104KA93D pin map it would replace (A21 evidence worker)"
+      "reviewed_by": "not independently reviewed; non-polar two-terminal part; nets read from the regenerated hardware/shared/ao.kicad_sch (A22)"
     }
   ]
 }

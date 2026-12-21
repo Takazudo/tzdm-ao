@@ -29,9 +29,12 @@ PCB = L.CAD / 'tzdm-ao-1u.kicad_pcb'
 PLACEMENT = L.CAD / 'placement.json'
 NS = uuid.UUID('6f4b8d0e-2c55-4c41-9a1f-0a0e1a401000')
 
-POWER = {'/AO/AGND', '/AO/VCC', '/AO/VEE', '/AO/POS_RAW', '/AO/NEG_RAW', '/AO/POS_D', '/AO/NEG_D'}
+POWER = {'/AO/AGND', '/AO/VCC', '/AO/VEE', '/AO/POS_RAW', '/AO/NEG_RAW', '/AO/POS_D', '/AO/NEG_D',
+         '/AO/POS_SOFT', '/AO/NEG_SOFT'}
 SENSE_PATTERNS = ['/AO/OUT_SENSE', '/AO/OUT_FB', '/AO/OUT_TIP', '/AO/REF*', '/AO/*_SJ', '/AO/*_TIP',
                   '/AO/*_PROT', '/AO/*_CLAMP', '/AO/ATTEN_G', '/AO/MANUAL_G', '/AO/ATTEN_W', '/AO/MANUAL_W']
+SS_SIDES = ('B', 'F')  # A22: the power entry may use the front strips above and below J4
+GATE_REACH = 4.5       # A22: soft-start gate-network part centre within this of its target pin (mm)
 SMT_GAP = 0.30          # courtyard-to-courtyard (routing channels between parts)
 THT_RELIEF = 0.60       # rear keepout radius beyond a front THT pad (lead tail, fillet, assembler access)
 GRID = 0.25
@@ -48,6 +51,14 @@ ANCHORS = {12: {'U5': (24.25, 16.0), 'U1': (20.5, 22.0), 'U2': (36.0, 22.0), 'U3
                 'U4': (57.5, 25.5), 'U6': (29.5, 11.5)}}
 POWER_ENTRY = [('D2', ('J4', '/AO/NEG_RAW')), ('D1', ('J4', '/AO/POS_RAW')), ('R2', ('D2', '/AO/NEG_D')),
                ('R1', ('D1', '/AO/POS_D')), ('C2', ('R2', '/AO/VEE')), ('C1', ('R1', '/AO/VCC'))]
+# A22 (issue #57): the A20 soft-start FET sits between its SS14 diode and its fusible resistor, and each gate network
+# (hold, Miller, series, pull-on, divider) is placed and locked at its FET's gate pin straight after the chain.
+POWER_ENTRY_SS = [('D2', ('J4', '/AO/NEG_RAW')), ('D1', ('J4', '/AO/POS_RAW')), ('Q2', ('D2', '/AO/NEG_D')),
+                  ('Q1', ('D1', '/AO/POS_D')), ('R2', ('Q2', '/AO/NEG_SOFT')), ('R1', ('Q1', '/AO/POS_SOFT')),
+                  ('C2', ('R2', '/AO/VEE')), ('C1', ('R1', '/AO/VCC'))]
+SOFT_START = [('C27', ('Q1', '1')), ('C28', ('Q1', '1')), ('R31', ('C28', '2')), ('R32', ('Q1', '1')),
+              ('R33', ('Q1', '1')), ('C29', ('Q2', '1')), ('C30', ('Q2', '1')), ('R34', ('C30', '2')),
+              ('R35', ('Q2', '1')), ('R36', ('Q2', '1'))]
 # Summing-junction networks, compensation caps and the Kelvin sense parts, each with the IC pins it serves.
 CRITICAL = [
     ('RN2', [('U2', '2'), ('U2', '13')]), ('RN3', [('U2', '9')]),
@@ -236,7 +247,10 @@ def plan(board, comps, nets):
         mine = {net for (r, _), net in nets.items() if r == ref and net not in POWER}
         return sum(1 for (r, _), net in nets.items() if r in placed and net in mine)
 
-    anchors = ANCHORS[L.HP]
+    anchors = L.ROUTINGS[L.ROUTING].get('anchors', ANCHORS[L.HP])
+    power_entry = POWER_ENTRY_SS if L.ROUTINGS[L.ROUTING].get('soft_start') else POWER_ENTRY
+    soft_start = SOFT_START if L.ROUTINGS[L.ROUTING].get('soft_start') else []
+    critical = CRITICAL + L.ROUTINGS[L.ROUTING].get('extra_critical', [])
 
     front_keep = [(x, y, d / 2 + THT_RELIEF) for n, x, y, d in geom('J4')[1]]
     for ref in L.LEDS:
@@ -244,7 +258,10 @@ def plan(board, comps, nets):
         # light column above each LED stays clear of other front parts
         front_rects.append((r[0] - 0.4, r[1] - 0.4, r[2] + 0.4, r[3] + 0.4))
 
-    def put(ref, tgt, rots, sides=('B', 'F')):
+    def put(ref, tgt, rots, sides=('B', 'F'), maxdist=None, skip=0, defer=False):
+        """Place ref at the nearest legal grid point to tgt. With maxdist, give up (return False) beyond it; skip
+        passes over that many legal spots first (cluster search). defer (leftover parts only, with late_place): a
+        part with no spot is placed after the refinement instead of stopping the run."""
         name = L.footprint_name(comps[ref]['footprint'])
         tx, ty = tgt
         nx = int((hi_x - lo_x) / GRID) + 1
@@ -256,6 +273,8 @@ def plan(board, comps, nets):
             keep = tht_keep if side == 'B' else front_keep
             best = None
             for dist, x, y in cands:
+                if maxdist is not None and dist > maxdist:
+                    break
                 for rot in rots:
                     bbox, pads = local_bbox(board, name, rot, side == 'B')
                     rect = (x + bbox[0], y + bbox[1], x + bbox[2], y + bbox[3])
@@ -265,6 +284,9 @@ def plan(board, comps, nets):
                         continue
                     if any(hypot(max(rect[0] - cx, 0, cx - rect[2]), max(rect[1] - cy, 0, cy - rect[3])) < r
                            for cx, cy, r in keep):
+                        continue
+                    if skip:
+                        skip -= 1
                         continue
                     best = (dist, x, y, rot, rect, pads)
                     break
@@ -277,19 +299,37 @@ def plan(board, comps, nets):
                 rect_of[ref] = (side, rect)
                 for n, px, py, d in pads:
                     pad_pos[(ref, n)] = (x + px, y + py)
-                return
+                return True
+        if maxdist is not None:
+            return False
+        if defer and L.ROUTINGS[L.ROUTING].get('late_place'):
+            print(f'{ref}: no position in the greedy pass; placed after the refinement')
+            late.append((ref, tgt, rots, sides))
+            return
         if DEBUG:
             Path(DEBUG).write_text(json.dumps(dict(placed=placed, rear=rear_rects, front=front_rects, keep=tht_keep)))
         raise SystemExit(f'no position for {ref}')
 
     rect_of = {}
+    late = []
     base = {'B': list(rear_rects), 'F': list(front_rects)}
     for ref in ic_order:
         put(ref, anchors[ref], L.ROUTINGS[L.ROUTING].get('ic_rot', {}).get(ref, (0, 90, 180, 270)))
+    for ref, pin in L.ROUTINGS[L.ROUTING].get('gnd_via', ()):
+        # A22: keep both sides clear at the AGND fanout via just beyond this pin tip (route_board.fanout_agnd)
+        up = placed[ref]
+        rp = {n: (up['x'] + x, up['y'] + y, hw, hh)
+              for n, x, y, hw, hh in pad_rects(L.footprint_name(comps[ref]['footprint']), up['rot'], up['side'] == 'B')}
+        (o, T) = pin_axis((pin,) + rp[pin], (up['x'], up['y']))
+        v = (T[0] + o[0] * (VIA_R + 0.10), T[1] + o[1] * (VIA_R + 0.10))
+        for rects, sd in ((rear_rects, 'B'), (front_rects, 'F')):
+            blk = stub_blocks([(v, v)])
+            rects.extend(blk)
+            base[sd].extend(blk)
 
     def place_critical():
         # precision parts hug the IC pins they load before anything else claims the space
-        for ref, pins in CRITICAL:
+        for ref, pins in critical:
             pts = [pad_pos[p] for p in pins]
             rest.remove(ref)
             put(ref, (sum(p[0] for p in pts) / len(pts), sum(p[1] for p in pts) / len(pts)), (0, 90, 180, 270))
@@ -298,6 +338,50 @@ def plan(board, comps, nets):
                         lo_x, hi_x, lo_y, hi_y)
     rear_rects.append(win)
     base['B'].append(win)
+
+    def place_power():
+        # power entry chain beside J4: polarity diodes, (A22) soft-start FETs, fusible resistors, bulk capacitors,
+        # each on its upstream pad
+        def snapshot():
+            return dict(placed), dict(pad_pos), dict(rect_of), list(rear_rects), list(front_rects)
+
+        def restore(state):
+            for d, v in zip((placed, pad_pos, rect_of), state[:3]):
+                d.clear()
+                d.update(v)
+            rear_rects[:], front_rects[:] = state[3], state[4]
+
+        for ref, (src, net) in power_entry:
+            pin = sorted(k for k, n in nets.items() if k[0] == src and n == net)[0]
+            rest.remove(ref)
+            if ref not in ('Q1', 'Q2') or not soft_start:
+                put(ref, pad_pos[pin], (0, 90, 180, 270), sides=SS_SIDES if soft_start else ('B',))
+                continue
+            # the FET's gate network lands within GATE_REACH of its targets, or the FET takes its next legal spot
+            group = [r for r, p in soft_start if p[0] == ref]
+            group_parts = [(r, p) for r, p in soft_start if p[0] == ref or p[0] in group]
+            before = snapshot()
+            sx, sy = pad_pos[pin]
+            spots = sorted((hypot(i * 0.5, j * 0.5), sx + i * 0.5, sy + j * 0.5)
+                           for i in range(-80, 81) for j in range(-30, 31))
+            for k, (_, x, y) in enumerate(spots):
+                # the FET and its whole network share one side; the front is the fallback at each spot
+                if put(ref, (x, y), (0, 90, 180, 270), sides=SS_SIDES, maxdist=0.3) and all(
+                        put(r, pad_pos[p], (0, 90, 180, 270), sides=(placed[ref]['side'],), maxdist=GATE_REACH)
+                        for r, p in group_parts):
+                    break
+                restore(before)
+            else:
+                if DEBUG:
+                    Path(DEBUG).write_text(json.dumps(dict(placed=placed, rear=rear_rects, front=front_rects, keep=tht_keep)))
+                raise SystemExit(f'{ref}: no spot with its gate network within {GATE_REACH} mm')
+            for r, _ in group_parts:
+                rest.remove(r)
+            print(f'{ref} at ({placed[ref]["x"]}, {placed[ref]["y"]}), {k} spots skipped; gate network at ' +
+                  ', '.join(f'{r} ({placed[r]["x"]}, {placed[r]["y"]})' for r, _ in group_parts))
+
+    if L.ROUTINGS[L.ROUTING].get('power_first'):
+        place_power()
     n_rear, n_front = len(rear_rects), len(front_rects)
     grouped = place_decouplers(board, comps, nets, placed, pad_pos, rect_of, rear_rects, front_rects, tht_keep,
                                front_keep, rest, lo_x, hi_x, lo_y, hi_y)
@@ -327,22 +411,33 @@ def plan(board, comps, nets):
     base['F'].extend(front_rects[n_front:])
     if L.ROUTINGS[L.ROUTING]['critical_first']:
         place_critical()
-    # power entry chain beside J4: polarity diodes, fusible resistors, bulk capacitors, each on its upstream pad
-    for ref, (src, net) in POWER_ENTRY:
-        pin = sorted(k for k, n in nets.items() if k[0] == src and n == net)[0]
-        rest.remove(ref)
-        put(ref, pad_pos[pin], (0, 90, 180, 270), sides=('B',))
+    if not L.ROUTINGS[L.ROUTING].get('power_first'):
+        place_power()
     if not L.ROUTINGS[L.ROUTING]['critical_first']:
         place_critical()
+    if L.ROUTINGS[L.ROUTING].get('big_early'):
+        # A22: the rear-only, fixed-rotation test pads first, then the large leftovers
+        for ref in sorted((r for r in rest if r.startswith('TP')), key=lambda r: int(r[2:])):
+            rest.remove(ref)
+            put(ref, target(ref)[0], (0,), sides=('B',), defer=True)
+        # the large leftovers (SOD-123 bridges and the like) before the small ones, so the 0603s fill the gaps
+        def big(ref):
+            b, _ = local_bbox(board, L.footprint_name(comps[ref]['footprint']), 0, True)
+            return (b[2] - b[0]) * (b[3] - b[1])
+        for ref in sorted((r for r in rest if big(r) > 9 and not r.startswith('TP')
+                           and not re.match(r'U\d (VCC|VEE) (decoupling|local)', comps[r]['role'])),
+                          key=lambda r: (-round(big(r), 1), -links(r), r)):
+            rest.remove(ref)
+            put(ref, target(ref)[0], (0, 90, 180, 270), defer=True)
     # local decoupling next: 100 nF first, then 1 uF, each at its IC supply pin
     decs = sorted((r for r in rest if re.match(r'U\d (VCC|VEE) (decoupling|local)', comps[r]['role'])),
                   key=lambda r: ('local' in comps[r]['role'], int(r[1:])))
     for ref in decs:
         rest.remove(ref)
-        put(ref, target(ref)[0], (0, 90, 180, 270))
+        put(ref, target(ref)[0], (0, 90, 180, 270), defer=True)
     for ref in sorted((r for r in rest if r.startswith('TP')), key=lambda r: int(r[2:])):
         rest.remove(ref)
-        put(ref, target(ref)[0], (0,), sides=('B',))
+        put(ref, target(ref)[0], (0,), sides=('B',), defer=True)
 
     def area(ref):
         b, _ = local_bbox(board, L.footprint_name(comps[ref]['footprint']), 0, True)
@@ -351,17 +446,50 @@ def plan(board, comps, nets):
         rest.sort(key=lambda r: (-area(r) if area(r) > 9 else 0, -links(r), r))
         ref = rest.pop(0)
         tgt, _ = target(ref)
-        put(ref, tgt, (0, 90, 180, 270))
-    locked = set(ic_order) | {r for r, _ in CRITICAL} | {r for r, _ in POWER_ENTRY} | set(grouped)
+        put(ref, tgt, (0, 90, 180, 270), defer=True)
+    locked = (set(ic_order) | {r for r, _ in critical} | {r for r, _ in power_entry} | {r for r, _ in soft_start}
+              | set(grouped))
     is_legal = lambda ref, side, rect: legal(rect, side, rect_of, base, ref, tht_keep, front_keep,  # noqa: E731
                                              lo_x, hi_x, lo_y, hi_y)
     refine(placed, rect_of, base, pad_pos, comps, nets, locked, is_legal)
     for window, sweeps in L.ROUTINGS[L.ROUTING].get('wide_refine', ()):
         refine(placed, rect_of, base, pad_pos, comps, nets, locked, is_legal, sweeps=sweeps, window=window)
+    if late:
+        # the refinement pulls parts onto their nets and opens gaps the greedy pass could not see
+        for ref, tgt, rots, sides in late:
+            spot = late_spot(board, L.footprint_name(comps[ref]['footprint']), ref, tgt, rots, sides, is_legal,
+                             lo_x, hi_x, lo_y, hi_y)
+            if spot is None:
+                if DEBUG:
+                    Path(DEBUG).write_text(json.dumps(dict(placed=placed, rear=rear_rects, front=front_rects, keep=tht_keep)))
+                raise SystemExit(f'no position for {ref}, also after the refinement')
+            side, rot, x, y, rect, pads = spot
+            placed[ref] = dict(x=x, y=y, rot=rot, side=side)
+            rect_of[ref] = (side, rect)
+            for n, px, py, d in pads:
+                pad_pos[(ref, n)] = (x + px, y + py)
+            print(f'{ref}: late placement {side} ({x}, {y}) rot {rot}')
+        refine(placed, rect_of, base, pad_pos, comps, nets, locked, is_legal, sweeps=1, window=WINDOW)
     if DEBUG:
         Path(DEBUG).write_text(json.dumps(dict(placed=placed, rear=rear_rects, front=front_rects, keep=tht_keep)))
     front_rects = base['F'] + [r for s2, r in rect_of.values() if s2 == 'F']
     return placed, front_rects
+
+
+def late_spot(board, name, ref, tgt, rots, sides, is_legal, lo_x, hi_x, lo_y, hi_y):
+    """Nearest legal (side, rot, x, y, rect, pads) to tgt against the refined placement, on the part's allowed sides
+    in order at each point."""
+    cands = sorted((hypot(lo_x + i * GRID - tgt[0], lo_y + j * GRID - tgt[1]), lo_x + i * GRID, lo_y + j * GRID)
+                   for i in range(int((hi_x - lo_x) / GRID) + 1) for j in range(int((hi_y - lo_y) / GRID) + 1))
+    for _, x, y in cands:
+        x, y = round(x, 3), round(y, 3)
+        for side in sides:
+            for rot in rots:
+                bbox, pads = local_bbox(board, name, rot, side == 'B')
+                rect = (x + bbox[0], y + bbox[1], x + bbox[2], y + bbox[3])
+                if is_legal(ref, side, rect):
+                    return side, rot, x, y, rect, pads
+    return None
 
 
 def place_decouplers(board, comps, nets, placed, pad_pos, rect_of, rear_rects, front_rects, tht_keep, front_keep,

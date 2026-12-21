@@ -4,7 +4,7 @@
   "records": [
     {
       "record_id": "rec-semtech-1n4148w-c81598",
-      "line_id": "line-1n4148w",
+      "line_id": null,
       "kind": "standalone",
       "parent_record_id": null,
       "mpn": "1N4148W",
@@ -16,7 +16,8 @@
         "src-1n4148w-c81598-primary-unavailable",
         "src-1n4148w-c81598-jlcpcb",
         "src-1n4148w-c81598-a14-catalog",
-        "src-1n4148w-c81598-project"
+        "src-1n4148w-c81598-project",
+        "src-1n4148w-c81598-a22-project"
       ],
       "fact_ids": [
         "fact-1n4148w-c81598-manufacturer",
@@ -29,7 +30,8 @@
         "fact-1n4148w-c81598-lcsc-identity",
         "fact-1n4148w-c81598-procurement",
         "fact-1n4148w-c81598-selection",
-        "fact-1n4148w-c81598-mechanical-fit"
+        "fact-1n4148w-c81598-mechanical-fit",
+        "fact-1n4148w-c81598-rejection"
       ],
       "interaction_ids": [
         "int-1n4148w-c81598-bridge"
@@ -41,7 +43,8 @@
         "package and land",
         "procurement",
         "mechanical fit"
-      ]
+      ],
+      "candidate_id": "candidate-1n4148w-c81598"
     }
   ]
 }

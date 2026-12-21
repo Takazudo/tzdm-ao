@@ -108,10 +108,10 @@ def render_pages():
 
 class BoardFacts(unittest.TestCase):
     def test_current_baseline(self):
-        for variant, front, rear in (('tzdm-ao-1u', 30, 55), ('tzdm-ao-3u', 25, 60)):
+        for variant, front, rear in (('tzdm-ao-1u', 30, 67), ('tzdm-ao-3u', 37, 60)):
             parts = board_facts.board_parts((ROOT / board_facts.BOARDS[variant]).read_text())
             s = board_facts.summarize(parts)
-            self.assertEqual((s['placements'], s['smt'], s['tht'], s['tht_joints']), (91, 85, 6, 29), variant)
+            self.assertEqual((s['placements'], s['smt'], s['tht'], s['tht_joints']), (103, 97, 6, 29), variant)
             self.assertEqual((s['smt_top'], s['smt_bottom']), (front, rear), variant)
             self.assertEqual((parts['J4']['mount'], parts['J4']['side'], parts['J4']['tht_joints']), ('THT', 'bottom', 10))
 
@@ -134,10 +134,13 @@ class SourcingReport(unittest.TestCase):
         self.assertEqual(sourcing.OUT_MD.read_text(), md)
         for v in report['variants'].values():
             self.assertEqual((v['after']['tht_joints'], v['before']['tht_joints']), (29, 22))
-            # J4 from the connector change; the rest are the A17 (#39) and A18 (#40: D9/D14/D19, R7/R9) replacements.
+            # J4 from the connector change; A17 (#39) and A18 (#40: D9/D14/D19, R7/R9) replacements; A22 (#57): the
+            # C14663 decouplers, the 1N4148W-7-F bridges and the A20 soft-start (C27-C30, Q1/Q2, R31-R36).
             self.assertEqual([c['ref'] for c in v['changed_since_baseline']],
-                             ['D5', 'D6', 'D7', 'D8', 'D9', 'D10', 'D11', 'D12', 'D13', 'D14', 'D15', 'D16', 'D17',
-                              'D18', 'D19', 'J4', 'R7', 'R9', 'R15', 'R16', 'R28', 'R29', 'RV1', 'RV2'])
+                             ['C7', 'C8', 'C11', 'C12', 'C15', 'C16', 'C19', 'C20', 'C21', 'C22', 'C27', 'C28', 'C29',
+                              'C30', 'D5', 'D6', 'D7', 'D8', 'D9', 'D10', 'D11', 'D12', 'D13', 'D14', 'D15', 'D16',
+                              'D17', 'D18', 'D19', 'J4', 'Q1', 'Q2', 'R7', 'R9', 'R15', 'R16', 'R28', 'R29', 'R31',
+                              'R32', 'R33', 'R34', 'R35', 'R36', 'RV1', 'RV2'])
 
     def test_changed_joint_count_makes_report_stale(self):
         changes = {}

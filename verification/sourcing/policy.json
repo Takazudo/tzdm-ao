@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "status": "A14 planning study, updated by A17 (#39), A18 (#40) and A21 (#56): adopted lines are current BOM lines; remaining candidates are not adopted. Not a quotation, order or fabrication authorization.",
+ "status": "A14 planning study, updated by A17 (#39), A18 (#40), A21 (#56) and A22 (#57): adopted lines are current BOM lines; remaining candidates are not adopted. Not a quotation, order or fabrication authorization.",
  "evidence": {
   "opa4991": {
    "url": "https://www.ti.com/lit/ds/symlink/opa4991.pdf",
@@ -101,12 +101,12 @@
      "evidence": [
       "opa4197"
      ],
-     "verdict": "ENGINEERING CANDIDATE: same die and data sheet, so offset, noise, GBW, slew, drive and model are unchanged and IB over temperature improves (±5 nA vs the ±15 nA PW row). Requires the SOIC-14 land (8.65 x 3.9 mm body, 6.0 mm lead span) in place of TSSOP-14 on both boards.",
+     "verdict": "REJECTED (A22, #57): same die and data sheet, but three SOIC-14 bodies do not fit the 3U card at its width. U2 lands between the RV2 mounting pads with 0.01 mm spare, and the straight bypass mean rises to 3.31 mm against the 2.11 mm acceptance (routed 7.49 mm). Moving the pots or widening the card is excluded.",
      "requires": {
       "A18": "Placement feasibility of three SOIC-14 bodies on the 70 x 21.6 mm 1U card and the 19.2 mm wide 3U card, with bypass routing at least as short as the TSSOP layout.",
       "A15": "None beyond the existing model; same OPA4197 macromodel."
      },
-     "recommended": true
+     "recommended": false
     },
     {
      "mpn": "OPA4991IPWR",
@@ -126,31 +126,15 @@
     }
    ]
   },
-  "line-1n4148w": {
+  "line-1n4148w-7-f": {
    "role": "D5-D8, D10-D13, D15-D18: magnitude-lamp precision bridges in U3B-D feedback (0.5-1 mA)",
    "lifecycle": {
     "status": "not checked",
-    "basis": "no manufacturer lifecycle source retrieved (Semtech Electronics source unavailable; LCSC-hosted data sheet only)"
+    "basis": "no manufacturer lifecycle source retrieved (Diodes Incorporated product page not read)"
    },
-   "action": "replace-candidate",
-   "note": "A17 (#39) adopted 1N4148W C81598 (Basic) in place of BAS16GW-QX, which had no JLCPCB/LCSC listing. A21 (#56) found no Semtech Electronics hosted source and recommends Diodes 1N4148W-7-F C83528 (manufacturer-hosted data sheet, same guaranteed rows, same land; Extended). BAS16GWX stays an alternate: its Nexperia data sheet is retained only as an LCSC mirror.",
+   "action": "keep",
+   "note": "A22 (#57) adopted Diodes 1N4148W-7-F C83528 (Extended; manufacturer-hosted DS30086 with the same guaranteed rows and land) in place of Semtech 1N4148W C81598 (Basic; LCSC-hosted data sheet only, A21 #56). A17 (#39) had adopted the Semtech part in place of BAS16GW-QX. BAS16GWX stays an alternate: its Nexperia data sheet is retained only as an LCSC mirror.",
    "candidates": [
-    {
-     "mpn": "1N4148W-7-F",
-     "manufacturer": "Diodes Incorporated",
-     "lcsc": "C83528",
-     "package": "SOD-123",
-     "positions": "all 12 bridge diodes",
-     "footprint_change": false,
-     "evidence": [
-      "diodes-1n4148w"
-     ],
-     "verdict": "RECOMMENDED: manufacturer-hosted data sheet (DS30086 Rev. 32-2) with the same guaranteed VF (0.715 V at 1 mA), IR (25 nA at 20 V) and CT (2 pF) rows as the fitted part; same SOD-123 land (worst-case leads inside the project pads); Extended library, overseas stock 8608 on 2026-12-20, enough for about 350 boards.",
-     "requires": {
-      "A15": "Identity only; guaranteed rows equal the fitted 1N4148W. No VF guarantee below 1 mA for either part."
-     },
-     "recommended": true
-    },
     {
      "mpn": "BAS16GWX",
      "manufacturer": "Nexperia",
@@ -262,33 +246,15 @@
    "note": "A17 (#39) adopted AC1210FR-07499RL C230259 after the A15 pulse-rating comparison; RC1210FR-07499RL had stock 45 against MOQ 700.",
    "candidates": []
   },
-  "line-grm188r71h104ka93d": {
+  "line-cc0603krx7r9bb104": {
    "role": "C7, C8, C11, C12, C15, C16, C19-C22: 100 nF supply decoupling at U1-U5 pins",
    "lifecycle": {
-    "status": "plannedDiscontinue (Murata product data read 2026-12-20, A21 #56; Murata names only the 0402 GRM155R71H104KE14# as alternative)",
-    "basis": "manufacturer primary"
+    "status": "not checked",
+    "basis": "no YAGEO lifecycle source retrieved"
    },
-   "action": "replace-candidate",
-   "note": "Stocked and cheap today; lifecycle risk only. A21 (#56) resolved the identity from Murata's own product data and audited the YAGEO candidate in an owner bundle; the fit is deferred to A22.",
-   "candidates": [
-    {
-     "mpn": "CC0603KRX7R9BB104",
-     "manufacturer": "YAGEO",
-     "lcsc": "C14663",
-     "package": "0603",
-     "positions": "all ten 100 nF decoupling positions",
-     "footprint_change": false,
-     "evidence": [
-      "cc0603x7r-yageo-sheet",
-      "cc0603x7r"
-     ],
-     "verdict": "RECOMMENDED: Basic library, stock about 29.6 M, 100 nF 50 V X7R ±10 % 0603, same land. All ten positions are supply decoupling, not filter or timing roles.",
-     "requires": {
-      "A15": "YAGEO gives only a simulated DC-bias chart (about -6 % near 12.5 V, Murata about -3.8 % at 12.6 V); keep the 70 % effective-capacitance assumption in the startup and inrush runs."
-     },
-     "recommended": true
-    }
-   ]
+   "action": "keep",
+   "note": "A22 (#57) adopted YAGEO CC0603KRX7R9BB104 C14663 (Basic) in place of Murata GRM188R71H104KA93D C77055 (Extended), which Murata lists as plannedDiscontinue with only the 0402 GRM155R71H104KE14# as alternative (A21 #56).",
+   "candidates": []
   },
   "line-c0603c102j5gactu": {
    "role": "C6: output loop compensation (1 nF C0G across R18)",

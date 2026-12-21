@@ -569,13 +569,13 @@
       ]
     },
     {
-      "line_id": "line-grm188r71h104ka93d",
-      "mpn": "GRM188R71H104KA93D",
-      "manufacturer": "Murata",
-      "lcsc": "C77055",
+      "line_id": "line-cc0603krx7r9bb104",
+      "mpn": "CC0603KRX7R9BB104",
+      "manufacturer": "YAGEO",
+      "lcsc": "C14663",
       "package": "C0603",
       "dnp": false,
-      "owner_skill": "component-murata-grm188r71h104ka93d",
+      "owner_skill": "component-yageo-cc0603krx7r9bb104",
       "identity_state": "VERIFIED",
       "source_state": "AVAILABLE",
       "function": "100 nF X7R IC supply decoupling capacitor",
@@ -684,11 +684,11 @@
       "suppliers": [
         {
           "supplier": "LCSC",
-          "order_code": "C77055"
+          "order_code": "C14663"
         },
         {
           "supplier": "JLCPCB",
-          "order_code": "C77055"
+          "order_code": "C14663"
         }
       ]
     },
@@ -1283,24 +1283,24 @@
       ]
     },
     {
-      "line_id": "line-1n4148w",
-      "mpn": "1N4148W",
-      "manufacturer": "Semtech Electronics Ltd.",
-      "lcsc": "C81598",
+      "line_id": "line-1n4148w-7-f",
+      "mpn": "1N4148W-7-F",
+      "manufacturer": "Diodes Incorporated",
+      "lcsc": "C83528",
       "package": "SOD-123",
       "dnp": false,
-      "owner_skill": "component-st-semtech-1n4148w",
-      "identity_state": "UNRESOLVED",
-      "source_state": "SOURCE UNAVAILABLE",
+      "owner_skill": "component-diodes-1n4148w-7-f",
+      "identity_state": "VERIFIED",
+      "source_state": "AVAILABLE",
       "function": "light bridge switching diode",
       "suppliers": [
         {
           "supplier": "LCSC",
-          "order_code": "C81598"
+          "order_code": "C83528"
         },
         {
           "supplier": "JLCPCB",
-          "order_code": "C81598"
+          "order_code": "C83528"
         }
       ],
       "placements": [

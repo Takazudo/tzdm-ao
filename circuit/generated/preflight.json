@@ -18,13 +18,14 @@
       "c0603c102j5gactu",
       "cc0603jrnpo9bn100",
       "cc0603jrnpo9bn220",
+      "cc0603krx7r9bb104",
       "cc0603krx7r9bb474",
       "cl10a105kb8nnnc",
       "cl10b103kb8nnnc",
       "cl31a106kbhnnne",
       "cl31b475kbhnnne",
+      "diodes-1n4148w-7-f-c83528",
       "frc32c2b2r2jtp",
-      "grm188r71h104ka93d",
       "lm393bipwr",
       "opa4197ipwr",
       "ptv09a-4025f-b103",
@@ -42,7 +43,6 @@
       "ref5050aidgkr",
       "rt0603brd07100kl",
       "rt0805brd07101kl",
-      "semtech-1n4148w-c81598",
       "ss14-e3-61t",
       "tmux7412frrpr",
       "wqp518ma",
@@ -50,15 +50,13 @@
     ]
   },
   "sources": {
-    "available": 128,
-    "selected": 128,
+    "available": 124,
+    "selected": 124,
     "linkable": 83,
     "ids": [
-      "src-1n4148w-c81598-a14-catalog",
-      "src-1n4148w-c81598-ds",
-      "src-1n4148w-c81598-jlcpcb",
-      "src-1n4148w-c81598-primary-unavailable",
-      "src-1n4148w-c81598-project",
+      "src-1n4148w-7-f-ds",
+      "src-1n4148w-7-f-jlcpcb",
+      "src-1n4148w-7-f-project",
       "src-ac1210fr-07499rl-a14-catalog",
       "src-ac1210fr-07499rl-a2-limits",
       "src-ac1210fr-07499rl-ds",
@@ -94,6 +92,9 @@
       "src-cc0603jrnpo9bn220-ds",
       "src-cc0603jrnpo9bn220-lcsc",
       "src-cc0603jrnpo9bn220-project",
+      "src-cc0603krx7r9bb104-ds",
+      "src-cc0603krx7r9bb104-jlcpcb",
+      "src-cc0603krx7r9bb104-project",
       "src-cc0603krx7r9bb474-ds",
       "src-cc0603krx7r9bb474-jlcpcb",
       "src-cl10a105kb8nnnc-dcbias",
@@ -111,11 +112,6 @@
       "src-frc32c2b2r2jtp-a2-limits",
       "src-frc32c2b2r2jtp-ds",
       "src-frc32c2b2r2jtp-jlcpcb",
-      "src-grm188r71h104ka93d-catalog",
-      "src-grm188r71h104ka93d-jlcpcb",
-      "src-grm188r71h104ka93d-numbering",
-      "src-grm188r71h104ka93d-pim",
-      "src-grm188r71h104ka93d-pim-dcbias",
       "src-lm393bipwr-ds",
       "src-lm393bipwr-lcsc",
       "src-lm393bipwr-project",
@@ -314,68 +310,68 @@
     {
       "key": "source.sourceId",
       "decision": "PUBLISH",
-      "emitted": 128,
+      "emitted": 124,
       "withheld": 0
     },
     {
       "key": "source.documentTitle",
       "decision": "PUBLISH",
-      "emitted": 128,
+      "emitted": 124,
       "withheld": 0
     },
     {
       "key": "source.documentNumber",
       "decision": "PUBLISH",
-      "emitted": 128,
+      "emitted": 124,
       "withheld": 0
     },
     {
       "key": "source.revision",
       "decision": "PUBLISH",
-      "emitted": 128,
+      "emitted": 124,
       "withheld": 0
     },
     {
       "key": "source.documentDate",
       "decision": "PUBLISH",
-      "emitted": 128,
+      "emitted": 124,
       "withheld": 0
     },
     {
       "key": "source.retrievalDate",
       "decision": "PUBLISH",
-      "emitted": 128,
+      "emitted": 124,
       "withheld": 0
     },
     {
       "key": "source.authorityClass",
       "decision": "PUBLISH",
-      "emitted": 128,
+      "emitted": 124,
       "withheld": 0
     },
     {
       "key": "source.availability",
       "decision": "PUBLISH",
-      "emitted": 128,
+      "emitted": 124,
       "withheld": 0
     },
     {
       "key": "source.locator",
       "decision": "PUBLISH",
-      "emitted": 128,
+      "emitted": 124,
       "withheld": 0
     },
     {
       "key": "source.printedPageLabel",
       "decision": "PUBLISH",
-      "emitted": 128,
+      "emitted": 124,
       "withheld": 0
     },
     {
       "key": "source.physicalPdfPageIndex",
       "decision": "DENY",
       "emitted": 0,
-      "withheld": 128
+      "withheld": 124
     },
     {
       "key": "source.authoritativeUrl",
@@ -387,114 +383,114 @@
       "key": "source.alternateAuthoritativeUrl",
       "decision": "DENY",
       "emitted": 0,
-      "withheld": 128
+      "withheld": 124
     },
     {
       "key": "source.sha256",
       "decision": "DENY",
       "emitted": 0,
-      "withheld": 128
+      "withheld": 124
     },
     {
       "key": "source.evidenceExtract",
       "decision": "DENY",
       "emitted": 0,
-      "withheld": 128
+      "withheld": 124
     },
     {
       "key": "fact.factId",
       "decision": "PUBLISH",
-      "emitted": 482,
+      "emitted": 485,
       "withheld": 0
     },
     {
       "key": "fact.class",
       "decision": "PUBLISH",
-      "emitted": 482,
+      "emitted": 485,
       "withheld": 0
     },
     {
       "key": "fact.value",
       "decision": "PUBLISH",
-      "emitted": 482,
+      "emitted": 485,
       "withheld": 0
     },
     {
       "key": "fact.unit",
       "decision": "PUBLISH",
-      "emitted": 482,
+      "emitted": 485,
       "withheld": 0
     },
     {
       "key": "fact.conditions",
       "decision": "PUBLISH",
-      "emitted": 482,
+      "emitted": 485,
       "withheld": 0
     },
     {
       "key": "fact.locator",
       "decision": "PUBLISH",
-      "emitted": 482,
+      "emitted": 485,
       "withheld": 0
     },
     {
       "key": "fact.provenance",
       "decision": "PUBLISH",
-      "emitted": 482,
+      "emitted": 485,
       "withheld": 0
     },
     {
       "key": "fact.verdict",
       "decision": "PUBLISH",
-      "emitted": 482,
+      "emitted": 485,
       "withheld": 0
     },
     {
       "key": "fact.dependsOn",
       "decision": "PUBLISH",
-      "emitted": 482,
+      "emitted": 485,
       "withheld": 0
     },
     {
       "key": "fact.expression",
       "decision": "PUBLISH",
-      "emitted": 482,
+      "emitted": 485,
       "withheld": 0
     },
     {
       "key": "coverage.coverageId",
       "decision": "PUBLISH",
-      "emitted": 189,
+      "emitted": 191,
       "withheld": 0
     },
     {
       "key": "coverage.domain",
       "decision": "PUBLISH",
-      "emitted": 189,
+      "emitted": 191,
       "withheld": 0
     },
     {
       "key": "coverage.status",
       "decision": "PUBLISH",
-      "emitted": 189,
+      "emitted": 191,
       "withheld": 0
     },
     {
       "key": "coverage.reason",
       "decision": "PUBLISH",
-      "emitted": 189,
+      "emitted": 191,
       "withheld": 0
     },
     {
       "key": "coverage.factIds",
       "decision": "PUBLISH",
-      "emitted": 189,
+      "emitted": 191,
       "withheld": 0
     },
     {
       "key": "coverage.blockingFactIds",
       "decision": "PUBLISH",
-      "emitted": 189,
+      "emitted": 191,
       "withheld": 0
     },
     {
@@ -662,31 +658,31 @@
     {
       "key": "reference.document.sourceId",
       "decision": "PUBLISH",
-      "emitted": 38,
+      "emitted": 39,
       "withheld": 0
     },
     {
       "key": "reference.document.documentTitle",
       "decision": "PUBLISH",
-      "emitted": 38,
+      "emitted": 39,
       "withheld": 0
     },
     {
       "key": "reference.document.label",
       "decision": "PUBLISH",
-      "emitted": 38,
+      "emitted": 39,
       "withheld": 0
     },
     {
       "key": "reference.document.authorityClass",
       "decision": "PUBLISH",
-      "emitted": 38,
+      "emitted": 39,
       "withheld": 0
     },
     {
       "key": "reference.document.url",
       "decision": "PUBLISH",
-      "emitted": 38,
+      "emitted": 39,
       "withheld": 0
     },
     {
@@ -698,7 +694,7 @@
     {
       "key": "reference.document.documentKind",
       "decision": "PUBLISH",
-      "emitted": 38,
+      "emitted": 39,
       "withheld": 0
     },
     {
@@ -758,7 +754,7 @@
     {
       "key": "asset.datasheetPdf",
       "decision": "PUBLISH",
-      "emitted": 38,
+      "emitted": 39,
       "withheld": 0
     },
     {
@@ -782,32 +778,20 @@
   ],
   "urls": [
     {
-      "sourceId": "src-1n4148w-c81598-a14-catalog",
-      "url": "",
-      "decision": "DENY",
-      "reason": "SOURCE_NOT_LINKABLE"
-    },
-    {
-      "sourceId": "src-1n4148w-c81598-ds",
-      "url": "https://datasheet.lcsc.com/datasheet/pdf/8abd7fc00ebe41ffb03ad1383c10753b.pdf?productCode=C81598",
+      "sourceId": "src-1n4148w-7-f-ds",
+      "url": "https://www.diodes.com/assets/Datasheets/ds30086.pdf",
       "decision": "ALLOW",
       "reason": "ABSOLUTE_HTTP_URL"
     },
     {
-      "sourceId": "src-1n4148w-c81598-jlcpcb",
+      "sourceId": "src-1n4148w-7-f-jlcpcb",
       "url": "",
       "decision": "DENY",
       "reason": "SOURCE_NOT_LINKABLE"
     },
     {
-      "sourceId": "src-1n4148w-c81598-primary-unavailable",
-      "url": "",
-      "decision": "DENY",
-      "reason": "SOURCE_NOT_LINKABLE"
-    },
-    {
-      "sourceId": "src-1n4148w-c81598-project",
-      "url": "https://github.com/Takazudo/tzdm-ao/blob/060dc4a841b7a969ac049ecc8bb7520a55bad6a1/hardware/shared/gen/spec.py",
+      "sourceId": "src-1n4148w-7-f-project",
+      "url": "https://github.com/Takazudo/tzdm-ao/blob/c4a3a860ecf40377b0ab8b40205ef19a09bcd482/hardware/shared/gen/spec.py",
       "decision": "ALLOW",
       "reason": "ABSOLUTE_HTTP_URL"
     },
@@ -1022,6 +1006,24 @@
       "reason": "ABSOLUTE_HTTP_URL"
     },
     {
+      "sourceId": "src-cc0603krx7r9bb104-ds",
+      "url": "https://yageogroup.com/download/specsheet/CC0603KRX7R9BB104",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-cc0603krx7r9bb104-jlcpcb",
+      "url": "",
+      "decision": "DENY",
+      "reason": "SOURCE_NOT_LINKABLE"
+    },
+    {
+      "sourceId": "src-cc0603krx7r9bb104-project",
+      "url": "https://github.com/Takazudo/tzdm-ao/blob/c4a3a860ecf40377b0ab8b40205ef19a09bcd482/hardware/shared/gen/spec.py",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
       "sourceId": "src-cc0603krx7r9bb474-ds",
       "url": "https://yageogroup.com/download/specsheet/CC0603KRX7R9BB474",
       "decision": "ALLOW",
@@ -1119,36 +1121,6 @@
     },
     {
       "sourceId": "src-frc32c2b2r2jtp-jlcpcb",
-      "url": "",
-      "decision": "DENY",
-      "reason": "SOURCE_NOT_LINKABLE"
-    },
-    {
-      "sourceId": "src-grm188r71h104ka93d-catalog",
-      "url": "",
-      "decision": "DENY",
-      "reason": "SOURCE_NOT_LINKABLE"
-    },
-    {
-      "sourceId": "src-grm188r71h104ka93d-jlcpcb",
-      "url": "",
-      "decision": "DENY",
-      "reason": "SOURCE_NOT_LINKABLE"
-    },
-    {
-      "sourceId": "src-grm188r71h104ka93d-numbering",
-      "url": "https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/SMD-EN_PDF_CERAMICCAPACITORSMD",
-      "decision": "ALLOW",
-      "reason": "ABSOLUTE_HTTP_URL"
-    },
-    {
-      "sourceId": "src-grm188r71h104ka93d-pim",
-      "url": "https://pim.murata.com/en-global/pim/details/?partNum=GRM188R71H104KA93%23",
-      "decision": "ALLOW",
-      "reason": "ABSOLUTE_HTTP_URL"
-    },
-    {
-      "sourceId": "src-grm188r71h104ka93d-pim-dcbias",
       "url": "",
       "decision": "DENY",
       "reason": "SOURCE_NOT_LINKABLE"
@@ -1552,12 +1524,12 @@
   ],
   "counts": {
     "generatedPages": 43,
-    "publishedCoverageDomains": 189,
-    "publishedFacts": 482,
+    "publishedCoverageDomains": 191,
+    "publishedFacts": 485,
     "publishedIntegrationRules": 0,
     "publishedInteractions": 21,
     "publishedPinMaps": 39,
     "publishedRecords": 39,
-    "publishedSources": 128
+    "publishedSources": 124
   }
 }

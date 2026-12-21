@@ -4,7 +4,7 @@
   "added_by": "A20 soft-start (Takazudo/tzdm-ao#55)",
   "placed_by": "A22 layout (Takazudo/tzdm-ao#57)",
   "boards": {
-    "tzdm-ao-1u": ["C27", "C28", "C29", "C30", "Q1", "Q2", "R31", "R32", "R33", "R34", "R35", "R36"],
-    "tzdm-ao-3u": ["C27", "C28", "C29", "C30", "Q1", "Q2", "R31", "R32", "R33", "R34", "R35", "R36"]
+    "tzdm-ao-1u": [],
+    "tzdm-ao-3u": []
   }
 }

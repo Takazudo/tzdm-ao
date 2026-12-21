@@ -303,7 +303,7 @@ def self_test():
     expect('a CPL row dropped', v3['cpl'], lambda t: '\n'.join(l for l in t.splitlines() if not l.startswith('R5,')) + '\n')
     expect('a CPL side flipped', v1['cpl'], lambda t: re.sub(r'^(C1,[^\n]*),Bottom,', r'\1,Top,', t, flags=re.M))
     expect('a wrong BOM LCSC code', v3['bom'], lambda t: t.replace('C13585', 'C99999', 1))
-    expect('a stale fab manifest count', v1['manifest'], lambda t: t.replace('"bom_parts": 91', '"bom_parts": 90'))
+    expect('a stale fab manifest count', v1['manifest'], sub(r'"bom_parts": (\d+)', lambda m: f'"bom_parts": {int(m.group(1)) - 1}'))
     expect('an inventory placement removed', INVENTORY, lambda t: t.replace('"refdes": "R4"', '"refdes": "R4X"', 1))
     expect('a missing panel bore', v3['panel'], lambda t: t.replace('"Reference" "PJ2"', '"Reference" "HX2"'))
     # Issue #23 regressions: dictionaries used to swallow duplicates and blank supplier cells were never compared.
@@ -340,10 +340,15 @@ def self_test():
         v1['bom']: lambda t: t.replace(',C3,C_1206_3216Metric,C51205', ',C3,C_1206_3216Metric,', 1),
         v3['bom']: lambda t: t.replace(',C3,C_1206_3216Metric,C51205,', ',C3,C_1206_3216Metric,,', 1),
     }, 'C3')
-    expect('a pending-layout reference that is already on the board', PENDING,
-           lambda t: t.replace('"C27"', '"C1"', 1), 'already on the board')
-    expect('a pending-layout reference unknown to the schematic', PENDING,
-           lambda t: t.replace('"C27"', '"C990"', 1), 'not in the schematic or inventory')
+    def pend(ref):
+        def change(text):
+            data = json.loads(text)
+            data['boards']['tzdm-ao-3u'] = sorted(set(data['boards']['tzdm-ao-3u']) | {ref})
+            return json.dumps(data, indent=2) + '\n'
+        return change
+
+    expect('a pending-layout reference that is already on the board', PENDING, pend('C1'), 'already on the board')
+    expect('a pending-layout reference unknown to the schematic', PENDING, pend('C990'), 'not in the schematic or inventory')
     if failures:
         raise SystemExit(f"Self-test: {len(failures)} case(s) failed: " + '; '.join(failures))
 

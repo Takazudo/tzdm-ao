@@ -38,7 +38,8 @@ PARTS = {
     'R220K_1': ('220k 1%', 'R0603', 'RC0603FR-07220KL', 'YAGEO', 'C123420'),
     'C470N_X7R': ('470n 50V X7R', 'C0603', 'CC0603KRX7R9BB474', 'YAGEO', 'C513577'),
     'C10N_X7R': ('10n 50V X7R', 'C0603', 'CL10B103KB8NNNC', 'Samsung Electro-Mechanics', 'C1589'),
-    'C100N': ('100n 50V X7R', 'C0603', 'GRM188R71H104KA93D', 'Murata', 'C77055'),
+    # A22 (#57): A21 (#56) replacement for Murata GRM188R71H104KA93D C77055 (planned discontinuation); same 0603 land.
+    'C100N': ('100n 50V X7R', 'C0603', 'CC0603KRX7R9BB104', 'YAGEO', 'C14663'),
     'C1U': ('1u 50V X5R', 'C0603', 'CL10A105KB8NNNC', 'Samsung Electro-Mechanics', 'C15849'),
     'C4U7': ('4.7u 50V X7R', 'C1206', 'CL31B475KBHNNNE', 'Samsung Electro-Mechanics', 'C51205'),
     'C10U': ('10u 50V X5R', 'C1206', 'CL31A106KBHNNNE', 'Samsung Electro-Mechanics', 'C13585'),
@@ -246,7 +247,7 @@ def build() -> Family:
         passive('R100K_1', f'{tag}_HALF', 'AGND', f'{role} light divider bottom')
         passive('R4K7_1', f'{tag}_SNS', 'AGND', f'{role} light current sense')
         for k, a in ((f'{tag}_P', f'{tag}_DRV'), (f'{tag}_P', f'{tag}_SNS'), (f'{tag}_DRV', f'{tag}_N'), (f'{tag}_SNS', f'{tag}_N')):
-            diode('1N4148W', k, a, f'{role} light bridge', f'{LIB}:SOD-123', '1N4148W', 'Semtech Electronics Ltd.', lcsc='C81598')
+            diode('1N4148W-7-F', k, a, f'{role} light bridge', f'{LIB}:SOD-123', '1N4148W-7-F', 'Diodes Incorporated', lcsc='C83528')
         diode('XL-1005UWC', f'{tag}_N', f'{tag}_P', f'{role} magnitude light', f'{LIB}:LED0402-XL-1005UWC', 'XL-1005UWC', 'XINGLIGHT', lcsc='C20613596')
 
     passive('R100K_01', 'OUT_INTERNAL', 'CLIP_HALF', 'clip divider top')

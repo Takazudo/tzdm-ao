@@ -1,11 +1,11 @@
 {
  "baseline": {
   "bom_cpl": {
-   "bom_lines": 34,
-   "bom_parts": 91,
+   "bom_lines": 39,
+   "bom_parts": 103,
    "cpl_bottom": 61,
-   "cpl_rows": 91,
-   "cpl_top": 30,
+   "cpl_rows": 103,
+   "cpl_top": 42,
    "no_lcsc": [
     "J1",
     "J2",
@@ -14,19 +14,19 @@
   },
   "decoupling": {
    "C10@U1.11": {
-    "agnd_pad_to_via_mm": 0.89,
+    "agnd_pad_to_via_mm": 0.99,
     "pad_to_pin_mm": 3.72,
     "rail": "VEE",
     "return": "AGND"
    },
    "C11@U2.4": {
-    "agnd_pad_to_via_mm": 1.27,
+    "agnd_pad_to_via_mm": 2.53,
     "pad_to_pin_mm": 2.04,
     "rail": "VCC",
     "return": "AGND"
    },
    "C12@U2.11": {
-    "agnd_pad_to_via_mm": 0.86,
+    "agnd_pad_to_via_mm": 1.21,
     "pad_to_pin_mm": 2.04,
     "rail": "VEE",
     "return": "AGND"
@@ -38,37 +38,37 @@
     "return": "AGND"
    },
    "C14@U2.11": {
-    "agnd_pad_to_via_mm": 1.57,
+    "agnd_pad_to_via_mm": 1.26,
     "pad_to_pin_mm": 4.45,
     "rail": "VEE",
     "return": "AGND"
    },
    "C15@U3.4": {
-    "agnd_pad_to_via_mm": 2.15,
+    "agnd_pad_to_via_mm": 2.62,
     "pad_to_pin_mm": 2.04,
     "rail": "VCC",
     "return": "AGND"
    },
    "C16@U3.11": {
-    "agnd_pad_to_via_mm": 0.82,
+    "agnd_pad_to_via_mm": 0.75,
     "pad_to_pin_mm": 2.04,
     "rail": "VEE",
     "return": "AGND"
    },
    "C17@U3.4": {
-    "agnd_pad_to_via_mm": 2.96,
+    "agnd_pad_to_via_mm": 0.92,
     "pad_to_pin_mm": 4.23,
     "rail": "VCC",
     "return": "AGND"
    },
    "C18@U3.11": {
-    "agnd_pad_to_via_mm": 1.34,
+    "agnd_pad_to_via_mm": 1.6,
     "pad_to_pin_mm": 4.23,
     "rail": "VEE",
     "return": "AGND"
    },
    "C19@U4.8": {
-    "agnd_pad_to_via_mm": 1.26,
+    "agnd_pad_to_via_mm": 0.97,
     "pad_to_pin_mm": 2.25,
     "rail": "VCC",
     "return": "AGND"
@@ -80,37 +80,57 @@
     "return": "AGND"
    },
    "C21@U5.11": {
-    "agnd_pad_to_via_mm": 1.21,
+    "agnd_pad_to_via_mm": 0.96,
     "pad_to_pin_mm": 1.81,
     "rail": "VCC",
     "return": "AGND"
    },
    "C22@U5.2": {
-    "agnd_pad_to_via_mm": 1.15,
+    "agnd_pad_to_via_mm": 0.91,
     "pad_to_pin_mm": 1.75,
     "rail": "VEE",
     "return": "AGND"
    },
+   "C27@Q1.1": {
+    "pad_to_pin_mm": 2.28,
+    "rail": "SS_GP",
+    "return": "POS_D"
+   },
+   "C28@Q1.1": {
+    "pad_to_pin_mm": 4.06,
+    "rail": "SS_GP",
+    "return": "SS_MP"
+   },
+   "C29@Q2.1": {
+    "pad_to_pin_mm": 3.79,
+    "rail": "SS_GN",
+    "return": "NEG_D"
+   },
+   "C30@Q2.1": {
+    "pad_to_pin_mm": 4.47,
+    "rail": "SS_GN",
+    "return": "SS_MN"
+   },
    "C3@U6.2": {
-    "agnd_pad_to_via_mm": 1.53,
+    "agnd_pad_to_via_mm": 1.01,
     "pad_to_pin_mm": 2.85,
     "rail": "VCC",
     "return": "AGND"
    },
    "C7@U1.4": {
-    "agnd_pad_to_via_mm": 0.83,
+    "agnd_pad_to_via_mm": 0.75,
     "pad_to_pin_mm": 2.04,
     "rail": "VCC",
     "return": "AGND"
    },
    "C8@U1.11": {
-    "agnd_pad_to_via_mm": 1.65,
+    "agnd_pad_to_via_mm": 0.88,
     "pad_to_pin_mm": 2.04,
     "rail": "VEE",
     "return": "AGND"
    },
    "C9@U1.4": {
-    "agnd_pad_to_via_mm": 0.92,
+    "agnd_pad_to_via_mm": 0.86,
     "pad_to_pin_mm": 3.72,
     "rail": "VCC",
     "return": "AGND"
@@ -144,8 +164,12 @@
    },
    "placement": {
     "back": 67,
-    "front": 30,
+    "front": 42,
     "front_refs": [
+     "C27",
+     "C28",
+     "C29",
+     "C30",
      "D10",
      "D11",
      "D12",
@@ -165,6 +189,8 @@
      "J1",
      "J2",
      "J3",
+     "Q1",
+     "Q2",
      "R19",
      "R20",
      "R21",
@@ -174,11 +200,17 @@
      "R25",
      "R26",
      "R27",
+     "R31",
+     "R32",
+     "R33",
+     "R34",
+     "R35",
+     "R36",
      "RV1",
      "RV2"
     ],
-    "netlist_refs": 97,
-    "placed": 97,
+    "netlist_refs": 109,
+    "placed": 109,
     "tht": [
      "J1",
      "J2",
@@ -202,51 +234,57 @@
      "where": "U4 pads"
     },
     {
-     "gap_mm": 0.502,
-     "lamp": "LCV_DRV",
-     "quiet": "REF5",
-     "where": "copper"
-    },
-    {
-     "gap_mm": 0.506,
-     "lamp": "LIN_SNS",
-     "quiet": "REF5",
-     "where": "copper"
-    },
-    {
      "gap_mm": 0.51,
      "lamp": "CLIP_N",
      "quiet": "REFN5",
      "where": "copper"
     },
     {
-     "gap_mm": 0.54,
-     "lamp": "CLIP_A",
+     "gap_mm": 0.543,
+     "lamp": "LCV_SNS",
      "quiet": "REF5",
      "where": "copper"
     },
     {
-     "gap_mm": 0.545,
-     "lamp": "CLIP_N",
+     "gap_mm": 0.582,
+     "lamp": "LIN_DRV",
      "quiet": "REF5",
      "where": "copper"
     },
     {
-     "gap_mm": 0.565,
+     "gap_mm": 0.676,
+     "lamp": "LIN_SNS",
+     "quiet": "REFN5",
+     "where": "copper"
+    },
+    {
+     "gap_mm": 0.717,
      "lamp": "LIN_N",
      "quiet": "REFN5",
      "where": "copper"
     },
     {
-     "gap_mm": 0.645,
-     "lamp": "LIN_SNS",
-     "quiet": "REFN5",
+     "gap_mm": 0.728,
+     "lamp": "LCV_DRV",
+     "quiet": "REF5",
      "where": "copper"
     },
     {
-     "gap_mm": 0.827,
+     "gap_mm": 0.78,
      "lamp": "LIN_SNS",
      "quiet": "IN_CLAMP",
+     "where": "copper"
+    },
+    {
+     "gap_mm": 0.786,
+     "lamp": "CLIP_N",
+     "quiet": "REF5",
+     "where": "copper"
+    },
+    {
+     "gap_mm": 0.792,
+     "lamp": "LCV_N",
+     "quiet": "REF5",
      "where": "copper"
     },
     {
@@ -256,21 +294,63 @@
      "where": "U4 pads"
     },
     {
-     "gap_mm": 0.953,
+     "gap_mm": 0.945,
      "lamp": "LIN_P",
-     "quiet": "IN_CLAMP",
+     "quiet": "CV_CLAMP",
      "where": "copper"
     },
     {
-     "gap_mm": 1.07,
-     "lamp": "LCV_SNS",
+     "gap_mm": 0.948,
+     "lamp": "LCV_N",
+     "quiet": "REFN5",
+     "where": "copper"
+    },
+    {
+     "gap_mm": 0.995,
+     "lamp": "LCV_P",
      "quiet": "REF5",
      "where": "copper"
     },
     {
-     "gap_mm": 1.961,
-     "lamp": "LCV_P",
+     "gap_mm": 1.152,
+     "lamp": "LIN_P",
+     "quiet": "REF5",
+     "where": "copper"
+    },
+    {
+     "gap_mm": 1.165,
+     "lamp": "LIN_SNS",
+     "quiet": "CV_CLAMP",
+     "where": "copper"
+    },
+    {
+     "gap_mm": 1.328,
+     "lamp": "LCV_SNS",
      "quiet": "REFN5",
+     "where": "copper"
+    },
+    {
+     "gap_mm": 1.399,
+     "lamp": "LIN_N",
+     "quiet": "REF5",
+     "where": "copper"
+    },
+    {
+     "gap_mm": 1.441,
+     "lamp": "CLIP_A",
+     "quiet": "REF5",
+     "where": "copper"
+    },
+    {
+     "gap_mm": 1.499,
+     "lamp": "LIN_DRV",
+     "quiet": "REFN5",
+     "where": "copper"
+    },
+    {
+     "gap_mm": 1.909,
+     "lamp": "LIN_SNS",
+     "quiet": "REF5",
      "where": "copper"
     }
    ],
@@ -284,6 +364,10 @@
   },
   "stack": {
    "gaps": {
+    "C27": 7.95,
+    "C28": 7.95,
+    "C29": 7.95,
+    "C30": 7.95,
     "D10": 7.7,
     "D11": 7.7,
     "D12": 7.7,
@@ -300,6 +384,8 @@
     "D7": 7.7,
     "D8": 7.7,
     "D9": 8.35,
+    "Q1": 6.85,
+    "Q2": 6.85,
     "R19": 8.3,
     "R20": 8.3,
     "R21": 8.3,
@@ -309,6 +395,12 @@
     "R25": 8.3,
     "R26": 8.3,
     "R27": 8.3,
+    "R31": 8.3,
+    "R32": 8.3,
+    "R33": 8.3,
+    "R34": 8.3,
+    "R35": 8.3,
+    "R36": 8.3,
     "RV1": 2.35,
     "RV2": 2.35
    },
@@ -319,109 +411,111 @@
    "critical": {
     "AGND": {
      "layers": {
-      "B.Cu": 53.69,
-      "F.Cu": 7.54
+      "B.Cu": 46.8,
+      "F.Cu": 8.93
      },
-     "length_mm": 61.24,
-     "vias": 34
+     "length_mm": 55.73,
+     "vias": 38
     },
     "ATTEN_G": {
      "layers": {
-      "B.Cu": 11.85,
-      "In1.Cu": 16.82
+      "B.Cu": 10.06,
+      "F.Cu": 4.66,
+      "In1.Cu": 13.78
      },
-     "length_mm": 28.67,
-     "vias": 2
+     "length_mm": 28.49,
+     "vias": 4
     },
     "ATTEN_SJ": {
      "layers": {
-      "B.Cu": 13.44,
-      "F.Cu": 3.05,
-      "In1.Cu": 8.57
+      "B.Cu": 13.41,
+      "In1.Cu": 5.49
      },
-     "length_mm": 25.06,
-     "vias": 3
+     "length_mm": 18.9,
+     "vias": 2
     },
     "CV_CLAMP": {
      "layers": {
-      "B.Cu": 8.5
+      "B.Cu": 7.9,
+      "In1.Cu": 6.39
      },
-     "length_mm": 8.5,
-     "vias": 0
+     "length_mm": 14.29,
+     "vias": 2
     },
     "CV_PROT": {
      "layers": {
-      "B.Cu": 9.04,
-      "F.Cu": 9.62,
-      "In1.Cu": 8.65
+      "B.Cu": 11.25,
+      "In1.Cu": 15.23
      },
-     "length_mm": 27.3,
+     "length_mm": 26.49,
      "vias": 3
     },
     "INV_SJ": {
      "layers": {
-      "B.Cu": 10.72,
-      "In1.Cu": 9.14
+      "B.Cu": 23.72,
+      "In1.Cu": 8.2
      },
-     "length_mm": 19.86,
-     "vias": 4
+     "length_mm": 31.92,
+     "vias": 2
     },
     "IN_CLAMP": {
      "layers": {
-      "B.Cu": 5.55,
-      "F.Cu": 5.54
+      "B.Cu": 8.99
      },
-     "length_mm": 11.09,
-     "vias": 2
+     "length_mm": 8.99,
+     "vias": 0
     },
     "IN_PROT": {
      "layers": {
-      "B.Cu": 8.72,
-      "In1.Cu": 20.48
+      "B.Cu": 7.35,
+      "F.Cu": 8.4,
+      "In1.Cu": 12.28
      },
-     "length_mm": 29.2,
+     "length_mm": 28.03,
      "vias": 4
     },
     "IN_TIP": {
      "layers": {
-      "B.Cu": 5.35,
-      "In1.Cu": 19.71
+      "B.Cu": 2.29,
+      "In1.Cu": 34.18
      },
-     "length_mm": 25.07,
+     "length_mm": 36.47,
      "vias": 1
     },
     "LCV_DRV": {
      "layers": {
-      "B.Cu": 7.51,
-      "F.Cu": 20.33
+      "B.Cu": 8.61,
+      "F.Cu": 16.86,
+      "In1.Cu": 2.74
      },
-     "length_mm": 27.84,
-     "vias": 1
+     "length_mm": 28.21,
+     "vias": 2
     },
     "LIN_DRV": {
      "layers": {
-      "B.Cu": 1.92,
-      "F.Cu": 19.78,
-      "In1.Cu": 27.3
+      "B.Cu": 4.43,
+      "F.Cu": 18.29,
+      "In1.Cu": 23.24
      },
-     "length_mm": 49.0,
+     "length_mm": 45.96,
      "vias": 2
     },
     "LOUT_DRV": {
      "layers": {
-      "B.Cu": 2.92,
-      "F.Cu": 2.46,
-      "In1.Cu": 10.75
+      "B.Cu": 4.04,
+      "F.Cu": 8.19,
+      "In1.Cu": 5.94
      },
-     "length_mm": 16.13,
+     "length_mm": 18.17,
      "vias": 2
     },
     "MANUAL_G": {
      "layers": {
-      "B.Cu": 13.55
+      "B.Cu": 10.89,
+      "F.Cu": 5.6
      },
-     "length_mm": 13.55,
-     "vias": 0
+     "length_mm": 16.49,
+     "vias": 2
     },
     "OFFSET_TIP": {
      "layers": {
@@ -432,33 +526,35 @@
     },
     "OUT_AMP": {
      "layers": {
-      "B.Cu": 17.27
+      "B.Cu": 13.69,
+      "In1.Cu": 4.45
      },
-     "length_mm": 17.27,
-     "vias": 0
+     "length_mm": 18.14,
+     "vias": 2
     },
     "OUT_DRV": {
      "layers": {
-      "B.Cu": 15.29
+      "B.Cu": 15.02
      },
-     "length_mm": 15.29,
+     "length_mm": 15.02,
      "vias": 0
     },
     "OUT_FB": {
      "layers": {
-      "B.Cu": 7.91,
-      "In1.Cu": 11.69
+      "B.Cu": 15.72,
+      "In1.Cu": 2.59
      },
-     "length_mm": 19.6,
+     "length_mm": 18.31,
      "vias": 2
     },
     "OUT_SENSE": {
      "layers": {
-      "B.Cu": 4.02,
-      "In1.Cu": 26.98
+      "B.Cu": 4.59,
+      "F.Cu": 11.79,
+      "In1.Cu": 8.73
      },
-     "length_mm": 31.01,
-     "vias": 2
+     "length_mm": 25.11,
+     "vias": 3
     },
     "OUT_TIP": {
      "layers": {
@@ -470,217 +566,220 @@
     },
     "REF5": {
      "layers": {
-      "B.Cu": 19.96,
-      "F.Cu": 37.24,
-      "In1.Cu": 48.81
+      "B.Cu": 20.43,
+      "F.Cu": 50.75,
+      "In1.Cu": 19.72
      },
-     "length_mm": 106.01,
-     "vias": 4
+     "length_mm": 90.9,
+     "vias": 6
     },
     "REFN5": {
      "layers": {
-      "B.Cu": 22.23,
-      "F.Cu": 13.82,
-      "In1.Cu": 55.87
+      "B.Cu": 19.92,
+      "F.Cu": 14.04,
+      "In1.Cu": 58.85
      },
-     "length_mm": 91.92,
-     "vias": 3
+     "length_mm": 92.81,
+     "vias": 5
     },
     "REF_INV": {
      "layers": {
-      "B.Cu": 17.38
+      "B.Cu": 11.05,
+      "In1.Cu": 3.05
      },
-     "length_mm": 17.38,
-     "vias": 0
+     "length_mm": 14.1,
+     "vias": 2
     },
     "REF_OUT": {
      "layers": {
-      "B.Cu": 27.78
+      "B.Cu": 27.87
      },
-     "length_mm": 27.78,
+     "length_mm": 27.87,
      "vias": 0
     },
     "SUM_SJ": {
      "layers": {
-      "B.Cu": 16.71
+      "B.Cu": 10.82,
+      "In1.Cu": 5.79
      },
-     "length_mm": 16.71,
-     "vias": 0
+     "length_mm": 16.61,
+     "vias": 2
     },
     "VCC": {
      "layers": {
-      "B.Cu": 172.72
+      "B.Cu": 151.59,
+      "In1.Cu": 18.44
      },
-     "length_mm": 172.72,
-     "vias": 3
+     "length_mm": 170.03,
+     "vias": 8
     },
     "VEE": {
      "layers": {
-      "B.Cu": 85.44,
-      "F.Cu": 12.76,
-      "In1.Cu": 60.07
+      "B.Cu": 102.72,
+      "In1.Cu": 36.55
      },
-     "length_mm": 158.27,
-     "vias": 10
+     "length_mm": 139.27,
+     "vias": 8
     }
    },
    "layers": {
-    "B.Cu": 792.0,
-    "F.Cu": 571.0,
-    "In1.Cu": 584.2
+    "B.Cu": 774.5,
+    "F.Cu": 573.7,
+    "In1.Cu": 638.4
    },
    "nets": {
     "AGND": {
      "layers": {
-      "B.Cu": 53.69,
-      "F.Cu": 7.54
+      "B.Cu": 46.8,
+      "F.Cu": 8.93
      },
-     "length_mm": 61.24,
-     "vias": 34
+     "length_mm": 55.73,
+     "vias": 38
     },
     "ATTEN_G": {
      "layers": {
-      "B.Cu": 11.85,
-      "In1.Cu": 16.82
+      "B.Cu": 10.06,
+      "F.Cu": 4.66,
+      "In1.Cu": 13.78
      },
-     "length_mm": 28.67,
-     "vias": 2
+     "length_mm": 28.49,
+     "vias": 4
     },
     "ATTEN_OUT": {
      "layers": {
-      "B.Cu": 5.12,
-      "In1.Cu": 23.62
+      "B.Cu": 17.69,
+      "In1.Cu": 13.78
      },
-     "length_mm": 28.74,
-     "vias": 4
+     "length_mm": 31.47,
+     "vias": 3
     },
     "ATTEN_SJ": {
      "layers": {
-      "B.Cu": 13.44,
-      "F.Cu": 3.05,
-      "In1.Cu": 8.57
+      "B.Cu": 13.41,
+      "In1.Cu": 5.49
      },
-     "length_mm": 25.06,
-     "vias": 3
+     "length_mm": 18.9,
+     "vias": 2
     },
     "ATTEN_W": {
      "layers": {
-      "B.Cu": 1.44,
-      "In1.Cu": 21.14
+      "B.Cu": 1.16,
+      "In1.Cu": 19.89
      },
-     "length_mm": 22.58,
+     "length_mm": 21.05,
      "vias": 1
     },
     "CLIP_A": {
      "layers": {
-      "B.Cu": 9.9,
-      "F.Cu": 5.6,
-      "In1.Cu": 5.84
+      "B.Cu": 1.07,
+      "F.Cu": 13.99,
+      "In1.Cu": 3.56
      },
-     "length_mm": 21.34,
+     "length_mm": 18.62,
      "vias": 2
     },
     "CLIP_HALF": {
      "layers": {
-      "B.Cu": 19.93
+      "B.Cu": 19.31
      },
-     "length_mm": 19.93,
+     "length_mm": 19.31,
      "vias": 0
     },
     "CLIP_N": {
      "layers": {
-      "B.Cu": 6.9,
-      "F.Cu": 14.79
+      "B.Cu": 6.1,
+      "F.Cu": 13.88
      },
-     "length_mm": 21.69,
+     "length_mm": 19.98,
      "vias": 1
     },
     "CV_CLAMP": {
      "layers": {
-      "B.Cu": 8.5
+      "B.Cu": 7.9,
+      "In1.Cu": 6.39
      },
-     "length_mm": 8.5,
-     "vias": 0
+     "length_mm": 14.29,
+     "vias": 2
     },
     "CV_PROT": {
      "layers": {
-      "B.Cu": 9.04,
-      "F.Cu": 9.62,
-      "In1.Cu": 8.65
+      "B.Cu": 11.25,
+      "In1.Cu": 15.23
      },
-     "length_mm": 27.3,
+     "length_mm": 26.49,
      "vias": 3
     },
     "FAULT_N": {
      "layers": {
-      "B.Cu": 4.83
+      "B.Cu": 4.9
      },
-     "length_mm": 4.83,
+     "length_mm": 4.9,
      "vias": 0
     },
     "INV_SJ": {
      "layers": {
-      "B.Cu": 10.72,
-      "In1.Cu": 9.14
+      "B.Cu": 23.72,
+      "In1.Cu": 8.2
      },
-     "length_mm": 19.86,
-     "vias": 4
+     "length_mm": 31.92,
+     "vias": 2
     },
     "IN_BUFFER": {
      "layers": {
-      "B.Cu": 6.33,
-      "F.Cu": 51.76,
-      "In1.Cu": 4.92
+      "B.Cu": 11.49,
+      "F.Cu": 35.37,
+      "In1.Cu": 25.97
      },
-     "length_mm": 63.0,
-     "vias": 3
+     "length_mm": 72.83,
+     "vias": 4
     },
     "IN_CLAMP": {
      "layers": {
-      "B.Cu": 5.55,
-      "F.Cu": 5.54
+      "B.Cu": 8.99
      },
-     "length_mm": 11.09,
-     "vias": 2
+     "length_mm": 8.99,
+     "vias": 0
     },
     "IN_PROT": {
      "layers": {
-      "B.Cu": 8.72,
-      "In1.Cu": 20.48
+      "B.Cu": 7.35,
+      "F.Cu": 8.4,
+      "In1.Cu": 12.28
      },
-     "length_mm": 29.2,
+     "length_mm": 28.03,
      "vias": 4
     },
     "IN_TIP": {
      "layers": {
-      "B.Cu": 5.35,
-      "In1.Cu": 19.71
+      "B.Cu": 2.29,
+      "In1.Cu": 34.18
      },
-     "length_mm": 25.07,
+     "length_mm": 36.47,
      "vias": 1
     },
     "LCV_DRV": {
      "layers": {
-      "B.Cu": 7.51,
-      "F.Cu": 20.33
+      "B.Cu": 8.61,
+      "F.Cu": 16.86,
+      "In1.Cu": 2.74
      },
-     "length_mm": 27.84,
-     "vias": 1
+     "length_mm": 28.21,
+     "vias": 2
     },
     "LCV_HALF": {
      "layers": {
-      "B.Cu": 2.1,
-      "F.Cu": 8.98,
-      "In1.Cu": 35.6
+      "B.Cu": 9.43,
+      "F.Cu": 22.21,
+      "In1.Cu": 12.59
      },
-     "length_mm": 46.68,
-     "vias": 3
+     "length_mm": 44.23,
+     "vias": 5
     },
     "LCV_N": {
      "layers": {
-      "F.Cu": 14.67
+      "F.Cu": 14.65
      },
-     "length_mm": 14.67,
+     "length_mm": 14.65,
      "vias": 0
     },
     "LCV_P": {
@@ -692,138 +791,152 @@
     },
     "LCV_SNS": {
      "layers": {
-      "B.Cu": 3.22,
-      "F.Cu": 23.09,
-      "In1.Cu": 12.87
+      "B.Cu": 8.23,
+      "F.Cu": 14.87,
+      "In1.Cu": 19.09
      },
-     "length_mm": 39.19,
+     "length_mm": 42.18,
      "vias": 3
     },
     "LIN_DRV": {
      "layers": {
-      "B.Cu": 1.92,
-      "F.Cu": 19.78,
-      "In1.Cu": 27.3
+      "B.Cu": 4.43,
+      "F.Cu": 18.29,
+      "In1.Cu": 23.24
      },
-     "length_mm": 49.0,
+     "length_mm": 45.96,
      "vias": 2
     },
     "LIN_HALF": {
      "layers": {
-      "B.Cu": 14.04,
-      "F.Cu": 50.68,
-      "In1.Cu": 10.05
+      "B.Cu": 4.39,
+      "F.Cu": 29.72,
+      "In1.Cu": 39.64
      },
-     "length_mm": 74.77,
+     "length_mm": 73.76,
      "vias": 4
     },
     "LIN_N": {
      "layers": {
-      "F.Cu": 13.52
+      "F.Cu": 13.54
      },
-     "length_mm": 13.52,
+     "length_mm": 13.54,
      "vias": 0
     },
     "LIN_P": {
      "layers": {
-      "F.Cu": 6.94
+      "F.Cu": 6.85
      },
-     "length_mm": 6.94,
+     "length_mm": 6.85,
      "vias": 0
     },
     "LIN_SNS": {
      "layers": {
-      "B.Cu": 6.65,
-      "F.Cu": 41.22,
-      "In1.Cu": 16.77
+      "B.Cu": 1.41,
+      "F.Cu": 44.97,
+      "In1.Cu": 13.32
      },
-     "length_mm": 64.64,
-     "vias": 5
+     "length_mm": 59.7,
+     "vias": 3
     },
     "LOUT_DRV": {
      "layers": {
-      "B.Cu": 2.92,
-      "F.Cu": 2.46,
-      "In1.Cu": 10.75
+      "B.Cu": 4.04,
+      "F.Cu": 8.19,
+      "In1.Cu": 5.94
      },
-     "length_mm": 16.13,
+     "length_mm": 18.17,
      "vias": 2
     },
     "LOUT_HALF": {
      "layers": {
-      "B.Cu": 3.18,
-      "F.Cu": 2.43,
-      "In1.Cu": 15.99
+      "B.Cu": 3.27,
+      "F.Cu": 3.88,
+      "In1.Cu": 11.82
      },
-     "length_mm": 21.61,
-     "vias": 3
+     "length_mm": 18.97,
+     "vias": 2
     },
     "LOUT_N": {
      "layers": {
-      "F.Cu": 8.85
+      "F.Cu": 9.14
      },
-     "length_mm": 8.85,
+     "length_mm": 9.14,
      "vias": 0
     },
     "LOUT_P": {
      "layers": {
-      "F.Cu": 22.18
+      "F.Cu": 10.18,
+      "In1.Cu": 18.01
      },
-     "length_mm": 22.18,
-     "vias": 0
+     "length_mm": 28.19,
+     "vias": 3
     },
     "LOUT_SNS": {
      "layers": {
-      "B.Cu": 4.89,
-      "F.Cu": 12.52
+      "B.Cu": 1.18,
+      "F.Cu": 13.8,
+      "In1.Cu": 3.79
      },
-     "length_mm": 17.41,
+     "length_mm": 18.78,
      "vias": 2
     },
     "MANUAL_G": {
      "layers": {
-      "B.Cu": 13.55
+      "B.Cu": 10.89,
+      "F.Cu": 5.6
      },
-     "length_mm": 13.55,
-     "vias": 0
+     "length_mm": 16.49,
+     "vias": 2
     },
     "MANUAL_OFFSET": {
      "layers": {
-      "B.Cu": 2.78,
-      "In1.Cu": 11.97
+      "B.Cu": 19.0
      },
-     "length_mm": 14.75,
-     "vias": 2
+     "length_mm": 19.0,
+     "vias": 0
     },
     "MANUAL_W": {
      "layers": {
-      "B.Cu": 15.79
+      "B.Cu": 1.02,
+      "In1.Cu": 14.06
      },
-     "length_mm": 15.79,
-     "vias": 0
+     "length_mm": 15.09,
+     "vias": 1
     },
     "NEG_D": {
      "layers": {
-      "B.Cu": 7.98
+      "B.Cu": 1.69,
+      "F.Cu": 4.14,
+      "In1.Cu": 3.82
      },
-     "length_mm": 7.98,
-     "vias": 0
+     "length_mm": 9.66,
+     "vias": 2
     },
     "NEG_RAW": {
      "layers": {
-      "B.Cu": 15.37,
+      "B.Cu": 16.76,
       "In1.Cu": 2.54
      },
-     "length_mm": 17.91,
+     "length_mm": 19.3,
      "vias": 0
+    },
+    "NEG_SOFT": {
+     "layers": {
+      "B.Cu": 2.52,
+      "F.Cu": 9.42
+     },
+     "length_mm": 11.94,
+     "vias": 1
     },
     "OFFSET_BUFFER": {
      "layers": {
-      "B.Cu": 13.36,
-      "F.Cu": 51.97
+      "B.Cu": 3.36,
+      "F.Cu": 21.97,
+      "In1.Cu": 43.88
      },
-     "length_mm": 65.33,
-     "vias": 2
+     "length_mm": 69.21,
+     "vias": 4
     },
     "OFFSET_TIP": {
      "layers": {
@@ -834,49 +947,52 @@
     },
     "OUT_AMP": {
      "layers": {
-      "B.Cu": 17.27
+      "B.Cu": 13.69,
+      "In1.Cu": 4.45
      },
-     "length_mm": 17.27,
-     "vias": 0
+     "length_mm": 18.14,
+     "vias": 2
     },
     "OUT_DRV": {
      "layers": {
-      "B.Cu": 15.29
+      "B.Cu": 15.02
      },
-     "length_mm": 15.29,
+     "length_mm": 15.02,
      "vias": 0
     },
     "OUT_FB": {
      "layers": {
-      "B.Cu": 7.91,
-      "In1.Cu": 11.69
+      "B.Cu": 15.72,
+      "In1.Cu": 2.59
      },
-     "length_mm": 19.6,
+     "length_mm": 18.31,
      "vias": 2
     },
     "OUT_INTERNAL": {
      "layers": {
-      "B.Cu": 24.1,
-      "F.Cu": 71.02,
-      "In1.Cu": 52.08
+      "B.Cu": 20.06,
+      "F.Cu": 52.84,
+      "In1.Cu": 55.13
      },
-     "length_mm": 147.2,
-     "vias": 7
+     "length_mm": 128.03,
+     "vias": 6
     },
     "OUT_MID": {
      "layers": {
-      "B.Cu": 6.66
+      "B.Cu": 4.81,
+      "In1.Cu": 4.67
      },
-     "length_mm": 6.66,
-     "vias": 0
+     "length_mm": 9.48,
+     "vias": 2
     },
     "OUT_SENSE": {
      "layers": {
-      "B.Cu": 4.02,
-      "In1.Cu": 26.98
+      "B.Cu": 4.59,
+      "F.Cu": 11.79,
+      "In1.Cu": 8.73
      },
-     "length_mm": 31.01,
-     "vias": 2
+     "length_mm": 25.11,
+     "vias": 3
     },
     "OUT_TIP": {
      "layers": {
@@ -888,56 +1004,68 @@
     },
     "POS_D": {
      "layers": {
-      "B.Cu": 11.6
+      "B.Cu": 1.89,
+      "F.Cu": 5.44,
+      "In1.Cu": 1.67
      },
-     "length_mm": 11.6,
-     "vias": 0
+     "length_mm": 9.0,
+     "vias": 2
     },
     "POS_RAW": {
      "layers": {
-      "B.Cu": 2.55,
-      "In1.Cu": 8.46
+      "B.Cu": 8.06,
+      "In1.Cu": 2.54
      },
-     "length_mm": 11.01,
-     "vias": 1
+     "length_mm": 10.6,
+     "vias": 0
+    },
+    "POS_SOFT": {
+     "layers": {
+      "B.Cu": 1.5,
+      "F.Cu": 6.5,
+      "In1.Cu": 5.46
+     },
+     "length_mm": 13.46,
+     "vias": 2
     },
     "REF5": {
      "layers": {
-      "B.Cu": 19.96,
-      "F.Cu": 37.24,
-      "In1.Cu": 48.81
+      "B.Cu": 20.43,
+      "F.Cu": 50.75,
+      "In1.Cu": 19.72
      },
-     "length_mm": 106.01,
-     "vias": 4
+     "length_mm": 90.9,
+     "vias": 6
     },
     "REFN5": {
      "layers": {
-      "B.Cu": 22.23,
-      "F.Cu": 13.82,
-      "In1.Cu": 55.87
+      "B.Cu": 19.92,
+      "F.Cu": 14.04,
+      "In1.Cu": 58.85
      },
-     "length_mm": 91.92,
-     "vias": 3
+     "length_mm": 92.81,
+     "vias": 5
     },
     "REF_INV": {
      "layers": {
-      "B.Cu": 17.38
+      "B.Cu": 11.05,
+      "In1.Cu": 3.05
      },
-     "length_mm": 17.38,
-     "vias": 0
+     "length_mm": 14.1,
+     "vias": 2
     },
     "REF_NR": {
      "layers": {
-      "B.Cu": 5.86
+      "B.Cu": 5.87
      },
-     "length_mm": 5.86,
+     "length_mm": 5.87,
      "vias": 0
     },
     "REF_OUT": {
      "layers": {
-      "B.Cu": 27.78
+      "B.Cu": 27.87
      },
-     "length_mm": 27.78,
+     "length_mm": 27.87,
      "vias": 0
     },
     "REF_RAW": {
@@ -947,63 +1075,105 @@
      "length_mm": 3.59,
      "vias": 0
     },
+    "SS_GN": {
+     "layers": {
+      "F.Cu": 14.96
+     },
+     "length_mm": 14.96,
+     "vias": 0
+    },
+    "SS_GP": {
+     "layers": {
+      "F.Cu": 11.43
+     },
+     "length_mm": 11.43,
+     "vias": 0
+    },
+    "SS_MN": {
+     "layers": {
+      "F.Cu": 11.31
+     },
+     "length_mm": 11.31,
+     "vias": 0
+    },
+    "SS_MP": {
+     "layers": {
+      "B.Cu": 3.24,
+      "F.Cu": 2.41
+     },
+     "length_mm": 5.65,
+     "vias": 2
+    },
     "SUM_NEG": {
      "layers": {
-      "B.Cu": 13.78,
-      "In1.Cu": 12.52
+      "B.Cu": 9.3,
+      "In1.Cu": 20.24
      },
-     "length_mm": 26.3,
-     "vias": 4
+     "length_mm": 29.54,
+     "vias": 5
     },
     "SUM_SJ": {
      "layers": {
-      "B.Cu": 16.71
+      "B.Cu": 10.82,
+      "In1.Cu": 5.79
      },
-     "length_mm": 16.71,
-     "vias": 0
+     "length_mm": 16.61,
+     "vias": 2
     },
     "SW_EN": {
      "layers": {
-      "B.Cu": 10.76,
-      "In1.Cu": 24.93
+      "B.Cu": 19.15,
+      "In1.Cu": 17.3
      },
-     "length_mm": 35.69,
-     "vias": 5
+     "length_mm": 36.45,
+     "vias": 3
     },
     "VCC": {
      "layers": {
-      "B.Cu": 172.72
+      "B.Cu": 151.59,
+      "In1.Cu": 18.44
      },
-     "length_mm": 172.72,
-     "vias": 3
+     "length_mm": 170.03,
+     "vias": 8
     },
     "VEE": {
      "layers": {
-      "B.Cu": 85.44,
-      "F.Cu": 12.76,
-      "In1.Cu": 60.07
+      "B.Cu": 102.72,
+      "In1.Cu": 36.55
      },
-     "length_mm": 158.27,
-     "vias": 10
+     "length_mm": 139.27,
+     "vias": 8
     }
    },
-   "track_length_mm": 1947.2,
-   "via_count": 136,
+   "track_length_mm": 1986.6,
+   "via_count": 167,
    "zones": [
     {
-     "filled_mm2": 305.0,
-     "layer": "In1.Cu",
-     "net": "VCC",
-     "pieces": 2
+     "filled_mm2": 5.2,
+     "layer": "F.Cu",
+     "net": "NEG_SOFT",
+     "pieces": 1
     },
     {
-     "filled_mm2": 425.4,
+     "filled_mm2": 8.1,
+     "layer": "F.Cu",
+     "net": "POS_SOFT",
+     "pieces": 1
+    },
+    {
+     "filled_mm2": 352.4,
+     "layer": "In1.Cu",
+     "net": "VCC",
+     "pieces": 6
+    },
+    {
+     "filled_mm2": 405.6,
      "layer": "In1.Cu",
      "net": "VEE",
      "pieces": 4
     },
     {
-     "filled_mm2": 1745.8,
+     "filled_mm2": 1729.9,
      "layer": "In2.Cu",
      "net": "AGND",
      "pieces": 1
@@ -1014,7 +1184,7 @@
  "baseline_failures": [],
  "mutation_findings": {
   "missing part R7": [
-   "drc violations: {'track_dangling': 1}",
+   "drc violations: {'track_dangling': 2}",
    "drc parity: 1",
    "cpl: R7 not on board",
    "completeness: R7 placed 0 times"
@@ -1027,11 +1197,11 @@
    "axis: J1 0.200 mm from panel PJ1"
   ],
   "removed track (longest SUM_SJ segment)": [
-   "drc violations: {'track_dangling': 2}",
+   "drc violations: {'track_dangling': 1}",
    "drc unconnected: 1"
   ],
   "shifted jack J2 +0.20 mm X": [
-   "drc violations: {'clearance': 8, 'hole_clearance': 8}",
+   "drc violations: {'clearance': 5}",
    "cpl: J2 position (10.0, -84.0) != board (10.2000, -84.0000)",
    "axis: J2 0.200 mm from panel PJ2"
   ],

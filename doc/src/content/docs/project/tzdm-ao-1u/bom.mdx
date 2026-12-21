@@ -8,16 +8,16 @@ sidebar_position: 1
 
 **Unverified · physical hold.** This is the as-placed bill of materials of the routed [tzdm-ao-1u](/docs/project/tzdm-ao-1u/) board (Intellijel 1U, 14HP). Nothing is ordered or bench-proven. Each row links to its generated evidence record; every record lists its placements on both boards.
 
-## 91 parts on 34 lines, all shared with tzdm-ao-3u
+## 103 parts on 39 lines, all shared with tzdm-ao-3u
 
 | Count | Value |
 |---|---|
-| Fitted parts (BOM and CPL rows agree) | 91 |
-| SMT top (panel side) / bottom | 30 / 55 |
+| Fitted parts (BOM and CPL rows agree) | 103 |
+| SMT top (panel side) / bottom | 30 / 67 |
 | THT top / bottom | 5 / 1 |
 | THT solder joints (plated through-hole pads) | 29 |
 | Lines without a verified LCSC code | 1 |
-| Lines with an open identity or source gap | 3 |
+| Lines with an open identity or source gap | 2 |
 | DNP placements | 0 |
 | Test pads without a part | TP1–TP6 |
 
@@ -31,31 +31,36 @@ Each part number links to its evidence record.
 |---|---|---|---|---|---|
 | C1, C2, C5 | 3 | 10u 50V X5R<br />10 uF rail bulk and reference output capacitor | <span id="cl31a106kbhnnne"></span>[CL31A106KBHNNNE](/docs/components/records/cl31a106kbhnnne/)<br />Samsung Electro-Mechanics<br />C1206 | C13585 | SMT bottom |
 | C3 | 1 | 4.7u 50V X7R<br />4.7 uF reference input capacitor | <span id="cl31b475kbhnnne"></span>[CL31B475KBHNNNE](/docs/components/records/cl31b475kbhnnne/)<br />Samsung Electro-Mechanics<br />C1206 | C51205 | SMT bottom |
-| C4, C9, C10, C13, C14, C17, C18 | 7 | 1u 50V X5R<br />1 uF local rail and reference noise-reduction capacitor | <span id="cl10a105kb8nnnc"></span>[CL10A105KB8NNNC](/docs/components/records/cl10a105kb8nnnc/)<br />Samsung Electro-Mechanics<br />C0603 | C15849 | SMT top ×2, bottom ×5 |
+| C4, C9, C10, C13, C14, C17, C18 | 7 | 1u 50V X5R<br />1 uF local rail and reference noise-reduction capacitor | <span id="cl10a105kb8nnnc"></span>[CL10A105KB8NNNC](/docs/components/records/cl10a105kb8nnnc/)<br />Samsung Electro-Mechanics<br />C0603 | C15849 | SMT top ×1, bottom ×6 |
 | C6 | 1 | 1n 50V C0G<br />1 nF C0G output loop compensation capacitor | <span id="c0603c102j5gactu"></span>[C0603C102J5GACTU](/docs/components/records/c0603c102j5gactu/)<br />KEMET<br />C0603 | C2181873 | SMT bottom |
-| C7, C8, C11, C12, C15, C16, C19–C22 | 10 | 100n 50V X7R<br />100 nF X7R IC supply decoupling capacitor | <span id="grm188r71h104ka93d"></span>[GRM188R71H104KA93D](/docs/components/records/grm188r71h104ka93d/)<br />Murata<br />C0603 | C77055 | SMT top ×1, bottom ×9 |
+| C7, C8, C11, C12, C15, C16, C19–C22 | 10 | 100n 50V X7R<br />100 nF X7R IC supply decoupling capacitor | <span id="cc0603krx7r9bb104"></span>[CC0603KRX7R9BB104](/docs/components/records/cc0603krx7r9bb104/)<br />YAGEO<br />C0603 | C14663 | SMT top ×1, bottom ×9 |
 | C23–C25 | 3 | 10p 50V C0G<br />10 pF 5% 50 V C0G feedback compensation capacitor | <span id="cc0603jrnpo9bn100"></span>[CC0603JRNPO9BN100](/docs/components/records/cc0603jrnpo9bn100/)<br />YAGEO<br />C0603 | C106245 | SMT bottom |
 | C26 | 1 | 22p 50V C0G<br />22 pF 5% 50 V C0G feedback compensation capacitor | <span id="cc0603jrnpo9bn220"></span>[CC0603JRNPO9BN220](/docs/components/records/cc0603jrnpo9bn220/)<br />YAGEO<br />C0603 | C105620 | SMT bottom |
+| C27, C29 | 2 | 470n 50V X7R<br />470 nF 10% 50 V X7R soft-start gate-source hold capacitor | <span id="cc0603krx7r9bb474"></span>[CC0603KRX7R9BB474](/docs/components/records/cc0603krx7r9bb474/)<br />YAGEO<br />C0603 | C513577 | SMT top ×1, bottom ×1 |
+| C28, C30 | 2 | 10n 50V X7R<br />10 nF 10% 50 V X7R soft-start gate-drain ramp capacitor | <span id="cl10b103kb8nnnc"></span>[CL10B103KB8NNNC](/docs/components/records/cl10b103kb8nnnc/)<br />Samsung Electro-Mechanics<br />C0603 | C1589 | SMT top ×1, bottom ×1 |
 | D1, D2 | 2 | rail reverse-polarity Schottky | <span id="ss14-e3-61t"></span>[SS14-E3/61T](/docs/components/records/ss14-e3-61t/)<br />Vishay<br />SMA (DO-214AC) | C47460 | SMT bottom |
-| D3, D4 | 2 | low-leakage series diode pair, IN and OFFSET CV rail clamps | <span id="bav199-7-f"></span>[BAV199-7-F](/docs/components/records/bav199-7-f/)<br />Diodes Incorporated<br />SOT23 | C155248 | SMT bottom |
-| D5–D8, D10–D13, D15–D18 | 12 | light bridge switching diode | <span id="semtech-1n4148w-c81598"></span>[1N4148W](/docs/components/records/semtech-1n4148w-c81598/)<br />Semtech Electronics Ltd.<br />SOD-123 | C81598 | SMT top ×6, bottom ×6 |
+| D3, D4 | 2 | low-leakage series diode pair, IN and OFFSET CV rail clamps | <span id="bav199-7-f"></span>[BAV199-7-F](/docs/components/records/bav199-7-f/)<br />Diodes Incorporated<br />SOT23 | C155248 | SMT top |
+| D5–D8, D10–D13, D15–D18 | 12 | light bridge switching diode | <span id="diodes-1n4148w-7-f-c83528"></span>[1N4148W-7-F](/docs/components/records/diodes-1n4148w-7-f-c83528/)<br />Diodes Incorporated<br />SOD-123 | C83528 | SMT top ×8, bottom ×4 |
 | D9, D14, D19 | 3 | white magnitude indicator LED 0402 | <span id="xl-1005uwc-c20613596"></span>[XL-1005UWC](/docs/components/records/xl-1005uwc-c20613596/)<br />XINGLIGHT<br />0402 (1.0 x 0.5 x 0.4 mm) | C20613596 | SMT top |
 | D20 | 1 | red indicator LED | <span id="apg1005sec-e-t"></span>[APG1005SEC/E-T](/docs/components/records/apg1005sec-e-t/)<br />Kingbright<br />0402 (1.0 x 0.5 mm) SMD LED | C5360599 | SMT top |
 | J1–J3 | 3 | 3.5 mm panel jack | <span id="wqp518ma"></span>[WQP518MA](/docs/components/records/wqp518ma/)<br />Qingpu<br />3.5 mm mono panel jack, threaded bushing, 3 PCB terminals (THT) | not verified | THT top |
 | J4 | 1 | Eurorack power header | <span id="pz254v-12-10p"></span>[PZ254V-12-10P](/docs/components/records/pz254v-12-10p/)<br />XFCN<br />2x5 2.54 mm unboxed pin header, through hole, vertical | C492422 | THT bottom |
+| Q1 | 1 | +12 V rail soft-start P-channel pass MOSFET | <span id="ao3401a"></span>[AO3401A](/docs/components/records/ao3401a/)<br />Alpha & Omega Semiconductor<br />SOT-23 | C15127 | SMT bottom |
+| Q2 | 1 | -12 V rail soft-start N-channel pass MOSFET | <span id="ao3400a"></span>[AO3400A](/docs/components/records/ao3400a/)<br />Alpha & Omega Semiconductor<br />SOT-23 | C20917 | SMT top |
 | R1, R2 | 2 | 2.2 5% fusible<br />2.2 Ohm fusible rail series element | <span id="frc32c2b2r2jtp"></span>[FRC32C2B2R2JTP](/docs/components/records/frc32c2b2r2jtp/)<br />Kamaya Electric<br />R1206 | C4148360 | SMT bottom |
-| R3 | 1 | 10k 1%<br />10 kOhm 1% general resistor | <span id="rc0603fr-0710kl"></span>[RC0603FR-0710KL](/docs/components/records/rc0603fr-0710kl/)<br />YAGEO<br />R0603 | C98220 | SMT bottom |
-| R4, R19, R20, R22, R23, R25, R26 | 7 | 100k 1%<br />100 kOhm 1% general resistor | <span id="rc0603fr-07100kl"></span>[RC0603FR-07100KL](/docs/components/records/rc0603fr-07100kl/)<br />YAGEO<br />R0603 | C14675 | SMT top ×5, bottom ×2 |
-| R5, R8, R10, R11, R13 | 5 | 1k 1%<br />1 kOhm 1% general resistor | <span id="rc0603fr-071kl"></span>[RC0603FR-071KL](/docs/components/records/rc0603fr-071kl/)<br />YAGEO<br />R0603 | C22548 | SMT top ×4, bottom ×1 |
+| R3, R31, R34 | 3 | 10k 1%<br />10 kOhm 1% general resistor | <span id="rc0603fr-0710kl"></span>[RC0603FR-0710KL](/docs/components/records/rc0603fr-0710kl/)<br />YAGEO<br />R0603 | C98220 | SMT top ×1, bottom ×2 |
+| R4, R19, R20, R22, R23, R25, R26 | 7 | 100k 1%<br />100 kOhm 1% general resistor | <span id="rc0603fr-07100kl"></span>[RC0603FR-07100KL](/docs/components/records/rc0603fr-07100kl/)<br />YAGEO<br />R0603 | C14675 | SMT top ×2, bottom ×5 |
+| R5, R8, R10, R11, R13 | 5 | 1k 1%<br />1 kOhm 1% general resistor | <span id="rc0603fr-071kl"></span>[RC0603FR-071KL](/docs/components/records/rc0603fr-071kl/)<br />YAGEO<br />R0603 | C22548 | SMT top ×1, bottom ×4 |
 | R6 | 1 | 1.2 1%<br />1.2 Ohm 1% reference output damping | <span id="rc0603fr-071r2l"></span>[RC0603FR-071R2L](/docs/components/records/rc0603fr-071r2l/)<br />YAGEO<br />R0603 | C137771 | SMT bottom |
-| R7, R9 | 2 | 101k 0.1%<br />101 kOhm 0.1% 25 ppm/K IN and CV termination resistor | <span id="rt0805brd07101kl"></span>[RT0805BRD07101KL](/docs/components/records/rt0805brd07101kl/)<br />YAGEO<br />0805 | C7302896 | SMT top |
+| R7, R9 | 2 | 101k 0.1%<br />101 kOhm 0.1% 25 ppm/K IN and CV termination resistor | <span id="rt0805brd07101kl"></span>[RT0805BRD07101KL](/docs/components/records/rt0805brd07101kl/)<br />YAGEO<br />0805 | C7302896 | SMT bottom |
 | R12, R14 | 2 | 10M 1%<br />10 MOhm 1% wiper-loss bias resistor | <span id="rc0603fr-0710ml"></span>[RC0603FR-0710ML](/docs/components/records/rc0603fr-0710ml/)<br />YAGEO<br />R0603 | C114606 | SMT top |
-| R15, R16 | 2 | 499 1% 1210<br />499 Ohm 1% 1210 output isolation resistor | <span id="ac1210fr-07499rl"></span>[AC1210FR-07499RL](/docs/components/records/ac1210fr-07499rl/)<br />YAGEO<br />1210 | C230259 | SMT top ×1, bottom ×1 |
+| R15, R16 | 2 | 499 1% 1210<br />499 Ohm 1% 1210 output isolation resistor | <span id="ac1210fr-07499rl"></span>[AC1210FR-07499RL](/docs/components/records/ac1210fr-07499rl/)<br />YAGEO<br />1210 | C230259 | SMT bottom |
 | R17 | 1 | 100 1%<br />100 Ohm 1% output Kelvin sense series | <span id="rc0603fr-07100rl"></span>[RC0603FR-07100RL](/docs/components/records/rc0603fr-07100rl/)<br />YAGEO<br />R0603 | C105588 | SMT bottom |
 | R18 | 1 | 1M 1%<br />1 MOhm 1% local feedback on sense loss | <span id="rc0603fr-071ml"></span>[RC0603FR-071ML](/docs/components/records/rc0603fr-071ml/)<br />YAGEO<br />R0603 | C105578 | SMT bottom |
-| R21, R24, R27 | 3 | 4.7k 1%<br />4.7 kOhm 1% light current sense | <span id="rc0603fr-074k7l"></span>[RC0603FR-074K7L](/docs/components/records/rc0603fr-074k7l/)<br />YAGEO<br />R0603 | C99782 | SMT top ×1, bottom ×2 |
+| R21, R24, R27 | 3 | 4.7k 1%<br />4.7 kOhm 1% light current sense | <span id="rc0603fr-074k7l"></span>[RC0603FR-074K7L](/docs/components/records/rc0603fr-074k7l/)<br />YAGEO<br />R0603 | C99782 | SMT bottom |
 | R28, R29 | 2 | 100k 0.1%<br />100 kOhm 0.1% 25 ppm/K CLIP divider resistor | <span id="rt0603brd07100kl"></span>[RT0603BRD07100KL](/docs/components/records/rt0603brd07100kl/)<br />YAGEO<br />0603 | C122538 | SMT top |
-| R30 | 1 | 22.1k 1%<br />22.1 kOhm 1% CLIP light feed | <span id="rc0603fr-0722k1l"></span>[RC0603FR-0722K1L](/docs/components/records/rc0603fr-0722k1l/)<br />YAGEO<br />R0603 | C137768 | SMT bottom |
+| R30 | 1 | 22.1k 1%<br />22.1 kOhm 1% CLIP light feed | <span id="rc0603fr-0722k1l"></span>[RC0603FR-0722K1L](/docs/components/records/rc0603fr-0722k1l/)<br />YAGEO<br />R0603 | C137768 | SMT top |
+| R32, R33, R35, R36 | 4 | 220k 1%<br />220 kOhm 1% soft-start gate bias resistor | <span id="rc0603fr-07220kl"></span>[RC0603FR-07220KL](/docs/components/records/rc0603fr-07220kl/)<br />YAGEO<br />R0603 | C123420 | SMT top ×2, bottom ×2 |
 | RN1 | 1 | 10k 0.05% x2<br />matched 10 kOhm pair for the REFN5 inverter | <span id="acasn1002u1002p1at"></span>[ACASN1002U1002P1AT](/docs/components/records/acasn1002u1002p1at/)<br />Vishay Beyschlag<br />ACAS 0606 | C1731904 | SMT bottom |
 | RN2, RN3 | 2 | 100k 0.05% x4<br />matched 100 kOhm quad for attenuverter, summer and sign restore | <span id="acasa1003u1003p1at"></span>[ACASA1003U1003P1AT](/docs/components/records/acasa1003u1003p1at/)<br />Vishay Beyschlag<br />ACAS 0612 | C1731054 | SMT bottom |
 | RV1, RV2 | 2 | 10 kOhm linear panel potentiometer, 25 mm F shaft | <span id="ptv09a-4025f-b103"></span>[PTV09A-4025F-B103](/docs/components/records/ptv09a-4025f-b103/)<br />Bourns<br />PTV09A-4 horizontal/rear mount, 25 mm F shaft | C7262626 | THT top |
@@ -64,27 +69,26 @@ Each part number links to its evidence record.
 | U5 | 1 | jack fault protection switch | <span id="tmux7412frrpr"></span>[TMUX7412FRRPR](/docs/components/records/tmux7412frrpr/)<br />Texas Instruments<br />WQFN-16 (RRP) with exposed pad | C2982617 | SMT bottom |
 | U6 | 1 | 5 V precision reference | <span id="ref5050aidgkr"></span>[REF5050AIDGKR](/docs/components/records/ref5050aidgkr/)<br />Texas Instruments<br />VSSOP-8 (DGK) | C194571 | SMT bottom |
 
-Lines placed on both sides: CL10A105KB8NNNC: top C10, C13; bottom C4, C9, C14, C17, C18. GRM188R71H104KA93D: top C15; bottom C7, C8, C11, C12, C16, C19–C22. 1N4148W: top D5–D8, D15, D17; bottom D10–D13, D16, D18. RC0603FR-07100KL: top R4, R19, R20, R23, R25; bottom R22, R26. RC0603FR-071KL: top R5, R10, R11, R13; bottom R8. AC1210FR-07499RL: top R15; bottom R16. RC0603FR-074K7L: top R21; bottom R24, R27.
+Lines placed on both sides: CL10A105KB8NNNC: top C17; bottom C4, C9, C10, C13, C14, C18. CC0603KRX7R9BB104: top C15; bottom C7, C8, C11, C12, C16, C19–C22. CC0603KRX7R9BB474: top C29; bottom C27. CL10B103KB8NNNC: top C30; bottom C28. 1N4148W-7-F: top D5–D8, D15–D18; bottom D10–D13. RC0603FR-0710KL: top R34; bottom R3, R31. RC0603FR-07100KL: top R4, R20; bottom R19, R22, R23, R25, R26. RC0603FR-071KL: top R11; bottom R5, R8, R10, R13. RC0603FR-07220KL: top R35, R36; bottom R32, R33.
 
 ## No line is specific to tzdm-ao-1u
 
-Both variants place every line from the [shared schematic](/docs/architecture/overview/) with the same references. The same references sit on a different side on tzdm-ao-3u: C10, C13, C15, D10–D13, D16, D18, R4, R5, R7, R9–R15, R22, R24, R26–R29.
+Both variants place every line from the [shared schematic](/docs/architecture/overview/) with the same references. The same references sit on a different side on tzdm-ao-3u: C15, C17, C27, C28, D3, D4, D10–D13, Q1, R4, R11, R12, R14, R19, R21–R33.
 
 ## No placement is DNP
 
 The inventory marks none of this board's placements as do-not-populate.
 
-## 3 lines have open identity or source gaps; 1 have no verified LCSC code
+## 2 lines have open identity or source gaps; 1 have no verified LCSC code
 
 | MPN | Ref | Identity | Source | Record |
 |---|---|---|---|---|
-| 1N4148W | D5–D8, D10–D13, D15–D18 | UNRESOLVED | SOURCE UNAVAILABLE | [semtech-1n4148w-c81598](/docs/components/records/semtech-1n4148w-c81598/) |
 | XL-1005UWC | D9, D14, D19 | UNRESOLVED | SOURCE UNAVAILABLE | [xl-1005uwc-c20613596](/docs/components/records/xl-1005uwc-c20613596/) |
 | WQP518MA | J1–J3 | UNRESOLVED | SOURCE UNAVAILABLE | [wqp518ma](/docs/components/records/wqp518ma/) |
 
 Order these by exact manufacturer part number, through global sourcing or consignment: [WQP518MA](#wqp518ma).
 
-These have an LCSC code but were not stocked on the sourcing snapshot of 2026-12-19; plan pre-order, global sourcing or consignment (see the [sourcing report](https://github.com/Takazudo/tzdm-ao/blob/main/verification/sourcing/sourcing.md)): [ACASA1003U1003P1AT](#acasa1003u1003p1at) (RN2, RN3, stock 0), [FRC32C2B2R2JTP](#frc32c2b2r2jtp) (R1, R2, stock 0).
+These have an LCSC code but were not stocked on the sourcing snapshot of 2026-12-20; plan pre-order, global sourcing or consignment (see the [sourcing report](https://github.com/Takazudo/tzdm-ao/blob/main/verification/sourcing/sourcing.md)): [ACASA1003U1003P1AT](#acasa1003u1003p1at) (RN2, RN3, stock 0), [FRC32C2B2R2JTP](#frc32c2b2r2jtp) (R1, R2, stock 0).
 
 ## 6 items are not on the board; 6 have no owner record
 
@@ -97,20 +101,23 @@ These have an LCSC code but were not stocked on the sourcing snapshot of 2026-12
 | Light guide, Ø1.8 in a Ø2.2 bore | 4 | Hand-fit | not verified | Unrecorded: part, retention and colour open | unrecorded |
 | Panel mounting screw (Ø3.2 holes, Ø5.5 head assumed) | 4 holes | Rack hardware | not verified | Unrecorded | unrecorded |
 
-Quantities and dimensions are the ones the [mechanical report](https://github.com/Takazudo/tzdm-ao/blob/ac12841556fac2bab550c1a86104a2b5a46beee3/hardware/tzdm-ao-1u/test/mechanical.md) uses. They are not orders.
+Quantities and dimensions are the ones the [mechanical report](https://github.com/Takazudo/tzdm-ao/blob/0d8b3272307d4b792aa3f09edecb2311a67b932b/hardware/tzdm-ao-1u/test/mechanical.md) uses. They are not orders.
 
-## 8 rejected candidates keep their evidence
+## 11 rejected candidates keep their evidence
 
 | MPN | Manufacturer | LCSC | Package | Disposition | Evidence |
 |---|---|---|---|---|---|
-| APHHS1005QWF/D | Kingbright | not verified | 0402 (1.0 x 0.5 mm) SMD LED | Rejected for D9/D14/D19; replaced by XINGLIGHT XL-1005UWC C20613596 in A18 (Takazudo/tzdm-ao#40) because APHHS1005QWF/D has no JLCPCB/LCSC listing (A14 #36) | [Owner bundle](https://github.com/Takazudo/tzdm-ao/tree/ac12841556fac2bab550c1a86104a2b5a46beee3/.claude/skills/component-kingbright-aphhs1005qwf-d) (not published as a record page) |
-| B3B-PH-K-S(LF)(SN) | JST | C131339 | PH 3-circuit top-entry through-hole header | Rejected as the J4 power board header: J4 is now the Eurorack 10-pin bus header XFCN PZ254V-12-10P, fed by a standard 10-to-16 pin IDC ribbon cable | [Owner bundle](https://github.com/Takazudo/tzdm-ao/tree/ac12841556fac2bab550c1a86104a2b5a46beee3/.claude/skills/component-jst-ph) (not published as a record page) |
-| BAS16GW-QX | Nexperia | not verified | SOD123 | Rejected for the light bridges; replaced by Semtech 1N4148W C81598 in A17 (Takazudo/tzdm-ao#39) because BAS16GW-QX has no JLCPCB/LCSC listing (A14 #36) | [Owner bundle](https://github.com/Takazudo/tzdm-ao/tree/ac12841556fac2bab550c1a86104a2b5a46beee3/.claude/skills/component-nexperia-bas16gw-qx) (not published as a record page) |
-| BAT54S,215 | Nexperia | C47546 | SOT23 | Rejected for the AO input clamps; replaced by Diodes Incorporated BAV199-7-F in commit 973a0b8 | [Owner bundle](https://github.com/Takazudo/tzdm-ao/tree/ac12841556fac2bab550c1a86104a2b5a46beee3/.claude/skills/component-nexperia-bat54s-215) (not published as a record page) |
-| PHR-3 | JST | not verified | PH 3-circuit crimp housing (external harness) | Rejected as the J4 power cable housing: J4 is now the Eurorack 10-pin bus header XFCN PZ254V-12-10P, fed by a standard 10-to-16 pin IDC ribbon cable | [Owner bundle](https://github.com/Takazudo/tzdm-ao/tree/ac12841556fac2bab550c1a86104a2b5a46beee3/.claude/skills/component-jst-ph) (not published as a record page) |
-| PTV09A-4020F-B103 | Bourns | C5848782 | PTV09A-4 horizontal/rear mount, bushingless, 20 mm flat shaft | Rejected for RV1/RV2; replaced by Bourns PTV09A-4025F-B103 C7262626 in A17 (Takazudo/tzdm-ao#39) because LCSC stock was 8 against two per board (A14 #36) | [Owner bundle](https://github.com/Takazudo/tzdm-ao/tree/ac12841556fac2bab550c1a86104a2b5a46beee3/.claude/skills/component-bourns-ptv09a-4020f-b103) (not published as a record page) |
-| RC1210FR-07499RL | YAGEO | C728384 | R1210 | Rejected for R15/R16; replaced by YAGEO AC1210FR-07499RL C230259 in A17 (Takazudo/tzdm-ao#39) because the JLCPCB minimum purchase of 700 exceeded stock 45 (A14 #36) | [Owner bundle](https://github.com/Takazudo/tzdm-ao/tree/ac12841556fac2bab550c1a86104a2b5a46beee3/.claude/skills/component-yageo-rc-l-resistors) (not published as a record page) |
-| SPH-002T-P0.5S | JST | not verified | PH crimp contact, AWG 30-24 (external harness) | Rejected as the J4 power crimp contact: J4 is now the Eurorack 10-pin bus header XFCN PZ254V-12-10P, fed by a standard 10-to-16 pin IDC ribbon cable | [Owner bundle](https://github.com/Takazudo/tzdm-ao/tree/ac12841556fac2bab550c1a86104a2b5a46beee3/.claude/skills/component-jst-ph) (not published as a record page) |
+| APHHS1005QWF/D | Kingbright | not verified | 0402 (1.0 x 0.5 mm) SMD LED | Rejected for D9/D14/D19; replaced by XINGLIGHT XL-1005UWC C20613596 in A18 (Takazudo/tzdm-ao#40) because APHHS1005QWF/D has no JLCPCB/LCSC listing (A14 #36) | [Owner bundle](https://github.com/Takazudo/tzdm-ao/tree/0d8b3272307d4b792aa3f09edecb2311a67b932b/.claude/skills/component-kingbright-aphhs1005qwf-d) (not published as a record page) |
+| B3B-PH-K-S(LF)(SN) | JST | C131339 | PH 3-circuit top-entry through-hole header | Rejected as the J4 power board header: J4 is now the Eurorack 10-pin bus header XFCN PZ254V-12-10P, fed by a standard 10-to-16 pin IDC ribbon cable | [Owner bundle](https://github.com/Takazudo/tzdm-ao/tree/0d8b3272307d4b792aa3f09edecb2311a67b932b/.claude/skills/component-jst-ph) (not published as a record page) |
+| BAS16GW-QX | Nexperia | not verified | SOD123 | Rejected for the light bridges; replaced by Semtech 1N4148W C81598 in A17 (Takazudo/tzdm-ao#39) because BAS16GW-QX has no JLCPCB/LCSC listing (A14 #36) | [Owner bundle](https://github.com/Takazudo/tzdm-ao/tree/0d8b3272307d4b792aa3f09edecb2311a67b932b/.claude/skills/component-nexperia-bas16gw-qx) (not published as a record page) |
+| BAT54S,215 | Nexperia | C47546 | SOT23 | Rejected for the AO input clamps; replaced by Diodes Incorporated BAV199-7-F in commit 973a0b8 | [Owner bundle](https://github.com/Takazudo/tzdm-ao/tree/0d8b3272307d4b792aa3f09edecb2311a67b932b/.claude/skills/component-nexperia-bat54s-215) (not published as a record page) |
+| GRM188R71H104KA93D | Murata | C77055 | C0603 | Rejected for the 100 nF decouplers; replaced by YAGEO CC0603KRX7R9BB104 C14663 in A22 (Takazudo/tzdm-ao#57) because Murata lists GRM188R71H104KA93# as planned for discontinuation with only a 0402 alternative (A21 #56) | [Owner bundle](https://github.com/Takazudo/tzdm-ao/tree/0d8b3272307d4b792aa3f09edecb2311a67b932b/.claude/skills/component-murata-grm188r71h104ka93d) (not published as a record page) |
+| OPA4197IDR | Texas Instruments | C2058532 | SOIC-14 D | Rejected for U1-U3 in A22 (Takazudo/tzdm-ao#57): three SOIC-14 bodies do not fit the 3U card at its width | [Owner bundle](https://github.com/Takazudo/tzdm-ao/tree/0d8b3272307d4b792aa3f09edecb2311a67b932b/.claude/skills/component-ti-opa4197idr) (not published as a record page) |
+| PHR-3 | JST | not verified | PH 3-circuit crimp housing (external harness) | Rejected as the J4 power cable housing: J4 is now the Eurorack 10-pin bus header XFCN PZ254V-12-10P, fed by a standard 10-to-16 pin IDC ribbon cable | [Owner bundle](https://github.com/Takazudo/tzdm-ao/tree/0d8b3272307d4b792aa3f09edecb2311a67b932b/.claude/skills/component-jst-ph) (not published as a record page) |
+| PTV09A-4020F-B103 | Bourns | C5848782 | PTV09A-4 horizontal/rear mount, bushingless, 20 mm flat shaft | Rejected for RV1/RV2; replaced by Bourns PTV09A-4025F-B103 C7262626 in A17 (Takazudo/tzdm-ao#39) because LCSC stock was 8 against two per board (A14 #36) | [Owner bundle](https://github.com/Takazudo/tzdm-ao/tree/0d8b3272307d4b792aa3f09edecb2311a67b932b/.claude/skills/component-bourns-ptv09a-4020f-b103) (not published as a record page) |
+| RC1210FR-07499RL | YAGEO | C728384 | R1210 | Rejected for R15/R16; replaced by YAGEO AC1210FR-07499RL C230259 in A17 (Takazudo/tzdm-ao#39) because the JLCPCB minimum purchase of 700 exceeded stock 45 (A14 #36) | [Owner bundle](https://github.com/Takazudo/tzdm-ao/tree/0d8b3272307d4b792aa3f09edecb2311a67b932b/.claude/skills/component-yageo-rc-l-resistors) (not published as a record page) |
+| 1N4148W | Semtech Electronics Ltd. | C81598 | SOD-123 | Rejected for the light bridges; replaced by Diodes Incorporated 1N4148W-7-F C83528 in A22 (Takazudo/tzdm-ao#57) because no manufacturer site or hosted data sheet exists for the Semtech part, only an LCSC mirror (A21 #56) | [Owner bundle](https://github.com/Takazudo/tzdm-ao/tree/0d8b3272307d4b792aa3f09edecb2311a67b932b/.claude/skills/component-st-semtech-1n4148w) (not published as a record page) |
+| SPH-002T-P0.5S | JST | not verified | PH crimp contact, AWG 30-24 (external harness) | Rejected as the J4 power crimp contact: J4 is now the Eurorack 10-pin bus header XFCN PZ254V-12-10P, fed by a standard 10-to-16 pin IDC ribbon cable | [Owner bundle](https://github.com/Takazudo/tzdm-ao/tree/0d8b3272307d4b792aa3f09edecb2311a67b932b/.claude/skills/component-jst-ph) (not published as a record page) |
 
 Passive candidates rejected during selection are on [A3 passive selection](/docs/research/a3-passive-selection/).
 
@@ -118,9 +125,9 @@ Passive candidates rejected during selection are on [A3 passive selection](/docs
 
 | Input | SHA-256 |
 |---|---|
-| [tzdm-ao-1u-bom.csv](https://github.com/Takazudo/tzdm-ao/blob/ac12841556fac2bab550c1a86104a2b5a46beee3/hardware/tzdm-ao-1u/cad/fab/tzdm-ao-1u-bom.csv) | `dbffb5e6d62acf94` |
-| [tzdm-ao-1u-cpl.csv](https://github.com/Takazudo/tzdm-ao/blob/ac12841556fac2bab550c1a86104a2b5a46beee3/hardware/tzdm-ao-1u/cad/fab/tzdm-ao-1u-cpl.csv) | `6ec33a5cda062c85` |
-| [inventory.json](https://github.com/Takazudo/tzdm-ao/blob/ac12841556fac2bab550c1a86104a2b5a46beee3/.claude/skills/component-spec-audit/references/inventory.json) | `92d05bae0869d4e2` |
-| [sourcing.json](https://github.com/Takazudo/tzdm-ao/blob/main/verification/sourcing/sourcing.json) (current report) | `d81fbc9156a1f7ff` |
+| [tzdm-ao-1u-bom.csv](https://github.com/Takazudo/tzdm-ao/blob/0d8b3272307d4b792aa3f09edecb2311a67b932b/hardware/tzdm-ao-1u/cad/fab/tzdm-ao-1u-bom.csv) | `b246d9e0d50d29c9` |
+| [tzdm-ao-1u-cpl.csv](https://github.com/Takazudo/tzdm-ao/blob/0d8b3272307d4b792aa3f09edecb2311a67b932b/hardware/tzdm-ao-1u/cad/fab/tzdm-ao-1u-cpl.csv) | `73930822d86b3082` |
+| [inventory.json](https://github.com/Takazudo/tzdm-ao/blob/0d8b3272307d4b792aa3f09edecb2311a67b932b/.claude/skills/component-spec-audit/references/inventory.json) | `5cf68dd72210e3f7` |
+| [sourcing.json](https://github.com/Takazudo/tzdm-ao/blob/main/verification/sourcing/sourcing.json) (current report) | `d1d5823bdb6cd0bd` |
 
 `python3 verification/bom_pages.py --check` fails when this page no longer matches its inputs.

@@ -27,7 +27,7 @@ from preroutes import PREROUTES, VIA  # noqa: E402
 
 N = '/AO/'
 POWER = ['VCC', 'VEE']
-RAW = ['POS_RAW', 'NEG_RAW', 'POS_D', 'NEG_D']
+RAW = ['POS_RAW', 'NEG_RAW', 'POS_D', 'NEG_D', 'POS_SOFT', 'NEG_SOFT']  # A22: soft-start FET drains carry the rail current too
 # High-impedance nodes (summing junctions, 10 M wiper bias, clamp inputs, reference noise
 # filter) keep 0.2; low-impedance references and the output sense loop keep 0.15.
 SENSE = ['SUM_SJ', 'ATTEN_SJ', 'INV_SJ', 'ATTEN_G', 'MANUAL_G', 'IN_CLAMP', 'CV_CLAMP', 'REF_NR']
@@ -68,6 +68,30 @@ def zone(board, net, layer, poly, priority=0, thermal=True):
     return z
 
 
+# A22: panel-side (F) drain copper for the soft-start FETs. Each AO340xA takes a single ~20 ms pulse of
+# about 0.7 W at plug-in (A20, hardware/shared/sim/a15.py); the fill adds drain-pad copper in the free
+# band around Q1 and Q2 without moving any routed track (zone clearance and island removal apply).
+FET_COPPER = [('POS_SOFT', (6.3, 50.1, 12.3, 54.9)), ('NEG_SOFT', (12.7, 50.1, 18.7, 54.9))]
+
+
+def add_fet_copper(board):
+    for net, (x0, y0, x1, y1) in FET_COPPER:
+        zone(board, N + net, pcbnew.F_Cu, [(x0, y0), (x1, y0), (x1, y1), (x0, y1)], thermal=False)
+
+
+def check_fet_copper(board):
+    """The fixed FET_COPPER rectangles must still hold each FET's F-side drain pad and fill; island removal
+    would otherwise delete the pour silently if packing moved Q1/Q2."""
+    for net, _ in FET_COPPER:
+        pads = [p for p in board.GetPads() if p.GetNetname() == N + net and p.IsOnLayer(pcbnew.F_Cu)
+                and p.GetParentFootprint().GetReference() in ('Q1', 'Q2')]
+        zones = [z for z in board.Zones() if z.GetNetname() == N + net and z.GetLayer() == pcbnew.F_Cu]
+        assert pads and len(zones) == 1, f'{net}: {len(pads)} F-side Q1/Q2 pads, {len(zones)} FET zones'
+        for p in pads:
+            assert zones[0].Outline().Contains(p.GetPosition()), f'{net} drain pad is outside FET_COPPER'
+        assert zones[0].GetFilledArea() > 0, f'{net} FET copper did not fill'
+
+
 def card_poly(x0=None, x1=None):
     a = L.CARD_X0 + EDGE_PULL if x0 is None else x0
     b = L.CARD_X0 + L.CARD_W - EDGE_PULL if x1 is None else x1
@@ -92,31 +116,41 @@ def add_power_pours(board):
 # checked by DRC). They belong to the sessions in cad/route/: re-running route.sh means
 # re-measuring them.
 FIXUPS = [
-    # A18 decoupling: a direct 0.25 mm supply track from each capacitor pad to its IC supply pin, entering the
+    # Decoupling: a direct 0.25 mm supply track from each first decoupler pad to its IC supply pin, entering the
     # pin straight from its outer end (the router's own connection stays), so each loop is the shortest DRC-clean path.
+    # Re-measured on the A22 session (cad/route/pass1.ses, attempt 24 run 1); the B-side placement is the A18 one.
+    # C16 has none: on this session its straight track would pass 0.1 from U3's LOUT_HALF track (router path 2.21).
     ('VCC', 'B', 0.25, [('pad', 'C7', '1'), (15.15, 75.9), ('pad', 'U1', '4')]),
     ('VEE', 'B', 0.25, [('pad', 'C8', '2'), (15.15, 68.1), ('pad', 'U1', '11')]),
     ('VCC', 'B', 0.25, [('pad', 'C11', '1'), (9.9, 45.4), ('pad', 'U2', '4')]),
     ('VEE', 'B', 0.25, [('pad', 'C12', '2'), (9.9, 37.6), ('pad', 'U2', '11')]),
     ('VCC', 'B', 0.25, [('pad', 'C15', '1'), (6.0, 114.0), ('pad', 'U3', '4')]),
-    ('VEE', 'B', 0.25, [('pad', 'C16', '2'), (13.8, 114.0), ('pad', 'U3', '11')]),
     ('VEE', 'B', 0.25, [('pad', 'C20', '2'), (13.425, 102.9), ('pad', 'U4', '4')]),
     ('VCC', 'B', 0.25, [('pad', 'C3', '1'), (4.225, 76.975), ('pad', 'U6', '2')]),
     ('VCC', 'B', 0.25, [('pad', 'C19', '1'), ('pad', 'U4', '8')]),
     ('VCC', 'B', 0.25, [('pad', 'C21', '1'), ('pad', 'U5', '11')]),
     ('VEE', 'B', 0.25, [('pad', 'C22', '2'), ('pad', 'U5', '2')]),
-    # AGND return vias beside decoupler ground pads whose nearest AGND via was over 2.5 mm away on this session
-    # (C7 2.6, C16 4.62, C21 3.44 before; free spots from a clearance search, then checked by DRC).
-    ('AGND', 'B', 0.25, [('pad', 'C7', '2'), (15.925, 77.575), ('via', 15.925, 77.575)]),
-    ('AGND', 'B', 0.25, [('pad', 'C16', '1'), (14.65, 115.6), ('via', 14.65, 115.6)]),
-    ('AGND', 'B', 0.25, [('pad', 'C21', '2'), (5.275, 92.675), ('via', 5.275, 92.675)]),
-    # The router joins SW_EN at the middle of the U5 pin 14-15 tie; KiCad counts only track ends, so give it one there.
-    ('SW_EN', 'B', 0.2, [('pad', 'U5', '14'), (9.9, 91.35)]),
-    # This session routes VCC on B only, so the In1 VCC pour would touch no VCC copper: stitch it to the VCC
-    # decoupler pads left of the split.
+    # The router joins REFN5 in the middle of the U4 pin-6 stub; finish's stub cleanup then drops both. Restore the
+    # stub (as in PREROUTES) and the router's own path, ending on the stub end so KiCad sees no mid-track T-join.
+    ('REFN5', 'B', 0.15, [('pad', 'U4', '6', -0.135, 0), ('pad', 'U4', '6', -0.135, -1.35)]),
+    ('REFN5', 'B', 0.15, [(16.469, 93.288), (14.81, 93.288), (14.213, 93.885), (14.213, 94.514),
+                          ('pad', 'U4', '6', -0.135, -1.35)]),
+    # AGND return vias beside C7 and C16, whose nearest AGND via was 2.61 / 3.18 mm away on this session (spots from
+    # a clearance search on the routed board, then checked by DRC). C15 (2.62) and C11 (2.53) have no spot whose
+    # track clears the neighbouring VCC/OUT_MID copper.
+    ('AGND', 'B', 0.25, [('pad', 'C7', '2'), (15.925, 77.5), ('via', 15.925, 77.5)]),
+    ('AGND', 'B', 0.25, [('pad', 'C16', '1'), (15.4, 114.775), ('via', 15.4, 114.775)]),
+    # In1 pour stitching: the In1 signal tracks cut the VCC (left) and VEE (right) pours into islands that island
+    # removal would delete. One via per large island, on a B-side rail track (or a stub from a rail pad) inside it.
     ('VCC', 'B', 0.25, [('pad', 'C21', '1'), (7.225, 93.475), ('via', 7.225, 93.475)]),
-    ('VCC', 'B', 0.25, [('pad', 'C3', '1'), (1.85, 77.275), ('via', 1.85, 77.275)]),
-    ('VCC', 'B', 0.25, [('pad', 'C15', '1'), (4.7, 115.525), ('via', 4.7, 115.525)]),
+    ('VCC', 'B', 0.25, [('pad', 'R1', '2'), (7.4, 56.162), ('via', 7.4, 56.162)]),
+    ('VCC', 'B', 0.25, [('via', 5.811, 114.172)]),
+    ('VCC', 'B', 0.25, [('via', 8.605, 87.117)]),
+    ('VCC', 'B', 0.25, [('via', 4.361, 101.114)]),
+    ('VCC', 'B', 0.25, [('via', 8.195, 74.317)]),
+    ('VEE', 'B', 0.25, [('via', 14.487, 82.2)]),
+    ('VEE', 'B', 0.25, [('via', 12.539, 61.809)]),
+    ('VEE', 'B', 0.25, [('via', 13.925, 37.563)]),
 ]
 
 
@@ -329,9 +363,11 @@ def finish(pre, out, *sessions):
     add_j4_plane_trim(board)
     if POURS:
         add_power_pours(board)
+    add_fet_copper(board)
     for z in board.Zones():
         z.UnFill()
     pcbnew.ZONE_FILLER(board).Fill(board.Zones())
+    check_fet_copper(board)
     # SaveBoard also writes a .kicad_pro beside the board; save in a scratch dir so the
     # generated project file next to the real board stays untouched.
     with tempfile.TemporaryDirectory() as tmp:

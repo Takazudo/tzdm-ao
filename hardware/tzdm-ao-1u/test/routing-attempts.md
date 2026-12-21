@@ -123,3 +123,100 @@ Targets not met, with the reason:
 - Within 2.1 mm: five of ten. The TSSOP-8 pins (C19/C20) and U3.11 (C16) stop at 2.14–2.15 mm, because the 0.30 courtyard gap is kept. C15 sits on F with one via.
 - REF_OUT is 10 mm over the baseline. Its route length is set by the U6-to-U1 distance (about 21 mm straight). Turning U6 so its output faces U1 (A3) did not route. REF_OUT is the 10 µF-bypassed output of the R6/C5 filter, and U1.10 draws only bias current, so the extra length adds no DC error. It is now 92 % over tight AGND.
 - ATTEN_SJ (+5 mm, 3 vias) and CV_PROT (+21 mm) are longer. OUT_MID (R15 on F at U3, R16 on B at U5) now crosses the card, which is why OUT_DRV is short. All of it lies inside the Kelvin loop.
+
+## A22 (issue #57): soft-start parts and re-pack, routing `a22`
+
+**Adopted: routing `a22`, strategy A** (`cad/layout.py` `ROUTINGS['a22']`, session `route/tzdm-ao-1u-a22.ses`). The board takes the A20 soft-start parts (Q1/Q2 AO3401A/AO3400A, C27–C30, R31–R36) and the A21 value changes (CC0603KRX7R9BB104, 1N4148W-7-F; same lands). Same rules, clearances, keep-outs, J4 end-stop zones and 14HP outline; freerouting 2.1.0, `-mt 1`. `a18` replays only at edd48e0, before the soft-start parts. Metrics: `a22-metrics.json` from `test/a22_metrics.py`. Images: `cad/drawings/a22/`.
+
+What `a22` adds to `a18`, all in `cad/gen_board.py` and `cad/route_board.py`:
+- Soft-start in the power chain (`soft_start`): D2, D1, then each FET at its SS14 output, then R2/R1 at the FET drain and C2/C1. Each FET's gate network (hold, Miller, series, pull-on, divider) is placed and locked within `GATE_REACH` = 4.5 mm of the gate (R31/R34 of the Miller node); if it does not fit, the FET takes its next legal spot on a 0.5 mm search grid. The FET and its network share one side; the power entry may use either side. Result: Q1 on B beside J3, Q2 on F beside U4, each with its network on its own side. Nearest pad to the gate pad: C27/C29 2.4 mm, C28/C30 4.2 mm, R33/R35 3.7 mm, R32/R36 4.4 mm; R31/R34 sit 6.2 mm away because they are placed at the Miller node (C28/C30 pad 2).
+- Each FET drain gets a 0.8 mm-margin pour around the SOT-23 on its own side (`fet_copper`, priority above the AGND pour, solid connection) for the ~0.7 W, ~20 ms start-up pulse. POS_SOFT/NEG_SOFT are in the power class.
+- `extra_critical`: R9/R10 at U5.13 (CV_PROT) and R7/R8 at U5.16 (IN_PROT) are placed with the precision parts.
+- `big_early`: test pads, then the large leftovers (SOD-123 bridges, SOT-23 clamps) before the 0603s. `late_place`: a part the greedy pass strands is placed against the refined state.
+- `gnd_via` / `agnd_first`: the U5.3 ground via spot is kept clear on both sides and fanned out first; with the denser board, a front part over U5 otherwise took it.
+- `remove_spurs`: after the zone fill, unlocked spurs the negotiated finisher leaves with a free end (KiCad `track_dangling` / `via_dangling`) are removed when the net stays one island.
+
+| Strategy / run | Change | Result |
+| --- | --- | --- |
+| SOIC-14 trial (local, not committed) | U1–U3 on OPA4197IDR SOIC-14, soft-start included | **(b) does not fit**: no SOIC centre between J1/J2 (U1's site); only the RV1 band, the RV2 band right of the J4 pinout window and the x≈59 column take one. Three anchor sets left 1, 3 and 5 parts unplaced (TSSOP with the same placer: 0); C3→U6.2 28.7 mm straight. Manager kept TSSOP (#57) |
+| a18 placer + soft-start, unchanged order | Q/gate parts as ordinary leftovers | placed, but gate networks scattered up to 15 mm from their FETs; rejected |
+| A0 | gate networks locked at their gates after the power chain | 1–3 SOD-123 bridges or test pads with no legal position |
+| **A** | + `big_early`, late placement, `gnd_via` | **all 109 placed** |
+| B1 (placement only) | A with U2 turned 90° so C12 gets a stub at U2.11 | **Not placeable**: C11 then has no stub at U2.4, and Q1's gate network finds no spot within 4.5 mm |
+| B2 (placement only) | A with U2 moved beside RV2 (anchor 47.6, 21) | **Not placeable**: Q1's gate network finds no spot |
+| B3 (placement only) | A with the power chain and FET clusters placed before the decoupler groups and precision parts | **Not placeable**: 1–4 SOD-123 bridges stranded |
+| A, run 1 (1800 s) | | 11 open after import; **the finisher closed all**; DRC 0 after `remove_spurs`. **Committed** |
+| A, runs 2–3 (1800 s) | | 13 and 6 open after import; finishers still cycling at 12 min, stopped |
+| A-link, runs 4–8 (1500–2400 s) | C12 joined to U2.11 by a scripted grid path (12.2 mm on B, 0 vias) before freerouting | 8–14 open after import; the finisher failed (7–12 left) or cycled; run 1's session replayed over the link also did not close. The 12 mm B track under the RV1 pins walls off the summing-network corner |
+| A-link-after | the same path added after routing | no free corridor left |
+
+Strategy B moved the centre of the board (U2, then the power chain) to recover C12 and ATTEN_SJ; every version failed to place, because the soft-start adds about 85 mm² of courtyard to a rear that A18 already filled. Strategy A keeps the A18 IC sites and recovers the board through ordering, so it is the only placeable one.
+
+### A22 metrics, A18 → A22 (mm, routed track path; zone excluded)
+
+| Metric | A18 (before) | A22 (after) |
+| --- | --- | --- |
+| C7→U1.4 | 2.1 | 2.1 |
+| C8→U1.11 | 2.1 | 2.1 |
+| C11→U2.4 | 2.02 | 2.1 |
+| C12→U2.11 | 21.66 (4 vias) | not on tracks |
+| C15→U3.4 | 3.88 (1 via) | 3.88 (1 via) |
+| C16→U3.11 | 2.15 | 2.15 |
+| C19→U4.8 | 2.14 | 2.14 |
+| C20→U4.4 | 2.14 | 2.14 |
+| C21→U5.11 | 1.65 | 1.65 |
+| C22→U5.2 | 1.76 | 1.84 |
+| Decoupler path mean (routed) | 4.16 (10) | 2.23 (9) |
+| Within 2.1 mm / within 5 mm | 5 / 9 | 5 / 9 |
+| C3→U6.2 | 2.79 | 2.79 |
+| REF_OUT | 30.89 (2 vias) | 27.74 (2 vias) |
+| ATTEN_SJ | 17.73 (3 vias) | 17.61 (2 vias) |
+| INV_SJ | 11.85 | 12.82 |
+| SUM_SJ | 12.84 | 13.25 |
+| CV_PROT | 38.84 (2 vias) | 13.19 (2 vias) |
+| IN_PROT | 12.27 (2 vias) | 22.22 (2 vias) |
+| OUT_SENSE | 44.53 (2 vias) | 44.53 (2 vias) |
+| OUT_FB | 14.24 | 13.92 |
+| OUT_TIP | 116.95 (2 vias) | 116.76 (2 vias) |
+| OUT_DRV | 5.83 | 36.54 (2 vias) |
+| Signal length over tight AGND | 72.7% | 68.8% |
+| In2 AGND plane | 1 piece, 84.1%, 0.0 mm tracks | 1 piece, 83.6%, 0.0 mm tracks |
+| Copper | 1779.5 mm, 132 vias | 2083.8 mm, 149 vias |
+| DRC violations / unconnected | 1083 / 0 | 0 / 0 |
+
+- The A18 DRC count (1083) is the A18 board checked against the A22 schematic (parity errors for the new parts), so it is not comparable.
+- C12→U2.11 shows "not on tracks" because `routed_paths.py` splits VEE into two track groups that meet through the zone/pad, not a track; KiCad and `maze.islands` both report VEE as one island and DRC reports 0 unconnected. U2.11 faces the RV1 pins (see A18), and the scripted link runs above show it cannot be shortened without blocking the summing corner.
+
+Acceptance not met, with the reason: REF_OUT 27.7 mm (target ≈20.6) and ATTEN_SJ 17.6 mm/2 vias (A10 12.6/2) stay long because U6/U1/U2 keep their A18 sites, and every strategy that moved them (B1–B3) failed to place. IN_PROT (+10 mm) and OUT_DRV (+31 mm) grew: R7/R8 now sit at U5.16 with the precision parts, and OUT_MID no longer crosses the card. CV_PROT recovered to 13.2 mm (A10 18.0), the decoupler mean is 2.23 mm (≤4.16), C3 2.79 mm (≤2.8), OUT_SENSE unchanged at 44.53 mm/2 vias.
+
+### A22 review fixes (PR #64)
+
+- `remove_spurs` now counts a via's contact with a filled same-net zone, and keeps a removal only if KiCad's connectivity, with zones, reports no new unconnected item. `late_place` keeps each part's allowed sides; only leftover parts may be deferred, and the power chain, FET clusters, ICs and critical parts stop the run if they find no spot. The rebuilt board is byte-identical to the committed one: same placement, same 36 spurs removed, DRC 0 / 0 unconnected / parity 0.
+- C12→U2.11 has no legal routed stub. U2.11 (B) points at C12.2, 4.8 mm straight down, but the B corridor between the U2.10 AGND fanout via (128.6, 125.1) and RV1.2 (THT, Ø1.7 mm) is 0.645 mm, against 0.65 mm for a 0.25 mm power-class track at 0.20 mm clearance (trial track: DRC clearance 0.121 mm at RV1.2). Moving that via 0.1 mm up clears the gap but breaks clearance to IN_BUFFER (F, 0.131 mm) and SUM_NEG (In1, 0.166 mm). A grid search (`maze.astar`, power width, all layers except In2) finds no path from the C12.2 copper to U2.11 or to any VEE copper within 3 mm of it. There is no VEE pour; C12.2 reaches U2.11 through routed copper by way of C22.2 (U5 VEE): 47.8 mm, 7 vias (A18: 21.4 mm, 4 vias), by the copper-contact meter below.
+- Bypass mean, same ten caps and same meter for both boards. `routed_paths.py` (pad-centre paths) cannot follow VEE through overlapping copper, so the copper-contact meter (`a22` review; whole segments between touching items, pad edge to pad edge) gives the with-C12 figures:
+
+| Bypass mean | A18 | A22 |
+| --- | --- | --- |
+| `routed_paths.py`, nine caps without C12 | 2.22 | 2.23 |
+| copper-contact meter, nine caps without C12 | 1.59 | 1.53 |
+| copper-contact meter, all ten with C12 | 3.57 (C12 21.4, 4 vias) | **6.16** (C12 47.8, 7 vias) |
+
+C12 is the one bypass regression: without it the nine caps match A18; with it the mean is worse than A18. Fixing it needs the U2 centre rerouted (U2.10 fanout via, IN_BUFFER, SUM_NEG), which the routing attempts above could not close.
+
+### A22 U2 centre pass: C12 gets its own stub (supersedes "no legal routed stub" above)
+
+`ROUTINGS['a22']['u2_vee_stub']` → `route_board.u2_vee_stub`, after the spur cleanup:
+- U2.10's AGND fanout via (128.6, 125.1) blocked the only corridor, the RV1.2–RV1.3 gap. U2.10 now joins U2.12's fanout via through the TSSOP body on B, by a 0.25 mm loop 0.225 mm clear of U2.11's pad and 0.2 mm clear of the IN_BUFFER via (127.1, 122.39). Its own via is removed.
+- U2.11's routed exit under the body to its F via is removed, and U2.11 reaches VEE through C12. The F via keeps the rest of VEE joined, and KiCad reports 0 unconnected.
+- A locked 0.25 mm B stub runs U2.11 → between the AGND vias → RV1.2/RV1.3 gap → C12.2: 5.51 mm, 0 vias. The function checks the U2/C12 pad geometry and stops the build if it changes.
+- Nothing else moved. Placement is unchanged, and IN_BUFFER, SUM_NEG, ATTEN_SJ, REF_OUT and every other metric net are unchanged. The In2 plane is still one piece at 83.6 %. DRC is 0 (all severities), with 0 unconnected and parity 0.
+- First tries that failed:
+  - Rerouting the stub beside the moved via: clearance to IN_BUFFER on F was 0.131 mm, and to SUM_NEG on In1 0.166 mm.
+  - A new U2.10 via inside 2.5–3 mm: no legal spot, even with ATTEN_G/ATTEN_OUT/IN_BUFFER/SUM_NEG ripped up, and ATTEN_G/ATTEN_OUT then did not rejoin.
+- C12 can't sit closer: no legal B spot within 7 mm of U2.11 exists outside the row below RV1, because of the rear THT relief at the RV1 pins. The 45° detour around RV1.2 sets the 5.5 mm floor (straight distance 4.81 mm).
+
+| Bypass (`routed_paths.py`, ten caps) | A18 | A22 |
+| --- | --- | --- |
+| C12→U2.11 | 21.66 (4 vias) | **5.51 (0 vias)** |
+| Mean with C12 | 4.16 | **2.56** |
+| Mean without C12 | 2.22 | 2.23 |

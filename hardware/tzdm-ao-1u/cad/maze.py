@@ -21,7 +21,8 @@ MARGIN = 0.06                   # grid quantisation allowance added to every cle
 LAYERS = [pcbnew.F_Cu, {'In1.Cu': pcbnew.In1_Cu, 'In2.Cu': pcbnew.In2_Cu}[L.INNER_SIGNAL_LAYER], pcbnew.B_Cu]
 VIA_D, VIA_HOLE = 0.45, 0.20
 VIA_COST = 40.0                 # in cells (2 mm)
-POWER = {'/AO/AGND', '/AO/VCC', '/AO/VEE', '/AO/POS_RAW', '/AO/NEG_RAW', '/AO/POS_D', '/AO/NEG_D'}
+POWER = {'/AO/AGND', '/AO/VCC', '/AO/VEE', '/AO/POS_RAW', '/AO/NEG_RAW', '/AO/POS_D', '/AO/NEG_D',
+         '/AO/POS_SOFT', '/AO/NEG_SOFT'}
 
 
 def mm(v):

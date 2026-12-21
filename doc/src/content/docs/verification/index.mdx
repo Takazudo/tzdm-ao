@@ -4,7 +4,7 @@ description: "Schematic, simulation and board gates in place, their results, and
 sidebar_position: 1
 ---
 
-Every result below is a design check on committed files or a model run. Board results are for revision A18 on both variants. Simulation results are for the A20 schematic, which adds the soft-start that A22 places on the boards. There are no bench measurements yet, and `python3 verification/check.py --release` still fails closed. The remaining physical checks are on [bench and mechanical procedures](/docs/verification/bench-procedures/).
+Every result below is a design check on committed files or a model run. Board results are for revision A22 on both variants, with the A20 soft-start placed. Simulation results are for the same A22 schematic. There are no bench measurements yet, and `python3 verification/check.py --release` still fails closed. The remaining physical checks are on [bench and mechanical procedures](/docs/verification/bench-procedures/).
 
 ## Schematic gate passes: `verification/a3.sh`
 
@@ -57,16 +57,16 @@ and candidate-part results are in the [A15 corner studies](https://github.com/Ta
 
 | Check | tzdm-ao-1u | tzdm-ao-3u |
 | --- | --- | --- |
-| KiCad DRC with schematic parity (violations / unconnected / parity) | 0 / 0 / 14 | 0 / 0 / 14 |
+| KiCad DRC with schematic parity (violations / unconnected / parity) | 0 / 0 / 0 | 0 / 0 / 0 |
 | Fit and panel axis checks | Pass | Pass |
 | BOM and CPL against netlist and inventory | Pass | Pass |
 | Mutated copies rejected | 9 of 9 | 6 of 6 |
 
-Run each with `/usr/bin/python3 hardware/tzdm-ao-{1u,3u}/test/check_board.py`. Both boards are still revision A18, so the A20 schematic differs from them in 14 places: the 12 soft-start footprints are missing, and R1/R2 pad 1 still sits on POS_D/NEG_D instead of POS_SOFT/NEG_SOFT. `check_board.py` fails on these until A22 ([#57](https://github.com/Takazudo/tzdm-ao/issues/57)) places the parts. Every other board check passes, and each mutation case is still rejected for its own reason.
+Run each with `/usr/bin/python3 hardware/tzdm-ao-{1u,3u}/test/check_board.py`. A22 ([#57](https://github.com/Takazudo/tzdm-ao/issues/57)) placed the twelve soft-start parts, so both boards match the schematic again and `hardware/shared/pending-layout.json` lists no parts. Each mutation case is rejected for its own reason.
 
 ## Docs gate checks the published BOM pages
 
-`bash verification/validate.sh` validates the evidence, regenerates the catalog, fails on stale BOM pages (`verification/bom_pages.py --check`), builds the site and checks the exact published routes. `verification/reconcile.py` checks that schematic, board, BOM, CPL, fab manifest, inventory and panel bores agree for each variant (97 schematic parts, 91 on the BOM, 9 panel bores). The 3D viewer models are byte-identical copies of the merged exports, pinned by SHA-256 in `circuit/publication/viewers.json` and re-checked at build, in the published site and in the browser; mutated copies are rejected at each step. `verification/visual.sh` captures the main pages and both viewers at 390 and 1440 px in both colour schemes, and checks presets, toggles, the WebGL-off fallback and the refusal of an altered model.
+`bash verification/validate.sh` validates the evidence, regenerates the catalog, fails on stale BOM pages (`verification/bom_pages.py --check`), builds the site and checks the exact published routes. `verification/reconcile.py` checks that schematic, board, BOM, CPL, fab manifest, inventory and panel bores agree for each variant (109 schematic parts, 103 on the BOM, 9 panel bores). The 3D viewer models are byte-identical copies of the merged exports, pinned by SHA-256 in `circuit/publication/viewers.json` and re-checked at build, in the published site and in the browser; mutated copies are rejected at each step. `verification/visual.sh` captures the main pages and both viewers at 390 and 1440 px in both colour schemes, and checks presets, toggles, the WebGL-off fallback and the refusal of an altered model.
 
 ## J4 connector analysis passes offline; fit is NEEDS BENCH
 

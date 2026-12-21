@@ -75,11 +75,9 @@
       "lcsc": "C2058532",
       "package": "SOIC-14 D",
       "function": "precision quad op amp package candidate (U1-U3)",
-      "status": "CANDIDATE",
-      "replaces_line_ids": [
-        "line-opa4197ipwr"
-      ],
-      "note": "Audited A17 candidate (issue #39); not adopted, no placements."
+      "status": "REJECTED",
+      "note": "Audited A17 candidate (issue #39); not adopted, no placements.",
+      "rejection_reason": "A22 (issue #57) SOIC-14 fit trial: three SOIC-14 bodies do not fit the 3U card at its width. U2 lands between the RV2 mounting pads with 0.01 mm spare, the straight bypass mean rises to 3.31 mm against the 2.11 mm acceptance, and a first autoroute left 3 nets open. Moving the pots or widening the card is excluded. Evidence kept; no placement."
     },
     {
       "candidate_id": "candidate-bas16gw-qx",
@@ -140,32 +138,26 @@
       "note": "Owner decision 2026-12-20: candidate now, decide after the bench measures the detent position; stock 0 on 2026-12-20. No placements."
     },
     {
-      "candidate_id": "candidate-1n4148w-7-f",
-      "owner_skill": "component-diodes-1n4148w-7-f",
-      "mpn": "1N4148W-7-F",
-      "manufacturer": "Diodes Incorporated",
-      "lcsc": "C83528",
-      "package": "SOD-123",
-      "function": "indicator bridge switching diode replacement candidate (D5-D8, D10-D13, D15-D18)",
-      "status": "CANDIDATE",
-      "replaces_line_ids": [
-        "line-1n4148w"
-      ],
-      "note": "A21 (issue #56): same-land replacement with a manufacturer-hosted data sheet for the mirror-only Semtech 1N4148W C81598; Extended library, overseas stock 8608 on 2026-12-20. No placements; fit deferred to A22."
+      "candidate_id": "candidate-grm188r71h104ka93d",
+      "owner_skill": "component-murata-grm188r71h104ka93d",
+      "mpn": "GRM188R71H104KA93D",
+      "manufacturer": "Murata",
+      "lcsc": "C77055",
+      "package": "C0603",
+      "function": "100 nF X7R IC supply decoupling capacitor",
+      "status": "REJECTED",
+      "rejection_reason": "Superseded at C7, C8, C11, C12, C15, C16, C19-C22 by YAGEO CC0603KRX7R9BB104 C14663 (A22, issue #57, from the A21 #56 audit): Murata lists GRM188R71H104KA93# as planned for discontinuation with only a 0402 alternative, and C77055 is a JLCPCB Extended part. Evidence kept; no placement."
     },
     {
-      "candidate_id": "candidate-cc0603krx7r9bb104",
-      "owner_skill": "component-yageo-cc0603krx7r9bb104",
-      "mpn": "CC0603KRX7R9BB104",
-      "manufacturer": "YAGEO",
-      "lcsc": "C14663",
-      "package": "C0603",
-      "function": "100 nF X7R IC supply decoupling replacement candidate (C7, C8, C11, C12, C15, C16, C19-C22)",
-      "status": "CANDIDATE",
-      "replaces_line_ids": [
-        "line-grm188r71h104ka93d"
-      ],
-      "note": "A21 (issue #56): same-land replacement for GRM188R71H104KA93D, which Murata lists as planned for discontinuation; Basic library, overseas stock 29076314 on 2026-12-20. No placements; fit deferred to A22."
+      "candidate_id": "candidate-1n4148w-c81598",
+      "owner_skill": "component-st-semtech-1n4148w",
+      "mpn": "1N4148W",
+      "manufacturer": "Semtech Electronics Ltd.",
+      "lcsc": "C81598",
+      "package": "SOD-123",
+      "function": "light bridge switching diode",
+      "status": "REJECTED",
+      "rejection_reason": "Superseded at D5-D8, D10-D13, D15-D18 by Diodes Incorporated 1N4148W-7-F C83528 (A22, issue #57, from the A21 #56 audit): no manufacturer site or hosted data sheet exists for the Semtech part, only an LCSC mirror. Evidence kept; no placement."
     }
   ]
 }

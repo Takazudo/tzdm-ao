@@ -279,8 +279,7 @@ def opamp_study(policy: dict, rows: dict) -> list[dict]:
                     'within_allocation': within, 'iq_ma_per_rail': round(iq, 2), 'footprint_change': soic,
                     'opamp_cost_per_board_usd': cost,
                     'verdict': ('REJECT: exceeds the 6 mV amplifier allocation' if not within else
-                                'ENGINEERING: footprint migration gated by A18' if soic and 'OPA4991IPWR' not in cfg.values() else
-                                'ENGINEERING: footprint migration (A18) plus OPA4991 U3 checks (A15)' if soic else
+                                'REJECTED: SOIC-14 does not fit the 3U card (A22 #57)' if soic else
                                 'ENGINEERING: OPA4991 U3 checks gated by A15' if 'OPA4991IPWR' in cfg.values() else 'current design')})
     return out
 
