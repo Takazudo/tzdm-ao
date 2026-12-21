@@ -5306,7 +5306,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "C0603C102J5GACTU"
+		(property "MPN" "CL10C102JB8NNNC"
 			(at 0 0 270)
 			(layer "B.Fab")
 			(hide yes)
@@ -5318,7 +5318,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Manufacturer" "KEMET"
+		(property "Manufacturer" "Samsung Electro-Mechanics"
 			(at 0 0 270)
 			(layer "B.Fab")
 			(hide yes)
@@ -5330,7 +5330,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "C2181873"
+		(property "LCSC" "C163508"
 			(at 0 0 270)
 			(layer "B.Fab")
 			(hide yes)

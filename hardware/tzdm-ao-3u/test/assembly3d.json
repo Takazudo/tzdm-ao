@@ -89,7 +89,7 @@
   "Passive, diode and IC bodies are courtyard envelopes; light guides, knobs, the front M3 screw and plugs are not modelled."
  ],
  "inputs": {
-  "board_sha256": "b0a256c34f70d4f366daf81928facf9fc620220d59edbea0a53847f0678d7cb5",
+  "board_sha256": "1b05bf50eb757541f414180ca7511e86cbae513785a59c7cd11316af651d891d",
   "geometry_sha256": "a7176028403419f2e7fcffb4279f68bc84bc78654e4d3ca879851974b67785fe",
   "panel_sha256": "f5715e5c34ae6f883f424eb896a4c1a16bcab98136845c88ba50807cbdc3a53f",
   "source_sha256": "fa7e6c0fd545679d64516e0d3eeaac1175125192a90d6d0b6c81b7a02a64c944"
