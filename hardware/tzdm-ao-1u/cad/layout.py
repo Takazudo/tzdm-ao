@@ -106,7 +106,7 @@ ROUTINGS = {'a4': dict(plane='In1.Cu', inner='In2.Cu', critical_first=False, ses
 # before its neighbours claim the room.
 A22 = dict(ROUTINGS['a18'], soft_start=True, late_place=True, big_early=True, agnd_first=('U5',), gnd_via=[('U5', '3')],
            extra_critical=[('R9', [('U5', '13')]), ('R10', [('U5', '13')]), ('R7', [('U5', '16')]),
-                           ('R8', [('U5', '16')])])
+                           ('R8', [('U5', '16')])], u2_vee_stub=True)
 ROUTINGS['a22'] = dict(A22, ses='tzdm-ao-1u-a22.ses')
 # production 'a22'; 'a18' replays only at edd48e0 (before the soft-start), 'a4' and 'a10-plane' only at fb64025 (JST
 # J4 placement), 'a10' only at 750362a (A17 lands)

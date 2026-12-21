@@ -177,8 +177,8 @@
    {
     "cap": "C12",
     "ic_pin": "U2.11",
-    "routed_mm": null,
-    "vias": null,
+    "routed_mm": 5.51,
+    "vias": 0,
     "straight_mm": 4.81
    },
    {
@@ -231,13 +231,11 @@
   },
   "summary": {
    "decouplers": 10,
-   "routed": 9,
-   "mean_routed_mm": 2.23,
+   "routed": 10,
+   "mean_routed_mm": 2.56,
    "within_2_1_mm": 5,
    "within_5_mm": 9,
-   "unrouted_or_plane_only": [
-    "C12"
-   ]
+   "unrouted_or_plane_only": []
   },
   "nets": {
    "REF_OUT": {
@@ -288,8 +286,8 @@
    "track_mm": 0.0
   },
   "copper": {
-   "length_mm": 2083.8,
-   "vias": 149
+   "length_mm": 2088.8,
+   "vias": 148
   },
   "drc": {
    "violations": 0,

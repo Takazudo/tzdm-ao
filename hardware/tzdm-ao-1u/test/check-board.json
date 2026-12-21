@@ -2,7 +2,7 @@
  "design": {
   "fails": [],
   "info": {
-   "agnd_vias": 41,
+   "agnd_vias": 40,
    "assembly3d": {
     "bare_depth_from_panel_rear": 18.3,
     "envelopes": 109,
@@ -79,7 +79,7 @@
      "vias": 7
     },
     "/AO/VEE": {
-     "length_mm": 150.61,
+     "length_mm": 153.32,
      "vias": 11
     }
    },
@@ -248,14 +248,14 @@
     "kelvin: OUT_TIP sense (U5.4) and drive (U5.9) join away from the J3 tip pad"
    ],
    "rejected": true,
-   "total": 3
+   "total": 5
   },
   "kelvin via bridge": {
    "first": [
     "kelvin: OUT_TIP sense (U5.4) and drive (U5.9) join away from the J3 tip pad"
    ],
    "rejected": true,
-   "total": 17
+   "total": 18
   },
   "missing part": {
    "first": [

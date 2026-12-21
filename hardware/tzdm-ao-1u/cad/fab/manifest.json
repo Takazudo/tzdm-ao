@@ -10,7 +10,7 @@
   "tzdm-ao-1u-assembly-top.svg"
  ],
  "board": "tzdm-ao-1u.kicad_pcb",
- "board_sha256": "8ce46b97c375b7178b7940d3c24f671b52355d1be881b0373f50266129e1ae06",
+ "board_sha256": "4cdadd9f997e5a2588577e886c31205c0380ef470396f03e8bd366bdff230132",
  "bom_lines": 39,
  "bom_parts": 103,
  "cpl_rows": 103,
@@ -34,7 +34,7 @@
  ],
  "models": {
   "tzdm-ao-1u-assembly.glb": {
-   "board_sha256": "8ce46b97c375b7178b7940d3c24f671b52355d1be881b0373f50266129e1ae06",
+   "board_sha256": "4cdadd9f997e5a2588577e886c31205c0380ef470396f03e8bd366bdff230132",
    "bytes": 3120248,
    "geometry": "model_geometry.py",
    "geometry_sha256": "a7176028403419f2e7fcffb4279f68bc84bc78654e4d3ca879851974b67785fe",
@@ -47,7 +47,7 @@
    "bytes": 3567648,
    "sha256": "46765a428268529a790feefbc72356470b0b5cd626427e46d4c1c36659eee45e",
    "source": "tzdm-ao-1u.kicad_pcb",
-   "source_sha256": "8ce46b97c375b7178b7940d3c24f671b52355d1be881b0373f50266129e1ae06"
+   "source_sha256": "4cdadd9f997e5a2588577e886c31205c0380ef470396f03e8bd366bdff230132"
   },
   "tzdm-ao-1u-panel.glb": {
    "bytes": 301176,
@@ -73,8 +73,8 @@
  ],
  "panel_sha256": "1e3af1b0ad42112a8eef298609474df8144a9d51b89a586f6104a19001b913cc",
  "renders": {
-  "board-front": "da418bd4a8de26190e898c1c44e17737520f7e9657f86307d24c73266b5fa31c",
-  "board-rear": "db70526e81e2c9c058ff8de56dce8cb99511b0a2ba28117b90ba93fc593a1c88",
+  "board-front": "2e3a0b826b870d9f1210eaad8cf9bcb7ff4245d49b7757fbf1fdc507115abafd",
+  "board-rear": "3b79f96a0ef5a8afd24f5f7de5d85a5033d0290c0b82e126f6e6c75c2c8b6e00",
   "panel-front": "c9bde39d9d8f0f03313b8a3b343c9554d376fae157c99f81e1241ce617f37302",
   "panel-rear": "b1c080b4089201aaccd665de67581cf171c502f61e6fc1136288040c9034f564"
  }

@@ -705,6 +705,62 @@ def remove_spurs(board):
     return gone
 
 
+U2_VEE_STUB = [(0.0, 0.0), (0.0, 0.81), (0.9, 1.71), (0.9, 3.66), (0.15, 4.41), (0.025, 4.8125)]   # from U2.11, B.Cu
+U2_AGND_LOOP = [(0.0, 0.0), (0.0, -1.09), (-1.15, -1.09), (-1.3, -0.94), (-1.3, 0.0)]           # from U2.10 to U2.12
+
+
+def u2_vee_stub(board):
+    """A22: C12 decouples U2.11 directly. U2.11 faces C12.2 (4.8 mm below) across the RV1 pins; the only corridor is
+    the RV1.2-RV1.3 gap, which U2.10's own AGND fanout via blocks. So after routing: U2.10 joins U2.12's AGND via
+    through the TSSOP body (on B, clear of U2.11's pad), its fanout via goes, U2.11's routed exit under the body to
+    its F via is removed (U2.11 then reaches VEE through C12), and a locked 0.25 mm B stub runs U2.11 -> RV1 gap -> C12.2.
+    Every geometric assumption is checked; the build stops if the placement no longer matches."""
+    fp = board.FindFootprintByReference
+    pads = {(r, n): p for r in ('U2', 'C12') for p in fp(r).Pads() for n in [p.GetNumber()]}
+    p10, p11, p12, c2 = pads[('U2', '10')], pads[('U2', '11')], pads[('U2', '12')], pads[('C12', '2')]
+    at = lambda p: (pcbnew.ToMM(p.GetPosition().x), pcbnew.ToMM(p.GetPosition().y))   # noqa: E731
+    (x10, y10), (x11, y11), (x12, y12), (xc, yc) = at(p10), at(p11), at(p12), at(c2)
+    if not (abs(x10 - x11 - 0.65) < 1e-3 and abs(x11 - x12 - 0.65) < 1e-3 and abs(y10 - y11) < 1e-3 and abs(y12 - y11) < 1e-3 and fp('U2').IsFlipped()
+            and fp('C12').IsFlipped() and abs(xc - x11 - 0.025) < 1e-3 and abs(yc - y11 - 4.8125) < 1e-3
+            and p11.GetNetname() == c2.GetNetname() == '/AO/VEE' and p10.GetNetname() == p12.GetNetname() == '/AO/AGND'):
+        raise SystemExit('u2_vee_stub: U2/C12 placement changed; re-derive the stub')
+    gone = []
+    # U2.10's fanout via and its stub
+    for t in list(board.GetTracks()):
+        if t.GetNetname() != '/AO/AGND':
+            continue
+        if t.GetClass() == 'PCB_VIA' and abs(pcbnew.ToMM(t.GetPosition().x) - x10) < 1e-3 and \
+                0 < pcbnew.ToMM(t.GetPosition().y) - y10 < 1.5:
+            gone.append(t)
+    assert len(gone) == 1, gone
+    via = gone[0].GetPosition()
+    gone += [t for t in board.GetTracks() if t.GetClass() == 'PCB_TRACK' and t.GetNetname() == '/AO/AGND'
+             and via in (t.GetStart(), t.GetEnd())]
+    # U2.11's routed exit under the TSSOP body to its F via (the via and the F side stay)
+    inside = lambda v: -0.45 <= pcbnew.ToMM(v.x) - x11 <= 1.75 and -1.6 <= pcbnew.ToMM(v.y) - y11 <= 0.01  # noqa: E731
+    chain = [t for t in board.GetTracks() if t.GetClass() == 'PCB_TRACK' and t.GetNetname() == '/AO/VEE'
+             and t.GetLayer() == pcbnew.B_Cu and inside(t.GetStart()) and inside(t.GetEnd())]
+    assert len(chain) == 3, [(pcbnew.ToMM(t.GetStart().x), pcbnew.ToMM(t.GetStart().y)) for t in chain]
+    gone += chain
+    for t in gone:
+        board.Remove(t)
+        _REMOVED.append(t)
+    added = []
+    for net, (ox, oy), pts in (('/AO/VEE', (x11, y11), U2_VEE_STUB), ('/AO/AGND', (x10, y10), U2_AGND_LOOP)):
+        for (ax, ay), (bx, by) in zip(pts, pts[1:]):
+            t = pcbnew.PCB_TRACK(board)
+            t.SetStart(pcbnew.VECTOR2I(mm(ox + ax), mm(oy + ay)))
+            t.SetEnd(pcbnew.VECTOR2I(mm(ox + bx), mm(oy + by)))
+            t.SetWidth(mm(0.25))
+            t.SetLayer(pcbnew.B_Cu)
+            t.SetNet(board.FindNet(net))
+            t.SetLocked(True)
+            board.Add(t)
+            added.append(t)
+    return dict(removed=[(t.GetNetname(), t.GetClass()[4:].lower()) for t in gone], added=len(added),
+                vee_stub_mm=round(sum(pcbnew.ToMM(t.GetLength()) for t in added[:len(U2_VEE_STUB) - 1]), 2))
+
+
 def remove_conflicts(board):
     """Drop unlocked router track segments that cross other-net copper within the class clearance (a stale
     best-snapshot can hold one); the maze finisher then re-joins what they leave open."""
@@ -880,6 +936,9 @@ def main():
         print('finisher spurs removed', cut)
         if cut:
             filler.Fill(board.Zones())
+    if L.ROUTINGS[L.ROUTING].get('u2_vee_stub'):
+        print('U2/C12 VEE stub', u2_vee_stub(board))
+        filler.Fill(board.Zones())
     pro = Path(a.pcb).with_suffix('.kicad_pro')
     keep = pro.read_bytes() if pro.exists() else None   # SaveBoard rewrites the shared-generator-owned project
     pcbnew.SaveBoard(a.pcb, board)

@@ -202,3 +202,21 @@ Acceptance not met, with the reason: REF_OUT 27.7 mm (target ≈20.6) and ATTEN_
 | copper-contact meter, all ten with C12 | 3.57 (C12 21.4, 4 vias) | **6.16** (C12 47.8, 7 vias) |
 
 C12 is the one bypass regression: without it the nine caps match A18; with it the mean is worse than A18. Fixing it needs the U2 centre rerouted (U2.10 fanout via, IN_BUFFER, SUM_NEG), which the routing attempts above could not close.
+
+### A22 U2 centre pass: C12 gets its own stub (supersedes "no legal routed stub" above)
+
+`ROUTINGS['a22']['u2_vee_stub']` → `route_board.u2_vee_stub`, after the spur cleanup:
+- U2.10's AGND fanout via (128.6, 125.1) blocked the only corridor, the RV1.2–RV1.3 gap. U2.10 now joins U2.12's fanout via through the TSSOP body on B, by a 0.25 mm loop 0.225 mm clear of U2.11's pad and 0.2 mm clear of the IN_BUFFER via (127.1, 122.39). Its own via is removed.
+- U2.11's routed exit under the body to its F via is removed, and U2.11 reaches VEE through C12. The F via keeps the rest of VEE joined, and KiCad reports 0 unconnected.
+- A locked 0.25 mm B stub runs U2.11 → between the AGND vias → RV1.2/RV1.3 gap → C12.2: 5.51 mm, 0 vias. The function checks the U2/C12 pad geometry and stops the build if it changes.
+- Nothing else moved. Placement is unchanged, and IN_BUFFER, SUM_NEG, ATTEN_SJ, REF_OUT and every other metric net are unchanged. The In2 plane is still one piece at 83.6 %. DRC is 0 (all severities), with 0 unconnected and parity 0.
+- First tries that failed:
+  - Rerouting the stub beside the moved via: clearance to IN_BUFFER on F was 0.131 mm, and to SUM_NEG on In1 0.166 mm.
+  - A new U2.10 via inside 2.5–3 mm: no legal spot, even with ATTEN_G/ATTEN_OUT/IN_BUFFER/SUM_NEG ripped up, and ATTEN_G/ATTEN_OUT then did not rejoin.
+- C12 can't sit closer: no legal B spot within 7 mm of U2.11 exists outside the row below RV1, because of the rear THT relief at the RV1 pins. The 45° detour around RV1.2 sets the 5.5 mm floor (straight distance 4.81 mm).
+
+| Bypass (`routed_paths.py`, ten caps) | A18 | A22 |
+| --- | --- | --- |
+| C12→U2.11 | 21.66 (4 vias) | **5.51 (0 vias)** |
+| Mean with C12 | 4.16 | **2.56** |
+| Mean without C12 | 2.22 | 2.23 |
