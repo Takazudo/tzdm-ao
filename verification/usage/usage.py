@@ -76,6 +76,15 @@ SNAPSHOTS = [
                         label=('hardware/tzdm-ao-1u/cad/tzdm-ao-1u.kicad_pcb', '(gr_text "rev A18"')),
                    dict(variant='tzdm-ao-3u', board='card', revision='a18', population='default',
                         label=('hardware/tzdm-ao-3u/cad/tzdm-ao-3u.kicad_pcb', '(rev "A18")'))]),
+    # A23 merge of the A22 integration (#57, PR #65): 1U silk "rev A22", 3U title block and silk "A22" (A20 soft-start
+    # Q1/Q2 per rail, A21 fits CC0603KRX7R9BB104 and 1N4148W-7-F, 1U re-pack and re-route, 3U soft-start on the panel side).
+    dict(commit='01bdb45ed586695bf8d2ffc18ae2e8621368980f',
+         script=dict(sha256='2211bcf5e387d90f9bf8ba0c6d6958f24b7091ccb93b138961b7eb8f21541d8d',
+                     commit='bd3eba732af4ecd7e783e4a319ea8b7a720f173f'),
+         variants=[dict(variant='tzdm-ao-1u', board='main', revision='a22', population='default',
+                        label=('hardware/tzdm-ao-1u/cad/tzdm-ao-1u.kicad_pcb', '(gr_text "rev A22"')),
+                   dict(variant='tzdm-ao-3u', board='card', revision='a22', population='default',
+                        label=('hardware/tzdm-ao-3u/cad/tzdm-ao-3u.kicad_pcb', '(rev "A22")'))]),
 ]
 
 

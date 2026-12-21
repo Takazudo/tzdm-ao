@@ -1,8 +1,24 @@
 # tzdm-ao-1u · usage exports (tzdm-central usage 1.0.0)
 
-**Three immutable snapshots: `main/a18/default` is the current board (rev A18, cut in A19 at merged commit 7c3a1df); `main/a10/default` and the oldest snapshot are kept byte-identical as history.** The A18 snapshot has 91 placements, 0 DNP, 29 part records proposed for review and 5 identities blocked as unresolved (29 sites). This is the AO digital export only: nothing is imported, admitted or selected in central; first import belongs to central's own task.
+**Four immutable snapshots: `main/a22/default` is the current board (rev A22, cut in A23 at merged commit 01bdb45); `main/a18/default`, `main/a10/default` and the oldest snapshot are kept byte-identical as history.** The A22 snapshot has 103 placements, 0 DNP, 37 part records proposed for review and 2 identities blocked as unresolved (6 sites). This is the AO digital export only: nothing is imported, admitted or selected in central; first import belongs to central's own task.
 
-| Item | `a18` (current) |
+| Item | `a22` (current) |
+| --- | --- |
+| Export | `main/a22/default/usage-v1.json` |
+| Export SHA-256 | `0c8d2e1c6fe88a365516b8e93fd0e2ac96b37e96ff18bdec0de4cada81385002` |
+| BOM projection SHA-256 (`bom.json`) | `b2c67eb0b6a7e119b273a8b14d5b8e0792e6143bbb3f40553d0631d6b154d317` |
+| Source revision (`commit`) | `01bdb45ed586695bf8d2ffc18ae2e8621368980f`, the merge of PR #65 (A22 integration) |
+| Board label at that commit | silk "rev A22" (`cad/silk.py` REVISION for the `a22` routing) |
+| Pinned BOM URL | `https://github.com/Takazudo/tzdm-ao/blob/01bdb45ed586695bf8d2ffc18ae2e8621368980f/hardware/tzdm-ao-1u/cad/fab/tzdm-ao-1u-bom.csv` |
+| Native BOM / CPL SHA-256 (`native/`) | `b246d9e0d50d29c9504637eba2733607a15c33377f817672ee4941dedcda4cb1` / `73930822d86b308272e6b31a2b331c06d7a9fe0700fb9aa772437c70d74cf012` |
+| Transform script | `usage.py` SHA-256 `2211bcf5e387…` as at bd3eba7 (pinned in `SNAPSHOTS`) |
+| Reconciliation sides (top / bottom) | 35 / 68 |
+
+The A22 export carries the A20 soft-start (Q1, Q2, C27–C30, R31–R36) and the A21 fits, so it has 103 placements and a new projection hash. Against the `a18` snapshot as master, no part record changed; 8 were added (1n4148w-7-f, ao3400a, ao3401a, cc0603krx7r9bb104, cc0603krx7r9bb474, cl10b103kb8nnnc, pz254v-12-10p, rc0603fr-07220kl) and none dropped. Two identities stay blocked as unresolved because the owner inventory keeps them UNRESOLVED: wqp518ma (J1–J3) and xl-1005uwc (D9, D14, D19). Observed 2026-12-21 with the pinned importer at 1daeb01 (extracted with `git archive`, frozen lockfile, Node 24.22.3, pnpm 11.5.2): `import.mjs` accepts the export with the digest above, and `importer-cases.mjs` passes all 20 cases, with the other variant's A22 export as canonical master and with the `a18` snapshot as `--previous`.
+
+The previous snapshot, as recorded when `a18` was current:
+
+| Item | `a18` |
 | --- | --- |
 | Export | `main/a18/default/usage-v1.json` |
 | Export SHA-256 | `29fe94b20645b2dbefef4bc96b3a0cb33909138298c260007502701a653dcfb6` |

@@ -1,0 +1,723 @@
+[
+  {
+    "refdes": "C1",
+    "manufacturer": "Samsung Electro-Mechanics",
+    "mpn": "CL31A106KBHNNNE",
+    "package": "C1206",
+    "dnp": false
+  },
+  {
+    "refdes": "C2",
+    "manufacturer": "Samsung Electro-Mechanics",
+    "mpn": "CL31A106KBHNNNE",
+    "package": "C1206",
+    "dnp": false
+  },
+  {
+    "refdes": "C3",
+    "manufacturer": "Samsung Electro-Mechanics",
+    "mpn": "CL31B475KBHNNNE",
+    "package": "C1206",
+    "dnp": false
+  },
+  {
+    "refdes": "C4",
+    "manufacturer": "Samsung Electro-Mechanics",
+    "mpn": "CL10A105KB8NNNC",
+    "package": "C0603",
+    "dnp": false
+  },
+  {
+    "refdes": "C5",
+    "manufacturer": "Samsung Electro-Mechanics",
+    "mpn": "CL31A106KBHNNNE",
+    "package": "C1206",
+    "dnp": false
+  },
+  {
+    "refdes": "C6",
+    "manufacturer": "KEMET",
+    "mpn": "C0603C102J5GACTU",
+    "package": "C0603",
+    "dnp": false
+  },
+  {
+    "refdes": "C7",
+    "manufacturer": "YAGEO",
+    "mpn": "CC0603KRX7R9BB104",
+    "package": "C0603",
+    "dnp": false
+  },
+  {
+    "refdes": "C8",
+    "manufacturer": "YAGEO",
+    "mpn": "CC0603KRX7R9BB104",
+    "package": "C0603",
+    "dnp": false
+  },
+  {
+    "refdes": "C9",
+    "manufacturer": "Samsung Electro-Mechanics",
+    "mpn": "CL10A105KB8NNNC",
+    "package": "C0603",
+    "dnp": false
+  },
+  {
+    "refdes": "C10",
+    "manufacturer": "Samsung Electro-Mechanics",
+    "mpn": "CL10A105KB8NNNC",
+    "package": "C0603",
+    "dnp": false
+  },
+  {
+    "refdes": "C11",
+    "manufacturer": "YAGEO",
+    "mpn": "CC0603KRX7R9BB104",
+    "package": "C0603",
+    "dnp": false
+  },
+  {
+    "refdes": "C12",
+    "manufacturer": "YAGEO",
+    "mpn": "CC0603KRX7R9BB104",
+    "package": "C0603",
+    "dnp": false
+  },
+  {
+    "refdes": "C13",
+    "manufacturer": "Samsung Electro-Mechanics",
+    "mpn": "CL10A105KB8NNNC",
+    "package": "C0603",
+    "dnp": false
+  },
+  {
+    "refdes": "C14",
+    "manufacturer": "Samsung Electro-Mechanics",
+    "mpn": "CL10A105KB8NNNC",
+    "package": "C0603",
+    "dnp": false
+  },
+  {
+    "refdes": "C15",
+    "manufacturer": "YAGEO",
+    "mpn": "CC0603KRX7R9BB104",
+    "package": "C0603",
+    "dnp": false
+  },
+  {
+    "refdes": "C16",
+    "manufacturer": "YAGEO",
+    "mpn": "CC0603KRX7R9BB104",
+    "package": "C0603",
+    "dnp": false
+  },
+  {
+    "refdes": "C17",
+    "manufacturer": "Samsung Electro-Mechanics",
+    "mpn": "CL10A105KB8NNNC",
+    "package": "C0603",
+    "dnp": false
+  },
+  {
+    "refdes": "C18",
+    "manufacturer": "Samsung Electro-Mechanics",
+    "mpn": "CL10A105KB8NNNC",
+    "package": "C0603",
+    "dnp": false
+  },
+  {
+    "refdes": "C19",
+    "manufacturer": "YAGEO",
+    "mpn": "CC0603KRX7R9BB104",
+    "package": "C0603",
+    "dnp": false
+  },
+  {
+    "refdes": "C20",
+    "manufacturer": "YAGEO",
+    "mpn": "CC0603KRX7R9BB104",
+    "package": "C0603",
+    "dnp": false
+  },
+  {
+    "refdes": "C21",
+    "manufacturer": "YAGEO",
+    "mpn": "CC0603KRX7R9BB104",
+    "package": "C0603",
+    "dnp": false
+  },
+  {
+    "refdes": "C22",
+    "manufacturer": "YAGEO",
+    "mpn": "CC0603KRX7R9BB104",
+    "package": "C0603",
+    "dnp": false
+  },
+  {
+    "refdes": "C23",
+    "manufacturer": "YAGEO",
+    "mpn": "CC0603JRNPO9BN100",
+    "package": "C0603",
+    "dnp": false
+  },
+  {
+    "refdes": "C24",
+    "manufacturer": "YAGEO",
+    "mpn": "CC0603JRNPO9BN100",
+    "package": "C0603",
+    "dnp": false
+  },
+  {
+    "refdes": "C25",
+    "manufacturer": "YAGEO",
+    "mpn": "CC0603JRNPO9BN100",
+    "package": "C0603",
+    "dnp": false
+  },
+  {
+    "refdes": "C26",
+    "manufacturer": "YAGEO",
+    "mpn": "CC0603JRNPO9BN220",
+    "package": "C0603",
+    "dnp": false
+  },
+  {
+    "refdes": "C27",
+    "manufacturer": "YAGEO",
+    "mpn": "CC0603KRX7R9BB474",
+    "package": "C0603",
+    "dnp": false
+  },
+  {
+    "refdes": "C28",
+    "manufacturer": "Samsung Electro-Mechanics",
+    "mpn": "CL10B103KB8NNNC",
+    "package": "C0603",
+    "dnp": false
+  },
+  {
+    "refdes": "C29",
+    "manufacturer": "YAGEO",
+    "mpn": "CC0603KRX7R9BB474",
+    "package": "C0603",
+    "dnp": false
+  },
+  {
+    "refdes": "C30",
+    "manufacturer": "Samsung Electro-Mechanics",
+    "mpn": "CL10B103KB8NNNC",
+    "package": "C0603",
+    "dnp": false
+  },
+  {
+    "refdes": "D1",
+    "manufacturer": "Vishay",
+    "mpn": "SS14-E3/61T",
+    "package": "SMA (DO-214AC)",
+    "dnp": false
+  },
+  {
+    "refdes": "D2",
+    "manufacturer": "Vishay",
+    "mpn": "SS14-E3/61T",
+    "package": "SMA (DO-214AC)",
+    "dnp": false
+  },
+  {
+    "refdes": "D3",
+    "manufacturer": "Diodes Incorporated",
+    "mpn": "BAV199-7-F",
+    "package": "SOT23",
+    "dnp": false
+  },
+  {
+    "refdes": "D4",
+    "manufacturer": "Diodes Incorporated",
+    "mpn": "BAV199-7-F",
+    "package": "SOT23",
+    "dnp": false
+  },
+  {
+    "refdes": "D5",
+    "manufacturer": "Diodes Incorporated",
+    "mpn": "1N4148W-7-F",
+    "package": "SOD-123",
+    "dnp": false
+  },
+  {
+    "refdes": "D6",
+    "manufacturer": "Diodes Incorporated",
+    "mpn": "1N4148W-7-F",
+    "package": "SOD-123",
+    "dnp": false
+  },
+  {
+    "refdes": "D7",
+    "manufacturer": "Diodes Incorporated",
+    "mpn": "1N4148W-7-F",
+    "package": "SOD-123",
+    "dnp": false
+  },
+  {
+    "refdes": "D8",
+    "manufacturer": "Diodes Incorporated",
+    "mpn": "1N4148W-7-F",
+    "package": "SOD-123",
+    "dnp": false
+  },
+  {
+    "refdes": "D9",
+    "manufacturer": null,
+    "mpn": null,
+    "package": null,
+    "dnp": false
+  },
+  {
+    "refdes": "D10",
+    "manufacturer": "Diodes Incorporated",
+    "mpn": "1N4148W-7-F",
+    "package": "SOD-123",
+    "dnp": false
+  },
+  {
+    "refdes": "D11",
+    "manufacturer": "Diodes Incorporated",
+    "mpn": "1N4148W-7-F",
+    "package": "SOD-123",
+    "dnp": false
+  },
+  {
+    "refdes": "D12",
+    "manufacturer": "Diodes Incorporated",
+    "mpn": "1N4148W-7-F",
+    "package": "SOD-123",
+    "dnp": false
+  },
+  {
+    "refdes": "D13",
+    "manufacturer": "Diodes Incorporated",
+    "mpn": "1N4148W-7-F",
+    "package": "SOD-123",
+    "dnp": false
+  },
+  {
+    "refdes": "D14",
+    "manufacturer": null,
+    "mpn": null,
+    "package": null,
+    "dnp": false
+  },
+  {
+    "refdes": "D15",
+    "manufacturer": "Diodes Incorporated",
+    "mpn": "1N4148W-7-F",
+    "package": "SOD-123",
+    "dnp": false
+  },
+  {
+    "refdes": "D16",
+    "manufacturer": "Diodes Incorporated",
+    "mpn": "1N4148W-7-F",
+    "package": "SOD-123",
+    "dnp": false
+  },
+  {
+    "refdes": "D17",
+    "manufacturer": "Diodes Incorporated",
+    "mpn": "1N4148W-7-F",
+    "package": "SOD-123",
+    "dnp": false
+  },
+  {
+    "refdes": "D18",
+    "manufacturer": "Diodes Incorporated",
+    "mpn": "1N4148W-7-F",
+    "package": "SOD-123",
+    "dnp": false
+  },
+  {
+    "refdes": "D19",
+    "manufacturer": null,
+    "mpn": null,
+    "package": null,
+    "dnp": false
+  },
+  {
+    "refdes": "D20",
+    "manufacturer": "Kingbright",
+    "mpn": "APG1005SEC/E-T",
+    "package": "0402 (1.0 x 0.5 mm) SMD LED",
+    "dnp": false
+  },
+  {
+    "refdes": "J1",
+    "manufacturer": null,
+    "mpn": null,
+    "package": null,
+    "dnp": false
+  },
+  {
+    "refdes": "J2",
+    "manufacturer": null,
+    "mpn": null,
+    "package": null,
+    "dnp": false
+  },
+  {
+    "refdes": "J3",
+    "manufacturer": null,
+    "mpn": null,
+    "package": null,
+    "dnp": false
+  },
+  {
+    "refdes": "J4",
+    "manufacturer": "XFCN",
+    "mpn": "PZ254V-12-10P",
+    "package": "2x5 2.54 mm unboxed pin header, through hole, vertical",
+    "dnp": false
+  },
+  {
+    "refdes": "Q1",
+    "manufacturer": "Alpha & Omega Semiconductor",
+    "mpn": "AO3401A",
+    "package": "SOT-23",
+    "dnp": false
+  },
+  {
+    "refdes": "Q2",
+    "manufacturer": "Alpha & Omega Semiconductor",
+    "mpn": "AO3400A",
+    "package": "SOT-23",
+    "dnp": false
+  },
+  {
+    "refdes": "R1",
+    "manufacturer": "Kamaya Electric",
+    "mpn": "FRC32C2B2R2JTP",
+    "package": "R1206",
+    "dnp": false
+  },
+  {
+    "refdes": "R2",
+    "manufacturer": "Kamaya Electric",
+    "mpn": "FRC32C2B2R2JTP",
+    "package": "R1206",
+    "dnp": false
+  },
+  {
+    "refdes": "R3",
+    "manufacturer": "YAGEO",
+    "mpn": "RC0603FR-0710KL",
+    "package": "R0603",
+    "dnp": false
+  },
+  {
+    "refdes": "R4",
+    "manufacturer": "YAGEO",
+    "mpn": "RC0603FR-07100KL",
+    "package": "R0603",
+    "dnp": false
+  },
+  {
+    "refdes": "R5",
+    "manufacturer": "YAGEO",
+    "mpn": "RC0603FR-071KL",
+    "package": "R0603",
+    "dnp": false
+  },
+  {
+    "refdes": "R6",
+    "manufacturer": "YAGEO",
+    "mpn": "RC0603FR-071R2L",
+    "package": "R0603",
+    "dnp": false
+  },
+  {
+    "refdes": "R7",
+    "manufacturer": "YAGEO",
+    "mpn": "RT0805BRD07101KL",
+    "package": "0805",
+    "dnp": false
+  },
+  {
+    "refdes": "R8",
+    "manufacturer": "YAGEO",
+    "mpn": "RC0603FR-071KL",
+    "package": "R0603",
+    "dnp": false
+  },
+  {
+    "refdes": "R9",
+    "manufacturer": "YAGEO",
+    "mpn": "RT0805BRD07101KL",
+    "package": "0805",
+    "dnp": false
+  },
+  {
+    "refdes": "R10",
+    "manufacturer": "YAGEO",
+    "mpn": "RC0603FR-071KL",
+    "package": "R0603",
+    "dnp": false
+  },
+  {
+    "refdes": "R11",
+    "manufacturer": "YAGEO",
+    "mpn": "RC0603FR-071KL",
+    "package": "R0603",
+    "dnp": false
+  },
+  {
+    "refdes": "R12",
+    "manufacturer": "YAGEO",
+    "mpn": "RC0603FR-0710ML",
+    "package": "R0603",
+    "dnp": false
+  },
+  {
+    "refdes": "R13",
+    "manufacturer": "YAGEO",
+    "mpn": "RC0603FR-071KL",
+    "package": "R0603",
+    "dnp": false
+  },
+  {
+    "refdes": "R14",
+    "manufacturer": "YAGEO",
+    "mpn": "RC0603FR-0710ML",
+    "package": "R0603",
+    "dnp": false
+  },
+  {
+    "refdes": "R15",
+    "manufacturer": "YAGEO",
+    "mpn": "AC1210FR-07499RL",
+    "package": "1210",
+    "dnp": false
+  },
+  {
+    "refdes": "R16",
+    "manufacturer": "YAGEO",
+    "mpn": "AC1210FR-07499RL",
+    "package": "1210",
+    "dnp": false
+  },
+  {
+    "refdes": "R17",
+    "manufacturer": "YAGEO",
+    "mpn": "RC0603FR-07100RL",
+    "package": "R0603",
+    "dnp": false
+  },
+  {
+    "refdes": "R18",
+    "manufacturer": "YAGEO",
+    "mpn": "RC0603FR-071ML",
+    "package": "R0603",
+    "dnp": false
+  },
+  {
+    "refdes": "R19",
+    "manufacturer": "YAGEO",
+    "mpn": "RC0603FR-07100KL",
+    "package": "R0603",
+    "dnp": false
+  },
+  {
+    "refdes": "R20",
+    "manufacturer": "YAGEO",
+    "mpn": "RC0603FR-07100KL",
+    "package": "R0603",
+    "dnp": false
+  },
+  {
+    "refdes": "R21",
+    "manufacturer": "YAGEO",
+    "mpn": "RC0603FR-074K7L",
+    "package": "R0603",
+    "dnp": false
+  },
+  {
+    "refdes": "R22",
+    "manufacturer": "YAGEO",
+    "mpn": "RC0603FR-07100KL",
+    "package": "R0603",
+    "dnp": false
+  },
+  {
+    "refdes": "R23",
+    "manufacturer": "YAGEO",
+    "mpn": "RC0603FR-07100KL",
+    "package": "R0603",
+    "dnp": false
+  },
+  {
+    "refdes": "R24",
+    "manufacturer": "YAGEO",
+    "mpn": "RC0603FR-074K7L",
+    "package": "R0603",
+    "dnp": false
+  },
+  {
+    "refdes": "R25",
+    "manufacturer": "YAGEO",
+    "mpn": "RC0603FR-07100KL",
+    "package": "R0603",
+    "dnp": false
+  },
+  {
+    "refdes": "R26",
+    "manufacturer": "YAGEO",
+    "mpn": "RC0603FR-07100KL",
+    "package": "R0603",
+    "dnp": false
+  },
+  {
+    "refdes": "R27",
+    "manufacturer": "YAGEO",
+    "mpn": "RC0603FR-074K7L",
+    "package": "R0603",
+    "dnp": false
+  },
+  {
+    "refdes": "R28",
+    "manufacturer": "YAGEO",
+    "mpn": "RT0603BRD07100KL",
+    "package": "0603",
+    "dnp": false
+  },
+  {
+    "refdes": "R29",
+    "manufacturer": "YAGEO",
+    "mpn": "RT0603BRD07100KL",
+    "package": "0603",
+    "dnp": false
+  },
+  {
+    "refdes": "R30",
+    "manufacturer": "YAGEO",
+    "mpn": "RC0603FR-0722K1L",
+    "package": "R0603",
+    "dnp": false
+  },
+  {
+    "refdes": "R31",
+    "manufacturer": "YAGEO",
+    "mpn": "RC0603FR-0710KL",
+    "package": "R0603",
+    "dnp": false
+  },
+  {
+    "refdes": "R32",
+    "manufacturer": "YAGEO",
+    "mpn": "RC0603FR-07220KL",
+    "package": "R0603",
+    "dnp": false
+  },
+  {
+    "refdes": "R33",
+    "manufacturer": "YAGEO",
+    "mpn": "RC0603FR-07220KL",
+    "package": "R0603",
+    "dnp": false
+  },
+  {
+    "refdes": "R34",
+    "manufacturer": "YAGEO",
+    "mpn": "RC0603FR-0710KL",
+    "package": "R0603",
+    "dnp": false
+  },
+  {
+    "refdes": "R35",
+    "manufacturer": "YAGEO",
+    "mpn": "RC0603FR-07220KL",
+    "package": "R0603",
+    "dnp": false
+  },
+  {
+    "refdes": "R36",
+    "manufacturer": "YAGEO",
+    "mpn": "RC0603FR-07220KL",
+    "package": "R0603",
+    "dnp": false
+  },
+  {
+    "refdes": "RN1",
+    "manufacturer": "Vishay Beyschlag",
+    "mpn": "ACASN1002U1002P1AT",
+    "package": "ACAS 0606",
+    "dnp": false
+  },
+  {
+    "refdes": "RN2",
+    "manufacturer": "Vishay Beyschlag",
+    "mpn": "ACASA1003U1003P1AT",
+    "package": "ACAS 0612",
+    "dnp": false
+  },
+  {
+    "refdes": "RN3",
+    "manufacturer": "Vishay Beyschlag",
+    "mpn": "ACASA1003U1003P1AT",
+    "package": "ACAS 0612",
+    "dnp": false
+  },
+  {
+    "refdes": "RV1",
+    "manufacturer": "Bourns",
+    "mpn": "PTV09A-4025F-B103",
+    "package": "PTV09A-4 horizontal/rear mount, 25 mm F shaft",
+    "dnp": false
+  },
+  {
+    "refdes": "RV2",
+    "manufacturer": "Bourns",
+    "mpn": "PTV09A-4025F-B103",
+    "package": "PTV09A-4 horizontal/rear mount, 25 mm F shaft",
+    "dnp": false
+  },
+  {
+    "refdes": "U1",
+    "manufacturer": "Texas Instruments",
+    "mpn": "OPA4197IPWR",
+    "package": "TSSOP-14 (PW)",
+    "dnp": false
+  },
+  {
+    "refdes": "U2",
+    "manufacturer": "Texas Instruments",
+    "mpn": "OPA4197IPWR",
+    "package": "TSSOP-14 (PW)",
+    "dnp": false
+  },
+  {
+    "refdes": "U3",
+    "manufacturer": "Texas Instruments",
+    "mpn": "OPA4197IPWR",
+    "package": "TSSOP-14 (PW)",
+    "dnp": false
+  },
+  {
+    "refdes": "U4",
+    "manufacturer": "Texas Instruments",
+    "mpn": "LM393BIPWR",
+    "package": "TSSOP-8 (PW)",
+    "dnp": false
+  },
+  {
+    "refdes": "U5",
+    "manufacturer": "Texas Instruments",
+    "mpn": "TMUX7412FRRPR",
+    "package": "WQFN-16 (RRP) with exposed pad",
+    "dnp": false
+  },
+  {
+    "refdes": "U6",
+    "manufacturer": "Texas Instruments",
+    "mpn": "REF5050AIDGKR",
+    "package": "VSSOP-8 (DGK)",
+    "dnp": false
+  }
+]
