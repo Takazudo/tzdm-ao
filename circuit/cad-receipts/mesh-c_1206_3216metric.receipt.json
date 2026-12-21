@@ -1,0 +1,96 @@
+{
+  "receipt_version": 1,
+  "identity": {
+    "asset_id": "mesh-c_1206_3216metric",
+    "record_id": null,
+    "manufacturer": null,
+    "mpn": null,
+    "package": "C_1206_3216Metric",
+    "variant_notes": "KiCad library package model for display (generic 1206 chip capacitor); not the exact part"
+  },
+  "acquisition": {
+    "provider": "KiCad official 3D library 10.0.9",
+    "library_release_tag": "10.0.9",
+    "source_url": "https://gitlab.com/kicad/libraries/kicad-packages3D/-/raw/10.0.9/Capacitor_SMD.3dshapes/C_1206_3216Metric.step",
+    "acquired_on": "2026-12-21",
+    "original_filenames": [
+      "C_1206_3216Metric.step"
+    ],
+    "sha256": {
+      "KiCad 10.0.9 packages3D Capacitor_SMD.3dshapes/C_1206_3216Metric.step": "11e948c72c90e2b6322436b72745f40ff4e8ba0da64fb2a0df943dfa61e89c1a"
+    }
+  },
+  "representation": {
+    "files": [
+      "hardware/shared/models/kicad-packages/C_1206_3216Metric.glb"
+    ],
+    "formats": [
+      "glb (vertex-coloured triangle mesh)",
+      "step (external, not committed)"
+    ],
+    "units": "mm (footprint frame: x = KiCad x, z = KiCad y, y = height above the mounting face)",
+    "original_paths": [
+      "Capacitor_SMD.3dshapes/C_1206_3216Metric.step"
+    ]
+  },
+  "fidelity": {
+    "class": "family",
+    "reason": "Generic KiCad library package model. It shows the package shape on the 3D pages; it is not proven for the fitted part, and every fit check uses the courtyard envelope.",
+    "evidence": [
+      "generic 1206 chip capacitor",
+      "STEP bounds after conversion [[-1.6, 0.0, -0.8], [1.6, 1.6, 0.8]]"
+    ]
+  },
+  "derivation": {
+    "derived": true,
+    "input_sha256": {
+      "Capacitor_SMD.3dshapes/C_1206_3216Metric.step": "11e948c72c90e2b6322436b72745f40ff4e8ba0da64fb2a0df943dfa61e89c1a"
+    },
+    "tool": "hardware/shared/gen/package_meshes.py (kicad-cli pcb export glb on a one-footprint board)",
+    "tool_version": "kicad-cli 10.0.9",
+    "parameters": {
+      "board_top_mm": 0.73
+    },
+    "output_sha256": {
+      "C_1206_3216Metric.glb": "9f14bda4221aec900a5881fc3c1ee2946359996c132cc982777a889250a59fb5"
+    }
+  },
+  "cad_use": {
+    "symbol": null,
+    "footprint": "tzdm-ao:C_1206_3216Metric",
+    "model_path": null,
+    "transform": {
+      "offset": [
+        "0",
+        "0",
+        "0"
+      ],
+      "rotation": [
+        "0",
+        "0",
+        "0"
+      ],
+      "scale": [
+        "1",
+        "1",
+        "1"
+      ]
+    },
+    "seating_plane": "y = 0 at the mounting face; placement as model_geometry.kicad_xform"
+  },
+  "checks": {
+    "performed": [
+      "STEP sha256 pinned to the KiCad tag",
+      "no geometry below the mounting face"
+    ],
+    "remaining_physical_checks": [
+      "none claimed; display only"
+    ]
+  },
+  "publication": {
+    "preview_selected": false,
+    "download_published": false,
+    "permitted_scope": "shown inside the variant assembly GLBs on the 3D viewer pages, labelled as KiCad library package models"
+  },
+  "licence": "KiCad libraries licence (CC-BY-SA 4.0 with the KiCad exception for generated design files): https://www.kicad.org/libraries/license/"
+}

@@ -1,0 +1,96 @@
+{
+  "receipt_version": 1,
+  "identity": {
+    "asset_id": "mesh-sot-23",
+    "record_id": null,
+    "manufacturer": null,
+    "mpn": null,
+    "package": "SOT-23",
+    "variant_notes": "KiCad library package model for display (generic SOT-23-3); not the exact part"
+  },
+  "acquisition": {
+    "provider": "KiCad official 3D library 10.0.9",
+    "library_release_tag": "10.0.9",
+    "source_url": "https://gitlab.com/kicad/libraries/kicad-packages3D/-/raw/10.0.9/Package_TO_SOT_SMD.3dshapes/SOT-23.step",
+    "acquired_on": "2026-12-21",
+    "original_filenames": [
+      "SOT-23.step"
+    ],
+    "sha256": {
+      "KiCad 10.0.9 packages3D Package_TO_SOT_SMD.3dshapes/SOT-23.step": "dd5d1711204e1d8d26cd11490923bd84340820baa69538c385a4300ec2539bc0"
+    }
+  },
+  "representation": {
+    "files": [
+      "hardware/shared/models/kicad-packages/SOT-23.glb"
+    ],
+    "formats": [
+      "glb (vertex-coloured triangle mesh)",
+      "step (external, not committed)"
+    ],
+    "units": "mm (footprint frame: x = KiCad x, z = KiCad y, y = height above the mounting face)",
+    "original_paths": [
+      "Package_TO_SOT_SMD.3dshapes/SOT-23.step"
+    ]
+  },
+  "fidelity": {
+    "class": "family",
+    "reason": "Generic KiCad library package model. It shows the package shape on the 3D pages; it is not proven for the fitted part, and every fit check uses the courtyard envelope.",
+    "evidence": [
+      "generic SOT-23-3",
+      "STEP bounds after conversion [[-1.25, 0.0, -1.5], [1.25, 1.2, 1.5]]"
+    ]
+  },
+  "derivation": {
+    "derived": true,
+    "input_sha256": {
+      "Package_TO_SOT_SMD.3dshapes/SOT-23.step": "dd5d1711204e1d8d26cd11490923bd84340820baa69538c385a4300ec2539bc0"
+    },
+    "tool": "hardware/shared/gen/package_meshes.py (kicad-cli pcb export glb on a one-footprint board)",
+    "tool_version": "kicad-cli 10.0.9",
+    "parameters": {
+      "board_top_mm": 0.73
+    },
+    "output_sha256": {
+      "SOT-23.glb": "6c203232ad9dc9285d0f452dd85c40f08c35de436a23737dcf99fc2fa9d3b20b"
+    }
+  },
+  "cad_use": {
+    "symbol": null,
+    "footprint": "tzdm-ao:SOT-23",
+    "model_path": null,
+    "transform": {
+      "offset": [
+        "0",
+        "0",
+        "0"
+      ],
+      "rotation": [
+        "0",
+        "0",
+        "0"
+      ],
+      "scale": [
+        "1",
+        "1",
+        "1"
+      ]
+    },
+    "seating_plane": "y = 0 at the mounting face; placement as model_geometry.kicad_xform"
+  },
+  "checks": {
+    "performed": [
+      "STEP sha256 pinned to the KiCad tag",
+      "no geometry below the mounting face"
+    ],
+    "remaining_physical_checks": [
+      "none claimed; display only"
+    ]
+  },
+  "publication": {
+    "preview_selected": false,
+    "download_published": false,
+    "permitted_scope": "shown inside the variant assembly GLBs on the 3D viewer pages, labelled as KiCad library package models"
+  },
+  "licence": "KiCad libraries licence (CC-BY-SA 4.0 with the KiCad exception for generated design files): https://www.kicad.org/libraries/license/"
+}

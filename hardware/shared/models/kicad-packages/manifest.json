@@ -1,0 +1,291 @@
+{
+ "licence": "https://www.kicad.org/libraries/license/",
+ "packages": {
+  "C_0603_1608Metric": {
+   "board_top_mm": 0.73,
+   "bounds_mm": [
+    [
+     -0.8,
+     0.0,
+     -0.4
+    ],
+    [
+     0.8,
+     0.8,
+     0.4
+    ]
+   ],
+   "glb_sha256": "b852295fdefc4da028a65ed4570998840bf578b30525cccfd62b0ebcb8a328f3",
+   "note": "generic 0603 chip capacitor",
+   "step": "Capacitor_SMD.3dshapes/C_0603_1608Metric.step",
+   "step_sha256": "4857b3dc717675bf1fb22edda622ac3b3ae03cf44d81eefaf3fa3ba3a86d84c1"
+  },
+  "C_1206_3216Metric": {
+   "board_top_mm": 0.73,
+   "bounds_mm": [
+    [
+     -1.6,
+     0.0,
+     -0.8
+    ],
+    [
+     1.6,
+     1.6,
+     0.8
+    ]
+   ],
+   "glb_sha256": "9f14bda4221aec900a5881fc3c1ee2946359996c132cc982777a889250a59fb5",
+   "note": "generic 1206 chip capacitor",
+   "step": "Capacitor_SMD.3dshapes/C_1206_3216Metric.step",
+   "step_sha256": "11e948c72c90e2b6322436b72745f40ff4e8ba0da64fb2a0df943dfa61e89c1a"
+  },
+  "D_SMA": {
+   "board_top_mm": 0.73,
+   "bounds_mm": [
+    [
+     -2.5,
+     0.0,
+     -1.35
+    ],
+    [
+     2.5,
+     2.22,
+     1.35
+    ]
+   ],
+   "glb_sha256": "67b2000f0fbd0ffc7217a43f51ad83152bfdac9ee95137006bff90478dcf60bb",
+   "note": "generic SMA (DO-214AC)",
+   "step": "Diode_SMD.3dshapes/D_SMA.step",
+   "step_sha256": "1cfddd4e3b1bf22b8fc6ee3258c2aade882ed7b85b528e23b9db42437775a1db"
+  },
+  "MSOP-8_3x3mm_P0.65mm": {
+   "board_top_mm": 0.73,
+   "bounds_mm": [
+    [
+     -2.45,
+     0.0,
+     -1.5
+    ],
+    [
+     2.45,
+     0.95,
+     1.5
+    ]
+   ],
+   "glb_sha256": "81f3818495c048529e09a5560883d93925e87348109e2ffc45dbd1eb4bb159ed",
+   "note": "generic MSOP-8 (DGK)",
+   "step": "Package_SO.3dshapes/MSOP-8_3x3mm_P0.65mm.step",
+   "step_sha256": "847c4c5023fe1603fbd36900a5dcc4bd3901ba473f71d42c9a469f0236eaadf3"
+  },
+  "R_0603_1608Metric": {
+   "board_top_mm": 0.73,
+   "bounds_mm": [
+    [
+     -0.8,
+     0.0,
+     -0.4
+    ],
+    [
+     0.8,
+     0.45,
+     0.4
+    ]
+   ],
+   "glb_sha256": "8d107196c7111f7cbd65935c4a4a8c992717ffc1c6f21dd305d11694a753d621",
+   "note": "generic 0603 chip resistor",
+   "step": "Resistor_SMD.3dshapes/R_0603_1608Metric.step",
+   "step_sha256": "1875571c326d0d9e96f36b4efeb8094068ef7619f0a449c781caf0b49c2e5861"
+  },
+  "R_0805_2012Metric": {
+   "board_top_mm": 0.73,
+   "bounds_mm": [
+    [
+     -1.0,
+     0.0,
+     -0.6
+    ],
+    [
+     1.0,
+     0.45,
+     0.6
+    ]
+   ],
+   "glb_sha256": "02dc3eef5afc4b8129185a790bc41a84efc449189e721f9be9ada58e78e176ea",
+   "note": "generic 0805 chip resistor",
+   "step": "Resistor_SMD.3dshapes/R_0805_2012Metric.step",
+   "step_sha256": "ded342cdb394fb45395227beaaa75cc390613cf2581b29cd6d22c12abd6103b2"
+  },
+  "R_1206_3216Metric": {
+   "board_top_mm": 0.73,
+   "bounds_mm": [
+    [
+     -1.6,
+     0.0,
+     -0.8
+    ],
+    [
+     1.6,
+     0.55,
+     0.8
+    ]
+   ],
+   "glb_sha256": "1d6ba00dd80642db9e087f24434883ba6f5ab2f7366adf6d1fd4b03de510bf14",
+   "note": "generic 1206 chip resistor",
+   "step": "Resistor_SMD.3dshapes/R_1206_3216Metric.step",
+   "step_sha256": "f5d1ea5c47935091292bd1c6c698e0df88d3d4bbf92bf66b4c97e49df5be9ebc"
+  },
+  "R_1210_3225Metric": {
+   "board_top_mm": 0.73,
+   "bounds_mm": [
+    [
+     -1.6,
+     0.0,
+     -1.25
+    ],
+    [
+     1.6,
+     0.55,
+     1.25
+    ]
+   ],
+   "glb_sha256": "a16d05d4693d6728674dea5fabd443fca4e5ede1c2388d12d03ad89c29adb35d",
+   "note": "generic 1210 chip resistor",
+   "step": "Resistor_SMD.3dshapes/R_1210_3225Metric.step",
+   "step_sha256": "44b152a107ee844595f54f1205cd4e0e37cebb9635affbe45f530daada41d245"
+  },
+  "R_Array_Convex_2x0606": {
+   "board_top_mm": 0.73,
+   "bounds_mm": [
+    [
+     -0.8,
+     0.0,
+     -0.8
+    ],
+    [
+     0.8,
+     0.5,
+     0.8
+    ]
+   ],
+   "glb_sha256": "006c025c987a47857f6d5a0ba3b725d05d7104672b360ac93249511ed63cf7bd",
+   "note": "KiCad has no 2x0606 model; its 2x0603 convex array has the same 1.6 x 1.6 body and 0.8 pitch as the Vishay ACAS 0606 array",
+   "step": "Resistor_SMD.3dshapes/R_Array_Convex_2x0603.step",
+   "step_sha256": "bf30192984daebe8e40811f383639fa1a6a64c139b9cc52b6237c0aa643c013b"
+  },
+  "R_Array_Convex_4x0612": {
+   "board_top_mm": 0.73,
+   "bounds_mm": [
+    [
+     -0.8,
+     0.0,
+     -1.6
+    ],
+    [
+     0.8,
+     0.5,
+     1.6
+    ]
+   ],
+   "glb_sha256": "9698f5b9a3d4d853468e26489de79b128f2609c55a062d36037f5735fee5a7af",
+   "note": "KiCad has no 4x0612 model; its 4x0603 convex array has the same 3.2 x 1.6 body and 0.8 pitch as the Vishay ACAS 0612 array",
+   "step": "Resistor_SMD.3dshapes/R_Array_Convex_4x0603.step",
+   "step_sha256": "bec072c4d44e4c5ff693e18ede4078c7e66e7a670d53b00a20edd2c0aecdf3c2"
+  },
+  "SOD-123": {
+   "board_top_mm": 0.73,
+   "bounds_mm": [
+    [
+     -1.9,
+     0.0,
+     -0.8
+    ],
+    [
+     1.9,
+     1.26,
+     0.8
+    ]
+   ],
+   "glb_sha256": "c3e1836e03b90301def46da3a41775bf74c044220bd856b66bf30adbdaf49c47",
+   "note": "generic SOD-123",
+   "step": "Diode_SMD.3dshapes/D_SOD-123.step",
+   "step_sha256": "b3dc4065573abc72e3d5b4cca0e908f72a24205a41b6284b1f75ccacbe99adf8"
+  },
+  "SOT-23": {
+   "board_top_mm": 0.73,
+   "bounds_mm": [
+    [
+     -1.25,
+     0.0,
+     -1.5
+    ],
+    [
+     1.25,
+     1.2,
+     1.5
+    ]
+   ],
+   "glb_sha256": "6c203232ad9dc9285d0f452dd85c40f08c35de436a23737dcf99fc2fa9d3b20b",
+   "note": "generic SOT-23-3",
+   "step": "Package_TO_SOT_SMD.3dshapes/SOT-23.step",
+   "step_sha256": "dd5d1711204e1d8d26cd11490923bd84340820baa69538c385a4300ec2539bc0"
+  },
+  "TI_RRP0016A": {
+   "board_top_mm": 0.73,
+   "bounds_mm": [
+    [
+     -2.0,
+     0.0,
+     -2.0
+    ],
+    [
+     2.0,
+     0.77,
+     2.0
+    ]
+   ],
+   "glb_sha256": "94ba607e131eed25b258575aa7c94ba4c2e860c08de03ece9c0648ccf78ee947",
+   "note": "KiCad has no RRP0016A model; generic 4 x 4 mm 16-pin 0.65 pitch QFN with a 2.5 mm pad (TI RRP is a 0.8 mm max WQFN with a 2.6 mm pad)",
+   "step": "Package_DFN_QFN.3dshapes/QFN-16-1EP_4x4mm_P0.65mm_EP2.5x2.5mm.step",
+   "step_sha256": "3c723730b2db4946dd25b21e3b82366e58658982db93224fa06e336eb69482e2"
+  },
+  "TSSOP-14_4.4x5mm_P0.65mm": {
+   "board_top_mm": 0.73,
+   "bounds_mm": [
+    [
+     -3.2,
+     0.0,
+     -2.5
+    ],
+    [
+     3.2,
+     1.2,
+     2.5
+    ]
+   ],
+   "glb_sha256": "6aeb5ac1b339896b922264176ecea8392c61854344505c6361243ac7667ec669",
+   "note": "generic TSSOP-14 (PW)",
+   "step": "Package_SO.3dshapes/TSSOP-14_4.4x5mm_P0.65mm.step",
+   "step_sha256": "19b9b2166b135541d1becff84430790f016da306c8a8b90f925b2e66d0bbaee5"
+  },
+  "TSSOP-8_4.4x3mm_P0.65mm": {
+   "board_top_mm": 0.73,
+   "bounds_mm": [
+    [
+     -3.2,
+     0.0,
+     -1.5
+    ],
+    [
+     3.2,
+     1.1,
+     1.5
+    ]
+   ],
+   "glb_sha256": "977c79050b04da48a995c8e4760ebede853d3ca8a7db4c689d34b56da4202cdb",
+   "note": "generic TSSOP-8 (PW)",
+   "step": "Package_SO.3dshapes/TSSOP-8_4.4x3mm_P0.65mm.step",
+   "step_sha256": "2299fb3b85d686800712b24f5411cd4896ad7de29f3aab656d6dc1006211629b"
+  }
+ },
+ "source": "KiCad official 3D library 10.0.9"
+}
