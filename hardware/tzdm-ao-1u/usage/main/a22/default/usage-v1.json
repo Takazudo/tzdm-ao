@@ -1,0 +1,2819 @@
+{
+  "version": "1.0.0",
+  "repository": "Takazudo/tzdm-ao",
+  "variant": "tzdm-ao-1u",
+  "board": "main",
+  "revision": "a22",
+  "population": "default",
+  "commit": "01bdb45ed586695bf8d2ffc18ae2e8621368980f",
+  "bom": {
+    "url": "https://github.com/Takazudo/tzdm-ao/blob/01bdb45ed586695bf8d2ffc18ae2e8621368980f/hardware/tzdm-ao-1u/cad/fab/tzdm-ao-1u-bom.csv",
+    "sha256": "b2c67eb0b6a7e119b273a8b14d5b8e0792e6143bbb3f40553d0631d6b154d317"
+  },
+  "parts": [
+    {
+      "id": "1n4148w-7-f",
+      "manufacturer": "Diodes Incorporated",
+      "mpn": "1N4148W-7-F",
+      "package": "SOD-123",
+      "aliases": [],
+      "normalizedValue": "light bridge switching diode",
+      "ratings": "ABSOLUTE_MAXIMUM; fact-1n4148w-7-f-limits: VRRM_VRWM_VR_V=100, VR_RMS_V=71, IFM_mA=300, IFSM_A_1us=2.0, IFSM_A_1s=1.0, PD_mW=400, RthJA_C_per_W=315, TJ_C=-55..+150 V / mA / A / mW / C/W / C",
+      "tolerance": "not stated in retained primary evidence (component-diodes-1n4148w-7-f)",
+      "datasheet": {
+        "url": "https://www.diodes.com/assets/Datasheets/ds30086.pdf",
+        "revision": "DS30086 Rev. 32 - 2",
+        "date": "2026-12-20"
+      },
+      "symbol": {
+        "name": "tzdm-ao:1N4148W-7-F",
+        "sha256": "2ca4785623fd370a564c3046d6a96c057636dcd23f407642ca77368a593ce23d"
+      },
+      "footprint": {
+        "name": "tzdm-ao:SOD-123",
+        "sha256": "254a5dca15ed7e4518e70c4e21e2337d096cc501922ba1c11f1241aeca46251f"
+      },
+      "evidence": [
+        "https://www.diodes.com/assets/Datasheets/ds30086.pdf",
+        "https://jlcpcb.com/partdetail/C83528",
+        "https://github.com/Takazudo/tzdm-ao/blob/c4a3a860ecf40377b0ab8b40205ef19a09bcd482/hardware/shared/gen/spec.py"
+      ]
+    },
+    {
+      "id": "ac1210fr-07499rl",
+      "manufacturer": "YAGEO",
+      "mpn": "AC1210FR-07499RL",
+      "package": "1210",
+      "aliases": [],
+      "normalizedValue": "499 Ohm 1% 1210 output isolation resistor",
+      "ratings": "ABSOLUTE_MAXIMUM; fact-ac1210fr-07499rl-voltage: max_working_V=200, max_overload_V=500, dielectric_withstanding_V=500 V",
+      "tolerance": "+/-1 % (fact-ac1210fr-07499rl-tolerance-tcr.tolerance_pct)",
+      "datasheet": {
+        "url": "https://www.yageogroup.com/content/datasheet/asset/file/pyu-ac_51_rohs_l",
+        "revision": "AC series Product specification V.11",
+        "date": "2026-12-19"
+      },
+      "symbol": {
+        "name": "tzdm-ao:R",
+        "sha256": "35a19d44e26f71fc6a538cc9adf532fe4d42e93f1905dcb810d376688307cc04"
+      },
+      "footprint": {
+        "name": "tzdm-ao:R_1210_3225Metric",
+        "sha256": "8816a8edfa0e619a86c5a65a59048b0fa2c3472d0df5a62244290224abacf7ff"
+      },
+      "evidence": [
+        "https://www.yageogroup.com/content/datasheet/asset/file/pyu-ac_51_rohs_l",
+        "https://yageogroup.com/component-documentation/download/specsheet/AC1210FR-07499RL",
+        "https://jlcpcb.com/partdetail/C230259",
+        "https://github.com/Takazudo/tzdm-ao/blob/060dc4a841b7a969ac049ecc8bb7520a55bad6a1/verification/sourcing/catalog.json",
+        "https://github.com/Takazudo/tzdm-ao/blob/060dc4a841b7a969ac049ecc8bb7520a55bad6a1/hardware/shared/gen/spec.py",
+        "https://github.com/Takazudo/tzdm-ao/blob/060dc4a841b7a969ac049ecc8bb7520a55bad6a1/project/a2/LIMITS.md"
+      ]
+    },
+    {
+      "id": "acasa1003u1003p1at",
+      "manufacturer": "Vishay Beyschlag",
+      "mpn": "ACASA1003U1003P1AT",
+      "package": "ACAS 0612",
+      "aliases": [],
+      "normalizedValue": "matched 100 kOhm quad for attenuverter, summer and sign restore",
+      "ratings": "ABSOLUTE_MAXIMUM; fact-acasa1003u1003p1at-voltage: 100 V",
+      "tolerance": "+/-0.1 % (fact-acasa1003u1003p1at-abs-tol); +/-0.05 % (fact-acasa1003u1003p1at-rel-tol)",
+      "datasheet": {
+        "url": "https://www.vishay.com/docs/28770/acasat.pdf",
+        "revision": "28770 Revision 15-Jun-2026",
+        "date": "2026-12-17"
+      },
+      "symbol": {
+        "name": "tzdm-ao:R_Pack04_Split",
+        "sha256": "53d52e50c5ba749a97fe43b247661a5e77604756c4bb4e70b10b8cb5d1908eee"
+      },
+      "footprint": {
+        "name": "tzdm-ao:R_Array_Convex_4x0612",
+        "sha256": "6b3a017bd9b9879adfd17cc2692eabbfc10f0c83bf59cafd7caa5a9905823881"
+      },
+      "evidence": [
+        "https://www.vishay.com/docs/28770/acasat.pdf",
+        "https://github.com/Takazudo/tzdm-ao/blob/cbb135ed30724d5efb6c7f69fd90828d214e0886/project/a2/LIMITS.md",
+        "https://jlcpcb.com/partdetail/C1731054"
+      ]
+    },
+    {
+      "id": "acasn1002u1002p1at",
+      "manufacturer": "Vishay Beyschlag",
+      "mpn": "ACASN1002U1002P1AT",
+      "package": "ACAS 0606",
+      "aliases": [],
+      "normalizedValue": "matched 10 kOhm pair for the REFN5 inverter",
+      "ratings": "ABSOLUTE_MAXIMUM; fact-acasn1002u1002p1at-voltage: 100 V",
+      "tolerance": "+/-0.1 % (fact-acasn1002u1002p1at-abs-tol); +/-0.05 % (fact-acasn1002u1002p1at-rel-tol)",
+      "datasheet": {
+        "url": "https://www.vishay.com/docs/28770/acasat.pdf",
+        "revision": "28770 Revision 15-Jun-2026",
+        "date": "2026-12-17"
+      },
+      "symbol": {
+        "name": "tzdm-ao:R_Pack02_Split",
+        "sha256": "4b37eac4762ab2ec18a3cb959207ed9b11ba63f48091d2b31de22f1a22d57f40"
+      },
+      "footprint": {
+        "name": "tzdm-ao:R_Array_Convex_2x0606",
+        "sha256": "f00a8251f9da563ca86f90d87234b1273ff678906afa598ecedc44262fb51cea"
+      },
+      "evidence": [
+        "https://www.vishay.com/docs/28770/acasat.pdf",
+        "https://github.com/Takazudo/tzdm-ao/blob/cbb135ed30724d5efb6c7f69fd90828d214e0886/project/a2/LIMITS.md",
+        "https://jlcpcb.com/partdetail/C1731904"
+      ]
+    },
+    {
+      "id": "ao3400a",
+      "manufacturer": "Alpha & Omega Semiconductor",
+      "mpn": "AO3400A",
+      "package": "SOT-23",
+      "aliases": [],
+      "normalizedValue": "-12 V rail soft-start N-channel pass MOSFET",
+      "ratings": "ABSOLUTE_MAXIMUM; fact-ao3400a-absolute-maximum: VDS_V=30, VGS_V=12, ID_A_25C=5.7, ID_A_70C=4.7, IDM_A=30, PD_W_25C=1.4, PD_W_70C=0.9, TJ_TSTG_C=-55 to 150 V / A / W / C",
+      "tolerance": "not stated in retained primary evidence (component-aos-ao3400a)",
+      "datasheet": {
+        "url": "https://www.aosmd.com/res/datasheets/AO3400A.pdf",
+        "revision": "AO3400A Rev 3.1: July 2023",
+        "date": "2026-12-20"
+      },
+      "symbol": {
+        "name": "tzdm-ao:AO3400A",
+        "sha256": "daf495dca40d3ffc0e00eb7b858d1db21420f4063e1adabc7f1e93910ea3bb24"
+      },
+      "footprint": {
+        "name": "tzdm-ao:SOT-23",
+        "sha256": "36a5a0bc9f0eb6e61e89727878b93f1be2762e13d73339e747c1982e1f32930e"
+      },
+      "evidence": [
+        "https://www.aosmd.com/res/datasheets/AO3400A.pdf",
+        "https://jlcpcb.com/partdetail/C20917",
+        "https://github.com/Takazudo/tzdm-ao/blob/1b11acf5711f5c734180448d2ffe4c58252e756d/hardware/shared/sim/a15.py"
+      ]
+    },
+    {
+      "id": "ao3401a",
+      "manufacturer": "Alpha & Omega Semiconductor",
+      "mpn": "AO3401A",
+      "package": "SOT-23",
+      "aliases": [],
+      "normalizedValue": "+12 V rail soft-start P-channel pass MOSFET",
+      "ratings": "ABSOLUTE_MAXIMUM; fact-ao3401a-absolute-maximum: VDS_V=-30, VGS_V=12, ID_A_25C=-4, ID_A_70C=-3.2, IDM_A=-27, PD_W_25C=1.4, PD_W_70C=0.9, TJ_TSTG_C=-55 to 150 V / A / W / C",
+      "tolerance": "not stated in retained primary evidence (component-aos-ao3401a)",
+      "datasheet": {
+        "url": "https://www.aosmd.com/res/datasheets/AO3401A.pdf",
+        "revision": "AO3401A Rev 3.1: December 2023",
+        "date": "2026-12-20"
+      },
+      "symbol": {
+        "name": "tzdm-ao:AO3401A",
+        "sha256": "c4bbe6feae7a9d725b08cea6b314945ff0f02c09e48acf59247236abe8336279"
+      },
+      "footprint": {
+        "name": "tzdm-ao:SOT-23",
+        "sha256": "36a5a0bc9f0eb6e61e89727878b93f1be2762e13d73339e747c1982e1f32930e"
+      },
+      "evidence": [
+        "https://www.aosmd.com/res/datasheets/AO3401A.pdf",
+        "https://jlcpcb.com/partdetail/C15127",
+        "https://github.com/Takazudo/tzdm-ao/blob/1b11acf5711f5c734180448d2ffe4c58252e756d/hardware/shared/sim/a15.py"
+      ]
+    },
+    {
+      "id": "apg1005sec-e-t",
+      "manufacturer": "Kingbright",
+      "mpn": "APG1005SEC/E-T",
+      "package": "0402 (1.0 x 0.5 mm) SMD LED",
+      "aliases": [],
+      "normalizedValue": "red indicator LED",
+      "ratings": "ABSOLUTE_MAXIMUM; fact-apg1005sec-e-t-absolute: IF_mA=25, VR_V=5, PD_mW=60, Tj_C=115, Top_C=-40..85 mA / V / mW / C",
+      "tolerance": "not stated in retained primary evidence (component-kingbright-apg1005sec-e-t)",
+      "datasheet": {
+        "url": "https://www.kingbrightusa.com/images/catalog/SPEC/APG1005SEC-E-T.pdf",
+        "revision": "DSAM9600 / 1203013767 V.10A",
+        "date": "2026-12-17"
+      },
+      "symbol": {
+        "name": "tzdm-ao:APG1005SEC-E-T",
+        "sha256": "0ba981787d196eafcd8007d10835a4c5cd49d34eee5c754d3c468b158e929b68"
+      },
+      "footprint": {
+        "name": "tzdm-ao:LED0402-Kingbright-Red",
+        "sha256": "0ccfe01112e4c58e0ac7ee3611bccc42b9835ccc23fecb7fd2a5c7b557a48791"
+      },
+      "evidence": [
+        "https://www.kingbrightusa.com/images/catalog/SPEC/APG1005SEC-E-T.pdf",
+        "https://github.com/Takazudo/tzdm-ao/blob/cbb135ed30724d5efb6c7f69fd90828d214e0886/hardware/shared/gen/spec.py",
+        "https://www.lcsc.com/product-detail/C5360599.html"
+      ]
+    },
+    {
+      "id": "bav199-7-f",
+      "manufacturer": "Diodes Incorporated",
+      "mpn": "BAV199-7-F",
+      "package": "SOT23",
+      "aliases": [],
+      "normalizedValue": "low-leakage series diode pair, IN and OFFSET CV rail clamps",
+      "ratings": "ABSOLUTE_MAXIMUM; fact-bav199-7-f-vr: 85 V; fact-bav199-7-f-limits: VR_RMS_V=60, IFM_single_mA=160, IFM_double_mA=140, IFRM_mA=500, IFSM_1us_A=4.0, IFSM_1ms_A=1.0, IFSM_1s_A=0.5, PD_mW=250, RthJA_C_per_W=500, TJ_C=-55 to +150 V / mA / A / mW / C/W / C",
+      "tolerance": "not stated in retained primary evidence (component-diodes-bav199-7-f)",
+      "datasheet": {
+        "url": "https://www.diodes.com/assets/Datasheets/BAV199.pdf",
+        "revision": "DS30232 Rev. 12 - 2",
+        "date": "2026-12-17"
+      },
+      "symbol": {
+        "name": "tzdm-ao:BAV199-7-F",
+        "sha256": "05f5b02fb5b985151d5437768376226bf2c763ad11794750dadf7ba7e6b77211"
+      },
+      "footprint": {
+        "name": "tzdm-ao:SOT-23",
+        "sha256": "36a5a0bc9f0eb6e61e89727878b93f1be2762e13d73339e747c1982e1f32930e"
+      },
+      "evidence": [
+        "https://www.diodes.com/assets/Datasheets/BAV199.pdf",
+        "https://www.lcsc.com/product-detail/C155248.html",
+        "https://github.com/Takazudo/tzdm-ao/blob/973a0b8fabbdc6d5a6e6d29a91bba1ec5a74cfee/hardware/shared/gen/spec.py",
+        "https://github.com/Takazudo/tzdm-ao/blob/973a0b8fabbdc6d5a6e6d29a91bba1ec5a74cfee/hardware/shared/sim/README.md",
+        "https://github.com/Takazudo/tzdm-ao/blob/24bbe31df1308f19af5a840051d8331b9d4eb35c/hardware/shared/sim/README.md",
+        "https://www.diodes.com/assets/Package-Files/SOT23.pdf"
+      ]
+    },
+    {
+      "id": "c0603c102j5gactu",
+      "manufacturer": "KEMET",
+      "mpn": "C0603C102J5GACTU",
+      "package": "C0603",
+      "aliases": [],
+      "normalizedValue": "1 nF C0G output loop compensation capacitor",
+      "ratings": "ABSOLUTE_MAXIMUM; fact-c0603c102j5gactu-voltage: 50 V",
+      "tolerance": "+/-5 % (fact-c0603c102j5gactu-tolerance)",
+      "datasheet": {
+        "url": "https://www.yageogroup.com/content/datasheet/asset/file/KEM_C1003_C0G_SMD",
+        "revision": "C1003_C0G C1003_C0G 2/20/2025",
+        "date": "2026-12-17"
+      },
+      "symbol": {
+        "name": "tzdm-ao:C",
+        "sha256": "63d791a03683a84a575f213dcdae36ca70de69ffed65657739a78093a2be4413"
+      },
+      "footprint": {
+        "name": "tzdm-ao:C_0603_1608Metric",
+        "sha256": "fe0dbfefbb181a0466f93a8de52d84ba7b00fcd9acdbb69575f4128a0af4e405"
+      },
+      "evidence": [
+        "https://www.yageogroup.com/content/datasheet/asset/file/KEM_C1003_C0G_SMD",
+        "https://jlcpcb.com/partdetail/C2181873"
+      ]
+    },
+    {
+      "id": "cc0603jrnpo9bn100",
+      "manufacturer": "YAGEO",
+      "mpn": "CC0603JRNPO9BN100",
+      "package": "C0603",
+      "aliases": [],
+      "normalizedValue": "10 pF 5% 50 V C0G feedback compensation capacitor",
+      "ratings": "ABSOLUTE_MAXIMUM; fact-cc0603jrnpo9bn100-voltage: 50 V",
+      "tolerance": "+/-5 % (fact-cc0603jrnpo9bn100-tolerance)",
+      "datasheet": {
+        "url": "https://yageogroup.com/download/specsheet/CC0603JRNPO9BN100",
+        "revision": "CC0603JRNPO9BN100 generated 12/17/2026; no document revision stated",
+        "date": "2026-12-17"
+      },
+      "symbol": {
+        "name": "tzdm-ao:C",
+        "sha256": "63d791a03683a84a575f213dcdae36ca70de69ffed65657739a78093a2be4413"
+      },
+      "footprint": {
+        "name": "tzdm-ao:C_0603_1608Metric",
+        "sha256": "fe0dbfefbb181a0466f93a8de52d84ba7b00fcd9acdbb69575f4128a0af4e405"
+      },
+      "evidence": [
+        "https://yageogroup.com/download/specsheet/CC0603JRNPO9BN100",
+        "https://www.lcsc.com/product-detail/C106245.html",
+        "https://github.com/Takazudo/tzdm-ao/blob/973a0b8fabbdc6d5a6e6d29a91bba1ec5a74cfee/hardware/shared/gen/spec.py"
+      ]
+    },
+    {
+      "id": "cc0603jrnpo9bn220",
+      "manufacturer": "YAGEO",
+      "mpn": "CC0603JRNPO9BN220",
+      "package": "C0603",
+      "aliases": [],
+      "normalizedValue": "22 pF 5% 50 V C0G feedback compensation capacitor",
+      "ratings": "ABSOLUTE_MAXIMUM; fact-cc0603jrnpo9bn220-voltage: 50 V",
+      "tolerance": "+/-5 % (fact-cc0603jrnpo9bn220-tolerance)",
+      "datasheet": {
+        "url": "https://yageogroup.com/download/specsheet/CC0603JRNPO9BN220",
+        "revision": "CC0603JRNPO9BN220 generated 12/17/2026; no document revision stated",
+        "date": "2026-12-17"
+      },
+      "symbol": {
+        "name": "tzdm-ao:C",
+        "sha256": "63d791a03683a84a575f213dcdae36ca70de69ffed65657739a78093a2be4413"
+      },
+      "footprint": {
+        "name": "tzdm-ao:C_0603_1608Metric",
+        "sha256": "fe0dbfefbb181a0466f93a8de52d84ba7b00fcd9acdbb69575f4128a0af4e405"
+      },
+      "evidence": [
+        "https://yageogroup.com/download/specsheet/CC0603JRNPO9BN220",
+        "https://www.lcsc.com/product-detail/C105620.html",
+        "https://github.com/Takazudo/tzdm-ao/blob/973a0b8fabbdc6d5a6e6d29a91bba1ec5a74cfee/hardware/shared/gen/spec.py"
+      ]
+    },
+    {
+      "id": "cc0603krx7r9bb104",
+      "manufacturer": "YAGEO",
+      "mpn": "CC0603KRX7R9BB104",
+      "package": "C0603",
+      "aliases": [],
+      "normalizedValue": "100 nF X7R IC supply decoupling capacitor",
+      "ratings": "ABSOLUTE_MAXIMUM; fact-cc0603krx7r9bb104-voltage: 50 V",
+      "tolerance": "+/-10 % (fact-cc0603krx7r9bb104-tolerance)",
+      "datasheet": {
+        "url": "https://yageogroup.com/download/specsheet/CC0603KRX7R9BB104",
+        "revision": "CC0603KRX7R9BB104 generated 12/20/2026; no document revision stated",
+        "date": "2026-12-20"
+      },
+      "symbol": {
+        "name": "tzdm-ao:C",
+        "sha256": "63d791a03683a84a575f213dcdae36ca70de69ffed65657739a78093a2be4413"
+      },
+      "footprint": {
+        "name": "tzdm-ao:C_0603_1608Metric",
+        "sha256": "fe0dbfefbb181a0466f93a8de52d84ba7b00fcd9acdbb69575f4128a0af4e405"
+      },
+      "evidence": [
+        "https://yageogroup.com/download/specsheet/CC0603KRX7R9BB104",
+        "https://jlcpcb.com/partdetail/C14663",
+        "https://github.com/Takazudo/tzdm-ao/blob/c4a3a860ecf40377b0ab8b40205ef19a09bcd482/hardware/shared/gen/spec.py"
+      ]
+    },
+    {
+      "id": "cc0603krx7r9bb474",
+      "manufacturer": "YAGEO",
+      "mpn": "CC0603KRX7R9BB474",
+      "package": "C0603",
+      "aliases": [],
+      "normalizedValue": "470 nF 10% 50 V X7R soft-start gate-source hold capacitor",
+      "ratings": "ABSOLUTE_MAXIMUM; fact-cc0603krx7r9bb474-voltage: 50 V",
+      "tolerance": "+/-10 % (fact-cc0603krx7r9bb474-tolerance)",
+      "datasheet": {
+        "url": "https://yageogroup.com/download/specsheet/CC0603KRX7R9BB474",
+        "revision": "CC0603KRX7R9BB474 generated 12/20/2026; no document revision stated",
+        "date": "2026-12-20"
+      },
+      "symbol": {
+        "name": "tzdm-ao:C",
+        "sha256": "63d791a03683a84a575f213dcdae36ca70de69ffed65657739a78093a2be4413"
+      },
+      "footprint": {
+        "name": "tzdm-ao:C_0603_1608Metric",
+        "sha256": "fe0dbfefbb181a0466f93a8de52d84ba7b00fcd9acdbb69575f4128a0af4e405"
+      },
+      "evidence": [
+        "https://yageogroup.com/download/specsheet/CC0603KRX7R9BB474",
+        "https://jlcpcb.com/partdetail/C513577"
+      ]
+    },
+    {
+      "id": "cl10a105kb8nnnc",
+      "manufacturer": "Samsung Electro-Mechanics",
+      "mpn": "CL10A105KB8NNNC",
+      "package": "C0603",
+      "aliases": [],
+      "normalizedValue": "1 uF local rail and reference noise-reduction capacitor",
+      "ratings": "ABSOLUTE_MAXIMUM; fact-cl10a105kb8nnnc-voltage: 50 V",
+      "tolerance": "+/-10 % (fact-cl10a105kb8nnnc-tolerance)",
+      "datasheet": {
+        "url": "https://product.samsungsem.com/part/download.do?masterKey=CL10A105KB8NNN&type=specsheet",
+        "revision": "CL10A105KB8NNN Issued date DEC.04.2026",
+        "date": "2026-12-17"
+      },
+      "symbol": {
+        "name": "tzdm-ao:C",
+        "sha256": "63d791a03683a84a575f213dcdae36ca70de69ffed65657739a78093a2be4413"
+      },
+      "footprint": {
+        "name": "tzdm-ao:C_0603_1608Metric",
+        "sha256": "fe0dbfefbb181a0466f93a8de52d84ba7b00fcd9acdbb69575f4128a0af4e405"
+      },
+      "evidence": [
+        "https://product.samsungsem.com/part/download.do?masterKey=CL10A105KB8NNN&type=specsheet",
+        "https://product.samsungsem.com/mlcc/CL10A105KB8NNN.do",
+        "https://jlcpcb.com/partdetail/C15849"
+      ]
+    },
+    {
+      "id": "cl10b103kb8nnnc",
+      "manufacturer": "Samsung Electro-Mechanics",
+      "mpn": "CL10B103KB8NNNC",
+      "package": "C0603",
+      "aliases": [],
+      "normalizedValue": "10 nF 10% 50 V X7R soft-start gate-drain ramp capacitor",
+      "ratings": "ABSOLUTE_MAXIMUM; fact-cl10b103kb8nnnc-voltage: 50 V",
+      "tolerance": "+/-10 % (fact-cl10b103kb8nnnc-tolerance)",
+      "datasheet": {
+        "url": "https://product.samsungsem.com/part/download.do?masterKey=CL10B103KB8NNN&type=specsheet",
+        "revision": "CL10B103KB8NNN Issued date MAY.09.2025",
+        "date": "2026-12-20"
+      },
+      "symbol": {
+        "name": "tzdm-ao:C",
+        "sha256": "63d791a03683a84a575f213dcdae36ca70de69ffed65657739a78093a2be4413"
+      },
+      "footprint": {
+        "name": "tzdm-ao:C_0603_1608Metric",
+        "sha256": "fe0dbfefbb181a0466f93a8de52d84ba7b00fcd9acdbb69575f4128a0af4e405"
+      },
+      "evidence": [
+        "https://product.samsungsem.com/part/download.do?masterKey=CL10B103KB8NNN&type=specsheet",
+        "https://product.samsungsem.com/mlcc/CL10B103KB8NNN.do",
+        "https://jlcpcb.com/partdetail/C1589"
+      ]
+    },
+    {
+      "id": "cl31a106kbhnnne",
+      "manufacturer": "Samsung Electro-Mechanics",
+      "mpn": "CL31A106KBHNNNE",
+      "package": "C1206",
+      "aliases": [],
+      "normalizedValue": "10 uF rail bulk and reference output capacitor",
+      "ratings": "ABSOLUTE_MAXIMUM; fact-cl31a106kbhnnne-voltage: 50 V",
+      "tolerance": "+/-10 % (fact-cl31a106kbhnnne-tolerance)",
+      "datasheet": {
+        "url": "https://product.samsungsem.com/part/download.do?masterKey=CL31A106KBHNNN&type=specsheet",
+        "revision": "CL31A106KBHNNN Issued date DEC.03.2026",
+        "date": "2026-12-17"
+      },
+      "symbol": {
+        "name": "tzdm-ao:C",
+        "sha256": "63d791a03683a84a575f213dcdae36ca70de69ffed65657739a78093a2be4413"
+      },
+      "footprint": {
+        "name": "tzdm-ao:C_1206_3216Metric",
+        "sha256": "b2e4a08e3aaf40bc587090190c0e3969e962d7ae962c172cce0581ae8327651c"
+      },
+      "evidence": [
+        "https://product.samsungsem.com/part/download.do?masterKey=CL31A106KBHNNN&type=specsheet",
+        "https://product.samsungsem.com/mlcc/CL31A106KBHNNN.do",
+        "https://jlcpcb.com/partdetail/C13585"
+      ]
+    },
+    {
+      "id": "cl31b475kbhnnne",
+      "manufacturer": "Samsung Electro-Mechanics",
+      "mpn": "CL31B475KBHNNNE",
+      "package": "C1206",
+      "aliases": [],
+      "normalizedValue": "4.7 uF reference input capacitor",
+      "ratings": "ABSOLUTE_MAXIMUM; fact-cl31b475kbhnnne-voltage: 50 V",
+      "tolerance": "+/-10 % (fact-cl31b475kbhnnne-tolerance)",
+      "datasheet": {
+        "url": "https://product.samsungsem.com/part/download.do?masterKey=CL31B475KBHNNN&type=specsheet",
+        "revision": "CL31B475KBHNNN Issued date JUN.20.2025",
+        "date": "2026-12-17"
+      },
+      "symbol": {
+        "name": "tzdm-ao:C",
+        "sha256": "63d791a03683a84a575f213dcdae36ca70de69ffed65657739a78093a2be4413"
+      },
+      "footprint": {
+        "name": "tzdm-ao:C_1206_3216Metric",
+        "sha256": "b2e4a08e3aaf40bc587090190c0e3969e962d7ae962c172cce0581ae8327651c"
+      },
+      "evidence": [
+        "https://product.samsungsem.com/part/download.do?masterKey=CL31B475KBHNNN&type=specsheet",
+        "https://product.samsungsem.com/mlcc/CL31B475KBHNNN.do",
+        "https://jlcpcb.com/partdetail/C51205"
+      ]
+    },
+    {
+      "id": "frc32c2b2r2jtp",
+      "manufacturer": "Kamaya Electric",
+      "mpn": "FRC32C2B2R2JTP",
+      "package": "R1206",
+      "aliases": [],
+      "normalizedValue": "2.2 Ohm fusible rail series element",
+      "ratings": "ABSOLUTE_MAXIMUM; fact-frc32c2b2r2jtp-limiting-voltage: 3.53 V",
+      "tolerance": "+/-5 % (fact-frc32c2b2r2jtp-tolerance)",
+      "datasheet": {
+        "url": "https://www.kamaya.co.jp/wp-content/uploads/2025/07/frckhts0001_9_e_20230123.pdf",
+        "revision": "FRC-K-HTS-0001 /9 /9, last update 2023.1.23",
+        "date": "2026-12-17"
+      },
+      "symbol": {
+        "name": "tzdm-ao:R",
+        "sha256": "35a19d44e26f71fc6a538cc9adf532fe4d42e93f1905dcb810d376688307cc04"
+      },
+      "footprint": {
+        "name": "tzdm-ao:R_1206_3216Metric",
+        "sha256": "c7320668dc81bbb954cb4f15e4e7a766c120059343d43551468c8f7ccc8fde37"
+      },
+      "evidence": [
+        "https://www.kamaya.co.jp/wp-content/uploads/2025/07/frckhts0001_9_e_20230123.pdf",
+        "https://github.com/Takazudo/tzdm-ao/blob/cbb135ed30724d5efb6c7f69fd90828d214e0886/project/a2/LIMITS.md",
+        "https://jlcpcb.com/partdetail/C4148360"
+      ]
+    },
+    {
+      "id": "lm393bipwr",
+      "manufacturer": "Texas Instruments",
+      "mpn": "LM393BIPWR",
+      "package": "TSSOP-8 (PW)",
+      "aliases": [],
+      "normalizedValue": "CLIP window comparator",
+      "ratings": "ABSOLUTE_MAXIMUM; fact-lm393bipwr-supply-absolute: 38 V",
+      "tolerance": "not stated in retained primary evidence (component-ti-lm393bipwr)",
+      "datasheet": {
+        "url": "https://www.ti.com/lit/ds/symlink/lm393b.pdf",
+        "revision": "SLCS005AH AH",
+        "date": "2026-12-17"
+      },
+      "symbol": {
+        "name": "tzdm-ao:LM393BIPWR",
+        "sha256": "e90549bef667bb4b8e7ed8c02d648e7a7019c802308149aeb73bdd7171ad9cbd"
+      },
+      "footprint": {
+        "name": "tzdm-ao:TSSOP-8_4.4x3mm_P0.65mm",
+        "sha256": "b3b1082ff89af06488785595322b89f9c3b28cf847da06658f13abd5d7888f4b"
+      },
+      "evidence": [
+        "https://www.ti.com/lit/ds/symlink/lm393b.pdf",
+        "https://github.com/Takazudo/tzdm-ao/blob/cbb135ed30724d5efb6c7f69fd90828d214e0886/hardware/shared/gen/spec.py",
+        "https://www.lcsc.com/product-detail/C2869777.html"
+      ]
+    },
+    {
+      "id": "opa4197ipwr",
+      "manufacturer": "Texas Instruments",
+      "mpn": "OPA4197IPWR",
+      "package": "TSSOP-14 (PW)",
+      "aliases": [],
+      "normalizedValue": "precision quad op amp",
+      "ratings": "ABSOLUTE_MAXIMUM; fact-opa4197ipwr-supply-absolute: dual_V=20, single_V=40 V; fact-opa4197ipwr-input-absolute: common_mode_min=(V-) - 0.5 V, common_mode_max=(V+) + 0.5 V, differential_max=(V+) - (V-) + 0.2 V, input_current_mA=10 V and mA",
+      "tolerance": "not stated in retained primary evidence (component-ti-opa4197ipwr)",
+      "datasheet": {
+        "url": "https://www.ti.com/lit/ds/symlink/opa4197.pdf",
+        "revision": "SBOS737C C",
+        "date": "2026-12-17"
+      },
+      "symbol": {
+        "name": "tzdm-ao:OPA4197IPWR",
+        "sha256": "20a20485fc73264c2e586f1afbe99d301fa7b4aa683cdc9a4f5822dfe866d981"
+      },
+      "footprint": {
+        "name": "tzdm-ao:TSSOP-14_4.4x5mm_P0.65mm",
+        "sha256": "28bddaf7c222cdb555c65a39eb7fdb3f718be362db7ebea379dbd844aa71dc61"
+      },
+      "evidence": [
+        "https://www.ti.com/lit/ds/symlink/opa4197.pdf",
+        "https://github.com/Takazudo/tzdm-ao/blob/cbb135ed30724d5efb6c7f69fd90828d214e0886/hardware/shared/gen/spec.py",
+        "https://www.lcsc.com/product-detail/C2057327.html"
+      ]
+    },
+    {
+      "id": "ptv09a-4025f-b103",
+      "manufacturer": "Bourns",
+      "mpn": "PTV09A-4025F-B103",
+      "package": "PTV09A-4 horizontal/rear mount, 25 mm F shaft",
+      "aliases": [],
+      "normalizedValue": "10 kOhm linear panel potentiometer, 25 mm F shaft",
+      "ratings": "RECOMMENDED_OPERATION; fact-ptv09a-4025f-b103-ratings: power_W=0.05, max_V_DC=20, tolerance_pct=20, temp_C=-10..+50, mech_angle_deg=280, life_cycles=10000 W / V / % / C / deg / cycles",
+      "tolerance": "+/-20 % (fact-ptv09a-4025f-b103-ratings.tolerance_pct)",
+      "datasheet": {
+        "url": "https://www.bourns.com/docs/Product-Datasheets/PTV09.pdf",
+        "revision": "PTV09 REV.70 01/25",
+        "date": "2026-12-19"
+      },
+      "symbol": {
+        "name": "tzdm-ao:PTV09A-4025F-B103",
+        "sha256": "cce1aeee9a0741facb43f8b2932f1423e55791c5dd31f286fe913c9d5f067e24"
+      },
+      "footprint": {
+        "name": "tzdm-ao:PTV09A-4020F",
+        "sha256": "9324b29af3017666dadf5e30a4cedaf5b473bbdb20fc9f7bc956575b13713a90"
+      },
+      "evidence": [
+        "https://www.bourns.com/docs/Product-Datasheets/PTV09.pdf",
+        "https://jlcpcb.com/partdetail/C7262626",
+        "https://github.com/Takazudo/tzdm-ao/blob/060dc4a841b7a969ac049ecc8bb7520a55bad6a1/verification/sourcing/catalog.json",
+        "https://github.com/Takazudo/tzdm-ao/blob/060dc4a841b7a969ac049ecc8bb7520a55bad6a1/hardware/shared/gen/spec.py",
+        "https://github.com/Takazudo/tzdm-ao/blob/060dc4a841b7a969ac049ecc8bb7520a55bad6a1/doc/src/content/docs/research/a16-candidate-mechanics.mdx"
+      ]
+    },
+    {
+      "id": "pz254v-12-10p",
+      "manufacturer": "XFCN",
+      "mpn": "PZ254V-12-10P",
+      "package": "2x5 2.54 mm unboxed pin header, through hole, vertical",
+      "aliases": [],
+      "normalizedValue": "Eurorack power header",
+      "ratings": "RECOMMENDED_OPERATION; fact-pz254v-12-10p-ratings: current_A=3, temp_C=-40..+105, withstand_VAC_1min=600, insulation_Mohm_min=1000, contact_mohm_max=20 A / V / C",
+      "tolerance": "not stated in retained primary evidence (component-xfcn-pz254v-12-10p)",
+      "datasheet": {
+        "url": "https://www.xfconn.com/uploads/soft/20240711/4-240G1154132327.pdf",
+        "revision": "PZ254V-12-XX A1 (ECN NEW, 2024.05.24; drawn 2024.06.04)",
+        "date": "2026-12-20"
+      },
+      "symbol": {
+        "name": "tzdm-ao:Conn_02x05_Odd_Even",
+        "sha256": "1ed683b470c77f8f566c3fbb27a5606e71a1da230f73b340ec406d8ddca66d34"
+      },
+      "footprint": {
+        "name": "tzdm-ao:PinHeader_2x05_P2.54mm_Vertical",
+        "sha256": "f78f05a72bb272e5aa85e030a9eee0bf27e92bb1821fef7c74b09e0d7f60c091"
+      },
+      "evidence": [
+        "https://datasheet.lcsc.com/datasheet/pdf/50ec9710cee52ae98bff43fbb8887c5b.pdf?productCode=C492422",
+        "https://www.xfconn.com/uploads/soft/20240711/4-240G1154132327.pdf",
+        "https://www.xfconn.com/Product/1766.html",
+        "https://www.lcsc.com/product-detail/C492422.html",
+        "https://doepfer.de/a100_man/a100b_e.gif",
+        "https://github.com/Takazudo/tzdm-ao/blob/9b2bae0ad0ccbdf5f78bb956de9be798532123a3/hardware/shared/gen/spec.py"
+      ]
+    },
+    {
+      "id": "rc0603fr-07100kl",
+      "manufacturer": "YAGEO",
+      "mpn": "RC0603FR-07100KL",
+      "package": "R0603",
+      "aliases": [],
+      "normalizedValue": "100 kOhm 1% general resistor",
+      "ratings": "ABSOLUTE_MAXIMUM; fact-rc0603fr-07100kl-working-voltage: 75 V",
+      "tolerance": "+/-1 % (fact-rc0603fr-07100kl-tolerance)",
+      "datasheet": {
+        "url": "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
+        "revision": "PYu-RC_Group_51_RoHS_L Product specification V.14",
+        "date": "2026-12-17"
+      },
+      "symbol": {
+        "name": "tzdm-ao:R",
+        "sha256": "35a19d44e26f71fc6a538cc9adf532fe4d42e93f1905dcb810d376688307cc04"
+      },
+      "footprint": {
+        "name": "tzdm-ao:R_0603_1608Metric",
+        "sha256": "7190ac4a00125b807e54129ef0d87d87f2a658eeb74d025a7028203419b09f23"
+      },
+      "evidence": [
+        "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
+        "https://jlcpcb.com/partdetail/C14675"
+      ]
+    },
+    {
+      "id": "rc0603fr-07100rl",
+      "manufacturer": "YAGEO",
+      "mpn": "RC0603FR-07100RL",
+      "package": "R0603",
+      "aliases": [],
+      "normalizedValue": "100 Ohm 1% output Kelvin sense series",
+      "ratings": "ABSOLUTE_MAXIMUM; fact-rc0603fr-07100rl-working-voltage: 75 V",
+      "tolerance": "+/-1 % (fact-rc0603fr-07100rl-tolerance)",
+      "datasheet": {
+        "url": "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
+        "revision": "PYu-RC_Group_51_RoHS_L Product specification V.14",
+        "date": "2026-12-17"
+      },
+      "symbol": {
+        "name": "tzdm-ao:R",
+        "sha256": "35a19d44e26f71fc6a538cc9adf532fe4d42e93f1905dcb810d376688307cc04"
+      },
+      "footprint": {
+        "name": "tzdm-ao:R_0603_1608Metric",
+        "sha256": "7190ac4a00125b807e54129ef0d87d87f2a658eeb74d025a7028203419b09f23"
+      },
+      "evidence": [
+        "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
+        "https://jlcpcb.com/partdetail/C105588"
+      ]
+    },
+    {
+      "id": "rc0603fr-0710kl",
+      "manufacturer": "YAGEO",
+      "mpn": "RC0603FR-0710KL",
+      "package": "R0603",
+      "aliases": [],
+      "normalizedValue": "10 kOhm 1% general resistor",
+      "ratings": "ABSOLUTE_MAXIMUM; fact-rc0603fr-0710kl-working-voltage: 75 V",
+      "tolerance": "+/-1 % (fact-rc0603fr-0710kl-tolerance)",
+      "datasheet": {
+        "url": "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
+        "revision": "PYu-RC_Group_51_RoHS_L Product specification V.14",
+        "date": "2026-12-17"
+      },
+      "symbol": {
+        "name": "tzdm-ao:R",
+        "sha256": "35a19d44e26f71fc6a538cc9adf532fe4d42e93f1905dcb810d376688307cc04"
+      },
+      "footprint": {
+        "name": "tzdm-ao:R_0603_1608Metric",
+        "sha256": "7190ac4a00125b807e54129ef0d87d87f2a658eeb74d025a7028203419b09f23"
+      },
+      "evidence": [
+        "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
+        "https://jlcpcb.com/partdetail/C98220"
+      ]
+    },
+    {
+      "id": "rc0603fr-0710ml",
+      "manufacturer": "YAGEO",
+      "mpn": "RC0603FR-0710ML",
+      "package": "R0603",
+      "aliases": [],
+      "normalizedValue": "10 MOhm 1% wiper-loss bias resistor",
+      "ratings": "ABSOLUTE_MAXIMUM; fact-rc0603fr-0710ml-working-voltage: 75 V",
+      "tolerance": "+/-1 % (fact-rc0603fr-0710ml-tolerance)",
+      "datasheet": {
+        "url": "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
+        "revision": "PYu-RC_Group_51_RoHS_L Product specification V.14",
+        "date": "2026-12-17"
+      },
+      "symbol": {
+        "name": "tzdm-ao:R",
+        "sha256": "35a19d44e26f71fc6a538cc9adf532fe4d42e93f1905dcb810d376688307cc04"
+      },
+      "footprint": {
+        "name": "tzdm-ao:R_0603_1608Metric",
+        "sha256": "7190ac4a00125b807e54129ef0d87d87f2a658eeb74d025a7028203419b09f23"
+      },
+      "evidence": [
+        "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
+        "https://jlcpcb.com/partdetail/C114606"
+      ]
+    },
+    {
+      "id": "rc0603fr-071kl",
+      "manufacturer": "YAGEO",
+      "mpn": "RC0603FR-071KL",
+      "package": "R0603",
+      "aliases": [],
+      "normalizedValue": "1 kOhm 1% general resistor",
+      "ratings": "ABSOLUTE_MAXIMUM; fact-rc0603fr-071kl-working-voltage: 75 V",
+      "tolerance": "+/-1 % (fact-rc0603fr-071kl-tolerance)",
+      "datasheet": {
+        "url": "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
+        "revision": "PYu-RC_Group_51_RoHS_L Product specification V.14",
+        "date": "2026-12-17"
+      },
+      "symbol": {
+        "name": "tzdm-ao:R",
+        "sha256": "35a19d44e26f71fc6a538cc9adf532fe4d42e93f1905dcb810d376688307cc04"
+      },
+      "footprint": {
+        "name": "tzdm-ao:R_0603_1608Metric",
+        "sha256": "7190ac4a00125b807e54129ef0d87d87f2a658eeb74d025a7028203419b09f23"
+      },
+      "evidence": [
+        "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
+        "https://jlcpcb.com/partdetail/C22548"
+      ]
+    },
+    {
+      "id": "rc0603fr-071ml",
+      "manufacturer": "YAGEO",
+      "mpn": "RC0603FR-071ML",
+      "package": "R0603",
+      "aliases": [],
+      "normalizedValue": "1 MOhm 1% local feedback on sense loss",
+      "ratings": "ABSOLUTE_MAXIMUM; fact-rc0603fr-071ml-working-voltage: 75 V",
+      "tolerance": "+/-1 % (fact-rc0603fr-071ml-tolerance)",
+      "datasheet": {
+        "url": "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
+        "revision": "PYu-RC_Group_51_RoHS_L Product specification V.14",
+        "date": "2026-12-17"
+      },
+      "symbol": {
+        "name": "tzdm-ao:R",
+        "sha256": "35a19d44e26f71fc6a538cc9adf532fe4d42e93f1905dcb810d376688307cc04"
+      },
+      "footprint": {
+        "name": "tzdm-ao:R_0603_1608Metric",
+        "sha256": "7190ac4a00125b807e54129ef0d87d87f2a658eeb74d025a7028203419b09f23"
+      },
+      "evidence": [
+        "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
+        "https://jlcpcb.com/partdetail/C105578"
+      ]
+    },
+    {
+      "id": "rc0603fr-071r2l",
+      "manufacturer": "YAGEO",
+      "mpn": "RC0603FR-071R2L",
+      "package": "R0603",
+      "aliases": [],
+      "normalizedValue": "1.2 Ohm 1% reference output damping",
+      "ratings": "ABSOLUTE_MAXIMUM; fact-rc0603fr-071r2l-working-voltage: 75 V",
+      "tolerance": "+/-1 % (fact-rc0603fr-071r2l-tolerance)",
+      "datasheet": {
+        "url": "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
+        "revision": "PYu-RC_Group_51_RoHS_L Product specification V.14",
+        "date": "2026-12-17"
+      },
+      "symbol": {
+        "name": "tzdm-ao:R",
+        "sha256": "35a19d44e26f71fc6a538cc9adf532fe4d42e93f1905dcb810d376688307cc04"
+      },
+      "footprint": {
+        "name": "tzdm-ao:R_0603_1608Metric",
+        "sha256": "7190ac4a00125b807e54129ef0d87d87f2a658eeb74d025a7028203419b09f23"
+      },
+      "evidence": [
+        "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
+        "https://jlcpcb.com/partdetail/C137771"
+      ]
+    },
+    {
+      "id": "rc0603fr-07220kl",
+      "manufacturer": "YAGEO",
+      "mpn": "RC0603FR-07220KL",
+      "package": "R0603",
+      "aliases": [],
+      "normalizedValue": "220 kOhm 1% soft-start gate bias resistor",
+      "ratings": "ABSOLUTE_MAXIMUM; fact-rc0603fr-07220kl-working-voltage: 75 V",
+      "tolerance": "+/-1 % (fact-rc0603fr-07220kl-tolerance)",
+      "datasheet": {
+        "url": "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
+        "revision": "PYu-RC_Group_51_RoHS_L Product specification V.14",
+        "date": "2026-12-17"
+      },
+      "symbol": {
+        "name": "tzdm-ao:R",
+        "sha256": "35a19d44e26f71fc6a538cc9adf532fe4d42e93f1905dcb810d376688307cc04"
+      },
+      "footprint": {
+        "name": "tzdm-ao:R_0603_1608Metric",
+        "sha256": "7190ac4a00125b807e54129ef0d87d87f2a658eeb74d025a7028203419b09f23"
+      },
+      "evidence": [
+        "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
+        "https://jlcpcb.com/partdetail/C123420"
+      ]
+    },
+    {
+      "id": "rc0603fr-0722k1l",
+      "manufacturer": "YAGEO",
+      "mpn": "RC0603FR-0722K1L",
+      "package": "R0603",
+      "aliases": [],
+      "normalizedValue": "22.1 kOhm 1% CLIP light feed",
+      "ratings": "ABSOLUTE_MAXIMUM; fact-rc0603fr-0722k1l-working-voltage: 75 V",
+      "tolerance": "+/-1 % (fact-rc0603fr-0722k1l-tolerance)",
+      "datasheet": {
+        "url": "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
+        "revision": "PYu-RC_Group_51_RoHS_L Product specification V.14",
+        "date": "2026-12-17"
+      },
+      "symbol": {
+        "name": "tzdm-ao:R",
+        "sha256": "35a19d44e26f71fc6a538cc9adf532fe4d42e93f1905dcb810d376688307cc04"
+      },
+      "footprint": {
+        "name": "tzdm-ao:R_0603_1608Metric",
+        "sha256": "7190ac4a00125b807e54129ef0d87d87f2a658eeb74d025a7028203419b09f23"
+      },
+      "evidence": [
+        "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
+        "https://jlcpcb.com/partdetail/C137768"
+      ]
+    },
+    {
+      "id": "rc0603fr-074k7l",
+      "manufacturer": "YAGEO",
+      "mpn": "RC0603FR-074K7L",
+      "package": "R0603",
+      "aliases": [],
+      "normalizedValue": "4.7 kOhm 1% light current sense",
+      "ratings": "ABSOLUTE_MAXIMUM; fact-rc0603fr-074k7l-working-voltage: 75 V",
+      "tolerance": "+/-1 % (fact-rc0603fr-074k7l-tolerance)",
+      "datasheet": {
+        "url": "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
+        "revision": "PYu-RC_Group_51_RoHS_L Product specification V.14",
+        "date": "2026-12-17"
+      },
+      "symbol": {
+        "name": "tzdm-ao:R",
+        "sha256": "35a19d44e26f71fc6a538cc9adf532fe4d42e93f1905dcb810d376688307cc04"
+      },
+      "footprint": {
+        "name": "tzdm-ao:R_0603_1608Metric",
+        "sha256": "7190ac4a00125b807e54129ef0d87d87f2a658eeb74d025a7028203419b09f23"
+      },
+      "evidence": [
+        "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
+        "https://jlcpcb.com/partdetail/C99782"
+      ]
+    },
+    {
+      "id": "ref5050aidgkr",
+      "manufacturer": "Texas Instruments",
+      "mpn": "REF5050AIDGKR",
+      "package": "VSSOP-8 (DGK)",
+      "aliases": [],
+      "normalizedValue": "5 V precision reference",
+      "ratings": "ABSOLUTE_MAXIMUM; fact-ref5050aidgkr-vin-absolute: 18 V",
+      "tolerance": "not stated in retained primary evidence (component-ti-ref5050aidgkr)",
+      "datasheet": {
+        "url": "https://www.ti.com/lit/ds/symlink/ref50.pdf",
+        "revision": "SBOS410O O",
+        "date": "2026-12-17"
+      },
+      "symbol": {
+        "name": "tzdm-ao:REF5050AIDGKR",
+        "sha256": "934a890f9f24eb29e206c4d3ba3266d65a1e7529cfc3ba8651e865fde2c89c01"
+      },
+      "footprint": {
+        "name": "tzdm-ao:MSOP-8_3x3mm_P0.65mm",
+        "sha256": "c85207be7edf4b5e1a128249fb05f91b67d622f536fc832d7a9f2a7f1e9a1223"
+      },
+      "evidence": [
+        "https://www.ti.com/lit/ds/symlink/ref50.pdf",
+        "https://github.com/Takazudo/tzdm-ao/blob/cbb135ed30724d5efb6c7f69fd90828d214e0886/hardware/shared/gen/spec.py",
+        "https://www.lcsc.com/product-detail/C194571.html"
+      ]
+    },
+    {
+      "id": "rt0603brd07100kl",
+      "manufacturer": "YAGEO",
+      "mpn": "RT0603BRD07100KL",
+      "package": "0603",
+      "aliases": [],
+      "normalizedValue": "100 kOhm 0.1% 25 ppm/K CLIP divider resistor",
+      "ratings": "RECOMMENDED_OPERATION; fact-rt0603brd07100kl-ratings: power_W=0.1, max_working_V=75, max_overload_V=150, temp_C=-55..155 W / V / C",
+      "tolerance": "+/-0.1 % (fact-rt0603brd07100kl-tolerance-tcr.tolerance_pct)",
+      "datasheet": {
+        "url": "https://yageogroup.com/content/datasheet/asset/file/pyu-rt_1-to-0-01_rohs_l",
+        "revision": "RT series Product specification V.17",
+        "date": "2026-12-19"
+      },
+      "symbol": {
+        "name": "tzdm-ao:R",
+        "sha256": "35a19d44e26f71fc6a538cc9adf532fe4d42e93f1905dcb810d376688307cc04"
+      },
+      "footprint": {
+        "name": "tzdm-ao:R_0603_1608Metric",
+        "sha256": "7190ac4a00125b807e54129ef0d87d87f2a658eeb74d025a7028203419b09f23"
+      },
+      "evidence": [
+        "https://yageogroup.com/content/datasheet/asset/file/pyu-rt_1-to-0-01_rohs_l",
+        "https://yageogroup.com/component-documentation/download/specsheet/RT0603BRD07100KL",
+        "https://jlcpcb.com/partdetail/C122538",
+        "https://github.com/Takazudo/tzdm-ao/blob/060dc4a841b7a969ac049ecc8bb7520a55bad6a1/verification/sourcing/catalog.json",
+        "https://github.com/Takazudo/tzdm-ao/blob/060dc4a841b7a969ac049ecc8bb7520a55bad6a1/hardware/shared/gen/spec.py"
+      ]
+    },
+    {
+      "id": "rt0805brd07101kl",
+      "manufacturer": "YAGEO",
+      "mpn": "RT0805BRD07101KL",
+      "package": "0805",
+      "aliases": [],
+      "normalizedValue": "101 kOhm 0.1% 25 ppm/K IN and CV termination resistor",
+      "ratings": "RECOMMENDED_OPERATION; fact-rt0805brd07101kl-ratings: power_W=0.125, max_working_V=150, max_overload_V=300, temp_C=-55..155 W / V / C",
+      "tolerance": "+/-0.1 % (fact-rt0805brd07101kl-tolerance-tcr.tolerance_pct)",
+      "datasheet": {
+        "url": "https://yageogroup.com/content/datasheet/asset/file/pyu-rt_1-to-0-01_rohs_l",
+        "revision": "RT series Product specification V.17",
+        "date": "2026-12-19"
+      },
+      "symbol": {
+        "name": "tzdm-ao:R",
+        "sha256": "35a19d44e26f71fc6a538cc9adf532fe4d42e93f1905dcb810d376688307cc04"
+      },
+      "footprint": {
+        "name": "tzdm-ao:R_0805_2012Metric",
+        "sha256": "f050b6a50cc7e6f86291fb7aa8f87b0d02255e21cfbddf291cdccc87e5889794"
+      },
+      "evidence": [
+        "https://yageogroup.com/content/datasheet/asset/file/pyu-rt_1-to-0-01_rohs_l",
+        "https://yageogroup.com/component-documentation/download/specsheet/RT0805BRD07101KL",
+        "https://jlcpcb.com/partdetail/C7302896",
+        "https://github.com/Takazudo/tzdm-ao/blob/146d6455796e2e9bf440b17ef6027e910fe1dd98/verification/sourcing/catalog.json",
+        "https://github.com/Takazudo/tzdm-ao/blob/c4a3258d6472d1d6537bbfd46e732d51d3fecfd5/hardware/shared/gen/spec.py"
+      ]
+    },
+    {
+      "id": "ss14-e3-61t",
+      "manufacturer": "Vishay",
+      "mpn": "SS14-E3/61T",
+      "package": "SMA (DO-214AC)",
+      "aliases": [],
+      "normalizedValue": "rail reverse-polarity Schottky",
+      "ratings": "ABSOLUTE_MAXIMUM; fact-ss14-e3-61t-limits: VRRM_V=40, IFAV_A=1.0, IFSM_A=40, TJ_max_C=150 V / A / C",
+      "tolerance": "not stated in retained primary evidence (component-vishay-ss14-e3-61t)",
+      "datasheet": {
+        "url": "https://www.vishay.com/docs/88746/ss12.pdf",
+        "revision": "88746 Revision 23-Apr-2020",
+        "date": "2026-12-17"
+      },
+      "symbol": {
+        "name": "tzdm-ao:D_Schottky",
+        "sha256": "12afc3fa0e1ffb632a8f985bda37e3386f23c63d5f2d60ff18bd32630f09503d"
+      },
+      "footprint": {
+        "name": "tzdm-ao:D_SMA",
+        "sha256": "f7cba3b52ed8b34dce89170722de58324eac04e9e61a095e0eab37b9ca93cb7f"
+      },
+      "evidence": [
+        "https://www.vishay.com/docs/88746/ss12.pdf",
+        "https://github.com/Takazudo/tzdm-ao/blob/cbb135ed30724d5efb6c7f69fd90828d214e0886/hardware/shared/gen/spec.py",
+        "https://www.lcsc.com/product-detail/C47460.html"
+      ]
+    },
+    {
+      "id": "tmux7412frrpr",
+      "manufacturer": "Texas Instruments",
+      "mpn": "TMUX7412FRRPR",
+      "package": "WQFN-16 (RRP) with exposed pad",
+      "aliases": [],
+      "normalizedValue": "jack fault protection switch",
+      "ratings": "ABSOLUTE_MAXIMUM; fact-tmux7412frrpr-supply-absolute: VDD_VSS_V=48, VS_GND_V=65, VFF_min=GND - 0.7 V, VFF_max_V=6, IFF_mA=10, VSEL_max_V=48, ISEL_mA=30 V and mA",
+      "tolerance": "not stated in retained primary evidence (component-ti-tmux7412frrpr)",
+      "datasheet": {
+        "url": "https://www.ti.com/lit/ds/symlink/tmux7412f.pdf",
+        "revision": "SCDS404B B",
+        "date": "2026-12-17"
+      },
+      "symbol": {
+        "name": "tzdm-ao:TMUX7412FRRPR",
+        "sha256": "2c82a1e9c96c3e77382e6ad0eeaa46dc8d506f2131502f1c0ed88daf49b7074b"
+      },
+      "footprint": {
+        "name": "tzdm-ao:TI_RRP0016A",
+        "sha256": "2d61f90d51d425d73f0388c265fd7a288a1e6d6733b8298ca8ddb1ffce331852"
+      },
+      "evidence": [
+        "https://www.ti.com/lit/ds/symlink/tmux7412f.pdf",
+        "https://github.com/Takazudo/tzdm-ao/blob/cbb135ed30724d5efb6c7f69fd90828d214e0886/hardware/shared/gen/spec.py",
+        "https://www.lcsc.com/product-detail/C2982617.html"
+      ]
+    }
+  ],
+  "unresolved": [
+    {
+      "id": "wqp518ma",
+      "source": "https://datasheet.lcsc.com/datasheet/pdf/7a6a35ad61f85bdb7f245bd6401824f6.pdf?productCode=C53058333",
+      "reason": "inventory identity_state UNRESOLVED (line-wqp518ma, component-qingpu-wqp518ma); OPEN exact orderable identity: Mapping of the spec string to an orderable code is UNSOURCED at primary level; only a mirror drawing and listing exist.; OPEN pinout: Pin mapping rests on a lower-authority mirror drawing.; OPEN mechanical fit: Body and bushing dimensions come from the mirror drawing; panel hardware is unavailable; terminal-to-drill fit unproven.; OPEN electrical limits: Ratings from the mirror drawing only.; OPEN procurement: Held blank by project decision: stock 0, pre-sale, no allocation (UNSOURCED)."
+    },
+    {
+      "id": "xl-1005uwc",
+      "source": "https://datasheet.lcsc.com/datasheet/pdf/85cfe3bba05d661319b34ccd12534d6b.pdf?productCode=C20613596",
+      "reason": "inventory identity_state UNRESOLVED (line-xl-1005uwc, component-xinglight-xl-1005uwc); OPEN exact orderable identity: Distributor identity confirmed; manufacturer and lot identity rest on a mirror copy, with a catalogue rating mismatch (UNSOURCED).; OPEN electrical limits: Ratings from the mirror copy; no data near 0.53 mA.; OPEN pinout: Pad 1 cathode from the mirror copy only.; OPEN package and land: Mirror land differs from the fitted footprint; no project footprint exists yet.; OPEN procurement: Stock is a dated catalogue observation; no allocation (UNSOURCED).; OPEN mechanical fit: No board or assembly with this candidate exists."
+    }
+  ],
+  "placements": [
+    {
+      "refdes": "C1",
+      "part": "cl31a106kbhnnne",
+      "role": "VCC bulk",
+      "quantity": 1,
+      "dnp": false,
+      "side": "bottom",
+      "assembly": "machine",
+      "supplier": "LCSC",
+      "orderCode": "C13585",
+      "sourcingDate": "2026-12-17",
+      "status": "verified",
+      "substitution": "held",
+      "alternates": [],
+      "assembled": [],
+      "bench": []
+    },
+    {
+      "refdes": "C2",
+      "part": "cl31a106kbhnnne",
+      "role": "VEE bulk",
+      "quantity": 1,
+      "dnp": false,
+      "side": "bottom",
+      "assembly": "machine",
+      "supplier": "LCSC",
+      "orderCode": "C13585",
+      "sourcingDate": "2026-12-17",
+      "status": "verified",
+      "substitution": "held",
+      "alternates": [],
+      "assembled": [],
+      "bench": []
+    },
+    {
+      "refdes": "C3",
+      "part": "cl31b475kbhnnne",
+      "role": "reference input",
+      "quantity": 1,
+      "dnp": false,
+      "side": "bottom",
+      "assembly": "machine",
+      "supplier": "LCSC",
+      "orderCode": "C51205",
+      "sourcingDate": "2026-12-17",
+      "status": "verified",
+      "substitution": "held",
+      "alternates": [],
+      "assembled": [],
+      "bench": []
+    },
+    {
+      "refdes": "C4",
+      "part": "cl10a105kb8nnnc",
+      "role": "reference noise reduction",
+      "quantity": 1,
+      "dnp": false,
+      "side": "bottom",
+      "assembly": "machine",
+      "supplier": "LCSC",
+      "orderCode": "C15849",
+      "sourcingDate": "2026-12-17",
+      "status": "verified",
+      "substitution": "held",
+      "alternates": [],
+      "assembled": [],
+      "bench": []
+    },
+    {
+      "refdes": "C5",
+      "part": "cl31a106kbhnnne",
+      "role": "reference output",
+      "quantity": 1,
+      "dnp": false,
+      "side": "bottom",
+      "assembly": "machine",
+      "supplier": "LCSC",
+      "orderCode": "C13585",
+      "sourcingDate": "2026-12-17",
+      "status": "verified",
+      "substitution": "held",
+      "alternates": [],
+      "assembled": [],
+      "bench": []
+    },
+    {
+      "refdes": "C6",
+      "part": "c0603c102j5gactu",
+      "role": "output loop compensation",
+      "quantity": 1,
+      "dnp": false,
+      "side": "bottom",
+      "assembly": "machine",
+      "supplier": "LCSC",
+      "orderCode": "C2181873",
+      "sourcingDate": "2026-12-18",
+      "status": "verified",
+      "substitution": "held",
+      "alternates": [],
+      "assembled": [],
+      "bench": []
+    },
+    {
+      "refdes": "C7",
+      "part": "cc0603krx7r9bb104",
+      "role": "U1 VCC decoupling",
+      "quantity": 1,
+      "dnp": false,
+      "side": "bottom",
+      "assembly": "machine",
+      "supplier": "LCSC",
+      "orderCode": "C14663",
+      "sourcingDate": "2026-12-20",
+      "status": "verified",
+      "substitution": "held",
+      "alternates": [],
+      "assembled": [],
+      "bench": []
+    },
+    {
+      "refdes": "C8",
+      "part": "cc0603krx7r9bb104",
+      "role": "U1 VEE decoupling",
+      "quantity": 1,
+      "dnp": false,
+      "side": "bottom",
+      "assembly": "machine",
+      "supplier": "LCSC",
+      "orderCode": "C14663",
+      "sourcingDate": "2026-12-20",
+      "status": "verified",
+      "substitution": "held",
+      "alternates": [],
+      "assembled": [],
+      "bench": []
+    },
+    {
+      "refdes": "C9",
+      "part": "cl10a105kb8nnnc",
+      "role": "U1 VCC local",
+      "quantity": 1,
+      "dnp": false,
+      "side": "bottom",
+      "assembly": "machine",
+      "supplier": "LCSC",
+      "orderCode": "C15849",
+      "sourcingDate": "2026-12-17",
+      "status": "verified",
+      "substitution": "held",
+      "alternates": [],
+      "assembled": [],
+      "bench": []
+    },
+    {
+      "refdes": "C10",
+      "part": "cl10a105kb8nnnc",
+      "role": "U1 VEE local",
+      "quantity": 1,
+      "dnp": false,
+      "side": "bottom",
+      "assembly": "machine",
+      "supplier": "LCSC",
+      "orderCode": "C15849",
+      "sourcingDate": "2026-12-17",
+      "status": "verified",
+      "substitution": "held",
+      "alternates": [],
+      "assembled": [],
+      "bench": []
+    },
+    {
+      "refdes": "C11",
+      "part": "cc0603krx7r9bb104",
+      "role": "U2 VCC decoupling",
+      "quantity": 1,
+      "dnp": false,
+      "side": "bottom",
+      "assembly": "machine",
+      "supplier": "LCSC",
+      "orderCode": "C14663",
+      "sourcingDate": "2026-12-20",
+      "status": "verified",
+      "substitution": "held",
+      "alternates": [],
+      "assembled": [],
+      "bench": []
+    },
+    {
+      "refdes": "C12",
+      "part": "cc0603krx7r9bb104",
+      "role": "U2 VEE decoupling",
+      "quantity": 1,
+      "dnp": false,
+      "side": "bottom",
+      "assembly": "machine",
+      "supplier": "LCSC",
+      "orderCode": "C14663",
+      "sourcingDate": "2026-12-20",
+      "status": "verified",
+      "substitution": "held",
+      "alternates": [],
+      "assembled": [],
+      "bench": []
+    },
+    {
+      "refdes": "C13",
+      "part": "cl10a105kb8nnnc",
+      "role": "U2 VCC local",
+      "quantity": 1,
+      "dnp": false,
+      "side": "bottom",
+      "assembly": "machine",
+      "supplier": "LCSC",
+      "orderCode": "C15849",
+      "sourcingDate": "2026-12-17",
+      "status": "verified",
+      "substitution": "held",
+      "alternates": [],
+      "assembled": [],
+      "bench": []
+    },
+    {
+      "refdes": "C14",
+      "part": "cl10a105kb8nnnc",
+      "role": "U2 VEE local",
+      "quantity": 1,
+      "dnp": false,
+      "side": "bottom",
+      "assembly": "machine",
+      "supplier": "LCSC",
+      "orderCode": "C15849",
+      "sourcingDate": "2026-12-17",
+      "status": "verified",
+      "substitution": "held",
+      "alternates": [],
+      "assembled": [],
+      "bench": []
+    },
+    {
+      "refdes": "C15",
+      "part": "cc0603krx7r9bb104",
+      "role": "U3 VCC decoupling",
+      "quantity": 1,
+      "dnp": false,
+      "side": "top",
+      "assembly": "machine",
+      "supplier": "LCSC",
+      "orderCode": "C14663",
+      "sourcingDate": "2026-12-20",
+      "status": "verified",
+      "substitution": "held",
+      "alternates": [],
+      "assembled": [],
+      "bench": []
+    },
+    {
+      "refdes": "C16",
+      "part": "cc0603krx7r9bb104",
+      "role": "U3 VEE decoupling",
+      "quantity": 1,
+      "dnp": false,
+      "side": "bottom",
+      "assembly": "machine",
+      "supplier": "LCSC",
+      "orderCode": "C14663",
+      "sourcingDate": "2026-12-20",
+      "status": "verified",
+      "substitution": "held",
+      "alternates": [],
+      "assembled": [],
+      "bench": []
+    },
+    {
+      "refdes": "C17",
+      "part": "cl10a105kb8nnnc",
+      "role": "U3 VCC local",
+      "quantity": 1,
+      "dnp": false,
+      "side": "top",
+      "assembly": "machine",
+      "supplier": "LCSC",
+      "orderCode": "C15849",
+      "sourcingDate": "2026-12-17",
+      "status": "verified",
+      "substitution": "held",
+      "alternates": [],
+      "assembled": [],
+      "bench": []
+    },
+    {
+      "refdes": "C18",
+      "part": "cl10a105kb8nnnc",
+      "role": "U3 VEE local",
+      "quantity": 1,
+      "dnp": false,
+      "side": "bottom",
+      "assembly": "machine",
+      "supplier": "LCSC",
+      "orderCode": "C15849",
+      "sourcingDate": "2026-12-17",
+      "status": "verified",
+      "substitution": "held",
+      "alternates": [],
+      "assembled": [],
+      "bench": []
+    },
+    {
+      "refdes": "C19",
+      "part": "cc0603krx7r9bb104",
+      "role": "U4 VCC decoupling",
+      "quantity": 1,
+      "dnp": false,
+      "side": "bottom",
+      "assembly": "machine",
+      "supplier": "LCSC",
+      "orderCode": "C14663",
+      "sourcingDate": "2026-12-20",
+      "status": "verified",
+      "substitution": "held",
+      "alternates": [],
+      "assembled": [],
+      "bench": []
+    },
+    {
+      "refdes": "C20",
+      "part": "cc0603krx7r9bb104",
+      "role": "U4 VEE decoupling",
+      "quantity": 1,
+      "dnp": false,
+      "side": "bottom",
+      "assembly": "machine",
+      "supplier": "LCSC",
+      "orderCode": "C14663",
+      "sourcingDate": "2026-12-20",
+      "status": "verified",
+      "substitution": "held",
+      "alternates": [],
+      "assembled": [],
+      "bench": []
+    },
+    {
+      "refdes": "C21",
+      "part": "cc0603krx7r9bb104",
+      "role": "U5 VCC decoupling",
+      "quantity": 1,
+      "dnp": false,
+      "side": "bottom",
+      "assembly": "machine",
+      "supplier": "LCSC",
+      "orderCode": "C14663",
+      "sourcingDate": "2026-12-20",
+      "status": "verified",
+      "substitution": "held",
+      "alternates": [],
+      "assembled": [],
+      "bench": []
+    },
+    {
+      "refdes": "C22",
+      "part": "cc0603krx7r9bb104",
+      "role": "U5 VEE decoupling",
+      "quantity": 1,
+      "dnp": false,
+      "side": "bottom",
+      "assembly": "machine",
+      "supplier": "LCSC",
+      "orderCode": "C14663",
+      "sourcingDate": "2026-12-20",
+      "status": "verified",
+      "substitution": "held",
+      "alternates": [],
+      "assembled": [],
+      "bench": []
+    },
+    {
+      "refdes": "C23",
+      "part": "cc0603jrnpo9bn100",
+      "role": "attenuverter feedback compensation",
+      "quantity": 1,
+      "dnp": false,
+      "side": "bottom",
+      "assembly": "machine",
+      "supplier": "LCSC",
+      "orderCode": "C106245",
+      "sourcingDate": "2026-12-17",
+      "status": "verified",
+      "substitution": "held",
+      "alternates": [],
+      "assembled": [],
+      "bench": []
+    },
+    {
+      "refdes": "C24",
+      "part": "cc0603jrnpo9bn100",
+      "role": "summer feedback compensation",
+      "quantity": 1,
+      "dnp": false,
+      "side": "bottom",
+      "assembly": "machine",
+      "supplier": "LCSC",
+      "orderCode": "C106245",
+      "sourcingDate": "2026-12-17",
+      "status": "verified",
+      "substitution": "held",
+      "alternates": [],
+      "assembled": [],
+      "bench": []
+    },
+    {
+      "refdes": "C25",
+      "part": "cc0603jrnpo9bn100",
+      "role": "sign restore feedback compensation",
+      "quantity": 1,
+      "dnp": false,
+      "side": "bottom",
+      "assembly": "machine",
+      "supplier": "LCSC",
+      "orderCode": "C106245",
+      "sourcingDate": "2026-12-17",
+      "status": "verified",
+      "substitution": "held",
+      "alternates": [],
+      "assembled": [],
+      "bench": []
+    },
+    {
+      "refdes": "C26",
+      "part": "cc0603jrnpo9bn220",
+      "role": "REFN5 inverter feedback compensation",
+      "quantity": 1,
+      "dnp": false,
+      "side": "bottom",
+      "assembly": "machine",
+      "supplier": "LCSC",
+      "orderCode": "C105620",
+      "sourcingDate": "2026-12-17",
+      "status": "verified",
+      "substitution": "held",
+      "alternates": [],
+      "assembled": [],
+      "bench": []
+    },
+    {
+      "refdes": "C27",
+      "part": "cc0603krx7r9bb474",
+      "role": "positive soft-start gate-source hold",
+      "quantity": 1,
+      "dnp": false,
+      "side": "bottom",
+      "assembly": "machine",
+      "supplier": "LCSC",
+      "orderCode": "C513577",
+      "sourcingDate": "2026-12-20",
+      "status": "verified",
+      "substitution": "held",
+      "alternates": [],
+      "assembled": [],
+      "bench": []
+    },
+    {
+      "refdes": "C28",
+      "part": "cl10b103kb8nnnc",
+      "role": "positive soft-start gate-drain (Miller) ramp",
+      "quantity": 1,
+      "dnp": false,
+      "side": "bottom",
+      "assembly": "machine",
+      "supplier": "LCSC",
+      "orderCode": "C1589",
+      "sourcingDate": "2026-12-20",
+      "status": "verified",
+      "substitution": "held",
+      "alternates": [],
+      "assembled": [],
+      "bench": []
+    },
+    {
+      "refdes": "C29",
+      "part": "cc0603krx7r9bb474",
+      "role": "negative soft-start gate-source hold",
+      "quantity": 1,
+      "dnp": false,
+      "side": "top",
+      "assembly": "machine",
+      "supplier": "LCSC",
+      "orderCode": "C513577",
+      "sourcingDate": "2026-12-20",
+      "status": "verified",
+      "substitution": "held",
+      "alternates": [],
+      "assembled": [],
+      "bench": []
+    },
+    {
+      "refdes": "C30",
+      "part": "cl10b103kb8nnnc",
+      "role": "negative soft-start gate-drain (Miller) ramp",
+      "quantity": 1,
+      "dnp": false,
+      "side": "top",
+      "assembly": "machine",
+      "supplier": "LCSC",
+      "orderCode": "C1589",
+      "sourcingDate": "2026-12-20",
+      "status": "verified",
+      "substitution": "held",
+      "alternates": [],
+      "assembled": [],
+      "bench": []
+    },
+    {
+      "refdes": "D1",
+      "part": "ss14-e3-61t",
+      "role": "positive rail polarity",
+      "quantity": 1,
+      "dnp": false,
+      "side": "bottom",
+      "assembly": "machine",
+      "supplier": "LCSC",
+      "orderCode": "C47460",
+      "sourcingDate": "2026-12-17",
+      "status": "verified",
+      "substitution": "held",
+      "alternates": [],
+      "assembled": [],
+      "bench": []
+    },
+    {
+      "refdes": "D2",
+      "part": "ss14-e3-61t",
+      "role": "negative rail polarity",
+      "quantity": 1,
+      "dnp": false,
+      "side": "bottom",
+      "assembly": "machine",
+      "supplier": "LCSC",
+      "orderCode": "C47460",
+      "sourcingDate": "2026-12-17",
+      "status": "verified",
+      "substitution": "held",
+      "alternates": [],
+      "assembled": [],
+      "bench": []
+    },
+    {
+      "refdes": "D3",
+      "part": "bav199-7-f",
+      "role": "IN rail clamp",
+      "quantity": 1,
+      "dnp": false,
+      "side": "top",
+      "assembly": "machine",
+      "supplier": "LCSC",
+      "orderCode": "C155248",
+      "sourcingDate": "2026-12-17",
+      "status": "verified",
+      "substitution": "held",
+      "alternates": [],
+      "assembled": [],
+      "bench": []
+    },
+    {
+      "refdes": "D4",
+      "part": "bav199-7-f",
+      "role": "OFFSET CV rail clamp",
+      "quantity": 1,
+      "dnp": false,
+      "side": "top",
+      "assembly": "machine",
+      "supplier": "LCSC",
+      "orderCode": "C155248",
+      "sourcingDate": "2026-12-17",
+      "status": "verified",
+      "substitution": "held",
+      "alternates": [],
+      "assembled": [],
+      "bench": []
+    },
+    {
+      "refdes": "D5",
+      "part": "1n4148w-7-f",
+      "role": "IN light bridge",
+      "quantity": 1,
+      "dnp": false,
+      "side": "top",
+      "assembly": "machine",
+      "supplier": "LCSC",
+      "orderCode": "C83528",
+      "sourcingDate": "2026-12-20",
+      "status": "verified",
+      "substitution": "held",
+      "alternates": [],
+      "assembled": [],
+      "bench": []
+    },
+    {
+      "refdes": "D6",
+      "part": "1n4148w-7-f",
+      "role": "IN light bridge",
+      "quantity": 1,
+      "dnp": false,
+      "side": "top",
+      "assembly": "machine",
+      "supplier": "LCSC",
+      "orderCode": "C83528",
+      "sourcingDate": "2026-12-20",
+      "status": "verified",
+      "substitution": "held",
+      "alternates": [],
+      "assembled": [],
+      "bench": []
+    },
+    {
+      "refdes": "D7",
+      "part": "1n4148w-7-f",
+      "role": "IN light bridge",
+      "quantity": 1,
+      "dnp": false,
+      "side": "top",
+      "assembly": "machine",
+      "supplier": "LCSC",
+      "orderCode": "C83528",
+      "sourcingDate": "2026-12-20",
+      "status": "verified",
+      "substitution": "held",
+      "alternates": [],
+      "assembled": [],
+      "bench": []
+    },
+    {
+      "refdes": "D8",
+      "part": "1n4148w-7-f",
+      "role": "IN light bridge",
+      "quantity": 1,
+      "dnp": false,
+      "side": "top",
+      "assembly": "machine",
+      "supplier": "LCSC",
+      "orderCode": "C83528",
+      "sourcingDate": "2026-12-20",
+      "status": "verified",
+      "substitution": "held",
+      "alternates": [],
+      "assembled": [],
+      "bench": []
+    },
+    {
+      "refdes": "D9",
+      "part": "xl-1005uwc",
+      "role": "IN magnitude light",
+      "quantity": 1,
+      "dnp": false,
+      "side": "top",
+      "assembly": "machine",
+      "supplier": "LCSC",
+      "orderCode": "C20613596",
+      "sourcingDate": "2026-12-19",
+      "status": "verified",
+      "substitution": "held",
+      "alternates": [],
+      "assembled": [],
+      "bench": []
+    },
+    {
+      "refdes": "D10",
+      "part": "1n4148w-7-f",
+      "role": "OFFSET CV light bridge",
+      "quantity": 1,
+      "dnp": false,
+      "side": "bottom",
+      "assembly": "machine",
+      "supplier": "LCSC",
+      "orderCode": "C83528",
+      "sourcingDate": "2026-12-20",
+      "status": "verified",
+      "substitution": "held",
+      "alternates": [],
+      "assembled": [],
+      "bench": []
+    },
+    {
+      "refdes": "D11",
+      "part": "1n4148w-7-f",
+      "role": "OFFSET CV light bridge",
+      "quantity": 1,
+      "dnp": false,
+      "side": "bottom",
+      "assembly": "machine",
+      "supplier": "LCSC",
+      "orderCode": "C83528",
+      "sourcingDate": "2026-12-20",
+      "status": "verified",
+      "substitution": "held",
+      "alternates": [],
+      "assembled": [],
+      "bench": []
+    },
+    {
+      "refdes": "D12",
+      "part": "1n4148w-7-f",
+      "role": "OFFSET CV light bridge",
+      "quantity": 1,
+      "dnp": false,
+      "side": "bottom",
+      "assembly": "machine",
+      "supplier": "LCSC",
+      "orderCode": "C83528",
+      "sourcingDate": "2026-12-20",
+      "status": "verified",
+      "substitution": "held",
+      "alternates": [],
+      "assembled": [],
+      "bench": []
+    },
+    {
+      "refdes": "D13",
+      "part": "1n4148w-7-f",
+      "role": "OFFSET CV light bridge",
+      "quantity": 1,
+      "dnp": false,
+      "side": "bottom",
+      "assembly": "machine",
+      "supplier": "LCSC",
+      "orderCode": "C83528",
+      "sourcingDate": "2026-12-20",
+      "status": "verified",
+      "substitution": "held",
+      "alternates": [],
+      "assembled": [],
+      "bench": []
+    },
+    {
+      "refdes": "D14",
+      "part": "xl-1005uwc",
+      "role": "OFFSET CV magnitude light",
+      "quantity": 1,
+      "dnp": false,
+      "side": "top",
+      "assembly": "machine",
+      "supplier": "LCSC",
+      "orderCode": "C20613596",
+      "sourcingDate": "2026-12-19",
+      "status": "verified",
+      "substitution": "held",
+      "alternates": [],
+      "assembled": [],
+      "bench": []
+    },
+    {
+      "refdes": "D15",
+      "part": "1n4148w-7-f",
+      "role": "OUT light bridge",
+      "quantity": 1,
+      "dnp": false,
+      "side": "top",
+      "assembly": "machine",
+      "supplier": "LCSC",
+      "orderCode": "C83528",
+      "sourcingDate": "2026-12-20",
+      "status": "verified",
+      "substitution": "held",
+      "alternates": [],
+      "assembled": [],
+      "bench": []
+    },
+    {
+      "refdes": "D16",
+      "part": "1n4148w-7-f",
+      "role": "OUT light bridge",
+      "quantity": 1,
+      "dnp": false,
+      "side": "top",
+      "assembly": "machine",
+      "supplier": "LCSC",
+      "orderCode": "C83528",
+      "sourcingDate": "2026-12-20",
+      "status": "verified",
+      "substitution": "held",
+      "alternates": [],
+      "assembled": [],
+      "bench": []
+    },
+    {
+      "refdes": "D17",
+      "part": "1n4148w-7-f",
+      "role": "OUT light bridge",
+      "quantity": 1,
+      "dnp": false,
+      "side": "top",
+      "assembly": "machine",
+      "supplier": "LCSC",
+      "orderCode": "C83528",
+      "sourcingDate": "2026-12-20",
+      "status": "verified",
+      "substitution": "held",
+      "alternates": [],
+      "assembled": [],
+      "bench": []
+    },
+    {
+      "refdes": "D18",
+      "part": "1n4148w-7-f",
+      "role": "OUT light bridge",
+      "quantity": 1,
+      "dnp": false,
+      "side": "top",
+      "assembly": "machine",
+      "supplier": "LCSC",
+      "orderCode": "C83528",
+      "sourcingDate": "2026-12-20",
+      "status": "verified",
+      "substitution": "held",
+      "alternates": [],
+      "assembled": [],
+      "bench": []
+    },
+    {
+      "refdes": "D19",
+      "part": "xl-1005uwc",
+      "role": "OUT magnitude light",
+      "quantity": 1,
+      "dnp": false,
+      "side": "top",
+      "assembly": "machine",
+      "supplier": "LCSC",
+      "orderCode": "C20613596",
+      "sourcingDate": "2026-12-19",
+      "status": "verified",
+      "substitution": "held",
+      "alternates": [],
+      "assembled": [],
+      "bench": []
+    },
+    {
+      "refdes": "D20",
+      "part": "apg1005sec-e-t",
+      "role": "CLIP light",
+      "quantity": 1,
+      "dnp": false,
+      "side": "top",
+      "assembly": "machine",
+      "supplier": "LCSC",
+      "orderCode": "C5360599",
+      "sourcingDate": "2026-12-17",
+      "status": "verified",
+      "substitution": "held",
+      "alternates": [],
+      "assembled": [],
+      "bench": []
+    },
+    {
+      "refdes": "J1",
+      "part": "wqp518ma",
+      "role": "J1 IN",
+      "quantity": 1,
+      "dnp": false,
+      "side": "top",
+      "assembly": "hand",
+      "supplier": "none recorded",
+      "orderCode": "unassigned",
+      "sourcingDate": "2026-12-21",
+      "status": "unverified",
+      "substitution": "held",
+      "alternates": [],
+      "assembled": [],
+      "bench": []
+    },
+    {
+      "refdes": "J2",
+      "part": "wqp518ma",
+      "role": "J2 OFFSET CV",
+      "quantity": 1,
+      "dnp": false,
+      "side": "top",
+      "assembly": "hand",
+      "supplier": "none recorded",
+      "orderCode": "unassigned",
+      "sourcingDate": "2026-12-21",
+      "status": "unverified",
+      "substitution": "held",
+      "alternates": [],
+      "assembled": [],
+      "bench": []
+    },
+    {
+      "refdes": "J3",
+      "part": "wqp518ma",
+      "role": "J3 OUT",
+      "quantity": 1,
+      "dnp": false,
+      "side": "top",
+      "assembly": "hand",
+      "supplier": "none recorded",
+      "orderCode": "unassigned",
+      "sourcingDate": "2026-12-21",
+      "status": "unverified",
+      "substitution": "held",
+      "alternates": [],
+      "assembled": [],
+      "bench": []
+    },
+    {
+      "refdes": "J4",
+      "part": "pz254v-12-10p",
+      "role": "J4 POWER, Eurorack 10-pin: 1-2 NEG_RAW / 3-8 AGND / 9-10 POS_RAW",
+      "quantity": 1,
+      "dnp": false,
+      "side": "bottom",
+      "assembly": "hand",
+      "supplier": "LCSC",
+      "orderCode": "C492422",
+      "sourcingDate": "2026-12-18",
+      "status": "verified",
+      "substitution": "held",
+      "alternates": [],
+      "assembled": [],
+      "bench": []
+    },
+    {
+      "refdes": "Q1",
+      "part": "ao3401a",
+      "role": "positive rail soft-start pass FET",
+      "quantity": 1,
+      "dnp": false,
+      "side": "bottom",
+      "assembly": "machine",
+      "supplier": "LCSC",
+      "orderCode": "C15127",
+      "sourcingDate": "2026-12-20",
+      "status": "verified",
+      "substitution": "held",
+      "alternates": [],
+      "assembled": [],
+      "bench": []
+    },
+    {
+      "refdes": "Q2",
+      "part": "ao3400a",
+      "role": "negative rail soft-start pass FET",
+      "quantity": 1,
+      "dnp": false,
+      "side": "top",
+      "assembly": "machine",
+      "supplier": "LCSC",
+      "orderCode": "C20917",
+      "sourcingDate": "2026-12-20",
+      "status": "verified",
+      "substitution": "held",
+      "alternates": [],
+      "assembled": [],
+      "bench": []
+    },
+    {
+      "refdes": "R1",
+      "part": "frc32c2b2r2jtp",
+      "role": "positive rail fusible series",
+      "quantity": 1,
+      "dnp": false,
+      "side": "bottom",
+      "assembly": "machine",
+      "supplier": "LCSC",
+      "orderCode": "C4148360",
+      "sourcingDate": "2026-12-18",
+      "status": "verified",
+      "substitution": "held",
+      "alternates": [],
+      "assembled": [],
+      "bench": []
+    },
+    {
+      "refdes": "R2",
+      "part": "frc32c2b2r2jtp",
+      "role": "negative rail fusible series",
+      "quantity": 1,
+      "dnp": false,
+      "side": "bottom",
+      "assembly": "machine",
+      "supplier": "LCSC",
+      "orderCode": "C4148360",
+      "sourcingDate": "2026-12-18",
+      "status": "verified",
+      "substitution": "held",
+      "alternates": [],
+      "assembled": [],
+      "bench": []
+    },
+    {
+      "refdes": "R3",
+      "part": "rc0603fr-0710kl",
+      "role": "switch enable feed",
+      "quantity": 1,
+      "dnp": false,
+      "side": "bottom",
+      "assembly": "machine",
+      "supplier": "LCSC",
+      "orderCode": "C98220",
+      "sourcingDate": "2026-12-17",
+      "status": "verified",
+      "substitution": "held",
+      "alternates": [],
+      "assembled": [],
+      "bench": []
+    },
+    {
+      "refdes": "R4",
+      "part": "rc0603fr-07100kl",
+      "role": "switch enable pull-down",
+      "quantity": 1,
+      "dnp": false,
+      "side": "top",
+      "assembly": "machine",
+      "supplier": "LCSC",
+      "orderCode": "C14675",
+      "sourcingDate": "2026-12-17",
+      "status": "verified",
+      "substitution": "held",
+      "alternates": [],
+      "assembled": [],
+      "bench": []
+    },
+    {
+      "refdes": "R5",
+      "part": "rc0603fr-071kl",
+      "role": "fault flag pull-up to 5 V",
+      "quantity": 1,
+      "dnp": false,
+      "side": "bottom",
+      "assembly": "machine",
+      "supplier": "LCSC",
+      "orderCode": "C22548",
+      "sourcingDate": "2026-12-17",
+      "status": "verified",
+      "substitution": "held",
+      "alternates": [],
+      "assembled": [],
+      "bench": []
+    },
+    {
+      "refdes": "R6",
+      "part": "rc0603fr-071r2l",
+      "role": "reference output damping",
+      "quantity": 1,
+      "dnp": false,
+      "side": "bottom",
+      "assembly": "machine",
+      "supplier": "LCSC",
+      "orderCode": "C137771",
+      "sourcingDate": "2026-12-18",
+      "status": "verified",
+      "substitution": "held",
+      "alternates": [],
+      "assembled": [],
+      "bench": []
+    },
+    {
+      "refdes": "R7",
+      "part": "rt0805brd07101kl",
+      "role": "IN input termination",
+      "quantity": 1,
+      "dnp": false,
+      "side": "bottom",
+      "assembly": "machine",
+      "supplier": "LCSC",
+      "orderCode": "C7302896",
+      "sourcingDate": "2026-12-19",
+      "status": "verified",
+      "substitution": "held",
+      "alternates": [],
+      "assembled": [],
+      "bench": []
+    },
+    {
+      "refdes": "R8",
+      "part": "rc0603fr-071kl",
+      "role": "IN clamp series",
+      "quantity": 1,
+      "dnp": false,
+      "side": "bottom",
+      "assembly": "machine",
+      "supplier": "LCSC",
+      "orderCode": "C22548",
+      "sourcingDate": "2026-12-17",
+      "status": "verified",
+      "substitution": "held",
+      "alternates": [],
+      "assembled": [],
+      "bench": []
+    },
+    {
+      "refdes": "R9",
+      "part": "rt0805brd07101kl",
+      "role": "OFFSET CV input termination",
+      "quantity": 1,
+      "dnp": false,
+      "side": "bottom",
+      "assembly": "machine",
+      "supplier": "LCSC",
+      "orderCode": "C7302896",
+      "sourcingDate": "2026-12-19",
+      "status": "verified",
+      "substitution": "held",
+      "alternates": [],
+      "assembled": [],
+      "bench": []
+    },
+    {
+      "refdes": "R10",
+      "part": "rc0603fr-071kl",
+      "role": "OFFSET CV clamp series",
+      "quantity": 1,
+      "dnp": false,
+      "side": "bottom",
+      "assembly": "machine",
+      "supplier": "LCSC",
+      "orderCode": "C22548",
+      "sourcingDate": "2026-12-17",
+      "status": "verified",
+      "substitution": "held",
+      "alternates": [],
+      "assembled": [],
+      "bench": []
+    },
+    {
+      "refdes": "R11",
+      "part": "rc0603fr-071kl",
+      "role": "ATTEN wiper guard series",
+      "quantity": 1,
+      "dnp": false,
+      "side": "top",
+      "assembly": "machine",
+      "supplier": "LCSC",
+      "orderCode": "C22548",
+      "sourcingDate": "2026-12-17",
+      "status": "verified",
+      "substitution": "held",
+      "alternates": [],
+      "assembled": [],
+      "bench": []
+    },
+    {
+      "refdes": "R12",
+      "part": "rc0603fr-0710ml",
+      "role": "ATTEN wiper loss bias",
+      "quantity": 1,
+      "dnp": false,
+      "side": "top",
+      "assembly": "machine",
+      "supplier": "LCSC",
+      "orderCode": "C114606",
+      "sourcingDate": "2026-12-17",
+      "status": "verified",
+      "substitution": "held",
+      "alternates": [],
+      "assembled": [],
+      "bench": []
+    },
+    {
+      "refdes": "R13",
+      "part": "rc0603fr-071kl",
+      "role": "OFFSET wiper guard series",
+      "quantity": 1,
+      "dnp": false,
+      "side": "bottom",
+      "assembly": "machine",
+      "supplier": "LCSC",
+      "orderCode": "C22548",
+      "sourcingDate": "2026-12-17",
+      "status": "verified",
+      "substitution": "held",
+      "alternates": [],
+      "assembled": [],
+      "bench": []
+    },
+    {
+      "refdes": "R14",
+      "part": "rc0603fr-0710ml",
+      "role": "OFFSET wiper loss bias",
+      "quantity": 1,
+      "dnp": false,
+      "side": "top",
+      "assembly": "machine",
+      "supplier": "LCSC",
+      "orderCode": "C114606",
+      "sourcingDate": "2026-12-17",
+      "status": "verified",
+      "substitution": "held",
+      "alternates": [],
+      "assembled": [],
+      "bench": []
+    },
+    {
+      "refdes": "R15",
+      "part": "ac1210fr-07499rl",
+      "role": "output isolation 1",
+      "quantity": 1,
+      "dnp": false,
+      "side": "bottom",
+      "assembly": "machine",
+      "supplier": "LCSC",
+      "orderCode": "C230259",
+      "sourcingDate": "2026-12-19",
+      "status": "verified",
+      "substitution": "held",
+      "alternates": [],
+      "assembled": [],
+      "bench": []
+    },
+    {
+      "refdes": "R16",
+      "part": "ac1210fr-07499rl",
+      "role": "output isolation 2",
+      "quantity": 1,
+      "dnp": false,
+      "side": "bottom",
+      "assembly": "machine",
+      "supplier": "LCSC",
+      "orderCode": "C230259",
+      "sourcingDate": "2026-12-19",
+      "status": "verified",
+      "substitution": "held",
+      "alternates": [],
+      "assembled": [],
+      "bench": []
+    },
+    {
+      "refdes": "R17",
+      "part": "rc0603fr-07100rl",
+      "role": "output Kelvin sense series",
+      "quantity": 1,
+      "dnp": false,
+      "side": "bottom",
+      "assembly": "machine",
+      "supplier": "LCSC",
+      "orderCode": "C105588",
+      "sourcingDate": "2026-12-17",
+      "status": "verified",
+      "substitution": "held",
+      "alternates": [],
+      "assembled": [],
+      "bench": []
+    },
+    {
+      "refdes": "R18",
+      "part": "rc0603fr-071ml",
+      "role": "local feedback on sense loss",
+      "quantity": 1,
+      "dnp": false,
+      "side": "bottom",
+      "assembly": "machine",
+      "supplier": "LCSC",
+      "orderCode": "C105578",
+      "sourcingDate": "2026-12-17",
+      "status": "verified",
+      "substitution": "held",
+      "alternates": [],
+      "assembled": [],
+      "bench": []
+    },
+    {
+      "refdes": "R19",
+      "part": "rc0603fr-07100kl",
+      "role": "IN light divider top",
+      "quantity": 1,
+      "dnp": false,
+      "side": "bottom",
+      "assembly": "machine",
+      "supplier": "LCSC",
+      "orderCode": "C14675",
+      "sourcingDate": "2026-12-17",
+      "status": "verified",
+      "substitution": "held",
+      "alternates": [],
+      "assembled": [],
+      "bench": []
+    },
+    {
+      "refdes": "R20",
+      "part": "rc0603fr-07100kl",
+      "role": "IN light divider bottom",
+      "quantity": 1,
+      "dnp": false,
+      "side": "top",
+      "assembly": "machine",
+      "supplier": "LCSC",
+      "orderCode": "C14675",
+      "sourcingDate": "2026-12-17",
+      "status": "verified",
+      "substitution": "held",
+      "alternates": [],
+      "assembled": [],
+      "bench": []
+    },
+    {
+      "refdes": "R21",
+      "part": "rc0603fr-074k7l",
+      "role": "IN light current sense",
+      "quantity": 1,
+      "dnp": false,
+      "side": "bottom",
+      "assembly": "machine",
+      "supplier": "LCSC",
+      "orderCode": "C99782",
+      "sourcingDate": "2026-12-17",
+      "status": "verified",
+      "substitution": "held",
+      "alternates": [],
+      "assembled": [],
+      "bench": []
+    },
+    {
+      "refdes": "R22",
+      "part": "rc0603fr-07100kl",
+      "role": "OFFSET CV light divider top",
+      "quantity": 1,
+      "dnp": false,
+      "side": "bottom",
+      "assembly": "machine",
+      "supplier": "LCSC",
+      "orderCode": "C14675",
+      "sourcingDate": "2026-12-17",
+      "status": "verified",
+      "substitution": "held",
+      "alternates": [],
+      "assembled": [],
+      "bench": []
+    },
+    {
+      "refdes": "R23",
+      "part": "rc0603fr-07100kl",
+      "role": "OFFSET CV light divider bottom",
+      "quantity": 1,
+      "dnp": false,
+      "side": "bottom",
+      "assembly": "machine",
+      "supplier": "LCSC",
+      "orderCode": "C14675",
+      "sourcingDate": "2026-12-17",
+      "status": "verified",
+      "substitution": "held",
+      "alternates": [],
+      "assembled": [],
+      "bench": []
+    },
+    {
+      "refdes": "R24",
+      "part": "rc0603fr-074k7l",
+      "role": "OFFSET CV light current sense",
+      "quantity": 1,
+      "dnp": false,
+      "side": "bottom",
+      "assembly": "machine",
+      "supplier": "LCSC",
+      "orderCode": "C99782",
+      "sourcingDate": "2026-12-17",
+      "status": "verified",
+      "substitution": "held",
+      "alternates": [],
+      "assembled": [],
+      "bench": []
+    },
+    {
+      "refdes": "R25",
+      "part": "rc0603fr-07100kl",
+      "role": "OUT light divider top",
+      "quantity": 1,
+      "dnp": false,
+      "side": "bottom",
+      "assembly": "machine",
+      "supplier": "LCSC",
+      "orderCode": "C14675",
+      "sourcingDate": "2026-12-17",
+      "status": "verified",
+      "substitution": "held",
+      "alternates": [],
+      "assembled": [],
+      "bench": []
+    },
+    {
+      "refdes": "R26",
+      "part": "rc0603fr-07100kl",
+      "role": "OUT light divider bottom",
+      "quantity": 1,
+      "dnp": false,
+      "side": "bottom",
+      "assembly": "machine",
+      "supplier": "LCSC",
+      "orderCode": "C14675",
+      "sourcingDate": "2026-12-17",
+      "status": "verified",
+      "substitution": "held",
+      "alternates": [],
+      "assembled": [],
+      "bench": []
+    },
+    {
+      "refdes": "R27",
+      "part": "rc0603fr-074k7l",
+      "role": "OUT light current sense",
+      "quantity": 1,
+      "dnp": false,
+      "side": "bottom",
+      "assembly": "machine",
+      "supplier": "LCSC",
+      "orderCode": "C99782",
+      "sourcingDate": "2026-12-17",
+      "status": "verified",
+      "substitution": "held",
+      "alternates": [],
+      "assembled": [],
+      "bench": []
+    },
+    {
+      "refdes": "R28",
+      "part": "rt0603brd07100kl",
+      "role": "clip divider top",
+      "quantity": 1,
+      "dnp": false,
+      "side": "top",
+      "assembly": "machine",
+      "supplier": "LCSC",
+      "orderCode": "C122538",
+      "sourcingDate": "2026-12-19",
+      "status": "verified",
+      "substitution": "held",
+      "alternates": [],
+      "assembled": [],
+      "bench": []
+    },
+    {
+      "refdes": "R29",
+      "part": "rt0603brd07100kl",
+      "role": "clip divider bottom",
+      "quantity": 1,
+      "dnp": false,
+      "side": "top",
+      "assembly": "machine",
+      "supplier": "LCSC",
+      "orderCode": "C122538",
+      "sourcingDate": "2026-12-19",
+      "status": "verified",
+      "substitution": "held",
+      "alternates": [],
+      "assembled": [],
+      "bench": []
+    },
+    {
+      "refdes": "R30",
+      "part": "rc0603fr-0722k1l",
+      "role": "CLIP light feed",
+      "quantity": 1,
+      "dnp": false,
+      "side": "top",
+      "assembly": "machine",
+      "supplier": "LCSC",
+      "orderCode": "C137768",
+      "sourcingDate": "2026-12-17",
+      "status": "verified",
+      "substitution": "held",
+      "alternates": [],
+      "assembled": [],
+      "bench": []
+    },
+    {
+      "refdes": "R31",
+      "part": "rc0603fr-0710kl",
+      "role": "positive soft-start Miller series",
+      "quantity": 1,
+      "dnp": false,
+      "side": "bottom",
+      "assembly": "machine",
+      "supplier": "LCSC",
+      "orderCode": "C98220",
+      "sourcingDate": "2026-12-17",
+      "status": "verified",
+      "substitution": "held",
+      "alternates": [],
+      "assembled": [],
+      "bench": []
+    },
+    {
+      "refdes": "R32",
+      "part": "rc0603fr-07220kl",
+      "role": "positive soft-start gate pull-on",
+      "quantity": 1,
+      "dnp": false,
+      "side": "bottom",
+      "assembly": "machine",
+      "supplier": "LCSC",
+      "orderCode": "C123420",
+      "sourcingDate": "2026-12-20",
+      "status": "verified",
+      "substitution": "held",
+      "alternates": [],
+      "assembled": [],
+      "bench": []
+    },
+    {
+      "refdes": "R33",
+      "part": "rc0603fr-07220kl",
+      "role": "positive soft-start gate-source divider",
+      "quantity": 1,
+      "dnp": false,
+      "side": "bottom",
+      "assembly": "machine",
+      "supplier": "LCSC",
+      "orderCode": "C123420",
+      "sourcingDate": "2026-12-20",
+      "status": "verified",
+      "substitution": "held",
+      "alternates": [],
+      "assembled": [],
+      "bench": []
+    },
+    {
+      "refdes": "R34",
+      "part": "rc0603fr-0710kl",
+      "role": "negative soft-start Miller series",
+      "quantity": 1,
+      "dnp": false,
+      "side": "top",
+      "assembly": "machine",
+      "supplier": "LCSC",
+      "orderCode": "C98220",
+      "sourcingDate": "2026-12-17",
+      "status": "verified",
+      "substitution": "held",
+      "alternates": [],
+      "assembled": [],
+      "bench": []
+    },
+    {
+      "refdes": "R35",
+      "part": "rc0603fr-07220kl",
+      "role": "negative soft-start gate pull-on",
+      "quantity": 1,
+      "dnp": false,
+      "side": "top",
+      "assembly": "machine",
+      "supplier": "LCSC",
+      "orderCode": "C123420",
+      "sourcingDate": "2026-12-20",
+      "status": "verified",
+      "substitution": "held",
+      "alternates": [],
+      "assembled": [],
+      "bench": []
+    },
+    {
+      "refdes": "R36",
+      "part": "rc0603fr-07220kl",
+      "role": "negative soft-start gate-source divider",
+      "quantity": 1,
+      "dnp": false,
+      "side": "top",
+      "assembly": "machine",
+      "supplier": "LCSC",
+      "orderCode": "C123420",
+      "sourcingDate": "2026-12-20",
+      "status": "verified",
+      "substitution": "held",
+      "alternates": [],
+      "assembled": [],
+      "bench": []
+    },
+    {
+      "refdes": "RN1",
+      "part": "acasn1002u1002p1at",
+      "role": "REFN5 inverter input and feedback",
+      "quantity": 1,
+      "dnp": false,
+      "side": "bottom",
+      "assembly": "machine",
+      "supplier": "LCSC",
+      "orderCode": "C1731904",
+      "sourcingDate": "2026-12-17",
+      "status": "verified",
+      "substitution": "held",
+      "alternates": [],
+      "assembled": [],
+      "bench": []
+    },
+    {
+      "refdes": "RN2",
+      "part": "acasa1003u1003p1at",
+      "role": "attenuverter input/feedback and sign restore input/feedback",
+      "quantity": 1,
+      "dnp": false,
+      "side": "bottom",
+      "assembly": "machine",
+      "supplier": "LCSC",
+      "orderCode": "C1731054",
+      "sourcingDate": "2026-12-18",
+      "status": "verified",
+      "substitution": "held",
+      "alternates": [],
+      "assembled": [],
+      "bench": []
+    },
+    {
+      "refdes": "RN3",
+      "part": "acasa1003u1003p1at",
+      "role": "summer ATTEN, manual and CV inputs and feedback",
+      "quantity": 1,
+      "dnp": false,
+      "side": "bottom",
+      "assembly": "machine",
+      "supplier": "LCSC",
+      "orderCode": "C1731054",
+      "sourcingDate": "2026-12-18",
+      "status": "verified",
+      "substitution": "held",
+      "alternates": [],
+      "assembled": [],
+      "bench": []
+    },
+    {
+      "refdes": "RV1",
+      "part": "ptv09a-4025f-b103",
+      "role": "RV1 ATTEN +/-",
+      "quantity": 1,
+      "dnp": false,
+      "side": "top",
+      "assembly": "hand",
+      "supplier": "LCSC",
+      "orderCode": "C7262626",
+      "sourcingDate": "2026-12-19",
+      "status": "verified",
+      "substitution": "held",
+      "alternates": [],
+      "assembled": [],
+      "bench": []
+    },
+    {
+      "refdes": "RV2",
+      "part": "ptv09a-4025f-b103",
+      "role": "RV2 OFFSET",
+      "quantity": 1,
+      "dnp": false,
+      "side": "top",
+      "assembly": "hand",
+      "supplier": "LCSC",
+      "orderCode": "C7262626",
+      "sourcingDate": "2026-12-19",
+      "status": "verified",
+      "substitution": "held",
+      "alternates": [],
+      "assembled": [],
+      "bench": []
+    },
+    {
+      "refdes": "U1",
+      "part": "opa4197ipwr",
+      "role": "input buffers and +/-5 V references",
+      "quantity": 1,
+      "dnp": false,
+      "side": "bottom",
+      "assembly": "machine",
+      "supplier": "LCSC",
+      "orderCode": "C2057327",
+      "sourcingDate": "2026-12-17",
+      "status": "verified",
+      "substitution": "held",
+      "alternates": [],
+      "assembled": [],
+      "bench": []
+    },
+    {
+      "refdes": "U2",
+      "part": "opa4197ipwr",
+      "role": "attenuverter, manual buffer, summer, sign restore",
+      "quantity": 1,
+      "dnp": false,
+      "side": "bottom",
+      "assembly": "machine",
+      "supplier": "LCSC",
+      "orderCode": "C2057327",
+      "sourcingDate": "2026-12-17",
+      "status": "verified",
+      "substitution": "held",
+      "alternates": [],
+      "assembled": [],
+      "bench": []
+    },
+    {
+      "refdes": "U3",
+      "part": "opa4197ipwr",
+      "role": "output driver and magnitude lights",
+      "quantity": 1,
+      "dnp": false,
+      "side": "bottom",
+      "assembly": "machine",
+      "supplier": "LCSC",
+      "orderCode": "C2057327",
+      "sourcingDate": "2026-12-17",
+      "status": "verified",
+      "substitution": "held",
+      "alternates": [],
+      "assembled": [],
+      "bench": []
+    },
+    {
+      "refdes": "U4",
+      "part": "lm393bipwr",
+      "role": "CLIP window comparator",
+      "quantity": 1,
+      "dnp": false,
+      "side": "bottom",
+      "assembly": "machine",
+      "supplier": "LCSC",
+      "orderCode": "C2869777",
+      "sourcingDate": "2026-12-17",
+      "status": "verified",
+      "substitution": "held",
+      "alternates": [],
+      "assembled": [],
+      "bench": []
+    },
+    {
+      "refdes": "U5",
+      "part": "tmux7412frrpr",
+      "role": "jack fault protection",
+      "quantity": 1,
+      "dnp": false,
+      "side": "bottom",
+      "assembly": "machine",
+      "supplier": "LCSC",
+      "orderCode": "C2982617",
+      "sourcingDate": "2026-12-17",
+      "status": "verified",
+      "substitution": "held",
+      "alternates": [],
+      "assembled": [],
+      "bench": []
+    },
+    {
+      "refdes": "U6",
+      "part": "ref5050aidgkr",
+      "role": "REF5 source",
+      "quantity": 1,
+      "dnp": false,
+      "side": "bottom",
+      "assembly": "machine",
+      "supplier": "LCSC",
+      "orderCode": "C194571",
+      "sourcingDate": "2026-12-17",
+      "status": "verified",
+      "substitution": "held",
+      "alternates": [],
+      "assembled": [],
+      "bench": []
+    }
+  ]
+}
