@@ -33,7 +33,8 @@
         "fact-opa4197idr-lcsc-identity",
         "fact-opa4197idr-procurement",
         "fact-opa4197idr-selection",
-        "fact-opa4197idr-mechanical-fit"
+        "fact-opa4197idr-mechanical-fit",
+        "fact-opa4197idr-rejection"
       ],
       "interaction_ids": [
         "int-opa4197idr-package-swap"
