@@ -326,7 +326,7 @@ def self_test():
     expect('3U a Qty that disagrees with the designators', v3['bom'], sub(r'^(4\.7u 50V X7R,C3,[^\n]*?,Samsung Electro-Mechanics),1,', r'\1,2,'), 'Qty')
     expect('3U a non-integer Qty', v3['bom'], sub(r'^(4\.7u 50V X7R,C3,[^\n]*?,Samsung Electro-Mechanics),1,', r'\1,one,'), 'Qty')
     expect('3U a BOM MPN that disagrees with the inventory', v3['bom'], lambda t: t.replace(',CL31B475KBHNNNE,', ',CL31B475KBHNNNX,', 1), 'MPN')
-    expect('3U a BOM manufacturer that disagrees with the inventory', v3['bom'], lambda t: t.replace('C0603C102J5GACTU,KEMET,', 'C0603C102J5GACTU,Kemet Corp,', 1), 'Manufacturer')
+    expect('3U a BOM manufacturer that disagrees with the inventory', v3['bom'], lambda t: t.replace('CL10C102JB8NNNC,Samsung Electro-Mechanics,', 'CL10C102JB8NNNC,Samsung,', 1), 'Manufacturer')
     expect('3U a BOM side that disagrees with the board', v3['bom'], sub(r'^(4\.7u 50V X7R,C3,[^\n]*),bottom,SMD', r'\1,top,SMD'), 'side')
     expect('an inventory code where the BOM and schematic are blank', INVENTORY,
            lambda t: t.replace('"mpn": "WQP518MA",\n      "manufacturer": "Qingpu",\n      "lcsc": ""',

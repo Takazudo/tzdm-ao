@@ -108,6 +108,33 @@
       "negative": [
         "unrelated part ZZ-618233 outside this project"
       ]
+    },
+    {
+      "route_id": "route-cl10c102jb8nnnc",
+      "record_id": "rec-cl10c102jb8nnnc",
+      "aliases": {
+        "mpn": [
+          "CL10C102JB8NNNC"
+        ],
+        "lcsc": [
+          "C163508"
+        ],
+        "manufacturer": [
+          "Samsung Electro-Mechanics"
+        ],
+        "function": [
+          "1 nF C0G output loop compensation capacitor"
+        ]
+      },
+      "positive": [
+        "CL10C102JB8NNNC",
+        "Samsung Electro-Mechanics CL10C102JB8NNNC",
+        "1 nF C0G output loop compensation capacitor CL10C102JB8NNNC",
+        "C163508"
+      ],
+      "negative": [
+        "unrelated part ZZ-480771 outside this project"
+      ]
     }
   ]
 }

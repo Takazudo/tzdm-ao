@@ -43,7 +43,9 @@ PARTS = {
     'C1U': ('1u 50V X5R', 'C0603', 'CL10A105KB8NNNC', 'Samsung Electro-Mechanics', 'C15849'),
     'C4U7': ('4.7u 50V X7R', 'C1206', 'CL31B475KBHNNNE', 'Samsung Electro-Mechanics', 'C51205'),
     'C10U': ('10u 50V X5R', 'C1206', 'CL31A106KBHNNNE', 'Samsung Electro-Mechanics', 'C13585'),
-    'C1N_C0G': ('1n 50V C0G', 'C0603', 'C0603C102J5GACTU', 'KEMET', 'C2181873'),
+    # BOM review 2026-12-21: Samsung CL10C102JB8NNNC C163508 replaces KEMET C0603C102J5GACTU C2181873 (JLCPCB minimum
+    # purchase 179); same 1 nF 50 V C0G +/-5 % rows and 0603 land.
+    'C1N_C0G': ('1n 50V C0G', 'C0603', 'CL10C102JB8NNNC', 'Samsung Electro-Mechanics', 'C163508'),
     'C10P_C0G': ('10p 50V C0G', 'C0603', 'CC0603JRNPO9BN100', 'YAGEO', 'C106245'),
     'C22P_C0G': ('22p 50V C0G', 'C0603', 'CC0603JRNPO9BN220', 'YAGEO', 'C105620'),
     'SS14': ('SS14', 'SMA', 'SS14-E3/61T', 'Vishay', 'C47460'),

@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "status": "A14 planning study, updated by A17 (#39), A18 (#40), A21 (#56) and A22 (#57): adopted lines are current BOM lines; remaining candidates are not adopted. Not a quotation, order or fabrication authorization.",
+ "status": "A14 planning study, updated by A17 (#39), A18 (#40), A21 (#56), A22 (#57) and the 2026-12-21 BOM review: adopted lines are current BOM lines; remaining candidates are not adopted. Not a quotation, order or fabrication authorization.",
  "evidence": {
   "opa4991": {
    "url": "https://www.ti.com/lit/ds/symlink/opa4991.pdf",
@@ -256,30 +256,15 @@
    "note": "A22 (#57) adopted YAGEO CC0603KRX7R9BB104 C14663 (Basic) in place of Murata GRM188R71H104KA93D C77055 (Extended), which Murata lists as plannedDiscontinue with only the 0402 GRM155R71H104KE14# as alternative (A21 #56).",
    "candidates": []
   },
-  "line-c0603c102j5gactu": {
+  "line-cl10c102jb8nnnc": {
    "role": "C6: output loop compensation (1 nF C0G across R18)",
    "lifecycle": {
     "status": "not checked",
-    "basis": "no manufacturer lifecycle source retrieved"
+    "basis": "no Samsung lifecycle source retrieved"
    },
-   "action": "replace-candidate",
-   "note": "Stock 676 but JLCPCB minimum purchase 179, so each order buys at least 179.",
-   "candidates": [
-    {
-     "mpn": "0603CG102J500NT",
-     "manufacturer": "FH (Guangdong Fenghua)",
-     "lcsc": "C1636",
-     "package": "0603",
-     "positions": "C6",
-     "footprint_change": false,
-     "evidence": [],
-     "verdict": "LOW-RISK CANDIDATE: 1 nF 50 V C0G ±5 % 0603, MOQ 1. Manufacturer data sheet not retained this round.",
-     "requires": {
-      "A15": "None beyond the ±25 % compensation sensitivity already in the limits; C0G to C0G."
-     },
-     "recommended": false
-    }
-   ]
+   "action": "keep",
+   "note": "BOM review 2026-12-21 adopted Samsung CL10C102JB8NNNC C163508 (manufacturer reference sheet: 1 nF, 50 V, +/-5 %, C0G, 0603; stock 269414, minimum 1) in place of KEMET C0603C102J5GACTU C2181873, whose JLCPCB minimum purchase of 179 made each order buy at least 179. FH 0603CG102J500NT C1636 (A14 low-risk candidate) was not taken because no manufacturer data sheet is retained for it.",
+   "candidates": []
   }
  },
  "opamp_study": {

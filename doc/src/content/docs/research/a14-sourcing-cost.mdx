@@ -1,6 +1,6 @@
 ---
 title: "A14 sourcing and cost"
-description: "JLCPCB stock, price and assembly-fee study for both variants, with ranked candidates for A17, and the figures after A17 and A18 adopted six of them, A21 recommended two more and A22 fitted them."
+description: "JLCPCB stock, price and assembly-fee study for both variants, with ranked candidates for A17, and the figures after A17 and A18 adopted six of them, A21 recommended two more, A22 fitted them and the 2026-12-21 BOM review swapped C6."
 sidebar_position: 20
 ---
 
@@ -8,7 +8,26 @@ This is an engineering study for [A14](https://github.com/Takazudo/tzdm-ao/issue
 
 The reproducible data lives in `verification/sourcing/`. `catalog_fetch.py` takes the dated catalogue, published-fee and TI-lifecycle snapshot (`catalog.json`). `policy.json` holds the authored roles, candidates and verdicts. The offline `cost.py` writes the [full report](https://github.com/Takazudo/tzdm-ao/blob/main/verification/sourcing/cost.md) and `cost.json`, and CI runs `cost.py --check` and `test_cost.py`.
 
-## A22 fitted the A21 parts and the soft-start; SOIC is rejected
+## The 2026-12-21 BOM review fitted Samsung CL10C102JB8NNNC at C6 and keeps two lines on pre-order
+
+A review of every line for a cheaper or better-stocked JLCPCB alternative found one clear win. Samsung CL10C102JB8NNNC C163508 replaces KEMET C0603C102J5GACTU C2181873 at C6. It has the same 1 nF 50 V C0G ±5 % rows and the same 0603 land, and it drops the KEMET line's 179-piece minimum purchase. Stock and prices come from the catalogue on 2026-12-21.
+
+ACASA1003U1003P1AT and FRC32C2B2R2JTP stay on pre-order. No 100 kΩ four-element matched array and no chip fusible resistor is stocked by any maker. Discrete 0.05 % resistors would exceed the ratio allocation (about 44 mV against 35.04 mV) and need a re-layout. The cheaper ACASN1002S1002P1AT grade would use up the REFN5 margin. Moving stocked passives to the Basic library saves under a cent each, because Standard PCBA charges the same feeder fee for Basic and Extended parts.
+
+| BOM | Order | Known total | Known per target board | Unavailable items |
+|---|---|---|---|---|
+| Current | 1U, 5 boards | \$417.75 | \$83.55 | 7 |
+| Current | 3U, 5 boards | \$369.97 | \$73.99 | 7 |
+| Current | Combined, 5 + 5 | \$665.94 | \$66.59 | 8 |
+| Current | Combined, 25 + 25 | \$2,244.23 | \$44.88 | 8 |
+| SOIC (rejected) | 1U, 5 boards | \$296.59 | \$59.32 | 7 |
+| SOIC (rejected) | 3U, 5 boards | \$268.99 | \$53.80 | 7 |
+| SOIC (rejected) | Combined, 5 + 5 | \$455.19 | \$45.52 | 8 |
+| SOIC (rejected) | Combined, 25 + 25 | \$1,323.16 | \$26.46 | 8 |
+
+The three fitted OPA4197IPWR now cost \$26.72 / \$24.41 per board at 5 / 25 boards per format, a cent more than in A14. The two cheaper op-amp routes stay rejected: OPA4197IDR does not fit, and OPA4991IPWR failed the A15 U3 phase-margin gate.
+
+## A22 fitted the A21 parts and the soft-start; SOIC is rejected (superseded by the BOM review)
 
 [A22](https://github.com/Takazudo/tzdm-ao/issues/57) fitted YAGEO CC0603KRX7R9BB104 C14663 on the ten 100 nF decouplers and Diodes 1N4148W-7-F C83528 on the twelve bridge diodes. It also placed the [A20](https://github.com/Takazudo/tzdm-ao/issues/55) soft-start on both boards: AO3401A C15127, AO3400A C20917 and ten 0603 passives. "Proposed" now equals "Current". OPA4197IDR is rejected, because three SOIC-14 bodies do not fit the 3U card at its width. The "SOIC (rejected)" rows below are kept for comparison only. Each board now has 39 BOM lines and 103 placements. Stock and prices come from the catalogue on 2026-12-20.
 

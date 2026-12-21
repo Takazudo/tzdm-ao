@@ -117,6 +117,20 @@
       "verdict": "CONFIRMED - distributor identity only",
       "depends_on": [],
       "expression": ""
+    },
+    {
+      "fact_id": "fact-c0603c102j5gactu-rejection",
+      "record_id": "rec-c0603c102j5gactu",
+      "source_id": "src-c0603c102j5gactu-project",
+      "class": "PROJECT_STATE",
+      "value": "Rejected for C6; replaced by Samsung CL10C102JB8NNNC C163508 (line-cl10c102jb8nnnc) in the 2026-12-21 BOM review because C2181873 has a JLCPCB minimum purchase of 179 (about $0.90 per board on a 5-per-format order) while the Samsung part has the same 1 nF, 50 V, C0G, +/-5 % rows, the same 0603 land, 269414 in stock and a minimum of 1. Kept as preserved evidence; no fitted placements.",
+      "unit": "NONE",
+      "conditions": "Project selection decision; owner request 2026-12-21 to replace parts with cheaper, better-stocked JLCPCB alternatives.",
+      "locator": "Section PARTS row C1N_C0G and its BOM review comment",
+      "provenance": "PROJECT-CHOICE",
+      "verdict": "NOT APPLICABLE",
+      "depends_on": [],
+      "expression": ""
     }
   ]
 }

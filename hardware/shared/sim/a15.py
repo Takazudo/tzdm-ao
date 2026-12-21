@@ -23,6 +23,7 @@ import argparse
 import csv
 import json
 import math
+import os
 import shutil
 import sys
 import time
@@ -84,7 +85,11 @@ def opa2991_lib(noise=False):
     if n != 1:
         raise SystemExit(f'OPA2991 patch matched {n} times, expected 1')
     out = f.with_suffix('.noise.lib' if noise else '.conv.lib')
-    out.write_text(f"* Patched copy of {OPA2991['file']} (sha256 {OPA2991['file_sha256']}), see a15.py\n" + text, encoding='latin-1')
+    # Parallel workers call this while others' ngspice runs read the file; an in-place rewrite let one deck read a
+    # truncated library ("Mismatch of .subckt ... .ends"). Write a per-process copy and swap it in atomically.
+    tmp = out.with_name(f'{out.name}.{os.getpid()}.tmp')
+    tmp.write_text(f"* Patched copy of {OPA2991['file']} (sha256 {OPA2991['file_sha256']}), see a15.py\n" + text, encoding='latin-1')
+    os.replace(tmp, out)
     return out
 
 

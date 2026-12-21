@@ -238,6 +238,43 @@
         "fact-cl10b103kb8nnnc-dc-bias-rail-max",
         "fact-cl10b103kb8nnnc-typ-eff-rail-max"
       ]
+    },
+    {
+      "coverage_id": "cov-cl10c102jb8nnnc-identity",
+      "record_id": "rec-cl10c102jb8nnnc",
+      "domain": "identity",
+      "status": "COVERED",
+      "reason": "Manufacturer and exact orderable confirmed on the manufacturer reference sheet; LCSC order identity confirmed on the distributor listing.",
+      "fact_ids": [
+        "fact-cl10c102jb8nnnc-manufacturer",
+        "fact-cl10c102jb8nnnc-lcsc-identity"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-cl10c102jb8nnnc-electrical-limits",
+      "record_id": "rec-cl10c102jb8nnnc",
+      "domain": "electrical-limits",
+      "status": "COVERED",
+      "reason": "Capacitance, tolerance, rated voltage and C0G temperature coefficient are primary-source confirmed; C0G has no DC-bias capacitance loss to cover.",
+      "fact_ids": [
+        "fact-cl10c102jb8nnnc-capacitance",
+        "fact-cl10c102jb8nnnc-tolerance",
+        "fact-cl10c102jb8nnnc-voltage",
+        "fact-cl10c102jb8nnnc-tcc"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-cl10c102jb8nnnc-package",
+      "record_id": "rec-cl10c102jb8nnnc",
+      "domain": "package",
+      "status": "COVERED",
+      "reason": "Body dimensions primary-source confirmed; land pattern is the KiCad stock footprint already used at C6.",
+      "fact_ids": [
+        "fact-cl10c102jb8nnnc-dimensions"
+      ],
+      "blocking_fact_ids": []
     }
   ]
 }
