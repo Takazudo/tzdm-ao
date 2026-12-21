@@ -79,6 +79,19 @@ def add_fet_copper(board):
         zone(board, N + net, pcbnew.F_Cu, [(x0, y0), (x1, y0), (x1, y1), (x0, y1)], thermal=False)
 
 
+def check_fet_copper(board):
+    """The fixed FET_COPPER rectangles must still hold each FET's F-side drain pad and fill; island removal
+    would otherwise delete the pour silently if packing moved Q1/Q2."""
+    for net, _ in FET_COPPER:
+        pads = [p for p in board.GetPads() if p.GetNetname() == N + net and p.IsOnLayer(pcbnew.F_Cu)
+                and p.GetParentFootprint().GetReference() in ('Q1', 'Q2')]
+        zones = [z for z in board.Zones() if z.GetNetname() == N + net and z.GetLayer() == pcbnew.F_Cu]
+        assert pads and len(zones) == 1, f'{net}: {len(pads)} F-side Q1/Q2 pads, {len(zones)} FET zones'
+        for p in pads:
+            assert zones[0].Outline().Contains(p.GetPosition()), f'{net} drain pad is outside FET_COPPER'
+        assert zones[0].GetFilledArea() > 0, f'{net} FET copper did not fill'
+
+
 def card_poly(x0=None, x1=None):
     a = L.CARD_X0 + EDGE_PULL if x0 is None else x0
     b = L.CARD_X0 + L.CARD_W - EDGE_PULL if x1 is None else x1
@@ -354,6 +367,7 @@ def finish(pre, out, *sessions):
     for z in board.Zones():
         z.UnFill()
     pcbnew.ZONE_FILLER(board).Fill(board.Zones())
+    check_fet_copper(board)
     # SaveBoard also writes a .kicad_pro beside the board; save in a scratch dir so the
     # generated project file next to the real board stays untouched.
     with tempfile.TemporaryDirectory() as tmp:

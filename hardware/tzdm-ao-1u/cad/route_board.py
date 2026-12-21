@@ -698,6 +698,7 @@ def remove_spurs(board):
                     or board.GetConnectivity().GetUnconnectedCount(False) > open_before):
                 board.Add(t)
                 continue
+            _REMOVED.append(t)
             gone.append((net, t.GetClass()[4:].lower(), round(pcbnew.ToMM(t.GetLength()), 3)))
             changed = True
         if not changed:
