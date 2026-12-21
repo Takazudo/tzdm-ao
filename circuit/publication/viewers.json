@@ -11,7 +11,7 @@
       "route": "viewer/tzdm-ao-1u/",
       "info": [
         ["Format", "Intellijel 1U, 14HP"],
-        ["Revision", "A18 board (14HP, A18 decoupler-group placement, AGND plane on In2), silk \"rev A18\"; the KiCad title blocks carry no revision field. Status: physical hold"],
+        ["Revision", "A22 board (14HP, A22 re-pack with the soft-start, AGND plane on In2), silk \"rev A18\"; the KiCad title blocks carry no revision field. Status: physical hold"],
         ["Panel", "70.80 × 39.65 mm, 1.6 mm FR-4, 13 NPTH holes"],
         ["Board", "70.00 × 21.60 mm, 4 layers, 0.8 mm"],
         ["Board front face behind panel rear", "9.0 mm (jack body seat)"],
@@ -38,8 +38,8 @@
               "role": "assembly",
               "source": "hardware/tzdm-ao-1u/cad/fab/3d/tzdm-ao-1u-assembly.glb",
               "publish": "viewer/tzdm-ao-1u/tzdm-ao-1u-assembly.glb",
-              "sha256": "c67c3b1db29cb802181e8af9812202c232df2f2ecfa01430a7ab0cb18ba5214d",
-              "bytes": 2914096,
+              "sha256": "a8963da40ea8868c1620d377823ae700b40f5b356522aef89d607c3dd1dda968",
+              "bytes": 3120248,
               "entry": ["models", "tzdm-ao-1u-assembly.glb"],
               "fields": { "sha256": "sha256", "bytes": "bytes" },
               "sources": {
@@ -60,8 +60,8 @@
               "role": "board",
               "source": "hardware/tzdm-ao-1u/cad/fab/3d/tzdm-ao-1u-board.glb",
               "publish": "viewer/tzdm-ao-1u/tzdm-ao-1u-board.glb",
-              "sha256": "d8f3c03c2b05ab4d7bef05b15e34a784d6487756a43cf99dcea1a4a0f41b4206",
-              "bytes": 3373172,
+              "sha256": "46765a428268529a790feefbc72356470b0b5cd626427e46d4c1c36659eee45e",
+              "bytes": 3567648,
               "entry": ["models", "tzdm-ao-1u-board.glb"],
               "fields": { "sha256": "sha256", "bytes": "bytes" },
               "sources": { "source_sha256": "hardware/tzdm-ao-1u/cad/tzdm-ao-1u.kicad_pcb" }
@@ -99,7 +99,7 @@
         {
           "source": "hardware/tzdm-ao-1u/cad/fab/renders/board-front.png",
           "publish": "viewer/tzdm-ao-1u/board-front.png",
-          "sha256": "c2c11013a3fbe54f54935752efffcf8436cb4fca320faadc813d5601ee569658",
+          "sha256": "2e3a0b826b870d9f1210eaad8cf9bcb7ff4245d49b7757fbf1fdc507115abafd",
           "entry": ["renders", "board-front"],
           "width": 1568,
           "height": 536,
@@ -108,7 +108,7 @@
         {
           "source": "hardware/tzdm-ao-1u/cad/fab/renders/board-rear.png",
           "publish": "viewer/tzdm-ao-1u/board-rear.png",
-          "sha256": "921272649d7cbbbeb958bbcf33c4ba875dd7879e5d71320c4b96e6a6cef874d5",
+          "sha256": "3b79f96a0ef5a8afd24f5f7de5d85a5033d0290c0b82e126f6e6c75c2c8b6e00",
           "entry": ["renders", "board-rear"],
           "width": 1568,
           "height": 536,
@@ -123,7 +123,7 @@
       "route": "viewer/tzdm-ao-3u/",
       "info": [
         ["Format", "Eurorack 3U, 4HP"],
-        ["Revision", "Card A18 (U1 beside the jacks, re-routed in A18), panel A5 (KiCad title blocks). Status: physical hold"],
+        ["Revision", "Card A22 (U1 beside the jacks, soft-start added and re-routed in A22), panel A5 (KiCad title blocks). Status: physical hold"],
         ["Panel", "20.00 × 128.50 mm, 1.6 mm FR-4, black mask, all openings NPTH"],
         ["Card", "19.20 × 108.00 mm, 4 layers, 0.8 mm"],
         ["Card front face behind panel rear", "9.0 mm (jack body seat)"],
@@ -149,8 +149,8 @@
               "role": "assembly",
               "source": "hardware/tzdm-ao-3u/cad/assembly/tzdm-ao-3u-assembly.glb",
               "publish": "viewer/tzdm-ao-3u/tzdm-ao-3u-assembly.glb",
-              "sha256": "1771a6e862a10e03811a917a7e871fdb7ff62eb8e2941f6c8d4a9efa802dfa6d",
-              "bytes": 2760148,
+              "sha256": "3ecb2c880ba5cc1198bfe8e0690d7ef78a92ee3b47755e7b6cfe7f40c958db07",
+              "bytes": 2966092,
               "manifest": "hardware/tzdm-ao-3u/cad/assembly/manifest.json",
               "entry": ["assembly"],
               "fields": { "sha256": "sha256", "bytes": "bytes" },
@@ -172,8 +172,8 @@
               "role": "card",
               "source": "hardware/tzdm-ao-3u/cad/fab/3d/tzdm-ao-3u-card-viewer.glb",
               "publish": "viewer/tzdm-ao-3u/tzdm-ao-3u-card-viewer.glb",
-              "sha256": "5eb63f8c714fe7af0e790d8709f72b90302763c58de931d031e44c0577b0d3db",
-              "bytes": 3613952,
+              "sha256": "8427c4f5681d28081e0242895a28f092cf7b97c93d82d00c5919b8116dfc5c5c",
+              "bytes": 3937880,
               "entry": ["card"],
               "fields": { "sha256": "viewer_glb_sha256", "bytes": "viewer_glb_bytes", "name": "viewer_glb" },
               "sources": { "source_sha256": "hardware/tzdm-ao-3u/cad/tzdm-ao-3u.kicad_pcb" }
@@ -182,7 +182,7 @@
               "role": "panel",
               "source": "hardware/tzdm-ao-3u/cad/fab/3d/tzdm-ao-3u-panel-viewer.glb",
               "publish": "viewer/tzdm-ao-3u/tzdm-ao-3u-panel-viewer.glb",
-              "sha256": "5ed31f3cccb2e1e813d3d7bad52850c4eeec4b9d477b1497da13bfd1acc949c9",
+              "sha256": "d66354efbc52fc82f328b393fbd190f090f38b5d3b6afcd7addb56a8b94c30e8",
               "bytes": 212108,
               "entry": ["panel"],
               "fields": { "sha256": "viewer_glb_sha256", "bytes": "viewer_glb_bytes", "name": "viewer_glb" },
@@ -195,7 +195,7 @@
         {
           "source": "hardware/tzdm-ao-3u/cad/fab/render/card-iso.png",
           "publish": "viewer/tzdm-ao-3u/card-iso.png",
-          "sha256": "44ae4a32658055ecfb967e5f9d8e6d3f86f4c2500ae6b3dc124736f78d70fef3",
+          "sha256": "21283fe5b9b19a2cff89836dd48330027084a4a3222db66618ddb24c4bfdf2a0",
           "width": 1176,
           "height": 1176,
           "alt": "KiCad isometric render of the 4HP card front, with the shared WRL boxes for the pots and jacks."
@@ -211,7 +211,7 @@
         {
           "source": "hardware/tzdm-ao-3u/cad/fab/render/card-rear.png",
           "publish": "viewer/tzdm-ao-3u/card-rear.png",
-          "sha256": "03c159e8e1bdf12e9a8e01162e26bb6232a328299fcc1433a6e9058f9ca4434b",
+          "sha256": "da62c64f4b40bc3c9dd75ca34e73c5ed4ea033683e1c1be8b2bc56b20e86a54a",
           "width": 592,
           "height": 1568,
           "alt": "KiCad render of the card rear with the ICs and the J4 power header."
