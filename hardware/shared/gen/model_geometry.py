@@ -844,9 +844,8 @@ def package_mesh(part, asm, cache):
     x = part['x'] + lx * c + ly * s
     z = part['y'] - lx * s + ly * c
     y = asm['cfg']['board_t'] + h if part['side'] == 'F' else -h
+    # B side negates both local y and height: two mirrors, so the face winding stays outward.
     m.vertices = np.column_stack([x, y, z]) / 1000.0
-    if part['flipped']:
-        m.invert()  # the B-side mirror reverses the winding
     return m
 
 
