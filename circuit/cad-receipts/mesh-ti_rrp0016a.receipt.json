@@ -1,0 +1,96 @@
+{
+  "receipt_version": 1,
+  "identity": {
+    "asset_id": "mesh-ti_rrp0016a",
+    "record_id": null,
+    "manufacturer": null,
+    "mpn": null,
+    "package": "TI_RRP0016A",
+    "variant_notes": "KiCad library package model for display (KiCad has no RRP0016A model; generic 4 x 4 mm 16-pin 0.65 pitch QFN with a 2.5 mm pad (TI RRP is a 0.8 mm max WQFN with a 2.6 mm pad)); not the exact part"
+  },
+  "acquisition": {
+    "provider": "KiCad official 3D library 10.0.9",
+    "library_release_tag": "10.0.9",
+    "source_url": "https://gitlab.com/kicad/libraries/kicad-packages3D/-/raw/10.0.9/Package_DFN_QFN.3dshapes/QFN-16-1EP_4x4mm_P0.65mm_EP2.5x2.5mm.step",
+    "acquired_on": "2026-12-21",
+    "original_filenames": [
+      "QFN-16-1EP_4x4mm_P0.65mm_EP2.5x2.5mm.step"
+    ],
+    "sha256": {
+      "KiCad 10.0.9 packages3D Package_DFN_QFN.3dshapes/QFN-16-1EP_4x4mm_P0.65mm_EP2.5x2.5mm.step": "3c723730b2db4946dd25b21e3b82366e58658982db93224fa06e336eb69482e2"
+    }
+  },
+  "representation": {
+    "files": [
+      "hardware/shared/models/kicad-packages/TI_RRP0016A.glb"
+    ],
+    "formats": [
+      "glb (vertex-coloured triangle mesh)",
+      "step (external, not committed)"
+    ],
+    "units": "mm (footprint frame: x = KiCad x, z = KiCad y, y = height above the mounting face)",
+    "original_paths": [
+      "Package_DFN_QFN.3dshapes/QFN-16-1EP_4x4mm_P0.65mm_EP2.5x2.5mm.step"
+    ]
+  },
+  "fidelity": {
+    "class": "family",
+    "reason": "Generic KiCad library package model. It shows the package shape on the 3D pages; it is not proven for the fitted part, and every fit check uses the courtyard envelope.",
+    "evidence": [
+      "KiCad has no RRP0016A model; generic 4 x 4 mm 16-pin 0.65 pitch QFN with a 2.5 mm pad (TI RRP is a 0.8 mm max WQFN with a 2.6 mm pad)",
+      "STEP bounds after conversion [[-2.0, 0.0, -2.0], [2.0, 0.77, 2.0]]"
+    ]
+  },
+  "derivation": {
+    "derived": true,
+    "input_sha256": {
+      "Package_DFN_QFN.3dshapes/QFN-16-1EP_4x4mm_P0.65mm_EP2.5x2.5mm.step": "3c723730b2db4946dd25b21e3b82366e58658982db93224fa06e336eb69482e2"
+    },
+    "tool": "hardware/shared/gen/package_meshes.py (kicad-cli pcb export glb on a one-footprint board)",
+    "tool_version": "kicad-cli 10.0.9",
+    "parameters": {
+      "board_top_mm": 0.73
+    },
+    "output_sha256": {
+      "TI_RRP0016A.glb": "94ba607e131eed25b258575aa7c94ba4c2e860c08de03ece9c0648ccf78ee947"
+    }
+  },
+  "cad_use": {
+    "symbol": null,
+    "footprint": "tzdm-ao:TI_RRP0016A",
+    "model_path": null,
+    "transform": {
+      "offset": [
+        "0",
+        "0",
+        "0"
+      ],
+      "rotation": [
+        "0",
+        "0",
+        "0"
+      ],
+      "scale": [
+        "1",
+        "1",
+        "1"
+      ]
+    },
+    "seating_plane": "y = 0 at the mounting face; placement as model_geometry.kicad_xform"
+  },
+  "checks": {
+    "performed": [
+      "STEP sha256 pinned to the KiCad tag",
+      "no geometry below the mounting face"
+    ],
+    "remaining_physical_checks": [
+      "none claimed; display only"
+    ]
+  },
+  "publication": {
+    "preview_selected": false,
+    "download_published": false,
+    "permitted_scope": "shown inside the variant assembly GLBs on the 3D viewer pages, labelled as KiCad library package models"
+  },
+  "licence": "KiCad libraries licence (CC-BY-SA 4.0 with the KiCad exception for generated design files): https://www.kicad.org/libraries/license/"
+}

@@ -36,7 +36,7 @@ export function layerOf(material) {
 }
 
 // Assembly part nodes are named REF~feature~group~fidelity by hardware/shared/gen/model_geometry.py.
-export const ASSEMBLY_NODE = /^([A-Z]+\d+)~([A-Za-z0-9-]+)~(front|rear|hardware|harness)~(derived|envelope)$/;
+export const ASSEMBLY_NODE = /^([A-Z]+\d+)~([A-Za-z0-9-]+)~(front|rear|hardware|harness)~(derived|family|envelope)$/;
 
 // node index -> [part group, layer group]; every mesh node must be classified, or the build stops.
 export function classify(json, model, file, placement) {
@@ -178,7 +178,7 @@ function missingParts(variant) {
 }
 
 const PARTS = { board: 'Board', card: 'Card', panel: 'Panel', front: 'Panel-side parts', rear: 'Rear-side parts', hardware: 'Jack nuts and washers (trial)', harness: 'Mated 10-pin IDC socket (Würth envelope) and cable bend (trial)' };
-const LAYERS = { substrate: 'Board substrate', mask: 'Solder mask', silk: 'Silkscreen', pads: 'Exposed pads', derived: 'Drawing-derived part geometry (not vendor CAD)', envelope: 'Labelled envelopes (courtyard or trial size)' };
+const LAYERS = { substrate: 'Board substrate', mask: 'Solder mask', silk: 'Silkscreen', pads: 'Exposed pads', derived: 'Drawing-derived part geometry (not vendor CAD)', family: 'KiCad library package models (generic package, not the exact part)', envelope: 'Labelled envelopes (courtyard or trial size)' };
 
 function page(spec, variant, config) {
   const url = `${spec.site}/${variant.route}`;
@@ -320,7 +320,7 @@ function selfTest(spec) {
     console.log(`PASS rejects ${label}`);
   };
   const partNode = (j) => j.nodes.find((n) => ASSEMBLY_NODE.test(n.name ?? ''));
-  rejects('an unlabelled fidelity class', (j) => { const n = partNode(j); n.name = n.name.replace(/~(derived|envelope)$/, '~exact-vendor'); }, /unknown node/);
+  rejects('an unlabelled fidelity class', (j) => { const n = partNode(j); n.name = n.name.replace(/~(derived|family|envelope)$/, '~exact-vendor'); }, /unknown node/);
   rejects('a part node on the wrong side', (j) => { const n = j.nodes.find((m) => /~front~/.test(m.name ?? '')); n.name = n.name.replace('~front~', '~rear~'); }, /wrong side/);
   rejects('a part without any model node', (j) => { const ref = partNode(j).name.split('~')[0]; j.nodes.forEach((n) => { if ((n.name ?? '').startsWith(ref + '~')) n.name = 'board'; }); }, /without a model|has layer/);
 }

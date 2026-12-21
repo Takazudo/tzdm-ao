@@ -825,6 +825,30 @@ def node_name(part, f):
     return f"{part['ref']}~{f['name']}~{f['group']}~{f['fid']}"
 
 
+def package_mesh(part, asm, cache):
+    """KiCad library package mesh (package_meshes.py) placed like the footprint, or None. Display only: the fit
+    checks keep the courtyard envelope this replaces in the GLB."""
+    import package_meshes as PM
+    if part['fp'] not in cache:
+        cache[part['fp']] = PM.load(part['fp'])
+    base = cache[part['fp']]
+    if base is None:
+        return None
+    m = base.copy()
+    v = np.array(m.vertices, dtype=float)
+    lx, h, ly = v[:, 0], v[:, 1], v[:, 2]
+    if part['flipped']:
+        ly = -ly
+    a = math.radians(part['rot'])
+    c, s = round(math.cos(a), 12), round(math.sin(a), 12)
+    x = part['x'] + lx * c + ly * s
+    z = part['y'] - lx * s + ly * c
+    y = asm['cfg']['board_t'] + h if part['side'] == 'F' else -h
+    # B side negates both local y and height: two mirrors, so the face winding stays outward.
+    m.vertices = np.column_stack([x, y, z]) / 1000.0
+    return m
+
+
 def kicad_glb(pcb, out, silk=False):
     import trimesh
     args = ['kicad-cli', 'pcb', 'export', 'glb', '-f', '--no-components', '--include-pads', '--include-soldermask']
@@ -852,9 +876,11 @@ def write_glb(asm, out_glb):
             g.apply_translation([0, off, 0])
             scene.add_geometry(g, geom_name='panel')
     names = []
+    cache = {}
     for p, f in flat(asm):
-        name = node_name(p, f)
-        scene.add_geometry(feature_mesh(p, f, asm), geom_name=name, node_name=name)
+        mesh = package_mesh(p, asm, cache) if f.get('courtyard') else None
+        name = node_name(p, f | {'fid': 'family'} if mesh is not None else f)
+        scene.add_geometry(mesh if mesh is not None else feature_mesh(p, f, asm), geom_name=name, node_name=name)
         names.append(name)
     if len(set(names)) != len(names):
         raise SystemExit('duplicate model node names')

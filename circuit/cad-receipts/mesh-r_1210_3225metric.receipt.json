@@ -1,0 +1,96 @@
+{
+  "receipt_version": 1,
+  "identity": {
+    "asset_id": "mesh-r_1210_3225metric",
+    "record_id": null,
+    "manufacturer": null,
+    "mpn": null,
+    "package": "R_1210_3225Metric",
+    "variant_notes": "KiCad library package model for display (generic 1210 chip resistor); not the exact part"
+  },
+  "acquisition": {
+    "provider": "KiCad official 3D library 10.0.9",
+    "library_release_tag": "10.0.9",
+    "source_url": "https://gitlab.com/kicad/libraries/kicad-packages3D/-/raw/10.0.9/Resistor_SMD.3dshapes/R_1210_3225Metric.step",
+    "acquired_on": "2026-12-21",
+    "original_filenames": [
+      "R_1210_3225Metric.step"
+    ],
+    "sha256": {
+      "KiCad 10.0.9 packages3D Resistor_SMD.3dshapes/R_1210_3225Metric.step": "44b152a107ee844595f54f1205cd4e0e37cebb9635affbe45f530daada41d245"
+    }
+  },
+  "representation": {
+    "files": [
+      "hardware/shared/models/kicad-packages/R_1210_3225Metric.glb"
+    ],
+    "formats": [
+      "glb (vertex-coloured triangle mesh)",
+      "step (external, not committed)"
+    ],
+    "units": "mm (footprint frame: x = KiCad x, z = KiCad y, y = height above the mounting face)",
+    "original_paths": [
+      "Resistor_SMD.3dshapes/R_1210_3225Metric.step"
+    ]
+  },
+  "fidelity": {
+    "class": "family",
+    "reason": "Generic KiCad library package model. It shows the package shape on the 3D pages; it is not proven for the fitted part, and every fit check uses the courtyard envelope.",
+    "evidence": [
+      "generic 1210 chip resistor",
+      "STEP bounds after conversion [[-1.6, 0.0, -1.25], [1.6, 0.55, 1.25]]"
+    ]
+  },
+  "derivation": {
+    "derived": true,
+    "input_sha256": {
+      "Resistor_SMD.3dshapes/R_1210_3225Metric.step": "44b152a107ee844595f54f1205cd4e0e37cebb9635affbe45f530daada41d245"
+    },
+    "tool": "hardware/shared/gen/package_meshes.py (kicad-cli pcb export glb on a one-footprint board)",
+    "tool_version": "kicad-cli 10.0.9",
+    "parameters": {
+      "board_top_mm": 0.73
+    },
+    "output_sha256": {
+      "R_1210_3225Metric.glb": "a16d05d4693d6728674dea5fabd443fca4e5ede1c2388d12d03ad89c29adb35d"
+    }
+  },
+  "cad_use": {
+    "symbol": null,
+    "footprint": "tzdm-ao:R_1210_3225Metric",
+    "model_path": null,
+    "transform": {
+      "offset": [
+        "0",
+        "0",
+        "0"
+      ],
+      "rotation": [
+        "0",
+        "0",
+        "0"
+      ],
+      "scale": [
+        "1",
+        "1",
+        "1"
+      ]
+    },
+    "seating_plane": "y = 0 at the mounting face; placement as model_geometry.kicad_xform"
+  },
+  "checks": {
+    "performed": [
+      "STEP sha256 pinned to the KiCad tag",
+      "no geometry below the mounting face"
+    ],
+    "remaining_physical_checks": [
+      "none claimed; display only"
+    ]
+  },
+  "publication": {
+    "preview_selected": false,
+    "download_published": false,
+    "permitted_scope": "shown inside the variant assembly GLBs on the 3D viewer pages, labelled as KiCad library package models"
+  },
+  "licence": "KiCad libraries licence (CC-BY-SA 4.0 with the KiCad exception for generated design files): https://www.kicad.org/libraries/license/"
+}
