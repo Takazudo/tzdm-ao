@@ -3,7 +3,11 @@
   "assets": [
     {
       "path": "favicon.svg",
-      "reason": "Site favicon shipped by the zudo-doc scaffold; not component evidence or CAD."
+      "reason": "Site favicon: approved Minimal Zero-Detent Axis mark; not component evidence or CAD."
+    },
+    {
+      "path": "img/social-card.png",
+      "reason": "Open Graph / Twitter social card for the docs site; not component evidence or CAD."
     },
     {
       "path": "viewer/tzdm-ao-1u/tzdm-ao-1u-assembly.glb",
