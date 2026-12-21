@@ -3,7 +3,6 @@
   "recordIds": [
     "rec-acasa1003u1003p1at",
     "rec-acasn1002u1002p1at",
-    "rec-c0603c102j5gactu",
     "rec-cl10a105kb8nnnc",
     "rec-cl31a106kbhnnne",
     "rec-cl31b475kbhnnne",
@@ -39,7 +38,8 @@
     "rec-cc0603krx7r9bb474",
     "rec-rc0603fr-07220kl",
     "rec-cc0603krx7r9bb104",
-    "rec-diodes-1n4148w-7-f-c83528"
+    "rec-diodes-1n4148w-7-f-c83528",
+    "rec-cl10c102jb8nnnc"
   ],
   "sourceIds": [
     "src-acasa1003u1003p1at-a2-limits",
@@ -47,7 +47,6 @@
     "src-acasn1002u1002p1at-a2-limits",
     "src-acasn1002u1002p1at-ds",
     "src-acasn1002u1002p1at-jlcpcb",
-    "src-c0603c102j5gactu-ds",
     "src-cl10a105kb8nnnc-dcbias",
     "src-cl10a105kb8nnnc-jlcpcb",
     "src-cl10a105kb8nnnc-spec",
@@ -117,7 +116,6 @@
     "src-cc0603jrnpo9bn220-project",
     "src-rc0603fr-071r2l-jlcpcb",
     "src-acasa1003u1003p1at-jlcpcb",
-    "src-c0603c102j5gactu-jlcpcb",
     "src-frc32c2b2r2jtp-jlcpcb",
     "src-bav199-7-f-sim-rev",
     "src-bav199-7-f-sot23-package",
@@ -165,12 +163,13 @@
     "src-cc0603krx7r9bb104-project",
     "src-1n4148w-7-f-ds",
     "src-1n4148w-7-f-jlcpcb",
-    "src-1n4148w-7-f-project"
+    "src-1n4148w-7-f-project",
+    "src-cl10c102jb8nnnc-spec",
+    "src-cl10c102jb8nnnc-jlcpcb"
   ],
   "linkableSourceIds": [
     "src-acasa1003u1003p1at-ds",
     "src-acasn1002u1002p1at-ds",
-    "src-c0603c102j5gactu-ds",
     "src-cl10a105kb8nnnc-dcbias",
     "src-cl10a105kb8nnnc-spec",
     "src-cl31a106kbhnnne-dcbias",
@@ -250,7 +249,8 @@
     "src-cc0603krx7r9bb104-ds",
     "src-cc0603krx7r9bb104-project",
     "src-1n4148w-7-f-ds",
-    "src-1n4148w-7-f-project"
+    "src-1n4148w-7-f-project",
+    "src-cl10c102jb8nnnc-spec"
   ],
   "documentSelections": [
     {
@@ -296,11 +296,6 @@
     {
       "recordId": "rec-rc0603fr-071r2l",
       "sourceId": "src-rc0603fr-071r2l-ds",
-      "documentKind": "datasheet"
-    },
-    {
-      "recordId": "rec-c0603c102j5gactu",
-      "sourceId": "src-c0603c102j5gactu-ds",
       "documentKind": "datasheet"
     },
     {
@@ -447,6 +442,11 @@
       "recordId": "rec-diodes-1n4148w-7-f-c83528",
       "sourceId": "src-1n4148w-7-f-ds",
       "documentKind": "datasheet"
+    },
+    {
+      "recordId": "rec-cl10c102jb8nnnc",
+      "sourceId": "src-cl10c102jb8nnnc-spec",
+      "documentKind": "specification"
     }
   ],
   "documentExceptions": [],

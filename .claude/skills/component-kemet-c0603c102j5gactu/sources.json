@@ -40,6 +40,24 @@
       "refresh_note": "Stock and price on these server-rendered pages are not deterministic across time; the hash identifies only the inspected bytes.",
       "identity_extract_sha256": "62a90bc13d3c08af46833e74195b410c1572729441db45766e76fc64ac16a3b5",
       "retained_path": ".circuit-cache/sources/src-c0603c102j5gactu-jlcpcb/document.html"
+    },
+    {
+      "source_id": "src-c0603c102j5gactu-project",
+      "record_id": "rec-c0603c102j5gactu",
+      "document_title": "AO generator specification (single maintained circuit source)",
+      "document_number": "hardware/shared/gen/spec.py",
+      "revision": "claude/project-thread-t7cgke 8ffbeff41bea67f9bca167e6f1c62364fd443f8c",
+      "document_date": "2026-12-21",
+      "authoritative_url": "https://github.com/Takazudo/tzdm-ao/blob/8ffbeff41bea67f9bca167e6f1c62364fd443f8c/hardware/shared/gen/spec.py",
+      "alternate_authoritative_url": "",
+      "retrieval_date": "2026-12-21",
+      "authority_class": "PROJECT_GENERATOR",
+      "sha256": "f36f794dca8c52217f3d31a00ddd35e85d603f57cf6bd00dfe7977d32d401552",
+      "availability": "AVAILABLE",
+      "physical_pdf_page_index": 0,
+      "printed_page_label": "not paginated",
+      "locator": "Section PARTS row C1N_C0G (now CL10C102JB8NNNC C163508) and its BOM review comment",
+      "evidence_extract": "The C1N_C0G row names Samsung CL10C102JB8NNNC C163508 with the comment that it replaces KEMET C0603C102J5GACTU C2181873 (JLCPCB minimum purchase 179) on the same 0603 land."
     }
   ]
 }

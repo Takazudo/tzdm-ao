@@ -136,6 +136,31 @@
       "open_domains": [
         "effective-capacitance-under-installed-bias"
       ]
+    },
+    {
+      "record_id": "rec-cl10c102jb8nnnc",
+      "line_id": "line-cl10c102jb8nnnc",
+      "kind": "standalone",
+      "parent_record_id": null,
+      "mpn": "CL10C102JB8NNNC",
+      "manufacturer": "Samsung Electro-Mechanics",
+      "lcsc": "C163508",
+      "package": "C0603",
+      "source_ids": [
+        "src-cl10c102jb8nnnc-spec",
+        "src-cl10c102jb8nnnc-jlcpcb"
+      ],
+      "fact_ids": [
+        "fact-cl10c102jb8nnnc-manufacturer",
+        "fact-cl10c102jb8nnnc-capacitance",
+        "fact-cl10c102jb8nnnc-tolerance",
+        "fact-cl10c102jb8nnnc-voltage",
+        "fact-cl10c102jb8nnnc-tcc",
+        "fact-cl10c102jb8nnnc-dimensions",
+        "fact-cl10c102jb8nnnc-lcsc-identity"
+      ],
+      "interaction_ids": [],
+      "open_domains": []
     }
   ]
 }

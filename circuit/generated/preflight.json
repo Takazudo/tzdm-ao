@@ -15,13 +15,13 @@
       "ao3401a",
       "apg1005sec-e-t",
       "bav199-7-f",
-      "c0603c102j5gactu",
       "cc0603jrnpo9bn100",
       "cc0603jrnpo9bn220",
       "cc0603krx7r9bb104",
       "cc0603krx7r9bb474",
       "cl10a105kb8nnnc",
       "cl10b103kb8nnnc",
+      "cl10c102jb8nnnc",
       "cl31a106kbhnnne",
       "cl31b475kbhnnne",
       "diodes-1n4148w-7-f-c83528",
@@ -84,8 +84,6 @@
       "src-bav199-7-f-sim",
       "src-bav199-7-f-sim-rev",
       "src-bav199-7-f-sot23-package",
-      "src-c0603c102j5gactu-ds",
-      "src-c0603c102j5gactu-jlcpcb",
       "src-cc0603jrnpo9bn100-ds",
       "src-cc0603jrnpo9bn100-lcsc",
       "src-cc0603jrnpo9bn100-project",
@@ -103,6 +101,8 @@
       "src-cl10b103kb8nnnc-dcbias",
       "src-cl10b103kb8nnnc-jlcpcb",
       "src-cl10b103kb8nnnc-spec",
+      "src-cl10c102jb8nnnc-jlcpcb",
+      "src-cl10c102jb8nnnc-spec",
       "src-cl31a106kbhnnne-dcbias",
       "src-cl31a106kbhnnne-jlcpcb",
       "src-cl31a106kbhnnne-spec",
@@ -400,61 +400,61 @@
     {
       "key": "fact.factId",
       "decision": "PUBLISH",
-      "emitted": 485,
+      "emitted": 484,
       "withheld": 0
     },
     {
       "key": "fact.class",
       "decision": "PUBLISH",
-      "emitted": 485,
+      "emitted": 484,
       "withheld": 0
     },
     {
       "key": "fact.value",
       "decision": "PUBLISH",
-      "emitted": 485,
+      "emitted": 484,
       "withheld": 0
     },
     {
       "key": "fact.unit",
       "decision": "PUBLISH",
-      "emitted": 485,
+      "emitted": 484,
       "withheld": 0
     },
     {
       "key": "fact.conditions",
       "decision": "PUBLISH",
-      "emitted": 485,
+      "emitted": 484,
       "withheld": 0
     },
     {
       "key": "fact.locator",
       "decision": "PUBLISH",
-      "emitted": 485,
+      "emitted": 484,
       "withheld": 0
     },
     {
       "key": "fact.provenance",
       "decision": "PUBLISH",
-      "emitted": 485,
+      "emitted": 484,
       "withheld": 0
     },
     {
       "key": "fact.verdict",
       "decision": "PUBLISH",
-      "emitted": 485,
+      "emitted": 484,
       "withheld": 0
     },
     {
       "key": "fact.dependsOn",
       "decision": "PUBLISH",
-      "emitted": 485,
+      "emitted": 484,
       "withheld": 0
     },
     {
       "key": "fact.expression",
       "decision": "PUBLISH",
-      "emitted": 485,
+      "emitted": 484,
       "withheld": 0
     },
     {
@@ -958,18 +958,6 @@
       "reason": "ABSOLUTE_HTTP_URL"
     },
     {
-      "sourceId": "src-c0603c102j5gactu-ds",
-      "url": "https://www.yageogroup.com/content/datasheet/asset/file/KEM_C1003_C0G_SMD",
-      "decision": "ALLOW",
-      "reason": "ABSOLUTE_HTTP_URL"
-    },
-    {
-      "sourceId": "src-c0603c102j5gactu-jlcpcb",
-      "url": "",
-      "decision": "DENY",
-      "reason": "SOURCE_NOT_LINKABLE"
-    },
-    {
       "sourceId": "src-cc0603jrnpo9bn100-ds",
       "url": "https://yageogroup.com/download/specsheet/CC0603JRNPO9BN100",
       "decision": "ALLOW",
@@ -1068,6 +1056,18 @@
     {
       "sourceId": "src-cl10b103kb8nnnc-spec",
       "url": "https://product.samsungsem.com/part/download.do?masterKey=CL10B103KB8NNN&type=specsheet",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-cl10c102jb8nnnc-jlcpcb",
+      "url": "",
+      "decision": "DENY",
+      "reason": "SOURCE_NOT_LINKABLE"
+    },
+    {
+      "sourceId": "src-cl10c102jb8nnnc-spec",
+      "url": "https://product.samsungsem.com/part/download.do?masterKey=CL10C102JB8NNN&type=specsheet",
       "decision": "ALLOW",
       "reason": "ABSOLUTE_HTTP_URL"
     },
@@ -1525,7 +1525,7 @@
   "counts": {
     "generatedPages": 43,
     "publishedCoverageDomains": 191,
-    "publishedFacts": 485,
+    "publishedFacts": 484,
     "publishedIntegrationRules": 0,
     "publishedInteractions": 21,
     "publishedPinMaps": 39,

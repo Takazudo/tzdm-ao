@@ -220,6 +220,43 @@
       "locator": "JLCPCB part detail page, title and meta description row; JLCPCB parts-search API component record row (componentCode, componentModelEn, componentBrandEn, componentLibraryType, stockCount)",
       "evidence_extract": "JLCPCB part detail for C1589: title \"CL10B103KB8NNNC | Samsung Electro-Mechanics | JLCPCB\", description \"CL10B103KB8NNNC - 10nF 50V X7R +-10% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS\"; parts-search row componentLibraryType Extended, stockCount 1084337 on 2026-12-20. Capture in Takazudo/circuit-dev-resources distributor-captures/jlcpcb-lcsc/tzdm-ao-a20-20261220/. Identity lane only; stock is an observation, not a verdict.",
       "identity_extract_sha256": "10dcc97db485ca2e847249db46642ecc4c9dee82f6aadc5f9db92b2f0e15033f"
+    },
+    {
+      "source_id": "src-cl10c102jb8nnnc-spec",
+      "record_id": "rec-cl10c102jb8nnnc",
+      "document_title": "Samsung Electro-Mechanics SPECIFICATION (Reference Sheet) for CL10C102JB8NNNC",
+      "document_number": "CL10C102JB8NNN",
+      "revision": "Issued date JUL.17.2020",
+      "document_date": "2020-07-17",
+      "authoritative_url": "https://product.samsungsem.com/part/download.do?masterKey=CL10C102JB8NNN&type=specsheet",
+      "alternate_authoritative_url": "",
+      "retrieval_date": "2026-12-21",
+      "authority_class": "MANUFACTURER_PRIMARY",
+      "sha256": "f77a1678db7b059592cff638a202fe0e1f90ba0d9616b2bceede40ef7fbd95eb",
+      "availability": "AVAILABLE",
+      "physical_pdf_page_index": 0,
+      "printed_page_label": "none printed (first sheet)",
+      "locator": "Section A Samsung Part Number and Section B Structure & Dimension (sheet 1); Section C Temperature Characteristics row (sheet 1)",
+      "evidence_extract": "CL10C102JB8NNNC: CAP 1 nF, 50 V, +/-5%, C0G, 0603; C0G capacitance change within 0 +/-30 ppm/C from -55 to 125 C; L 1.60 +/-0.10, W 0.80 +/-0.10, T 0.80 +/-0.10, BW 0.30 +/-0.20 mm; Q 1000 min; 7 inch reel, 4K. Issued date JUL.17.2020. Stored in Takazudo/circuit-dev-resources samsung-em/cl10c102jb8nnnc/cl10c102jb8nnn-specsheet-2020-07-17.pdf."
+    },
+    {
+      "source_id": "src-cl10c102jb8nnnc-jlcpcb",
+      "record_id": "rec-cl10c102jb8nnnc",
+      "document_title": "JLCPCB part detail C163508",
+      "document_number": "C163508",
+      "revision": "live page retrieved 2026-12-21",
+      "document_date": "2026-12-21",
+      "authoritative_url": "https://jlcpcb.com/partdetail/C163508",
+      "alternate_authoritative_url": "https://www.lcsc.com/product-detail/C163508.html",
+      "retrieval_date": "2026-12-21",
+      "authority_class": "DISTRIBUTOR_IDENTITY",
+      "sha256": "9ced2d63e27861b183e4f542f70f285b7bcda909f2b576ab07aa88ab8303bffb",
+      "availability": "AVAILABLE",
+      "physical_pdf_page_index": 0,
+      "printed_page_label": "source",
+      "locator": "JLCPCB part detail page, title and meta description row; JLCPCB parts-search API component record row (componentCode, componentModelEn, componentBrandEn, componentLibraryType, stockCount, minPurchaseNum)",
+      "evidence_extract": "JLCPCB part detail for C163508: title \"CL10C102JB8NNNC | Samsung Electro-Mechanics | JLCPCB\", description \"CL10C102JB8NNNC - 1nF 50V C0G +-5% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS\"; parts-search row (response sha256 e707b92f4f58d074ba446821916935132cf1cad8150cfd9df8c7300f842bd13a) componentLibraryType Extended, stockCount 269414, minPurchaseNum 1 on 2026-12-21. Capture in Takazudo/circuit-dev-resources distributor-captures/jlcpcb-lcsc/tzdm-ao-c6-20261221/. Identity lane only; stock is an observation, not a verdict.",
+      "identity_extract_sha256": "77aed85cac5c6a506e0c6fa6bd10b24f8be9b6864e6e7e58e91b0629c83c54eb"
     }
   ]
 }

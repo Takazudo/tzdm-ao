@@ -467,24 +467,24 @@
       ]
     },
     {
-      "line_id": "line-c0603c102j5gactu",
-      "mpn": "C0603C102J5GACTU",
-      "manufacturer": "KEMET",
-      "lcsc": "C2181873",
+      "line_id": "line-cl10c102jb8nnnc",
+      "mpn": "CL10C102JB8NNNC",
+      "manufacturer": "Samsung Electro-Mechanics",
+      "lcsc": "C163508",
       "package": "C0603",
       "dnp": false,
-      "owner_skill": "component-kemet-c0603c102j5gactu",
+      "owner_skill": "component-samsung-cl-mlcc",
       "identity_state": "VERIFIED",
       "source_state": "AVAILABLE",
       "function": "1 nF C0G output loop compensation capacitor",
       "suppliers": [
         {
           "supplier": "LCSC",
-          "order_code": "C2181873"
+          "order_code": "C163508"
         },
         {
           "supplier": "JLCPCB",
-          "order_code": "C2181873"
+          "order_code": "C163508"
         }
       ],
       "placements": [

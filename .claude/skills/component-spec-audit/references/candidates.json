@@ -158,6 +158,17 @@
       "function": "light bridge switching diode",
       "status": "REJECTED",
       "rejection_reason": "Superseded at D5-D8, D10-D13, D15-D18 by Diodes Incorporated 1N4148W-7-F C83528 (A22, issue #57, from the A21 #56 audit): no manufacturer site or hosted data sheet exists for the Semtech part, only an LCSC mirror. Evidence kept; no placement."
+    },
+    {
+      "candidate_id": "candidate-c0603c102j5gactu",
+      "owner_skill": "component-kemet-c0603c102j5gactu",
+      "mpn": "C0603C102J5GACTU",
+      "manufacturer": "KEMET",
+      "lcsc": "C2181873",
+      "package": "C0603",
+      "function": "1 nF C0G output loop compensation capacitor",
+      "status": "REJECTED",
+      "rejection_reason": "Superseded at C6 by Samsung CL10C102JB8NNNC C163508 (BOM review 2026-12-21): C2181873 has a JLCPCB minimum purchase of 179; the Samsung part has the same 1 nF, 50 V, C0G, +/-5 % rows and 0603 land, 269414 in stock and a minimum of 1. Evidence kept; no placement."
     }
   ]
 }

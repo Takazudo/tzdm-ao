@@ -4,7 +4,7 @@
   "records": [
     {
       "record_id": "rec-c0603c102j5gactu",
-      "line_id": "line-c0603c102j5gactu",
+      "line_id": null,
       "kind": "standalone",
       "parent_record_id": null,
       "mpn": "C0603C102J5GACTU",
@@ -13,7 +13,8 @@
       "package": "C0603",
       "source_ids": [
         "src-c0603c102j5gactu-ds",
-        "src-c0603c102j5gactu-jlcpcb"
+        "src-c0603c102j5gactu-jlcpcb",
+        "src-c0603c102j5gactu-project"
       ],
       "fact_ids": [
         "fact-c0603c102j5gactu-manufacturer",
@@ -23,10 +24,12 @@
         "fact-c0603c102j5gactu-voltage",
         "fact-c0603c102j5gactu-dielectric",
         "fact-c0603c102j5gactu-dimensions",
-        "fact-c0603c102j5gactu-lcsc-identity"
+        "fact-c0603c102j5gactu-lcsc-identity",
+        "fact-c0603c102j5gactu-rejection"
       ],
       "interaction_ids": [],
-      "open_domains": []
+      "open_domains": [],
+      "candidate_id": "candidate-c0603c102j5gactu"
     }
   ]
 }
