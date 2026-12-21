@@ -24,6 +24,7 @@ class Page(HTMLParser):
             self.canonical = attrs['href']
 
 icons = {'favicon.svg','favicon.ico','favicon-16x16.png','favicon-32x32.png'}
+site_images = {'img/social-card.png'}
 routes = """project project/next-actions project/how-we-work project/tzdm-ao-1u
 project/tzdm-ao-3u project/tzdm-ao-1u/bom project/tzdm-ao-3u/bom architecture architecture/overview research research/a3-passive-selection research/a14-sourcing-cost research/a16-candidate-mechanics research/a21-part-identities
 decisions verification verification/j4-power-connector verification/bench-procedures components components/catalog components/records components/integration""".split()
@@ -75,11 +76,11 @@ def check(root=Path('doc/dist'), public=Path('doc/public')):
     global path
     viewer, approved = viewer_files()
     assets = json.loads(Path('circuit/publication/assets.json').read_text())['assets']
-    if {a['path'] for a in assets} != {'favicon.svg'} | {p for p in viewer if p.endswith('.glb')}:
+    if {a['path'] for a in assets} != {'favicon.svg'} | site_images | {p for p in viewer if p.endswith('.glb')}:
         sys.exit("circuit/publication/assets.json disagrees with the viewer model allowlist")
     check_viewer_sources()
-    published = icons | set(viewer)
-    expected = icons | set(viewer) | {'404.html','index.html','__zfb/routes.json','llms.txt','llms-full.txt',
+    published = icons | site_images | set(viewer)
+    expected = icons | site_images | set(viewer) | {'404.html','index.html','__zfb/routes.json','llms.txt','llms-full.txt',
                         'search-index.json','robots.txt','theme-packs/index.json',
                         'theme-packs/graphite/meta.json','theme-packs/graphite/pack.css'}
     expected.update(f'docs/{route}/index.html' for route in routes)
