@@ -52,8 +52,6 @@ jobs:
       - run: bash verification/validate.sh
       - name: Check existing Worker and current main before publishing
         env:
-          BOOTSTRAP_DEPLOYMENT: 7167dde0-7592-4551-b8ea-93461ff26216
-          BOOTSTRAP_VERSION: b51cebf4-d452-43c2-a6b0-ecddea8f67f1
           GH_TOKEN: ${{ github.token }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -71,19 +69,6 @@ jobs:
           deployments=$(request workers/scripts/tzdm-ao/deployments)
           jq -e '.success == true and (.result.deployments[0].versions |
             type == "array" and length == 1 and .[0].percentage == 100)' <<< "$deployments"
-          flags=()
-          if jq -e --arg id "$BOOTSTRAP_DEPLOYMENT" '.result.deployments |
-            length == 1 or .[0].id == $id or .[0].source == "api"' <<< "$deployments" >/dev/null; then
-            jq -e '.name == "tzdm-ao" and .workersDev == false and .previewUrls == false and
-              .assets.htmlHandling == "auto-trailing-slash" and .assets.notFoundHandling == "404-page"' \
-              .cloudflare/output/v1/workers/default/worker.config.json
-            domains=$(request 'workers/domains?service=tzdm-ao')
-            jq -n --argjson deployments "$deployments" --argjson domains "$domains" \
-              '{deployments: $deployments, domains: $domains}' |
-              jq -e --arg deployment "$BOOTSTRAP_DEPLOYMENT" --arg version "$BOOTSTRAP_VERSION" \
-                -f verification/bootstrap.jq
-            flags+=(--force)
-          fi
           test "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" = "$GITHUB_SHA"
-          pnpm exec cf deploy ./doc/dist --no-provision "${flags[@]}"
+          pnpm exec cf deploy ./doc/dist --no-provision
       - run: bash verification/smoke.sh
