@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "module": "tzdm-ao",
+  "jacks": {
+    "IN": {"direction": "in", "kinds": ["audio", "cv"], "ohm": 100000.0, "safe_v": [-12, 12], "clean_v": 9, "sheet": "", "settings": {}},
+    "OFFSET CV": {"direction": "in", "kinds": ["cv"], "ohm": 100000.0, "safe_v": [-12, 12], "sheet": "", "settings": {}},
+    "OUT": {"direction": "out", "kinds": ["audio", "cv"], "ohm": 1, "volts": [-10, 10], "sheet": "", "settings": {}}
+  }
+}
