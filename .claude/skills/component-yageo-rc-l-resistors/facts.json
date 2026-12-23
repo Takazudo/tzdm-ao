@@ -1645,7 +1645,7 @@
       "class": "RECOMMENDED_OPERATION",
       "value": 22000.0,
       "unit": "V2",
-      "conditions": "rated continuous working voltage squared, P times R (sqrt = 148 V); the applicable limit is the lower of sqrt(P*R) and the maximum working voltage (75 V)",
+      "conditions": "rated continuous working voltage squared, P times R; the applicable limit is the lower of sqrt(P*R) and the maximum working voltage",
       "locator": "Calculated from the listed facts; locators on each dependency",
       "provenance": "CALCULATED",
       "verdict": "PASS - primary-source confirmed",

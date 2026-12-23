@@ -12,6 +12,7 @@ python3 verification/test_assembly_evidence.py
 python3 hardware/shared/test/connector/j4_connector.py --check --no-schematic
 pnpm circuit:doctor
 pnpm circuit:check
+node circuit/checks/central-parts.mjs
 python3 verification/bom_pages.py --check --require-git
 pnpm circuit:generate
 pnpm check

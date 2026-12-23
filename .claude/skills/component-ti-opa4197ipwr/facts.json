@@ -235,7 +235,7 @@
         "kicad_row_centres_mm": 5.725
       },
       "unit": "mm",
-      "conditions": "TI PW0014A drawing 4220202/B; project footprint TSSOP-14_4.4x5mm_P0.65mm (KiCad 10.0.9 IPC family land via OSC).",
+      "conditions": "TI PW0014A drawing 4220202/B; project footprint TSSOP-14_4.4x5mm_P0.65mm (KiCad IPC family land).",
       "locator": "Package outline PW0014A and Example board layout figures, physical PDF index 52-53, printed label none (mechanical pages)",
       "provenance": "PRIMARY-SPEC",
       "verdict": "PASS - primary-source confirmed",
