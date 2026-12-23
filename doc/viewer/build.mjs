@@ -29,6 +29,8 @@ export function layerOf(material) {
   const [r, g, b] = material.pbrMetallicRoughness?.baseColorFactor ?? [1, 1, 1, 1];
   const near = (c) => Math.abs(r - c[0]) < 0.03 && Math.abs(g - c[1]) < 0.03 && Math.abs(b - c[2]) < 0.03;
   if (material.alphaMode === 'BLEND' && Math.max(r, g, b) < 0.3) return 'mask';
+  if (near([0.012, 0.012, 0.012])) return 'metal';
+  if (near([0.855, 0.855, 0.824])) return 'print';
   if (Math.min(r, g, b) > 0.85) return 'silk';
   if (near([0.42, 0.45, 0.29])) return 'substrate';
   if (material.alphaMode !== 'BLEND' && (near([0.7, 0.61, 0]) || near([0.5, 0.5, 0.5]))) return 'pads';
@@ -178,7 +180,7 @@ function missingParts(variant) {
 }
 
 const PARTS = { board: 'Board', card: 'Card', panel: 'Panel', front: 'Panel-side parts', rear: 'Rear-side parts', hardware: 'Jack nuts and washers (trial)', harness: 'Mated 10-pin IDC socket (Würth envelope) and cable bend (trial)' };
-const LAYERS = { substrate: 'Board substrate', mask: 'Solder mask', silk: 'Silkscreen', pads: 'Exposed pads', derived: 'Drawing-derived part geometry (not vendor CAD)', family: 'KiCad library package models (generic package, not the exact part)', envelope: 'Labelled envelopes (courtyard or trial size)' };
+const LAYERS = { substrate: 'Board substrate', mask: 'Solder mask', silk: 'Silkscreen', pads: 'Exposed pads', metal: 'Panel metal', print: 'Panel print', derived: 'Drawing-derived part geometry (not vendor CAD)', family: 'KiCad library package models (generic package, not the exact part)', envelope: 'Labelled envelopes (courtyard or trial size)' };
 
 function page(spec, variant, config) {
   const url = `${spec.site}/${variant.route}`;
@@ -269,6 +271,8 @@ async function build(spec, config) {
     mkdirSync(join(ROOT, 'doc/public', variant.route), { recursive: true });
     for (const model of variant.models) for (const file of model.files) copyFileSync(join(ROOT, file.source), join(ROOT, 'doc/public', file.publish));
     for (const render of variant.renders) copyFileSync(join(ROOT, render.source), join(ROOT, 'doc/public', render.publish));
+    mkdirSync(join(ROOT, 'doc/public/img', variant.id), { recursive: true });
+    copyFileSync(join(ROOT, 'hardware', variant.id, 'cad/drawings/panel-front.svg'), join(ROOT, 'doc/public/img', variant.id, 'panel.svg'));
     writeFileSync(join(ROOT, 'doc/public', variant.route, 'index.html'), page(spec, variant, config[variant.id]));
   }
   const common = { bundle: true, format: 'esm', minify: true, target: 'es2022', legalComments: 'inline', logLevel: 'warning', absWorkingDir: ROOT };

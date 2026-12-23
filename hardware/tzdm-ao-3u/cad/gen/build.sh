@@ -24,8 +24,9 @@ kicad-cli pcb export svg --mode-single --fit-page-to-board --exclude-drawing-she
 kicad-cli pcb export svg --mode-single --fit-page-to-board --exclude-drawing-sheet --mirror \
   --layers Edge.Cuts,B.Fab,B.CrtYd,Dwgs.User -o "$D/card-rear.svg" "$V/cad/tzdm-ao-3u.kicad_pcb" >/dev/null
 kicad-cli pcb export svg --mode-single --fit-page-to-board --exclude-drawing-sheet \
-  --layers Edge.Cuts,F.SilkS,Dwgs.User -o "$D/panel-front.svg" "$V/cad/tzdm-ao-3u-panel.kicad_pcb" >/dev/null
+  --layers Edge.Cuts,Dwgs.User -o "$D/panel-dimensions.svg" "$V/cad/tzdm-ao-3u-panel.kicad_pcb" >/dev/null
 # KiCad stamps the export time into <title>; drop it so the drawings are reproducible.
-sed -i -E "s#(<title>SVG Image created as [^ ]+) date [^<]*#\1#" "$D"/card-front.svg "$D"/card-rear.svg "$D"/panel-front.svg
+sed -i -E "s#(<title>SVG Image created as [^ ]+) date [^<]*#\1#" "$D"/card-front.svg "$D"/card-rear.svg "$D"/panel-dimensions.svg
+/usr/bin/python3 "$V/cad/gen/panel_files.py"
 /usr/bin/python3 "$V/cad/gen/assembly3d.py" >/dev/null   # cad/assembly/ and test/assembly3d.json
 echo "board, drawings and assembly preview regenerated"

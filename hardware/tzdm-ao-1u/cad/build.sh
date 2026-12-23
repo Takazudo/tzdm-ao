@@ -18,8 +18,8 @@ svg() {  # svg <pcb> <out> <layers> [extra args]
 }
 svg tzdm-ao-1u.kicad_pcb drawings/board-front.svg "Edge.Cuts,Dwgs.User,F.Fab,F.Courtyard,User.1"
 svg tzdm-ao-1u.kicad_pcb drawings/board-rear.svg "Edge.Cuts,B.Fab,B.Courtyard,B.Silkscreen" --mirror
-svg tzdm-ao-1u-panel.kicad_pcb drawings/panel-front.svg "Edge.Cuts,F.Silkscreen,F.Mask,Dwgs.User"
-svg tzdm-ao-1u-panel.kicad_pcb drawings/panel-rear.svg "Edge.Cuts,B.Silkscreen,B.Mask" --mirror
+svg tzdm-ao-1u-panel.kicad_pcb drawings/panel-dimensions.svg "Edge.Cuts,Dwgs.User"
+"$KPY" panel_files.py
 "$KPY" assembly3d.py
 python3 fab.py
 echo "build ok"

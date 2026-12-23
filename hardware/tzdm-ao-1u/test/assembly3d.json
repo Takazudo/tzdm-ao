@@ -93,9 +93,9 @@
  ],
  "inputs": {
   "board_sha256": "752997680109f1ff9ea21d4aca634a8e1102a32be4f791c803d599b5c7f576f0",
-  "geometry_sha256": "0d23e5ea60338ab9aa7f853fecdff59f685b02600b1e47770bc5818b5f1235ce",
-  "panel_sha256": "1e3af1b0ad42112a8eef298609474df8144a9d51b89a586f6104a19001b913cc",
-  "source_sha256": "43be1dbbcf42174646994e5944fd2836822c8ddf366de5f0884845269eeab1fd"
+  "geometry_sha256": "2d41150134077849c28d97533bf3e5e625aadc8ded3a7cbc10612473f3d0d06d",
+  "panel_sha256": "5821889c3086d2a247e2b97d63a735ece12d5bc0d0b7e436683fb901de0e9454",
+  "source_sha256": "dc45ea771ce0cdb07f2ee3a050f927732ccfb616998d1395fee7bacc8cb966d3"
  },
  "j4": {
   "blockers": [],
@@ -450,48 +450,48 @@
  "projection": {
   "J1": {
    "body_front_to_panel_rear": 0.0,
-   "bushing_beyond_panel_front": 3.9,
-   "nut_rear_past_thread_start": 0.9,
-   "nut_rear_past_thread_start_worst": 0.5,
-   "thread_spare_past_nut": 1.8,
-   "thread_spare_past_nut_worst": 1.25,
+   "bushing_beyond_panel_front": 3.5,
+   "nut_rear_past_thread_start": 1.3,
+   "nut_rear_past_thread_start_worst": 0.9,
+   "thread_spare_past_nut": 1.4,
+   "thread_spare_past_nut_worst": 0.85,
    "thread_start_z": -1.0
   },
   "J2": {
    "body_front_to_panel_rear": 0.0,
-   "bushing_beyond_panel_front": 3.9,
-   "nut_rear_past_thread_start": 0.9,
-   "nut_rear_past_thread_start_worst": 0.5,
-   "thread_spare_past_nut": 1.8,
-   "thread_spare_past_nut_worst": 1.25,
+   "bushing_beyond_panel_front": 3.5,
+   "nut_rear_past_thread_start": 1.3,
+   "nut_rear_past_thread_start_worst": 0.9,
+   "thread_spare_past_nut": 1.4,
+   "thread_spare_past_nut_worst": 0.85,
    "thread_start_z": -1.0
   },
   "J3": {
    "body_front_to_panel_rear": 0.0,
-   "bushing_beyond_panel_front": 3.9,
-   "nut_rear_past_thread_start": 0.9,
-   "nut_rear_past_thread_start_worst": 0.5,
-   "thread_spare_past_nut": 1.8,
-   "thread_spare_past_nut_worst": 1.25,
+   "bushing_beyond_panel_front": 3.5,
+   "nut_rear_past_thread_start": 1.3,
+   "nut_rear_past_thread_start_worst": 0.9,
+   "thread_spare_past_nut": 1.4,
+   "thread_spare_past_nut_worst": 0.85,
    "thread_start_z": -1.0
   },
   "RV1": {
    "body_front_to_panel_rear": 1.0,
    "body_front_to_panel_rear_worst": 0.35,
-   "flat_start_beyond_panel_front": 2.4,
-   "flat_start_beyond_panel_front_worst": 1.65,
+   "flat_start_beyond_panel_front": 2.0,
+   "flat_start_beyond_panel_front_worst": 1.25,
    "knob_engagement_max": 12.0,
-   "shaft_beyond_panel_front": 14.4,
-   "shaft_beyond_panel_front_worst": 13.65
+   "shaft_beyond_panel_front": 14.0,
+   "shaft_beyond_panel_front_worst": 13.25
   },
   "RV2": {
    "body_front_to_panel_rear": 1.0,
    "body_front_to_panel_rear_worst": 0.35,
-   "flat_start_beyond_panel_front": 2.4,
-   "flat_start_beyond_panel_front_worst": 1.65,
+   "flat_start_beyond_panel_front": 2.0,
+   "flat_start_beyond_panel_front_worst": 1.25,
    "knob_engagement_max": 12.0,
-   "shaft_beyond_panel_front": 14.4,
-   "shaft_beyond_panel_front_worst": 13.65
+   "shaft_beyond_panel_front": 14.0,
+   "shaft_beyond_panel_front_worst": 13.25
   }
  },
  "self_test": {
@@ -512,7 +512,7 @@
   },
   "pot shaft 6 mm shorter": {
    "expected": "projection:",
-   "first": "projection: RV1 free shaft 7.650 leaves less than the flat for the knob",
+   "first": "projection: RV1 free shaft 7.250 leaves less than the flat for the knob",
    "rejected": true
   },
   "rear part beside the J4 plug": {

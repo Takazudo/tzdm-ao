@@ -8,8 +8,8 @@ Status: **HOLD**. The board is routed and DRC-clean, but nothing here is a physi
 | --- | --- |
 | Shared geometry (one source for board, panel, study, checks) | `cad/layout.py` |
 | Board, native KiCad, routed | `cad/tzdm-ao-1u.kicad_pcb` from `cad/gen_board.py` + `cad/route_board.py`. Rules are in `cad/tzdm-ao-1u.kicad_dru`. |
-| Front panel as an FR-4 board | `cad/tzdm-ao-1u-panel.kicad_pcb` from `cad/gen_panel.py` |
-| Dimensioned drawings | `cad/drawings/board-front.svg`, `board-rear.svg`, `panel-front.svg`, `panel-rear.svg`, `stack.svg` |
+| Front panel, black anodised aluminium | `cad/tzdm-ao-1u-panel.kicad_pcb` from `cad/gen_panel.py` and `cad/panel.py` |
+| Dimensioned drawings | `cad/drawings/board-front.svg`, `board-rear.svg`, `panel-front.svg`, `panel-dimensions.svg`, `stack.svg` |
 | Fab outputs (Gerbers, drill, BOM/CPL, assembly drawings, renders, GLBs, hashes) | `cad/fab/`, from `cad/fab.py` |
 | 3D assembly (drawing-derived parts and labelled envelopes) and its checks | `cad/fab/3d/tzdm-ao-1u-assembly.glb` and `test/assembly3d.json`, from `cad/assembly3d.py` |
 | Width decision | `test/width-study.md` (mechanical) and `test/routing-attempts.md` (routing) |
@@ -95,27 +95,20 @@ That is **29 THT joints**. All are soldered on the rear among SMT parts, except 
 - Panel parts and lights are fixed by `layout.py`. Light columns: each front LED keeps a 0.40 border free of other front parts.
 - Routing statistics, plane coverage, Kelvin legs and decoupling distances are in `board-review.md`.
 
-## Panel: 14HP, 1.6 FR-4, 13 holes, silk artwork only
+## Panel: 14HP, 2.0 black anodised aluminium, white print
 
-- Outline 70.80 × 39.65. No copper anywhere, so copper/mask conflicts cannot arise.
-- NPTH holes:
-  - 4 × Ø3.2 at X 7.50 / 63.38, Y 3.00 / 36.65.
+- Outline 70.80 × 39.65, thickness 2.0. The design follows the [style of all tzdm panels](https://tzdm.zudolab.dev/docs/architecture/panels/).
+- Openings:
+  - Two slots 5.7 × 3.2 for M3 at (67.295, 3.0) top right and (3.505, 36.65) bottom left, with 0.65 of metal beside them.
   - Ø6.6 jack bores at J1 (9.50, 14.608), J2 (9.50, 25.042) and J3 (64.20, 19.50).
   - Ø6.8 pot bores at RV1 (27.60, 19.50) and RV2 (47.60, 19.50).
   - Ø2.2 light bores at D9 (17.40, 11.60), D14 (17.40, 28.90), D19 (62.20, 28.60) and D20 (66.20, 28.60).
 - Every panel hole centre coincides with its part axis to 0.0000 in the checker's measurement (tolerance 0.05). A 0.2 hole shift is rejected by `check_board.py`.
-- Front silk:
-  - lowercase "tzdm" and "ao"
-  - ATTEN with − 0 +
-  - OFFSET with −5 0 +5 at ±140° from 12 o'clock (PTV09A 280° mechanical travel)
-  - jack labels IN, CV (offset CV) and OUT
-  - LVL and CLIP under the OUT lights
-  - "1u · 14hp"
-  - nut rings and light-bore rings
-- Rear silk: identity and the J4 pinout (+12 / GND / −12 STRIPE, top to bottom).
-- Panel DRC: 0 violations. The library-link checks are set to ignore because the holes are generated NPTH footprints with no library.
+- Print: names, the logo, and lines round the parts and along the signal path. All positions come from `cad/layout.py`; `cad/panel.py` holds the names. Nothing is printed on the rear.
+- Jack nuts: black for IN and CV, red for OUT.
+- Panel DRC: 0 violations. The library-link checks are set to ignore because the holes are generated NPTH footprints with no library. The black mask in the KiCad file only makes its pictures look like the metal.
 
-The panel KiCad file is the single part, not a manufacturing array.
+No panel has been made. Panel maker, print method, tolerances and file format are open.
 
 ## Depth and tolerance stack
 
@@ -124,11 +117,11 @@ From `cad/stack_drawing.py`, also drawn in `cad/drawings/stack.svg`.
 | Quantity | Nominal | Worst | Basis |
 | --- | --- | --- | --- |
 | Board front face | 9.0 | ±0.15 | Jack body depth 9 seated on the panel rear (WQP518MA fact, NEEDS BENCH) |
-| Thread past nut (M6, 4.5 thread after a 1.0 collar) | 1.80 | 1.40 | Panel 1.6±0.1, washer 0.3 and nut 1.8±0.1 are trials; WQP nut and washer UNSOURCED |
-| Nut start past collar | 0.90 | 0.65 | The nut lands fully on thread |
+| Thread past nut (M6, 4.5 thread after a 1.0 collar) | 1.40 | 1.00 | Panel 2.0±0.1 (tolerance is a trial), washer 0.3 and nut 1.8±0.1 are trials; WQP nut and washer UNSOURCED |
+| Nut start past collar | 1.30 | 1.05 | The nut lands fully on thread |
 | Pot body to panel rear | 3.00 | 2.35 | PTV09A depth 6.0±0.5 |
-| Pot shaft free in front of panel | 9.40 | 8.65 | L = 20±0.5 from the seating plane. Knob on the 7.0 flat leaves ≥ 0.5 skirt gap. |
-| Light guide, flush face | 10.10 | | LED top Z 8.5 to the front face; Ø1.8 guide in a Ø2.2 bore |
+| Pot shaft free in front of panel | 9.00 | 8.25 | L = 20±0.5 from the seating plane. Knob on the 7.0 flat leaves ≥ 0.5 skirt gap. |
+| Light guide, flush face | 10.50 | | LED top Z 8.5 to the front face; Ø1.8 guide in a Ø2.2 bore |
 | Light bore radial clearance | 0.20 | 0.05 | 0.10 alignment + 0.05 radius loss (A2) |
 | Jack bore radial | | 0.075 | Ø6.6 −0.1 vs Ø6.15, 0.10 axis error |
 | Pot bore radial | | 0.15 | Ø6.8 −0.1 vs Ø6.0, 0.20 axis error |
@@ -136,12 +129,12 @@ From `cad/stack_drawing.py`, also drawn in `cad/drawings/stack.svg`.
 | Bare electronics depth | **18.3** | **18.75** | J4 header 8.5 (2.5 insulator + 6.0 pins, ±0.2) on the rear face; rear SMT envelope ≤ 2.5 |
 | Installed (mated 10-pin IDC socket + bend) | **38.0** | **41.15** | Würth 61201023021 socket with strain relief: 2.5 insulator + 6.9 body + 8.8 relief (scaled) = 18.2 (19.1); bend 10/12 is a trial |
 
-Light guides are not in the BOM: the part, retention, bleed baffles and colour are open. Without guides the LEDs sit 8.5 behind a 1.6 bore, which NEEDS BENCH for visibility.
+Light guides are not in the BOM: the part, retention, bleed baffles and colour are open. Without guides the LEDs sit 8.5 behind a 2.0 bore, which NEEDS BENCH for visibility.
 
 Rails and screws:
 
 - Front: no part enters the rail-lip zone behind the panel; the board is 0.45 inside each lip.
-- Front screw heads (Ø5.5 trial) clear every knob, plug and nut by ≥ 5.03 at 14HP.
+- Front screw heads (Ø5.5 trial) clear every knob, plug and nut by more than 5 at either end of their slots.
 
 Neighbours:
 
@@ -184,8 +177,8 @@ The footprint-to-board transform (B side mirrors local y, then the KiCad rotatio
 | Bore radial clearance, nominal / worst | jacks 0.30 / 0.075, pots 0.40 / 0.15 |
 | LED to light bore | 0.000 offset; Ø1.8 guide column (8.5 long, 8.8 for the red LED) clear of every body by ≥ 0.77 |
 | J4 mated socket | no rear body within 1.0 of the IDC socket outline at socket height (after the RV1/RV2 tab cut); TP3 lies under the outline at board level (reach it with the cable off); socket inside the board outline |
-| Pot shaft beyond the panel front, nominal / worst | 9.40 / 8.65; flat starts 2.40 / 1.65 in front of the panel; knob engagement 7.0 |
-| Jack bushing beyond the panel front | 3.9 (the 1.0 collar ends inside the 1.6 panel); thread past the trial nut 1.80 / 1.25; nut lands 0.90 / 0.50 past the collar |
+| Pot shaft beyond the panel front, nominal / worst | 14.00 / 13.25; flat starts 2.00 / 1.25 in front of the panel; knob engagement 7.0 |
+| Jack bushing beyond the panel front | 3.5 (the 1.0 collar ends inside the 2.0 panel); thread past the trial nut 1.40 / 0.85; nut lands 1.30 / 0.90 past the collar |
 | Pot body front to the panel rear | **1.00 nominal, 0.35 worst** with an assumed ±0.5 (hold, below the 0.5 screen) |
 | Depth, bare / installed | 18.3 / 38.0 nominal, 18.75 / 41.15 worst (equal to the stack above) |
 
@@ -199,4 +192,4 @@ Holds:
 - The IDC socket outline is the Würth drawing; its strain-relief height is scaled and the real cable's socket is unchecked. The bend volume is a trial. The PZ254V drawing is an LCSC-hosted mirror, so its dimensions are NEEDS BENCH.
 - Light guides, knobs and plug barrels are not modelled.
 
-`kicad-cli` still places no component bodies here (no KiCad stock 3D library, and the shared WRLs are not dimensionally faithful), so the board and panel in the GLB are bare exports: pads and mask, plus panel silkscreen.
+`kicad-cli` still places no component bodies here (no KiCad stock 3D library, and the shared WRLs are not dimensionally faithful), so the board in the GLB is a bare export with pads and mask. The panel is drawn by the panel generator: black metal and white print.

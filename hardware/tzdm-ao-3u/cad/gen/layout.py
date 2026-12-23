@@ -14,7 +14,7 @@ HP_PITCH = 5.08
 HP = 4
 PANEL_W = 20.00
 PANEL_H = 128.5
-PANEL_T = 1.6  # JLCPCB FR-4 panel; Doepfer reference is 2.0 Al (see MECHANICAL.md)
+PANEL_T = 2.0  # black anodised aluminium, the Doepfer reference thickness
 
 # Card: 108 tall centred (Elby: max PCB height 110), width chosen by test/width_study.py.
 CARD_W = 19.20
@@ -66,10 +66,10 @@ J4_END_STOPS = [[J4_AXIS[0] - 2.5, J4_AXIS[1] + s * 9.09 - (1.2 if s < 0 else 0)
 POT_HOLE = 6.8    # Bourns 6.0 +0/-0.1 shaft
 JACK_HOLE = 6.8   # WQP518MA 6.0 thread, tolerance 0.15; 6.6 goes negative at worst axis error
 LED_HOLE = 2.2    # trial 1.8 light guide
-FIX_X = 7.5       # Doepfer horizontal grid from panel left edge
-FIX_Y = (3.0, PANEL_H - 3.0)
-FIX_SLOT_W = 3.2
-FIX_SLOT_L = 4.2  # +/-0.5 horizontal float
+# M3 slots, long side across the panel, top right and bottom left: logo and name use the other two corners.
+# https://tzdm.zudolab.dev/docs/architecture/panels/
+FIX_SLOT_L, FIX_SLOT_W = 5.7, 3.2
+FIX = {'H1': (PANEL_W - 3.505, 3.0), 'H2': (3.505, PANEL_H - 3.0)}
 
 # Tolerances used by the width study and checks.
 OUTLINE_TOL_PRECISION = 0.10  # JLCPCB CNC outline, precision option

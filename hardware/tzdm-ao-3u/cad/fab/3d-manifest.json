@@ -6,7 +6,7 @@
   ],
   "glb": "tzdm-ao-3u-card.glb",
   "glb_bytes": 5882700,
-  "glb_sha256": "bde46a8de5fd2dca3fd191cb67e22967e4eb8aeb6ad9565667dc5ba397219043",
+  "glb_sha256": "4492c55810febc61aef346d6f4a32b0d267d7ea18746d99e0a309464f8028830",
   "parts_without_3d_model": [
    "C1",
    "C10",
@@ -95,7 +95,7 @@
    "--include-soldermask",
    "--include-silkscreen"
   ],
-  "viewer_glb_sha256": "d479b82ec3bc4a6b50e8a3bfdd3bd87e2d274383ca80b0e69414142e8e2d776d"
+  "viewer_glb_sha256": "538d0786e0ef8e1e9e3040e5b9078d10e3b35d105e0025bcaeff0a6ca0f0de3f"
  },
  "panel": {
   "full_options": [
@@ -103,21 +103,19 @@
    "--include-zones"
   ],
   "glb": "tzdm-ao-3u-panel.glb",
-  "glb_bytes": 47156,
-  "glb_sha256": "702a867e9f39b59caa3d47caced1699e4e6f1e3c8ee6e1a7041ed6ab27f99e9a",
+  "glb_bytes": 47316,
+  "glb_sha256": "2ff953f849cea118c22062e91a1a9b6001481d43862dc98eb30e509860c2b793",
   "parts_without_3d_model": [],
   "source": "tzdm-ao-3u-panel.kicad_pcb",
-  "source_sha256": "f5715e5c34ae6f883f424eb896a4c1a16bcab98136845c88ba50807cbdc3a53f",
+  "source_sha256": "408921ed2408608479eb724feadb19f57f196646c84855dc8e4dbb9406567867",
   "step": "tzdm-ao-3u-panel.step",
-  "step_bytes": 34533,
-  "step_sha256": "db1c8cd97eb7999d50ade538c5a1d6cace082832885ae9fdfc3ef7b96e262cba",
+  "step_bytes": 34686,
+  "step_sha256": "1f0f610e54b4df174ade452ba7e5243dae87c2a8b310d60d0fd81ba81410e113",
   "viewer_glb": "3d/tzdm-ao-3u-panel-viewer.glb",
-  "viewer_glb_bytes": 212108,
+  "viewer_glb_bytes": 171020,
   "viewer_glb_options": [
-   "--include-pads",
-   "--include-soldermask",
-   "--include-silkscreen"
+   "panel_files.py"
   ],
-  "viewer_glb_sha256": "7355a40e8dfea11eff2121d71c812d1a998d7dd59732a70d1f3774e9f9a3afdc"
+  "viewer_glb_sha256": "be8d73676480b9df51741cbf03aa8a05bc8e75cacb0335e544e7605377953140"
  }
 }

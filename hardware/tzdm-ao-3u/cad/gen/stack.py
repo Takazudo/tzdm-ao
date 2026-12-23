@@ -16,7 +16,7 @@ VAR = HERE.parents[1]
 sys.path.insert(0, str(HERE))
 import layout as L  # noqa: E402
 
-T_PANEL = (L.PANEL_T, 0.16)   # JLCPCB FR-4 >= 1.0 mm: +/-10 %
+T_PANEL = (L.PANEL_T, 0.10)   # 2.0 aluminium sheet; the tolerance is a trial value until the panel maker is chosen
 SEAT = (L.CARD_SEAT_Z, 0.30)  # jack body depth 9.0 +/-0.15 (WQP drawing) plus seating, A2 allowance
 T_CARD = (L.CARD_T, 0.10)     # JLCPCB < 1.0 mm: +/-0.1
 PH_H = 8.5                    # PZ254V-12-10P insulator 2.5 + pins 6.0 (fact-pz254v-12-10p-body)
@@ -50,8 +50,6 @@ def stack():
         'jack thread beyond panel front': (THREAD - tp, THREAD - THREAD_TOL - (tp + tpt)),
         'jack thread spare after washer and nut': (THREAD - tp - WASHER - NUT,
                                                    THREAD - THREAD_TOL - (tp + tpt) - WASHER - (NUT + NUT_TOL)),
-        'same spare on 2.0 mm Doepfer aluminium': (THREAD - 2.0 - WASHER - NUT,
-                                                   THREAD - THREAD_TOL - 2.1 - WASHER - (NUT + NUT_TOL)),
     }
     for name, h in LED_H.items():
         front[f'light guide length to {name} top'] = (z + tp - h, z + zt + tp + tpt - h)
@@ -83,7 +81,7 @@ def svg(s):
             out.append(f'<text x="{ox + (z1 + 12) * k + 4:.1f}" y="{oy + (y0 + y1) / 2 * k * 0.6 + 4:.1f}">{label}</text>')
 
     z = L.CARD_SEAT_Z
-    box(-L.PANEL_T, 0, 0, L.PANEL_H, '#dfe7eb', 'panel 1.6 FR-4')
+    box(-L.PANEL_T, 0, 0, L.PANEL_H, '#dfe7eb', 'panel 2.0 aluminium')
     box(z, z + L.CARD_T, L.CARD_Y0, L.CARD_Y0 + L.CARD_H, '#188273')
     for ref, (_, y) in L.STATIONS.items():
         if ref.startswith('RV'):

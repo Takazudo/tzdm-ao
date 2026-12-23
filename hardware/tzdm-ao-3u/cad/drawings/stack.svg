@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="560" height="900" viewBox="0 0 560 900" font-family="DejaVu Sans, sans-serif" font-size="11">
 <rect width="560" height="900" fill="white"/>
 <text x="20" y="22" font-size="14">tzdm-ao-3u edge view, Z from panel back (mm), nominal</text>
-<rect x="122.4" y="40.0" width="9.6" height="462.6" fill="#dfe7eb" stroke="#163346" stroke-width="0.6"/>
-<text x="136.0" y="275.3">panel 1.6 FR-4</text>
+<rect x="120.0" y="40.0" width="12.0" height="462.6" fill="#dfe7eb" stroke="#163346" stroke-width="0.6"/>
+<text x="136.0" y="275.3">panel 2.0 aluminium</text>
 <rect x="186.0" y="76.9" width="4.8" height="388.8" fill="#188273" stroke="#163346" stroke-width="0.6"/>
 <rect x="145.2" y="94.0" width="40.8" height="36.0" fill="#da9046" stroke="#163346" stroke-width="0.6"/>
 <rect x="66.0" y="101.2" width="79.2" height="21.6" fill="#da9046" stroke="#163346" stroke-width="0.6"/>
@@ -13,15 +13,15 @@
 <rect x="132.0" y="254.2" width="54.0" height="37.8" fill="#334c61" stroke="#163346" stroke-width="0.6"/>
 <rect x="105.0" y="259.6" width="27.0" height="21.6" fill="#8297a3" stroke="#163346" stroke-width="0.6"/>
 <text x="136.0" y="274.4">J1</text>
-<rect x="109.8" y="256.0" width="12.6" height="28.8" fill="#b7cad3" stroke="#163346" stroke-width="0.6"/>
+<rect x="107.4" y="256.0" width="12.6" height="28.8" fill="#b7cad3" stroke="#163346" stroke-width="0.6"/>
 <rect x="132.0" y="326.2" width="54.0" height="37.8" fill="#334c61" stroke="#163346" stroke-width="0.6"/>
 <rect x="105.0" y="331.6" width="27.0" height="21.6" fill="#8297a3" stroke="#163346" stroke-width="0.6"/>
 <text x="136.0" y="346.4">J2</text>
-<rect x="109.8" y="328.0" width="12.6" height="28.8" fill="#b7cad3" stroke="#163346" stroke-width="0.6"/>
+<rect x="107.4" y="328.0" width="12.6" height="28.8" fill="#b7cad3" stroke="#163346" stroke-width="0.6"/>
 <rect x="132.0" y="398.2" width="54.0" height="37.8" fill="#334c61" stroke="#163346" stroke-width="0.6"/>
 <rect x="105.0" y="403.6" width="27.0" height="21.6" fill="#8297a3" stroke="#163346" stroke-width="0.6"/>
 <text x="136.0" y="418.4">J3</text>
-<rect x="109.8" y="400.0" width="12.6" height="28.8" fill="#b7cad3" stroke="#163346" stroke-width="0.6"/>
+<rect x="107.4" y="400.0" width="12.6" height="28.8" fill="#b7cad3" stroke="#163346" stroke-width="0.6"/>
 <rect x="132.0" y="143.3" width="54.0" height="19.8" fill="#bbbbbb" stroke="#163346" stroke-width="0.6"/>
 <text x="190.0" y="157.2">M3 standoff 9.0</text>
 <rect x="190.8" y="233.8" width="51.0" height="45.7" fill="#b74459" stroke="#163346" stroke-width="0.6"/>
@@ -29,18 +29,17 @@
 <rect x="241.8" y="228.9" width="118.2" height="55.4" fill="#f0c0c8" stroke="#163346" stroke-width="0.6"/>
 <text x="364.0" y="260.6">IDC socket + bend</text>
 <text x="20" y="640" font-size="12">Depth (nominal / worst)</text>
-<text x="20" y="656">panel front Z: -1.60 / -1.76</text>
+<text x="20" y="656">panel front Z: -2.00 / -2.10</text>
 <text x="20" y="672">card F face Z: 9.00 / 9.30</text>
 <text x="20" y="688">card B face Z: 9.80 / 10.20</text>
 <text x="20" y="704">THT lead tips Z: 12.50 / 12.90</text>
 <text x="20" y="720">rear SMD top Z (assumed 2.5): 12.30 / 12.70</text>
 <text x="20" y="736">bare electronics incl. J4 header Z: 18.30 / 18.90</text>
 <text x="20" y="752">installed incl. mated IDC socket and bend Z: 38.00 / 41.30</text>
-<text x="20" y="768">pot shaft beyond panel front: 9.40 / 8.44</text>
+<text x="20" y="768">pot shaft beyond panel front: 9.00 / 8.10</text>
 <text x="20" y="784">pot D-flat length (F type): 7.00 / 7.00</text>
-<text x="20" y="800">jack thread beyond panel front: 2.90 / 2.59</text>
-<text x="20" y="816">jack thread spare after washer and nut: 0.80 / 0.39</text>
-<text x="20" y="832">same spare on 2.0 mm Doepfer aluminium: 0.40 / 0.05</text>
-<text x="20" y="848">light guide length to white APHHS1005QWF/D top: 10.10 / 10.56</text>
-<text x="20" y="864">light guide length to red APG1005SEC/E-T top: 10.40 / 10.86</text>
+<text x="20" y="800">jack thread beyond panel front: 2.50 / 2.25</text>
+<text x="20" y="816">jack thread spare after washer and nut: 0.40 / 0.05</text>
+<text x="20" y="832">light guide length to white APHHS1005QWF/D top: 10.50 / 10.90</text>
+<text x="20" y="848">light guide length to red APG1005SEC/E-T top: 10.80 / 11.20</text>
 </svg>

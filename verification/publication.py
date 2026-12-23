@@ -24,7 +24,8 @@ class Page(HTMLParser):
             self.canonical = attrs['href']
 
 icons = {'favicon.svg','favicon.ico','favicon-16x16.png','favicon-32x32.png'}
-site_images = {'img/social-card.png'}
+panel_images = {f'img/{variant}/panel.svg': Path(f'hardware/{variant}/cad/drawings/panel-front.svg') for variant in ('tzdm-ao-1u', 'tzdm-ao-3u')}
+site_images = {'img/social-card.png', *panel_images}
 routes = """project project/next-actions project/how-we-work project/tzdm-ao-1u
 project/tzdm-ao-3u project/tzdm-ao-1u/bom project/tzdm-ao-3u/bom architecture architecture/overview research research/a3-passive-selection research/a14-sourcing-cost research/a16-candidate-mechanics research/a21-part-identities
 decisions verification verification/j4-power-connector verification/bench-procedures components components/catalog components/records components/integration""".split()
@@ -93,6 +94,8 @@ def check(root=Path('doc/dist'), public=Path('doc/public')):
                 continue
             name = path.relative_to(folder).as_posix()
             data = path.read_bytes()
+            if name in panel_images and data != panel_images[name].read_bytes():
+                sys.exit(f"{name} differs from {panel_images[name]}")
             if name in viewer and viewer[name] and sha256(data) != viewer[name]:
                 sys.exit(f"Viewer asset {name} hash differs from circuit/publication/viewers.json")
             if folder != root:

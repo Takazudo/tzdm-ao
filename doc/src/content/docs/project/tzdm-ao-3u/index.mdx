@@ -1,6 +1,6 @@
 ---
 title: "tzdm-ao-3u"
-description: "Eurorack 3U at 4HP: routed four-layer card, FR-4 panel, depth stack and fab outputs. Physical hold."
+description: "Eurorack 3U at 4HP: routed four-layer card, black aluminium panel, depth stack and fab outputs. Physical hold."
 sidebar_position: 4
 ---
 
@@ -16,9 +16,16 @@ At 2HP the pot courtyard margin to the card edge is −2.55 mm per side. 3HP pas
 | --- | --- |
 | Card | 19.20 × 108.00 mm, 4 layers, 0.8 mm (JLC04081H-3313), In2 one AGND plane over 85 % of the card |
 | Parts | 103 fitted on 39 lines plus 6 test pads; 42 on the panel side, 67 rear |
-| Panel | 20.00 × 128.50 mm, 1.6 mm FR-4, black mask, all openings NPTH |
+| Panel | 20.00 × 128.50 mm, 2.0 mm black anodised aluminium, white print |
+| Fixing | Two slots for M3, 5.7 × 3.2 mm: top right and bottom left |
 | Support | Three jack nuts and one M3 × 9.0 mm hex standoff at MH1 |
 | Assembly | JLC Standard PCBA in a 5 × 1 array; 29 THT joints, selective or hand soldered |
+
+## Black panel with white print
+
+<img src="/img/tzdm-ao-3u/panel.svg" alt="Front panel of tzdm-ao-3u: white lines run round the parts and along the signal path on black metal" width="100" height="642" style={{ "max-width": "100%", height: "auto" }} />
+
+The panel follows the [style of all tzdm panels](https://tzdm.zudolab.dev/docs/architecture/panels/). Black nuts mark inputs, the red nut the output. Lines and names are drawn from the part positions, so the panel follows when parts move. **No panel has been made**; [open points for the panel maker](https://tzdm.zudolab.dev/docs/architecture/panels/#open-before-a-panel-is-ordered).
 
 ## A22: soft-start placed on the panel side with the A18 routes kept
 
@@ -52,11 +59,11 @@ Both A16 J4 end-stop zones are now clear, and the silk adds a RED STRIPE legend 
 
 <iframe src="/viewer/tzdm-ao-3u/" title="tzdm-ao-3u interactive 3D viewer" loading="lazy" width="100%" height="760" style={{ border: "0", display: "block" }} />
 
-The viewer opens on the A22 assembly: card and panel from KiCad, the PTV09A-4025F pots, WQP518MA jacks, PZ254V-12-10P header and 0402 lamps built from their manufacturer drawings, every passive, diode, transistor and IC as its generic KiCad library package model, and the M3 standoff and the mated socket as labelled envelopes. None of these are manufacturer models, and the fit checks still use the courtyard envelopes; scaled dimensions are listed as holds, and the model is a fit-check aid, not fit proof. The card-and-panel view is the plain KiCad export with pads, mask and silkscreen, the panel 9.0 mm in front of the card face. Nothing is downloaded until you press **Load 3D model**. The viewer recomputes each file's SHA-256 and refuses one that differs from the hash pinned at build time. Without WebGL it shows the KiCad renders. [Open the larger viewer](/viewer/tzdm-ao-3u/)
+The viewer opens on the A22 assembly: the card from KiCad, the black panel with its print, the PTV09A-4025F pots, WQP518MA jacks, PZ254V-12-10P header and 0402 lamps built from their manufacturer drawings, every passive, diode, transistor and IC as its generic KiCad library package model, and the M3 standoff and the mated socket as labelled envelopes. None of these are manufacturer models, and the fit checks still use the courtyard envelopes; scaled dimensions are listed as holds, and the model is a fit-check aid, not fit proof. The card-and-panel view shows the plain KiCad card with pads, mask and silkscreen, and the panel 9.0 mm in front of its face. Nothing is downloaded until you press **Load 3D model**. The viewer recomputes each file's SHA-256 and refuses one that differs from the hash pinned at build time. Without WebGL it shows the KiCad renders. [Open the larger viewer](/viewer/tzdm-ao-3u/)
 
 ## Depth: 18.3 mm bare, 38.0 mm installed (nominal)
 
-Worst case is 18.9 mm bare and 41.3 mm with a mated Würth 61201023021 strain-relief socket and its bend volume. A socket key facing the pin-1 column sits 0.73 mm beyond the panel face; see [J4 power connector](/docs/verification/j4-power-connector/). On a 2.0 mm aluminium panel the jack thread spare after nut and washer falls to 0.05 mm worst case.
+Worst case is 18.9 mm bare and 41.3 mm with a mated Würth 61201023021 strain-relief socket and its bend volume. A socket key facing the pin-1 column sits 0.73 mm beyond the panel face; see [J4 power connector](/docs/verification/j4-power-connector/). In the conservative depth stack the jack thread spare past nut and washer is 0.4 mm on the 2.0 mm panel and 0.05 mm at worst; the drawing-based model gives 1.4 mm and 0.7 mm.
 
 ## KiCad DRC: 0 violations, 0 unconnected, 0 parity issues
 
