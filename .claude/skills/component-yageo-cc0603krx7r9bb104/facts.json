@@ -84,7 +84,7 @@
         "case": "0603 / 1608"
       },
       "unit": "mm",
-      "conditions": "Same body and terminal band as the fitted GRM188R71H104KA93D (Murata 1.6 x 0.8 x 0.8 mm, terminal 0.2-0.5 mm); fits the project C_0603_1608Metric land (pads 0.90 x 0.95 at +/-0.775 mm) used by the other 0603 capacitors",
+      "conditions": "Fits the project C_0603_1608Metric land (pads 0.90 x 0.95 at +/-0.775 mm).",
       "locator": "Page 1 (index 0) Dimensions table rows L, W, T, B and Case Code",
       "provenance": "PRIMARY-SPEC",
       "verdict": "PASS - primary-source confirmed",

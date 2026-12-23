@@ -261,7 +261,7 @@ A value this project recorded about how the part is used here — a chosen opera
 
   **Value:** `lcsc_mirror_mm`=6; `lcsc_mirror_sha256`=8a5b782aa1755a51939628299713db080bf6c9376f2494aa8942d31ff3f71a01; `lcsc_mirror_tol_mm`=0.2; `worst_case_max_mm`=6.3; `xfcn_hosted_mm`=6.1; `xfcn_hosted_sha256`=4657a5d813897cf094b0cbdcc729869c107d62f4f287862afc99e4901c006b00; `xfcn_hosted_tol_mm`=0.2 · **Unit:** `mm`
 
-  **Conditions:** Two copies of drawing revision A1 (2024-06-04) disagree: the XFCN-hosted copy (src-pz254v-12-10p-xfcn-drawing) prints 6.1 +/-0.20 above the insulator, the LCSC mirror (src-pz254v-12-10p-drawing) prints 6.0 +/-0.20. Neither copy is taken as authoritative; measure the pin height on received parts. hardware/shared/test/connector/j4\_connector.py uses the mirror value 6.0 pending this bench fact.
+  **Conditions:** Two copies of drawing revision A1 (2024-06-04) disagree: the XFCN-hosted copy prints 6.1 +/-0.20 above the insulator, the LCSC mirror prints 6.0 +/-0.20. Neither copy is taken as authoritative; measure the pin height on received parts. hardware/shared/gen/model\_geometry.py uses 6.0 pending this check.
 
   **Verdict:** NEEDS BENCH · **Provenance:** PRIMARY-SPEC
 
@@ -289,7 +289,7 @@ A value this project recorded about how the part is used here — a chosen opera
 
   **Value:** Doepfer 10-pin module bus rows bottom to top -12V, GND, GND, GND, +12V; with the ribbon stripe on pin 1 this is pins 1-2 NEG\_RAW, 3-8 AGND, 9-10 POS\_RAW. The header is unkeyed: the stripe must be aligned by the board marking, and a reversed cable is blocked by the series Schottkys D1/D2. · **Unit:** `NONE`
 
-  **Conditions:** Stripe-to-pin-1 convention and board silk need a mated check.
+  **Conditions:** Stripe-to-pin-1 convention, pin-1 marking and key orientation need a mated check with a real Eurorack cable.
 
   **Verdict:** NEEDS BENCH · **Provenance:** REFERENCE-DESIGN
 
@@ -303,7 +303,7 @@ A value this project recorded about how the part is used here — a chosen opera
 
   **Value:** Mates a standard 2x5 IDC ribbon socket (Eurorack 10-to-16 or 10-to-10 power cable); the cable is external and not part of the board BOM. · **Unit:** `NONE`
 
-  **Conditions:** Reference socket for the geometry model: Wurth 61201023021 (candidate, component-wurth-wr-bhd-idc-socket); reference cable Doepfer A-100BM10. Neither is part of the board BOM; mated height with strain relief is scaled, not measured.
+  **Conditions:** Reference socket for the geometry model: Wurth 61201023021. Reference cable: Doepfer A-100BM10. Neither is part of the board; the mated height with strain relief is scaled, not measured.
 
   **Verdict:** NEEDS BENCH · **Provenance:** REFERENCE-DESIGN
 
