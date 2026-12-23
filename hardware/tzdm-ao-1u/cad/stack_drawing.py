@@ -14,7 +14,7 @@ import layout as L  # noqa: E402
 
 # name: (nominal, tolerance, source)
 P = {
-    'panel_t': (L.PANEL_T, 0.10, 'JLCPCB: finished thickness tolerance for 1.6 mm FR-4 (±10% applies at >=1.0 mm; ±0.16 worst)'),
+    'panel_t': (L.PANEL_T, 0.10, '2.0 mm aluminium sheet, anodised; ±0.10 is a trial value until the panel maker is chosen'),
     'jack_body': (9.0, 0.15, 'WQP518MA owner fact body depth 9, tolerance 0.15 (NEEDS BENCH)'),
     'jack_bushing': (5.5, 0.15, 'WQP518MA owner fact bushing 5.5 incl. 1.0 collar, thread M6 4.5 long'),
     'jack_collar': (1.0, 0.15, 'WQP518MA owner fact'),
@@ -107,7 +107,7 @@ def svg(z, r, out):
                      f'fill="{fill}" stroke="#163346" stroke-width="0.8"/>')
             if label:
                 legend.append((fill, label))
-        box(-P['panel_t'][0], 0, 0, ph, '#dfe7eb', 'panel 1.6 FR-4 (Z -1.6..0)')
+        box(-P['panel_t'][0], 0, 0, ph, '#dfe7eb', 'panel 2.0 aluminium (Z -2.0..0)')
         box(0, 30, 0, rail, '#eeeeee', f'rail-lip zone, {rail:.3f} each edge (22.5 opening)')
         box(0, 30, ph - rail, ph, '#eeeeee')
         box(z['board_front'], z['board_back'], by0, by1, '#188273', 'board 0.8, front face Z 9.0')

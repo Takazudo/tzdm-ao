@@ -34,6 +34,7 @@ The [holds of all modules](https://tzdm.zudolab.dev/docs/verification/holds/) ar
 | WQP518MA hole sizes are held: the drawing callouts are not proven blade sizes; measure jacks from the fitted lot on the fit coupon | `hardware/coupons/wqp518ma-fit/README.md` |
 | PTV09A housing depth conflict (drawing 6.8 + 1.2 mm vs 6.0 in the depth stacks) and scaled model dimensions are holds; models are previews, not fit proof | Each variant's `test/assembly3d.json` |
 | 1U: 5 of 10 100 nF decouplers within 2.1 mm of their pin and 9 of 10 within 5 mm; signal over tight AGND 68.8 % (79.1 % before the J4 change) | `hardware/tzdm-ao-1u/test/routing-attempts.md` |
+| Panel: 0.65 mm of metal beside the screw slots, print method and tolerances are not confirmed. The 3U jack thread may stand only 0.05 mm past the nut at worst | [Settle with a panel maker](https://tzdm.zudolab.dev/docs/architecture/panels/#open-before-a-panel-is-ordered); check with a real jack |
 | J4 is unshrouded: D1/D2 block a reversed cable, but a one-row shift joins a rail to AGND ahead of them. No position clears a shroud; the 3U end-stop zones are clear, the 1U zones are occupied by TP2/TP4 and C4/TP3; the 3U outward key sits 0.73 mm beyond the panel face; 1U tab cut must be 1.6 mm or shorter. Real-cable fit: NEEDS BENCH | [J4 power connector](/docs/verification/j4-power-connector/) |
 
 ## Next: measure, then hand release review to Moya

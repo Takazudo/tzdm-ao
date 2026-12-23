@@ -126,7 +126,6 @@ def drawings(out):
         ('card-copper-in2', BOARD, 'Edge.Cuts,In2.Cu', []),
         ('card-copper-rear', BOARD, 'Edge.Cuts,B.Cu', ['--mirror']),
         ('panel-front', PANEL, 'Edge.Cuts,F.SilkS,F.Mask,Dwgs.User', []),
-        ('panel-rear', PANEL, 'Edge.Cuts,B.SilkS,B.Mask', ['--mirror']),
     ]
     for name, src, layers, extra in jobs:
         svg = d / f'{name}.svg'
@@ -183,11 +182,14 @@ def three_d(out, keep):
         missing = export_3d('step', step, src)
         strip_dates(step)
         export_3d('glb', glb, src)
-        export_3d('glb', view, src, VIEWER)
+        if src == PANEL:            # metal and print as they will look, not KiCad's circuit board
+            run(os.environ.get('KICAD_PYTHON', '/usr/bin/python3'), HERE / 'panel_files.py', view)
+        else:
+            export_3d('glb', view, src, VIEWER)
         if view.stat().st_size >= GLB_LIMIT:
             raise SystemExit(f'{view.name} is {view.stat().st_size} bytes, over the {GLB_LIMIT} commit limit')
         man[tag] = {
-            'viewer_glb': f'3d/{view.name}', 'viewer_glb_options': VIEWER,
+            'viewer_glb': f'3d/{view.name}', 'viewer_glb_options': VIEWER if src == BOARD else ['panel_files.py'],
             'viewer_glb_sha256': hashlib.sha256(view.read_bytes()).hexdigest(),
             'viewer_glb_bytes': view.stat().st_size,
             'full_options': FULL,

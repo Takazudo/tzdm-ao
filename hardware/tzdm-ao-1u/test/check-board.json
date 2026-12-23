@@ -248,14 +248,14 @@
     "kelvin: OUT_TIP sense (U5.4) and drive (U5.9) join away from the J3 tip pad"
    ],
    "rejected": true,
-   "total": 5
+   "total": 6
   },
   "kelvin via bridge": {
    "first": [
     "kelvin: OUT_TIP sense (U5.4) and drive (U5.9) join away from the J3 tip pad"
    ],
    "rejected": true,
-   "total": 18
+   "total": 20
   },
   "missing part": {
    "first": [

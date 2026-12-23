@@ -49,7 +49,7 @@ Unavailable items per order (current BOM, combined, 5 per format):
 - ACASA1003U1003P1AT (stock 0 < purchase 22; listed $19.56)
 - FRC32C2B2R2JTP (stock 0 < purchase 98; listed $9.11)
 - PCB fabrication, 4-layer 0.8 mm boards in arrays: needs the JLCPCB instant quote, which this round does not request
-- Front panels (1.6 mm FR-4, no copper): needs the JLCPCB instant quote, which this round does not request
+- Front panels (2.0 mm black anodised aluminium, white print): no panel maker is chosen, so there is no price
 - Global-sourcing or consigned parts without a stocked JLCPCB listing: no listed price for the exact part
 - Unowned mechanical items (knobs, jack nuts and washers, light guides, 3U standoff, panel screws): no part selected (sourcing.json unowned_mechanical)
 - Multi-design array PCB charges for combined procurement: needs a designed array and the instant quote
@@ -60,7 +60,7 @@ Unavailable items per order (proposed BOM, combined, 5 per format):
 - ACASA1003U1003P1AT (stock 0 < purchase 22; listed $19.56)
 - FRC32C2B2R2JTP (stock 0 < purchase 98; listed $9.11)
 - PCB fabrication, 4-layer 0.8 mm boards in arrays: needs the JLCPCB instant quote, which this round does not request
-- Front panels (1.6 mm FR-4, no copper): needs the JLCPCB instant quote, which this round does not request
+- Front panels (2.0 mm black anodised aluminium, white print): no panel maker is chosen, so there is no price
 - Global-sourcing or consigned parts without a stocked JLCPCB listing: no listed price for the exact part
 - Unowned mechanical items (knobs, jack nuts and washers, light guides, 3U standoff, panel screws): no part selected (sourcing.json unowned_mechanical)
 - Multi-design array PCB charges for combined procurement: needs a designed array and the instant quote

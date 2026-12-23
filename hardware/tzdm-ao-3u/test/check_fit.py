@@ -157,6 +157,11 @@ def check(board_path, panel_path, netlist):
         if abs(dx - dia) > 1e-6:
             fail.append(f'axis: panel {hole} bore {dx} != {dia}')
     info['axis_error_mm'] = axes
+    for hole, at in L.FIX.items():
+        want = (*at, L.FIX_SLOT_L, L.FIX_SLOT_W)
+        (hx, hy), dx, dy = holes.get(hole, ((0, 0), 0, 0))
+        if max(abs(a - b) for a, b in zip((hx, hy, dx, dy), want)) > 0.01:
+            fail.append(f'panel: screw slot {hole} is {dx} x {dy} at {hx:.2f}, {hy:.2f}')
 
     # 3. courtyards (own check, per side, polygon intersection)
     cys = courtyards(board)

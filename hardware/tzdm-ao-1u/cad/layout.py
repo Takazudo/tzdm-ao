@@ -16,12 +16,12 @@ LIB = ROOT / 'hardware/shared/lib/tzdm-ao.pretty'
 ORIGIN = (100.0, 100.0)
 
 # Intellijel "1U Technical Specifications" (fetched 2026-12-17, see test/width-study.md):
-# 39.65 panel height, Ø3.2 x4 fixing holes 3.0 from top/bottom edge (33.65 pitch), first
-# hole 7.5 from the left edge, typical PCB height 22.5 between the rail lips.
+# 39.65 panel height, screws 3.0 from top/bottom edge (33.65 pitch), typical PCB height 22.5 between the rail lips.
 PANEL_H = 39.65
-FIX_Y = (3.0, PANEL_H - 3.0)
-FIX_D = 3.2
-FIX_X0 = 7.5
+# M3 slots, long side across the panel, top right and bottom left: logo and name use the other two corners.
+# https://tzdm.zudolab.dev/docs/architecture/panels/
+FIX_L, FIX_D = 5.7, 3.2
+FIX_IN = (3.505, 3.0)        # slot centre from the side and from the edge
 RAIL_OPENING = 22.5
 # Doepfer A-100 table 1 face widths (the Intellijel page scales the Doepfer 3U system).
 HP_WIDTH = {10: 50.5, 12: 60.6, 14: 70.8}
@@ -41,7 +41,7 @@ FINGER_MIN = 6.0             # project trial: free gap between two knobs for a b
 
 HP = int(os.environ.get('AO1U_HP', '14'))   # override only to reproduce test/routing-attempts.md
 PANEL_W = HP_WIDTH[HP]
-FIX_X = (FIX_X0, FIX_X0 + HP_PITCH * (HP - 3))
+FIX = {'H1': (PANEL_W - FIX_IN[0], FIX_IN[1]), 'H2': (FIX_IN[0], PANEL_H - FIX_IN[1])}
 BOARD_X = (BOARD_INSET_X, PANEL_W - BOARD_INSET_X)
 BOARD_Y = ((PANEL_H - BOARD_H) / 2, (PANEL_H + BOARD_H) / 2)
 
@@ -122,19 +122,14 @@ POT_BORE_D = 6.8              # Ø6 +0/-0.1 shaft, 0.4 radial
 JACK_BORE_D = 6.6             # Ø6±0.15 thread (WQP518MA body fact), A2 6.6±0.1 bore
 
 # Depth stack (Z from panel rear face, mm). See test/mechanical.md.
-PANEL_T = 1.6
+PANEL_T = 2.0                 # black anodised aluminium
 BOARD_T = 0.8
 BOARD_FRONT_Z = 9.0           # jack body depth 9 sets the board front face
 
 
 def panel_holes():
-    """(ref, role, x, y, diameter) for every panel hole, in panel coordinates."""
-    holes = []
-    n = 1
-    for x in FIX_X:
-        for y in FIX_Y:
-            holes.append((f'H{n}', 'fixing', x, y, FIX_D))
-            n += 1
+    """(ref, role, x, y, diameter) for every panel hole, in panel coordinates. The width of a screw slot stands for its diameter."""
+    holes = [(ref, 'fixing', x, y, FIX_D) for ref, (x, y) in FIX.items()]
     for ref, s in STATIONS.items():
         d = POT_BORE_D if ref.startswith('RV') else JACK_BORE_D
         holes.append((f'B_{ref}', s['role'], s['x'], s['y'], d))

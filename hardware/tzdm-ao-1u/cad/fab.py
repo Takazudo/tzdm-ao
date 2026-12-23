@@ -182,9 +182,12 @@ def glbs(step_dir=None):
         glb = d / f'{name}.glb'
         # --no-components: the shared WRL envelopes are not readable by the GLB/STEP exporter (exit 2); the
         # component envelopes are in 3d/tzdm-ao-1u-assembly.glb. Tracks/zones are left out to stay under ~5 MB.
-        run('kicad-cli', 'pcb', 'export', 'glb', '-f', '--no-components', '--include-pads',
+        if pcb == PANEL:            # metal and print as they will look, not KiCad's circuit board
+            run(KICAD_PYTHON, CAD / 'panel_files.py')
+        else:
+            run('kicad-cli', 'pcb', 'export', 'glb', '-f', '--no-components', '--include-pads',
             '--include-silkscreen', '--include-soldermask', '-o', glb, pcb)
-        strip_glb_dates(glb)
+            strip_glb_dates(glb)
         out[glb.name] = dict(sha256=sha(glb), bytes=glb.stat().st_size, source=pcb.name, source_sha256=sha(pcb))
         if step_dir:
             step = Path(step_dir) / f'{name}.step'

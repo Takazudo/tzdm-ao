@@ -16,10 +16,12 @@ import tempfile
 
 HERE = Path(__file__).resolve().parent
 CAD = HERE.parent
-sys.path.insert(0, str(CAD.parents[1] / 'shared' / 'gen'))
+sys.path[:0] = [str(CAD.parents[1] / 'shared' / 'gen'), str(CAD.parents[1] / 'shared' / 'panel')]
 sys.path.insert(0, str(HERE))
 import model_geometry as G  # noqa: E402
 import layout as L  # noqa: E402
+import panel_art as A  # noqa: E402
+from panel import PANEL as FACE  # noqa: E402
 
 OUT = CAD / 'assembly'
 GLB = OUT / 'tzdm-ao-3u-assembly.glb'
@@ -43,7 +45,7 @@ CFG = dict(
     bore_undersize=0.1,
     axis_err=dict(jack=0.2, pot=0.2),          # MECHANICAL.md: card-to-panel axis error 0.2 for pot and jack
     feature_tol=dict(jack=0.15, pot=0.0),
-    tol=dict(seat=0.30, board_t=0.10, panel_t=0.16, washer=0.05, nut=0.10, bushing=0.15, collar=0.15),  # gen/stack.py
+    tol=dict(seat=0.30, board_t=0.10, panel_t=0.10, washer=0.05, nut=0.10, bushing=0.15, collar=0.15),  # gen/stack.py
     header_ztol=0.2,                            # gen/stack.py PH_ALLOW (pin length tolerance)
     knob_gap=0.5,
     min_front_gap=0.5,
@@ -51,15 +53,14 @@ CFG = dict(
     j4_grip=1.0,
     light_guide_d=1.8,      # trial light guide (layout LIGHT_GUIDE_D / gen/stack.py), centred in the bore
     glb_limit=5_000_000,
-    panel_silk=True,
     extra_models={'MH1': standoff},
     holds=[
         'PTV09A housing depth: the drawing side view gives 6.8 from the L datum to the housing front plus 1.2 lugs; '
         'check_board.py and stack.py use "depth 6.0 +/-0.5" (a vertical dimension on the drawing). The model uses 6.8 + 1.2.',
         'PTV09A body bottom, front plate/lug lateral extent and the terminal tip projection are scaled, not dimensioned.',
         'WQP518MA terminal sections and sleeve-tab bend not dimensioned (A7 hold); nut, washer and thread pitch UNSOURCED.',
-        'gen/stack.py counts the jack thread beyond the panel front as 4.5 - 1.6 = 2.9; the drawing puts the 1.0 collar '
-        'inside the 1.6 panel, so the model gives 3.9 and 1.0 more spare past the nut. Conservative, but the stack needs review.',
+        'gen/stack.py counts the jack thread beyond the panel front as 4.5 - 2.0 = 2.5; the drawing puts the 1.0 collar '
+        'inside the 2.0 panel, so the model gives 3.5 and 1.0 more spare past the nut. Conservative, but the stack needs review.',
         'Mated socket: Wurth 61201023021 drawing outline (17.38 x 6.0, key 1.0 x 3.70 on either side) with the strain-relief '
         'height scaled (18.2 above the rear); the real cable socket and its key side are unchecked. Cable bend volume and the '
         'M3 standoff are trials or envelopes. See hardware/shared/test/connector/j4-connector.json.',
@@ -84,7 +85,7 @@ def build(out_glb, board, panel):
                          source_sha256=sha(__file__))
     parts = {p['ref']: dict(side=p['side'], fp=p['fp']) for p in asm['parts']}
     if out_glb:
-        G.write_glb(asm, out_glb)
+        G.write_glb(asm, out_glb, lambda lift: A.meshes(FACE, lift, origin=L.ORIGIN), A.nut_colours(FACE))
     return rep, parts
 
 

@@ -160,8 +160,11 @@ def check(board_path, panel_path, sch, work):
             fails.append(f'panel: hole {ref} ({role}) missing')
             continue
         hx, hy = front(fp.GetPosition().x, fp.GetPosition().y)
-        hd = mm(list(fp.Pads())[0].GetDrillSize().x)
-        if hx - hd / 2 < 0.5 or hy - hd / 2 < 0.5 or L.PANEL_W - hx - hd / 2 < 0.5 or L.PANEL_H - hy - hd / 2 < 0.5:
+        drill = list(fp.Pads())[0].GetDrillSize()
+        hw, hh = mm(drill.x) / 2, mm(drill.y) / 2
+        if ref in L.FIX and max(abs(hx - x), abs(hy - y), abs(2 * hw - L.FIX_L), abs(2 * hh - L.FIX_D)) > 0.01:
+            fails.append(f'panel: screw slot {ref} is {2 * hw:.2f} x {2 * hh:.2f} at {hx:.2f}, {hy:.2f}')
+        if min(hx - hw, hy - hh, L.PANEL_W - hx - hw, L.PANEL_H - hy - hh) < 0.5:
             fails.append(f'panel: hole {ref} web to the panel edge below 0.5 mm')
         part = ref.split('_', 1)[1] if '_' in ref else None
         if part:

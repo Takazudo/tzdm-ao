@@ -3,7 +3,7 @@
 A5 owns the design inputs. The panel and the card are versioned together. Phase B: routed at 4HP, DRC-clean, **HOLD** (no samples).
 
 - `tzdm-ao-3u.kicad_pcb`: the 19.20 × 108 four-layer card for the project `tzdm-ao-3u.kicad_pro` (shared `ao.kicad_sch`). Placed, routed, zones filled. Generated, do not hand-edit.
-- `tzdm-ao-3u-panel.kicad_pcb`: the 4HP 20.00 × 128.50 FR-4 front panel. Generated.
+- `tzdm-ao-3u-panel.kicad_pcb`: the 4HP 20.00 × 128.50 front panel, 2.0 black anodised aluminium with white print. Generated; `gen/panel.py` holds the names and the signal path, `../../shared/panel/` draws the rest ([style guide](https://tzdm.zudolab.dev/docs/architecture/panels/)).
 - `tzdm-ao-3u.kicad_dru`: JLCPCB-derived design rules and net-name classes.
 - `gen/`: `layout.py` (single geometry source), `gen_board.py` (placement and silk), `preroutes.py` (Kelvin pair and ties), `route.py` (planes, DSN classes, session import, fix-ups, pours), `route.sh` + `frdriver/` (freerouting run, slow), `route_manifest.py`, `gen_panel.py`, `stack.py`, `assembly3d.py`, `fab.py`, `kutil.py`, `build.sh`.
 - `route/`: committed freerouting session, its log, the DSN hash manifest, the placement report and [ROUTING.md](route/ROUTING.md) (method, result, 3HP attempt log).

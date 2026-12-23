@@ -858,13 +858,14 @@ def kicad_glb(pcb, out, silk=False):
     return trimesh.load(str(out), force='scene')
 
 
-def write_glb(asm, out_glb):
+def write_glb(asm, out_glb, panel_meshes=None, nuts=None):
+    """panel_meshes: metal and print of the finished panel in this frame (hardware/shared/panel), otherwise KiCad's export of
+    the panel file. nuts: {reference: RGB} of the dress nuts."""
     import trimesh
     c = asm['cfg']
     scene = trimesh.Scene()
     with tempfile.TemporaryDirectory() as d:
         board = kicad_glb(asm['board'], Path(d) / 'b.glb')
-        panel = kicad_glb(asm['panel'], Path(d) / 'p.glb', silk=c.get('panel_silk', False))
         bb = board.bounds * 1000
         ob = asm['outline']
         if abs(bb[0][0] - ob[0]) > 0.2 or abs(bb[0][2] - ob[1]) > 0.2:
@@ -872,15 +873,20 @@ def write_glb(asm, out_glb):
         for g in board.dump():
             scene.add_geometry(g, geom_name='board')
         off = (c['board_t'] + c['seat_z']) / 1000.0
-        for g in panel.dump():
-            g.apply_translation([0, off, 0])
+        for g in panel_meshes(c['board_t'] + c['seat_z']) if panel_meshes else kicad_glb(asm['panel'], Path(d) / 'p.glb', silk=c.get('panel_silk', False)).dump():
+            if not panel_meshes:
+                g.apply_translation([0, off, 0])
             scene.add_geometry(g, geom_name='panel')
     names = []
     cache = {}
     for p, f in flat(asm):
         mesh = package_mesh(p, asm, cache) if f.get('courtyard') else None
         name = node_name(p, f | {'fid': 'family'} if mesh is not None else f)
-        scene.add_geometry(mesh if mesh is not None else feature_mesh(p, f, asm), geom_name=name, node_name=name)
+        if mesh is None:
+            mesh = feature_mesh(p, f, asm)
+            if f['name'] == 'nut' and p['ref'] in (nuts or {}):
+                mesh.visual.vertex_colors = np.tile((*nuts[p['ref']], 255), (len(mesh.vertices), 1))
+        scene.add_geometry(mesh, geom_name=name, node_name=name)
         names.append(name)
     if len(set(names)) != len(names):
         raise SystemExit('duplicate model node names')

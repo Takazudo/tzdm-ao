@@ -4,6 +4,7 @@ python3 verification/check.py
 python3 verification/reconcile.py
 python3 verification/reconcile.py --self-test
 node doc/viewer/build.mjs --self-test
+python3 hardware/shared/panel/sync.py --check
 python3 verification/usage/usage.py --check --require-git
 python3 verification/sourcing/sourcing.py --check
 python3 verification/sourcing/cost.py --check

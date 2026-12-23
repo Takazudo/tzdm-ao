@@ -29,13 +29,14 @@ Stations: RV1 Y 20, RV2 42, J1 64, J2 84, J3 104, all on X 10.00. Lamps sit 9.4 
 
 Assembly: JLCPCB Standard PCBA is required. It is the only two-sided service, and it needs a 70 × 70 minimum, rails and fiducials. A 5 × 1 array with 2 mm gaps and 5 mm rails is 114.0 × 118. Fiducials go on the rails. There are 6 THT parts with 29 PTH joints (pots 2 × 5 including tabs, jacks 3 × 3, J4 10). JLC lists THT as wave-soldered, but B carries SMD on the wave side. Expect selective soldering or a pallet, or 29 hand joints if THT is declined.
 
-## Panel: 4HP FR-4, all openings are NPTH
+## Panel: 4HP, 2.0 black anodised aluminium, white print
 
-`tzdm-ao-3u-panel.kicad_pcb` is one panel, not an array. It is 20.00 × 128.50 in 1.6 FR-4, with black mask, white front silk and no copper.
+`tzdm-ao-3u-panel.kicad_pcb` is one panel, not an array. It is 20.00 × 128.50 in 2.0 black anodised aluminium, with white print on the front. The design follows the [style of all tzdm panels](https://tzdm.zudolab.dev/docs/architecture/panels/). No panel has been made; the panel maker, the print method and the file format are open.
 
-- Holes: pot Ø6.80, jack Ø6.80 (6.60 goes negative under the worst axis error), lamp Ø2.20, standoff screw Ø3.40. Fixing slots are 3.20 × 4.20 at (7.5, 3.0) and (7.5, 125.5), on the Doepfer grid with ±0.5 horizontal float.
-- Front silk: "tzdm ao". ATTEN scale − 0 +, OFFSET scale −5 0 +5 (ticks at ±140° and ±70°). Jack labels IN, CV, OUT. Lamp rings, with OUT and CLIP under the split pair.
-- Rear silk: identification and TOP marker.
+- Holes: pot Ø6.80, jack Ø6.80 (6.60 goes negative under the worst axis error), lamp Ø2.20, standoff screw Ø3.40.
+- Two slots 5.7 × 3.2 for the M3 screws at (16.495, 3.0) top right and (3.505, 125.5) bottom left, with 0.65 of metal beside them.
+- Print: names, the logo, and lines round the parts and along the signal path. All positions come from `gen/layout.py`; `gen/panel.py` holds the names. Nothing is printed on the rear.
+- Jack nuts: black for IN and CV, red for OUT.
 - The axis check finds every panel bore centred on its part to 0.000 (limit 0.05).
 
 ## Tolerance and depth stack (`test/depth-stack.json`, `drawings/stack.svg`)
@@ -47,11 +48,10 @@ Assembly: JLCPCB Standard PCBA is required. It is the only two-sided service, an
 | THT lead tips (3.5 terminal) | 12.5 | 12.9 |
 | Bare electronics including the J4 header (2.5 insulator + 6.0 pins, ±0.2) | 18.3 | 18.9 |
 | Installed with a mated 10-pin IDC socket and bend volume (Würth 61201023021 with strain relief 18.2/19.1, scaled; bend trial 10/12) | 38.0 | 41.3 |
-| Pot shaft beyond panel front (L 20 ±0.5) | 9.4 | 8.44 |
-| Jack thread beyond panel front (4.5 ±0.15) | 2.9 | 2.59 |
-| Thread spare after 0.3 washer and 1.8 nut (assumed) | 0.8 | 0.39 |
-| Same spare on a 2.0 Doepfer aluminium panel | 0.4 | 0.05 |
-| Light guide length, white / red lamp (0.5 / 0.2 high) | 10.1 / 10.4 | 10.56 / 10.86 |
+| Pot shaft beyond panel front (L 20 ±0.5) | 9.0 | 8.1 |
+| Jack thread beyond panel front (4.5 ±0.15) | 2.5 | 2.25 |
+| Thread spare after 0.3 washer and 1.8 nut (assumed) | 0.4 | 0.05 |
+| Light guide length, white / red lamp (0.5 / 0.2 high) | 10.5 / 10.8 | 10.9 / 11.2 |
 | Radial: pot shaft in Ø6.8 | 0.40 | 0.15 |
 | Radial: jack thread in Ø6.8 | 0.40 | 0.075 |
 | Radial: Ø1.8 guide in Ø2.2 | 0.20 | 0.05 |
@@ -59,7 +59,7 @@ Assembly: JLCPCB Standard PCBA is required. It is the only two-sided service, an
 
 The worst radial values include 0.1 bore undersize and the card-to-panel axis error (0.2 for pot and jack, 0.1 for guide and screw).
 
-Board-to-panel support: the three jack nuts clamp the jack bodies (9.0 depth) against the panel back. The bushingless PTV09A pots carry no panel load. An M3 hex standoff, 9.0 mm long, at Y 31.45 between the pots takes knob push and pull loads. Its length must equal the jack seat: a longer standoff lifts the jacks off the panel. Its front screw head (assumed Ø5.5, 28.7–34.2) clears the ATTEN title and the OFFSET "0" by about 0.2. Neighbour clearance: the Ø10 knob has 4.86 per side to the 20.32 pitch boundary (after 0.30), the Ø8 plug barrel 5.86. Front sweep after 0.6 allowance: 11.4–12.4 between neighbouring knob and plug circles.
+Board-to-panel support: the three jack nuts clamp the jack bodies (9.0 depth) against the panel back. The bushingless PTV09A pots carry no panel load. An M3 hex standoff, 9.0 mm long, at Y 31.45 between the pots takes knob push and pull loads. Its length must equal the jack seat: a longer standoff lifts the jacks off the panel. Its front screw head (assumed Ø5.5, 28.7–34.2) covers printed lines but no name. Neighbour clearance: the Ø10 knob has 4.86 per side to the 20.32 pitch boundary (after 0.30), the Ø8 plug barrel 5.86. Front sweep after 0.6 allowance: 11.4–12.4 between neighbouring knob and plug circles.
 
 Rails: no Doepfer source gives rail lip dimensions. A2's 0.15 lip uncertainty is covered by the 1.00 per end. Check with screws seated and rear rails present.
 
@@ -77,8 +77,8 @@ Rails: no Doepfer source gives rail lip dimensions. A2's 0.15 lip uncertainty is
 | Bore radial, nominal / worst | 0.40 / 0.075 jacks, 0.40 / 0.15 pots |
 | Light guide column (Ø1.8 trial, centred in the bore) | D9, D14 clear by 0.45. D19 and D20 overlap the **courtyard envelopes** of D16/D17 by up to 0.15; the bodies are not modelled, so this is a hold, not a collision |
 | J4 mated socket | no rear body within 1.0 at socket height; R2 lies under the socket outline at board level. The 6.0 body overhangs the card edge by 0.13 and stays 0.27 inside the panel face. A key on the pin-1 column side projects 0.73 (1.18 worst) beyond the panel face into the neighbour's space at 12.3–19.2 behind the panel (`hardware/shared/test/connector/j4-connector.json`). J4 tails reach 2.2 in front of the card face, clear of the J1 body |
-| Pot shaft beyond the panel front, nominal / worst | 9.40 / 8.44; knob engagement 7.0 |
-| Jack bushing beyond the panel front | 3.9; thread past the trial nut 1.80 / 1.04 |
+| Pot shaft beyond the panel front, nominal / worst | 14.00 / 13.10; knob engagement 7.0 |
+| Jack bushing beyond the panel front | 3.5; thread past the trial nut 1.40 / 0.70 |
 | Pot body front to the panel rear | **1.00 / 0.20** (6.8 + 1.2 housing, assumed ±0.5: hold) |
 | Depth, bare / installed | 18.3 / 38.0 nominal, 18.9 / 41.3 worst (equal to the stack above) |
 
@@ -87,7 +87,7 @@ Negative cases, each rejected: jack shifted 0.3, pot shifted 0.5, LED shifted 0.
 Holds:
 
 - **PTV09A depth.** The drawing's side view gives 6.8 + 1.2 lugs from the seating face. `check_board.py` and `stack.py` use the vertical "6.0 ± 0.5" as the depth (pot front 3.0 behind the panel). The model leaves 1.0 to the panel rear.
-- **Jack thread.** `stack.py` counts 4.5 − 1.6 = 2.9 of thread in front of the panel. The drawing puts the 1.0 collar inside the 1.6 panel, so 3.9 projects, and the spare past the nut is 1.0 larger than the table above. That is conservative, but the stack needs review.
+- **Jack thread.** `stack.py` counts 4.5 − 2.0 = 2.5 of thread in front of the panel. The drawing puts the 1.0 collar inside the 2.0 panel, so 3.5 projects, and the spare past the nut is 1.0 larger than the table above. That is conservative, but the stack needs review.
 - Scaled or trial: PTV09A body bottom, front-plate height and lead tips; WQP518MA nut, washer and terminal sections; IDC socket strain-relief height (scaled) and the real cable's socket; bend volume; standoff size. The PZ254V drawing is an LCSC-hosted mirror, so its dimensions are NEEDS BENCH.
 - The front M3 screw, knobs and light guides are not modelled.
 

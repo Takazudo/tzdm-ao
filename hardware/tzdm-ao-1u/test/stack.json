@@ -1,9 +1,9 @@
 {
  "inputs": {
   "panel_t": {
-   "nominal": 1.6,
+   "nominal": 2.0,
    "tol": 0.1,
-   "source": "JLCPCB: finished thickness tolerance for 1.6 mm FR-4 (\u00b110% applies at >=1.0 mm; \u00b10.16 worst)"
+   "source": "2.0 mm aluminium sheet, anodised; \u00b10.10 is a trial value until the panel maker is chosen"
   },
   "jack_body": {
    "nominal": 9.0,
@@ -87,11 +87,11 @@
   }
  },
  "z": {
-  "panel_front": -1.6,
+  "panel_front": -2.0,
   "board_front": 9.0,
   "board_back": 9.8,
   "jack_bushing_tip": -5.5,
-  "nut_front": -3.7,
+  "nut_front": -4.1,
   "pot_body_front": 3.0,
   "pot_shaft_tip": -11.0,
   "led_top": 8.5,
@@ -102,16 +102,16 @@
   "installed": 38.0
  },
  "results": {
-  "thread_past_nut": 1.8,
-  "thread_past_nut_worst": 1.4,
-  "nut_clear_of_collar": 0.9,
-  "nut_clear_of_collar_worst": 0.65,
+  "thread_past_nut": 1.4,
+  "thread_past_nut_worst": 1.0,
+  "nut_clear_of_collar": 1.3,
+  "nut_clear_of_collar_worst": 1.05,
   "pot_body_to_panel": 3.0,
   "pot_body_to_panel_worst": 2.35,
-  "shaft_free": 9.4,
-  "shaft_free_worst": 8.65,
+  "shaft_free": 9.0,
+  "shaft_free_worst": 8.25,
   "knob_engagement_max": 7.0,
-  "light_guide_len_flush": 10.1,
+  "light_guide_len_flush": 10.5,
   "bore_radial": 0.2,
   "bore_radial_worst": 0.05,
   "jack_bore_radial_worst": 0.075,

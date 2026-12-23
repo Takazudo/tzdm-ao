@@ -20,8 +20,10 @@ import sys
 import tempfile
 
 CAD = Path(__file__).resolve().parent
-sys.path.insert(0, str(CAD.parents[1] / 'shared' / 'gen'))
+sys.path[:0] = [str(CAD.parents[1] / 'shared' / 'gen'), str(CAD.parents[1] / 'shared' / 'panel'), str(CAD)]
 import model_geometry as G  # noqa: E402
+import panel_art as A  # noqa: E402
+from panel import PANEL as FACE  # noqa: E402
 
 GLB = CAD / 'fab' / '3d' / 'tzdm-ao-1u-assembly.glb'
 REPORT = CAD.parent / 'test' / 'assembly3d.json'
@@ -32,7 +34,7 @@ CFG = dict(
     variant='tzdm-ao-1u',
     seat_z=9.0,             # layout.BOARD_FRONT_Z: WQP518MA body depth 9 seats on the panel rear
     board_t=0.8,            # layout.BOARD_T
-    panel_t=1.6,            # layout.PANEL_T
+    panel_t=2.0,            # layout.PANEL_T
     axis_tol=0.05,          # panel bore centre to part axis (check_board.py uses the same limit)
     bore_undersize=0.1,     # bore -0.1 (A2), as in stack_drawing.py
     axis_err=dict(jack=0.10, pot=0.20),
@@ -46,7 +48,6 @@ CFG = dict(
     j4_grip=1.0,            # project trial: free margin around the mated IDC socket outline for insertion and removal
     light_guide_d=1.8,      # layout.LIGHT_GUIDE_D trial guide, centred in the bore
     glb_limit=5_000_000,
-    panel_silk=True,
     holds=[
         'PTV09A housing depth: the drawing side view gives 6.8 from the L datum to the housing front plus 1.2 lugs; '
         'stack.json uses fact-ptv09a-4020f-b103-drawing-4 "depth 6.0 +/-0.5", which on the drawing is a vertical '
@@ -87,7 +88,7 @@ def build(out_glb, board=CAD / 'tzdm-ao-1u.kicad_pcb', panel=CAD / 'tzdm-ao-1u-p
                inputs=dict(board_sha256=sha(board), panel_sha256=sha(panel),
                            geometry_sha256=sha(G.__file__), source_sha256=sha(__file__)))
     if out_glb:
-        G.write_glb(asm, out_glb)
+        G.write_glb(asm, out_glb, lambda lift: A.meshes(FACE, lift), A.nut_colours(FACE))
     return rep
 
 
