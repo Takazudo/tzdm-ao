@@ -1,10 +1,19 @@
 ---
 title: "Next actions"
-description: "Current state after A20–A22, remaining evidence gaps and the next task."
+description: "Current state at rev A24, remaining evidence gaps and the next task."
 sidebar_position: 2
 ---
 
-## Fab-readiness round (A20–A22) merged at rev A22; physical hold stays
+## Rev A24: centre-click pots, corrected pot slots, new screw holes; physical hold stays
+
+- RV1 and RV2 are PTV09A-4225F-B103 with a centre click on both boards ([decision](/docs/decisions/)).
+- The mounting slots of the pots were 0.9 mm too far out on each side. The Bourns drawing gives 10.6 mm over the outer edges of the slots, not between their centres, so the centres moved from ±5.3 to ±4.4 mm. A board of an earlier revision does not fit the part.
+- The panels have the [screw holes of all tzdm panels](https://tzdm.zudolab.dev/docs/architecture/panels/): 10.28 × 3.2 mm on the 1U, 5.2 × 3.2 mm on the 3U.
+- The routing is that of A22, with new tracks only round the slots. On the 1U, U2, D2 and R23 moved by 0.15 to 0.21 mm to stay 0.2 mm clear of the slot pads.
+- **Open: the 1U fails `check_fit.py` beside the pot slots.** Our rule asks for 0.6 mm from a rear part to a hand-soldered pad. U2, D2 and R23 have 0.2 mm from courtyard to slot pad, and 0.56 to 1.1 mm from solder pad to solder pad. The check is unchanged. The owner has to accept the smaller room, or the 1U needs a new layout. Try the soldering on a real board before ordering.
+- The usage exports and the older reports below are still those of A22. Cut new exports when the design is next frozen.
+
+## Fab-readiness round (A20–A22) merged at rev A22
 
 - A20 ([#55](https://github.com/Takazudo/tzdm-ao/issues/55)) adds an AO3401A/AO3400A soft-start after each SS14 (Q1, Q2, C27–C30, R31–R36). In the model, inrush now passes at every J4 rise from 1 µs to 10 ms: worst 85 mA with typical bias capacitance and 100 mA at C0 × 1.1, against 150 mA. The entry drop at 40 mA is 0.370 V of 0.538 V.
 - A21 ([#56](https://github.com/Takazudo/tzdm-ao/issues/56)) resolved PZ254V-12-10P and GRM188R71H104KA93D from maker sources. A22 ([#57](https://github.com/Takazudo/tzdm-ao/issues/57)) fitted YAGEO CC0603KRX7R9BB104 (C14663, Basic) on the ten 100 nF decouplers and Diodes 1N4148W-7-F (C83528) on the twelve bridge diodes. Both use the same land.
@@ -25,7 +34,7 @@ The [holds of all modules](https://tzdm.zudolab.dev/docs/verification/holds/) ar
 | Soft-start FET SOA and transient thermal impedance are chart readings for 1 in² copper; the placed drain pours are 29.5 mm² (1U) and 8.1 / 5.2 mm² (3U), and the 3U stack uses a 2.0 mm SOT-23 height as a project assumption: NEEDS BENCH | [AO3401A record](/docs/components/records/ao3401a/), [AO3400A record](/docs/components/records/ao3400a/) |
 | Identity or source unresolved in the inventory: WQP518MA and XL-1005UWC (manufacturer documents only as mirrors). A22 replaced 1N4148W and GRM188R71H104KA93D with maker-documented same-land parts ([A21 identities](/docs/research/a21-part-identities/)). J4 pin height above the insulator differs between two copies of the same drawing (6.0 vs 6.1 mm): NEEDS BENCH. | [1U BOM](/docs/project/tzdm-ao-1u/bom/), [3U BOM](/docs/project/tzdm-ao-3u/bom/) |
 | WQP518MA has no LCSC code and stays consigned; ACASA1003U1003P1AT and FRC32C2B2R2JTP are listed at stock 0 (pre-order). A17 replaced BAS16GW-QX, PTV09A-4020F-B103 and RC1210FR-07499RL, and A18 replaced APHHS1005QWF/D with stocked parts. The 2026-12-21 BOM review found no stocked alternative for either pre-order line, so the owner pre-orders them, and replaced KEMET C0603C102J5GACTU at C6 with Samsung CL10C102JB8NNNC C163508 ([A14 sourcing](/docs/research/a14-sourcing-cost/)). On the 2026-12-20 snapshot 93 of 97 SMT placements per board list positive stock; the other four are R1/R2 and RN2/RN3 | BOM pages, `verification/sourcing/sourcing.md` |
-| RV1/RV2 center detent: PTV09A-4225F-B103 (C5440403, stock 0) is a candidate; measure the detent position on loose samples, then the owner decides: NEEDS BENCH | [Bench procedures](/docs/verification/bench-procedures/), [Decisions](/docs/decisions/) |
+| RV1/RV2 centre click: PTV09A-4225F-B103 (C5440403, stock 0) is fitted, but its data sheet does not say how close the click is to the electrical zero. Measure loose samples: NEEDS BENCH | [Bench procedures](/docs/verification/bench-procedures/), [Decisions](/docs/decisions/) |
 | XL-1005UWC (D9/D14/D19) is adopted with a bench hold: the data sheet gives VF only at 20 mA, and visibility at the 0.53 mA lamp current: NEEDS BENCH | [XL-1005UWC record](/docs/components/records/xl-1005uwc-c20613596/) |
 | A22 accepted layout regressions: 1U REF_OUT 27.7 mm (A10 20.6), ATTEN_SJ 17.6 mm with 2 vias (A10 12.6), IN_PROT 22.2 mm (A18 12.3); 3U CV_CLAMP 14.3 mm (A18 8.5), REFN5 lamp-coupled length 13.5 mm (A18 12.1), C11/C15 returns 2.53/2.62 mm | Each variant's `test/routing-attempts.md` or `cad/route/ROUTING.md`, [#57](https://github.com/Takazudo/tzdm-ao/issues/57) |
 | Summing ratio about 43.8 mV against a 35.04 mV allocation; bulk 10 µF effective wording | [A3 passive selection](/docs/research/a3-passive-selection/) |
@@ -34,9 +43,9 @@ The [holds of all modules](https://tzdm.zudolab.dev/docs/verification/holds/) ar
 | WQP518MA hole sizes are held: the drawing callouts are not proven blade sizes; measure jacks from the fitted lot on the fit coupon | `hardware/coupons/wqp518ma-fit/README.md` |
 | PTV09A housing depth conflict (drawing 6.8 + 1.2 mm vs 6.0 in the depth stacks) and scaled model dimensions are holds; models are previews, not fit proof | Each variant's `test/assembly3d.json` |
 | 1U: 5 of 10 100 nF decouplers within 2.1 mm of their pin and 9 of 10 within 5 mm; signal over tight AGND 68.8 % (79.1 % before the J4 change) | `hardware/tzdm-ao-1u/test/routing-attempts.md` |
-| Panel: 0.65 mm of metal beside the screw slots, print method and tolerances are not confirmed. The 3U jack thread may stand only 0.05 mm past the nut at worst | [Settle with a panel maker](https://tzdm.zudolab.dev/docs/architecture/panels/#open-before-a-panel-is-ordered); check with a real jack |
-| J4 is unshrouded: D1/D2 block a reversed cable, but a one-row shift joins a rail to AGND ahead of them. No position clears a shroud; the 3U end-stop zones are clear, the 1U zones are occupied by TP2/TP4 and C4/TP3; the 3U outward key sits 0.73 mm beyond the panel face; 1U tab cut must be 1.6 mm or shorter. Real-cable fit: NEEDS BENCH | [J4 power connector](/docs/verification/j4-power-connector/) |
+| Panel: 0.90 mm of metal beside the screw slots, print method and tolerances are not confirmed. The 3U jack thread may stand only 0.05 mm past the nut at worst | [Settle with a panel maker](https://tzdm.zudolab.dev/docs/architecture/panels/#open-before-a-panel-is-ordered); check with a real jack |
+| J4 is unshrouded: D1/D2 block a reversed cable, but a one-row shift joins a rail to AGND ahead of them. No position clears a shroud; the 3U end-stop zones are clear, the 1U zones are occupied by TP2/TP4 and C4/TP3; the 3U outward key sits 0.73 mm beyond the panel face; since A24 the 1U tabs clear the key, so cut them (to 1.6 mm or shorter) only if the first cable touches. Real-cable fit: NEEDS BENCH | [J4 power connector](/docs/verification/j4-power-connector/) |
 
 ## Next: measure, then hand release review to Moya
 
-A23 ([#58](https://github.com/Takazudo/tzdm-ao/issues/58)) ran the full verification on the merged A22 revision and cut new usage exports. Before any first prototype order: measure WQP518MA terminals from the fitted lot on the coupon, settle supply for the uncoded WQP518MA line and the two stock-0 lines, record owners for the mechanical accessories, measure center-detent pot samples and decide RV1/RV2, and hand release review to Moya. Bench work follows the first build, using the [bench and mechanical procedures](/docs/verification/bench-procedures/).
+A23 ([#58](https://github.com/Takazudo/tzdm-ao/issues/58)) ran the full verification on the merged A22 revision and cut new usage exports. Before any first prototype order: measure WQP518MA terminals from the fitted lot on the coupon, settle supply for the uncoded WQP518MA line and the two stock-0 lines, record owners for the mechanical accessories, measure center-detent pot samples, and hand release review to Moya. Bench work follows the first build, using the [bench and mechanical procedures](/docs/verification/bench-procedures/).

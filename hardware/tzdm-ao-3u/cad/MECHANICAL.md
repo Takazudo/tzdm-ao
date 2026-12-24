@@ -34,7 +34,7 @@ Assembly: JLCPCB Standard PCBA is required. It is the only two-sided service, an
 `tzdm-ao-3u-panel.kicad_pcb` is one panel, not an array. It is 20.00 × 128.50 in 2.0 black anodised aluminium, with white print on the front. The design follows the [style of all tzdm panels](https://tzdm.zudolab.dev/docs/architecture/panels/). No panel has been made; the panel maker, the print method and the file format are open.
 
 - Holes: pot Ø6.80, jack Ø6.80 (6.60 goes negative under the worst axis error), lamp Ø2.20, standoff screw Ø3.40.
-- Two slots 5.7 × 3.2 for the M3 screws at (16.495, 3.0) top right and (3.505, 125.5) bottom left, with 0.65 of metal beside them.
+- Two slots 5.2 × 3.2 for the M3 screws at (16.495, 3.0) top right and (3.505, 125.5) bottom left, with 0.90 of metal beside them.
 - Print: names, the logo, and lines round the parts and along the signal path. All positions come from `gen/layout.py`; `gen/panel.py` holds the names. Nothing is printed on the rear.
 - Jack nuts: black for IN and CV, red for OUT.
 - The axis check finds every panel bore centred on its part to 0.000 (limit 0.05).

@@ -312,8 +312,8 @@
     "qty": 3
    },
    {
-    "mpn": "PTV09A-4025F-B103",
-    "lcsc": "C7262626",
+    "mpn": "PTV09A-4225F-B103",
+    "lcsc": "C5440403",
     "qty": 2
    },
    {
@@ -504,8 +504,8 @@
     "qty": 3
    },
    {
-    "mpn": "PTV09A-4025F-B103",
-    "lcsc": "C7262626",
+    "mpn": "PTV09A-4225F-B103",
+    "lcsc": "C5440403",
     "qty": 2
    },
    {
@@ -701,8 +701,8 @@
     "qty": 3
    },
    {
-    "mpn": "PTV09A-4025F-B103",
-    "lcsc": "C7262626",
+    "mpn": "PTV09A-4225F-B103",
+    "lcsc": "C5440403",
     "qty": 2
    },
    {
@@ -1098,14 +1098,14 @@
      "lcsc": "C20613596"
     },
     {
-     "basis": "confirmed",
+     "basis": "listed, not stocked",
      "need": 12,
      "purchase": 12,
-     "unit": 1.5258,
-     "cost": 18.3096,
-     "stock": 119,
-     "mpn": "PTV09A-4025F-B103",
-     "lcsc": "C7262626"
+     "unit": 1.055,
+     "cost": 12.66,
+     "stock": 0,
+     "mpn": "PTV09A-4225F-B103",
+     "lcsc": "C5440403"
     },
     {
      "basis": "confirmed",
@@ -1118,8 +1118,8 @@
      "lcsc": "C492422"
     }
    ],
-   "components_confirmed": 275.68,
-   "components_listed_not_stocked": 19.78,
+   "components_confirmed": 257.37,
+   "components_listed_not_stocked": 32.44,
    "fees": [
     {
      "item": "Setup, double-side Standard PCBA",
@@ -1174,13 +1174,14 @@
    ],
    "fees_confirmed": 142.08,
    "fixture_conditional": 16.42,
-   "known_total": 417.75,
-   "upper_known_total": 453.96,
-   "per_target_board_known": 83.55,
+   "known_total": 399.44,
+   "upper_known_total": 448.31,
+   "per_target_board_known": 79.89,
    "unavailable": [
     "WQP518MA (no JLCPCB listing; 18 pcs)",
     "ACASA1003U1003P1AT (stock 0 < purchase 12; listed $10.67)",
     "FRC32C2B2R2JTP (stock 0 < purchase 98; listed $9.11)",
+    "PTV09A-4225F-B103 (stock 0 < purchase 12; listed $12.66)",
     "PCB fabrication, 4-layer 0.8 mm boards in arrays: needs the JLCPCB instant quote, which this round does not request",
     "Front panels (2.0 mm black anodised aluminium, white print): no panel maker is chosen, so there is no price",
     "Global-sourcing or consigned parts without a stocked JLCPCB listing: no listed price for the exact part",
@@ -1567,14 +1568,14 @@
      "lcsc": "C20613596"
     },
     {
-     "basis": "confirmed",
+     "basis": "listed, not stocked",
      "need": 10,
      "purchase": 10,
-     "unit": 1.5258,
-     "cost": 15.258,
-     "stock": 119,
-     "mpn": "PTV09A-4025F-B103",
-     "lcsc": "C7262626"
+     "unit": 1.055,
+     "cost": 10.55,
+     "stock": 0,
+     "mpn": "PTV09A-4225F-B103",
+     "lcsc": "C5440403"
     },
     {
      "basis": "confirmed",
@@ -1587,8 +1588,8 @@
      "lcsc": "C492422"
     }
    ],
-   "components_confirmed": 230.45,
-   "components_listed_not_stocked": 18.89,
+   "components_confirmed": 215.19,
+   "components_listed_not_stocked": 29.44,
    "fees": [
     {
      "item": "Setup, double-side Standard PCBA",
@@ -1643,13 +1644,14 @@
    ],
    "fees_confirmed": 139.51,
    "fixture_conditional": 16.42,
-   "known_total": 369.97,
-   "upper_known_total": 405.28,
-   "per_target_board_known": 73.99,
+   "known_total": 354.71,
+   "upper_known_total": 400.57,
+   "per_target_board_known": 70.94,
    "unavailable": [
     "WQP518MA (no JLCPCB listing; 15 pcs)",
     "ACASA1003U1003P1AT (stock 0 < purchase 11; listed $9.78)",
     "FRC32C2B2R2JTP (stock 0 < purchase 98; listed $9.11)",
+    "PTV09A-4225F-B103 (stock 0 < purchase 10; listed $10.55)",
     "PCB fabrication, 4-layer 0.8 mm boards in arrays: needs the JLCPCB instant quote, which this round does not request",
     "Front panels (2.0 mm black anodised aluminium, white print): no panel maker is chosen, so there is no price",
     "Global-sourcing or consigned parts without a stocked JLCPCB listing: no listed price for the exact part",
@@ -2039,14 +2041,14 @@
      "lcsc": "C20613596"
     },
     {
-     "basis": "confirmed",
+     "basis": "listed, not stocked",
      "need": 22,
      "purchase": 22,
-     "unit": 1.5258,
-     "cost": 33.5676,
-     "stock": 119,
-     "mpn": "PTV09A-4025F-B103",
-     "lcsc": "C7262626"
+     "unit": 1.055,
+     "cost": 23.21,
+     "stock": 0,
+     "mpn": "PTV09A-4225F-B103",
+     "lcsc": "C5440403"
     },
     {
      "basis": "confirmed",
@@ -2059,8 +2061,8 @@
      "lcsc": "C492422"
     }
    ],
-   "components_confirmed": 468.95,
-   "components_listed_not_stocked": 28.67,
+   "components_confirmed": 435.38,
+   "components_listed_not_stocked": 51.88,
    "fees": [
     {
      "item": "Setup, double-side Standard PCBA",
@@ -2115,13 +2117,14 @@
    ],
    "fees_confirmed": 196.99,
    "fixture_conditional": 16.42,
-   "known_total": 665.94,
-   "upper_known_total": 711.03,
-   "per_target_board_known": 66.59,
+   "known_total": 632.37,
+   "upper_known_total": 700.68,
+   "per_target_board_known": 63.24,
    "unavailable": [
     "WQP518MA (no JLCPCB listing; 33 pcs)",
     "ACASA1003U1003P1AT (stock 0 < purchase 22; listed $19.56)",
     "FRC32C2B2R2JTP (stock 0 < purchase 98; listed $9.11)",
+    "PTV09A-4225F-B103 (stock 0 < purchase 22; listed $23.21)",
     "PCB fabrication, 4-layer 0.8 mm boards in arrays: needs the JLCPCB instant quote, which this round does not request",
     "Front panels (2.0 mm black anodised aluminium, white print): no panel maker is chosen, so there is no price",
     "Global-sourcing or consigned parts without a stocked JLCPCB listing: no listed price for the exact part",
@@ -2509,14 +2512,14 @@
      "lcsc": "C20613596"
     },
     {
-     "basis": "confirmed",
+     "basis": "listed, not stocked",
      "need": 54,
      "purchase": 54,
-     "unit": 1.3809,
-     "cost": 74.5686,
-     "stock": 119,
-     "mpn": "PTV09A-4025F-B103",
-     "lcsc": "C7262626"
+     "unit": 1.0387,
+     "cost": 56.0898,
+     "stock": 0,
+     "mpn": "PTV09A-4225F-B103",
+     "lcsc": "C5440403"
     },
     {
      "basis": "confirmed",
@@ -2529,8 +2532,8 @@
      "lcsc": "C492422"
     }
    ],
-   "components_confirmed": 1132.35,
-   "components_listed_not_stocked": 57.13,
+   "components_confirmed": 1057.78,
+   "components_listed_not_stocked": 113.22,
    "fees": [
     {
      "item": "Setup, double-side Standard PCBA",
@@ -2585,13 +2588,14 @@
    ],
    "fees_confirmed": 173.75,
    "fixture_conditional": 16.42,
-   "known_total": 1306.1,
-   "upper_known_total": 1379.64,
-   "per_target_board_known": 52.24,
+   "known_total": 1231.53,
+   "upper_known_total": 1361.16,
+   "per_target_board_known": 49.26,
    "unavailable": [
     "WQP518MA (no JLCPCB listing; 81 pcs)",
     "ACASA1003U1003P1AT (stock 0 < purchase 54; listed $48.01)",
     "FRC32C2B2R2JTP (stock 0 < purchase 98; listed $9.11)",
+    "PTV09A-4225F-B103 (stock 0 < purchase 54; listed $56.09)",
     "PCB fabrication, 4-layer 0.8 mm boards in arrays: needs the JLCPCB instant quote, which this round does not request",
     "Front panels (2.0 mm black anodised aluminium, white print): no panel maker is chosen, so there is no price",
     "Global-sourcing or consigned parts without a stocked JLCPCB listing: no listed price for the exact part",
@@ -2978,14 +2982,14 @@
      "lcsc": "C20613596"
     },
     {
-     "basis": "confirmed",
+     "basis": "listed, not stocked",
      "need": 50,
      "purchase": 50,
-     "unit": 1.3809,
-     "cost": 69.045,
-     "stock": 119,
-     "mpn": "PTV09A-4025F-B103",
-     "lcsc": "C7262626"
+     "unit": 1.0387,
+     "cost": 51.935,
+     "stock": 0,
+     "mpn": "PTV09A-4225F-B103",
+     "lcsc": "C5440403"
     },
     {
      "basis": "confirmed",
@@ -2998,8 +3002,8 @@
      "lcsc": "C492422"
     }
    ],
-   "components_confirmed": 1048.77,
-   "components_listed_not_stocked": 53.57,
+   "components_confirmed": 979.73,
+   "components_listed_not_stocked": 105.5,
    "fees": [
     {
      "item": "Setup, double-side Standard PCBA",
@@ -3054,13 +3058,14 @@
    ],
    "fees_confirmed": 170.27,
    "fixture_conditional": 16.42,
-   "known_total": 1219.04,
-   "upper_known_total": 1289.03,
-   "per_target_board_known": 48.76,
+   "known_total": 1150.0,
+   "upper_known_total": 1271.92,
+   "per_target_board_known": 46.0,
    "unavailable": [
     "WQP518MA (no JLCPCB listing; 75 pcs)",
     "ACASA1003U1003P1AT (stock 0 < purchase 50; listed $44.45)",
     "FRC32C2B2R2JTP (stock 0 < purchase 98; listed $9.11)",
+    "PTV09A-4225F-B103 (stock 0 < purchase 50; listed $51.94)",
     "PCB fabrication, 4-layer 0.8 mm boards in arrays: needs the JLCPCB instant quote, which this round does not request",
     "Front panels (2.0 mm black anodised aluminium, white print): no panel maker is chosen, so there is no price",
     "Global-sourcing or consigned parts without a stocked JLCPCB listing: no listed price for the exact part",
@@ -3450,14 +3455,14 @@
      "lcsc": "C20613596"
     },
     {
-     "basis": "confirmed",
+     "basis": "listed, not stocked",
      "need": 104,
      "purchase": 104,
-     "unit": 1.218,
-     "cost": 126.672,
-     "stock": 119,
-     "mpn": "PTV09A-4025F-B103",
-     "lcsc": "C7262626"
+     "unit": 1.0225,
+     "cost": 106.34,
+     "stock": 0,
+     "mpn": "PTV09A-4225F-B103",
+     "lcsc": "C5440403"
     },
     {
      "basis": "confirmed",
@@ -3470,8 +3475,8 @@
      "lcsc": "C492422"
     }
    ],
-   "components_confirmed": 1992.96,
-   "components_listed_not_stocked": 102.32,
+   "components_confirmed": 1866.28,
+   "components_listed_not_stocked": 208.66,
    "fees": [
     {
      "item": "Setup, double-side Standard PCBA",
@@ -3526,13 +3531,14 @@
    ],
    "fees_confirmed": 251.28,
    "fixture_conditional": 24.63,
-   "known_total": 2244.23,
-   "upper_known_total": 2371.19,
-   "per_target_board_known": 44.88,
+   "known_total": 2117.56,
+   "upper_known_total": 2350.86,
+   "per_target_board_known": 42.35,
    "unavailable": [
     "WQP518MA (no JLCPCB listing; 156 pcs)",
     "ACASA1003U1003P1AT (stock 0 < purchase 104; listed $92.47)",
     "FRC32C2B2R2JTP (stock 0 < purchase 106; listed $9.86)",
+    "PTV09A-4225F-B103 (stock 0 < purchase 104; listed $106.34)",
     "PCB fabrication, 4-layer 0.8 mm boards in arrays: needs the JLCPCB instant quote, which this round does not request",
     "Front panels (2.0 mm black anodised aluminium, white print): no panel maker is chosen, so there is no price",
     "Global-sourcing or consigned parts without a stocked JLCPCB listing: no listed price for the exact part",
@@ -3910,14 +3916,14 @@
      "lcsc": "C20613596"
     },
     {
-     "basis": "confirmed",
+     "basis": "listed, not stocked",
      "need": 12,
      "purchase": 12,
-     "unit": 1.5258,
-     "cost": 18.3096,
-     "stock": 119,
-     "mpn": "PTV09A-4025F-B103",
-     "lcsc": "C7262626"
+     "unit": 1.055,
+     "cost": 12.66,
+     "stock": 0,
+     "mpn": "PTV09A-4225F-B103",
+     "lcsc": "C5440403"
     },
     {
      "basis": "confirmed",
@@ -3940,8 +3946,8 @@
      "lcsc": "C2057327"
     }
    ],
-   "components_confirmed": 275.68,
-   "components_listed_not_stocked": 19.78,
+   "components_confirmed": 257.37,
+   "components_listed_not_stocked": 32.44,
    "fees": [
     {
      "item": "Setup, double-side Standard PCBA",
@@ -3996,13 +4002,14 @@
    ],
    "fees_confirmed": 142.08,
    "fixture_conditional": 16.42,
-   "known_total": 417.75,
-   "upper_known_total": 453.96,
-   "per_target_board_known": 83.55,
+   "known_total": 399.44,
+   "upper_known_total": 448.31,
+   "per_target_board_known": 79.89,
    "unavailable": [
     "WQP518MA (no JLCPCB listing; 18 pcs)",
     "ACASA1003U1003P1AT (stock 0 < purchase 12; listed $10.67)",
     "FRC32C2B2R2JTP (stock 0 < purchase 98; listed $9.11)",
+    "PTV09A-4225F-B103 (stock 0 < purchase 12; listed $12.66)",
     "PCB fabrication, 4-layer 0.8 mm boards in arrays: needs the JLCPCB instant quote, which this round does not request",
     "Front panels (2.0 mm black anodised aluminium, white print): no panel maker is chosen, so there is no price",
     "Global-sourcing or consigned parts without a stocked JLCPCB listing: no listed price for the exact part",
@@ -4379,14 +4386,14 @@
      "lcsc": "C20613596"
     },
     {
-     "basis": "confirmed",
+     "basis": "listed, not stocked",
      "need": 10,
      "purchase": 10,
-     "unit": 1.5258,
-     "cost": 15.258,
-     "stock": 119,
-     "mpn": "PTV09A-4025F-B103",
-     "lcsc": "C7262626"
+     "unit": 1.055,
+     "cost": 10.55,
+     "stock": 0,
+     "mpn": "PTV09A-4225F-B103",
+     "lcsc": "C5440403"
     },
     {
      "basis": "confirmed",
@@ -4409,8 +4416,8 @@
      "lcsc": "C2057327"
     }
    ],
-   "components_confirmed": 230.45,
-   "components_listed_not_stocked": 18.89,
+   "components_confirmed": 215.19,
+   "components_listed_not_stocked": 29.44,
    "fees": [
     {
      "item": "Setup, double-side Standard PCBA",
@@ -4465,13 +4472,14 @@
    ],
    "fees_confirmed": 139.51,
    "fixture_conditional": 16.42,
-   "known_total": 369.97,
-   "upper_known_total": 405.28,
-   "per_target_board_known": 73.99,
+   "known_total": 354.71,
+   "upper_known_total": 400.57,
+   "per_target_board_known": 70.94,
    "unavailable": [
     "WQP518MA (no JLCPCB listing; 15 pcs)",
     "ACASA1003U1003P1AT (stock 0 < purchase 11; listed $9.78)",
     "FRC32C2B2R2JTP (stock 0 < purchase 98; listed $9.11)",
+    "PTV09A-4225F-B103 (stock 0 < purchase 10; listed $10.55)",
     "PCB fabrication, 4-layer 0.8 mm boards in arrays: needs the JLCPCB instant quote, which this round does not request",
     "Front panels (2.0 mm black anodised aluminium, white print): no panel maker is chosen, so there is no price",
     "Global-sourcing or consigned parts without a stocked JLCPCB listing: no listed price for the exact part",
@@ -4851,14 +4859,14 @@
      "lcsc": "C20613596"
     },
     {
-     "basis": "confirmed",
+     "basis": "listed, not stocked",
      "need": 22,
      "purchase": 22,
-     "unit": 1.5258,
-     "cost": 33.5676,
-     "stock": 119,
-     "mpn": "PTV09A-4025F-B103",
-     "lcsc": "C7262626"
+     "unit": 1.055,
+     "cost": 23.21,
+     "stock": 0,
+     "mpn": "PTV09A-4225F-B103",
+     "lcsc": "C5440403"
     },
     {
      "basis": "confirmed",
@@ -4881,8 +4889,8 @@
      "lcsc": "C2057327"
     }
    ],
-   "components_confirmed": 468.95,
-   "components_listed_not_stocked": 28.67,
+   "components_confirmed": 435.38,
+   "components_listed_not_stocked": 51.88,
    "fees": [
     {
      "item": "Setup, double-side Standard PCBA",
@@ -4937,13 +4945,14 @@
    ],
    "fees_confirmed": 196.99,
    "fixture_conditional": 16.42,
-   "known_total": 665.94,
-   "upper_known_total": 711.03,
-   "per_target_board_known": 66.59,
+   "known_total": 632.37,
+   "upper_known_total": 700.68,
+   "per_target_board_known": 63.24,
    "unavailable": [
     "WQP518MA (no JLCPCB listing; 33 pcs)",
     "ACASA1003U1003P1AT (stock 0 < purchase 22; listed $19.56)",
     "FRC32C2B2R2JTP (stock 0 < purchase 98; listed $9.11)",
+    "PTV09A-4225F-B103 (stock 0 < purchase 22; listed $23.21)",
     "PCB fabrication, 4-layer 0.8 mm boards in arrays: needs the JLCPCB instant quote, which this round does not request",
     "Front panels (2.0 mm black anodised aluminium, white print): no panel maker is chosen, so there is no price",
     "Global-sourcing or consigned parts without a stocked JLCPCB listing: no listed price for the exact part",
@@ -5321,14 +5330,14 @@
      "lcsc": "C20613596"
     },
     {
-     "basis": "confirmed",
+     "basis": "listed, not stocked",
      "need": 54,
      "purchase": 54,
-     "unit": 1.3809,
-     "cost": 74.5686,
-     "stock": 119,
-     "mpn": "PTV09A-4025F-B103",
-     "lcsc": "C7262626"
+     "unit": 1.0387,
+     "cost": 56.0898,
+     "stock": 0,
+     "mpn": "PTV09A-4225F-B103",
+     "lcsc": "C5440403"
     },
     {
      "basis": "confirmed",
@@ -5351,8 +5360,8 @@
      "lcsc": "C2057327"
     }
    ],
-   "components_confirmed": 1132.35,
-   "components_listed_not_stocked": 57.13,
+   "components_confirmed": 1057.78,
+   "components_listed_not_stocked": 113.22,
    "fees": [
     {
      "item": "Setup, double-side Standard PCBA",
@@ -5407,13 +5416,14 @@
    ],
    "fees_confirmed": 173.75,
    "fixture_conditional": 16.42,
-   "known_total": 1306.1,
-   "upper_known_total": 1379.64,
-   "per_target_board_known": 52.24,
+   "known_total": 1231.53,
+   "upper_known_total": 1361.16,
+   "per_target_board_known": 49.26,
    "unavailable": [
     "WQP518MA (no JLCPCB listing; 81 pcs)",
     "ACASA1003U1003P1AT (stock 0 < purchase 54; listed $48.01)",
     "FRC32C2B2R2JTP (stock 0 < purchase 98; listed $9.11)",
+    "PTV09A-4225F-B103 (stock 0 < purchase 54; listed $56.09)",
     "PCB fabrication, 4-layer 0.8 mm boards in arrays: needs the JLCPCB instant quote, which this round does not request",
     "Front panels (2.0 mm black anodised aluminium, white print): no panel maker is chosen, so there is no price",
     "Global-sourcing or consigned parts without a stocked JLCPCB listing: no listed price for the exact part",
@@ -5790,14 +5800,14 @@
      "lcsc": "C20613596"
     },
     {
-     "basis": "confirmed",
+     "basis": "listed, not stocked",
      "need": 50,
      "purchase": 50,
-     "unit": 1.3809,
-     "cost": 69.045,
-     "stock": 119,
-     "mpn": "PTV09A-4025F-B103",
-     "lcsc": "C7262626"
+     "unit": 1.0387,
+     "cost": 51.935,
+     "stock": 0,
+     "mpn": "PTV09A-4225F-B103",
+     "lcsc": "C5440403"
     },
     {
      "basis": "confirmed",
@@ -5820,8 +5830,8 @@
      "lcsc": "C2057327"
     }
    ],
-   "components_confirmed": 1048.77,
-   "components_listed_not_stocked": 53.57,
+   "components_confirmed": 979.73,
+   "components_listed_not_stocked": 105.5,
    "fees": [
     {
      "item": "Setup, double-side Standard PCBA",
@@ -5876,13 +5886,14 @@
    ],
    "fees_confirmed": 170.27,
    "fixture_conditional": 16.42,
-   "known_total": 1219.04,
-   "upper_known_total": 1289.03,
-   "per_target_board_known": 48.76,
+   "known_total": 1150.0,
+   "upper_known_total": 1271.92,
+   "per_target_board_known": 46.0,
    "unavailable": [
     "WQP518MA (no JLCPCB listing; 75 pcs)",
     "ACASA1003U1003P1AT (stock 0 < purchase 50; listed $44.45)",
     "FRC32C2B2R2JTP (stock 0 < purchase 98; listed $9.11)",
+    "PTV09A-4225F-B103 (stock 0 < purchase 50; listed $51.94)",
     "PCB fabrication, 4-layer 0.8 mm boards in arrays: needs the JLCPCB instant quote, which this round does not request",
     "Front panels (2.0 mm black anodised aluminium, white print): no panel maker is chosen, so there is no price",
     "Global-sourcing or consigned parts without a stocked JLCPCB listing: no listed price for the exact part",
@@ -6262,14 +6273,14 @@
      "lcsc": "C20613596"
     },
     {
-     "basis": "confirmed",
+     "basis": "listed, not stocked",
      "need": 104,
      "purchase": 104,
-     "unit": 1.218,
-     "cost": 126.672,
-     "stock": 119,
-     "mpn": "PTV09A-4025F-B103",
-     "lcsc": "C7262626"
+     "unit": 1.0225,
+     "cost": 106.34,
+     "stock": 0,
+     "mpn": "PTV09A-4225F-B103",
+     "lcsc": "C5440403"
     },
     {
      "basis": "confirmed",
@@ -6292,8 +6303,8 @@
      "lcsc": "C2057327"
     }
    ],
-   "components_confirmed": 1992.96,
-   "components_listed_not_stocked": 102.32,
+   "components_confirmed": 1866.28,
+   "components_listed_not_stocked": 208.66,
    "fees": [
     {
      "item": "Setup, double-side Standard PCBA",
@@ -6348,13 +6359,14 @@
    ],
    "fees_confirmed": 251.28,
    "fixture_conditional": 24.63,
-   "known_total": 2244.23,
-   "upper_known_total": 2371.19,
-   "per_target_board_known": 44.88,
+   "known_total": 2117.56,
+   "upper_known_total": 2350.86,
+   "per_target_board_known": 42.35,
    "unavailable": [
     "WQP518MA (no JLCPCB listing; 156 pcs)",
     "ACASA1003U1003P1AT (stock 0 < purchase 104; listed $92.47)",
     "FRC32C2B2R2JTP (stock 0 < purchase 106; listed $9.86)",
+    "PTV09A-4225F-B103 (stock 0 < purchase 104; listed $106.34)",
     "PCB fabrication, 4-layer 0.8 mm boards in arrays: needs the JLCPCB instant quote, which this round does not request",
     "Front panels (2.0 mm black anodised aluminium, white print): no panel maker is chosen, so there is no price",
     "Global-sourcing or consigned parts without a stocked JLCPCB listing: no listed price for the exact part",
@@ -6732,14 +6744,14 @@
      "lcsc": "C20613596"
     },
     {
-     "basis": "confirmed",
+     "basis": "listed, not stocked",
      "need": 12,
      "purchase": 12,
-     "unit": 1.5258,
-     "cost": 18.3096,
-     "stock": 119,
-     "mpn": "PTV09A-4025F-B103",
-     "lcsc": "C7262626"
+     "unit": 1.055,
+     "cost": 12.66,
+     "stock": 0,
+     "mpn": "PTV09A-4225F-B103",
+     "lcsc": "C5440403"
     },
     {
      "basis": "confirmed",
@@ -6762,8 +6774,8 @@
      "lcsc": "C2058532"
     }
    ],
-   "components_confirmed": 154.51,
-   "components_listed_not_stocked": 19.78,
+   "components_confirmed": 136.2,
+   "components_listed_not_stocked": 32.44,
    "fees": [
     {
      "item": "Setup, double-side Standard PCBA",
@@ -6818,13 +6830,14 @@
    ],
    "fees_confirmed": 142.08,
    "fixture_conditional": 16.42,
-   "known_total": 296.59,
-   "upper_known_total": 332.79,
-   "per_target_board_known": 59.32,
+   "known_total": 278.28,
+   "upper_known_total": 327.14,
+   "per_target_board_known": 55.66,
    "unavailable": [
     "WQP518MA (no JLCPCB listing; 18 pcs)",
     "ACASA1003U1003P1AT (stock 0 < purchase 12; listed $10.67)",
     "FRC32C2B2R2JTP (stock 0 < purchase 98; listed $9.11)",
+    "PTV09A-4225F-B103 (stock 0 < purchase 12; listed $12.66)",
     "PCB fabrication, 4-layer 0.8 mm boards in arrays: needs the JLCPCB instant quote, which this round does not request",
     "Front panels (2.0 mm black anodised aluminium, white print): no panel maker is chosen, so there is no price",
     "Global-sourcing or consigned parts without a stocked JLCPCB listing: no listed price for the exact part",
@@ -7201,14 +7214,14 @@
      "lcsc": "C20613596"
     },
     {
-     "basis": "confirmed",
+     "basis": "listed, not stocked",
      "need": 10,
      "purchase": 10,
-     "unit": 1.5258,
-     "cost": 15.258,
-     "stock": 119,
-     "mpn": "PTV09A-4025F-B103",
-     "lcsc": "C7262626"
+     "unit": 1.055,
+     "cost": 10.55,
+     "stock": 0,
+     "mpn": "PTV09A-4225F-B103",
+     "lcsc": "C5440403"
     },
     {
      "basis": "confirmed",
@@ -7231,8 +7244,8 @@
      "lcsc": "C2058532"
     }
    ],
-   "components_confirmed": 129.48,
-   "components_listed_not_stocked": 18.89,
+   "components_confirmed": 114.22,
+   "components_listed_not_stocked": 29.44,
    "fees": [
     {
      "item": "Setup, double-side Standard PCBA",
@@ -7287,13 +7300,14 @@
    ],
    "fees_confirmed": 139.51,
    "fixture_conditional": 16.42,
-   "known_total": 268.99,
-   "upper_known_total": 304.31,
-   "per_target_board_known": 53.8,
+   "known_total": 253.73,
+   "upper_known_total": 299.6,
+   "per_target_board_known": 50.75,
    "unavailable": [
     "WQP518MA (no JLCPCB listing; 15 pcs)",
     "ACASA1003U1003P1AT (stock 0 < purchase 11; listed $9.78)",
     "FRC32C2B2R2JTP (stock 0 < purchase 98; listed $9.11)",
+    "PTV09A-4225F-B103 (stock 0 < purchase 10; listed $10.55)",
     "PCB fabrication, 4-layer 0.8 mm boards in arrays: needs the JLCPCB instant quote, which this round does not request",
     "Front panels (2.0 mm black anodised aluminium, white print): no panel maker is chosen, so there is no price",
     "Global-sourcing or consigned parts without a stocked JLCPCB listing: no listed price for the exact part",
@@ -7673,14 +7687,14 @@
      "lcsc": "C20613596"
     },
     {
-     "basis": "confirmed",
+     "basis": "listed, not stocked",
      "need": 22,
      "purchase": 22,
-     "unit": 1.5258,
-     "cost": 33.5676,
-     "stock": 119,
-     "mpn": "PTV09A-4025F-B103",
-     "lcsc": "C7262626"
+     "unit": 1.055,
+     "cost": 23.21,
+     "stock": 0,
+     "mpn": "PTV09A-4225F-B103",
+     "lcsc": "C5440403"
     },
     {
      "basis": "confirmed",
@@ -7703,8 +7717,8 @@
      "lcsc": "C2058532"
     }
    ],
-   "components_confirmed": 258.2,
-   "components_listed_not_stocked": 28.67,
+   "components_confirmed": 224.63,
+   "components_listed_not_stocked": 51.88,
    "fees": [
     {
      "item": "Setup, double-side Standard PCBA",
@@ -7759,13 +7773,14 @@
    ],
    "fees_confirmed": 196.99,
    "fixture_conditional": 16.42,
-   "known_total": 455.19,
-   "upper_known_total": 500.29,
-   "per_target_board_known": 45.52,
+   "known_total": 421.62,
+   "upper_known_total": 489.93,
+   "per_target_board_known": 42.16,
    "unavailable": [
     "WQP518MA (no JLCPCB listing; 33 pcs)",
     "ACASA1003U1003P1AT (stock 0 < purchase 22; listed $19.56)",
     "FRC32C2B2R2JTP (stock 0 < purchase 98; listed $9.11)",
+    "PTV09A-4225F-B103 (stock 0 < purchase 22; listed $23.21)",
     "PCB fabrication, 4-layer 0.8 mm boards in arrays: needs the JLCPCB instant quote, which this round does not request",
     "Front panels (2.0 mm black anodised aluminium, white print): no panel maker is chosen, so there is no price",
     "Global-sourcing or consigned parts without a stocked JLCPCB listing: no listed price for the exact part",
@@ -8143,14 +8158,14 @@
      "lcsc": "C20613596"
     },
     {
-     "basis": "confirmed",
+     "basis": "listed, not stocked",
      "need": 54,
      "purchase": 54,
-     "unit": 1.3809,
-     "cost": 74.5686,
-     "stock": 119,
-     "mpn": "PTV09A-4025F-B103",
-     "lcsc": "C7262626"
+     "unit": 1.0387,
+     "cost": 56.0898,
+     "stock": 0,
+     "mpn": "PTV09A-4225F-B103",
+     "lcsc": "C5440403"
     },
     {
      "basis": "confirmed",
@@ -8173,8 +8188,8 @@
      "lcsc": "C2058532"
     }
    ],
-   "components_confirmed": 615.06,
-   "components_listed_not_stocked": 57.13,
+   "components_confirmed": 540.49,
+   "components_listed_not_stocked": 113.22,
    "fees": [
     {
      "item": "Setup, double-side Standard PCBA",
@@ -8229,13 +8244,14 @@
    ],
    "fees_confirmed": 173.75,
    "fixture_conditional": 16.42,
-   "known_total": 788.81,
-   "upper_known_total": 862.35,
-   "per_target_board_known": 31.55,
+   "known_total": 714.24,
+   "upper_known_total": 843.87,
+   "per_target_board_known": 28.57,
    "unavailable": [
     "WQP518MA (no JLCPCB listing; 81 pcs)",
     "ACASA1003U1003P1AT (stock 0 < purchase 54; listed $48.01)",
     "FRC32C2B2R2JTP (stock 0 < purchase 98; listed $9.11)",
+    "PTV09A-4225F-B103 (stock 0 < purchase 54; listed $56.09)",
     "PCB fabrication, 4-layer 0.8 mm boards in arrays: needs the JLCPCB instant quote, which this round does not request",
     "Front panels (2.0 mm black anodised aluminium, white print): no panel maker is chosen, so there is no price",
     "Global-sourcing or consigned parts without a stocked JLCPCB listing: no listed price for the exact part",
@@ -8612,14 +8628,14 @@
      "lcsc": "C20613596"
     },
     {
-     "basis": "confirmed",
+     "basis": "listed, not stocked",
      "need": 50,
      "purchase": 50,
-     "unit": 1.3809,
-     "cost": 69.045,
-     "stock": 119,
-     "mpn": "PTV09A-4025F-B103",
-     "lcsc": "C7262626"
+     "unit": 1.0387,
+     "cost": 51.935,
+     "stock": 0,
+     "mpn": "PTV09A-4225F-B103",
+     "lcsc": "C5440403"
     },
     {
      "basis": "confirmed",
@@ -8642,8 +8658,8 @@
      "lcsc": "C2058532"
     }
    ],
-   "components_confirmed": 569.8,
-   "components_listed_not_stocked": 53.57,
+   "components_confirmed": 500.75,
+   "components_listed_not_stocked": 105.5,
    "fees": [
     {
      "item": "Setup, double-side Standard PCBA",
@@ -8698,13 +8714,14 @@
    ],
    "fees_confirmed": 170.27,
    "fixture_conditional": 16.42,
-   "known_total": 740.07,
-   "upper_known_total": 810.06,
-   "per_target_board_known": 29.6,
+   "known_total": 671.02,
+   "upper_known_total": 792.95,
+   "per_target_board_known": 26.84,
    "unavailable": [
     "WQP518MA (no JLCPCB listing; 75 pcs)",
     "ACASA1003U1003P1AT (stock 0 < purchase 50; listed $44.45)",
     "FRC32C2B2R2JTP (stock 0 < purchase 98; listed $9.11)",
+    "PTV09A-4225F-B103 (stock 0 < purchase 50; listed $51.94)",
     "PCB fabrication, 4-layer 0.8 mm boards in arrays: needs the JLCPCB instant quote, which this round does not request",
     "Front panels (2.0 mm black anodised aluminium, white print): no panel maker is chosen, so there is no price",
     "Global-sourcing or consigned parts without a stocked JLCPCB listing: no listed price for the exact part",
@@ -9084,14 +9101,14 @@
      "lcsc": "C20613596"
     },
     {
-     "basis": "confirmed",
+     "basis": "listed, not stocked",
      "need": 104,
      "purchase": 104,
-     "unit": 1.218,
-     "cost": 126.672,
-     "stock": 119,
-     "mpn": "PTV09A-4025F-B103",
-     "lcsc": "C7262626"
+     "unit": 1.0225,
+     "cost": 106.34,
+     "stock": 0,
+     "mpn": "PTV09A-4225F-B103",
+     "lcsc": "C5440403"
     },
     {
      "basis": "confirmed",
@@ -9114,8 +9131,8 @@
      "lcsc": "C2058532"
     }
    ],
-   "components_confirmed": 1071.88,
-   "components_listed_not_stocked": 102.32,
+   "components_confirmed": 945.21,
+   "components_listed_not_stocked": 208.66,
    "fees": [
     {
      "item": "Setup, double-side Standard PCBA",
@@ -9170,13 +9187,14 @@
    ],
    "fees_confirmed": 251.28,
    "fixture_conditional": 24.63,
-   "known_total": 1323.16,
-   "upper_known_total": 1450.12,
-   "per_target_board_known": 26.46,
+   "known_total": 1196.49,
+   "upper_known_total": 1429.79,
+   "per_target_board_known": 23.93,
    "unavailable": [
     "WQP518MA (no JLCPCB listing; 156 pcs)",
     "ACASA1003U1003P1AT (stock 0 < purchase 104; listed $92.47)",
     "FRC32C2B2R2JTP (stock 0 < purchase 106; listed $9.86)",
+    "PTV09A-4225F-B103 (stock 0 < purchase 104; listed $106.34)",
     "PCB fabrication, 4-layer 0.8 mm boards in arrays: needs the JLCPCB instant quote, which this round does not request",
     "Front panels (2.0 mm black anodised aluminium, white print): no panel maker is chosen, so there is no price",
     "Global-sourcing or consigned parts without a stocked JLCPCB listing: no listed price for the exact part",
@@ -9303,6 +9321,126 @@
  ],
  "ranked_bom": [
   {
+   "line_id": "line-ptv09a-4225f-b103",
+   "mpn": "PTV09A-4225F-B103",
+   "manufacturer": "Bourns",
+   "refs": [
+    "RV1",
+    "RV2"
+   ],
+   "qty_per_board": 2,
+   "mount": "THT",
+   "role": "RV1 ATTEN, RV2 OFFSET panel potentiometers with a centre click (THT, 5 joints each)",
+   "package": "Plugin",
+   "lcsc": "C5440403",
+   "identity": "catalogue model equals MPN; inventory VERIFIED",
+   "datasheet": {
+    "owner_skill": "component-bourns-ptv09a-4225f-b103",
+    "source_state": "AVAILABLE",
+    "manufacturer_sources": [
+     {
+      "source_id": "src-ptv09a-4225f-b103-ds",
+      "title": "PTV09 Series - 9 mm Potentiometer",
+      "availability": "AVAILABLE",
+      "sha256": "411cdb6a62e61f9c5bc2df76ed64ee21d7bcfbee035c1ba36beff08c43f28558"
+     }
+    ]
+   },
+   "library": "Extended",
+   "stock": 0,
+   "moq": 9,
+   "attrition": 0,
+   "tiers_usd": [
+    [
+     1,
+     9,
+     1.0811
+    ],
+    [
+     10,
+     29,
+     1.055
+    ],
+    [
+     30,
+     99,
+     1.0387
+    ],
+    [
+     100,
+     499,
+     1.0225
+    ],
+    [
+     500,
+     999,
+     1.0225
+    ],
+    [
+     1000,
+     -1,
+     1.0225
+    ]
+   ],
+   "route_5": "listed, not stocked",
+   "route_25": "listed, not stocked",
+   "cost_per_board_5": 2.11,
+   "lifecycle": {
+    "status": "not checked",
+    "basis": "no manufacturer lifecycle source retrieved"
+   },
+   "action": "keep-preorder",
+   "note": "The owner rule of 2026-12-24 asks for a centre click on a control with its zero in the middle, so PTV09A-4225F-B103 C5440403 replaced PTV09A-4025F-B103 C7262626 (same body, land and pins).",
+   "candidates": [
+    {
+     "mpn": "PTV09A-4025F-B103",
+     "manufacturer": "Bourns",
+     "lcsc": "C7262626",
+     "positions": "RV1, RV2",
+     "footprint_change": false,
+     "verdict": "FALLBACK: the same part without the click, fitted until 2026-12-24; it fits the same board.",
+     "requires": {
+      "A16": "None; same shaft and land."
+     },
+     "recommended": false,
+     "catalogue": [
+      {
+       "code": "C7262626",
+       "model": "PTV09A-4025F-B103",
+       "stock": 119,
+       "library": "expand",
+       "min_purchase": 1,
+       "loss_number": 0
+      }
+     ]
+    },
+    {
+     "mpn": "PTV09A-4020U-B103",
+     "manufacturer": "Bourns",
+     "lcsc": "C5357831",
+     "positions": "RV1, RV2",
+     "footprint_change": false,
+     "verdict": "ALTERNATE: identical except a 40-tooth knurled insulated shaft; needs a different knob.",
+     "requires": {
+      "A16": "Knob selection for a 40-tooth knurl."
+     },
+     "recommended": false,
+     "catalogue": [
+      {
+       "code": "C5357831",
+       "model": "PTV09A-4020U-B103",
+       "stock": 121,
+       "library": "expand",
+       "min_purchase": 1,
+       "loss_number": 0
+      }
+     ]
+    }
+   ],
+   "tier": 0,
+   "rank": 1
+  },
+  {
    "line_id": "line-acasa1003u1003p1at",
    "mpn": "ACASA1003U1003P1AT",
    "manufacturer": "Vishay Beyschlag",
@@ -9375,7 +9513,7 @@
    "note": "Stock 0 with LCSC pre-order flagged; MOQ 11. No stocked 100 kOhm array with 0.05 % matching was found; every 100 kOhm ACAS variant, MORNTA1003QT5 and Susumu RM2012B 100k pairs read stock 0. LT5400 exists only at 10 kOhm / 1k-9k (stock 20 or less) and would change the 100 kOhm input impedance. Discrete 0.1 % parts (RT0603BRD07100KL, RT0603BRB07100KL) give an opposing ratio term of about 87 mV against the 35.04 mV allocation, and 0.05 % discretes (RT0603W*) read stock 0.",
    "candidates": [],
    "tier": 0,
-   "rank": 1
+   "rank": 2
   },
   {
    "line_id": "line-frc32c2b2r2jtp",
@@ -9482,7 +9620,7 @@
     }
    ],
    "tier": 0,
-   "rank": 2
+   "rank": 3
   },
   {
    "line_id": "line-wqp518ma",
@@ -9527,7 +9665,7 @@
    "note": "Only JLCPCB Assembly consignment codes and LCSC C53058333 (WQP-WQP518MA, stock 0, pre-sale) are listed; no stocked mechanically compatible 3.5 mm vertical jack was found (PJ-398A-5A C707238 is SMD and different). Fitted-lot coupon and physical holds stay. A21 (#56): no Qingpu-hosted drawing exists (qingpu.com is an ICP-block page); identity stays UNRESOLVED and the jacks are unchanged by owner direction.",
    "candidates": [],
    "tier": 0,
-   "rank": 3
+   "rank": 4
   },
   {
    "line_id": "line-opa4197ipwr",
@@ -9649,7 +9787,7 @@
     }
    ],
    "tier": 2,
-   "rank": 4
+   "rank": 5
   },
   {
    "line_id": "line-tmux7412frrpr",
@@ -9722,104 +9860,6 @@
    "action": "keep",
    "note": null,
    "candidates": [],
-   "tier": 2,
-   "rank": 5
-  },
-  {
-   "line_id": "line-ptv09a-4025f-b103",
-   "mpn": "PTV09A-4025F-B103",
-   "manufacturer": "Bourns",
-   "refs": [
-    "RV1",
-    "RV2"
-   ],
-   "qty_per_board": 2,
-   "mount": "THT",
-   "role": "RV1 ATTEN, RV2 OFFSET panel potentiometers (THT, 5 joints each)",
-   "package": "Plugin",
-   "lcsc": "C7262626",
-   "identity": "catalogue model equals MPN; inventory VERIFIED",
-   "datasheet": {
-    "owner_skill": "component-bourns-ptv09a-4025f-b103",
-    "source_state": "AVAILABLE",
-    "manufacturer_sources": [
-     {
-      "source_id": "src-ptv09a-4025f-b103-ds",
-      "title": "PTV09 Series - 9 mm Potentiometer",
-      "availability": "AVAILABLE",
-      "sha256": "411cdb6a62e61f9c5bc2df76ed64ee21d7bcfbee035c1ba36beff08c43f28558"
-     }
-    ]
-   },
-   "library": "Extended",
-   "stock": 119,
-   "moq": 1,
-   "attrition": 0,
-   "tiers_usd": [
-    [
-     1,
-     9,
-     1.7879
-    ],
-    [
-     10,
-     29,
-     1.5258
-    ],
-    [
-     30,
-     99,
-     1.3809
-    ],
-    [
-     100,
-     499,
-     1.218
-    ],
-    [
-     500,
-     999,
-     1.1464
-    ],
-    [
-     1000,
-     -1,
-     1.1138
-    ]
-   ],
-   "route_5": "confirmed",
-   "route_25": "confirmed",
-   "cost_per_board_5": 3.0516,
-   "lifecycle": {
-    "status": "not checked",
-    "basis": "no manufacturer lifecycle source retrieved"
-   },
-   "action": "keep",
-   "note": "A17 (#39) adopted PTV09A-4025F-B103 C7262626 (25 mm F shaft, same land) after the A16 knob-seat review; PTV09A-4020F-B103 had stock 8.",
-   "candidates": [
-    {
-     "mpn": "PTV09A-4020U-B103",
-     "manufacturer": "Bourns",
-     "lcsc": "C5357831",
-     "positions": "RV1, RV2",
-     "footprint_change": false,
-     "verdict": "ALTERNATE: identical except a 40-tooth knurled insulated shaft; needs a different knob.",
-     "requires": {
-      "A16": "Knob selection for a 40-tooth knurl."
-     },
-     "recommended": false,
-     "catalogue": [
-      {
-       "code": "C5357831",
-       "model": "PTV09A-4020U-B103",
-       "stock": 121,
-       "library": "expand",
-       "min_purchase": 1,
-       "loss_number": 0
-      }
-     ]
-    }
-   ],
    "tier": 2,
    "rank": 6
   },

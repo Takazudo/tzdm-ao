@@ -97,7 +97,7 @@
       "class": "PROJECT_STATE",
       "value": {
         "terminal_holes": "3 x dia 1.0 +0.2, pitch 2.5",
-        "tab_holes": "2 x 1.8 x 2.2 (+0.2) slots, 10.6 apart",
+        "tab_holes": "2 x 1.8 x 2.2 (+0.2) slots, 10.6 over the outer edges, so centres at 4.4 from the axis",
         "row_offset_mm": 7.0,
         "project": "identical to the fitted tzdm-ao:PTV09A-4020F footprint (shaft length does not change the land)"
       },
@@ -186,6 +186,20 @@
       "locator": "Section/table audit: no layout or assembled board with this candidate",
       "provenance": "PROJECT-CHOICE",
       "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-ptv09a-4025f-b103-rejection",
+      "record_id": "rec-ptv09a-4025f-b103",
+      "source_id": "src-ptv09a-4025f-b103-project",
+      "class": "PROJECT_STATE",
+      "value": "Not fitted any more: RV1 and RV2 have their zero in the middle, and the owner rule of 2026-12-24 asks for a centre click there. PTV09A-4225F-B103 C5440403 (line-ptv09a-4225f-b103) took both places. Same body, land and pins, so this part still fits the board where the click part cannot be bought.",
+      "unit": "NONE",
+      "conditions": "Project selection decision; no placements.",
+      "locator": "Section build() RV rows; owner rule in the project thread 2026-12-24",
+      "provenance": "PROJECT-CHOICE",
+      "verdict": "NOT APPLICABLE",
       "depends_on": [],
       "expression": ""
     }

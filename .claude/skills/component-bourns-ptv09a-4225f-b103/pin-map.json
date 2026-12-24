@@ -4,7 +4,7 @@
     {
       "pin_map_id": "pinmap-ptv09a-4225f-b103",
       "record_id": "rec-ptv09a-4225f-b103",
-      "symbol": "PTV09A-4020F-B103 (intended symbol reuse)",
+      "symbol": "tzdm-ao:PTV09A-4225F-B103",
       "footprint": "tzdm-ao:PTV09A-4020F",
       "pins": [
         {
@@ -43,7 +43,7 @@
           "net": "RV1: no connect; RV2: no connect"
         }
       ],
-      "reviewed_by": "not independently reviewed; prepared from the retained source and the spec.py nets of the fitted PTV09A-4025F-B103 it would replace"
+      "reviewed_by": "not independently reviewed; prepared from the retained source and the nets of spec.py"
     }
   ]
 }

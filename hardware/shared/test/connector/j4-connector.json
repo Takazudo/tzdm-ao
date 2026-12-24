@@ -3352,17 +3352,7 @@
         128.515
        ],
        "key_face_from_centre": 4.0,
-       "rear_conflicts": [
-        {
-         "obstacle": "RV1.lead-5",
-         "obstacle_top": 3.0,
-         "plan_gap": -0.5,
-         "socket": "key",
-         "socket_face": 2.5,
-         "trim": null,
-         "z_overlap": 0.5
-        }
-       ]
+       "rear_conflicts": []
       },
       "worst": {
        "beyond_card": {
@@ -3388,53 +3378,17 @@
         {
          "obstacle": "RV1.lead-5",
          "obstacle_top": 2.4,
-         "plan_gap": 0.25,
-         "socket": "body",
-         "socket_face": 2.3,
-         "trim": 2.0,
-         "z_overlap": 0.1
-        },
-        {
-         "obstacle": "RV1.lead-5",
-         "obstacle_top": 2.4,
-         "plan_gap": -0.95,
+         "plan_gap": 0.0,
          "socket": "key",
          "socket_face": 2.3,
          "trim": 2.0,
          "z_overlap": 0.1
         },
         {
-         "obstacle": "RV2.lead-4",
-         "obstacle_top": 2.4,
-         "plan_gap": 0.25,
-         "socket": "body",
-         "socket_face": 2.3,
-         "trim": 2.0,
-         "z_overlap": 0.1
-        },
-        {
          "obstacle": "RV1.lead-5",
          "obstacle_top": 3.1,
-         "plan_gap": 0.25,
-         "socket": "body",
-         "socket_face": 2.3,
-         "trim": null,
-         "z_overlap": 0.8
-        },
-        {
-         "obstacle": "RV1.lead-5",
-         "obstacle_top": 3.1,
-         "plan_gap": -0.95,
+         "plan_gap": 0.0,
          "socket": "key",
-         "socket_face": 2.3,
-         "trim": null,
-         "z_overlap": 0.8
-        },
-        {
-         "obstacle": "RV2.lead-4",
-         "obstacle_top": 3.1,
-         "plan_gap": 0.25,
-         "socket": "body",
          "socket_face": 2.3,
          "trim": null,
          "z_overlap": 0.8
@@ -3463,17 +3417,7 @@
         128.515
        ],
        "key_face_from_centre": 4.0,
-       "rear_conflicts": [
-        {
-         "obstacle": "RV2.lead-4",
-         "obstacle_top": 3.0,
-         "plan_gap": -0.5,
-         "socket": "key",
-         "socket_face": 2.5,
-         "trim": null,
-         "z_overlap": 0.5
-        }
-       ]
+       "rear_conflicts": []
       },
       "worst": {
        "beyond_card": {
@@ -3497,54 +3441,18 @@
        "key_face_from_centre": 4.45,
        "rear_conflicts": [
         {
-         "obstacle": "RV1.lead-5",
-         "obstacle_top": 2.4,
-         "plan_gap": 0.25,
-         "socket": "body",
-         "socket_face": 2.3,
-         "trim": 2.0,
-         "z_overlap": 0.1
-        },
-        {
          "obstacle": "RV2.lead-4",
          "obstacle_top": 2.4,
-         "plan_gap": 0.25,
-         "socket": "body",
-         "socket_face": 2.3,
-         "trim": 2.0,
-         "z_overlap": 0.1
-        },
-        {
-         "obstacle": "RV2.lead-4",
-         "obstacle_top": 2.4,
-         "plan_gap": -0.95,
+         "plan_gap": 0.0,
          "socket": "key",
          "socket_face": 2.3,
          "trim": 2.0,
          "z_overlap": 0.1
         },
         {
-         "obstacle": "RV1.lead-5",
-         "obstacle_top": 3.1,
-         "plan_gap": 0.25,
-         "socket": "body",
-         "socket_face": 2.3,
-         "trim": null,
-         "z_overlap": 0.8
-        },
-        {
          "obstacle": "RV2.lead-4",
          "obstacle_top": 3.1,
-         "plan_gap": 0.25,
-         "socket": "body",
-         "socket_face": 2.3,
-         "trim": null,
-         "z_overlap": 0.8
-        },
-        {
-         "obstacle": "RV2.lead-4",
-         "obstacle_top": 3.1,
-         "plan_gap": -0.95,
+         "plan_gap": 0.0,
          "socket": "key",
          "socket_face": 2.3,
          "trim": null,
@@ -3570,7 +3478,7 @@
      "margin_nominal": 0.5,
      "margin_worst": -0.1,
      "max_target_for_zero_worst_margin": 1.9,
-     "note": "Only the 1.0 polarising key reaches the RV1.5 / RV2.4 tabs in plan; the 6.0 socket body clears their pads. Trim tolerance +/-0.3 is a project trial.",
+     "note": "Only the 1.0 polarising key comes near the RV1.5 / RV2.4 tabs in plan, and only in the worst case; the 6.0 socket body clears their pads. Trim tolerance +/-0.3 is a project trial.",
      "recommended_max_target": 1.6,
      "target": 2.0,
      "untrimmed_overlap_nominal": 0.5,
@@ -3639,7 +3547,20 @@
    "relocation_scan": {
     "cases": {
      "rows-as-placed-nominal": {
-      "feasible_count": 0
+      "bbox": [
+       137.65,
+       117.275,
+       157.65,
+       122.275
+      ],
+      "feasible_count": 42,
+      "fewest_smt_moves": {
+       "centre": [
+        137.65,
+        118.775
+       ],
+       "smt_parts_displaced": 6
+      }
      },
      "rows-as-placed-worst": {
       "feasible_count": 0

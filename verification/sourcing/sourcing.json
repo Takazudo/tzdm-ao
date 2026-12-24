@@ -278,12 +278,12 @@
     {
      "ref": "RV1",
      "before": "PTV09A-4020F-B103 (THT, 5 joints)",
-     "after": "PTV09A-4025F-B103 (THT, 5 joints)"
+     "after": "PTV09A-4225F-B103 (THT, 5 joints)"
     },
     {
      "ref": "RV2",
      "before": "PTV09A-4020F-B103 (THT, 5 joints)",
-     "after": "PTV09A-4025F-B103 (THT, 5 joints)"
+     "after": "PTV09A-4225F-B103 (THT, 5 joints)"
     }
    ],
    "by_class": {
@@ -560,12 +560,12 @@
     {
      "ref": "RV1",
      "before": "PTV09A-4020F-B103 (THT, 5 joints)",
-     "after": "PTV09A-4025F-B103 (THT, 5 joints)"
+     "after": "PTV09A-4225F-B103 (THT, 5 joints)"
     },
     {
      "ref": "RV2",
      "before": "PTV09A-4020F-B103 (THT, 5 joints)",
-     "after": "PTV09A-4025F-B103 (THT, 5 joints)"
+     "after": "PTV09A-4225F-B103 (THT, 5 joints)"
     }
    ],
    "by_class": {
@@ -2052,11 +2052,11 @@
    }
   },
   {
-   "line_id": "line-ptv09a-4025f-b103",
-   "mpn": "PTV09A-4025F-B103",
+   "line_id": "line-ptv09a-4225f-b103",
+   "mpn": "PTV09A-4225F-B103",
    "manufacturer": "Bourns",
-   "owner_skill": "component-bourns-ptv09a-4025f-b103",
-   "lcsc": "C7262626",
+   "owner_skill": "component-bourns-ptv09a-4225f-b103",
+   "lcsc": "C5440403",
    "mount": "THT",
    "joints_per_placement": 5,
    "refs": {
@@ -2071,21 +2071,21 @@
    },
    "qty_per_board": 2,
    "assembly_class": "manual",
-   "stock_state": "in stock",
-   "route": "JLCPCB THT/manual soldering from stock",
+   "stock_state": "stock 0",
+   "route": "pre-order or consignment, then THT/manual soldering",
    "identity_state": "VERIFIED",
    "source_state": "AVAILABLE",
    "jlcpcb": {
-    "url": "https://jlcpcb.com/partdetail/C7262626",
-    "sha256": "db3d5b0bc6d0eb5dc65757a260438e6a8aa8725c5c878bd105ef247ac37541e6",
+    "url": "https://jlcpcb.com/partdetail/C5440403",
+    "sha256": "10185847ea5191fd0f3f9ba7b2fcd180b3c82344b32165666687635f9961129d",
     "library": "expand",
     "assembly_mode": "manualWeld",
-    "stock": 119
+    "stock": 0
    },
    "lcsc_page": {
-    "url": "https://www.lcsc.com/product-detail/C7262626.html",
-    "sha256": "8959a50956786ae3a5baf6407a8a2651c27d8b4167c0c400a3ad95e3cac9fcd1",
-    "stock": 106,
+    "url": "https://www.lcsc.com/product-detail/C5440403.html",
+    "sha256": "6673c4a4a572e77f03d878cf90df6beb2a706e55caa309bcfa26494514abce25",
+    "stock": 0,
     "pre_order": false
    }
   },

@@ -1,8 +1,64 @@
 {
   "schema_version": 1,
   "central": "https://github.com/Takazudo/tzdm-central",
-  "commit": "dd509f2f5a1a166d0414fc0d5d9ae257ca2f2a7a",
+  "commit": "7c485fa945a7260deac4ba93f37dbd86360689b3",
   "parts": [
+    {
+      "manufacturer": "Alpha & Omega Semiconductor",
+      "mpn": "AO3401A",
+      "record": "rec-ao3401a",
+      "facts": {
+        "absolute-maximum": {
+          "digest": "99eda2298ec15191",
+          "conditions": "TA = 25 C unless noted; ID at 25/70 C; PD based on TJ(max) 150 C with the t <= 10 s RthJA (note B)"
+        },
+        "body-diode": {
+          "digest": "d6a18cd503a02228",
+          "conditions": "VGS 0 V, TJ 25 C"
+        },
+        "dynamic": {
+          "digest": "585671ecda48e0b8",
+          "conditions": "Ciss/Coss/Crss at VGS 0 V, |VDS| 15 V, 1 MHz (typical only); Rg at 0 V, 1 MHz; gate charge per the table conditions"
+        },
+        "identity": {
+          "digest": "e2c08db0bc3c2e32",
+          "conditions": "Document title and SOT23 drawing name the exact part; the data sheet has no ordering or packing table."
+        },
+        "lcsc-identity": {
+          "digest": "4e83c6cc54751c93",
+          "conditions": ""
+        },
+        "leakage": {
+          "digest": "3a2d87c0cfef2508",
+          "conditions": "VGS 0 V for IDSS; VDS 0 V for IGSS"
+        },
+        "manufacturer": {
+          "digest": "ac87eee4781aae2d",
+          "conditions": "exact orderable AO3401A"
+        },
+        "package-land": {
+          "digest": "b8a8ce9b7cae7ee8",
+          "conditions": "Package outline unavailable in the retained source."
+        },
+        "pinout": {
+          "digest": "a071b6af9a216543",
+          "conditions": "The drawing labels the leads G, S and D and marks pin 1 with the dot at G; pin numbers 2/3 follow the generic SOT23 convention (the document prints no numbers)."
+        },
+        "rds-on": {
+          "digest": "9d97fa58e5de106b",
+          "conditions": "TJ 25 C unless noted"
+        },
+        "thermal": {
+          "digest": "e3125ce3ffd7d528",
+          "conditions": "Device on 1 in2 FR-4 with 2 oz copper, still air, TA 25 C (note A); the value on this board depends on its copper (not this board)."
+        },
+        "vgs-th": {
+          "digest": "492c441e21f0ef0b",
+          "conditions": "VDS = VGS, |ID| = 250 uA, TJ 25 C"
+        }
+      },
+      "not_copied": []
+    },
     {
       "manufacturer": "Bourns",
       "mpn": "PTV09A-4025F-B103",
@@ -25,7 +81,7 @@
           "conditions": "Decoded from the How To Order key."
         },
         "pcb-layout": {
-          "digest": "1971623ad746a2a9",
+          "digest": "8470d1c2ec2bc972",
           "conditions": "Rear-mount layout shared by all PTV09A-4 shaft lengths."
         },
         "pinout-rotation": {
@@ -44,6 +100,46 @@
       "not_copied": [
         "end-resistance"
       ]
+    },
+    {
+      "manufacturer": "Bourns",
+      "mpn": "PTV09A-4225F-B103",
+      "record": "rec-ptv09a-4225f-b103",
+      "facts": {
+        "end-resistance": {
+          "digest": "653629c4fe802f18",
+          "conditions": "Residual resistance at either end stop, as printed."
+        },
+        "lcsc-identity": {
+          "digest": "e7203184f1e4a233",
+          "conditions": ""
+        },
+        "manufacturer": {
+          "digest": "ae0fff0f0b8a24c5",
+          "conditions": "Manufacturer."
+        },
+        "orderable-identity": {
+          "digest": "099bd3d2db0a124a",
+          "conditions": "Decoded from the How To Order key."
+        },
+        "pcb-layout": {
+          "digest": "8470d1c2ec2bc972",
+          "conditions": "Rear-mount layout shared by all PTV09A-4 shaft lengths."
+        },
+        "pinout-rotation": {
+          "digest": "aa03143089287978",
+          "conditions": "Same schematic and taper chart as PTV09A-4020F."
+        },
+        "ratings": {
+          "digest": "11bcd023960bfcb9",
+          "conditions": "Linear taper. The sheet gives no tolerance for the place of the click against the middle of the resistance."
+        },
+        "shaft": {
+          "digest": "9895735dea349d3f",
+          "conditions": "F-type shaft; L from the rear seating datum."
+        }
+      },
+      "not_copied": []
     },
     {
       "manufacturer": "Diodes Incorporated",
@@ -1253,6 +1349,13 @@
     }
   ],
   "deviations": [
+    {
+      "part": "Alpha & Omega Semiconductor AO3401A",
+      "fact": "package-land",
+      "local": "d7bf7928ae69e24c",
+      "central": "b8a8ce9b7cae7ee8",
+      "reason": "The fact names the footprint library; this project uses its own copy of the same KiCad SOT-23 land (tzdm-ao:SOT-23)."
+    },
     {
       "part": "XFCN PZ254V-12-10P",
       "fact": "pinout",

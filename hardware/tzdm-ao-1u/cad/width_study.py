@@ -125,8 +125,7 @@ def measure(hp, kind):
     sweep = min(sweeps)
     knob_pair = min(s for s in sweeps if s[1].startswith('RV') and s[2].startswith('RV'))
     knob_free = knob_pair[0] + L.SWEEP_ALLOW
-    fix_x = (L.FIX_X0, L.FIX_X0 + L.HP_PITCH * (hp - 3))
-    screws = [(x, y) for x in fix_x for y in L.FIX_Y]
+    screws = [(w - L.FIX_IN[0], L.FIX_IN[1]), (L.FIX_IN[0], L.PANEL_H - L.FIX_IN[1])]
     screw = min(hypot(dx - sx, dy - sy) - dd / 2 - L.SCREW_HEAD_D / 2
                 for (dx, dy, dd) in disc.values() for sx, sy in screws)
     bores = []

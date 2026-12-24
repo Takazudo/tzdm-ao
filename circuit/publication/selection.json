@@ -28,7 +28,7 @@
     "rec-cc0603jrnpo9bn100",
     "rec-cc0603jrnpo9bn220",
     "rec-ac1210fr-07499rl",
-    "rec-ptv09a-4025f-b103",
+    "rec-ptv09a-4225f-b103",
     "rec-rt0603brd07100kl",
     "rec-xl-1005uwc-c20613596",
     "rec-rt0805brd07101kl",
@@ -125,11 +125,9 @@
     "src-ac1210fr-07499rl-a14-catalog",
     "src-ac1210fr-07499rl-project",
     "src-ac1210fr-07499rl-a2-limits",
-    "src-ptv09a-4025f-b103-ds",
-    "src-ptv09a-4025f-b103-jlcpcb",
-    "src-ptv09a-4025f-b103-a14-catalog",
-    "src-ptv09a-4025f-b103-project",
-    "src-ptv09a-4025f-b103-a16",
+    "src-ptv09a-4225f-b103-ds",
+    "src-ptv09a-4225f-b103-jlcpcb",
+    "src-ptv09a-4225f-b103-project",
     "src-rt0603brd07100kl-ds",
     "src-rt0603brd07100kl-specsheet",
     "src-rt0603brd07100kl-jlcpcb",
@@ -228,8 +226,8 @@
     "src-ac1210fr-07499rl-ds",
     "src-ac1210fr-07499rl-specsheet",
     "src-ac1210fr-07499rl-project",
-    "src-ptv09a-4025f-b103-ds",
-    "src-ptv09a-4025f-b103-project",
+    "src-ptv09a-4225f-b103-ds",
+    "src-ptv09a-4225f-b103-project",
     "src-rt0603brd07100kl-ds",
     "src-rt0603brd07100kl-specsheet",
     "src-rt0603brd07100kl-project",
@@ -389,8 +387,8 @@
       "documentKind": "datasheet"
     },
     {
-      "recordId": "rec-ptv09a-4025f-b103",
-      "sourceId": "src-ptv09a-4025f-b103-ds",
+      "recordId": "rec-ptv09a-4225f-b103",
+      "sourceId": "src-ptv09a-4225f-b103-ds",
       "documentKind": "datasheet"
     },
     {
@@ -452,7 +450,7 @@
   "documentExceptions": [],
   "expect": {
     "records": 39,
-    "sources": 124,
+    "sources": 122,
     "integrationRules": 0,
     "packages": 0
   }

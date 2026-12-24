@@ -8,6 +8,21 @@ This is an engineering study for [A14](https://github.com/Takazudo/tzdm-ao/issue
 
 The reproducible data lives in `verification/sourcing/`. `catalog_fetch.py` takes the dated catalogue, published-fee and TI-lifecycle snapshot (`catalog.json`). `policy.json` holds the authored roles, candidates and verdicts. The offline `cost.py` writes the [full report](https://github.com/Takazudo/tzdm-ao/blob/main/verification/sourcing/cost.md) and `cost.json`, and CI runs `cost.py --check` and `test_cost.py`.
 
+## A24 fitted pots with a centre click, which JLCPCB does not stock
+
+RV1 and RV2 are now Bourns PTV09A-4225F-B103 C5440403. ATTEN and OFFSET have their zero in the middle, so they need a centre click. JLCPCB showed stock 0 on 2026-12-24, so its price does not count in the known total. The totals are lower only because of that. The pot without a click, PTV09A-4025F-B103 C7262626, fits the same holes and stays as the fallback. The other prices are the ones of 2026-12-21.
+
+| BOM | Order | Known total | Known per target board | Unavailable items |
+|---|---|---|---|---|
+| Current | 1U, 5 boards | \$399.44 | \$79.89 | 8 |
+| Current | 3U, 5 boards | \$354.71 | \$70.94 | 8 |
+| Current | Combined, 5 + 5 | \$632.37 | \$63.24 | 9 |
+| Current | Combined, 25 + 25 | \$2,117.56 | \$42.35 | 9 |
+| SOIC (rejected) | 1U, 5 boards | \$278.28 | \$55.66 | 8 |
+| SOIC (rejected) | 3U, 5 boards | \$253.73 | \$50.75 | 8 |
+| SOIC (rejected) | Combined, 5 + 5 | \$421.62 | \$42.16 | 9 |
+| SOIC (rejected) | Combined, 25 + 25 | \$1,196.49 | \$23.93 | 9 |
+
 ## The 2026-12-21 BOM review fitted Samsung CL10C102JB8NNNC at C6 and keeps two lines on pre-order
 
 A review of every line for a cheaper or better-stocked JLCPCB alternative found one clear win. Samsung CL10C102JB8NNNC C163508 replaces KEMET C0603C102J5GACTU C2181873 at C6. It has the same 1 nF 50 V C0G ±5 % rows and the same 0603 land, and it drops the KEMET line's 179-piece minimum purchase. Stock and prices come from the catalogue on 2026-12-21.

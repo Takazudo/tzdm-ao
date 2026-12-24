@@ -40,4 +40,4 @@ Capabilities source: the JLCPCB PCB capabilities and assembly capabilities pages
 
 ## The panel is 2.0 mm black anodised aluminium
 
-70.80 × 39.65, nine round holes (3 × Ø6.6, 2 × Ø6.8, 4 × Ø2.2) and two screw slots 5.7 × 3.2, white print on the front only. The slots leave 0.65 of metal beside them. The KiCad file and Gerbers hold the shapes; the panel maker, the print method and the file format are open. See [Open before a panel is ordered](https://tzdm.zudolab.dev/docs/architecture/panels/#open-before-a-panel-is-ordered).
+70.80 × 39.65, nine round holes (3 × Ø6.6, 2 × Ø6.8, 4 × Ø2.2) and two screw slots 10.28 × 3.2, white print on the front only. The slots leave 0.90 of metal beside them. The KiCad file and Gerbers hold the shapes; the panel maker, the print method and the file format are open. See [Open before a panel is ordered](https://tzdm.zudolab.dev/docs/architecture/panels/#open-before-a-panel-is-ordered).

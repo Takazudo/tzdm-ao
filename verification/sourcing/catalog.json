@@ -3070,6 +3070,61 @@
     }
    ]
   },
+  "PTV09A-4225F-B103": {
+   "keyword": "PTV09A-4225F-B103",
+   "sha256": "ac48181f676a65bc10347469b444adc3bfd2276eb6bd94bb4752f82033c5708d",
+   "rows": [
+    {
+     "code": "C5440403",
+     "model": "PTV09A-4225F-B103",
+     "brand": "BOURNS",
+     "package": "Plugin",
+     "library": "expand",
+     "preferred": false,
+     "stock": 0,
+     "min_purchase": 9,
+     "loss_number": 0,
+     "least_patch": 0,
+     "reel": 200,
+     "describe": "1 10kΩ 20V 50mW ±20% 插件 Potentiometers, Variable Resistors ROHS",
+     "type": "Potentiometers, Variable Resistors",
+     "datasheet": "",
+     "tiers_usd": [
+      [
+       1,
+       9,
+       1.0811
+      ],
+      [
+       10,
+       29,
+       1.055
+      ],
+      [
+       30,
+       99,
+       1.0387
+      ],
+      [
+       100,
+       499,
+       1.0225
+      ],
+      [
+       500,
+       999,
+       1.0225
+      ],
+      [
+       1000,
+       -1,
+       1.0225
+      ]
+     ]
+    }
+   ],
+   "retrieved_utc": "2026-12-24T11:25:16+00:00"
+  },
   "RT0603BRD07100KL": {
    "keyword": "RT0603BRD07100KL",
    "sha256": "68ca389d8bd84e6f0c8d981c2ac401bbbb19f6ddc45ccca34746b2bc464b4420",

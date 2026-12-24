@@ -376,6 +376,7 @@ def correct_lugs(board):
                 if p.GetNumber() in '45':
                     at = p.GetFPRelativePosition()
                     p.SetFPRelativePosition(pcbnew.VECTOR2I(mm(L.LUG_X) * (1 if at.x > 0 else -1), at.y))
+                    p.SetSize(pcbnew.VECTOR2I(mm(L.LUG_W), p.GetSize().y))
                     lugs.append(p)
     assert len(lugs) == 4, lugs
     cut = []

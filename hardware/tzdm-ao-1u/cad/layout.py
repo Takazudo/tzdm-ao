@@ -20,8 +20,8 @@ ORIGIN = (100.0, 100.0)
 PANEL_H = 39.65
 # M3 slots, long side across the panel, top right and bottom left: logo and name use the other two corners.
 # https://tzdm.zudolab.dev/docs/architecture/panels/
-FIX_L, FIX_D = 5.7, 3.2
-FIX_IN = (3.505, 3.0)        # slot centre from the side and from the edge
+FIX_L, FIX_D = 10.28, 3.2
+FIX_IN = (6.045, 3.0)        # slot centre from the side and from the edge
 RAIL_OPENING = 22.5
 # Doepfer A-100 table 1 face widths (the Intellijel page scales the Doepfer 3U system).
 HP_WIDTH = {10: 50.5, 12: 60.6, 14: 70.8}
@@ -41,6 +41,12 @@ FINGER_MIN = 6.0             # project trial: free gap between two knobs for a b
 
 HP = int(os.environ.get('AO1U_HP', '14'))   # override only to reproduce test/routing-attempts.md
 PANEL_W = HP_WIDTH[HP]
+# The committed placement and routing session were made with the potentiometer lugs at the wrong 5.3 from the shaft (the
+# Bourns drawing gives 4.4). They are still replayed that way; route_board.correct_lugs then puts the lugs in their place
+# and re-routes only what is in the way. A new --reroute should drop this.
+POT_FP = 'PTV09A-4020F'
+LUG_X, LUG_X_SESSION = 4.4, 5.3
+LUG_W, LUG_W_SESSION = 2.3, 2.4   # pad width: 0.25 round the slot, so that U2 fits between the lugs of RV1
 FIX = {'H1': (PANEL_W - FIX_IN[0], FIX_IN[1]), 'H2': (FIX_IN[0], PANEL_H - FIX_IN[1])}
 BOARD_X = (BOARD_INSET_X, PANEL_W - BOARD_INSET_X)
 BOARD_Y = ((PANEL_H - BOARD_H) / 2, (PANEL_H + BOARD_H) / 2)

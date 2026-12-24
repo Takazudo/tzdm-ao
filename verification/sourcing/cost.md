@@ -24,30 +24,31 @@ Feeder loading applies to Basic and Extended parts alike in Standard PCBA, so mo
 
 | BOM | Order | Boards built | Components (stocked) | Fees | Known total | Known per target board | Upper known total | Unavailable items |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| current | tzdm-ao-1u / 5 per format | 1U 6 | $275.68 | $142.08 | $417.75 | $83.55 | $453.96 | 7 |
-| current | tzdm-ao-3u / 5 per format | 3U 5 | $230.45 | $139.51 | $369.97 | $73.99 | $405.28 | 7 |
-| current | combined / 5 per format | 1U 6, 3U 5 | $468.95 | $196.99 | $665.94 | $66.59 | $711.03 | 8 |
-| current | tzdm-ao-1u / 25 per format | 1U 27 | $1,132.35 | $173.75 | $1,306.10 | $52.24 | $1,379.64 | 7 |
-| current | tzdm-ao-3u / 25 per format | 3U 25 | $1,048.77 | $170.27 | $1,219.04 | $48.76 | $1,289.03 | 7 |
-| current | combined / 25 per format | 1U 27, 3U 25 | $1,992.96 | $251.28 | $2,244.23 | $44.88 | $2,371.19 | 8 |
-| proposed | tzdm-ao-1u / 5 per format | 1U 6 | $275.68 | $142.08 | $417.75 | $83.55 | $453.96 | 7 |
-| proposed | tzdm-ao-3u / 5 per format | 3U 5 | $230.45 | $139.51 | $369.97 | $73.99 | $405.28 | 7 |
-| proposed | combined / 5 per format | 1U 6, 3U 5 | $468.95 | $196.99 | $665.94 | $66.59 | $711.03 | 8 |
-| proposed | tzdm-ao-1u / 25 per format | 1U 27 | $1,132.35 | $173.75 | $1,306.10 | $52.24 | $1,379.64 | 7 |
-| proposed | tzdm-ao-3u / 25 per format | 3U 25 | $1,048.77 | $170.27 | $1,219.04 | $48.76 | $1,289.03 | 7 |
-| proposed | combined / 25 per format | 1U 27, 3U 25 | $1,992.96 | $251.28 | $2,244.23 | $44.88 | $2,371.19 | 8 |
-| proposed+SOIC | tzdm-ao-1u / 5 per format | 1U 6 | $154.51 | $142.08 | $296.59 | $59.32 | $332.79 | 7 |
-| proposed+SOIC | tzdm-ao-3u / 5 per format | 3U 5 | $129.48 | $139.51 | $268.99 | $53.80 | $304.31 | 7 |
-| proposed+SOIC | combined / 5 per format | 1U 6, 3U 5 | $258.20 | $196.99 | $455.19 | $45.52 | $500.29 | 8 |
-| proposed+SOIC | tzdm-ao-1u / 25 per format | 1U 27 | $615.06 | $173.75 | $788.81 | $31.55 | $862.35 | 7 |
-| proposed+SOIC | tzdm-ao-3u / 25 per format | 3U 25 | $569.80 | $170.27 | $740.07 | $29.60 | $810.06 | 7 |
-| proposed+SOIC | combined / 25 per format | 1U 27, 3U 25 | $1,071.88 | $251.28 | $1,323.16 | $26.46 | $1,450.12 | 8 |
+| current | tzdm-ao-1u / 5 per format | 1U 6 | $257.37 | $142.08 | $399.44 | $79.89 | $448.31 | 8 |
+| current | tzdm-ao-3u / 5 per format | 3U 5 | $215.19 | $139.51 | $354.71 | $70.94 | $400.57 | 8 |
+| current | combined / 5 per format | 1U 6, 3U 5 | $435.38 | $196.99 | $632.37 | $63.24 | $700.68 | 9 |
+| current | tzdm-ao-1u / 25 per format | 1U 27 | $1,057.78 | $173.75 | $1,231.53 | $49.26 | $1,361.16 | 8 |
+| current | tzdm-ao-3u / 25 per format | 3U 25 | $979.73 | $170.27 | $1,150.00 | $46.00 | $1,271.92 | 8 |
+| current | combined / 25 per format | 1U 27, 3U 25 | $1,866.28 | $251.28 | $2,117.56 | $42.35 | $2,350.86 | 9 |
+| proposed | tzdm-ao-1u / 5 per format | 1U 6 | $257.37 | $142.08 | $399.44 | $79.89 | $448.31 | 8 |
+| proposed | tzdm-ao-3u / 5 per format | 3U 5 | $215.19 | $139.51 | $354.71 | $70.94 | $400.57 | 8 |
+| proposed | combined / 5 per format | 1U 6, 3U 5 | $435.38 | $196.99 | $632.37 | $63.24 | $700.68 | 9 |
+| proposed | tzdm-ao-1u / 25 per format | 1U 27 | $1,057.78 | $173.75 | $1,231.53 | $49.26 | $1,361.16 | 8 |
+| proposed | tzdm-ao-3u / 25 per format | 3U 25 | $979.73 | $170.27 | $1,150.00 | $46.00 | $1,271.92 | 8 |
+| proposed | combined / 25 per format | 1U 27, 3U 25 | $1,866.28 | $251.28 | $2,117.56 | $42.35 | $2,350.86 | 9 |
+| proposed+SOIC | tzdm-ao-1u / 5 per format | 1U 6 | $136.20 | $142.08 | $278.28 | $55.66 | $327.14 | 8 |
+| proposed+SOIC | tzdm-ao-3u / 5 per format | 3U 5 | $114.22 | $139.51 | $253.73 | $50.75 | $299.60 | 8 |
+| proposed+SOIC | combined / 5 per format | 1U 6, 3U 5 | $224.63 | $196.99 | $421.62 | $42.16 | $489.93 | 9 |
+| proposed+SOIC | tzdm-ao-1u / 25 per format | 1U 27 | $540.49 | $173.75 | $714.24 | $28.57 | $843.87 | 8 |
+| proposed+SOIC | tzdm-ao-3u / 25 per format | 3U 25 | $500.75 | $170.27 | $671.02 | $26.84 | $792.95 | 8 |
+| proposed+SOIC | combined / 25 per format | 1U 27, 3U 25 | $945.21 | $251.28 | $1,196.49 | $23.93 | $1,429.79 | 9 |
 
 Unavailable items per order (current BOM, combined, 5 per format):
 
 - WQP518MA (no JLCPCB listing; 33 pcs)
 - ACASA1003U1003P1AT (stock 0 < purchase 22; listed $19.56)
 - FRC32C2B2R2JTP (stock 0 < purchase 98; listed $9.11)
+- PTV09A-4225F-B103 (stock 0 < purchase 22; listed $23.21)
 - PCB fabrication, 4-layer 0.8 mm boards in arrays: needs the JLCPCB instant quote, which this round does not request
 - Front panels (2.0 mm black anodised aluminium, white print): no panel maker is chosen, so there is no price
 - Global-sourcing or consigned parts without a stocked JLCPCB listing: no listed price for the exact part
@@ -59,6 +60,7 @@ Unavailable items per order (proposed BOM, combined, 5 per format):
 - WQP518MA (no JLCPCB listing; 33 pcs)
 - ACASA1003U1003P1AT (stock 0 < purchase 22; listed $19.56)
 - FRC32C2B2R2JTP (stock 0 < purchase 98; listed $9.11)
+- PTV09A-4225F-B103 (stock 0 < purchase 22; listed $23.21)
 - PCB fabrication, 4-layer 0.8 mm boards in arrays: needs the JLCPCB instant quote, which this round does not request
 - Front panels (2.0 mm black anodised aluminium, white print): no panel maker is chosen, so there is no price
 - Global-sourcing or consigned parts without a stocked JLCPCB listing: no listed price for the exact part
@@ -90,12 +92,12 @@ Ranked by sourcing tier (no stocked route at 5 per format, stock short at 25 per
 
 | # | MPN | Refs | Qty | LCSC | Library | Stock | MOQ / attrition | Per board (5) | Tier | Lifecycle | Action | Recommended candidate |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | ACASA1003U1003P1AT | RN2, RN3 | 2 | C1731054 | Extended | 0 | 11 / 0 | $1.78 | no stocked route at 5 per format | not checked | keep-preorder | — |
-| 2 | FRC32C2B2R2JTP | R1, R2 | 2 | C4148360 | Extended | 0 | 98 / 2 | $0.91 | no stocked route at 5 per format | not checked | keep-preorder | — |
-| 3 | WQP518MA | J1, J2, J3 | 3 | — | — | — | — / — | — | no stocked route at 5 per format | not checked | consign | — |
-| 4 | OPA4197IPWR | U1, U2, U3 | 3 | C2057327 | Extended | 365 | 1 / 0 | $26.72 | stocked, Extended | ACTIVE | replace-candidate | — |
-| 5 | TMUX7412FRRPR | U5 | 1 | C2982617 | Extended | 97 | 1 / 0 | $7.24 | stocked, Extended | ACTIVE | keep | — |
-| 6 | PTV09A-4025F-B103 | RV1, RV2 | 2 | C7262626 | Extended | 119 | 1 / 0 | $3.05 | stocked, Extended | not checked | keep | — |
+| 1 | PTV09A-4225F-B103 | RV1, RV2 | 2 | C5440403 | Extended | 0 | 9 / 0 | $2.11 | no stocked route at 5 per format | not checked | keep-preorder | — |
+| 2 | ACASA1003U1003P1AT | RN2, RN3 | 2 | C1731054 | Extended | 0 | 11 / 0 | $1.78 | no stocked route at 5 per format | not checked | keep-preorder | — |
+| 3 | FRC32C2B2R2JTP | R1, R2 | 2 | C4148360 | Extended | 0 | 98 / 2 | $0.91 | no stocked route at 5 per format | not checked | keep-preorder | — |
+| 4 | WQP518MA | J1, J2, J3 | 3 | — | — | — | — / — | — | no stocked route at 5 per format | not checked | consign | — |
+| 5 | OPA4197IPWR | U1, U2, U3 | 3 | C2057327 | Extended | 365 | 1 / 0 | $26.72 | stocked, Extended | ACTIVE | replace-candidate | — |
+| 6 | TMUX7412FRRPR | U5 | 1 | C2982617 | Extended | 97 | 1 / 0 | $7.24 | stocked, Extended | ACTIVE | keep | — |
 | 7 | REF5050AIDGKR | U6 | 1 | C194571 | Extended | 306 | 1 / 0 | $1.62 | stocked, Extended | ACTIVE | keep | — |
 | 8 | ACASN1002U1002P1AT | RN1 | 1 | C1731904 | Extended | 695 | 1 / 0 | $1.56 | stocked, Extended | not checked | keep | — |
 | 9 | 1N4148W-7-F | D5, D6, D7, D8, D10, D11, D12, D13, D15, D16, D17, D18 | 12 | C83528 | Extended | 8183 | 1 / 10 | $0.37 | stocked, Extended | not checked | keep | — |
@@ -132,6 +134,15 @@ Ranked by sourcing tier (no stocked route at 5 per format, stock short at 25 per
 
 ## Candidate verdicts
 
+### PTV09A-4225F-B103 (RV1, RV2)
+
+The owner rule of 2026-12-24 asks for a centre click on a control with its zero in the middle, so PTV09A-4225F-B103 C5440403 replaced PTV09A-4025F-B103 C7262626 (same body, land and pins).
+
+- **PTV09A-4025F-B103** (Bourns; C7262626 PTV09A-4025F-B103 stock 119, Extended, MOQ 1): FALLBACK: the same part without the click, fitted until 2026-12-24; it fits the same board.
+  - A16: None; same shaft and land.
+- **PTV09A-4020U-B103** (Bourns; C5357831 PTV09A-4020U-B103 stock 121, Extended, MOQ 1): ALTERNATE: identical except a 40-tooth knurled insulated shaft; needs a different knob.
+  - A16: Knob selection for a 40-tooth knurl.
+
 ### ACASA1003U1003P1AT (RN2, RN3)
 
 Stock 0 with LCSC pre-order flagged; MOQ 11. No stocked 100 kOhm array with 0.05 % matching was found; every 100 kOhm ACAS variant, MORNTA1003QT5 and Susumu RM2012B 100k pairs read stock 0. LT5400 exists only at 10 kOhm / 1k-9k (stock 20 or less) and would change the 100 kOhm input impedance. Discrete 0.1 % parts (RT0603BRD07100KL, RT0603BRB07100KL) give an opposing ratio term of about 87 mV against the 35.04 mV allocation, and 0.05 % discretes (RT0603W*) read stock 0.
@@ -159,13 +170,6 @@ Largest cost line: three TSSOP-14 quads per board at C2057327 (stock 365), Exten
   - A15: None beyond the existing model; same OPA4197 macromodel.
 - **OPA4991IPWR** (Texas Instruments; C2873620 OPA4991IPWR stock 3360, Extended, MOQ 1): REJECTED BY A15 (#37): OPA4991 at U3 gives 23.9 deg phase margin in the U3 loops (gate 50 deg). CANDIDATE FOR U3 ONLY: same TSSOP-14 land and pin map; offset arithmetic stays inside the 6 mV amplifier allocation only when U1 and U2 remain OPA4197 (see opamp_study).
   - A15: Run the full OPA4991 vendor-model suite for U3: OUT_AMP Kelvin loop with R17/R18/C6 and 10 nF load (phase margin >= 50 deg, overshoot <= 15 %), clip/overload recovery within 20 mV in 1 ms, 9 V 1 kHz THD+N, input transition region (V+)-2..(V+)-1 V at the low 10.86 V rail, and lamp-driver bridge crossover on U3B-D including lamp switching shifting jack DC <= 2 mV.
-
-### PTV09A-4025F-B103 (RV1, RV2)
-
-A17 (#39) adopted PTV09A-4025F-B103 C7262626 (25 mm F shaft, same land) after the A16 knob-seat review; PTV09A-4020F-B103 had stock 8.
-
-- **PTV09A-4020U-B103** (Bourns; C5357831 PTV09A-4020U-B103 stock 121, Extended, MOQ 1): ALTERNATE: identical except a 40-tooth knurled insulated shaft; needs a different knob.
-  - A16: Knob selection for a 40-tooth knurl.
 
 ### 1N4148W-7-F (D5, D6, D7, D8, D10, D11, D12, D13, D15, D16, D17, D18)
 

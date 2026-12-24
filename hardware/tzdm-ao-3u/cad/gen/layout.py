@@ -46,6 +46,7 @@ LEDS = {
 # with the slots at LUG_X_SESSION. route.py finish moves them to LUG_X, where the Bourns drawing has them.
 POT_FP = 'PTV09A-4020F'
 LUG_X, LUG_X_SESSION = 4.4, 5.3
+LUG_W, LUG_W_SESSION = 2.3, 2.4   # pad width
 
 # Board-only support: M3 hex standoff between the two pot courtyards.
 STANDOFF = (AXIS_X, 31.45)  # head 28.7-34.2 clears ATTEN label and OFFSET "0"

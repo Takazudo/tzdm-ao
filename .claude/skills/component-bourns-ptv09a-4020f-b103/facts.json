@@ -124,7 +124,7 @@
       "class": "PROJECT_STATE",
       "value": {
         "terminal_holes": "3 x dia 1.0 +0.2, pitch 2.5 (5.0 span)",
-        "tab_holes": "2 x 1.8 x 2.2 (+0.2) slots, 10.6 apart",
+        "tab_holes": "2 x 1.8 x 2.2 (+0.2) slots, 10.6 over the outer edges, so centres at 4.4 from the axis",
         "row_offset_mm": 7.0,
         "project": "pins dia 1.0 at y 7, x -2.5/0/2.5; tabs 1.8 x 2.2 oval slots at x +/-5.3"
       },

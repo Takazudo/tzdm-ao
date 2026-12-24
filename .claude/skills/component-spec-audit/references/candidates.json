@@ -110,7 +110,7 @@
       "package": "PTV09A-4 horizontal/rear mount, bushingless, 20 mm flat shaft",
       "function": "10k linear panel pot",
       "status": "REJECTED",
-      "rejection_reason": "Superseded at RV1/RV2 by PTV09A-4025F-B103 C7262626 (A17, issue #39): stock 8 against 2 per board (A14 #36); same body and land, 25 mm shaft fits both panels (A16 #38). Evidence kept; no placement."
+      "rejection_reason": "Superseded at RV1/RV2 by PTV09A-4025F-B103 C7262626 (A17, issue #39): stock 8 against 2 per board (A14 #36); same body and land, 25 mm shaft fits both panels (A16 #38). Evidence kept; no placement. PTV09A-4225F-B103 followed it on 2026-12-24."
     },
     {
       "candidate_id": "candidate-aphhs1005qwf-d",
@@ -124,18 +124,15 @@
       "rejection_reason": "Superseded at D9/D14/D19 by XINGLIGHT XL-1005UWC C20613596 (A18, issue #40): APHHS1005QWF/D has no JLCPCB/LCSC listing (A14 #36). Visibility of either part at about 0.5 mA is NEEDS BENCH. Evidence kept; no placement."
     },
     {
-      "candidate_id": "candidate-ptv09a-4225f-b103",
-      "owner_skill": "component-bourns-ptv09a-4225f-b103",
-      "mpn": "PTV09A-4225F-B103",
+      "candidate_id": "candidate-ptv09a-4025f-b103",
+      "owner_skill": "component-bourns-ptv09a-4025f-b103",
+      "mpn": "PTV09A-4025F-B103",
       "manufacturer": "Bourns",
-      "lcsc": "C5440403",
-      "package": "PTV09A-4 horizontal/rear mount, center detent, 25 mm F shaft",
-      "function": "center-detent panel potentiometer candidate (RV1, RV2)",
-      "status": "CANDIDATE",
-      "replaces_line_ids": [
-        "line-ptv09a-4025f-b103"
-      ],
-      "note": "Owner decision 2026-12-20: candidate now, decide after the bench measures the detent position; stock 0 on 2026-12-20. No placements."
+      "lcsc": "C7262626",
+      "package": "PTV09A-4 horizontal/rear mount, 25 mm F shaft",
+      "function": "10k linear panel pot without a click",
+      "status": "REJECTED",
+      "rejection_reason": "Superseded at RV1/RV2 by PTV09A-4225F-B103 C5440403: owner rule of 2026-12-24, a control with its zero in the middle has a centre click. Same body, land and pins; stays the fallback when the click part cannot be bought. Evidence kept; no placement."
     },
     {
       "candidate_id": "candidate-grm188r71h104ka93d",

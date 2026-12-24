@@ -196,6 +196,7 @@ def build(netlist, mutate=None):
                 if p.GetNumber() in '45':
                     at = p.GetFPRelativePosition()
                     p.SetFPRelativePosition(pcbnew.VECTOR2I(mm(L.LUG_X_SESSION) * (1 if at.x > 0 else -1), at.y))
+                    p.SetSize(pcbnew.VECTOR2I(mm(L.LUG_W_SESSION), p.GetSize().y))
         fp.SetFPIDAsString(f'{lib}:{name}')
         fp.SetReference(ref)
         fp.SetValue(c['value'])

@@ -220,3 +220,11 @@ C12 is the one bypass regression: without it the nine caps match A18; with it th
 | C12→U2.11 | 21.66 (4 vias) | **5.51 (0 vias)** |
 | Mean with C12 | 4.16 | **2.56** |
 | Mean without C12 | 2.22 | 2.23 |
+
+## A24: slots of RV1 and RV2 corrected on the A22 routing
+
+The Bourns drawing gives 10.6 over the outer edges of the mounting slots, so their centres are 4.4 from the axis, not 5.3. `route_board.correct_lugs` is the last step of the build. It moves the slots, makes their pads 2.3 wide (0.25 round the slot) and applies `cad/route/lug-correction.json` to the replayed A22 routing: 98 tracks and vias out, 123 in. The build stops if one of the 98 is not there.
+
+- U2 (−0.21), D2 (+0.15) and R23 (−0.18) moved in X to keep their courtyards 0.2 from the slot pads. `check_fit.py` asks for 0.6 and fails at these three parts; the owner has not decided yet. What ends at U2 moved with it.
+- New paths: the drive leg of OUT_TIP on In1, VEE, REF5, LIN_SNS and LCV_DRV on F, ATTEN_OUT and OUT_AMP on B. OUT_TIP is still a Kelvin pair that meets only at J3.
+- Letting the maze finisher repair the nets did not work: it ripped up REFN5 and joined the two OUT_TIP legs beside U5.

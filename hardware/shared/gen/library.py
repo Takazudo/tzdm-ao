@@ -73,10 +73,10 @@ SYMBOLS = [
 FOOTPRINT_EDITS = {
     'PTV09A-4020F': [
         ('(pad "4" thru_hole circle (at -5.3 0) (size 2.4 2.4) (drill 1.8)',
-         '(pad "4" thru_hole oval (at -4.4 0) (size 2.4 2.8) (drill oval 1.8 2.2)',
+         '(pad "4" thru_hole oval (at -4.4 0) (size 2.3 2.8) (drill oval 1.8 2.2)',
          'Bourns PTV09A-4 PCB layout: mounting-tab hole 1.8 x 2.2 slot, centres 8.8 apart (10.6 over the outer edges), long axis along the pin row normal'),
         ('(pad "5" thru_hole circle (at 5.3 0) (size 2.4 2.4) (drill 1.8)',
-         '(pad "5" thru_hole oval (at 4.4 0) (size 2.4 2.8) (drill oval 1.8 2.2)',
+         '(pad "5" thru_hole oval (at 4.4 0) (size 2.3 2.8) (drill oval 1.8 2.2)',
          'Bourns PTV09A-4 PCB layout: mounting-tab hole 1.8 x 2.2 slot, centres 8.8 apart'),
     ],
     'LED0402-XL-1005UWC': [

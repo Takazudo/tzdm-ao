@@ -1,12 +1,12 @@
 {
   "receipt_version": 1,
   "identity": {
-    "asset_id": "cad-ptv09a-4025f-b103",
-    "record_id": "rec-ptv09a-4025f-b103",
+    "asset_id": "cad-ptv09a-4225f-b103",
+    "record_id": "rec-ptv09a-4225f-b103",
     "manufacturer": "Bourns",
-    "mpn": "PTV09A-4025F-B103",
+    "mpn": "PTV09A-4225F-B103",
     "package": "PTV09A-4 rear mount THT",
-    "variant_notes": "Same PTV09A-4 rear-mount land as PTV09A-4020F (the footprint keeps that name); 25 mm F shaft. Unsuitable for wave-2 mechanical fit"
+    "variant_notes": "Same PTV09A-4 rear-mount land as PTV09A-4020F (the footprint keeps that name); 25 mm F shaft, centre click."
   },
   "acquisition": {
     "provider": "OSC drawing-derived footprint and coarse WRL",
@@ -39,11 +39,11 @@
   },
   "fidelity": {
     "class": "derived",
-    "reason": "Terminal holes dia 1.0 at 2.5 pitch, 7.0 behind the tab line and tabs 10.6 apart match the recommended rear-mount layout; tab holes are round 1.8 instead of 1.8 x 2.2 slots. WRL is a 10 x 10 x 6.8 mm box centred on the board plane (z -3.4..+3.4): wrong orientation and seating for a rear-mount pot (body should stand above the board with the 25 mm flat shaft parallel to it). No vendor 3D model acquired. The PTV09A-4025F-B103 owner bundle records that shaft length does not change the land.",
+    "reason": "Terminal holes dia 1.0 at 2.5 pitch, 7.0 behind the tab line, and 1.8 x 2.2 slots 10.6 over their outer edges (centres 4.4 from the axis) match the recommended rear-mount layout. The source footprint has the slots 10.6 between centres; library.py corrects that. WRL is a 10 x 10 x 6.8 mm box centred on the board plane (z -3.4..+3.4): wrong orientation and seating for a rear-mount pot (body should stand above the board with the 25 mm flat shaft parallel to it). No vendor 3D model acquired. The PTV09A-4225F-B103 owner bundle records that shaft length does not change the land.",
     "evidence": [
       "Bourns PTV09 01/25 recommended layout (PDF index 0) and PTV09A-4 drawing (PDF index 1)",
       "WRL bbox parsed",
-      "component-bourns-ptv09a-4025f-b103 fact-ptv09a-4025f-b103-pcb-layout"
+      "component-bourns-ptv09a-4225f-b103 fact-ptv09a-4225f-b103-pcb-layout"
     ]
   },
   "derivation": {

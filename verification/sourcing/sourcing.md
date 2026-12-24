@@ -67,8 +67,8 @@ Before is the part, mount and joints recorded at the baseline commit; it is hist
 | tzdm-ao-1u | R34 | — | RC0603FR-0710KL (SMT, 0 joints) |
 | tzdm-ao-1u | R35 | — | RC0603FR-07220KL (SMT, 0 joints) |
 | tzdm-ao-1u | R36 | — | RC0603FR-07220KL (SMT, 0 joints) |
-| tzdm-ao-1u | RV1 | PTV09A-4020F-B103 (THT, 5 joints) | PTV09A-4025F-B103 (THT, 5 joints) |
-| tzdm-ao-1u | RV2 | PTV09A-4020F-B103 (THT, 5 joints) | PTV09A-4025F-B103 (THT, 5 joints) |
+| tzdm-ao-1u | RV1 | PTV09A-4020F-B103 (THT, 5 joints) | PTV09A-4225F-B103 (THT, 5 joints) |
+| tzdm-ao-1u | RV2 | PTV09A-4020F-B103 (THT, 5 joints) | PTV09A-4225F-B103 (THT, 5 joints) |
 | tzdm-ao-3u | C6 | C0603C102J5GACTU (SMT, 0 joints) | CL10C102JB8NNNC (SMT, 0 joints) |
 | tzdm-ao-3u | C7 | GRM188R71H104KA93D (SMT, 0 joints) | CC0603KRX7R9BB104 (SMT, 0 joints) |
 | tzdm-ao-3u | C8 | GRM188R71H104KA93D (SMT, 0 joints) | CC0603KRX7R9BB104 (SMT, 0 joints) |
@@ -114,8 +114,8 @@ Before is the part, mount and joints recorded at the baseline commit; it is hist
 | tzdm-ao-3u | R34 | — | RC0603FR-0710KL (SMT, 0 joints) |
 | tzdm-ao-3u | R35 | — | RC0603FR-07220KL (SMT, 0 joints) |
 | tzdm-ao-3u | R36 | — | RC0603FR-07220KL (SMT, 0 joints) |
-| tzdm-ao-3u | RV1 | PTV09A-4020F-B103 (THT, 5 joints) | PTV09A-4025F-B103 (THT, 5 joints) |
-| tzdm-ao-3u | RV2 | PTV09A-4020F-B103 (THT, 5 joints) | PTV09A-4025F-B103 (THT, 5 joints) |
+| tzdm-ao-3u | RV1 | PTV09A-4020F-B103 (THT, 5 joints) | PTV09A-4225F-B103 (THT, 5 joints) |
+| tzdm-ao-3u | RV2 | PTV09A-4020F-B103 (THT, 5 joints) | PTV09A-4225F-B103 (THT, 5 joints) |
 
 ## Lines needing more than standard assembly
 
@@ -124,7 +124,7 @@ Before is the part, mount and joints recorded at the baseline commit; it is hist
 | WQP518MA | J1, J2, J3 | — | THT | manual | no listing | consignment for hand or THT soldering |
 | ACASA1003U1003P1AT | RN2, RN3 | C1731054 | SMT | unavailable | 0 | listed but not stocked on the snapshot date: pre-order, global sourcing or consignment |
 | FRC32C2B2R2JTP | R1, R2 | C4148360 | SMT | unavailable | 0 | listed but not stocked on the snapshot date: pre-order, global sourcing or consignment |
-| PTV09A-4025F-B103 | RV1, RV2 | C7262626 | THT | manual | 119 | JLCPCB THT/manual soldering from stock |
+| PTV09A-4225F-B103 | RV1, RV2 | C5440403 | THT | manual | 0 | pre-order or consignment, then THT/manual soldering |
 | PZ254V-12-10P | J4 | C492422 | THT | manual | 137833 | JLCPCB THT/manual soldering from stock |
 
 ## Unowned mechanical items

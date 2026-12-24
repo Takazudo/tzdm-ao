@@ -199,15 +199,31 @@
     }
    ]
   },
-  "line-ptv09a-4025f-b103": {
-   "role": "RV1 ATTEN, RV2 OFFSET panel potentiometers (THT, 5 joints each)",
+  "line-ptv09a-4225f-b103": {
+   "role": "RV1 ATTEN, RV2 OFFSET panel potentiometers with a centre click (THT, 5 joints each)",
    "lifecycle": {
     "status": "not checked",
     "basis": "no manufacturer lifecycle source retrieved"
    },
-   "action": "keep",
-   "note": "A17 (#39) adopted PTV09A-4025F-B103 C7262626 (25 mm F shaft, same land) after the A16 knob-seat review; PTV09A-4020F-B103 had stock 8.",
+   "action": "keep-preorder",
+   "note": "The owner rule of 2026-12-24 asks for a centre click on a control with its zero in the middle, so PTV09A-4225F-B103 C5440403 replaced PTV09A-4025F-B103 C7262626 (same body, land and pins).",
    "candidates": [
+    {
+     "mpn": "PTV09A-4025F-B103",
+     "manufacturer": "Bourns",
+     "lcsc": "C7262626",
+     "package": "same PTV09A-4 rear mount",
+     "positions": "RV1, RV2",
+     "footprint_change": false,
+     "evidence": [
+      "ptv09"
+     ],
+     "verdict": "FALLBACK: the same part without the click, fitted until 2026-12-24; it fits the same board.",
+     "requires": {
+      "A16": "None; same shaft and land."
+     },
+     "recommended": false
+    },
     {
      "mpn": "PTV09A-4020U-B103",
      "manufacturer": "Bourns",

@@ -421,17 +421,17 @@
      "layers": {
       "B.Cu": 10.06,
       "F.Cu": 4.66,
-      "In1.Cu": 13.78
+      "In1.Cu": 13.65
      },
-     "length_mm": 28.49,
+     "length_mm": 28.36,
      "vias": 4
     },
     "ATTEN_SJ": {
      "layers": {
-      "B.Cu": 13.41,
-      "In1.Cu": 5.49
+      "B.Cu": 14.87,
+      "In1.Cu": 3.57
      },
-     "length_mm": 18.9,
+     "length_mm": 18.44,
      "vias": 2
     },
     "CV_CLAMP": {
@@ -623,9 +623,9 @@
     }
    },
    "layers": {
-    "B.Cu": 774.5,
-    "F.Cu": 573.7,
-    "In1.Cu": 638.4
+    "B.Cu": 767.5,
+    "F.Cu": 582.3,
+    "In1.Cu": 635.5
    },
    "nets": {
     "AGND": {
@@ -640,9 +640,9 @@
      "layers": {
       "B.Cu": 10.06,
       "F.Cu": 4.66,
-      "In1.Cu": 13.78
+      "In1.Cu": 13.65
      },
-     "length_mm": 28.49,
+     "length_mm": 28.36,
      "vias": 4
     },
     "ATTEN_OUT": {
@@ -655,10 +655,10 @@
     },
     "ATTEN_SJ": {
      "layers": {
-      "B.Cu": 13.41,
-      "In1.Cu": 5.49
+      "B.Cu": 14.87,
+      "In1.Cu": 3.57
      },
-     "length_mm": 18.9,
+     "length_mm": 18.44,
      "vias": 2
     },
     "ATTEN_W": {
@@ -726,12 +726,12 @@
     },
     "IN_BUFFER": {
      "layers": {
-      "B.Cu": 11.49,
-      "F.Cu": 35.37,
-      "In1.Cu": 25.97
+      "B.Cu": 3.08,
+      "F.Cu": 44.0,
+      "In1.Cu": 25.06
      },
-     "length_mm": 72.83,
-     "vias": 4
+     "length_mm": 72.14,
+     "vias": 5
     },
     "IN_CLAMP": {
      "layers": {
@@ -1145,8 +1145,8 @@
      "vias": 8
     }
    },
-   "track_length_mm": 1986.6,
-   "via_count": 167,
+   "track_length_mm": 1985.3,
+   "via_count": 168,
    "zones": [
     {
      "filled_mm2": 5.2,
@@ -1167,13 +1167,13 @@
      "pieces": 6
     },
     {
-     "filled_mm2": 405.6,
+     "filled_mm2": 405.8,
      "layer": "In1.Cu",
      "net": "VEE",
      "pieces": 4
     },
     {
-     "filled_mm2": 1729.9,
+     "filled_mm2": 1730.2,
      "layer": "In2.Cu",
      "net": "AGND",
      "pieces": 1

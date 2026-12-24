@@ -17924,9 +17924,9 @@ stroke-linecap:round; stroke-linejoin:round;">
 <g transform="rotate(-90.000000 41.2000 54.0000)">
 <text x="41.2000" y="54.5000"
 textLength="41.4333" font-size="1.3333" lengthAdjust="spacingAndGlyphs"
-text-anchor="middle" opacity="0" stroke-opacity="0">tzdm-ao-3u card  19.20 x 108.00  0.8 mm 4L  A22</text>
+text-anchor="middle" opacity="0" stroke-opacity="0">tzdm-ao-3u card  19.20 x 108.00  0.8 mm 4L  A24</text>
 </g>
-<g class="stroked-text"><desc>tzdm-ao-3u card  19.20 x 108.00  0.8 mm 4L  A22</desc>
+<g class="stroked-text"><desc>tzdm-ao-3u card  19.20 x 108.00  0.8 mm 4L  A24</desc>
 <path d="M40.9908 74.5714
 L40.9908 74.1905
 " />
@@ -19100,35 +19100,14 @@ L41.6574 35.0952
 <path d="M41.6574 35.0952
 L41.6574 34.4762
 " />
-<path d="M40.7527 34.0952
-L40.7050 34.0476
+<path d="M40.9908 33.6190
+L41.6574 33.6190
 " />
-<path d="M40.7050 34.0476
-L40.6574 33.9524
+<path d="M40.6098 33.8571
+L41.3241 34.0952
 " />
-<path d="M40.6574 33.9524
-L40.6574 33.7143
-" />
-<path d="M40.6574 33.7143
-L40.7050 33.6190
-" />
-<path d="M40.7050 33.6190
-L40.7527 33.5714
-" />
-<path d="M40.7527 33.5714
-L40.8479 33.5238
-" />
-<path d="M40.8479 33.5238
-L40.9431 33.5238
-" />
-<path d="M40.9431 33.5238
-L41.0860 33.5714
-" />
-<path d="M41.0860 33.5714
-L41.6574 34.1429
-" />
-<path d="M41.6574 34.1429
-L41.6574 33.5238
+<path d="M41.3241 34.0952
+L41.3241 33.4762
 " />
 </g><text x="-0.2000" y="-18.7500"
 textLength="5.5495" font-size="1.0667" lengthAdjust="spacingAndGlyphs"
@@ -22499,11 +22478,11 @@ L26.8770 31.2178
 <g style="fill:none; 
 stroke:#000000; stroke-width:1.8000; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
-<path d="M4.3000 9.5500
-L4.3000 9.9500
+<path d="M5.2000 9.5500
+L5.2000 9.9500
 " />
-<path d="M14.9000 9.5500
-L14.9000 9.9500
+<path d="M14.0000 9.5500
+L14.0000 9.9500
 " />
 </g>
 <g style="fill:#000000; fill-opacity:1.0000; stroke:none;">
@@ -22514,11 +22493,11 @@ L14.9000 9.9500
 <g style="fill:none; 
 stroke:#000000; stroke-width:1.8000; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
-<path d="M4.3000 31.5500
-L4.3000 31.9500
+<path d="M5.2000 31.5500
+L5.2000 31.9500
 " />
-<path d="M14.9000 31.5500
-L14.9000 31.9500
+<path d="M14.0000 31.5500
+L14.0000 31.9500
 " />
 </g>
 <g style="fill:#000000; fill-opacity:1.0000; stroke:none;">
