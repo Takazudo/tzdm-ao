@@ -39,7 +39,7 @@
               "source": "hardware/tzdm-ao-1u/cad/fab/3d/tzdm-ao-1u-assembly.glb",
               "publish": "viewer/tzdm-ao-1u/tzdm-ao-1u-assembly.glb",
               "sha256": "0f782984ac11f47350734006e329dc2c37decd6983f8047ab44d5b24e97ab7fc",
-              "bytes": 3728572,
+              "bytes": 3726480,
               "entry": ["models", "tzdm-ao-1u-assembly.glb"],
               "fields": { "sha256": "sha256", "bytes": "bytes" },
               "sources": {
@@ -61,7 +61,7 @@
               "source": "hardware/tzdm-ao-1u/cad/fab/3d/tzdm-ao-1u-board.glb",
               "publish": "viewer/tzdm-ao-1u/tzdm-ao-1u-board.glb",
               "sha256": "239ae96fd7c10adcc50c2756254e876d54e9a31bcce4a8961b002f7a3cc7424d",
-              "bytes": 3567648,
+              "bytes": 3568020,
               "entry": ["models", "tzdm-ao-1u-board.glb"],
               "fields": { "sha256": "sha256", "bytes": "bytes" },
               "sources": { "source_sha256": "hardware/tzdm-ao-1u/cad/tzdm-ao-1u.kicad_pcb" }
@@ -78,7 +78,7 @@
               "source": "hardware/tzdm-ao-1u/cad/fab/3d/tzdm-ao-1u-panel.glb",
               "publish": "viewer/tzdm-ao-1u/tzdm-ao-1u-panel.glb",
               "sha256": "34998ef9e37eea5486194501ae782965884d91fc35e8f0a14c5e3b91f1898d33",
-              "bytes": 162344,
+              "bytes": 161984,
               "entry": ["models", "tzdm-ao-1u-panel.glb"],
               "fields": { "sha256": "sha256", "bytes": "bytes" },
               "sources": { "source_sha256": "hardware/tzdm-ao-1u/cad/tzdm-ao-1u-panel.kicad_pcb" }
@@ -150,7 +150,7 @@
               "source": "hardware/tzdm-ao-3u/cad/assembly/tzdm-ao-3u-assembly.glb",
               "publish": "viewer/tzdm-ao-3u/tzdm-ao-3u-assembly.glb",
               "sha256": "b542bb241ca23a7ee34e833a8d91a13fbda70033dc43cc5f9c97980517375cb7",
-              "bytes": 3660168,
+              "bytes": 3670396,
               "manifest": "hardware/tzdm-ao-3u/cad/assembly/manifest.json",
               "entry": ["assembly"],
               "fields": { "sha256": "sha256", "bytes": "bytes" },
@@ -173,7 +173,7 @@
               "source": "hardware/tzdm-ao-3u/cad/fab/3d/tzdm-ao-3u-card-viewer.glb",
               "publish": "viewer/tzdm-ao-3u/tzdm-ao-3u-card-viewer.glb",
               "sha256": "bfbdc3ab996681f0d7f597abe0420936c558751e2c6f7c5a361d74931c45dbb0",
-              "bytes": 3937880,
+              "bytes": 3940932,
               "entry": ["card"],
               "fields": { "sha256": "viewer_glb_sha256", "bytes": "viewer_glb_bytes", "name": "viewer_glb" },
               "sources": { "source_sha256": "hardware/tzdm-ao-3u/cad/tzdm-ao-3u.kicad_pcb" }
@@ -183,7 +183,7 @@
               "source": "hardware/tzdm-ao-3u/cad/fab/3d/tzdm-ao-3u-panel-viewer.glb",
               "publish": "viewer/tzdm-ao-3u/tzdm-ao-3u-panel-viewer.glb",
               "sha256": "bfb2fb58c6da89aef9a25ee8c0c0af4e9bedef3de127410ac0ae448689799515",
-              "bytes": 171020,
+              "bytes": 170372,
               "entry": ["panel"],
               "fields": { "sha256": "viewer_glb_sha256", "bytes": "viewer_glb_bytes", "name": "viewer_glb" },
               "sources": { "source_sha256": "hardware/tzdm-ao-3u/cad/tzdm-ao-3u-panel.kicad_pcb" }
