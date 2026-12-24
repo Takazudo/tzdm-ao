@@ -42,6 +42,11 @@ LEDS = {
     'D20': (AXIS_X + 2.0, 104.0 + LED_DROP),  # CLIP, red
 }
 
+# Mounting lugs of the potentiometers, from the shaft to the centre of the slot. The committed routing session was made
+# with the slots at LUG_X_SESSION. route.py finish moves them to LUG_X, where the Bourns drawing has them.
+POT_FP = 'PTV09A-4020F'
+LUG_X, LUG_X_SESSION = 4.4, 5.3
+
 # Board-only support: M3 hex standoff between the two pot courtyards.
 STANDOFF = (AXIS_X, 31.45)  # head 28.7-34.2 clears ATTEN label and OFFSET "0"
 STANDOFF_HOLE = 3.2
@@ -68,7 +73,7 @@ JACK_HOLE = 6.8   # WQP518MA 6.0 thread, tolerance 0.15; 6.6 goes negative at wo
 LED_HOLE = 2.2    # trial 1.8 light guide
 # M3 slots, long side across the panel, top right and bottom left: logo and name use the other two corners.
 # https://tzdm.zudolab.dev/docs/architecture/panels/
-FIX_SLOT_L, FIX_SLOT_W = 5.7, 3.2
+FIX_SLOT_L, FIX_SLOT_W = 5.2, 3.2
 FIX = {'H1': (PANEL_W - 3.505, 3.0), 'H2': (3.505, PANEL_H - 3.0)}
 
 # Tolerances used by the width study and checks.

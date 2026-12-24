@@ -32,7 +32,7 @@ EPS = 1e-6
 # Retained source documents (hashes as recorded in the owner bundles' sources.json; working copies under
 # .circuit-cache/sources/<id>/document.pdf, git-ignored). Dimensions below cite these by key.
 SOURCES = {
-    'ptv09': dict(source_id='src-ptv09a-4025f-b103-ds', document='Bourns PTV09 Series datasheet, rev 01/25',
+    'ptv09': dict(source_id='src-ptv09a-4225f-b103-ds', document='Bourns PTV09 Series datasheet, rev 01/25',
                   sha256='411cdb6a62e61f9c5bc2df76ed64ee21d7bcfbee035c1ba36beff08c43f28558',
                   locator='PDF index 1 (printed page not numbered): Product Dimensions (Continued), PTV09A-4 '
                           '(Horizontal/Rear Mount, Bushingless) side and rear views; Shaft Styles F-Type table'),
@@ -152,8 +152,8 @@ ENVELOPE_HEIGHT = {
 
 # Model registry: footprint -> model record. 'fidelity' is the WORKFLOW Workflow D class of the whole model.
 MODELS = {
-    'PTV09A-4020F': dict(model_id='geom-ptv09a-4025f-b103', record_id='rec-ptv09a-4025f-b103',
-                         mpn='PTV09A-4025F-B103', params='ptv09a', fidelity='derived', sources=['ptv09']),
+    'PTV09A-4020F': dict(model_id='geom-ptv09a-4225f-b103', record_id='rec-ptv09a-4225f-b103',
+                         mpn='PTV09A-4225F-B103', params='ptv09a', fidelity='derived', sources=['ptv09']),
     'Jack_3.5mm_QingPu_WQP518MA': dict(model_id='geom-wqp518ma', record_id='rec-wqp518ma', mpn='WQP-WQP518MA',
                                        params='wqp518ma', fidelity='derived', sources=['wqp', 'trial']),
     'PinHeader_2x05_P2.54mm_Vertical': dict(model_id='geom-pz254v-12-10p-idc', record_id='rec-pz254v-12-10p',

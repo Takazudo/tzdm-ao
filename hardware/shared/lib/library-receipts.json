@@ -23,7 +23,7 @@
       "source_file_sha256": "0b51ff7f153d11413e8ff073426f4adfc92c5c9c3bc1356f6f97d0f0f0f34197"
     },
     {
-      "symbol": "PTV09A-4025F-B103",
+      "symbol": "PTV09A-4225F-B103",
       "from": "osc:PTV09A-4020F-B103",
       "source_file_sha256": "0b51ff7f153d11413e8ff073426f4adfc92c5c9c3bc1356f6f97d0f0f0f34197"
     },
@@ -120,8 +120,8 @@
         "${KIPRJMOD}/../../shared/lib/tzdm-ao.3dshapes/PTV09A-4020F.wrl"
       ],
       "derived": [
-        "Bourns PTV09A-4 PCB layout: mounting-tab hole 1.8 x 2.2 slot, long axis along the pin row normal",
-        "Bourns PTV09A-4 PCB layout: mounting-tab hole 1.8 x 2.2 slot"
+        "Bourns PTV09A-4 PCB layout: mounting-tab hole 1.8 x 2.2 slot, centres 8.8 apart (10.6 over the outer edges), long axis along the pin row normal",
+        "Bourns PTV09A-4 PCB layout: mounting-tab hole 1.8 x 2.2 slot, centres 8.8 apart"
       ]
     },
     {

@@ -65,7 +65,7 @@ ROUTED = {2: False, 3: False, 4: True}
 
 def margins(hp, w, card, tol):
     pitch = hp * L.HP_PITCH
-    fix_x = w / 2 if hp == 2 else L.FIX_X
+    fix_x = w / 2 if hp == 2 else L.FIX['H2'][0]
     m = {
         'pot courtyard to card edge': (card - POT_CY[0]) / 2 - tol - L.PLACEMENT_TOL - L.BODY_RESERVE,
         'pot tab pad copper to edge rule': (card - POT_PADS) / 2 - tol - L.PLACEMENT_TOL - EDGE_COPPER,

@@ -31,9 +31,10 @@ SYMBOLS = [
     ('XL-1005UWC', 'osc', 'Kingbright_White_0402', {'Footprint': f'{NAME}:LED0402-XL-1005UWC', '_pin_type': 'passive', 'Value': 'XL-1005UWC', 'MPN': 'XL-1005UWC', 'Manufacturer': 'XINGLIGHT', 'LCSC': 'C20613596', 'Datasheet': '', 'Description': 'White LED 0402, pin 1 cathode'}),
     ('APG1005SEC-E-T', 'osc', 'Kingbright_Red_0402', {'Footprint': f'{NAME}:LED0402-Kingbright-Red', '_pin_type': 'passive'}),
     ('TMUX7412FRRPR', 'osc', 'TMUX7412FRRPR', {'Footprint': f'{NAME}:TI_RRP0016A', 'LCSC': ''}),
-    # A17 (#39): PTV09A-4025F-B103 is the same PTV09A-4 body and land with a 25 mm F shaft (Bourns PTV09 data sheet).
-    ('PTV09A-4025F-B103', 'osc', 'PTV09A-4020F-B103', {'Footprint': f'{NAME}:PTV09A-4020F', 'LCSC': '',
-                                                       'Value': 'PTV09A-4025F-B103', 'MPN': 'PTV09A-4025F-B103'}),
+    # A17 (#39) chose the 25 mm F shaft on the same PTV09A-4 body and land. A24: digit 2 is the version with a centre
+    # click, because both controls have their zero in the middle (https://tzdm.zudolab.dev/docs/architecture/rules/).
+    ('PTV09A-4225F-B103', 'osc', 'PTV09A-4020F-B103', {'Footprint': f'{NAME}:PTV09A-4020F', 'LCSC': '',
+                                                       'Value': 'PTV09A-4225F-B103', 'MPN': 'PTV09A-4225F-B103'}),
     # A22 (#57): Diodes Inc. 1N4148W-7-F (LCSC C83528, DS30086) replaces Semtech 1N4148W C81598 on the same two-pin
     # SOD-123 diode symbol; the cathode band is pin 1, as before.
     ('1N4148W-7-F', 'osc', 'BAS16GW_QX', {'Footprint': f'{NAME}:SOD-123', 'Value': '1N4148W-7-F', 'MPN': '1N4148W-7-F',
@@ -72,11 +73,11 @@ SYMBOLS = [
 FOOTPRINT_EDITS = {
     'PTV09A-4020F': [
         ('(pad "4" thru_hole circle (at -5.3 0) (size 2.4 2.4) (drill 1.8)',
-         '(pad "4" thru_hole oval (at -5.3 0) (size 2.4 2.8) (drill oval 1.8 2.2)',
-         'Bourns PTV09A-4 PCB layout: mounting-tab hole 1.8 x 2.2 slot, long axis along the pin row normal'),
+         '(pad "4" thru_hole oval (at -4.4 0) (size 2.4 2.8) (drill oval 1.8 2.2)',
+         'Bourns PTV09A-4 PCB layout: mounting-tab hole 1.8 x 2.2 slot, centres 8.8 apart (10.6 over the outer edges), long axis along the pin row normal'),
         ('(pad "5" thru_hole circle (at 5.3 0) (size 2.4 2.4) (drill 1.8)',
-         '(pad "5" thru_hole oval (at 5.3 0) (size 2.4 2.8) (drill oval 1.8 2.2)',
-         'Bourns PTV09A-4 PCB layout: mounting-tab hole 1.8 x 2.2 slot'),
+         '(pad "5" thru_hole oval (at 4.4 0) (size 2.4 2.8) (drill oval 1.8 2.2)',
+         'Bourns PTV09A-4 PCB layout: mounting-tab hole 1.8 x 2.2 slot, centres 8.8 apart'),
     ],
     'LED0402-XL-1005UWC': [
         ('(pad "1" smd rect (at -0.475 0) (size 0.65 0.5)', '(pad "1" smd rect (at -0.4 0) (size 0.3 0.55)',

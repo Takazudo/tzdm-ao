@@ -4,7 +4,7 @@
    13.5,
    13.35
   ],
-  "pot_pad_span_x": 13.0,
+  "pot_pad_span_x": 11.200000000000001,
   "jack_courtyard": [
    9.5,
    13.9
@@ -18,7 +18,7 @@
    "card": 9.0,
    "precision": {
     "pot courtyard to card edge": -2.55,
-    "pot tab pad copper to edge rule": -2.5,
+    "pot tab pad copper to edge rule": -1.6,
     "pot body (10.0) inside face": -0.2,
     "pot tabs (11.4) inside card": -1.4,
     "jack courtyard to card edge": -0.55,
@@ -31,7 +31,7 @@
    },
    "regular": {
     "pot courtyard to card edge": -2.65,
-    "pot tab pad copper to edge rule": -2.6,
+    "pot tab pad copper to edge rule": -1.7,
     "pot body (10.0) inside face": -0.2,
     "pot tabs (11.4) inside card": -1.5,
     "jack courtyard to card edge": -0.65,
@@ -60,7 +60,7 @@
    "card": 9.8,
    "precision": {
     "pot courtyard to card edge": -2.15,
-    "pot tab pad copper to edge rule": -2.1,
+    "pot tab pad copper to edge rule": -1.2,
     "pot body (10.0) inside face": -0.2,
     "pot tabs (11.4) inside card": -1.0,
     "jack courtyard to card edge": -0.15,
@@ -73,7 +73,7 @@
    },
    "regular": {
     "pot courtyard to card edge": -2.25,
-    "pot tab pad copper to edge rule": -2.2,
+    "pot tab pad copper to edge rule": -1.3,
     "pot body (10.0) inside face": -0.2,
     "pot tabs (11.4) inside card": -1.1,
     "jack courtyard to card edge": -0.25,
@@ -102,7 +102,7 @@
    "card": 14.2,
    "precision": {
     "pot courtyard to card edge": 0.05,
-    "pot tab pad copper to edge rule": 0.1,
+    "pot tab pad copper to edge rule": 1.0,
     "pot body (10.0) inside face": 2.35,
     "pot tabs (11.4) inside card": 1.2,
     "jack courtyard to card edge": 2.05,
@@ -111,11 +111,11 @@
     "nut Ø8 inside face": 3.35,
     "knob Ø10 to pitch boundary": 2.32,
     "plug Ø8 to pitch boundary": 3.32,
-    "screw head Ø5.5 to face edge": 4.55
+    "screw head Ø5.5 to face edge": 0.655
    },
    "regular": {
     "pot courtyard to card edge": -0.05,
-    "pot tab pad copper to edge rule": 0.0,
+    "pot tab pad copper to edge rule": 0.9,
     "pot body (10.0) inside face": 2.35,
     "pot tabs (11.4) inside card": 1.1,
     "jack courtyard to card edge": 1.95,
@@ -124,7 +124,7 @@
     "nut Ø8 inside face": 3.35,
     "knob Ø10 to pitch boundary": 2.32,
     "plug Ø8 to pitch boundary": 3.32,
-    "screw head Ø5.5 to face edge": 4.55
+    "screw head Ø5.5 to face edge": 0.655
    },
    "pass_precision": true,
    "pass_regular": false,
@@ -144,7 +144,7 @@
    "card": 14.25,
    "precision": {
     "pot courtyard to card edge": 0.075,
-    "pot tab pad copper to edge rule": 0.125,
+    "pot tab pad copper to edge rule": 1.025,
     "pot body (10.0) inside face": 2.35,
     "pot tabs (11.4) inside card": 1.225,
     "jack courtyard to card edge": 2.075,
@@ -153,11 +153,11 @@
     "nut Ø8 inside face": 3.35,
     "knob Ø10 to pitch boundary": 2.32,
     "plug Ø8 to pitch boundary": 3.32,
-    "screw head Ø5.5 to face edge": 4.55
+    "screw head Ø5.5 to face edge": 0.655
    },
    "regular": {
     "pot courtyard to card edge": -0.025,
-    "pot tab pad copper to edge rule": 0.025,
+    "pot tab pad copper to edge rule": 0.925,
     "pot body (10.0) inside face": 2.35,
     "pot tabs (11.4) inside card": 1.125,
     "jack courtyard to card edge": 1.975,
@@ -166,7 +166,7 @@
     "nut Ø8 inside face": 3.35,
     "knob Ø10 to pitch boundary": 2.32,
     "plug Ø8 to pitch boundary": 3.32,
-    "screw head Ø5.5 to face edge": 4.55
+    "screw head Ø5.5 to face edge": 0.655
    },
    "pass_precision": true,
    "pass_regular": false,
@@ -186,7 +186,7 @@
    "card": 14.3,
    "precision": {
     "pot courtyard to card edge": 0.1,
-    "pot tab pad copper to edge rule": 0.15,
+    "pot tab pad copper to edge rule": 1.05,
     "pot body (10.0) inside face": 2.35,
     "pot tabs (11.4) inside card": 1.25,
     "jack courtyard to card edge": 2.1,
@@ -195,11 +195,11 @@
     "nut Ø8 inside face": 3.35,
     "knob Ø10 to pitch boundary": 2.32,
     "plug Ø8 to pitch boundary": 3.32,
-    "screw head Ø5.5 to face edge": 4.55
+    "screw head Ø5.5 to face edge": 0.655
    },
    "regular": {
     "pot courtyard to card edge": 0.0,
-    "pot tab pad copper to edge rule": 0.05,
+    "pot tab pad copper to edge rule": 0.95,
     "pot body (10.0) inside face": 2.35,
     "pot tabs (11.4) inside card": 1.15,
     "jack courtyard to card edge": 2.0,
@@ -208,7 +208,7 @@
     "nut Ø8 inside face": 3.35,
     "knob Ø10 to pitch boundary": 2.32,
     "plug Ø8 to pitch boundary": 3.32,
-    "screw head Ø5.5 to face edge": 4.55
+    "screw head Ø5.5 to face edge": 0.655
    },
    "pass_precision": true,
    "pass_regular": false,
@@ -228,7 +228,7 @@
    "card": 19.2,
    "precision": {
     "pot courtyard to card edge": 2.55,
-    "pot tab pad copper to edge rule": 2.6,
+    "pot tab pad copper to edge rule": 3.5,
     "pot body (10.0) inside face": 4.9,
     "pot tabs (11.4) inside card": 3.7,
     "jack courtyard to card edge": 4.55,
@@ -237,11 +237,11 @@
     "nut Ø8 inside face": 5.9,
     "knob Ø10 to pitch boundary": 4.86,
     "plug Ø8 to pitch boundary": 5.86,
-    "screw head Ø5.5 to face edge": 4.65
+    "screw head Ø5.5 to face edge": 0.655
    },
    "regular": {
     "pot courtyard to card edge": 2.45,
-    "pot tab pad copper to edge rule": 2.5,
+    "pot tab pad copper to edge rule": 3.4,
     "pot body (10.0) inside face": 4.9,
     "pot tabs (11.4) inside card": 3.6,
     "jack courtyard to card edge": 4.45,
@@ -250,7 +250,7 @@
     "nut Ø8 inside face": 5.9,
     "knob Ø10 to pitch boundary": 4.86,
     "plug Ø8 to pitch boundary": 5.86,
-    "screw head Ø5.5 to face edge": 4.65
+    "screw head Ø5.5 to face edge": 0.655
    },
    "pass_precision": true,
    "pass_regular": true,
