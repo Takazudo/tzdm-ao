@@ -1,5 +1,5 @@
 {
- "netlist_connectivity_sha256": "4487a0af95c459a95826a167b642e703ddbe4b06f19bfa15ff47e83c2ad80822",
+ "netlist_connectivity_sha256": "83112bbb3255de9d845fc96bbb9c0183ec02b03813fd6bd39b4c1a6230ca3b58",
  "mode": "FULL",
  "scripts_sha256": {
   "a15.py": "e16c8822abe0f24413cb47a11bff81d7556fe6617377b39ad9f49d69aedb2206",
@@ -7,12 +7,12 @@
   "bench.py": "430c605d9841e31d77ebd5f681833fa08ade48f8bf94487f583d0e31080aff8a",
   "benches.py": "c31f166f3110b78a8d94b17ffd0423eeb7480d3e01f165ba8461b53efa818592",
   "circuit.py": "f6da7c7e17f2a5a525c39810cad6dba4fe3e8f6e3a66a9917519c6732eb28097",
-  "netlist.py": "b5e82bf3b23f5f2cf4de8eb26777896a09eae191d8668aebf559495d606e5b17",
+  "netlist.py": "61109472ac2085bbba38b8ac005b611fe86da56d1dad21843969fde0e9e449ea",
   "run.py": "0fc32806eead2cedd0bef70b6fff23d7af317e5780026938460c35e6465add4f"
  },
  "rows": {
   "candidates": {
-   "seconds": 510.6,
+   "seconds": 1072.3,
    "rows": [
     {
      "study": "candidates",
@@ -88,7 +88,7 @@
    ]
   },
   "softstart": {
-   "seconds": 223.2,
+   "seconds": 573.9,
    "rows": [
     {
      "study": "softstart",
@@ -110,7 +110,7 @@
    ]
   },
   "reference": {
-   "seconds": 18.1,
+   "seconds": 31.9,
    "rows": [
     {
      "study": "reference",
@@ -132,7 +132,7 @@
    ]
   },
   "gain": {
-   "seconds": 34.6,
+   "seconds": 71.9,
    "rows": [
     {
      "study": "gain",
@@ -176,18 +176,8 @@
    ]
   },
   "clip": {
-   "seconds": 478.1,
+   "seconds": 1080.4,
    "rows": [
-    {
-     "study": "clip",
-     "case": "RT0603BRD07100KL 0.1 % 25 ppm/K",
-     "limit": "9.90-10.10 V",
-     "onset_min_V": 9.96545083,
-     "onset_max_V": 10.0494533,
-     "vector": "min RT0603BRD07100KL 0.1 % 25 ppm/K pol-1 vp11.4 vn12.6 T50 triplow; max RT0603BRD07100KL 0.1 % 25 ppm/K pol-1 vp12.0 vn12.0 T0 triphigh",
-     "status": "PASS",
-     "not_run": 0
-    },
     {
      "study": "clip",
      "case": "RC0603FR 1 % 100 ppm/K (present)",
@@ -197,11 +187,21 @@
      "vector": "min RC0603FR 1 % 100 ppm/K (present) pol-1 vp12.0 vn12.0 T50 triplow; max RC0603FR 1 % 100 ppm/K (present) pol-1 vp11.4 vn12.6 T0 triphigh",
      "status": "FAIL",
      "not_run": 0
+    },
+    {
+     "study": "clip",
+     "case": "RT0603BRD07100KL 0.1 % 25 ppm/K",
+     "limit": "9.90-10.10 V",
+     "onset_min_V": 9.96545083,
+     "onset_max_V": 10.0494533,
+     "vector": "min RT0603BRD07100KL 0.1 % 25 ppm/K pol-1 vp11.4 vn12.6 T50 triplow; max RT0603BRD07100KL 0.1 % 25 ppm/K pol-1 vp12.0 vn12.0 T0 triphigh",
+     "status": "PASS",
+     "not_run": 0
     }
    ]
   },
   "inrush": {
-   "seconds": 92.3,
+   "seconds": 256.1,
    "rows": [
     {
      "study": "inrush",
@@ -259,7 +259,7 @@
    ]
   },
   "faults": {
-   "seconds": 17.5,
+   "seconds": 32.8,
    "rows": [
     {
      "study": "faults",
