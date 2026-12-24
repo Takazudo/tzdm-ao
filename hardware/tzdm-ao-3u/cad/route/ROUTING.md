@@ -43,6 +43,8 @@ Lamp and lampdrv keep 0.50 to sense and to refcore, set as class-to-class rules.
 - **FIXUPS** (`route.py`), all re-measured on the A22 session (attempt 24, run 1), all checked by DRC. The router closed every connection, so FIXUPS completes none of its own. It adds the following. A direct 0.25 mm supply track from each first decoupler (C7, C8, C11, C12, C15, C19, C20, C21, C22) and C3 to its IC pin, entering the pin from its outer end. C16 has none: that track would pass 0.1 from U3's LOUT_HALF. The U4 pin-6 REFN5 stub, plus the router's path to it ending on the stub end. The router joins the stub mid-track, and the stub cleanup in `finish` then drops both. AGND return vias beside C7 and C16, whose nearest return via was 2.61 and 3.18 mm away. Nine In1 pour stitch vias, VCC 6 and VEE 3, one per large pour island that the In1 signal tracks cut off. Without them island removal leaves VCC at 13.6 mm². Via spots came from a clearance search on the routed board. A new session from `route.sh` means measuring them again.
 - **Soft-start drain copper** (`route.py` `FET_COPPER`, A22). An F.Cu zone on POS_SOFT around Q1 and on NEG_SOFT around Q2, solid-connected to the drain pad. It fills only the copper left free after routing: 8.1 and 5.2 mm².
 
+- **LUG_FIXUPS** (`route.py`, A24). The session was routed with the mounting slots of RV2 at ±5.3 from the axis; the Bourns drawing gives ±4.4. `correct_lugs` moves the slots, drops the ten or so tracks in their way, and LUG_FIXUPS joins ATTEN_SJ, IN_BUFFER and ATTEN_G again. The placement did not change.
+
 ## Result (4HP, A22)
 
 | Item | Value |

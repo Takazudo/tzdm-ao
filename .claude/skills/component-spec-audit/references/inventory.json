@@ -1471,24 +1471,24 @@
       ]
     },
     {
-      "line_id": "line-ptv09a-4025f-b103",
-      "mpn": "PTV09A-4025F-B103",
+      "line_id": "line-ptv09a-4225f-b103",
+      "mpn": "PTV09A-4225F-B103",
       "manufacturer": "Bourns",
-      "lcsc": "C7262626",
-      "package": "PTV09A-4 horizontal/rear mount, 25 mm F shaft",
+      "lcsc": "C5440403",
+      "package": "PTV09A-4 horizontal/rear mount, center detent, 25 mm F shaft",
       "dnp": false,
-      "owner_skill": "component-bourns-ptv09a-4025f-b103",
+      "owner_skill": "component-bourns-ptv09a-4225f-b103",
       "identity_state": "VERIFIED",
       "source_state": "AVAILABLE",
-      "function": "10 kOhm linear panel potentiometer, 25 mm F shaft",
+      "function": "10 kOhm linear panel potentiometer with a centre click, 25 mm F shaft",
       "suppliers": [
         {
           "supplier": "LCSC",
-          "order_code": "C7262626"
+          "order_code": "C5440403"
         },
         {
           "supplier": "JLCPCB",
-          "order_code": "C7262626"
+          "order_code": "C5440403"
         }
       ],
       "placements": [

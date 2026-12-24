@@ -199,7 +199,7 @@ def classify(comps: dict[str, Comp]):
             elems.append(('C', ref, n['1'], n['2'], number(c.value), c_class(c)))
             if C_PARTS[c.mpn][2]:
                 CAP_BIAS[ref] = C_PARTS[c.mpn][2]
-        elif s == 'PTV09A-4025F-B103' and c.value == 'B103':
+        elif s == 'PTV09A-4225F-B103' and c.value == 'B103':
             if n.get('4') or n.get('5'):
                 raise ValueError(f'{ref}: mechanical tab connected')
             elems.append(('POT', ref, n['1'], n['2'], n['3'], 10e3))

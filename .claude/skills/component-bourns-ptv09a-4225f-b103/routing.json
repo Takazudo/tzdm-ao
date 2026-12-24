@@ -15,12 +15,12 @@
           "Bourns"
         ],
         "function": [
-          "center detent panel potentiometer candidate"
+          "center detent panel potentiometer"
         ]
       },
       "positive": [
         "check PTV09A-4225F-B103 pinout",
-        "center detent potentiometer candidate PTV09A-4225F-B103"
+        "center detent potentiometer PTV09A-4225F-B103"
       ],
       "negative": [
         "check unrelated part ZZ9999 pinout"

@@ -370,7 +370,7 @@ def fit(board, cfg):
             untrimmed_tip_past_rear=r(tip), untrimmed_overlap_nominal=r(tip - face), untrimmed_overlap_worst=r(tip + bt - wface),
             target=tgt, margin_nominal=r(face - tgt), margin_worst=r(wface - (tgt + tt + bt)),
             max_target_for_zero_worst_margin=r(wface - tt - bt), recommended_max_target=r(wface - tt - bt - ASSEMBLY['min_gap']),
-            note='Only the 1.0 polarising key reaches the RV1.5 / RV2.4 tabs in plan; the 6.0 socket body clears their pads. '
+            note='Only the 1.0 polarising key comes near the RV1.5 / RV2.4 tabs in plan, and only in the worst case; the 6.0 socket body clears their pads. '
                  'Trim tolerance +/-0.3 is a project trial.')
     # nonconductive end stops: blocks at both socket ends limit a row slip below one pitch (2.54)
     L, Ltol = SOCKET['length'][:2]
@@ -671,7 +671,8 @@ def negative_cases():
     out['3U J4 moved 0.5 toward the edge'] = b > a + 0.49
     b1 = read_board(VARIANTS['tzdm-ao-1u']['board'])
     f1 = fit(b1, VARIANTS['tzdm-ao-1u'])
-    untrimmed = [h for o in f1['orientations'].values() for h in o['nominal']['rear_conflicts'] if h['trim'] is None]
+    # With the lugs at the drawing's 4.4 the key clears the tabs nominally; only the worst case still touches them.
+    untrimmed = [h for o in f1['orientations'].values() for h in o['worst']['rear_conflicts'] if h['trim'] is None]
     out['1U untrimmed pot tab under the key'] = any(h['obstacle'].startswith('RV') for h in untrimmed)
     saved = dict(SOCKET)
     SOCKET['width'] = (6.4, 0.0, 'trial', 'retired trial')

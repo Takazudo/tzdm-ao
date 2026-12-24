@@ -17,7 +17,7 @@
       "physical_pdf_page_index": 0,
       "printed_page_label": "1 (not printed)",
       "locator": "Page 1 characteristics (Mechanical Characteristics: Detent Torque row), How To Order key (Detent Option row) and RECOMMENDED PCB LAYOUT (index 0); PTV09A-4 drawing and Shaft Styles F-Type L/F table (index 1); B Series Tapers (index 3)",
-      "evidence_extract": "Bytes equal to the fitted PTV09A-4025F-B103 owner source. How To Order: Detent Option 0 = No Detent, 2 = Center; 25 = 25 mm; F = flat type insulated shaft. Mechanical Characteristics: Detent Torque 20 to 200 gf-cm; Mechanical Angle 280 deg +/-10 deg. No row gives the detent position relative to the resistance centre. Characteristics: 0.05 W, 20 VDC, +/-20 %, -10..+50 C, 10000 cycles."
+      "evidence_extract": "Bytes equal to the source of the PTV09A-4025F-B103 record. How To Order: Detent Option 0 = No Detent, 2 = Center; 25 = 25 mm; F = flat type insulated shaft. Mechanical Characteristics: Detent Torque 20 to 200 gf-cm; Mechanical Angle 280 deg +/-10 deg. No row gives the detent position relative to the resistance centre. Characteristics: 0.05 W, 20 VDC, +/-20 %, -10..+50 C, 10000 cycles."
     },
     {
       "source_id": "src-ptv09a-4225f-b103-jlcpcb",
@@ -43,18 +43,18 @@
       "record_id": "rec-ptv09a-4225f-b103",
       "document_title": "AO generator specification (single maintained circuit source)",
       "document_number": "hardware/shared/gen/spec.py",
-      "revision": "main a88ad1f1ffccf3c2e1b212bdb3da1163dd89e0db",
-      "document_date": "2026-12-20",
-      "authoritative_url": "https://github.com/Takazudo/tzdm-ao/blob/a88ad1f1ffccf3c2e1b212bdb3da1163dd89e0db/hardware/shared/gen/spec.py",
+      "revision": "commit 7a78ff2cd6dde022f3264542011b326759a423d7",
+      "document_date": "2026-12-24",
+      "authoritative_url": "https://github.com/Takazudo/tzdm-ao/blob/7a78ff2cd6dde022f3264542011b326759a423d7/hardware/shared/gen/spec.py",
       "alternate_authoritative_url": "",
-      "retrieval_date": "2026-12-20",
+      "retrieval_date": "2026-12-24",
       "authority_class": "PROJECT_GENERATOR",
-      "sha256": "dad05b127b203836fa671d220010b354e0e55c0e0422c9901d5b18590f9901d8",
+      "sha256": "c6058d4a6feef9bc1e379bdd6fe196706684465498f34a6b73c92a2d18b98876",
       "availability": "AVAILABLE",
       "physical_pdf_page_index": 0,
       "printed_page_label": "not paginated",
-      "locator": "Section build(): single('RV', 'PTV09A-4025F-B103', ...) rows for RV1 (ATTEN, AGND to IN_BUFFER) and RV2 (MANUAL, REFN5 to REF5)",
-      "evidence_extract": "The fitted part named in these rows is the one this candidate would replace; candidate nets are the intended mapping, not a placement. Attenuverter gain is 2k-1 of the RV1 wiper fraction k; the manual offset is -5 V + 10 V x k of RV2."
+      "locator": "Section build(): single('RV', 'PTV09A-4225F-B103', ...) rows for RV1 (ATTEN, AGND to IN_BUFFER) and RV2 (MANUAL, REFN5 to REF5)",
+      "evidence_extract": "These rows place the part at RV1 and RV2 of both boards. Attenuverter gain is 2k-1 of the RV1 wiper fraction k; the manual offset is -5 V + 10 V x k of RV2. Both are zero at k = 0.5."
     }
   ]
 }

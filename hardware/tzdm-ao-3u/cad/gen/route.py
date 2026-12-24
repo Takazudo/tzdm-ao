@@ -153,6 +153,18 @@ FIXUPS = [
     ('VEE', 'B', 0.25, [('via', 13.925, 37.563)]),
 ]
 
+# Around the lugs of RV2 at their real place, see correct_lugs.
+LUG_FIXUPS = [
+    ('ATTEN_SJ', 'B', 0.15, [(5.3, 40.077), (5.023, 40.077), (2.825, 42.275), (2.674, 42.275)]),
+    ('ATTEN_SJ', 'B', 0.15, [(5.312, 43.702), (6.298, 43.702), (7.25, 42.75), ('via', 7.25, 42.75)]),
+    ('ATTEN_SJ', 'In1', 0.15, [(7.25, 42.75), (7.517, 42.483), (7.517, 42.23)]),
+    ('IN_BUFFER', 'B', 0.15, [(6.687, 39.45), (6.75, 39.513), (6.75, 40.0), ('via', 6.75, 40.0)]),
+    ('IN_BUFFER', 'F', 0.15, [(6.75, 40.0), (5.2, 40.0), (4.1, 41.1), (4.1, 43.87), (3.492, 44.478)]),
+    ('IN_BUFFER', 'F', 0.15, [(13.062, 27.562), (13.062, 40.2), (12.79, 40.472), (12.79, 44.25), ('via', 12.79, 44.25)]),
+    ('IN_BUFFER', 'In1', 0.15, [(12.79, 44.25), (12.352, 44.688), (10.683, 44.688)]),
+    ('ATTEN_G', 'In1', 0.15, [(11.488, 41.909), (14.15, 44.571), (15.583, 44.571)]),
+]
+
 
 def add_preroutes(board, items=PREROUTES):
     layers = {'F': pcbnew.F_Cu, 'B': pcbnew.B_Cu, 'In1': pcbnew.In1_Cu}
@@ -354,11 +366,39 @@ def import_sessions(board, sessions):
             t.SetLocked(False)
 
 
+def correct_lugs(board):
+    """Move the potentiometer lugs from their place in the routing session to the real one and drop the tracks and vias
+    that are in the way there. LUG_FIXUPS joins them again."""
+    lugs = []
+    for fp in board.GetFootprints():
+        if str(fp.GetFPID().GetLibItemName()) == L.POT_FP:
+            for p in fp.Pads():
+                if p.GetNumber() in '45':
+                    at = p.GetFPRelativePosition()
+                    p.SetFPRelativePosition(pcbnew.VECTOR2I(mm(L.LUG_X) * (1 if at.x > 0 else -1), at.y))
+                    p.SetSize(pcbnew.VECTOR2I(mm(L.LUG_W), p.GetSize().y))
+                    lugs.append(p)
+    assert len(lugs) == 4, lugs
+    cut = []
+    for t in board.GetTracks():
+        clear = 0.2 if t.GetNetname().removeprefix(N) in SENSE + RAW else 0.15
+        if any(t.IsOnLayer(ly) and (p.GetEffectiveShape(ly).Collide(t.GetEffectiveShape(ly), mm(clear) - 10)
+                                    or p.GetEffectiveHoleShape().Collide(t.GetEffectiveShape(ly), mm(0.3) - 10))
+               for p in lugs for ly in (pcbnew.F_Cu, pcbnew.In1_Cu, pcbnew.B_Cu)):
+            cut.append(t)
+    for t in cut:
+        board.Remove(t)
+    return cut
+
+
 def finish(pre, out, *sessions):
     """Import the sessions in order, fill zones, normalise."""
     board = pcbnew.LoadBoard(pre)
     import_sessions(board, sessions)
     remove_dangling(board)
+    cut = correct_lugs(board)  # noqa: F841  kept: letting SWIG collect removed items crashes later board calls
+    add_preroutes(board, LUG_FIXUPS)
+    remove_dangling(board)  # the ends that LUG_FIXUPS leaves behind
     add_preroutes(board, FIXUPS)
     add_j4_plane_trim(board)
     if POURS:

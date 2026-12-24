@@ -99,7 +99,7 @@ That is **29 THT joints**. All are soldered on the rear among SMT parts, except 
 
 - Outline 70.80 × 39.65, thickness 2.0. The design follows the [style of all tzdm panels](https://tzdm.zudolab.dev/docs/architecture/panels/).
 - Openings:
-  - Two slots 5.7 × 3.2 for M3 at (67.295, 3.0) top right and (3.505, 36.65) bottom left, with 0.65 of metal beside them.
+  - Two slots 10.28 × 3.2 for M3 at (64.755, 3.0) top right and (6.045, 36.65) bottom left, with 0.90 of metal beside them.
   - Ø6.6 jack bores at J1 (9.50, 14.608), J2 (9.50, 25.042) and J3 (64.20, 19.50).
   - Ø6.8 pot bores at RV1 (27.60, 19.50) and RV2 (47.60, 19.50).
   - Ø2.2 light bores at D9 (17.40, 11.60), D14 (17.40, 28.90), D19 (62.20, 28.60) and D20 (66.20, 28.60).
@@ -159,7 +159,7 @@ Fidelity per part (receipts in `circuit/cad-receipts/geom-*.receipt.json`; none 
 
 | Part | Fidelity | Dimensional source | What is modelled |
 | --- | --- | --- | --- |
-| RV1, RV2 PTV09A-4025F-B103 (25 mm F shaft, 12 mm flat) | derived | Bourns PTV09 01/25, PDF index 1, PTV09A-4 side and rear views, F-type table | Housing 10.0 wide, axis 5.5 below its top, 6.8 deep; 1.2 front plate/lugs; Ø6 shaft to L = 25 with a 12 mm flat to 4.5 |
+| RV1, RV2 PTV09A-4225F-B103 (25 mm F shaft, 12 mm flat) | derived | Bourns PTV09 01/25, PDF index 1, PTV09A-4 side and rear views, F-type table | Housing 10.0 wide, axis 5.5 below its top, 6.8 deep; 1.2 front plate/lugs; Ø6 shaft to L = 25 with a 12 mm flat to 4.5 |
 | J1–J3 WQP518MA | derived | Qingpu WQP-WQP518MA VER 1 (LCSC mirror), PDF index 0 | Body 9 × 10.5 (axis 6 from the top, 4.5 from the bottom), 9 deep; 1.0 collar; M6 bushing to 5.5; sleeve tab 0.8 × 1.5 |
 | J4 PZ254V-12-10P | derived | XFCN PZ254V-12-XX drawing rev A1 (LCSC mirror) | Insulator 12.7 × 5.0 × 2.5; 0.64 pins 6.0 above it and 3.0 tails below the seating face |
 | D9, D14, D19 XL-1005UWC; D20 APG1005SEC/E-T | derived | XINGLIGHT XL-1005UWC data sheet (LCSC mirror) / Kingbright DSAM9600 V.10A, package dimensions | 1.0 × 0.5 × 0.4 (white), × 0.2 (red) |

@@ -19,7 +19,7 @@
       "record_id": "rec-ptv09a-4225f-b103",
       "domain": "pinout",
       "status": "COVERED",
-      "reason": "Terminal order and rotation sense as the fitted part.",
+      "reason": "Terminal order and rotation sense read from the data sheet.",
       "fact_ids": [
         "fact-ptv09a-4225f-b103-pinout-rotation"
       ],
@@ -30,9 +30,10 @@
       "record_id": "rec-ptv09a-4225f-b103",
       "domain": "electrical limits",
       "status": "COVERED",
-      "reason": "Ratings retained.",
+      "reason": "Ratings and end resistance retained.",
       "fact_ids": [
-        "fact-ptv09a-4225f-b103-ratings"
+        "fact-ptv09a-4225f-b103-ratings",
+        "fact-ptv09a-4225f-b103-end-resistance"
       ],
       "blocking_fact_ids": []
     },
@@ -41,7 +42,7 @@
       "record_id": "rec-ptv09a-4225f-b103",
       "domain": "package and land",
       "status": "COVERED",
-      "reason": "Same land as the fitted footprint; shaft 25 mm with 12 mm flat.",
+      "reason": "Rear-mount land with slot centres 4.4 mm from the axis; shaft 25 mm with 12 mm flat.",
       "fact_ids": [
         "fact-ptv09a-4225f-b103-shaft",
         "fact-ptv09a-4225f-b103-pcb-layout"
@@ -69,7 +70,7 @@
       "record_id": "rec-ptv09a-4225f-b103",
       "domain": "panel stack",
       "status": "OPEN",
-      "reason": "Same shaft and panel stack as the fitted PTV09A-4025F-B103; knob seat still NEEDS BENCH.",
+      "reason": "Same shaft and stack as PTV09A-4025F-B103; knob seat still NEEDS BENCH.",
       "fact_ids": [
         "fact-ptv09a-4225f-b103-mechanical-fit"
       ],
@@ -95,7 +96,7 @@
       "record_id": "rec-ptv09a-4225f-b103",
       "domain": "selection",
       "status": "COVERED",
-      "reason": "Candidate status recorded; adoption is an A17 manager decision.",
+      "reason": "Fitted on both boards by the owner rule of 2026-12-24: zero in the middle means centre click.",
       "fact_ids": [
         "fact-ptv09a-4225f-b103-selection"
       ],
@@ -106,7 +107,7 @@
       "record_id": "rec-ptv09a-4225f-b103",
       "domain": "mechanical fit",
       "status": "OPEN",
-      "reason": "No board or assembly with this candidate exists.",
+      "reason": "No assembled board exists.",
       "fact_ids": [
         "fact-ptv09a-4225f-b103-mechanical-fit"
       ],

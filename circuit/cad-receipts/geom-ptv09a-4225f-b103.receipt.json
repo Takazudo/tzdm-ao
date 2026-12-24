@@ -1,10 +1,10 @@
 {
   "receipt_version": 1,
   "identity": {
-    "asset_id": "geom-ptv09a-4025f-b103",
-    "record_id": "rec-ptv09a-4025f-b103",
+    "asset_id": "geom-ptv09a-4225f-b103",
+    "record_id": "rec-ptv09a-4225f-b103",
     "manufacturer": null,
-    "mpn": "PTV09A-4025F-B103",
+    "mpn": "PTV09A-4225F-B103",
     "package": "PTV09A-4020F",
     "variant_notes": "Parametric assembly geometry for fit checks; not vendor CAD"
   },
@@ -34,8 +34,8 @@
   "derivation": {
     "derived": true,
     "input_sha256": {
-      "src-ptv09a-4025f-b103-ds": "411cdb6a62e61f9c5bc2df76ed64ee21d7bcfbee035c1ba36beff08c43f28558",
-      "hardware/shared/lib/tzdm-ao.pretty/PTV09A-4020F.kicad_mod": "9324b29af3017666dadf5e30a4cedaf5b473bbdb20fc9f7bc956575b13713a90"
+      "src-ptv09a-4225f-b103-ds": "411cdb6a62e61f9c5bc2df76ed64ee21d7bcfbee035c1ba36beff08c43f28558",
+      "hardware/shared/lib/tzdm-ao.pretty/PTV09A-4020F.kicad_mod": "fcf989895d4e017eba66c769351b388d9c80bc9f73ab8da178d268d28716444f"
     },
     "tool": "hardware/shared/gen/model_geometry.py model_features()",
     "tool_version": "sha256 of the tool is recorded per assembly in the variant manifests",
@@ -126,7 +126,7 @@
       }
     },
     "output_sha256": {
-      "features (canonical JSON)": "9e5b5d060b22ae0d7ff5b63f09a174a07ce412f7caf6cdb16e1d4037b2066f97"
+      "features (canonical JSON)": "b03f49a8dd839d359e01a6d1c589acb3c21520eb981af67923d8f6030050d001"
     },
     "features": [
       {

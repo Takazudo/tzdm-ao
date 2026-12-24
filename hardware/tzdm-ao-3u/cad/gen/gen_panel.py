@@ -58,8 +58,7 @@ def build():
 
     rect(board, 0, 0, L.PANEL_W, L.PANEL_H, pcbnew.Edge_Cuts, 0.05)
 
-    for ref, at in L.FIX.items():
-        npth_footprint(board, ref, 'M3 screw slot', at, L.FIX_SLOT_W, slot=(L.FIX_SLOT_L, L.FIX_SLOT_W))
+    A.screws_on(board, PANEL, L.ORIGIN)
     npth_footprint(board, 'H3', 'M3 standoff screw', L.STANDOFF, L.PANEL_STANDOFF_HOLE)
     for ref, c in L.STATIONS.items():
         d = L.POT_HOLE if ref.startswith('RV') else L.JACK_HOLE

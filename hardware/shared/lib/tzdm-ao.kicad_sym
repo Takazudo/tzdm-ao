@@ -261,16 +261,16 @@
         (pin passive line (at -6.35 -1.27 0) (length 2.54) (name "EP" (effects (font (size 1.27 1.27)))) (number "17" (effects (font (size 1.27 1.27)))))
       )
      )
-  (symbol "PTV09A-4025F-B103"
+  (symbol "PTV09A-4225F-B103"
         (in_bom yes) (on_board yes)
         (property "Reference" "RV" (at 0 12.7 0) (effects (font (size 1.27 1.27))))
-        (property "Value" "PTV09A-4025F-B103" (at 0 -12.7 0) (effects (font (size 1.27 1.27))))
+        (property "Value" "PTV09A-4225F-B103" (at 0 -12.7 0) (effects (font (size 1.27 1.27))))
         (property "Footprint" "tzdm-ao:PTV09A-4020F" (at 0 -15.24 0) (effects (font (size 1.27 1.27)) hide))
         (property "Datasheet" "https://www.bourns.com/docs/product-datasheets/PTV09.pdf" (at 0 -17.78 0) (effects (font (size 1.27 1.27)) hide))
-        (property "MPN" "PTV09A-4025F-B103" (at 0 -20.32 0) (effects (font (size 1.27 1.27)) hide))
+        (property "MPN" "PTV09A-4225F-B103" (at 0 -20.32 0) (effects (font (size 1.27 1.27)) hide))
         (property "Manufacturer" "Bourns" (at 0 -22.86 0) (effects (font (size 1.27 1.27)) hide))
         (property "LCSC" "" (at 0 -25.4 0) (effects (font (size 1.27 1.27)) hide))
-        (symbol "PTV09A-4025F-B103_0_1"
+        (symbol "PTV09A-4225F-B103_0_1"
           (rectangle (start -5.08 8.89) (end 5.08 -8.89) (stroke (width 0.254) (type default)) (fill (type background)))
           (pin passive line (at -7.62 7.62 0) (length 2.54) (name "CCW" (effects (font (size 1.0 1.0)))) (number "1" (effects (font (size 1.0 1.0)))))
           (pin passive line (at -7.62 5.08 0) (length 2.54) (name "WIPER" (effects (font (size 1.0 1.0)))) (number "2" (effects (font (size 1.0 1.0)))))

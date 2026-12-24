@@ -35,8 +35,18 @@
    0.175
   ],
   [
+   "D2",
+   "RV2",
+   0.25
+  ],
+  [
    "D16",
    "RV2",
+   0.25
+  ],
+  [
+   "RV1",
+   "U2",
    0.25
   ],
   [
@@ -45,19 +55,9 @@
    0.288
   ],
   [
-   "C26",
-   "U1",
-   0.39
-  ],
-  [
-   "C21",
-   "U5",
-   0.395
-  ],
-  [
-   "C20",
-   "U4",
-   0.407
+   "R23",
+   "RV2",
+   0.3
   ]
  ],
  "collisions_board": [],
@@ -92,9 +92,9 @@
   "Light guides, knobs and the plug barrels are not modelled; no fit is proven by this model."
  ],
  "inputs": {
-  "board_sha256": "752997680109f1ff9ea21d4aca634a8e1102a32be4f791c803d599b5c7f576f0",
-  "geometry_sha256": "2d41150134077849c28d97533bf3e5e625aadc8ded3a7cbc10612473f3d0d06d",
-  "panel_sha256": "5821889c3086d2a247e2b97d63a735ece12d5bc0d0b7e436683fb901de0e9454",
+  "board_sha256": "66d2170d498826cb9044ad5e429fc454ea5a5f8b5432bac3b9d52e01edc7b50a",
+  "geometry_sha256": "408c8b4fa8732756951c4d482e6f14b554868ecaed48979accb7c06fd888e345",
+  "panel_sha256": "0bccab3fed174515c2636f9e3530d3dcc12858127b5037ca6814f658eb1e2325",
   "source_sha256": "dc45ea771ce0cdb07f2ee3a050f927732ccfb616998d1395fee7bacc8cb966d3"
  },
  "j4": {
@@ -341,7 +341,7 @@
     "D20"
    ]
   },
-  "geom-ptv09a-4025f-b103": {
+  "geom-ptv09a-4225f-b103": {
    "fidelity": "derived+envelope",
    "refs": [
     "RV1",

@@ -87,7 +87,7 @@ HINTS = {
 # and its D1/D2 edge (IN_PROT, CV_PROT) faces U1.
 # U4 keeps pins 5-8 facing U5: its CLIP_N / REFN5 stubs in preroutes.py are written for that.
 FIXED_ROT = {'U5': 180, 'U4': 90}
-REVISION = 'A22'
+REVISION = 'A24'
 STEP = 0.25
 GAP = 0.02
 EDGE = 0.25      # B courtyard to card edge
@@ -191,6 +191,12 @@ def build(netlist, mutate=None):
         if mutate and mutate.get('footprint', {}).get(ref):
             name = mutate['footprint'][ref]
         fp = pcbnew.FootprintLoad(str(LIB), name)
+        if name == L.POT_FP:  # as in the routing session; route.py finish corrects them
+            for p in fp.Pads():
+                if p.GetNumber() in '45':
+                    at = p.GetFPRelativePosition()
+                    p.SetFPRelativePosition(pcbnew.VECTOR2I(mm(L.LUG_X_SESSION) * (1 if at.x > 0 else -1), at.y))
+                    p.SetSize(pcbnew.VECTOR2I(mm(L.LUG_W_SESSION), p.GetSize().y))
         fp.SetFPIDAsString(f'{lib}:{name}')
         fp.SetReference(ref)
         fp.SetValue(c['value'])

@@ -83,7 +83,7 @@ def _next(prefix: str) -> int:
 # owner records; MPNs absent here have no verified listing yet.
 LCSC_BY_MPN = {
     'OPA4197IPWR': 'C2057327', 'LM393BIPWR': 'C2869777', 'REF5050AIDGKR': 'C194571',
-    'TMUX7412FRRPR': 'C2982617', 'APG1005SEC/E-T': 'C5360599', 'PTV09A-4025F-B103': 'C7262626',
+    'TMUX7412FRRPR': 'C2982617', 'APG1005SEC/E-T': 'C5360599', 'PTV09A-4225F-B103': 'C5440403',
     'PZ254V-12-10P': 'C492422', 'BAV199-7-F': 'C155248', 'AO3401A': 'C15127', 'AO3400A': 'C20917',
 }
 
@@ -170,8 +170,8 @@ def build() -> Family:
     single('J', 'Conn_02x05_Odd_Even', {'1': 'NEG_RAW', '2': 'NEG_RAW', **{str(n): 'AGND' for n in range(3, 9)}, '9': 'POS_RAW', '10': 'POS_RAW'},
            'J4 POWER, Eurorack 10-pin: 1-2 NEG_RAW / 3-8 AGND / 9-10 POS_RAW', 'PZ254V-12-10P', FP['HDR2x5'], 'PZ254V-12-10P', 'XFCN')
     # Pot mounting tabs 4/5 are mechanical only.
-    single('RV', 'PTV09A-4025F-B103', {'1': 'AGND', '2': 'ATTEN_W', '3': 'IN_BUFFER', '4': None, '5': None}, 'RV1 ATTEN +/-', 'B103', f'{LIB}:PTV09A-4020F', 'PTV09A-4025F-B103', 'Bourns')
-    single('RV', 'PTV09A-4025F-B103', {'1': 'REFN5', '2': 'MANUAL_W', '3': 'REF5', '4': None, '5': None}, 'RV2 OFFSET', 'B103', f'{LIB}:PTV09A-4020F', 'PTV09A-4025F-B103', 'Bourns')
+    single('RV', 'PTV09A-4225F-B103', {'1': 'AGND', '2': 'ATTEN_W', '3': 'IN_BUFFER', '4': None, '5': None}, 'RV1 ATTEN +/-', 'B103', f'{LIB}:PTV09A-4020F', 'PTV09A-4225F-B103', 'Bourns')
+    single('RV', 'PTV09A-4225F-B103', {'1': 'REFN5', '2': 'MANUAL_W', '3': 'REF5', '4': None, '5': None}, 'RV2 OFFSET', 'B103', f'{LIB}:PTV09A-4020F', 'PTV09A-4225F-B103', 'Bourns')
 
     # Supply entry: series Schottky per rail, soft-start FET (appended below, A20), then fusible element and bulk.
     v, fp, mpn, mfr, lcsc = PARTS['SS14']

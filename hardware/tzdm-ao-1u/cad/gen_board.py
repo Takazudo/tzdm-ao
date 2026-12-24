@@ -76,7 +76,15 @@ def load_fp(name):
     """FootprintLoad through one retained plugin (pcbnew.FootprintLoad drops its plugin between calls)."""
     if not _IO:
         _IO.append(pcbnew.PCB_IO_KICAD_SEXPR())
-    return _IO[0].FootprintLoad(str(L.LIB), name)
+    fp = _IO[0].FootprintLoad(str(L.LIB), name)
+    if name == L.POT_FP:
+        for p in fp.Pads():
+            if p.GetNumber() in '45':
+                at = p.GetFPRelativePosition()
+                assert abs(at.x) == mm(L.LUG_X), at
+                p.SetFPRelativePosition(pcbnew.VECTOR2I(mm(L.LUG_X_SESSION) * (1 if at.x > 0 else -1), at.y))
+                p.SetSize(pcbnew.VECTOR2I(mm(L.LUG_W_SESSION), p.GetSize().y))
+    return fp
 
 
 def mm(v):

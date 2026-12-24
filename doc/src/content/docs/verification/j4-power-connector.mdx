@@ -44,13 +44,15 @@ J4's pin-1 column is 3.27 mm from the panel edge. The key side follows how the c
 
 The 4HP panel is 20.00 mm on a 20.32 mm allotment, so an outward key intrudes 0.41 mm (1.18 mm worst) into the neighbour's allotment, in the band 12.3–19.2 mm behind the panel. Whether it touches depends on how both panels sit in their rails. Verdict: `NEEDS BENCH`. In the worst case the socket body also overlaps the D1 courtyard envelope by 0.12 mm in plan and 0.24 mm in height (SMA 2.44 mm against a 2.3 mm socket face).
 
-## 1U: the RV1/RV2 tab trim stays, cut to 1.6 mm or shorter
+## 1U: the RV1/RV2 tab trim is only a precaution since rev A24
 
-On the 14HP card the socket body clears the RV1.5 and RV2.4 tab pads by 0.5 mm (0.25 mm worst), but the key lands over one tab end in plan by 0.5 mm (0.95 mm worst), whichever way the key faces. Untrimmed, the tabs reach 3.0 mm past the rear and overlap the key height by 0.5 mm (0.8 mm worst). A 2.0 mm cut leaves 0.5 mm nominal and −0.1 mm worst with the ±0.3 mm trim tolerance trial. Cutting to 1.9 mm gives zero worst margin; 1.6 mm or shorter is recommended. The trim stays a manual, fixtured step. Verdict: `NEEDS BENCH`.
+The pot slots moved 0.9 mm towards the shaft in A24, away from J4. The key now clears the RV1.5 and RV2.4 tab pads by 0.45 mm in plan (0.00 mm at worst), whichever way it faces. The sprung tips of the tabs reach about 0.1 mm further out than the pads. The socket body clears the pads by more than 1 mm.
+
+Untrimmed, the tabs reach 3.0 mm past the rear, which is 0.5 mm higher than the key face (0.8 mm worst). So an uncut tab can touch the key only when all tolerances add up. Try the cable on the first board before cutting anything. If a tab touches, cut it to 1.6 mm or shorter; the ±0.3 mm trim tolerance is a trial value. Verdict: `NEEDS BENCH`.
 
 ## No J4 position or rotation clears either board
 
-A 0.25 mm grid scan moved J4 over each card, as placed and turned 90°, nominal and worst, against fixed parts, mounting-hole standoffs and other through-hole pads. It found 0 feasible positions in all four cases on both boards. On 3U, moving J4 inward by 1.2 mm or more puts its tails into the J1 body and the key over the J1 terminals; turning it is blocked by the LEDs and MH1.
+A 0.25 mm grid scan moved J4 over each card, as placed and turned 90°, nominal and worst, against fixed parts, mounting-hole standoffs and other through-hole pads. No position clears either board in the worst case. On the 1U a small move is possible with nominal sizes since A24, but six small parts would have to move. On 3U, moving J4 inward by 1.2 mm or more puts its tails into the J1 body and the key over the J1 terminals; turning it is blocked by the LEDs and MH1.
 
 ## Shrouded headers do not fit
 

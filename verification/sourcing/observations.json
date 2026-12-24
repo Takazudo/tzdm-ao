@@ -851,28 +851,29 @@
     "pre_order": false
    }
   },
-  "line-ptv09a-4025f-b103": {
-   "mpn": "PTV09A-4025F-B103",
-   "lcsc": "C7262626",
+  "line-ptv09a-4225f-b103": {
+   "mpn": "PTV09A-4225F-B103",
+   "lcsc": "C5440403",
+   "retrieved_utc": "2026-12-24T11:25:16+00:00",
    "jlcpcb": {
-    "url": "https://jlcpcb.com/partdetail/C7262626",
-    "sha256": "db3d5b0bc6d0eb5dc65757a260438e6a8aa8725c5c878bd105ef247ac37541e6",
-    "model": "PTV09A-4025F-B103",
+    "url": "https://jlcpcb.com/partdetail/C5440403",
+    "sha256": "10185847ea5191fd0f3f9ba7b2fcd180b3c82344b32165666687635f9961129d",
+    "model": "PTV09A-4225F-B103",
     "brand": "BOURNS",
     "package": "Plugin",
     "library": "expand",
     "preferred": false,
     "assembly_mode": "manualWeld",
-    "stock": 119
+    "stock": 0
    },
    "lcsc_page": {
-    "url": "https://www.lcsc.com/product-detail/C7262626.html",
-    "sha256": "8959a50956786ae3a5baf6407a8a2651c27d8b4167c0c400a3ad95e3cac9fcd1",
-    "title": "PTV09A-4025F-B103 | Rotary Potentiometers, Rheostats | BOURNS | LCSC",
-    "model": "PTV09A-4025F-B103",
+    "url": "https://www.lcsc.com/product-detail/C5440403.html",
+    "sha256": "6673c4a4a572e77f03d878cf90df6beb2a706e55caa309bcfa26494514abce25",
+    "title": "PTV09A-4225F-B103 | Rotary Potentiometers, Rheostats | BOURNS | LCSC",
+    "model": "PTV09A-4225F-B103",
     "brand": "BOURNS",
     "package": "Through Hole",
-    "stock": 106,
+    "stock": 0,
     "pre_order": false
    }
   },

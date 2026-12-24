@@ -9,7 +9,7 @@
       "fact_ids": [
         "fact-ptv09a-4225f-b103-ratings"
       ],
-      "conditions": "RV2 spans REF5 to REFN5 (10 V, 10 mW); RV1 spans IN_BUFFER to AGND (up to about 12 V, 14 mW): both inside 0.05 W and 20 VDC, unchanged from the fitted part.",
+      "conditions": "RV2 spans REF5 to REFN5 (10 V, 10 mW); RV1 spans IN_BUFFER to AGND (up to about 12 V, 14 mW): both inside 0.05 W and 20 VDC.",
       "verdict": "NEEDS BENCH"
     },
     {

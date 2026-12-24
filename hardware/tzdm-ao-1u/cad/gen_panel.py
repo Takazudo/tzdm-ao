@@ -29,10 +29,9 @@ def build():
     board.GetDesignSettings().SetBoardThickness(pcbnew.FromMM(L.PANEL_T))
     outline(board, 0, 0, L.PANEL_W, L.PANEL_H)
     for ref, role, x, y, d in L.panel_holes():
-        if ref in L.FIX:
-            A.slot_on(board, ref, x, y, L.FIX_L, L.FIX_D, origin=L.ORIGIN)
-        else:
+        if ref not in L.FIX:
             npth(board, ref, x, y, d, f'{role} Ø{d:.2f}')
+    A.screws_on(board, PANEL, L.ORIGIN)
     A.print_on(board, PANEL, L.ORIGIN)
     for item in [*board.GetDrawings(), *(f for f in board.GetFootprints() if f.GetReference() in L.FIX)]:
         stamp(item)

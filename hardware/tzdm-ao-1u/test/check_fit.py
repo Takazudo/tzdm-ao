@@ -27,6 +27,10 @@ import layout as L  # noqa: E402
 
 AXIS_TOL = 0.05          # panel hole centre vs part axis
 THT_RELIEF = 0.60        # rear SMT courtyard vs front THT pad (matches gen_board.py)
+# Rev A24, approved by the owner on 2026-12-24: the corrected lugs are 0.9 mm nearer to these three parts, so only LUG_RELIEF
+# is left from their courtyard to the outline of the lug pad. Open: hand-solder the lugs of a real board before ordering.
+LUG_EXCEPTIONS = {('U2', 'RV1.4'), ('U2', 'RV1.5'), ('D2', 'RV2.4'), ('R23', 'RV2.5')}
+LUG_RELIEF = 0.20
 
 
 def mm(v):
@@ -141,9 +145,17 @@ def check(board_path, panel_path, sch, work):
             px, py = front(pad.GetPosition().x, pad.GetPosition().y)
             r = max(mm(pad.GetSize(pcbnew.F_Cu).x), mm(pad.GetSize(pcbnew.F_Cu).y)) / 2
             gap = hypot(max(a - px, 0, px - c), max(b - py, 0, py - d)) - r
+            name = f'{tfp.GetReference()}.{pad.GetNumber()}'
+            if (fp.GetReference(), name) in LUG_EXCEPTIONS:
+                w, h = mm(pad.GetSize(pcbnew.F_Cu).x) / 2, mm(pad.GetSize(pcbnew.F_Cu).y) / 2
+                gap = hypot(max(a - px - w, 0, px - w - c), max(b - py - h, 0, py - h - d))
+                info.setdefault('tht_exceptions', {})[f'{fp.GetReference()} {name}'] = round(gap, 3)
+                if gap < LUG_RELIEF - 1e-6:
+                    fails.append(f'tht: {fp.GetReference()} courtyard {gap:.3f} mm from {name} (exception limit {LUG_RELIEF})')
+                continue
             worst = min(worst, gap)
             if gap < THT_RELIEF - 0.05 - 1e-6:
-                fails.append(f'tht: {fp.GetReference()} courtyard {gap:.3f} mm from {tfp.GetReference()}.{pad.GetNumber()}')
+                fails.append(f'tht: {fp.GetReference()} courtyard {gap:.3f} mm from {name}')
     info['tht_relief_min'] = round(worst, 3)
 
     # panel: outline, holes inside, hole/axis coincidence
