@@ -95,12 +95,12 @@ That is **29 THT joints**. All are soldered on the rear among SMT parts, except 
 - Panel parts and lights are fixed by `layout.py`. Light columns: each front LED keeps a 0.40 border free of other front parts.
 - Routing statistics, plane coverage, Kelvin legs and decoupling distances are in `board-review.md`.
 
-## Panel: 14HP, 2.0 black anodised aluminium, white print
+## Panel: 14HP, 1.5 black anodised aluminium, white print
 
-- Outline 70.80 × 39.65, thickness 2.0. The design follows the [style of all tzdm panels](https://tzdm.zudolab.dev/docs/architecture/panels/).
+- Outline 70.80 × 39.65, thickness 1.5. The design follows the [style of all tzdm panels](https://tzdm.zudolab.dev/docs/architecture/panels/).
 - Openings:
   - Two slots 10.28 × 3.2 for M3 at (64.755, 3.0) top right and (6.045, 36.65) bottom left, with 0.90 of metal beside them.
-  - Ø6.6 jack bores at J1 (9.50, 14.608), J2 (9.50, 25.042) and J3 (64.20, 19.50).
+  - Ø7.0 jack bores at J1 (9.50, 14.608), J2 (9.50, 25.042) and J3 (64.20, 19.50).
   - Ø6.8 pot bores at RV1 (27.60, 19.50) and RV2 (47.60, 19.50).
   - Ø2.2 light bores at D9 (17.40, 11.60), D14 (17.40, 28.90), D19 (62.20, 28.60) and D20 (66.20, 28.60).
 - Every panel hole centre coincides with its part axis to 0.0000 in the checker's measurement (tolerance 0.05). A 0.2 hole shift is rejected by `check_board.py`.
@@ -116,20 +116,20 @@ From `cad/stack_drawing.py`, also drawn in `cad/drawings/stack.svg`.
 
 | Quantity | Nominal | Worst | Basis |
 | --- | --- | --- | --- |
-| Board front face | 9.0 | ±0.15 | Jack body depth 9 seated on the panel rear (WQP518MA fact, NEEDS BENCH) |
-| Thread past nut (M6, 4.5 thread after a 1.0 collar) | 1.40 | 1.00 | Panel 2.0±0.1 (tolerance is a trial), washer 0.3 and nut 1.8±0.1 are trials; WQP nut and washer UNSOURCED |
-| Nut start past collar | 1.30 | 1.05 | The nut lands fully on thread |
-| Pot body to panel rear | 3.00 | 2.35 | PTV09A depth 6.0±0.5 |
-| Pot shaft free in front of panel | 9.00 | 8.25 | L = 20±0.5 from the seating plane. Knob on the 7.0 flat leaves ≥ 0.5 skirt gap. |
-| Light guide, flush face | 10.50 | | LED top Z 8.5 to the front face; Ø1.8 guide in a Ø2.2 bore |
+| Board front face | 10.0 | ±0.15 | Jack body 9.0 and its step 1.0 (8 × 6, wider than the hole); the panel lies on the step (WQP518MA drawing, NEEDS BENCH) |
+| Thread past nut (M6, 4.5 thread in front of the step) | 0.70 | 0.30 | Panel 1.5±0.1 (tolerance is a trial), washer 6 × 9 × 0.5 from a seller table, nut 1.8±0.1 is a trial; WQP nut UNSOURCED |
+| Nut start past the step | 2.00 | 1.75 | The nut lands fully on thread |
+| Pot body to panel rear | 4.00 | 3.35 | PTV09A depth 6.0±0.5 |
+| Pot shaft free in front of panel | 8.50 | 7.75 | L = 20±0.5 from the seating plane. Knob on the 7.0 flat leaves ≥ 0.5 skirt gap. |
+| Light guide, flush face | 11.00 | | LED top Z 9.5 to the front face; Ø1.8 guide in a Ø2.2 bore |
 | Light bore radial clearance | 0.20 | 0.05 | 0.10 alignment + 0.05 radius loss (A2) |
-| Jack bore radial | | 0.075 | Ø6.6 −0.1 vs Ø6.15, 0.10 axis error |
+| Jack bore radial | | 0.275 | Ø7.0 −0.1 vs Ø6.15, 0.10 axis error |
 | Pot bore radial | | 0.15 | Ø6.8 −0.1 vs Ø6.0, 0.20 axis error |
 | Jack tail past board rear | 2.70 | | Terminal 3.5 from the seating plane |
-| Bare electronics depth | **18.3** | **18.75** | J4 header 8.5 (2.5 insulator + 6.0 pins, ±0.2) on the rear face; rear SMT envelope ≤ 2.5 |
-| Installed (mated 10-pin IDC socket + bend) | **38.0** | **41.15** | Würth 61201023021 socket with strain relief: 2.5 insulator + 6.9 body + 8.8 relief (scaled) = 18.2 (19.1); bend 10/12 is a trial |
+| Bare electronics depth | **19.3** | **19.75** | J4 header 8.5 (2.5 insulator + 6.0 pins, ±0.2) on the rear face; rear SMT envelope ≤ 2.5 |
+| Installed (mated 10-pin IDC socket + bend) | **39.0** | **42.15** | Würth 61201023021 socket with strain relief: 2.5 insulator + 6.9 body + 8.8 relief (scaled) = 18.2 (19.1); bend 10/12 is a trial |
 
-Light guides are not in the BOM: the part, retention, bleed baffles and colour are open. Without guides the LEDs sit 8.5 behind a 2.0 bore, which NEEDS BENCH for visibility.
+Light guides are not in the BOM: the part, retention, bleed baffles and colour are open. Without guides the LEDs sit 9.5 behind a 1.5 bore, which NEEDS BENCH for visibility.
 
 Rails and screws:
 
@@ -160,11 +160,11 @@ Fidelity per part (receipts in `circuit/cad-receipts/geom-*.receipt.json`; none 
 | Part | Fidelity | Dimensional source | What is modelled |
 | --- | --- | --- | --- |
 | RV1, RV2 PTV09A-4225F-B103 (25 mm F shaft, 12 mm flat) | derived | Bourns PTV09 01/25, PDF index 1, PTV09A-4 side and rear views, F-type table | Housing 10.0 wide, axis 5.5 below its top, 6.8 deep; 1.2 front plate/lugs; Ø6 shaft to L = 25 with a 12 mm flat to 4.5 |
-| J1–J3 WQP518MA | derived | Qingpu WQP-WQP518MA VER 1 (LCSC mirror), PDF index 0 | Body 9 × 10.5 (axis 6 from the top, 4.5 from the bottom), 9 deep; 1.0 collar; M6 bushing to 5.5; sleeve tab 0.8 × 1.5 |
+| J1–J3 WQP518MA | derived | Qingpu WQP-WQP518MA VER 1 (LCSC mirror), PDF index 0 | Body 9 × 10.5 (axis 6 from the top, 4.5 from the bottom), 9 deep; step 8 × 6 × 1.0; M6 thread to 5.5; sleeve tab 0.8 × 1.5 |
 | J4 PZ254V-12-10P | derived | XFCN PZ254V-12-XX drawing rev A1 (LCSC mirror) | Insulator 12.7 × 5.0 × 2.5; 0.64 pins 6.0 above it and 3.0 tails below the seating face |
 | D9, D14, D19 XL-1005UWC; D20 APG1005SEC/E-T | derived | XINGLIGHT XL-1005UWC data sheet (LCSC mirror) / Kingbright DSAM9600 V.10A, package dimensions | 1.0 × 0.5 × 0.4 (white), × 0.2 (red) |
 | Mated 10-pin IDC socket and cable bend | envelope | Würth 61201023021 rev 001.001: 17.38 ± 0.15 × 6.0 body, key 1.0 × 3.70 drawn on both sides, body 6.9; strain relief 8.8 scaled, mated top 18.2 (19.1); bend 10 (12) trial | Box over the header |
-| Jack nuts and washers | envelope | A2 trials 1.8 × Ø8 and 0.3; WQP hardware UNSOURCED | Rings in front of the panel |
+| Jack nuts and washers | envelope | Nut: A2 trial 1.8 × Ø8, UNSOURCED. Washer 6 × 9 × 0.5: seller table | Rings in front of the panel |
 | Through-board leads (pots, jacks) | envelope | Pad copper × the drawn lead length (3.8, 3.5); RV1/RV2 tabs cut to 2.0 past the rear face | Boxes through the board |
 | All other parts | envelope | Courtyard × `ENVELOPE_HEIGHT` (sourced or class maximum) | Boxes |
 
@@ -174,21 +174,21 @@ The footprint-to-board transform (B side mirrors local y, then the KiCad rotatio
 | --- | --- |
 | Body collisions part vs part, vs board, vs panel | none; closest depth-overlapping pair D7 to RV1 housing 0.175 |
 | Panel axes (pots, jacks, LEDs to their bores) | 0.000 offset everywhere (limit 0.05) |
-| Bore radial clearance, nominal / worst | jacks 0.30 / 0.075, pots 0.40 / 0.15 |
-| LED to light bore | 0.000 offset; Ø1.8 guide column (8.5 long, 8.8 for the red LED) clear of every body by ≥ 0.77 |
+| Bore radial clearance, nominal / worst | jacks 0.50 / 0.275, pots 0.40 / 0.15 |
+| LED to light bore | 0.000 offset; Ø1.8 guide column (9.6 long, 9.8 for the red LED) clear of every body by ≥ 0.77 |
 | J4 mated socket | no rear body within 1.0 of the IDC socket outline at socket height (after the RV1/RV2 tab cut); TP3 lies under the outline at board level (reach it with the cable off); socket inside the board outline |
-| Pot shaft beyond the panel front, nominal / worst | 14.00 / 13.25; flat starts 2.00 / 1.25 in front of the panel; knob engagement 7.0 |
-| Jack bushing beyond the panel front | 3.5 (the 1.0 collar ends inside the 2.0 panel); thread past the trial nut 1.40 / 0.85; nut lands 1.30 / 0.90 past the collar |
-| Pot body front to the panel rear | **1.00 nominal, 0.35 worst** with an assumed ±0.5 (hold, below the 0.5 screen) |
-| Depth, bare / installed | 18.3 / 38.0 nominal, 18.75 / 41.15 worst (equal to the stack above) |
+| Pot shaft beyond the panel front, nominal / worst | 13.50 / 12.75; flat starts 1.50 / 0.75 in front of the panel; knob engagement 12.0 |
+| Jack thread beyond the panel front | 3.0; thread past the trial nut 0.70 / 0.20; the step reaches 0.85 over the edge of its hole and the washer covers it by 0.50, both with the thread at the side of the hole |
+| Pot body front to the panel rear | 2.00 nominal, 1.35 worst with an assumed ±0.5 |
+| Depth, bare / installed | 19.3 / 39.0 nominal, 19.75 / 42.15 worst (equal to the stack above) |
 
 Negative cases, each rejected: jack shifted 0.3, pot shifted 0.5, LED shifted 0.3, panel moved 1.5 towards the board, a body in a light column, a rear body beside the J4 socket, an SMD under a pot, a pot shaft 6 mm shorter.
 
 Holds:
 
-- **PTV09A depth.** The drawing's side view dimensions 6.8 from the L datum (the seating face) to the housing front, plus 1.2 lugs. The "6.0 ± 0.5" on the same view is the vertical height of the rear step, not a depth. The stack above and `fact-ptv09a-4020f-b103-drawing-4` read it as the depth (pot front 3.0 behind the panel). The model uses 6.8 + 1.2, which leaves 1.0. That still clears the panel, but at the assumed ±0.5 it drops below the 0.5 screen. The owner fact and `stack_drawing.py` need review.
+- **PTV09A depth.** The drawing's side view dimensions 6.8 from the L datum (the seating face) to the housing front, plus 1.2 lugs. The "6.0 ± 0.5" on the same view is the vertical height of the rear step, not a depth. The stack above and `fact-ptv09a-4020f-b103-drawing-4` read it as the depth (pot front 4.0 behind the panel). The model uses 6.8 + 1.2, which leaves 2.0. The owner fact and `stack_drawing.py` need review.
 - Scaled from line work, not dimensioned: the PTV09A body bottom (5.5 below the axis), its front plate/lug height and its terminal tip projection.
-- WQP518MA terminal sections (A7) and sleeve-tab bend are not dimensioned. The nut, washer and thread pitch are UNSOURCED.
+- WQP518MA terminal sections (A7) and sleeve-tab bend are not dimensioned. The nut and thread pitch are UNSOURCED.
 - The IDC socket outline is the Würth drawing; its strain-relief height is scaled and the real cable's socket is unchecked. The bend volume is a trial. The PZ254V drawing is an LCSC-hosted mirror, so its dimensions are NEEDS BENCH.
 - Light guides, knobs and plug barrels are not modelled.
 

@@ -3282,14 +3282,14 @@
    "board": "hardware/tzdm-ao-1u/cad/tzdm-ao-1u.kicad_pcb",
    "fit": {
     "depth_from_panel_rear": {
-     "board_rear": 9.8,
-     "installed_with_relief": 38.0,
-     "installed_with_relief_worst": 41.15,
+     "board_rear": 10.8,
+     "installed_with_relief": 39.0,
+     "installed_with_relief_worst": 42.15,
      "note": "seat tolerance as in each variant stack (1U 0.15, 3U 0.30); bend volume is the unchanged A2 trial",
-     "socket_no_relief": 19.2,
-     "socket_no_relief_worst": 19.85,
-     "socket_with_relief": 28.0,
-     "socket_with_relief_worst": 29.15
+     "socket_no_relief": 20.2,
+     "socket_no_relief_worst": 20.85,
+     "socket_with_relief": 29.0,
+     "socket_with_relief_worst": 30.15
     },
     "end_stops": {
      "concept": "two nonconductive blocks, 5.0 wide (the header insulator width), 1.2 long, at least 2.5 + 3.0 high, with their inner faces 0.25 beyond the worst socket length: a row slip is limited to 0.8 < 2.54, column slips are not stopped",
@@ -3586,8 +3586,8 @@
     "adjacent_module": {
      "body_beyond_panel_face_worst": -0.02,
      "depth_band_from_panel_rear": [
-      12.3,
-      19.2
+      13.3,
+      20.2
      ],
      "hp_allotment": 20.32,
      "intrusion_into_neighbour_allotment_min": 0.41,
@@ -3599,14 +3599,14 @@
      "slack_total": 0.32
     },
     "depth_from_panel_rear": {
-     "board_rear": 9.8,
-     "installed_with_relief": 38.0,
-     "installed_with_relief_worst": 41.3,
+     "board_rear": 10.8,
+     "installed_with_relief": 39.0,
+     "installed_with_relief_worst": 42.3,
      "note": "seat tolerance as in each variant stack (1U 0.15, 3U 0.30); bend volume is the unchanged A2 trial",
-     "socket_no_relief": 19.2,
-     "socket_no_relief_worst": 20.0,
-     "socket_with_relief": 28.0,
-     "socket_with_relief_worst": 29.3
+     "socket_no_relief": 20.2,
+     "socket_no_relief_worst": 21.0,
+     "socket_with_relief": 29.0,
+     "socket_with_relief_worst": 30.3
     },
     "end_stops": {
      "concept": "two nonconductive blocks, 5.0 wide (the header insulator width), 1.2 long, at least 2.5 + 3.0 high, with their inner faces 0.25 beyond the worst socket length: a row slip is limited to 0.8 < 2.54, column slips are not stopped",

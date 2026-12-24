@@ -18,7 +18,7 @@
       "Y": 128.55
     },
     "LayerNumber": 2,
-    "BoardThickness": 2.0,
+    "BoardThickness": 1.5,
     "Finish": "None"
   },
   "DesignRules": [

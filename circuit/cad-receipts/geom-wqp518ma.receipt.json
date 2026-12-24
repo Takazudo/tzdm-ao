@@ -26,7 +26,7 @@
   },
   "fidelity": {
     "class": "derived",
-    "reason": "Parametric primitives built from the dimensions listed under derivation.parameters. Features marked envelope in the model are labelled bounding volumes, not part geometry. Parameters with status scaled, family or trial are not printed dimensions and are holds: hardware.washer, hardware.nut, hardware.nut_d.",
+    "reason": "Parametric primitives built from the dimensions listed under derivation.parameters. Features marked envelope in the model are labelled bounding volumes, not part geometry. Parameters with status scaled, family or trial are not printed dimensions and are holds: hardware.washer, hardware.washer_d, hardware.nut, hardware.nut_d.",
     "evidence": [
       "Qingpu drawing WQP-WQP518MA VER 1 (LCSC mirror): PDF index 0, PAGE 1 OF 1: front view (left), side view (middle), PCB LAYOUT (TOP VIEW); title block TOLERANCE +/-0.15",
       "A2 trial values (hardware/tzdm-ao-1u/cad/stack_drawing.py P, hardware/tzdm-ao-3u/cad/gen/stack.py): not supplier-confirmed"
@@ -68,19 +68,25 @@
       "collar": {
         "value": 1.0,
         "source": "wqp",
-        "locator": "side view, 1.00 collar",
+        "locator": "side view, 1.00 step in front of the body; the panel lies on it",
         "status": "dimensioned"
       },
-      "collar_d": {
+      "step_w": {
+        "value": 8.0,
+        "source": "wqp",
+        "locator": "front view, step 8 wide",
+        "status": "dimensioned"
+      },
+      "step_l": {
         "value": 6.0,
         "source": "wqp",
-        "locator": "side view, 6.00 at the collar",
+        "locator": "front view, step 6 along the terminals",
         "status": "dimensioned"
       },
       "bushing": {
         "value": 5.5,
         "source": "wqp",
-        "locator": "side view, 5.5 bushing including the collar",
+        "locator": "side view, 5.5 from the body to the end of the thread",
         "status": "dimensioned"
       },
       "thread_d": {
@@ -114,9 +120,15 @@
         "status": "dimensioned"
       },
       "hardware.washer": {
-        "value": 0.3,
+        "value": 0.5,
         "source": "trial",
-        "locator": "WQP518MA washer UNSOURCED, A2 trial 0.3",
+        "locator": "seller table 0.45 to 0.5, https://ja.aliexpress.com/item/32918722399.html, 6x9x0.5, chosen by the owner",
+        "status": "trial"
+      },
+      "hardware.washer_d": {
+        "value": 9.0,
+        "source": "trial",
+        "locator": "seller table 8.91 to 8.96, same washer",
         "status": "trial"
       },
       "hardware.nut": {
@@ -133,7 +145,7 @@
       }
     },
     "output_sha256": {
-      "features (canonical JSON)": "9c3b101f1802d41f8327f34571e189300f4b3e80bd03b3e04cf515e5e263b732"
+      "features (canonical JSON)": "aa8b33284ecaa6a3bb4f7771eb2e17c236fc3d214fdc30a0e0458caa2ac4eb88"
     },
     "features": [
       {
@@ -149,12 +161,12 @@
       {
         "name": "collar",
         "fidelity": "derived",
-        "shape": "circle",
+        "shape": "rect",
         "h": [
           9.0,
           10.0
         ],
-        "note": ""
+        "note": "step of 8 x 6, wider than the panel hole"
       },
       {
         "name": "thread",

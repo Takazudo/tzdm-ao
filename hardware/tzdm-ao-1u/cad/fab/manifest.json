@@ -35,13 +35,13 @@
  "models": {
   "tzdm-ao-1u-assembly.glb": {
    "board_sha256": "66d2170d498826cb9044ad5e429fc454ea5a5f8b5432bac3b9d52e01edc7b50a",
-   "bytes": 3726480,
+   "bytes": 3721320,
    "geometry": "model_geometry.py",
-   "geometry_sha256": "408c8b4fa8732756951c4d482e6f14b554868ecaed48979accb7c06fd888e345",
-   "panel_sha256": "0bccab3fed174515c2636f9e3530d3dcc12858127b5037ca6814f658eb1e2325",
-   "sha256": "0f782984ac11f47350734006e329dc2c37decd6983f8047ab44d5b24e97ab7fc",
+   "geometry_sha256": "306c5a7fb9cabb532b421312c1459eff0c25753d2dff739f5e0ae31657799455",
+   "panel_sha256": "55376b0296a60b7c9ad428942d514d1c78fef92bb1f6ca65cde6f7a650894897",
+   "sha256": "d543330814a08b5919acd84980053618a0a0494999d4a94fa0bfb9e1c00e62b9",
    "source": "assembly3d.py",
-   "source_sha256": "dc45ea771ce0cdb07f2ee3a050f927732ccfb616998d1395fee7bacc8cb966d3"
+   "source_sha256": "70582ca019fded25f6c13d3854fe85fb8fb618877aec4316d5b563176b6fed59"
   },
   "tzdm-ao-1u-board.glb": {
    "bytes": 3568020,
@@ -50,10 +50,10 @@
    "source_sha256": "66d2170d498826cb9044ad5e429fc454ea5a5f8b5432bac3b9d52e01edc7b50a"
   },
   "tzdm-ao-1u-panel.glb": {
-   "bytes": 161984,
-   "sha256": "34998ef9e37eea5486194501ae782965884d91fc35e8f0a14c5e3b91f1898d33",
+   "bytes": 159992,
+   "sha256": "356941d110f096f9a6d87c7cf59e4b972b6703dba04a4ba22f9232003982506d",
    "source": "tzdm-ao-1u-panel.kicad_pcb",
-   "source_sha256": "0bccab3fed174515c2636f9e3530d3dcc12858127b5037ca6814f658eb1e2325"
+   "source_sha256": "55376b0296a60b7c9ad428942d514d1c78fef92bb1f6ca65cde6f7a650894897"
   }
  },
  "panel": "tzdm-ao-1u-panel.kicad_pcb",
@@ -71,11 +71,11 @@
   "tzdm-ao-1u-panel-PTH.drl",
   "tzdm-ao-1u-panel-job.gbrjob"
  ],
- "panel_sha256": "0bccab3fed174515c2636f9e3530d3dcc12858127b5037ca6814f658eb1e2325",
+ "panel_sha256": "55376b0296a60b7c9ad428942d514d1c78fef92bb1f6ca65cde6f7a650894897",
  "renders": {
   "board-front": "77a1b6148d2f189c7c31ac1c2496340723143937e58f406d82acc5f8ce78850c",
   "board-rear": "1c7ce26327c22cb231d247127f7fa87ab6e93735c878f205c059a6a291e8fd45",
-  "panel-front": "77bca93607f233868765f0b43d02aebae94c837c9f277c38b3826ebf50d80d37",
-  "panel-rear": "9504274d36d3344705f6a00aae512be9d28cb3c8c5c7e0760f4d6003407e00c3"
+  "panel-front": "dc5c22f62724bf58dbc88329fdcc1e0b25bc1f564d82c82bdae2f38c6b07761d",
+  "panel-rear": "8267de83e5df1c0eeea3697f13d2137408d4a993296c9dd81dcb282c4e128bde"
  }
 }

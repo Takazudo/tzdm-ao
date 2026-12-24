@@ -125,12 +125,12 @@ J4 = J4_BY_HP[HP]
 LED_BORE_D = 2.2
 LIGHT_GUIDE_D = 1.8
 POT_BORE_D = 6.8              # Ø6 +0/-0.1 shaft, 0.4 radial
-JACK_BORE_D = 6.6             # Ø6±0.15 thread (WQP518MA body fact), A2 6.6±0.1 bore
+JACK_BORE_D = 7.0             # Ø6±0.15 thread; the washer in front hides the rest: https://tzdm.zudolab.dev/docs/architecture/panels/
 
 # Depth stack (Z from panel rear face, mm). See test/mechanical.md.
-PANEL_T = 2.0                 # black anodised aluminium
+PANEL_T = 1.5                 # black anodised aluminium
 BOARD_T = 0.8
-BOARD_FRONT_Z = 9.0           # jack body depth 9 sets the board front face
+BOARD_FRONT_Z = 10.0          # jack body 9.0 and its step 1.0; the panel lies on the step
 
 
 def panel_holes():

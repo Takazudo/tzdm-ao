@@ -2149,7 +2149,7 @@
     "tzdm-ao-1u": 3,
     "tzdm-ao-3u": 3
    },
-   "basis": "0.3 mm washer is a trial value in both stack calculations; part UNSOURCED"
+   "basis": "washer 6 x 9 x 0.5 mm, SUS304, chosen by the owner: https://ja.aliexpress.com/item/32918722399.html"
   },
   {
    "item": "Light guide for 0402 lamp",
@@ -2160,7 +2160,7 @@
    "basis": "one per D9/D14/D19/D20 bore; part, retention and colour open (hardware/tzdm-ao-1u/test/mechanical.md); guides are optional pending the visibility bench"
   },
   {
-   "item": "M3 x 9.0 mm hex standoff and screw (3U board support at MH1)",
+   "item": "M3 x 10.0 mm hex standoff and screw (3U board support at MH1)",
    "per_board": {
     "tzdm-ao-3u": 1
    },
