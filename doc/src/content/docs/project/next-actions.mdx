@@ -10,7 +10,7 @@ sidebar_position: 2
 - The mounting slots of the pots were 0.9 mm too far out on each side. The Bourns drawing gives 10.6 mm over the outer edges of the slots, not between their centres, so the centres moved from ±5.3 to ±4.4 mm. A board of an earlier revision does not fit the part.
 - The panels have the [screw holes of all tzdm panels](https://tzdm.zudolab.dev/docs/architecture/panels/): 10.28 × 3.2 mm on the 1U, 5.2 × 3.2 mm on the 3U.
 - The routing is that of A22, with new tracks only round the slots. On the 1U, U2, D2 and R23 moved by 0.15 to 0.21 mm to stay 0.2 mm clear of the slot pads.
-- **Open: the 1U fails `check_fit.py` beside the pot slots.** Our rule asks for 0.6 mm from a rear part to a hand-soldered pad. U2, D2 and R23 have 0.2 mm from courtyard to slot pad, and 0.56 to 1.1 mm from solder pad to solder pad. The check is unchanged. The owner has to accept the smaller room, or the 1U needs a new layout. Try the soldering on a real board before ordering.
+- **Before ordering: try the soldering beside the pot slots of the 1U.** Our rule asks for 0.6 mm from a rear part to a hand-soldered pad. U2, D2 and R23 have 0.2 mm from courtyard to slot pad, and 0.56 to 1.1 mm from solder pad to solder pad. The owner accepted this for these three parts on 24 December 2026, and `check_fit.py` holds them to 0.2 mm. All other parts keep 0.6 mm.
 - The usage exports and the older reports below are still those of A22. Cut new exports when the design is next frozen.
 
 ## Fab-readiness round (A20–A22) merged at rev A22
