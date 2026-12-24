@@ -16,7 +16,7 @@ The smallest part arrangement needs 51.90 mm with A2 allowances, 2.20 mm more th
 | --- | --- |
 | Board | 70.00 × 21.60 mm, 4 layers, 0.8 mm (JLC04081H-3313), In2 one AGND plane over 86 % of the board, directly behind the rear ICs and feedback parts |
 | Parts | 103 fitted on 39 lines plus 6 test pads; 35 front, 74 rear |
-| Panel | 70.80 × 39.65 mm, 2.0 mm black anodised aluminium, white print |
+| Panel | 70.80 × 39.65 mm, 1.5 mm black anodised aluminium, white print |
 | Fixing | Two slots for M3, 10.28 × 3.2 mm: top right and bottom left |
 | Support | Three jack nuts; the bushingless pots carry no panel load. Card stiffness NEEDS BENCH |
 | Assembly | JLC Standard PCBA, two sides; 29 THT joints, selective or hand soldered |
@@ -70,11 +70,11 @@ The four accepted regressions and the J4 end-stop zones, still occupied by TP2/T
 
 The viewer opens on the A24 assembly: the board from KiCad, the black panel with its print, the PTV09A-4225F pots, WQP518MA jacks, PZ254V-12-10P header and 0402 lamps built from their manufacturer drawings, every passive, diode, transistor and IC as its generic KiCad library package model, and the leads, mated socket and trial hardware as labelled envelopes. None of these are manufacturer models, and the fit checks still use the courtyard envelopes; scaled dimensions are listed as holds, and the model is a fit-check aid, not fit proof. The board-only view adds the silkscreen, including "rev A24". Nothing is downloaded until you press **Load 3D model**. The viewer recomputes each file's SHA-256 and refuses one that differs from the hash pinned at build time. Without WebGL it shows the KiCad renders. [Open the larger viewer](/viewer/tzdm-ao-1u/)
 
-## Depth: 18.3 mm bare, 38.0 mm installed (nominal)
+## Depth: 19.3 mm bare, 39.0 mm installed (nominal)
 
-Worst case is 18.75 mm bare and 41.15 mm with a mated Würth 61201023021 strain-relief socket and its bend volume. The strain-relief height is scaled from the drawing and the bend volume is a trial. The keyed socket clears the RV1/RV2 tab ends since A24; cut them to 1.6 mm or shorter only if the first cable touches; see [J4 power connector](/docs/verification/j4-power-connector/).
+Worst case is 19.75 mm bare and 42.15 mm with a mated Würth 61201023021 strain-relief socket and its bend volume. The strain-relief height is scaled from the drawing and the bend volume is a trial. The keyed socket clears the RV1/RV2 tab ends since A24; cut them to 1.6 mm or shorter only if the first cable touches; see [J4 power connector](/docs/verification/j4-power-connector/).
 
-On the 2.0 mm panel the jack thread stands 1.4 mm past the trial nut, 0.85 mm at worst.
+The 1.5 mm panel lies on the 1.0 mm step of the jacks, 10.0 mm in front of the board. JLCPCB solders the parts before a panel is there, so the jack holes are 7.0 mm wide and a [washer 6 × 9 × 0.5 mm](https://tzdm.zudolab.dev/docs/architecture/panels/#jack-holes-and-washers) hides them. The jack thread stands 0.7 mm past the trial nut, 0.2 mm at worst.
 
 ## KiCad DRC: 0 violations, 0 unconnected, 0 parity issues
 

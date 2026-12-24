@@ -2,80 +2,86 @@
 <rect width="1240" height="1270" fill="white"/>
 <text x="20" y="30" font-size="18" fill="#163346">tzdm-ao-1u · depth stack · Z from the panel rear face (mm) · nominal; worst cases below</text>
 <text x="20" y="66" font-size="15" fill="#163346">A · section through J3 (OUT) and the OUT/CLIP lights</text>
-<rect x="271.0" y="80.0" width="22.0" height="436.1" fill="#dfe7eb" stroke="#163346" stroke-width="0.8"/>
+<rect x="276.5" y="80.0" width="16.5" height="436.1" fill="#dfe7eb" stroke="#163346" stroke-width="0.8"/>
 <rect x="293.0" y="80.0" width="330.0" height="94.3" fill="#eeeeee" stroke="#163346" stroke-width="0.8"/>
 <rect x="293.0" y="421.8" width="330.0" height="94.3" fill="#eeeeee" stroke="#163346" stroke-width="0.8"/>
-<rect x="392.0" y="179.3" width="8.8" height="237.6" fill="#188273" stroke="#163346" stroke-width="0.8"/>
-<rect x="293.0" y="228.5" width="99.0" height="115.5" fill="#334c61" stroke="#163346" stroke-width="0.8"/>
-<rect x="232.5" y="261.5" width="60.5" height="66.0" fill="#8297a3" stroke="#163346" stroke-width="0.8"/>
-<rect x="247.9" y="250.5" width="23.1" height="88.0" fill="#b7cad3" stroke="#163346" stroke-width="0.8"/>
-<rect x="51.0" y="250.5" width="196.9" height="88.0" fill="#e9eef1" stroke="#163346" stroke-width="0.8"/>
-<rect x="271.0" y="384.7" width="115.5" height="19.8" fill="#ffe758" stroke="#163346" stroke-width="0.8"/>
-<rect x="392.0" y="221.9" width="38.5" height="4.4" fill="#334c61" stroke="#163346" stroke-width="0.8"/>
-<rect x="400.8" y="311.0" width="27.5" height="88.0" fill="#9fc8bf" stroke="#163346" stroke-width="0.8"/>
-<line x1="172.0" y1="522.1" x2="172.0" y2="534.1" stroke="#163346"/>
-<line x1="232.5" y1="522.1" x2="232.5" y2="534.1" stroke="#163346"/>
-<line x1="247.9" y1="522.1" x2="247.9" y2="534.1" stroke="#163346"/>
+<rect x="403.0" y="179.3" width="8.8" height="237.6" fill="#188273" stroke="#163346" stroke-width="0.8"/>
+<rect x="304.0" y="228.5" width="99.0" height="115.5" fill="#334c61" stroke="#163346" stroke-width="0.8"/>
+<rect x="293.0" y="261.5" width="11.0" height="66.0" fill="#5b7485" stroke="#163346" stroke-width="0.8"/>
+<rect x="243.5" y="261.5" width="49.5" height="66.0" fill="#8297a3" stroke="#163346" stroke-width="0.8"/>
+<rect x="271.0" y="245.0" width="5.5" height="99.0" fill="#97aab3" stroke="#163346" stroke-width="0.8"/>
+<rect x="251.2" y="250.5" width="19.8" height="88.0" fill="#b7cad3" stroke="#163346" stroke-width="0.8"/>
+<rect x="51.0" y="250.5" width="200.2" height="88.0" fill="#e9eef1" stroke="#163346" stroke-width="0.8"/>
+<rect x="276.5" y="384.7" width="121.0" height="19.8" fill="#ffe758" stroke="#163346" stroke-width="0.8"/>
+<rect x="403.0" y="221.9" width="38.5" height="4.4" fill="#334c61" stroke="#163346" stroke-width="0.8"/>
+<rect x="411.8" y="311.0" width="27.5" height="88.0" fill="#9fc8bf" stroke="#163346" stroke-width="0.8"/>
+<line x1="183.0" y1="522.1" x2="183.0" y2="534.1" stroke="#163346"/>
+<line x1="243.5" y1="522.1" x2="243.5" y2="534.1" stroke="#163346"/>
+<line x1="251.2" y1="522.1" x2="251.2" y2="534.1" stroke="#163346"/>
 <line x1="293.0" y1="522.1" x2="293.0" y2="534.1" stroke="#163346"/>
-<line x1="392.0" y1="522.1" x2="392.0" y2="534.1" stroke="#163346"/>
-<line x1="400.8" y1="522.1" x2="400.8" y2="534.1" stroke="#163346"/>
-<line x1="494.3" y1="522.1" x2="494.3" y2="534.1" stroke="#163346"/>
-<line x1="711.0" y1="522.1" x2="711.0" y2="534.1" stroke="#163346"/>
-<text x="162.0" y="548.1">-11.0</text>
-<text x="222.5" y="548.1">-5.5</text>
+<line x1="403.0" y1="522.1" x2="403.0" y2="534.1" stroke="#163346"/>
+<line x1="411.8" y1="522.1" x2="411.8" y2="534.1" stroke="#163346"/>
+<line x1="505.3" y1="522.1" x2="505.3" y2="534.1" stroke="#163346"/>
+<line x1="722.0" y1="522.1" x2="722.0" y2="534.1" stroke="#163346"/>
+<text x="173.0" y="548.1">-10.0</text>
+<text x="233.5" y="548.1">-4.5</text>
 <text x="283.0" y="548.1">0.0</text>
-<text x="382.0" y="548.1">9.0</text>
-<text x="484.3" y="548.1">18.3</text>
-<text x="701.0" y="548.1">38.0</text>
+<text x="393.0" y="548.1">10.0</text>
+<text x="495.3" y="548.1">19.3</text>
+<text x="712.0" y="548.1">39.0</text>
 <rect x="634.0" y="70" width="14" height="12" fill="#dfe7eb" stroke="#163346"/>
-<text x="654.0" y="80">panel 2.0 aluminium (Z -2.0..0)</text>
+<text x="654.0" y="80">panel 1.5 aluminium (Z -1.5..0)</text>
 <rect x="634.0" y="88" width="14" height="12" fill="#eeeeee" stroke="#163346"/>
 <text x="654.0" y="98">rail-lip zone, 8.575 each edge (22.5 opening)</text>
 <rect x="634.0" y="106" width="14" height="12" fill="#188273" stroke="#163346"/>
-<text x="654.0" y="116">board 0.8, front face Z 9.0</text>
+<text x="654.0" y="116">board 0.8, front face Z 10.0</text>
 <rect x="634.0" y="124" width="14" height="12" fill="#334c61" stroke="#163346"/>
 <text x="654.0" y="134">WQP518MA body 9 (axis 6 below top)</text>
-<rect x="634.0" y="142" width="14" height="12" fill="#8297a3" stroke="#163346"/>
-<text x="654.0" y="152">bushing 5.5 incl. 1.0 collar, M6 thread</text>
-<rect x="634.0" y="160" width="14" height="12" fill="#b7cad3" stroke="#163346"/>
-<text x="654.0" y="170">washer 0.3 + nut 1.8 (trial)</text>
-<rect x="634.0" y="178" width="14" height="12" fill="#e9eef1" stroke="#163346"/>
-<text x="654.0" y="188">Ø8 plug barrel (trial)</text>
-<rect x="634.0" y="196" width="14" height="12" fill="#ffe758" stroke="#163346"/>
-<text x="654.0" y="206">Ø1.8 light guide in Ø2.2 bore</text>
-<rect x="634.0" y="214" width="14" height="12" fill="#9fc8bf" stroke="#163346"/>
-<text x="654.0" y="224">rear SMT envelope 2.5</text>
+<rect x="634.0" y="142" width="14" height="12" fill="#5b7485" stroke="#163346"/>
+<text x="654.0" y="152">step 1.0, 8 x 6: the panel lies on it</text>
+<rect x="634.0" y="160" width="14" height="12" fill="#8297a3" stroke="#163346"/>
+<text x="654.0" y="170">M6 thread 4.5</text>
+<rect x="634.0" y="178" width="14" height="12" fill="#97aab3" stroke="#163346"/>
+<text x="654.0" y="188">washer 6 x 9 x 0.5</text>
+<rect x="634.0" y="196" width="14" height="12" fill="#b7cad3" stroke="#163346"/>
+<text x="654.0" y="206">nut 1.8 (trial)</text>
+<rect x="634.0" y="214" width="14" height="12" fill="#e9eef1" stroke="#163346"/>
+<text x="654.0" y="224">Ø8 plug barrel (trial)</text>
+<rect x="634.0" y="232" width="14" height="12" fill="#ffe758" stroke="#163346"/>
+<text x="654.0" y="242">Ø1.8 light guide in Ø2.2 bore</text>
+<rect x="634.0" y="250" width="14" height="12" fill="#9fc8bf" stroke="#163346"/>
+<text x="654.0" y="260">rear SMT envelope 2.5</text>
 <text x="20" y="606" font-size="15" fill="#163346">B · section through RV2 (OFFSET) and J4 power</text>
-<rect x="271.0" y="620.0" width="22.0" height="436.1" fill="#dfe7eb" stroke="#163346" stroke-width="0.8"/>
+<rect x="276.5" y="620.0" width="16.5" height="436.1" fill="#dfe7eb" stroke="#163346" stroke-width="0.8"/>
 <rect x="293.0" y="620.0" width="330.0" height="94.3" fill="#eeeeee" stroke="#163346" stroke-width="0.8"/>
 <rect x="293.0" y="961.8" width="330.0" height="94.3" fill="#eeeeee" stroke="#163346" stroke-width="0.8"/>
-<rect x="392.0" y="719.3" width="8.8" height="237.6" fill="#188273" stroke="#163346" stroke-width="0.8"/>
-<rect x="326.0" y="779.5" width="66.0" height="110.0" fill="#da9046" stroke="#163346" stroke-width="0.8"/>
-<rect x="172.0" y="801.5" width="154.0" height="66.0" fill="#f2c58f" stroke="#163346" stroke-width="0.8"/>
-<rect x="172.0" y="779.5" width="77.0" height="110.0" fill="#fbe3c4" stroke="#163346" stroke-width="0.8"/>
-<rect x="400.8" y="768.2" width="93.5" height="139.7" fill="#b74459" stroke="#163346" stroke-width="0.8"/>
-<rect x="494.3" y="753.4" width="106.7" height="169.4" fill="#e7a0ab" stroke="#163346" stroke-width="0.8"/>
-<rect x="601.0" y="758.9" width="110.0" height="158.4" fill="#f6d5da" stroke="#163346" stroke-width="0.8"/>
-<line x1="172.0" y1="1062.2" x2="172.0" y2="1074.2" stroke="#163346"/>
-<line x1="232.5" y1="1062.2" x2="232.5" y2="1074.2" stroke="#163346"/>
-<line x1="247.9" y1="1062.2" x2="247.9" y2="1074.2" stroke="#163346"/>
+<rect x="403.0" y="719.3" width="8.8" height="237.6" fill="#188273" stroke="#163346" stroke-width="0.8"/>
+<rect x="337.0" y="779.5" width="66.0" height="110.0" fill="#da9046" stroke="#163346" stroke-width="0.8"/>
+<rect x="183.0" y="801.5" width="154.0" height="66.0" fill="#f2c58f" stroke="#163346" stroke-width="0.8"/>
+<rect x="183.0" y="779.5" width="77.0" height="110.0" fill="#fbe3c4" stroke="#163346" stroke-width="0.8"/>
+<rect x="411.8" y="768.2" width="93.5" height="139.7" fill="#b74459" stroke="#163346" stroke-width="0.8"/>
+<rect x="505.3" y="753.4" width="106.7" height="169.4" fill="#e7a0ab" stroke="#163346" stroke-width="0.8"/>
+<rect x="612.0" y="758.9" width="110.0" height="158.4" fill="#f6d5da" stroke="#163346" stroke-width="0.8"/>
+<line x1="183.0" y1="1062.2" x2="183.0" y2="1074.2" stroke="#163346"/>
+<line x1="243.5" y1="1062.2" x2="243.5" y2="1074.2" stroke="#163346"/>
+<line x1="251.2" y1="1062.2" x2="251.2" y2="1074.2" stroke="#163346"/>
 <line x1="293.0" y1="1062.2" x2="293.0" y2="1074.2" stroke="#163346"/>
-<line x1="392.0" y1="1062.2" x2="392.0" y2="1074.2" stroke="#163346"/>
-<line x1="400.8" y1="1062.2" x2="400.8" y2="1074.2" stroke="#163346"/>
-<line x1="494.3" y1="1062.2" x2="494.3" y2="1074.2" stroke="#163346"/>
-<line x1="711.0" y1="1062.2" x2="711.0" y2="1074.2" stroke="#163346"/>
-<text x="162.0" y="1088.2">-11.0</text>
-<text x="222.5" y="1088.2">-5.5</text>
+<line x1="403.0" y1="1062.2" x2="403.0" y2="1074.2" stroke="#163346"/>
+<line x1="411.8" y1="1062.2" x2="411.8" y2="1074.2" stroke="#163346"/>
+<line x1="505.3" y1="1062.2" x2="505.3" y2="1074.2" stroke="#163346"/>
+<line x1="722.0" y1="1062.2" x2="722.0" y2="1074.2" stroke="#163346"/>
+<text x="173.0" y="1088.2">-10.0</text>
+<text x="233.5" y="1088.2">-4.5</text>
 <text x="283.0" y="1088.2">0.0</text>
-<text x="382.0" y="1088.2">9.0</text>
-<text x="484.3" y="1088.2">18.3</text>
-<text x="701.0" y="1088.2">38.0</text>
+<text x="393.0" y="1088.2">10.0</text>
+<text x="495.3" y="1088.2">19.3</text>
+<text x="712.0" y="1088.2">39.0</text>
 <rect x="634.0" y="610" width="14" height="12" fill="#dfe7eb" stroke="#163346"/>
-<text x="654.0" y="620">panel 2.0 aluminium (Z -2.0..0)</text>
+<text x="654.0" y="620">panel 1.5 aluminium (Z -1.5..0)</text>
 <rect x="634.0" y="628" width="14" height="12" fill="#eeeeee" stroke="#163346"/>
 <text x="654.0" y="638">rail-lip zone, 8.575 each edge (22.5 opening)</text>
 <rect x="634.0" y="646" width="14" height="12" fill="#188273" stroke="#163346"/>
-<text x="654.0" y="656">board 0.8, front face Z 9.0</text>
+<text x="654.0" y="656">board 0.8, front face Z 10.0</text>
 <rect x="634.0" y="664" width="14" height="12" fill="#da9046" stroke="#163346"/>
 <text x="654.0" y="674">PTV09A body 6.0 ±0.5</text>
 <rect x="634.0" y="682" width="14" height="12" fill="#f2c58f" stroke="#163346"/>
@@ -88,8 +94,8 @@
 <text x="654.0" y="746">mated IDC socket to 18.2 (Wurth envelope, relief scaled)</text>
 <rect x="634.0" y="754" width="14" height="12" fill="#f6d5da" stroke="#163346"/>
 <text x="654.0" y="764">cable bend / strain 10 (trial)</text>
-<text x="20" y="1180" font-size="13" fill="#163346">bare electronics 18.3 (worst 18.8) · installed with mated IDC socket + bend 38.0 (worst 41.1)</text>
-<text x="20" y="1200" font-size="13" fill="#163346">thread past nut 1.40 (worst 1.00) · nut start past collar 1.30 (worst 1.05)</text>
-<text x="20" y="1220" font-size="13" fill="#163346">shaft free 9.00 (worst 8.25) · pot body to panel 3.00 (worst 2.35)</text>
-<text x="20" y="1240" font-size="13" fill="#163346">light guide 10.50 for a flush face · Ø2.2 bore radial 0.20 (worst 0.05) · jack tail past board 2.70</text>
+<text x="20" y="1180" font-size="13" fill="#163346">bare electronics 19.3 (worst 19.8) · installed with mated IDC socket + bend 39.0 (worst 42.1)</text>
+<text x="20" y="1200" font-size="13" fill="#163346">thread past nut 0.70 (worst 0.30) · nut start past the step 2.00 (worst 1.75)</text>
+<text x="20" y="1220" font-size="13" fill="#163346">shaft free 8.50 (worst 7.75) · pot body to panel 4.00 (worst 3.35)</text>
+<text x="20" y="1240" font-size="13" fill="#163346">light guide 11.00 for a flush face · Ø2.2 bore radial 0.20 (worst 0.05) · jack tail past board 2.70</text>
 </svg>

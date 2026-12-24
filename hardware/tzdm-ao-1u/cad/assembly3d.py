@@ -9,7 +9,7 @@ Needs KiCad's python (pcbnew reads the board and panel) and trimesh. The part ge
 labels, the board/panel transforms and every check live in hardware/shared/gen/model_geometry.py; this file holds
 only the 1U constants. Drawing-derived models: PTV09A, WQP518MA, PZ254V-12-10P, both LEDs. Everything else is a
 labelled envelope (courtyard x sourced height); the mated IDC socket is the Wurth 61201023021 envelope (strain-relief
-height scaled), and the cable bend, nuts and washers are trial envelopes.
+height scaled), and the cable bend and nuts are trial envelopes.
 Units mm in the report; the GLB is in metres like KiCad's.
 """
 from pathlib import Path
@@ -32,14 +32,15 @@ RECEIPTS = G.ROOT / 'circuit' / 'cad-receipts'
 
 CFG = dict(
     variant='tzdm-ao-1u',
-    seat_z=9.0,             # layout.BOARD_FRONT_Z: WQP518MA body depth 9 seats on the panel rear
+    seat_z=10.0,            # layout.BOARD_FRONT_Z: the panel lies on the step of the WQP518MA, 9.0 + 1.0
     board_t=0.8,            # layout.BOARD_T
-    panel_t=2.0,            # layout.PANEL_T
+    panel_t=1.5,            # layout.PANEL_T
     axis_tol=0.05,          # panel bore centre to part axis (check_board.py uses the same limit)
     bore_undersize=0.1,     # bore -0.1 (A2), as in stack_drawing.py
     axis_err=dict(jack=0.10, pot=0.20),
     feature_tol=dict(jack=0.15, pot=0.0),   # thread 6 +/-0.15; shaft 6.0 +0/-0.1
-    tol=dict(seat=0.15, board_t=0.10, panel_t=0.10, washer=0.05, nut=0.10, bushing=0.15, collar=0.15),
+    # The washer is 0.45 to 0.5 thick, so 0.5 is the worst case.
+    tol=dict(seat=0.15, board_t=0.10, panel_t=0.10, washer=0.0, nut=0.10, bushing=0.15, collar=0.15),
     header_ztol=0.2,
     pot_tab_trim=2.0,       # RV1/RV2 mounting tabs cut to 2.0 past the rear face: below the IDC socket seat (2.5) beside J4        # stack_drawing.py ph_header tolerance (PZ254V pin length +/-0.20)
     knob_gap=0.5,           # A2 knob skirt gap
@@ -51,11 +52,11 @@ CFG = dict(
     holds=[
         'PTV09A housing depth: the drawing side view gives 6.8 from the L datum to the housing front plus 1.2 lugs; '
         'stack.json uses fact-ptv09a-4020f-b103-drawing-4 "depth 6.0 +/-0.5", which on the drawing is a vertical '
-        'dimension. The model uses 6.8 + 1.2 (pot front 1.0 behind the panel rear instead of 3.0). Owner fact needs review.',
+        'dimension. The model uses 6.8 + 1.2 (pot front 2.0 behind the panel rear instead of 4.0). Owner fact needs review.',
         'PTV09A body bottom (5.5 below the axis), front plate/lug lateral extent and the terminal tip projection are '
         'scaled from line work, not dimensioned.',
         'WQP518MA terminal sections (A7 hold) and the sleeve-tab bend are not dimensioned: rear terminals are pad-copper envelopes.',
-        'WQP518MA nut, washer and thread pitch are UNSOURCED: nuts and washers are A2 trial envelopes.',
+        'WQP518MA nut and thread pitch are UNSOURCED: the nut is an A2 trial envelope. Washer 6 x 9 x 0.5 from a seller table, not measured.',
         'Mated socket: Wurth 61201023021 drawing outline (17.38 x 6.0, key 1.0 x 3.70 on either side) with the strain-relief '
         'height scaled (18.2 above the rear); the real cable socket and its key side are unchecked; cable bend volume trial. '
         'See hardware/shared/test/connector/j4-connector.json.',

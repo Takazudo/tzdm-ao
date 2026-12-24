@@ -14,7 +14,7 @@ HP_PITCH = 5.08
 HP = 4
 PANEL_W = 20.00
 PANEL_H = 128.5
-PANEL_T = 2.0  # black anodised aluminium, the Doepfer reference thickness
+PANEL_T = 1.5  # black anodised aluminium: https://tzdm.zudolab.dev/docs/architecture/panels/
 
 # Card: 108 tall centred (Elby: max PCB height 110), width chosen by test/width_study.py.
 CARD_W = 19.20
@@ -22,7 +22,7 @@ CARD_H = 108.0
 CARD_X0 = (PANEL_W - CARD_W) / 2
 CARD_Y0 = (PANEL_H - CARD_H) / 2
 CARD_T = 0.8
-CARD_SEAT_Z = 9.0  # panel back to card F face, set by the 9.0 jack body depth
+CARD_SEAT_Z = 10.0  # panel back to card F face: jack body 9.0 and its step 1.0; the panel lies on the step
 
 AXIS_X = PANEL_W / 2
 
@@ -70,7 +70,7 @@ J4_END_STOPS = [[J4_AXIS[0] - 2.5, J4_AXIS[1] + s * 9.09 - (1.2 if s < 0 else 0)
 
 # Panel holes.
 POT_HOLE = 6.8    # Bourns 6.0 +0/-0.1 shaft
-JACK_HOLE = 6.8   # WQP518MA 6.0 thread, tolerance 0.15; 6.6 goes negative at worst axis error
+JACK_HOLE = 7.0   # WQP518MA 6.0 thread, tolerance 0.15; the washer in front hides the rest: https://tzdm.zudolab.dev/docs/architecture/panels/
 LED_HOLE = 2.2    # trial 1.8 light guide
 # M3 slots, long side across the panel, top right and bottom left: logo and name use the other two corners.
 # https://tzdm.zudolab.dev/docs/architecture/panels/

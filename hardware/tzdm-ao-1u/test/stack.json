@@ -1,9 +1,9 @@
 {
  "inputs": {
   "panel_t": {
-   "nominal": 2.0,
+   "nominal": 1.5,
    "tol": 0.1,
-   "source": "2.0 mm aluminium sheet, anodised; \u00b10.10 is a trial value until the panel maker is chosen"
+   "source": "1.5 mm aluminium sheet, anodised; \u00b10.10 is a trial value until the panel maker is chosen"
   },
   "jack_body": {
    "nominal": 9.0,
@@ -13,12 +13,12 @@
   "jack_bushing": {
    "nominal": 5.5,
    "tol": 0.15,
-   "source": "WQP518MA owner fact bushing 5.5 incl. 1.0 collar, thread M6 4.5 long"
+   "source": "WQP518MA owner fact: 5.5 from the body to the end of the thread, thread M6 4.5 long in front of the step"
   },
   "jack_collar": {
    "nominal": 1.0,
    "tol": 0.15,
-   "source": "WQP518MA owner fact"
+   "source": "WQP518MA owner fact: step of 8 x 6 in front of the body; the panel lies on it"
   },
   "jack_tail": {
    "nominal": 3.5,
@@ -26,9 +26,9 @@
    "source": "WQP518MA owner fact terminal length 3.5 from the seating plane"
   },
   "washer": {
-   "nominal": 0.3,
+   "nominal": 0.5,
    "tol": 0.05,
-   "source": "trial; WQP518MA panel hardware UNSOURCED"
+   "source": "6 x 9 x 0.5, seller table 0.45 to 0.5; https://ja.aliexpress.com/item/32918722399.html"
   },
   "nut": {
    "nominal": 1.8,
@@ -87,39 +87,39 @@
   }
  },
  "z": {
-  "panel_front": -2.0,
-  "board_front": 9.0,
-  "board_back": 9.8,
-  "jack_bushing_tip": -5.5,
-  "nut_front": -4.1,
-  "pot_body_front": 3.0,
-  "pot_shaft_tip": -11.0,
-  "led_top": 8.5,
-  "jack_tail_end": 12.5,
-  "rear_smt": 12.3,
-  "ph_top": 18.3,
-  "ph_mated": 28.0,
-  "installed": 38.0
+  "panel_front": -1.5,
+  "board_front": 10.0,
+  "board_back": 10.8,
+  "jack_bushing_tip": -4.5,
+  "nut_front": -3.8,
+  "pot_body_front": 4.0,
+  "pot_shaft_tip": -10.0,
+  "led_top": 9.5,
+  "jack_tail_end": 13.5,
+  "rear_smt": 13.3,
+  "ph_top": 19.3,
+  "ph_mated": 29.0,
+  "installed": 39.0
  },
  "results": {
-  "thread_past_nut": 1.4,
-  "thread_past_nut_worst": 1.0,
-  "nut_clear_of_collar": 1.3,
-  "nut_clear_of_collar_worst": 1.05,
-  "pot_body_to_panel": 3.0,
-  "pot_body_to_panel_worst": 2.35,
-  "shaft_free": 9.0,
-  "shaft_free_worst": 8.25,
+  "thread_past_nut": 0.7,
+  "thread_past_nut_worst": 0.3,
+  "nut_clear_of_collar": 2.0,
+  "nut_clear_of_collar_worst": 1.75,
+  "pot_body_to_panel": 4.0,
+  "pot_body_to_panel_worst": 3.35,
+  "shaft_free": 8.5,
+  "shaft_free_worst": 7.75,
   "knob_engagement_max": 7.0,
-  "light_guide_len_flush": 10.5,
+  "light_guide_len_flush": 11.0,
   "bore_radial": 0.2,
   "bore_radial_worst": 0.05,
-  "jack_bore_radial_worst": 0.075,
+  "jack_bore_radial_worst": 0.275,
   "pot_bore_radial_worst": 0.15,
-  "bare_depth": 18.3,
-  "bare_depth_worst": 18.75,
-  "installed_depth": 38.0,
-  "installed_depth_worst": 41.15,
+  "bare_depth": 19.3,
+  "bare_depth_worst": 19.75,
+  "installed_depth": 39.0,
+  "installed_depth_worst": 42.15,
   "jack_tail_past_board": 2.7
  }
 }

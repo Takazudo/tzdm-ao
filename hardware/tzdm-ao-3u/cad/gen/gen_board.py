@@ -266,7 +266,7 @@ def build(netlist, mutate=None):
         report['back']['J4'] = [round(frame(j4.GetPosition())[0], 4), round(frame(j4.GetPosition())[1], 4), 0]
         placed_b.append(rect_of(j4, pcbnew.B_CrtYd))
 
-    npth_footprint(board, 'MH1', 'M3 hex standoff 9.0 mm (board only)', L.STANDOFF,
+    npth_footprint(board, 'MH1', 'M3 hex standoff 10.0 mm (board only)', L.STANDOFF,
                    L.STANDOFF_HOLE, keepout=L.STANDOFF_KEEPOUT)
     placed_b.extend(keepouts('B'))
     placed_b.extend(L.J4_END_STOPS)

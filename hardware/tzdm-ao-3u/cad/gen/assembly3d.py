@@ -33,7 +33,7 @@ def standoff(part):
     """MH1: M3 hex standoff between card and panel (MECHANICAL.md), a trial envelope over its across-corners size."""
     d = G.pv('hardware', 'standoff_d')
     return [G.feat('standoff', ('circle', 0, 0, d), 0, L.CARD_SEAT_Z, 'envelope',
-                   note='trial M3 x 9.0 hex standoff, 5.5 AF; part not sourced')]
+                   note='trial M3 x 10.0 hex standoff, 5.5 AF; part not sourced')]
 
 
 CFG = dict(
@@ -45,7 +45,8 @@ CFG = dict(
     bore_undersize=0.1,
     axis_err=dict(jack=0.2, pot=0.2),          # MECHANICAL.md: card-to-panel axis error 0.2 for pot and jack
     feature_tol=dict(jack=0.15, pot=0.0),
-    tol=dict(seat=0.30, board_t=0.10, panel_t=0.10, washer=0.05, nut=0.10, bushing=0.15, collar=0.15),  # gen/stack.py
+    # The washer is 0.45 to 0.5 thick, so 0.5 is the worst case.
+    tol=dict(seat=0.30, board_t=0.10, panel_t=0.10, washer=0.0, nut=0.10, bushing=0.15, collar=0.15),  # gen/stack.py
     header_ztol=0.2,                            # gen/stack.py PH_ALLOW (pin length tolerance)
     knob_gap=0.5,
     min_front_gap=0.5,
@@ -58,9 +59,7 @@ CFG = dict(
         'PTV09A housing depth: the drawing side view gives 6.8 from the L datum to the housing front plus 1.2 lugs; '
         'check_board.py and stack.py use "depth 6.0 +/-0.5" (a vertical dimension on the drawing). The model uses 6.8 + 1.2.',
         'PTV09A body bottom, front plate/lug lateral extent and the terminal tip projection are scaled, not dimensioned.',
-        'WQP518MA terminal sections and sleeve-tab bend not dimensioned (A7 hold); nut, washer and thread pitch UNSOURCED.',
-        'gen/stack.py counts the jack thread beyond the panel front as 4.5 - 2.0 = 2.5; the drawing puts the 1.0 collar '
-        'inside the 2.0 panel, so the model gives 3.5 and 1.0 more spare past the nut. Conservative, but the stack needs review.',
+        'WQP518MA terminal sections and sleeve-tab bend not dimensioned (A7 hold); nut and thread pitch UNSOURCED. Washer from a seller table.',
         'Mated socket: Wurth 61201023021 drawing outline (17.38 x 6.0, key 1.0 x 3.70 on either side) with the strain-relief '
         'height scaled (18.2 above the rear); the real cable socket and its key side are unchecked. Cable bend volume and the '
         'M3 standoff are trials or envelopes. See hardware/shared/test/connector/j4-connector.json.',

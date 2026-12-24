@@ -89,9 +89,10 @@ PARAMS = {
         'axis_to_top': (6.0, 'wqp', 'front view, 6 from the axis to the top', 'dimensioned'),
         'axis_to_bottom': (4.5, 'wqp', 'front view, 4.5 from the axis to the bottom (sleeve side)', 'dimensioned'),
         'depth': (9.0, 'wqp', 'side view, body 9', 'dimensioned'),
-        'collar': (1.0, 'wqp', 'side view, 1.00 collar', 'dimensioned'),
-        'collar_d': (6.0, 'wqp', 'side view, 6.00 at the collar', 'dimensioned'),
-        'bushing': (5.5, 'wqp', 'side view, 5.5 bushing including the collar', 'dimensioned'),
+        'collar': (1.0, 'wqp', 'side view, 1.00 step in front of the body; the panel lies on it', 'dimensioned'),
+        'step_w': (8.0, 'wqp', 'front view, step 8 wide', 'dimensioned'),
+        'step_l': (6.0, 'wqp', 'front view, step 6 along the terminals', 'dimensioned'),
+        'bushing': (5.5, 'wqp', 'side view, 5.5 from the body to the end of the thread', 'dimensioned'),
         'thread_d': (6.0, 'wqp', 'side view, thread dia 6', 'dimensioned'),
         'tol': (0.15, 'wqp', 'title block TOLERANCE +/-0.15', 'dimensioned'),
         'terminal_len': (3.5, 'wqp', 'side view, 3.5 terminals behind the body', 'dimensioned'),
@@ -123,7 +124,8 @@ PARAMS = {
     'led-red': {'l': (1.0, 'apg', '1.0', 'dimensioned'), 'w': (0.5, 'apg', '0.5', 'dimensioned'),
                 'h': (0.2, 'apg', 'height 0.2', 'dimensioned')},
     'hardware': {
-        'washer': (0.3, 'trial', 'WQP518MA washer UNSOURCED, A2 trial 0.3', 'trial'),
+        'washer': (0.5, 'trial', 'seller table 0.45 to 0.5, https://ja.aliexpress.com/item/32918722399.html, 6x9x0.5, chosen by the owner', 'trial'),
+        'washer_d': (9.0, 'trial', 'seller table 8.91 to 8.96, same washer', 'trial'),
         'nut': (1.8, 'trial', 'WQP518MA nut UNSOURCED, A2 trial 1.8', 'trial'),
         'nut_d': (8.0, 'trial', 'layout NUT_D trial 8.0', 'trial'),
         'standoff_d': (6.35, 'trial', '3U M3 hex 5.5 AF = 6.35 across corners (trial)', 'trial'),
@@ -260,7 +262,8 @@ def model_features(fp, params=None):
         w = v(g, 'front_w') / 2
         d, c, b = v(g, 'depth'), v(g, 'collar'), v(g, 'bushing')
         f = [feat('body', ('rect', -w, -v(g, 'axis_to_bottom'), w, v(g, 'axis_to_top')), 0, d, 'derived'),
-             feat('collar', ('circle', 0, 0, v(g, 'collar_d')), d, d + c, 'derived'),
+             feat('collar', ('rect', -v(g, 'step_w') / 2, -v(g, 'step_l') / 2, v(g, 'step_w') / 2, v(g, 'step_l') / 2), d, d + c, 'derived',
+                  note='step of 8 x 6, wider than the panel hole'),
              feat('thread', ('circle', 0, 0, v(g, 'thread_d')), d + c, d + b, 'derived'),
              feat('sleeve-tab', ('rect', -v(g, 'sleeve_tab_w') / 2, -v(g, 'axis_to_bottom') - v(g, 'sleeve_tab_drop'),
                                  v(g, 'sleeve_tab_w') / 2, -v(g, 'axis_to_bottom')), 0, v(g, 'sleeve_tab_drop'), 'derived',
@@ -269,8 +272,8 @@ def model_features(fp, params=None):
             f.append(feat(f'terminal-{n}', ('rect', x - sx / 2, y - sy / 2, x + sx / 2, y + sy / 2), -v(g, 'terminal_len'), 0,
                           'envelope', through=True, note='pad copper x 3.5 terminal length envelope (section unproven, A7)'))
         hw = 'hardware'
-        z0 = d + c - 1.0  # panel rear plane in the part frame: the body front face seats on it
-        return f, (z0, v(hw, 'washer'), v(hw, 'nut'), v(hw, 'nut_d'))
+        z0 = d + c  # panel rear plane in the part frame: the panel lies on the step
+        return f, (z0, v(hw, 'washer'), v(hw, 'nut'), v(hw, 'nut_d'), v(hw, 'washer_d'))
     if fp == 'PinHeader_2x05_P2.54mm_Vertical':
         # Pad 1 at the origin, pad 2 at +2.54 x, rows down +y; the insulator is centred on the pin field.
         g = 'pz254v-12-10p'
@@ -404,9 +407,10 @@ def assemble(cfg, board_path, panel_path):
                 g['note'] = f"mounting tab trimmed to {cfg['pot_tab_trim']} past the card rear (assembly step)"
             feats.append(g)
         if hw:  # panel hardware stacked on the jack bushing, in front of the panel: trial envelopes
-            z0, washer, nut, nut_d = hw
+            z0, washer, nut, nut_d, washer_d = hw
+            wide = xform_shape(['circle', 0, 0, washer_d], p['x'], p['y'], p['rot'], p['flipped'])
             ax = xform_shape(['circle', 0, 0, nut_d], p['x'], p['y'], p['rot'], p['flipped'])
-            feats.append(dict(feat('washer', ax, None, None, 'envelope', group='hardware', note='trial 0.3, UNSOURCED'),
+            feats.append(dict(feat('washer', wide, None, None, 'envelope', group='hardware', note='6 x 9 x 0.5, seller table'),
                               zrange=('panel-front', 0.0, washer)))
             feats.append(dict(feat('nut', ax, None, None, 'envelope', group='hardware', note='trial 1.8 x dia 8, UNSOURCED'),
                               zrange=('panel-front', washer, washer + nut)))
@@ -643,12 +647,21 @@ def check(asm):
             if spare_w <= 0:
                 fails.append(f"projection: {p['ref']} thread spare past the nut {spare_w:.3f} at worst")
             if nut_on_thread - tol['panel_t'] - tol['collar'] - tol['seat'] < 0:
-                fails.append(f"projection: {p['ref']} nut would land on the collar at worst")
-            body = next(f for f in p['features'] if f['name'] == 'body')
-            seat_gap = zrange(body, p, asm)[0]
-            proj[p['ref']]['body_front_to_panel_rear'] = round(seat_gap, 3)
+                fails.append(f"projection: {p['ref']} nut would land behind the start of the thread at worst")
+            seat_gap = zrange(next(f for f in p['features'] if f['name'] == 'collar'), p, asm)[0]
+            proj[p['ref']]['step_front_to_panel_rear'] = round(seat_gap, 3)
+            # The step carries the panel at its corners, also when the thread stands at the side of the hole.
+            ax = shape_centre(th['shape'])
+            d_hole = nearest_hole(asm, *ax)['d']
+            lip = math.hypot(pv('wqp518ma', 'step_w'), pv('wqp518ma', 'step_l')) / 2 - d_hole / 2 - (d_hole - pv('wqp518ma', 'thread_d')) / 2 - c['feature_tol']['jack']
+            cover = hw['washer_d'][0] / 2 - d_hole / 2 - (d_hole - pv('wqp518ma', 'thread_d')) / 2
+            proj[p['ref']].update(step_beyond_hole_worst=round(lip, 3), washer_beyond_hole_worst=round(cover, 3))
+            if lip < 0.5 - EPS:
+                fails.append(f"seat: {p['ref']} step reaches only {lip:.3f} over the edge of its hole")
+            if cover < 0.1 - EPS:
+                fails.append(f"seat: {p['ref']} washer covers its hole by only {cover:.3f}")
             if abs(seat_gap) > EPS:
-                fails.append(f"seat: {p['ref']} body front is {seat_gap:.3f} from the panel rear (must seat on it)")
+                fails.append(f"seat: {p['ref']} step is {seat_gap:.3f} from the panel rear (the panel must lie on it)")
     rep['projection'] = proj
     # 8. depth, nominal and worst (worst adds seat, board and the governing feature's own tolerance)
     def deepest(harness):

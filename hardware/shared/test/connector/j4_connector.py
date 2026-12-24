@@ -94,12 +94,12 @@ VARIANTS = {
     'tzdm-ao-1u': dict(board=ROOT / 'hardware/tzdm-ao-1u/cad/tzdm-ao-1u.kicad_pcb',
                        sch=ROOT / 'hardware/tzdm-ao-1u/cad/tzdm-ao-1u.kicad_sch',
                        panel=(100.0, 100.0, 170.8, 139.65), hp=14,
-                       socket_bounds=(100.0, 108.575, 170.8, 131.075), seat_z=9.0, pot_tab_trim=2.0, seat_tol=0.15,
+                       socket_bounds=(100.0, 108.575, 170.8, 131.075), seat_z=10.0, pot_tab_trim=2.0, seat_tol=0.15,
                        opening='Intellijel 1U rail opening 22.5; the card (21.6) is 0.45 inside each lip'),
     'tzdm-ao-3u': dict(board=ROOT / 'hardware/tzdm-ao-3u/cad/tzdm-ao-3u.kicad_pcb',
                        sch=ROOT / 'hardware/tzdm-ao-3u/cad/tzdm-ao-3u.kicad_sch',
                        panel=(100.0, 40.0, 120.0, 168.5), hp=4,
-                       socket_bounds=(100.0, 50.25, 120.0, 158.25), seat_z=9.0, pot_tab_trim=None, seat_tol=0.30,
+                       socket_bounds=(100.0, 50.25, 120.0, 158.25), seat_z=10.0, pot_tab_trim=None, seat_tol=0.30,
                        opening='Eurorack 3U: 4HP panel 20.00 actual on a 20.32 pitch'),
 }
 

@@ -176,7 +176,7 @@
 				)
 			)
 		)
-		(property "Value" "M3 hex standoff 9.0 mm (board only)"
+		(property "Value" "M3 hex standoff 10.0 mm (board only)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)

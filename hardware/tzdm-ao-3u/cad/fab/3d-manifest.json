@@ -6,7 +6,7 @@
   ],
   "glb": "tzdm-ao-3u-card.glb",
   "glb_bytes": 5912364,
-  "glb_sha256": "54c16851b9f92567444079ad9e9c46137882a629da6f3bc80460acfe8a3e1ca5",
+  "glb_sha256": "da57ee49ad92c63524f419c242a10dfac8a921d618afad91812757022713f684",
   "parts_without_3d_model": [
    "C1",
    "C10",
@@ -84,7 +84,7 @@
    "U6"
   ],
   "source": "tzdm-ao-3u.kicad_pcb",
-  "source_sha256": "59b38d1f3e522eabf110fcbbc37d168c752e8b527c8e39d2feddbc938c9418e4",
+  "source_sha256": "59e10c9db221b7259a46ac5feb141209223dd886548bbb3ff33bc93bf679fc9a",
   "step": "tzdm-ao-3u-card.step",
   "step_bytes": 6904579,
   "step_sha256": "f6786189ebdf661833cf88833d738c8a762f59050f394fc4ed00fa30dd6a9087",
@@ -95,7 +95,7 @@
    "--include-soldermask",
    "--include-silkscreen"
   ],
-  "viewer_glb_sha256": "bfbdc3ab996681f0d7f597abe0420936c558751e2c6f7c5a361d74931c45dbb0"
+  "viewer_glb_sha256": "7479de8682080faf5274c14843d1b934f788c6bb9de90bbfd1fd9023eb3569c9"
  },
  "panel": {
   "full_options": [
@@ -103,19 +103,19 @@
    "--include-zones"
   ],
   "glb": "tzdm-ao-3u-panel.glb",
-  "glb_bytes": 47316,
-  "glb_sha256": "6d3f196064aa03595962554a986514dda60de20141027abfa9b31716e413f28b",
+  "glb_bytes": 47228,
+  "glb_sha256": "b7dd0672642e9e339972ca6371c18bf2137193ce82700e17e75ccf26a89f5753",
   "parts_without_3d_model": [],
   "source": "tzdm-ao-3u-panel.kicad_pcb",
-  "source_sha256": "f2da5ce4b05b3d05c34a7ae805a3ff067e699cec5a74bb14a94e7635ef5dd40e",
+  "source_sha256": "bc92b858485d06d595aa906c2b4669ad29027e86b82c4cd34143d91b6dd2e517",
   "step": "tzdm-ao-3u-panel.step",
   "step_bytes": 34686,
-  "step_sha256": "90b89d53ba9e1b4ef997b412143bb5750d6413ae3ba375f3cb8f6dc50c349bdf",
+  "step_sha256": "b1766e581f8d4638c5b28b4a42c1e3ca31c655bc624982956a6e3cea5473f124",
   "viewer_glb": "3d/tzdm-ao-3u-panel-viewer.glb",
-  "viewer_glb_bytes": 170372,
+  "viewer_glb_bytes": 168884,
   "viewer_glb_options": [
    "panel_files.py"
   ],
-  "viewer_glb_sha256": "bfb2fb58c6da89aef9a25ee8c0c0af4e9bedef3de127410ac0ae448689799515"
+  "viewer_glb_sha256": "bca64bb38c9e38d73c55db2e0d687fd7e6e2f2d62d2c231c24eb24263b5849f8"
  }
 }
