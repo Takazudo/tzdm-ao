@@ -22,7 +22,8 @@ import pcbnew
 
 sys.dont_write_bytecode = True
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE))
+sys.path[:0] = [str(HERE), str(HERE.parents[2] / 'shared/gen')]
+import jack_pads  # noqa: E402
 import layout as L  # noqa: E402
 from preroutes import keepouts, part_keepouts  # noqa: E402
 from kutil import mm, pt, frame, dim, npth_footprint, normalize, text  # noqa: E402
@@ -87,7 +88,7 @@ HINTS = {
 # and its D1/D2 edge (IN_PROT, CV_PROT) faces U1.
 # U4 keeps pins 5-8 facing U5: its CLIP_N / REFN5 stubs in preroutes.py are written for that.
 FIXED_ROT = {'U5': 180, 'U4': 90}
-REVISION = 'A24'
+REVISION = 'A25'
 STEP = 0.25
 GAP = 0.02
 EDGE = 0.25      # B courtyard to card edge
@@ -197,6 +198,8 @@ def build(netlist, mutate=None):
                     at = p.GetFPRelativePosition()
                     p.SetFPRelativePosition(pcbnew.VECTOR2I(mm(L.LUG_X_SESSION) * (1 if at.x > 0 else -1), at.y))
                     p.SetSize(pcbnew.VECTOR2I(mm(L.LUG_W_SESSION), p.GetSize().y))
+        if name == jack_pads.FP:
+            jack_pads.change(fp, to_session=True)
         fp.SetFPIDAsString(f'{lib}:{name}')
         fp.SetReference(ref)
         fp.SetValue(c['value'])

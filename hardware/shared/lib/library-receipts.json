@@ -1,11 +1,12 @@
 {
   "osc_commit": "d999b9294e7f78d4cff384ba3511597bba7894d7",
+  "central_commit": "70f7b1be24107650977f50a60f91b6d41b603843",
   "kicad": "10.0.9",
   "symbols": [
     {
-      "symbol": "WQP518MA",
-      "from": "osc:WQP518MA",
-      "source_file_sha256": "0b51ff7f153d11413e8ff073426f4adfc92c5c9c3bc1356f6f97d0f0f0f34197"
+      "symbol": "PJ301CM",
+      "from": "central:PJ301CM",
+      "source_file_sha256": "d4b58b979c27fb46516cf642e64c9895b140e1aa42c5e3742135ed145b174ac7"
     },
     {
       "symbol": "XL-1005UWC",
@@ -125,11 +126,11 @@
       ]
     },
     {
-      "footprint": "Jack_3.5mm_QingPu_WQP518MA",
-      "from": "osc:Jack_3.5mm_QingPu_WQP518MA",
-      "source_sha256": "51a6cc131190b3b1f7f9aa925d4ce08e05a796f62dc8c00d3a89086354b80a20",
+      "footprint": "Jack_3.5mm_HOAUC_PJ301CM",
+      "from": "central:Jack_3.5mm_HOAUC_PJ301CM",
+      "source_sha256": "54e98d358efac0b91c049ef4975e6bb1cbdffc0bea6418643366aabb75af535e",
       "models": [
-        "${KIPRJMOD}/../../shared/lib/tzdm-ao.3dshapes/Jack_3.5mm_QingPu_WQP518MA.wrl"
+        "${KIPRJMOD}/../../shared/lib/tzdm-ao.3dshapes/Jack_3.5mm_HOAUC_PJ301CM.wrl"
       ]
     },
     {
@@ -309,10 +310,6 @@
       "sha256": "099f76e52198655010867ac38b604f41bcb2cff53ea5bd7e440b8b93b2b92d32"
     },
     {
-      "model": "Jack_3.5mm_QingPu_WQP518MA.wrl",
-      "sha256": "da96487f1d0c1daf0433d20b1992dd7009cda51a0c2ebef3819dd26fa2c0b655"
-    },
-    {
       "model": "LED0402-Kingbright-Red.wrl",
       "sha256": "6a109b4dfed83ee0ef076f88aae38c0d37a915cd56b9b31d53a7e830ae8fd18f"
     },
@@ -323,6 +320,10 @@
     {
       "model": "PTV09A-4020F.wrl",
       "sha256": "24a986336911e221acec40227a58a2df02e364e367cc5bcc049ae6542db447df"
+    },
+    {
+      "model": "Jack_3.5mm_HOAUC_PJ301CM.wrl",
+      "sha256": "13794325b3f546cab451a4fc432f7fa0f6c3dc505f80bd2171d8a48e0364e3d5"
     }
   ]
 }

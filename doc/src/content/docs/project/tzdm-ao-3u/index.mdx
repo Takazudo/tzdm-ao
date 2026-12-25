@@ -4,7 +4,7 @@ description: "Eurorack 3U at 4HP: routed four-layer card, black aluminium panel,
 sidebar_position: 4
 ---
 
-One [shared channel](/docs/architecture/overview/) on ±12 V. **Unverified · physical hold**. Card revision A24 (title block and silk "A24"), routed and DRC-clean, with fab data for review. Nothing is ordered, fitted or bench-proven. [Parts list (BOM)](/docs/project/tzdm-ao-3u/bom/)
+One [shared channel](/docs/architecture/overview/) on ±12 V. **Unverified · physical hold**. Card revision A25 (title block and silk "A25"), routed and DRC-clean, with fab data for review. Nothing is ordered, fitted or bench-proven. [Parts list (BOM)](/docs/project/tzdm-ao-3u/bom/)
 
 ## 4HP selected: 2HP is 2.55 mm short and 3HP did not route
 
@@ -26,6 +26,10 @@ At 2HP the pot courtyard margin to the card edge is −2.55 mm per side. 3HP pas
 <img src="/img/tzdm-ao-3u/panel.svg" alt="Front panel of tzdm-ao-3u: white lines run round the parts and along the signal path on black metal" width="100" height="642" style={{ "max-width": "100%", height: "auto" }} />
 
 The panel follows the [style of all tzdm panels](https://tzdm.zudolab.dev/docs/architecture/panels/). Black nuts mark inputs, the red nut the output. Lines and names are drawn from the part positions, so the panel follows when parts move. **No panel has been made**; [open points for the panel maker](https://tzdm.zudolab.dev/docs/architecture/panels/#open-before-a-panel-is-ordered).
+
+## A25: new jack, HOAUC HYCW-PJ301CM-146B
+
+The pins of the new jack are 0.1 to 0.4 mm away from those of the Qingpu WQP518MA. The holes moved with them, and eight nets have new tracks beside J1, J2 and J3. No part moved and no via was added.
 
 ## A24: pot slots corrected, pots with a centre click
 
@@ -59,11 +63,11 @@ A18 moved U1 next to J1–J3 and re-routed the card ([#40](https://github.com/Ta
 
 Both A16 J4 end-stop zones are now clear, and the silk adds a RED STRIPE legend beside J4. Images: [U1 area before and after](https://github.com/Takazudo/tzdm-ao/blob/a88ad1f1ffccf3c2e1b212bdb3da1163dd89e0db/hardware/tzdm-ao-3u/cad/drawings/a18/before-after-u1-area.png) · [protected input nets before and after](https://github.com/Takazudo/tzdm-ao/blob/a88ad1f1ffccf3c2e1b212bdb3da1163dd89e0db/hardware/tzdm-ao-3u/cad/drawings/a18/before-after-nets.png)
 
-## 3D view: the A24 assembly with drawing-derived pots, jacks and header
+## 3D view: the A25 assembly with drawing-derived pots, jacks and header
 
 <iframe src="/viewer/tzdm-ao-3u/" title="tzdm-ao-3u interactive 3D viewer" loading="lazy" width="100%" height="760" style={{ border: "0", display: "block" }} />
 
-The viewer opens on the A24 assembly: the card from KiCad, the black panel with its print, the PTV09A-4225F pots, WQP518MA jacks, PZ254V-12-10P header and 0402 lamps built from their manufacturer drawings, every passive, diode, transistor and IC as its generic KiCad library package model, and the M3 standoff and the mated socket as labelled envelopes. None of these are manufacturer models, and the fit checks still use the courtyard envelopes; scaled dimensions are listed as holds, and the model is a fit-check aid, not fit proof. The card-and-panel view shows the plain KiCad card with pads, mask and silkscreen, and the panel 10.0 mm in front of its face. Nothing is downloaded until you press **Load 3D model**. The viewer recomputes each file's SHA-256 and refuses one that differs from the hash pinned at build time. Without WebGL it shows the KiCad renders. [Open the larger viewer](/viewer/tzdm-ao-3u/)
+The viewer opens on the A25 assembly: the card from KiCad, the black panel with its print, the PTV09A-4225F pots, HYCW-PJ301CM-146B jacks, PZ254V-12-10P header and 0402 lamps built from their manufacturer drawings, every passive, diode, transistor and IC as its generic KiCad library package model, and the M3 standoff and the mated socket as labelled envelopes. None of these are manufacturer models, and the fit checks still use the courtyard envelopes; scaled dimensions are listed as holds, and the model is a fit-check aid, not fit proof. The card-and-panel view shows the plain KiCad card with pads, mask and silkscreen, and the panel 10.0 mm in front of its face. Nothing is downloaded until you press **Load 3D model**. The viewer recomputes each file's SHA-256 and refuses one that differs from the hash pinned at build time. Without WebGL it shows the KiCad renders. [Open the larger viewer](/viewer/tzdm-ao-3u/)
 
 ## Depth: 19.3 mm bare, 39.0 mm installed (nominal)
 

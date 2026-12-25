@@ -2,48 +2,6 @@
  "errors": [],
  "placements": {
   "tzdm-ao-1u": {
-   "J1": {
-    "at": [
-     109.5,
-     114.608
-    ],
-    "rotation": 90.0,
-    "pads": {
-     "S": {
-      "world": [
-       103.02,
-       114.608
-      ],
-      "net": "/AO/AGND",
-      "drill": [
-       "round",
-       1.22
-      ]
-     },
-     "T": {
-      "world": [
-       114.42,
-       114.608
-      ],
-      "net": "/AO/IN_TIP",
-      "drill": [
-       "round",
-       1.43
-      ]
-     },
-     "TN": {
-      "world": [
-       106.12,
-       114.608
-      ],
-      "net": "unconnected-(J1-Tip-normal-PadTN)",
-      "drill": [
-       "round",
-       1.42
-      ]
-     }
-    }
-   },
    "J3": {
     "at": [
      164.2,
@@ -54,34 +12,34 @@
      "S": {
       "world": [
        164.2,
-       113.02
+       113.25
       ],
       "net": "/AO/AGND",
       "drill": [
        "round",
-       1.22
+       1.2
       ]
      },
      "T": {
       "world": [
        164.2,
-       124.42
+       124.0
       ],
       "net": "/AO/OUT_TIP",
       "drill": [
        "round",
-       1.43
+       1.4
       ]
      },
      "TN": {
       "world": [
        164.2,
-       116.12
+       116.0
       ],
       "net": "unconnected-(J3-Tip-normal-PadTN)",
       "drill": [
        "round",
-       1.42
+       1.4
       ]
      }
     }
@@ -95,35 +53,77 @@
     "pads": {
      "S": {
       "world": [
-       103.02,
+       103.25,
        125.042
       ],
       "net": "/AO/AGND",
       "drill": [
        "round",
-       1.22
+       1.2
       ]
      },
      "T": {
       "world": [
-       114.42,
+       114.0,
        125.042
       ],
       "net": "/AO/OFFSET_TIP",
       "drill": [
        "round",
-       1.43
+       1.4
       ]
      },
      "TN": {
       "world": [
-       106.12,
+       106.0,
        125.042
       ],
       "net": "unconnected-(J2-Tip-normal-PadTN)",
       "drill": [
        "round",
-       1.42
+       1.4
+      ]
+     }
+    }
+   },
+   "J1": {
+    "at": [
+     109.5,
+     114.608
+    ],
+    "rotation": 90.0,
+    "pads": {
+     "S": {
+      "world": [
+       103.25,
+       114.608
+      ],
+      "net": "/AO/AGND",
+      "drill": [
+       "round",
+       1.2
+      ]
+     },
+     "T": {
+      "world": [
+       114.0,
+       114.608
+      ],
+      "net": "/AO/IN_TIP",
+      "drill": [
+       "round",
+       1.4
+      ]
+     },
+     "TN": {
+      "world": [
+       106.0,
+       114.608
+      ],
+      "net": "unconnected-(J1-Tip-normal-PadTN)",
+      "drill": [
+       "round",
+       1.4
       ]
      }
     }
@@ -140,34 +140,34 @@
      "S": {
       "world": [
        110.0,
-       97.52
+       97.75
       ],
       "net": "/AO/AGND",
       "drill": [
        "round",
-       1.22
+       1.2
       ]
      },
      "T": {
       "world": [
        110.0,
-       108.92
+       108.5
       ],
       "net": "/AO/IN_TIP",
       "drill": [
        "round",
-       1.43
+       1.4
       ]
      },
      "TN": {
       "world": [
        110.0,
-       100.62
+       100.5
       ],
       "net": "unconnected-(J1-Tip-normal-PadTN)",
       "drill": [
        "round",
-       1.42
+       1.4
       ]
      }
     }
@@ -182,34 +182,34 @@
      "S": {
       "world": [
        110.0,
-       117.52
+       117.75
       ],
       "net": "/AO/AGND",
       "drill": [
        "round",
-       1.22
+       1.2
       ]
      },
      "T": {
       "world": [
        110.0,
-       128.92
+       128.5
       ],
       "net": "/AO/OFFSET_TIP",
       "drill": [
        "round",
-       1.43
+       1.4
       ]
      },
      "TN": {
       "world": [
        110.0,
-       120.62
+       120.5
       ],
       "net": "unconnected-(J2-Tip-normal-PadTN)",
       "drill": [
        "round",
-       1.42
+       1.4
       ]
      }
     }
@@ -224,56 +224,45 @@
      "S": {
       "world": [
        110.0,
-       137.52
+       137.75
       ],
       "net": "/AO/AGND",
       "drill": [
        "round",
-       1.22
+       1.2
       ]
      },
      "T": {
       "world": [
        110.0,
-       148.92
+       148.5
       ],
       "net": "/AO/OUT_TIP",
       "drill": [
        "round",
-       1.43
+       1.4
       ]
      },
      "TN": {
       "world": [
        110.0,
-       140.62
+       140.5
       ],
       "net": "unconnected-(J3-Tip-normal-PadTN)",
       "drill": [
        "round",
-       1.42
+       1.4
       ]
      }
     }
    }
   }
  },
- "coupon": {
-  "R0": "ok",
-  "R3": "ok",
-  "SR1": "radial",
-  "R1": "ok",
-  "ST1": "ok",
-  "SR2": "radial",
-  "C0": "ok",
-  "R2": "ok",
-  "ST2": "ok"
- },
  "mutations": [
   {
-   "mutation": "library T drill 1.43 -> 1.30",
+   "mutation": "library T drill 1.4 -> 1.3",
    "rejected": true,
-   "first_error": "library T: drill ('round', 1.3), held ('round', 1.43)"
+   "first_error": "library T: drill ('round', 1.3), held ('round', 1.4)"
   },
   {
    "mutation": "library TN drill round -> radial slot 0.9 x 1.8",
@@ -283,17 +272,17 @@
   {
    "mutation": "library S and T pad names swapped",
    "rejected": true,
-   "first_error": "library T: at (0.0, -6.48), expected (0, 4.92) in the barrel-axis frame (drawing pin 3)"
+   "first_error": "library T: at (0.0, -6.25), expected (0, 4.5) in the barrel-axis frame (drawing pin 3)"
   },
   {
    "mutation": "library TN moved 0.2 mm",
    "rejected": true,
-   "first_error": "library TN: at (0.0, -3.18), expected (0, -3.38) in the barrel-axis frame (drawing pin 2)"
+   "first_error": "library TN: at (0.0, -3.3), expected (0, -3.5) in the barrel-axis frame (drawing pin 2)"
   },
   {
-   "mutation": "1U J1 T drill 1.43 -> 1.30 (placement only)",
+   "mutation": "1U J1 T drill 1.4 -> 1.3 (placement only)",
    "rejected": true,
-   "first_error": "tzdm-ao-1u J1 T: drill ('round', 1.3), held ('round', 1.43)"
+   "first_error": "tzdm-ao-1u J1 T: drill ('round', 1.3), held ('round', 1.4)"
   },
   {
    "mutation": "3U J2 T slot rotated radial",
@@ -318,7 +307,7 @@
   {
    "mutation": "3U J3 TN pad shifted off the axis line",
    "rejected": true,
-   "first_error": "tzdm-ao-3u J3 TN: at (0.25, -3.38), expected (0, -3.38) in the barrel-axis frame (drawing pin 2)"
+   "first_error": "tzdm-ao-3u J3 TN: at (0.25, -3.5), expected (0, -3.5) in the barrel-axis frame (drawing pin 2)"
   }
  ],
  "result": "PASS"

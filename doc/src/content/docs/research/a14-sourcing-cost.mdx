@@ -8,6 +8,21 @@ This is an engineering study for [A14](https://github.com/Takazudo/tzdm-ao/issue
 
 The reproducible data lives in `verification/sourcing/`. `catalog_fetch.py` takes the dated catalogue, published-fee and TI-lifecycle snapshot (`catalog.json`). `policy.json` holds the authored roles, candidates and verdicts. The offline `cost.py` writes the [full report](https://github.com/Takazudo/tzdm-ao/blob/main/verification/sourcing/cost.md) and `cost.json`, and CI runs `cost.py --check` and `test_cost.py`.
 
+## A25 fitted a jack that JLCPCB stocks
+
+J1, J2 and J3 are now HOAUC HYCW-PJ301CM-146B C56407603, an Extended part. JLCPCB showed 150 in stock on 2026-12-25, so the jack now has a price and the totals are higher than in A24. The old jack, Qingpu WQP518MA, had no stock and no price. An order of 25 + 25 boards needs 156 jacks, more than the stock, so its price is not in that total. The other prices are the ones of the sections below.
+
+| BOM | Order | Known total | Known per target board | Unavailable items |
+|---|---|---|---|---|
+| Current | 1U, 5 boards | \$405.62 | \$81.12 | 7 |
+| Current | 3U, 5 boards | \$359.85 | \$71.97 | 7 |
+| Current | Combined, 5 + 5 | \$643.69 | \$64.37 | 8 |
+| Current | Combined, 25 + 25 | \$2,117.56 | \$42.35 | 9 |
+| SOIC (rejected) | 1U, 5 boards | \$284.45 | \$56.89 | 7 |
+| SOIC (rejected) | 3U, 5 boards | \$258.88 | \$51.78 | 7 |
+| SOIC (rejected) | Combined, 5 + 5 | \$432.94 | \$43.29 | 8 |
+| SOIC (rejected) | Combined, 25 + 25 | \$1,196.49 | \$23.93 | 9 |
+
 ## A24 fitted pots with a centre click, which JLCPCB does not stock
 
 RV1 and RV2 are now Bourns PTV09A-4225F-B103 C5440403. ATTEN and OFFSET have their zero in the middle, so they need a centre click. JLCPCB showed stock 0 on 2026-12-24, so its price does not count in the known total. The totals are lower only because of that. The pot without a click, PTV09A-4025F-B103 C7262626, fits the same holes and stays as the fallback. The other prices are the ones of 2026-12-21.

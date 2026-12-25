@@ -44,6 +44,7 @@ Lamp and lampdrv keep 0.50 to sense and to refcore, set as class-to-class rules.
 - **Soft-start drain copper** (`route.py` `FET_COPPER`, A22). An F.Cu zone on POS_SOFT around Q1 and on NEG_SOFT around Q2, solid-connected to the drain pad. It fills only the copper left free after routing: 8.1 and 5.2 mm².
 
 - **LUG_FIXUPS** (`route.py`, A24). The session was routed with the mounting slots of RV2 at ±5.3 from the axis; the Bourns drawing gives ±4.4. `correct_lugs` moves the slots, drops the ten or so tracks in their way, and LUG_FIXUPS joins ATTEN_SJ, IN_BUFFER and ATTEN_G again. The placement did not change.
+- **JACK_FIXUPS** (`route.py`, A25). The session was routed with the pins of the first jack, the Qingpu WQP518MA. `gen_board.py` places those pads (`hardware/shared/gen/jack_pads.py`), `correct_jacks` moves them to the pins of the HOAUC PJ-301CM and drops the tracks and vias in the way, and JACK_FIXUPS joins the eight nets again.
 
 ## Result (4HP, A22)
 

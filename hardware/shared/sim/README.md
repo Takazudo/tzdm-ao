@@ -30,7 +30,8 @@ failure at 12.0 V; that predates A20 (it fails the same way on `main` 1b11acf).
   4×100 kΩ) become one element per isolated resistor, named `RN2_1` … from the data-sheet pin pairs (1-4/2-3 and
   1-8/2-7/3-6/4-5); the gate code finds the ratio elements by the nets they join (`run.RATIO_SIGNS`), never by
   reference number, and stops if the array elements and that table disagree. An unknown part, a connected pot tab, a connected jack TN contact, a REF5050 DNC/TEMP
-  connection or a TMUX pad not on its GND pin raises and stops the run. Pots are two resistors split at the electrical
+  connection or a TMUX pad not on its GND pin raises and stops the run. The make of a jack is not part of the hash (`RECORDED_JACK`): only its contacts reach the simulation. With the
+  A25 jack the hash is equal to the recorded one, so A25 did not need a new run. Pots are two resistors split at the electrical
   fraction; jacks are tip fixtures relative to their sleeve (source with Rs, or R‖C load); J4 is three independent rail
   sources (+raw, AGND, −raw).
 - `bench.py` partitions the derived netlist into a supply bench (J4, SS14, fusible resistors, bulk and local

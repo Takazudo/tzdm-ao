@@ -22,7 +22,7 @@
     "rec-tmux7412frrpr",
     "rec-ss14-e3-61t",
     "rec-apg1005sec-e-t",
-    "rec-wqp518ma",
+    "rec-hycw-pj301cm-146b",
     "rec-pz254v-12-10p",
     "rec-bav199-7-f",
     "rec-cc0603jrnpo9bn100",
@@ -93,11 +93,10 @@
     "src-apg1005sec-e-t-ds",
     "src-apg1005sec-e-t-project",
     "src-apg1005sec-e-t-lcsc",
-    "src-wqp518ma-drawing",
-    "src-wqp518ma-drawing-tayda",
-    "src-wqp518ma-lcsc-listing",
-    "src-wqp518ma-primary-unavailable",
-    "src-wqp518ma-project",
+    "src-hycw-pj301cm-146b-drawing",
+    "src-hycw-pj301cm-146b-primary-unavailable",
+    "src-hycw-pj301cm-146b-jlcpcb",
+    "src-hycw-pj301cm-146b-project",
     "src-pz254v-12-10p-drawing",
     "src-pz254v-12-10p-xfcn-drawing",
     "src-pz254v-12-10p-xfcn-product",
@@ -202,9 +201,9 @@
     "src-apg1005sec-e-t-ds",
     "src-apg1005sec-e-t-project",
     "src-apg1005sec-e-t-lcsc",
-    "src-wqp518ma-drawing",
-    "src-wqp518ma-lcsc-listing",
-    "src-wqp518ma-project",
+    "src-hycw-pj301cm-146b-drawing",
+    "src-hycw-pj301cm-146b-jlcpcb",
+    "src-hycw-pj301cm-146b-project",
     "src-pz254v-12-10p-xfcn-drawing",
     "src-pz254v-12-10p-xfcn-product",
     "src-pz254v-12-10p-drawing",
@@ -357,8 +356,8 @@
       "documentKind": "datasheet"
     },
     {
-      "recordId": "rec-wqp518ma",
-      "sourceId": "src-wqp518ma-drawing",
+      "recordId": "rec-hycw-pj301cm-146b",
+      "sourceId": "src-hycw-pj301cm-146b-drawing",
       "documentKind": "drawing"
     },
     {
@@ -450,7 +449,7 @@
   "documentExceptions": [],
   "expect": {
     "records": 39,
-    "sources": 122,
+    "sources": 121,
     "integrationRules": 0,
     "packages": 0
   }

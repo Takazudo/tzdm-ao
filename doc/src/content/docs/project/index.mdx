@@ -4,7 +4,7 @@ description: "One attenuverter and offset channel, routed for Intellijel 1U and 
 sidebar_position: 1
 ---
 
-Takazudo Modular (tzdm) builds the same attenuverter and offset channel in two heights from one [shared schematic](/docs/architecture/overview/). Both boards are at revision A24, routed and pass KiCad DRC. Nothing is ordered or bench-proven, and both stay on **physical hold**.
+Takazudo Modular (tzdm) builds the same attenuverter and offset channel in two heights from one [shared schematic](/docs/architecture/overview/). Both boards are at revision A25, routed and pass KiCad DRC. Nothing is ordered or bench-proven, and both stay on **physical hold**.
 
 **The [tzdm hub](https://tzdm.zudolab.dev/docs/project/) comes first:** it has all modules, their [shared parts](https://tzdm.zudolab.dev/docs/project/catalog/), [shared circuits](https://tzdm.zudolab.dev/docs/architecture/shared-circuits/) and [common rules](https://tzdm.zudolab.dev/docs/architecture/rules/). This site covers only tzdm-ao.
 
@@ -23,6 +23,6 @@ The schematic-derived ngspice run records 28 PASS, 7 REPORT, 0 FAIL and 1 NOT RU
 
 ## Evidence covers 39 inventory lines
 
-The [component catalog](/docs/components/) has one generated record per orderable line. Two lines have open identity or source gaps (WQP518MA, XL-1005UWC; see [A21 identities](/docs/research/a21-part-identities/)), WQP518MA has no LCSC code, and two coded lines were listed at stock 0. The BOM pages list them per board. Five of the 39 lines are the A20 soft-start parts, placed on both boards in A22.
+The [component catalog](/docs/components/) has one generated record per orderable line. Two lines have open identity or source gaps (HYCW-PJ301CM-146B, XL-1005UWC; see [A21 identities](/docs/research/a21-part-identities/)), and two lines were listed at stock 0. The BOM pages list them per board. Five of the 39 lines are the A20 soft-start parts, placed on both boards in A22.
 
 [tzdm hub](https://tzdm.zudolab.dev/) · [AO repository at the merged commit](https://github.com/Takazudo/tzdm-ao/tree/a88ad1f1ffccf3c2e1b212bdb3da1163dd89e0db) · [Decisions](/docs/decisions/)

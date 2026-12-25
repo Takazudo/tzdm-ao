@@ -39,11 +39,11 @@ def pad_span_x(name):
 
 
 POT = 'PTV09A-4020F'
-JACK = 'Jack_3.5mm_QingPu_WQP518MA'
+JACK = 'Jack_3.5mm_HOAUC_PJ301CM'
 POT_CY = courtyard(POT)
 JACK_CY = courtyard(JACK)
 POT_PADS = pad_span_x(POT)
-# Owner-bundle drawing facts (fact-ptv09a-4020f-b103-drawing-4, fact-wqp518ma-body).
+# Owner-bundle drawing facts (fact-ptv09a-4020f-b103-drawing-4, fact-hycw-pj301cm-146b-body).
 POT_BODY, POT_TABS, JACK_BODY, JACK_TOL = 10.0, 11.4, 9.0, 0.15
 EDGE_COPPER = 0.30  # tzdm-ao-3u.kicad_dru edge_clearance (JLC >= 0.2 plus margin)
 KNOB, PLUG, NUT, HEAD = 10.0, 8.0, 8.0, 5.5

@@ -8,22 +8,22 @@
   "jack_body": {
    "nominal": 9.0,
    "tol": 0.15,
-   "source": "WQP518MA owner fact body depth 9, tolerance 0.15 (NEEDS BENCH)"
+   "source": "HOAUC PJ-301CM drawing: body depth 9.00 +/-0.15 (NEEDS BENCH)"
   },
   "jack_bushing": {
-   "nominal": 5.5,
+   "nominal": 5.6,
    "tol": 0.15,
-   "source": "WQP518MA owner fact: 5.5 from the body to the end of the thread, thread M6 4.5 long in front of the step"
+   "source": "HOAUC PJ-301CM drawing: 5.60 +/-0.15 from the body to the end of the thread, thread M6 4.6 long in front of the step"
   },
   "jack_collar": {
    "nominal": 1.0,
    "tol": 0.15,
-   "source": "WQP518MA owner fact: step of 8 x 6 in front of the body; the panel lies on it"
+   "source": "HOAUC PJ-301CM drawing: step of 7.9 x 6.2 in front of the body; the panel lies on it"
   },
   "jack_tail": {
-   "nominal": 3.5,
-   "tol": 0.15,
-   "source": "WQP518MA owner fact terminal length 3.5 from the seating plane"
+   "nominal": 3.3,
+   "tol": 0.2,
+   "source": "HOAUC PJ-301CM drawing: terminal end 12.30 +/-0.20 from the body front, 3.3 behind the body"
   },
   "washer": {
    "nominal": 0.5,
@@ -31,9 +31,9 @@
    "source": "6 x 9 x 0.5, seller table 0.45 to 0.5; https://ja.aliexpress.com/item/32918722399.html"
   },
   "nut": {
-   "nominal": 1.8,
+   "nominal": 1.9,
    "tol": 0.1,
-   "source": "trial (A2); WQP518MA nut UNSOURCED"
+   "source": "HOAUC PJ-301CM drawing: nut 1.90 high; tolerance is a trial"
   },
   "pot_body": {
    "nominal": 6.0,
@@ -90,12 +90,12 @@
   "panel_front": -1.5,
   "board_front": 10.0,
   "board_back": 10.8,
-  "jack_bushing_tip": -4.5,
-  "nut_front": -3.8,
+  "jack_bushing_tip": -4.6,
+  "nut_front": -3.9,
   "pot_body_front": 4.0,
   "pot_shaft_tip": -10.0,
   "led_top": 9.5,
-  "jack_tail_end": 13.5,
+  "jack_tail_end": 13.3,
   "rear_smt": 13.3,
   "ph_top": 19.3,
   "ph_mated": 29.0,
@@ -120,6 +120,6 @@
   "bare_depth_worst": 19.75,
   "installed_depth": 39.0,
   "installed_depth_worst": 42.15,
-  "jack_tail_past_board": 2.7
+  "jack_tail_past_board": 2.5
  }
 }
