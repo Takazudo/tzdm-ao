@@ -6,7 +6,7 @@
   ],
   "glb": "tzdm-ao-3u-card.glb",
   "glb_bytes": 5918188,
-  "glb_sha256": "f9ccc6c81505b8a1a72e7ad2896c054c7f2c6afbab6a8ca09a28e19d444871e9",
+  "glb_sha256": "4be3c534c525c53e80f59c4709cf9a15e7e05043b44e63da12ef5f1ae18c49a2",
   "parts_without_3d_model": [
    "C1",
    "C10",
@@ -87,7 +87,7 @@
   "source_sha256": "2b0913cb844a6660019645bc50169d556c163ef87572e36fda3ecd23ed9a0673",
   "step": "tzdm-ao-3u-card.step",
   "step_bytes": 6922666,
-  "step_sha256": "a504b1fde4c86babe550fb0621a2d675078e60c32bb03857a29410d24dc6246d",
+  "step_sha256": "e844cc534e1a617726c48943394a18433e94b2091fdac1dcc832d21ade444740",
   "viewer_glb": "3d/tzdm-ao-3u-card-viewer.glb",
   "viewer_glb_bytes": 3940452,
   "viewer_glb_options": [
@@ -95,7 +95,7 @@
    "--include-soldermask",
    "--include-silkscreen"
   ],
-  "viewer_glb_sha256": "e95e7574e4a3388db72358bf105726ddb77a9617207ec0e050c25585c1d939ef"
+  "viewer_glb_sha256": "e821d8eff8288fbb57345d3f17c284c258d7c4b39dd4277c458e6f5e5920318b"
  },
  "panel": {
   "full_options": [
@@ -104,18 +104,18 @@
   ],
   "glb": "tzdm-ao-3u-panel.glb",
   "glb_bytes": 47228,
-  "glb_sha256": "8a0c57d20438b91559ae279e68a39058d5bdf7dbf9e39ee6c4c3d7fdfb057976",
+  "glb_sha256": "5c20ebc09574ea8e91fd14884778c1628ce3585c98406b816f7529def7aa6189",
   "parts_without_3d_model": [],
   "source": "tzdm-ao-3u-panel.kicad_pcb",
-  "source_sha256": "bc92b858485d06d595aa906c2b4669ad29027e86b82c4cd34143d91b6dd2e517",
+  "source_sha256": "60b52b7e196a0381ef8d52ffab131d5c1ce2b744a25a833686001caa1307556e",
   "step": "tzdm-ao-3u-panel.step",
   "step_bytes": 34686,
   "step_sha256": "b1766e581f8d4638c5b28b4a42c1e3ca31c655bc624982956a6e3cea5473f124",
   "viewer_glb": "3d/tzdm-ao-3u-panel-viewer.glb",
-  "viewer_glb_bytes": 168884,
+  "viewer_glb_bytes": 168380,
   "viewer_glb_options": [
    "panel_files.py"
   ],
-  "viewer_glb_sha256": "bca64bb38c9e38d73c55db2e0d687fd7e6e2f2d62d2c231c24eb24263b5849f8"
+  "viewer_glb_sha256": "78ccc72835f7af925812a26cd63c523deff7b56ecf971c0ea4272d08e32fc899"
  }
 }
