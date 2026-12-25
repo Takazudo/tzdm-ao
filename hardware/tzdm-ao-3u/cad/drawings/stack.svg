@@ -12,19 +12,19 @@
 <text x="155.2" y="195.2">RV2 shaft</text>
 <rect x="138.0" y="254.2" width="54.0" height="37.8" fill="#334c61" stroke="#163346" stroke-width="0.6"/>
 <rect x="132.0" y="259.6" width="6.0" height="21.6" fill="#5b7485" stroke="#163346" stroke-width="0.6"/>
-<rect x="105.0" y="259.6" width="27.0" height="21.6" fill="#8297a3" stroke="#163346" stroke-width="0.6"/>
+<rect x="104.4" y="259.6" width="27.6" height="21.6" fill="#8297a3" stroke="#163346" stroke-width="0.6"/>
 <text x="136.0" y="274.4">J1</text>
-<rect x="109.2" y="256.0" width="13.8" height="28.8" fill="#b7cad3" stroke="#163346" stroke-width="0.6"/>
+<rect x="108.6" y="256.0" width="14.4" height="28.8" fill="#b7cad3" stroke="#163346" stroke-width="0.6"/>
 <rect x="138.0" y="326.2" width="54.0" height="37.8" fill="#334c61" stroke="#163346" stroke-width="0.6"/>
 <rect x="132.0" y="331.6" width="6.0" height="21.6" fill="#5b7485" stroke="#163346" stroke-width="0.6"/>
-<rect x="105.0" y="331.6" width="27.0" height="21.6" fill="#8297a3" stroke="#163346" stroke-width="0.6"/>
+<rect x="104.4" y="331.6" width="27.6" height="21.6" fill="#8297a3" stroke="#163346" stroke-width="0.6"/>
 <text x="136.0" y="346.4">J2</text>
-<rect x="109.2" y="328.0" width="13.8" height="28.8" fill="#b7cad3" stroke="#163346" stroke-width="0.6"/>
+<rect x="108.6" y="328.0" width="14.4" height="28.8" fill="#b7cad3" stroke="#163346" stroke-width="0.6"/>
 <rect x="138.0" y="398.2" width="54.0" height="37.8" fill="#334c61" stroke="#163346" stroke-width="0.6"/>
 <rect x="132.0" y="403.6" width="6.0" height="21.6" fill="#5b7485" stroke="#163346" stroke-width="0.6"/>
-<rect x="105.0" y="403.6" width="27.0" height="21.6" fill="#8297a3" stroke="#163346" stroke-width="0.6"/>
+<rect x="104.4" y="403.6" width="27.6" height="21.6" fill="#8297a3" stroke="#163346" stroke-width="0.6"/>
 <text x="136.0" y="418.4">J3</text>
-<rect x="109.2" y="400.0" width="13.8" height="28.8" fill="#b7cad3" stroke="#163346" stroke-width="0.6"/>
+<rect x="108.6" y="400.0" width="14.4" height="28.8" fill="#b7cad3" stroke="#163346" stroke-width="0.6"/>
 <rect x="132.0" y="143.3" width="60.0" height="19.8" fill="#bbbbbb" stroke="#163346" stroke-width="0.6"/>
 <text x="196.0" y="157.2">M3 standoff 10.0</text>
 <rect x="196.8" y="233.8" width="51.0" height="45.7" fill="#b74459" stroke="#163346" stroke-width="0.6"/>
@@ -35,13 +35,13 @@
 <text x="20" y="656">panel front Z: -1.50 / -1.60</text>
 <text x="20" y="672">card F face Z: 10.00 / 10.30</text>
 <text x="20" y="688">card B face Z: 10.80 / 11.20</text>
-<text x="20" y="704">THT lead tips Z: 13.50 / 13.90</text>
+<text x="20" y="704">THT lead tips Z: 13.30 / 13.70</text>
 <text x="20" y="720">rear SMD top Z (assumed 2.5): 13.30 / 13.70</text>
 <text x="20" y="736">bare electronics incl. J4 header Z: 19.30 / 19.90</text>
 <text x="20" y="752">installed incl. mated IDC socket and bend Z: 39.00 / 42.30</text>
 <text x="20" y="768">pot shaft beyond panel front: 8.50 / 7.60</text>
 <text x="20" y="784">pot D-flat length (F type): 7.00 / 7.00</text>
-<text x="20" y="800">jack thread beyond panel front: 3.00 / 2.75</text>
+<text x="20" y="800">jack thread beyond panel front: 3.10 / 2.85</text>
 <text x="20" y="816">jack thread spare after washer and nut: 0.70 / 0.35</text>
 <text x="20" y="832">light guide length to white APHHS1005QWF/D top: 11.00 / 11.40</text>
 <text x="20" y="848">light guide length to red APG1005SEC/E-T top: 11.30 / 11.70</text>

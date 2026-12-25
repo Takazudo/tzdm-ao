@@ -1,8 +1,16 @@
 ---
 title: "Next actions"
-description: "Current state at rev A24, remaining evidence gaps and the next task."
+description: "Current state at rev A25, remaining evidence gaps and the next task."
 sidebar_position: 2
 ---
+
+## Rev A25: the jack is now HOAUC HYCW-PJ301CM-146B; physical hold stays
+
+- JLCPCB cancelled the pre-order of the Qingpu WQP518MA on 25 December 2026. The owner chose HOAUC HYCW-PJ301CM-146B (LCSC C56407603) for all tzdm modules. It has the same body, thread and panel gap; its pins are 0.1 to 0.4 mm off, so **a board of an earlier revision does not fit the part**.
+- The holes follow the maker's drawing: 1.4 mm for tip and switch, 1.2 mm for the sleeve. No real jack has been tried in them. The footprint is the master of [tzdm-central](https://tzdm.zudolab.dev/docs/project/catalog/).
+- The parts stay where they were, and the routing is that of A24. New tracks run only round the jack pins: eight nets on the 3U, six on the 1U.
+- JLCPCB can solder the jacks (150 in stock on that day). Look at the stock again before an order.
+- The fit coupon for the old jack is gone; Git has it at `025a59c`.
 
 ## Rev A24: centre-click pots, corrected pot slots, new screw holes; physical hold stays
 
@@ -21,7 +29,7 @@ sidebar_position: 2
 - OPA4197IDR (SOIC-14) is rejected because it does not fit the 3U card at its width. U1–U3 stay OPA4197IPWR.
 - The simulation was re-recorded on the A22 netlist: 28 PASS, 7 REPORT, 0 FAIL and 1 NOT RUN, with every result unchanged.
 - Per board: 103 placements on 39 lines, 6 THT parts and 29 THT joints. The known cost of a combined 5 + 5 order is $674.74 ([A14 sourcing and cost](/docs/research/a14-sourcing-cost/)).
-- A23 cut the usage exports for tzdm-central at the A22 merge (1U `main/a22`, 3U `card/a22`, 103 placements each). The pinned central importer accepts both, with WQP518MA and XL-1005UWC still blocked. Fab data exists for review only. Nothing is ordered.
+- A23 cut the usage exports for tzdm-central at the A22 merge (1U `main/a22`, 3U `card/a22`, 103 placements each). The pinned central importer accepts both, with the jack of that time (WQP518MA) and XL-1005UWC still blocked. Fab data exists for review only. Nothing is ordered.
 
 ## Evidence gaps remain before release
 
@@ -32,15 +40,15 @@ The [holds of all modules](https://tzdm.zudolab.dev/docs/verification/holds/) ar
 | Unpowered isolation, rail loss, missing wiper, open sense and latch: NOT RUN | [Verification](/docs/verification/) |
 | Re-plug within about 100 ms of a J4 dropout still exceeds 150 mA (A15: 1.39 / 3.99 / 0.19 A after 1 / 10 / 100 ms), because the 470 nF gate capacitor keeps the soft-start FET on | [Verification](/docs/verification/) |
 | Soft-start FET SOA and transient thermal impedance are chart readings for 1 in² copper; the placed drain pours are 29.5 mm² (1U) and 8.1 / 5.2 mm² (3U), and the 3U stack uses a 2.0 mm SOT-23 height as a project assumption: NEEDS BENCH | [AO3401A record](/docs/components/records/ao3401a/), [AO3400A record](/docs/components/records/ao3400a/) |
-| Identity or source unresolved in the inventory: WQP518MA and XL-1005UWC (manufacturer documents only as mirrors). A22 replaced 1N4148W and GRM188R71H104KA93D with maker-documented same-land parts ([A21 identities](/docs/research/a21-part-identities/)). J4 pin height above the insulator differs between two copies of the same drawing (6.0 vs 6.1 mm): NEEDS BENCH. | [1U BOM](/docs/project/tzdm-ao-1u/bom/), [3U BOM](/docs/project/tzdm-ao-3u/bom/) |
-| WQP518MA has no LCSC code and stays consigned; ACASA1003U1003P1AT and FRC32C2B2R2JTP are listed at stock 0 (pre-order). A17 replaced BAS16GW-QX, PTV09A-4020F-B103 and RC1210FR-07499RL, and A18 replaced APHHS1005QWF/D with stocked parts. The 2026-12-21 BOM review found no stocked alternative for either pre-order line, so the owner pre-orders them, and replaced KEMET C0603C102J5GACTU at C6 with Samsung CL10C102JB8NNNC C163508 ([A14 sourcing](/docs/research/a14-sourcing-cost/)). On the 2026-12-20 snapshot 93 of 97 SMT placements per board list positive stock; the other four are R1/R2 and RN2/RN3 | BOM pages, `verification/sourcing/sourcing.md` |
+| Identity or source unresolved in the inventory: HYCW-PJ301CM-146B and XL-1005UWC (manufacturer documents only as mirrors). A22 replaced 1N4148W and GRM188R71H104KA93D with maker-documented same-land parts ([A21 identities](/docs/research/a21-part-identities/)). J4 pin height above the insulator differs between two copies of the same drawing (6.0 vs 6.1 mm): NEEDS BENCH. | [1U BOM](/docs/project/tzdm-ao-1u/bom/), [3U BOM](/docs/project/tzdm-ao-3u/bom/) |
+| HYCW-PJ301CM-146B had 150 in stock on 2026-12-25; ACASA1003U1003P1AT and FRC32C2B2R2JTP are listed at stock 0 (pre-order). A17 replaced BAS16GW-QX, PTV09A-4020F-B103 and RC1210FR-07499RL, and A18 replaced APHHS1005QWF/D with stocked parts. The 2026-12-21 BOM review found no stocked alternative for either pre-order line, so the owner pre-orders them, and replaced KEMET C0603C102J5GACTU at C6 with Samsung CL10C102JB8NNNC C163508 ([A14 sourcing](/docs/research/a14-sourcing-cost/)). On the 2026-12-20 snapshot 93 of 97 SMT placements per board list positive stock; the other four are R1/R2 and RN2/RN3 | BOM pages, `verification/sourcing/sourcing.md` |
 | RV1/RV2 centre click: PTV09A-4225F-B103 (C5440403, stock 0) is fitted, but its data sheet does not say how close the click is to the electrical zero. Measure loose samples: NEEDS BENCH | [Bench procedures](/docs/verification/bench-procedures/), [Decisions](/docs/decisions/) |
 | XL-1005UWC (D9/D14/D19) is adopted with a bench hold: the data sheet gives VF only at 20 mA, and visibility at the 0.53 mA lamp current: NEEDS BENCH | [XL-1005UWC record](/docs/components/records/xl-1005uwc-c20613596/) |
 | A22 accepted layout regressions: 1U REF_OUT 27.7 mm (A10 20.6), ATTEN_SJ 17.6 mm with 2 vias (A10 12.6), IN_PROT 22.2 mm (A18 12.3); 3U CV_CLAMP 14.3 mm (A18 8.5), REFN5 lamp-coupled length 13.5 mm (A18 12.1), C11/C15 returns 2.53/2.62 mm | Each variant's `test/routing-attempts.md` or `cad/route/ROUTING.md`, [#57](https://github.com/Takazudo/tzdm-ao/issues/57) |
 | Summing ratio about 43.8 mV against a 35.04 mV allocation; bulk 10 µF effective wording | [A3 passive selection](/docs/research/a3-passive-selection/) |
 | Knobs, jack nuts, light guides, screws and the 3U standoff have no owner record | BOM pages |
 | 1U card stiffness on three jack nuts and LED visibility without guides: NEEDS BENCH | [1U mechanical report](https://github.com/Takazudo/tzdm-ao/blob/a88ad1f1ffccf3c2e1b212bdb3da1163dd89e0db/hardware/tzdm-ao-1u/test/mechanical.md) |
-| WQP518MA hole sizes are held: the drawing callouts are not proven blade sizes; measure jacks from the fitted lot on the fit coupon | `hardware/coupons/wqp518ma-fit/README.md` |
+| Jack holes: they follow the board openings of a drawing copy, and no real jack has been tried in them | `hardware/shared/test/check_jack_footprint.py` |
 | PTV09A housing depth conflict (drawing 6.8 + 1.2 mm vs 6.0 in the depth stacks) and scaled model dimensions are holds; models are previews, not fit proof | Each variant's `test/assembly3d.json` |
 | 1U: 5 of 10 100 nF decouplers within 2.1 mm of their pin and 9 of 10 within 5 mm; signal over tight AGND 68.8 % (79.1 % before the J4 change) | `hardware/tzdm-ao-1u/test/routing-attempts.md` |
 | Panel: 0.90 mm of metal beside the screw slots, print method and tolerances are not confirmed. The 3U jack thread may stand only 0.05 mm past the nut at worst | [Settle with a panel maker](https://tzdm.zudolab.dev/docs/architecture/panels/#open-before-a-panel-is-ordered); check with a real jack |
@@ -48,4 +56,4 @@ The [holds of all modules](https://tzdm.zudolab.dev/docs/verification/holds/) ar
 
 ## Next: measure, then hand release review to Moya
 
-A23 ([#58](https://github.com/Takazudo/tzdm-ao/issues/58)) ran the full verification on the merged A22 revision and cut new usage exports. Before any first prototype order: measure WQP518MA terminals from the fitted lot on the coupon, settle supply for the uncoded WQP518MA line and the two stock-0 lines, record owners for the mechanical accessories, measure center-detent pot samples, and hand release review to Moya. Bench work follows the first build, using the [bench and mechanical procedures](/docs/verification/bench-procedures/).
+A23 ([#58](https://github.com/Takazudo/tzdm-ao/issues/58)) ran the full verification on the merged A22 revision and cut new usage exports. Before any first prototype order: try one real jack in the holes, settle supply for the two stock-0 lines, record owners for the mechanical accessories, measure center-detent pot samples, and hand release review to Moya. Bench work follows the first build, using the [bench and mechanical procedures](/docs/verification/bench-procedures/).

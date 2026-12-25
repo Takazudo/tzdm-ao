@@ -18,7 +18,8 @@ import xml.etree.ElementTree as ET
 
 import pcbnew
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path[:0] = [str(Path(__file__).resolve().parent), str(Path(__file__).resolve().parents[2] / 'shared/gen')]
+import jack_pads  # noqa: E402
 import layout as L  # noqa: E402
 import silk  # noqa: E402
 from kicad_helpers import stamp  # noqa: E402
@@ -84,6 +85,8 @@ def load_fp(name):
                 assert abs(at.x) == mm(L.LUG_X), at
                 p.SetFPRelativePosition(pcbnew.VECTOR2I(mm(L.LUG_X_SESSION) * (1 if at.x > 0 else -1), at.y))
                 p.SetSize(pcbnew.VECTOR2I(mm(L.LUG_W_SESSION), p.GetSize().y))
+    if name == jack_pads.FP:
+        jack_pads.change(fp, to_session=True)
     return fp
 
 

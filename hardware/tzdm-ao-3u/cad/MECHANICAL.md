@@ -50,7 +50,7 @@ Assembly: JLCPCB Standard PCBA is required. It is the only two-sided service, an
 | Installed with a mated 10-pin IDC socket and bend volume (Würth 61201023021 with strain relief 18.2/19.1, scaled; bend trial 10/12) | 39.0 | 42.3 |
 | Pot shaft beyond panel front (L 20 ±0.5) | 8.5 | 7.6 |
 | Jack thread beyond panel front (4.5 ±0.15) | 3.0 | 2.75 |
-| Thread spare after the 0.5 washer and a 1.8 nut (assumed) | 0.7 | 0.35 |
+| Thread spare after the 0.5 washer and a 1.9 nut (HOAUC drawing) | 0.7 | 0.35 |
 | Light guide length, white / red lamp (0.5 / 0.2 high) | 11.0 / 11.3 | 11.4 / 11.7 |
 | Radial: pot shaft in Ø6.8 | 0.40 | 0.15 |
 | Radial: jack thread in Ø7.0 | 0.50 | 0.175 |
@@ -67,7 +67,7 @@ Rails: no Doepfer source gives rail lip dimensions. A2's 0.15 lip uncertainty is
 
 `/usr/bin/python3 hardware/tzdm-ao-3u/cad/gen/assembly3d.py` builds `cad/assembly/tzdm-ao-3u-assembly.glb` (card, panel and part models) and `cad/assembly/manifest.json` from the card and panel files it is given (`--board`, `--panel`). `--check` rebuilds in a temp directory and requires byte equality. The outputs live outside `cad/fab/` because `gen/fab.py` replaces that directory as a whole. `gen/build.sh` runs it last. The geometry and checks are shared with 1U in `hardware/shared/gen/model_geometry.py`; receipts are in `circuit/cad-receipts/geom-*.receipt.json`.
 
-- **Drawing-derived:** PTV09A housing, front plate and D-shaft; WQP518MA body, step, M6 thread and sleeve tab; the PZ254V-12-10P insulator, pins and tails; the 0402 LEDs. Their dimensions and sources are listed in `hardware/tzdm-ao-1u/test/mechanical.md`.
+- **Drawing-derived:** PTV09A housing, front plate and D-shaft; PJ-301CM jack body, step, M6 thread and sleeve tab; the PZ254V-12-10P insulator, pins and tails; the 0402 LEDs. Their dimensions and sources are listed in `hardware/tzdm-ao-1u/test/mechanical.md`.
 - **Labelled envelopes:** every other part (courtyard × sourced or class height), through-card leads, the MH1 M3 standoff (Ø6.35 across corners, 10.0), trial jack nuts, washers 6 × 9 × 0.5, the mated 10-pin IDC socket (Würth 61201023021 outline, key drawn on both sides, strain-relief height scaled) and the trial bend volume.
 
 | Check | Result |
@@ -87,11 +87,11 @@ Negative cases, each rejected: jack shifted 0.3, pot shifted 0.5, LED shifted 0.
 Holds:
 
 - **PTV09A depth.** The drawing's side view gives 6.8 + 1.2 lugs from the seating face. `check_board.py` and `stack.py` use the vertical "6.0 ± 0.5" as the depth (pot front 4.0 behind the panel). The model leaves 2.0 to the panel rear.
-- Scaled or trial: PTV09A body bottom, front-plate height and lead tips; WQP518MA nut and terminal sections; IDC socket strain-relief height (scaled) and the real cable's socket; bend volume; standoff size. The PZ254V drawing is an LCSC-hosted mirror, so its dimensions are NEEDS BENCH.
+- Scaled or trial: PTV09A body bottom, front-plate height and lead tips; IDC socket strain-relief height (scaled) and the real cable's socket; bend volume; standoff size. The PZ254V drawing is an LCSC-hosted mirror, so its dimensions are NEEDS BENCH.
 - The front M3 screw, knobs and light guides are not modelled.
 
 ## Open before release
 
 - The shared WRL models are still not usable for fit (the pot WRL is a box centred on the board plane, the jack WRL a box on the bushing axis), and stock STEP models are not installed, so 64 card parts export without a model (`fab/3d-manifest.json`). The assembly preview above uses drawing-derived geometry instead; it is a check aid, not fit proof.
-- Not yet sourced: SS14 (SMA) body height (rear depth assumes 2.5), WQP518MA nut and thread pitch, M3 head size, standoff and light-guide parts.
+- Not yet sourced: SS14 (SMA) body height (rear depth assumes 2.5), jack thread pitch, M3 head size, standoff and light-guide parts.
 - The Bourns 1.8 × 2.2 recommended tab slot must run along Y. Run along X, the pad span grows to 13.4. That was negative at 3HP; at 4HP it has margin, but the Y slot is kept.

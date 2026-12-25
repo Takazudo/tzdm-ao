@@ -17,17 +17,17 @@ sys.path.insert(0, str(HERE))
 import layout as L  # noqa: E402
 
 T_PANEL = (L.PANEL_T, 0.10)   # 1.5 aluminium sheet; the tolerance is a trial value until the panel maker is chosen
-SEAT = (L.CARD_SEAT_Z, 0.30)  # jack body 9.0 and step 1.0, +/-0.15 (WQP drawing) plus seating, A2 allowance
+SEAT = (L.CARD_SEAT_Z, 0.30)  # jack body 9.0 and step 1.0, +/-0.15 (HOAUC drawing) plus seating, A2 allowance
 T_CARD = (L.CARD_T, 0.10)     # JLCPCB < 1.0 mm: +/-0.1
 PH_H = 8.5                    # PZ254V-12-10P insulator 2.5 + pins 6.0 (fact-pz254v-12-10p-body)
 PH_ALLOW = 0.2                # pin length tolerance +/-0.20 (XFCN drawing)
 MATE, MATE_W = 18.2, 19.1     # Wurth 61201023021 mated top: 2.5 + 6.9 + 8.8 scaled strain relief (src-61201023021-ds)
 BEND, BEND_W = 10.0, 12.0     # A2 cable bend / strain relief volume
-LEAD = 2.7                    # WQP terminal 3.5 minus 0.8 card
+LEAD = 2.5                    # jack terminal 3.3 minus 0.8 card
 REAR_SMD = 2.5                # assumed: SS14 SMA body height is not in the owner bundle
 SHAFT, SHAFT_TOL = 20.0, 0.5  # PTV09A-4020F shaft length datum
-THREAD, THREAD_TOL = 4.5, 0.15  # in front of the step, so from the panel back
-NUT, NUT_TOL, WASHER = 1.8, 0.10, 0.5  # trial nut (no source); washer 6 x 9 x 0.5: https://ja.aliexpress.com/item/32918722399.html
+THREAD, THREAD_TOL = 4.6, 0.15  # in front of the step, so from the panel back
+NUT, NUT_TOL, WASHER = 1.9, 0.10, 0.5  # nut 1.90 by the HOAUC drawing, tolerance a trial; washer 6 x 9 x 0.5: https://ja.aliexpress.com/item/32918722399.html
 LED_H = {'white APHHS1005QWF/D': 0.5, 'red APG1005SEC/E-T': 0.2}
 
 

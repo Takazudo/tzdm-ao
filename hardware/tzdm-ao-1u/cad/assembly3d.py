@@ -7,7 +7,7 @@
 
 Needs KiCad's python (pcbnew reads the board and panel) and trimesh. The part geometry, its sources and fidelity
 labels, the board/panel transforms and every check live in hardware/shared/gen/model_geometry.py; this file holds
-only the 1U constants. Drawing-derived models: PTV09A, WQP518MA, PZ254V-12-10P, both LEDs. Everything else is a
+only the 1U constants. Drawing-derived models: PTV09A, PJ-301CM jack, PZ254V-12-10P, both LEDs. Everything else is a
 labelled envelope (courtyard x sourced height); the mated IDC socket is the Wurth 61201023021 envelope (strain-relief
 height scaled), and the cable bend and nuts are trial envelopes.
 Units mm in the report; the GLB is in metres like KiCad's.
@@ -32,7 +32,7 @@ RECEIPTS = G.ROOT / 'circuit' / 'cad-receipts'
 
 CFG = dict(
     variant='tzdm-ao-1u',
-    seat_z=10.0,            # layout.BOARD_FRONT_Z: the panel lies on the step of the WQP518MA, 9.0 + 1.0
+    seat_z=10.0,            # layout.BOARD_FRONT_Z: the panel lies on the step of the jack, 9.0 + 1.0
     board_t=0.8,            # layout.BOARD_T
     panel_t=1.5,            # layout.PANEL_T
     axis_tol=0.05,          # panel bore centre to part axis (check_board.py uses the same limit)
@@ -55,8 +55,8 @@ CFG = dict(
         'dimension. The model uses 6.8 + 1.2 (pot front 2.0 behind the panel rear instead of 4.0). Owner fact needs review.',
         'PTV09A body bottom (5.5 below the axis), front plate/lug lateral extent and the terminal tip projection are '
         'scaled from line work, not dimensioned.',
-        'WQP518MA terminal sections (A7 hold) and the sleeve-tab bend are not dimensioned: rear terminals are pad-copper envelopes.',
-        'WQP518MA nut and thread pitch are UNSOURCED: the nut is an A2 trial envelope. Washer 6 x 9 x 0.5 from a seller table, not measured.',
+        'The bend of the jack sleeve tab is not dimensioned; the rear terminals are pad-copper envelopes.',
+        'The thread pitch of the jack is not on its drawing. Washer 6 x 9 x 0.5 from a seller table, not measured.',
         'Mated socket: Wurth 61201023021 drawing outline (17.38 x 6.0, key 1.0 x 3.70 on either side) with the strain-relief '
         'height scaled (18.2 above the rear); the real cable socket and its key side are unchecked; cable bend volume trial. '
         'See hardware/shared/test/connector/j4-connector.json.',

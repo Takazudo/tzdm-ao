@@ -47,14 +47,14 @@
    0.25
   ],
   [
-   "C2",
-   "J3",
-   0.288
-  ],
-  [
    "R23",
    "RV2",
    0.3
+  ],
+  [
+   "RN2",
+   "U2",
+   0.31
   ]
  ],
  "collisions_board": [],
@@ -79,18 +79,18 @@
  "holds": [
   "PTV09A housing depth: the drawing side view gives 6.8 from the L datum to the housing front plus 1.2 lugs; stack.json uses fact-ptv09a-4020f-b103-drawing-4 \"depth 6.0 +/-0.5\", which on the drawing is a vertical dimension. The model uses 6.8 + 1.2 (pot front 2.0 behind the panel rear instead of 4.0). Owner fact needs review.",
   "PTV09A body bottom (5.5 below the axis), front plate/lug lateral extent and the terminal tip projection are scaled from line work, not dimensioned.",
-  "WQP518MA terminal sections (A7 hold) and the sleeve-tab bend are not dimensioned: rear terminals are pad-copper envelopes.",
-  "WQP518MA nut and thread pitch are UNSOURCED: the nut is an A2 trial envelope. Washer 6 x 9 x 0.5 from a seller table, not measured.",
+  "The bend of the jack sleeve tab is not dimensioned; the rear terminals are pad-copper envelopes.",
+  "The thread pitch of the jack is not on its drawing. Washer 6 x 9 x 0.5 from a seller table, not measured.",
   "Mated socket: Wurth 61201023021 drawing outline (17.38 x 6.0, key 1.0 x 3.70 on either side) with the strain-relief height scaled (18.2 above the rear); the real cable socket and its key side are unchecked; cable bend volume trial. See hardware/shared/test/connector/j4-connector.json.",
   "PZ254V-12-10P insulator centred on the stock KiCad pin field (family placement), dimensions from the XFCN drawing.",
   "Passive, diode and IC bodies are courtyard envelopes with sourced or class heights (ENVELOPE_HEIGHT), not models.",
   "Light guides, knobs and the plug barrels are not modelled; no fit is proven by this model."
  ],
  "inputs": {
-  "board_sha256": "66d2170d498826cb9044ad5e429fc454ea5a5f8b5432bac3b9d52e01edc7b50a",
-  "geometry_sha256": "306c5a7fb9cabb532b421312c1459eff0c25753d2dff739f5e0ae31657799455",
+  "board_sha256": "6ba815070bcff6929c512ca50ef55fc69e0a9e0d8c3cbd45c8972d4837d35c5a",
+  "geometry_sha256": "95c4be62b2e97f3d90145bc38b2384975f48d554169ef8b4300fd0be90c4def1",
   "panel_sha256": "55376b0296a60b7c9ad428942d514d1c78fef92bb1f6ca65cde6f7a650894897",
-  "source_sha256": "70582ca019fded25f6c13d3854fe85fb8fb618877aec4316d5b563176b6fed59"
+  "source_sha256": "28c239f5d77a1f1571dc00a34d953873424d736ab4df0406847f81cdad9ee30b"
  },
  "j4": {
   "blockers": [],
@@ -117,7 +117,7 @@
  },
  "leds": {
   "D14": {
-   "column_clearance_min": 1.0,
+   "column_clearance_min": 1.3,
    "column_length": 9.6,
    "courtyard_envelope_overlaps": [],
    "guide_d": 1.8,
@@ -141,7 +141,7 @@
    "offset_to_bore": 0.0
   },
   "D9": {
-   "column_clearance_min": 1.0,
+   "column_clearance_min": 1.3,
    "column_length": 9.6,
    "courtyard_envelope_overlaps": [],
    "guide_d": 1.8,
@@ -336,6 +336,14 @@
     "D20"
    ]
   },
+  "geom-hycw-pj301cm-146b": {
+   "fidelity": "derived+envelope",
+   "refs": [
+    "J1",
+    "J2",
+    "J3"
+   ]
+  },
   "geom-ptv09a-4225f-b103": {
    "fidelity": "derived+envelope",
    "refs": [
@@ -347,14 +355,6 @@
    "fidelity": "derived+envelope",
    "refs": [
     "J4"
-   ]
-  },
-  "geom-wqp518ma": {
-   "fidelity": "derived+envelope",
-   "refs": [
-    "J1",
-    "J2",
-    "J3"
    ]
   },
   "geom-xl-1005uwc": {
@@ -444,10 +444,10 @@
  "pass": true,
  "projection": {
   "J1": {
-   "bushing_beyond_panel_front": 3.0,
+   "bushing_beyond_panel_front": 3.1,
    "nut_rear_past_thread_start": 2.0,
    "nut_rear_past_thread_start_worst": 1.6,
-   "step_beyond_hole_worst": 0.85,
+   "step_beyond_hole_worst": 0.871,
    "step_front_to_panel_rear": 0.0,
    "thread_spare_past_nut": 0.7,
    "thread_spare_past_nut_worst": 0.2,
@@ -455,10 +455,10 @@
    "washer_beyond_hole_worst": 0.5
   },
   "J2": {
-   "bushing_beyond_panel_front": 3.0,
+   "bushing_beyond_panel_front": 3.1,
    "nut_rear_past_thread_start": 2.0,
    "nut_rear_past_thread_start_worst": 1.6,
-   "step_beyond_hole_worst": 0.85,
+   "step_beyond_hole_worst": 0.871,
    "step_front_to_panel_rear": 0.0,
    "thread_spare_past_nut": 0.7,
    "thread_spare_past_nut_worst": 0.2,
@@ -466,10 +466,10 @@
    "washer_beyond_hole_worst": 0.5
   },
   "J3": {
-   "bushing_beyond_panel_front": 3.0,
+   "bushing_beyond_panel_front": 3.1,
    "nut_rear_past_thread_start": 2.0,
    "nut_rear_past_thread_start_worst": 1.6,
-   "step_beyond_hole_worst": 0.85,
+   "step_beyond_hole_worst": 0.871,
    "step_front_to_panel_rear": 0.0,
    "thread_spare_past_nut": 0.7,
    "thread_spare_past_nut_worst": 0.2,

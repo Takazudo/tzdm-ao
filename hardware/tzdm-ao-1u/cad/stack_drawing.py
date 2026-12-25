@@ -15,12 +15,12 @@ import layout as L  # noqa: E402
 # name: (nominal, tolerance, source)
 P = {
     'panel_t': (L.PANEL_T, 0.10, '1.5 mm aluminium sheet, anodised; ±0.10 is a trial value until the panel maker is chosen'),
-    'jack_body': (9.0, 0.15, 'WQP518MA owner fact body depth 9, tolerance 0.15 (NEEDS BENCH)'),
-    'jack_bushing': (5.5, 0.15, 'WQP518MA owner fact: 5.5 from the body to the end of the thread, thread M6 4.5 long in front of the step'),
-    'jack_collar': (1.0, 0.15, 'WQP518MA owner fact: step of 8 x 6 in front of the body; the panel lies on it'),
-    'jack_tail': (3.5, 0.15, 'WQP518MA owner fact terminal length 3.5 from the seating plane'),
+    'jack_body': (9.0, 0.15, 'HOAUC PJ-301CM drawing: body depth 9.00 +/-0.15 (NEEDS BENCH)'),
+    'jack_bushing': (5.6, 0.15, 'HOAUC PJ-301CM drawing: 5.60 +/-0.15 from the body to the end of the thread, thread M6 4.6 long in front of the step'),
+    'jack_collar': (1.0, 0.15, 'HOAUC PJ-301CM drawing: step of 7.9 x 6.2 in front of the body; the panel lies on it'),
+    'jack_tail': (3.3, 0.20, 'HOAUC PJ-301CM drawing: terminal end 12.30 +/-0.20 from the body front, 3.3 behind the body'),
     'washer': (0.5, 0.05, '6 x 9 x 0.5, seller table 0.45 to 0.5; https://ja.aliexpress.com/item/32918722399.html'),
-    'nut': (1.8, 0.10, 'trial (A2); WQP518MA nut UNSOURCED'),
+    'nut': (1.9, 0.10, 'HOAUC PJ-301CM drawing: nut 1.90 high; tolerance is a trial'),
     'pot_body': (6.0, 0.5, 'Bourns PTV09A drawing 4: depth 6.0 ±0.5 from the seating plane'),
     'pot_shaft': (20.0, 0.5, 'Bourns PTV09A-4020F: shaft L=20 from the seating plane (A2 reads ±0.5)'),
     'pot_flat': (7.0, 0.0, 'Bourns PTV09A F-shaft flat length 7'),
@@ -126,11 +126,11 @@ def svg(z, r, out):
     y = L.STATIONS['J3']['y']
     yl = L.LEDS['D19']['y']
     section(80, 'A · section through J3 (OUT) and the OUT/CLIP lights', [
-        (P['jack_collar'][0], z['board_front'], y - 6.0, y + 4.5, '#334c61', 'WQP518MA body 9 (axis 6 below top)'),
-        (0, P['jack_collar'][0], y - 3.0, y + 3.0, '#5b7485', 'step 1.0, 8 x 6: the panel lies on it'),
-        (z['jack_bushing_tip'], 0, y - 3.0, y + 3.0, '#8297a3', 'M6 thread 4.5'),
+        (P['jack_collar'][0], z['board_front'], y - 5.7, y + 4.8, '#334c61', 'PJ-301CM body 9 (axis 5.7 below top)'),
+        (0, P['jack_collar'][0], y - 3.1, y + 3.1, '#5b7485', 'step 1.0, 7.9 x 6.2: the panel lies on it'),
+        (z['jack_bushing_tip'], 0, y - 3.0, y + 3.0, '#8297a3', 'M6 thread 4.6'),
         (-P['panel_t'][0] - P['washer'][0], -P['panel_t'][0], y - 4.5, y + 4.5, '#97aab3', 'washer 6 x 9 x 0.5'),
-        (z['nut_front'], -P['panel_t'][0] - P['washer'][0], y - 4.0, y + 4.0, '#b7cad3', 'nut 1.8 (trial)'),
+        (z['nut_front'], -P['panel_t'][0] - P['washer'][0], y - 4.0, y + 4.0, '#b7cad3', 'nut 1.9'),
         (-22, z['nut_front'], y - 4.0, y + 4.0, '#e9eef1', 'Ø8 plug barrel (trial)'),
         (-P['panel_t'][0], z['led_top'], yl - 0.9, yl + 0.9, '#ffe758', 'Ø1.8 light guide in Ø2.2 bore'),
         (z['board_front'], z['jack_tail_end'], y - 6.6, y - 6.2, '#334c61', None),

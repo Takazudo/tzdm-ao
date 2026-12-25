@@ -1,20 +1,19 @@
 #!/usr/bin/env python3
-"""Check the shared WQP518MA footprint and its six board placements against the drawing frame.
+"""Check the shared jack footprint and its six board placements against the drawing frame.
 
 Run from the repository root with any Python 3.10+ (no KiCad import needed):
 
     python3 hardware/shared/test/check_jack_footprint.py            # check, then run negative mutations
     python3 hardware/shared/test/check_jack_footprint.py --json OUT # also write a JSON result
 
-Exit 0: the library footprint, all six instantiated J1/J2/J3 placements and the coupon
-reference site pass, and every negative mutation is rejected. Exit 1 otherwise.
+Exit 0: the library footprint and all six instantiated J1/J2/J3 placements pass, and every negative
+mutation is rejected. Exit 1 otherwise.
 
 What it proves: pad identity S/TN/T <-> drawing pins 1/2/3, the barrel-axis frame
-(collinear pads at -6.48 / -3.38 / +4.92 mm, tip on the opposite side), the held hole
-sizes and shapes, slot orientation (long axis tangential, as the drawing's PCB LAYOUT
-callouts are drawn), board placement transforms and nets. What it does not prove:
-that the held drills fit a real terminal. That is the coupon's bench question (see
-hardware/coupons/wqp518ma-fit/README.md); the production drills stay on HOLD.
+(collinear pads at -6.25 / -3.50 / +4.50 mm, tip on the opposite side), the hole
+sizes and shapes, slot orientation (long axis tangential, as the drawing's board
+openings are drawn), board placement transforms and nets. What it does not prove:
+that a real terminal fits the drills. Try one real jack in the holes before a larger order.
 """
 from __future__ import annotations
 
@@ -27,26 +26,25 @@ from pathlib import Path
 
 sys.dont_write_bytecode = True
 ROOT = Path(__file__).resolve().parents[3]
-FP = 'Jack_3.5mm_QingPu_WQP518MA'
+FP = 'Jack_3.5mm_HOAUC_PJ301CM'
 LIB_FILE = ROOT / 'hardware/shared/lib/tzdm-ao.pretty' / f'{FP}.kicad_mod'
 BOARDS = {
     'tzdm-ao-1u': ROOT / 'hardware/tzdm-ao-1u/cad/tzdm-ao-1u.kicad_pcb',
     'tzdm-ao-3u': ROOT / 'hardware/tzdm-ao-3u/cad/tzdm-ao-3u.kicad_pcb',
 }
-COUPON = ROOT / 'hardware/coupons/wqp518ma-fit/wqp518ma-fit.kicad_pcb'
-PIN_MAP = ROOT / '.claude/skills/component-qingpu-wqp518ma/pin-map.json'
+PIN_MAP = ROOT / '.claude/skills/component-hoauc-hycw-pj301cm-146b/pin-map.json'
 
-# Qingpu WQP-WQP518MA drawing (LCSC copy sha256 579fcc1a...4eef, PDF index 0, "PAGE 1 OF 1"),
-# PCB LAYOUT (TOP VIEW): pin 3 at 4.92 on one side of the axis line, pins 2 and 1 at 3.38 and
-# 6.48 (3.38 + 3.1000) on the other, all on one line through the axis. SCHEMATIC: 1 sleeve,
-# 2 tip-normal switch, 3 tip.
+# HOAUC drawing HYC-2610161150, PJ-301CM (LCSC copy sha256 11dd26fc...9532, PDF index 0, "SHEET NO. 1 OF 1"),
+# board openings figure: pin 3 is 4.50 from the axis line on one side, pin 2 is 8.00 from pin 3 and pin 1 a further 2.75,
+# all on one line through the axis. Circuit figure: 1 sleeve, 2 tip-normal switch, 3 tip.
 DRAWING_PIN = {'S': 1, 'TN': 2, 'T': 3}
-AXIS_Y = {'S': -6.48, 'TN': -3.38, 'T': 4.92}
-# Held production geometry (HOLD: not bench-proven); changes need a coordinated footprint change.
+AXIS_Y = {'S': -6.25, 'TN': -3.5, 'T': 4.5}
+# Production geometry of the shared footprint in tzdm-central: round drills as long as the drawing's openings
+# (1.4 x 0.7 for T and TN, 1.2 x 0.7 for S). Not tried with a real jack.
 HELD = {
-    'S': {'shape': 'rect', 'size': (1.93, 1.83), 'drill': ('round', 1.22)},
-    'TN': {'shape': 'circle', 'size': (2.13, 2.13), 'drill': ('round', 1.42)},
-    'T': {'shape': 'circle', 'size': (2.13, 2.13), 'drill': ('round', 1.43)},
+    'S': {'shape': 'rect', 'size': (1.9, 1.7), 'drill': ('round', 1.2)},
+    'TN': {'shape': 'circle', 'size': (2.0, 2.0), 'drill': ('round', 1.4)},
+    'T': {'shape': 'circle', 'size': (2.0, 2.0), 'drill': ('round', 1.4)},
 }
 NET_T = {'J1': '/AO/IN_TIP', 'J2': '/AO/OFFSET_TIP', 'J3': '/AO/OUT_TIP'}
 NET_S = '/AO/AGND'
@@ -221,32 +219,6 @@ def board(name, text, lib, errors):
     return found
 
 
-def coupon(text, errors):
-    """The coupon's C0 site must be the library footprint; ST sites tangential; SR sites rejected as radial."""
-    if not text:
-        errors.append('coupon: board file missing')
-        return {}
-    root = parse(text)
-    result = {}
-    for fp in kids(root, 'footprint'):
-        ref = next(val(p[2]) for p in kids(fp, 'property') if val(p[1]) == 'Reference')
-        at = kid(fp, 'at')
-        fa = float(at[3]) if len(at) > 3 else 0.0
-        pads = [pad_info(p) for p in kids(fp, 'pad')]
-        errs = []
-        check_pads(pads, f'coupon {ref}', errs, local_angle=fa, held=(ref == 'C0'))
-        radial = any('radial' in e for e in errs)
-        result[ref] = 'radial' if radial else ('ok' if not errs else 'error')
-        if ref.startswith('SR'):
-            if not radial:
-                errors.append(f'coupon {ref}: radial slot site not detected as radial')
-            errs = [e for e in errs if 'radial' not in e]
-        errors.extend(errs)
-    if result.get('C0') != 'ok':
-        errors.append('coupon C0: not identical to the held library geometry')
-    return result
-
-
 def pin_map(errors):
     data = json.loads(PIN_MAP.read_text())
     pm = data['pin_maps'][0]
@@ -262,8 +234,7 @@ def run(texts):
     errors = []
     lib = library(texts['library'], errors)
     placements = {name: board(name, texts[name], lib, errors) for name in BOARDS}
-    cp = coupon(texts.get('coupon'), errors)
-    return errors, placements, cp
+    return errors, placements
 
 
 # ------------------------------------------------------------------ mutations
@@ -292,27 +263,27 @@ def swap_nets(block):
 
 
 MUTATIONS = [
-    ('library T drill 1.43 -> 1.30', 'library',
-     lambda t: sub1(t, '(drill 1.43)', '(drill 1.30)')),
+    ('library T drill 1.4 -> 1.3', 'library',
+     lambda t: sub1(t, '(at 0 4.5) (size 2.0 2.0) (drill 1.4)', '(at 0 4.5) (size 2.0 2.0) (drill 1.3)')),
     ('library TN drill round -> radial slot 0.9 x 1.8', 'library',
-     lambda t: sub1(t, '(pad "TN" thru_hole circle (at 0 -3.38) (size 2.13 2.13) (drill 1.42)',
-                    '(pad "TN" thru_hole oval (at 0 -3.38) (size 1.6 2.5) (drill oval 0.9 1.8)')),
+     lambda t: sub1(t, '(pad "TN" thru_hole circle (at 0 -3.5) (size 2.0 2.0) (drill 1.4)',
+                    '(pad "TN" thru_hole oval (at 0 -3.5) (size 1.6 2.5) (drill oval 0.9 1.8)')),
     ('library S and T pad names swapped', 'library',
      lambda t: sub1(sub1(sub1(t, '(pad "S" ', '(pad "@@" '), '(pad "T" ', '(pad "S" '), '(pad "@@" ', '(pad "T" ')),
     ('library TN moved 0.2 mm', 'library',
-     lambda t: sub1(t, '(at 0 -3.38)', '(at 0 -3.18)')),
-    ('1U J1 T drill 1.43 -> 1.30 (placement only)', 'tzdm-ao-1u',
-     lambda t: mutate_board(t, 'J1', lambda b: sub1(b, '(drill 1.43)', '(drill 1.30)'))),
+     lambda t: sub1(t, '(at 0 -3.5)', '(at 0 -3.3)')),
+    ('1U J1 T drill 1.4 -> 1.3 (placement only)', 'tzdm-ao-1u',
+     lambda t: mutate_board(t, 'J1', lambda b: sub1(b, '(drill 1.4)', '(drill 1.3)'))),
     ('3U J2 T slot rotated radial', 'tzdm-ao-3u',
-     lambda t: mutate_board(t, 'J2', lambda b: re.sub(r'\(drill 1\.43\)', '(drill oval 0.8 1.8)', b, count=1))),
+     lambda t: mutate_board(t, 'J2', lambda b: re.sub(r'\(drill 1\.4\)', '(drill oval 0.8 1.8)', b, count=1))),
     ('1U J3 S/T nets swapped (pin mapping)', 'tzdm-ao-1u',
      lambda t: mutate_board(t, 'J3', swap_nets)),
     ('3U J1 pad S rotated 90 relative to footprint', 'tzdm-ao-3u',
-     lambda t: mutate_board(t, 'J1', lambda b: sub1(b, '(at 0 -6.48)', '(at 0 -6.48 90)'))),
+     lambda t: mutate_board(t, 'J1', lambda b: sub1(b, '(at 0 -6.25)', '(at 0 -6.25 90)'))),
     ('1U J2 footprint flipped to B.Cu', 'tzdm-ao-1u',
      lambda t: mutate_board(t, 'J2', lambda b: sub1(b, '(layer "F.Cu")', '(layer "B.Cu")'))),
     ('3U J3 TN pad shifted off the axis line', 'tzdm-ao-3u',
-     lambda t: mutate_board(t, 'J3', lambda b: sub1(b, '(at 0 -3.38)', '(at 0.25 -3.38)'))),
+     lambda t: mutate_board(t, 'J3', lambda b: sub1(b, '(at 0 -3.5)', '(at 0.25 -3.5)'))),
 ]
 
 
@@ -320,9 +291,9 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--json', type=Path)
     args = ap.parse_args()
-    texts = {'library': LIB_FILE.read_text(), 'coupon': COUPON.read_text() if COUPON.exists() else ''}
+    texts = {'library': LIB_FILE.read_text()}
     texts.update({k: p.read_text() for k, p in BOARDS.items()})
-    errors, placements, cp = run(texts)
+    errors, placements = run(texts)
     pin_map(errors)
     for e in errors:
         print('FAIL', e)
@@ -331,19 +302,18 @@ def main():
             for ref, info in sorted(refs.items()):
                 print(f'PASS {b} {ref} at {info["at"]} rot {info["rotation"]:g}: ' +
                       ', '.join(f'{n}{info["pads"][n]["world"]}' for n in ('S', 'TN', 'T')))
-        print('PASS library footprint, pin map (S/TN/T = drawing pins 1/2/3) and held drills S 1.22 / TN 1.42 / T 1.43 round')
-        print('PASS coupon sites:', ', '.join(f'{k}={v}' for k, v in sorted(cp.items())))
+        print('PASS library footprint, pin map (S/TN/T = drawing pins 1/2/3) and drills S 1.2 / TN 1.4 / T 1.4 round')
     mutation_results = []
     for label, target, fn in MUTATIONS:
         mutated = dict(texts)
         mutated[target] = fn(texts[target])
-        errs, _, _ = run(mutated)
+        errs, _ = run(mutated)
         ok = bool(errs)
         mutation_results.append({'mutation': label, 'rejected': ok, 'first_error': errs[0] if errs else None})
         print(('PASS rejects ' if ok else 'FAIL accepts ') + label + (f': {errs[0]}' if errs else ''))
     failed = bool(errors) or not all(m['rejected'] for m in mutation_results)
     if args.json:
-        args.json.write_text(json.dumps({'errors': errors, 'placements': placements, 'coupon': cp,
+        args.json.write_text(json.dumps({'errors': errors, 'placements': placements,
                                          'mutations': mutation_results, 'result': 'FAIL' if failed else 'PASS'},
                                         indent=1) + '\n')
     print('RESULT', 'FAIL' if failed else 'PASS (geometry/mapping only; terminal fit remains HOLD / NEEDS BENCH)')

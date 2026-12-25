@@ -165,7 +165,7 @@ def build() -> Family:
     _ord.clear(); _parts.clear(); _slot[0] = 0; SLOTS.clear()
     # Panel interface (A2 CORE.md port contract). Tip-normal contacts stay open: no normals.
     for net, role in (('IN_TIP', 'J1 IN'), ('OFFSET_TIP', 'J2 OFFSET CV'), ('OUT_TIP', 'J3 OUT')):
-        single('J', 'WQP518MA', {'T': net, 'S': 'AGND', 'TN': None}, role, 'WQP518MA', f'{LIB}:Jack_3.5mm_QingPu_WQP518MA', 'WQP518MA', 'Qingpu')
+        single('J', 'PJ301CM', {'T': net, 'S': 'AGND', 'TN': None}, role, 'PJ301CM', f'{LIB}:Jack_3.5mm_HOAUC_PJ301CM', 'HYCW-PJ301CM-146B', 'HOAUC', lcsc='C56407603')
     # Doepfer A-100 10-pin bus: pins 1-2 -12 V (red stripe), 3-8 GND, 9-10 +12 V.
     single('J', 'Conn_02x05_Odd_Even', {'1': 'NEG_RAW', '2': 'NEG_RAW', **{str(n): 'AGND' for n in range(3, 9)}, '9': 'POS_RAW', '10': 'POS_RAW'},
            'J4 POWER, Eurorack 10-pin: 1-2 NEG_RAW / 3-8 AGND / 9-10 POS_RAW', 'PZ254V-12-10P', FP['HDR2x5'], 'PZ254V-12-10P', 'XFCN')

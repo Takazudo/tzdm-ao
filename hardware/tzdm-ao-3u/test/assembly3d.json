@@ -78,15 +78,15 @@
   "led: D20 guide column overlaps the courtyard envelope of D17.body (-0.150); the body itself is not modelled",
   "PTV09A housing depth: the drawing side view gives 6.8 from the L datum to the housing front plus 1.2 lugs; check_board.py and stack.py use \"depth 6.0 +/-0.5\" (a vertical dimension on the drawing). The model uses 6.8 + 1.2.",
   "PTV09A body bottom, front plate/lug lateral extent and the terminal tip projection are scaled, not dimensioned.",
-  "WQP518MA terminal sections and sleeve-tab bend not dimensioned (A7 hold); nut and thread pitch UNSOURCED. Washer from a seller table.",
+  "Bend of the jack sleeve tab and pitch of its thread are not on its drawing. Washer from a seller table.",
   "Mated socket: Wurth 61201023021 drawing outline (17.38 x 6.0, key 1.0 x 3.70 on either side) with the strain-relief height scaled (18.2 above the rear); the real cable socket and its key side are unchecked. Cable bend volume and the M3 standoff are trials or envelopes. See hardware/shared/test/connector/j4-connector.json.",
   "Passive, diode and IC bodies are courtyard envelopes; light guides, knobs, the front M3 screw and plugs are not modelled."
  ],
  "inputs": {
-  "board_sha256": "59e10c9db221b7259a46ac5feb141209223dd886548bbb3ff33bc93bf679fc9a",
-  "geometry_sha256": "306c5a7fb9cabb532b421312c1459eff0c25753d2dff739f5e0ae31657799455",
+  "board_sha256": "2b0913cb844a6660019645bc50169d556c163ef87572e36fda3ecd23ed9a0673",
+  "geometry_sha256": "95c4be62b2e97f3d90145bc38b2384975f48d554169ef8b4300fd0be90c4def1",
   "panel_sha256": "bc92b858485d06d595aa906c2b4669ad29027e86b82c4cd34143d91b6dd2e517",
-  "source_sha256": "f15f03f4caa8d138a790c5666f10922d4f0b354c5cdf095b529fa6a1c5b82da3"
+  "source_sha256": "2f94dfb06a5ef12cd7e7fc1d05f3a4dc3fc82b5f9dbf0c735980b59174873254"
  },
  "j4": {
   "blockers": [],
@@ -342,6 +342,14 @@
     "D20"
    ]
   },
+  "geom-hycw-pj301cm-146b": {
+   "fidelity": "derived+envelope",
+   "refs": [
+    "J1",
+    "J2",
+    "J3"
+   ]
+  },
   "geom-ptv09a-4225f-b103": {
    "fidelity": "derived+envelope",
    "refs": [
@@ -353,14 +361,6 @@
    "fidelity": "derived+envelope",
    "refs": [
     "J4"
-   ]
-  },
-  "geom-wqp518ma": {
-   "fidelity": "derived+envelope",
-   "refs": [
-    "J1",
-    "J2",
-    "J3"
    ]
   },
   "geom-xl-1005uwc": {
@@ -450,10 +450,10 @@
  "pass": true,
  "projection": {
   "J1": {
-   "bushing_beyond_panel_front": 3.0,
+   "bushing_beyond_panel_front": 3.1,
    "nut_rear_past_thread_start": 2.0,
    "nut_rear_past_thread_start_worst": 1.45,
-   "step_beyond_hole_worst": 0.85,
+   "step_beyond_hole_worst": 0.871,
    "step_front_to_panel_rear": 0.0,
    "thread_spare_past_nut": 0.7,
    "thread_spare_past_nut_worst": 0.05,
@@ -461,10 +461,10 @@
    "washer_beyond_hole_worst": 0.5
   },
   "J2": {
-   "bushing_beyond_panel_front": 3.0,
+   "bushing_beyond_panel_front": 3.1,
    "nut_rear_past_thread_start": 2.0,
    "nut_rear_past_thread_start_worst": 1.45,
-   "step_beyond_hole_worst": 0.85,
+   "step_beyond_hole_worst": 0.871,
    "step_front_to_panel_rear": 0.0,
    "thread_spare_past_nut": 0.7,
    "thread_spare_past_nut_worst": 0.05,
@@ -472,10 +472,10 @@
    "washer_beyond_hole_worst": 0.5
   },
   "J3": {
-   "bushing_beyond_panel_front": 3.0,
+   "bushing_beyond_panel_front": 3.1,
    "nut_rear_past_thread_start": 2.0,
    "nut_rear_past_thread_start_worst": 1.45,
-   "step_beyond_hole_worst": 0.85,
+   "step_beyond_hole_worst": 0.871,
    "step_front_to_panel_rear": 0.0,
    "thread_spare_past_nut": 0.7,
    "thread_spare_past_nut_worst": 0.05,

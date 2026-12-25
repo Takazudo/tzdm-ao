@@ -8,8 +8,8 @@ Counts come from the native board: mount type from each footprint attribute, sid
 
 | Variant | Placements | SMT / THT | SMT top / bottom | THT joints before → after | Verified LCSC before → after | Unresolved before → after (SMT, THT) |
 | --- | --- | --- | --- | --- | --- | --- |
-| tzdm-ao-1u | 103 | 97 / 6 | 30 / 67 | 22 → 29 | 67 → 100 | 24 (21, 3) → 3 (0, 3) |
-| tzdm-ao-3u | 103 | 97 / 6 | 37 / 60 | 22 → 29 | 67 → 100 | 24 (21, 3) → 3 (0, 3) |
+| tzdm-ao-1u | 103 | 97 / 6 | 30 / 67 | 22 → 29 | 67 → 103 | 24 (21, 3) → 0 (0, 0) |
+| tzdm-ao-3u | 103 | 97 / 6 | 37 / 60 | 22 → 29 | 67 → 103 | 24 (21, 3) → 0 (0, 0) |
 
 | Variant | basic | extended | global-sourcing | consignment | unavailable | manual |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -52,6 +52,9 @@ Before is the part, mount and joints recorded at the baseline commit; it is hist
 | tzdm-ao-1u | D17 | BAS16GW-QX (SMT, 0 joints) | 1N4148W-7-F (SMT, 0 joints) |
 | tzdm-ao-1u | D18 | BAS16GW-QX (SMT, 0 joints) | 1N4148W-7-F (SMT, 0 joints) |
 | tzdm-ao-1u | D19 | APHHS1005QWF/D (SMT, 0 joints) | XL-1005UWC (SMT, 0 joints) |
+| tzdm-ao-1u | J1 | WQP518MA (THT, 3 joints) | HYCW-PJ301CM-146B (THT, 3 joints) |
+| tzdm-ao-1u | J2 | WQP518MA (THT, 3 joints) | HYCW-PJ301CM-146B (THT, 3 joints) |
+| tzdm-ao-1u | J3 | WQP518MA (THT, 3 joints) | HYCW-PJ301CM-146B (THT, 3 joints) |
 | tzdm-ao-1u | J4 | B3B-PH-K-S(LF)(SN) (THT, 3 joints) | PZ254V-12-10P (THT, 10 joints) |
 | tzdm-ao-1u | Q1 | — | AO3401A (SMT, 0 joints) |
 | tzdm-ao-1u | Q2 | — | AO3400A (SMT, 0 joints) |
@@ -99,6 +102,9 @@ Before is the part, mount and joints recorded at the baseline commit; it is hist
 | tzdm-ao-3u | D17 | BAS16GW-QX (SMT, 0 joints) | 1N4148W-7-F (SMT, 0 joints) |
 | tzdm-ao-3u | D18 | BAS16GW-QX (SMT, 0 joints) | 1N4148W-7-F (SMT, 0 joints) |
 | tzdm-ao-3u | D19 | APHHS1005QWF/D (SMT, 0 joints) | XL-1005UWC (SMT, 0 joints) |
+| tzdm-ao-3u | J1 | WQP518MA (THT, 3 joints) | HYCW-PJ301CM-146B (THT, 3 joints) |
+| tzdm-ao-3u | J2 | WQP518MA (THT, 3 joints) | HYCW-PJ301CM-146B (THT, 3 joints) |
+| tzdm-ao-3u | J3 | WQP518MA (THT, 3 joints) | HYCW-PJ301CM-146B (THT, 3 joints) |
 | tzdm-ao-3u | J4 | B3B-PH-K-S(LF)(SN) (THT, 3 joints) | PZ254V-12-10P (THT, 10 joints) |
 | tzdm-ao-3u | Q1 | — | AO3401A (SMT, 0 joints) |
 | tzdm-ao-3u | Q2 | — | AO3400A (SMT, 0 joints) |
@@ -121,9 +127,9 @@ Before is the part, mount and joints recorded at the baseline commit; it is hist
 
 | MPN | Refs (per board) | LCSC | Mount | Class | Stock | Route |
 | --- | --- | --- | --- | --- | --- | --- |
-| WQP518MA | J1, J2, J3 | — | THT | manual | no listing | consignment for hand or THT soldering |
 | ACASA1003U1003P1AT | RN2, RN3 | C1731054 | SMT | unavailable | 0 | listed but not stocked on the snapshot date: pre-order, global sourcing or consignment |
 | FRC32C2B2R2JTP | R1, R2 | C4148360 | SMT | unavailable | 0 | listed but not stocked on the snapshot date: pre-order, global sourcing or consignment |
+| HYCW-PJ301CM-146B | J1, J2, J3 | C56407603 | THT | manual | 150 | JLCPCB THT/manual soldering from stock |
 | PTV09A-4225F-B103 | RV1, RV2 | C5440403 | THT | manual | 0 | pre-order or consignment, then THT/manual soldering |
 | PZ254V-12-10P | J4 | C492422 | THT | manual | 137833 | JLCPCB THT/manual soldering from stock |
 
@@ -132,8 +138,8 @@ Before is the part, mount and joints recorded at the baseline commit; it is hist
 | Item | Per board | Basis |
 | --- | --- | --- |
 | Knob for PTV09A 25 mm F shaft (12 mm flat) | tzdm-ao-1u: 2, tzdm-ao-3u: 2 | one per RV1/RV2; hardware/tzdm-ao-1u/test/mechanical.md (Pot shaft row), width-study.md (Ø10 knob trial) |
-| WQP518MA panel nut | tzdm-ao-1u: 3, tzdm-ao-3u: 3 | one per J1-J3; nut is the board support (hardware/tzdm-ao-1u/test/mechanical.md, hardware/tzdm-ao-3u/cad/MECHANICAL.md); whether the jack ships with it is UNSOURCED |
-| WQP518MA washer | tzdm-ao-1u: 3, tzdm-ao-3u: 3 | washer 6 x 9 x 0.5 mm, SUS304, chosen by the owner: https://ja.aliexpress.com/item/32918722399.html |
+| Jack panel nut | tzdm-ao-1u: 3, tzdm-ao-3u: 3 | one per J1-J3; nut is the board support (hardware/tzdm-ao-1u/test/mechanical.md, hardware/tzdm-ao-3u/cad/MECHANICAL.md); the HOAUC drawing shows it (M6, 8.0 x 1.9), whether it comes with parts soldered by JLCPCB is not known |
+| Jack washer | tzdm-ao-1u: 3, tzdm-ao-3u: 3 | washer 6 x 9 x 0.5 mm, SUS304, chosen by the owner: https://ja.aliexpress.com/item/32918722399.html |
 | Light guide for 0402 lamp | tzdm-ao-1u: 4, tzdm-ao-3u: 4 | one per D9/D14/D19/D20 bore; part, retention and colour open (hardware/tzdm-ao-1u/test/mechanical.md); guides are optional pending the visibility bench |
 | M3 x 10.0 mm hex standoff and screw (3U board support at MH1) | tzdm-ao-3u: 1 | hardware/tzdm-ao-3u/cad/MECHANICAL.md, MH1 row and board-to-panel support paragraph |
 | Panel fixing screws | not recorded | rack screws for each panel are named in the mechanical reports (Ø5.5 head trial) but no count or part is recorded |

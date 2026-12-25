@@ -139,7 +139,7 @@ class SourcingReport(unittest.TestCase):
             self.assertEqual([c['ref'] for c in v['changed_since_baseline']],
                              ['C6', 'C7', 'C8', 'C11', 'C12', 'C15', 'C16', 'C19', 'C20', 'C21', 'C22', 'C27', 'C28', 'C29',
                               'C30', 'D5', 'D6', 'D7', 'D8', 'D9', 'D10', 'D11', 'D12', 'D13', 'D14', 'D15', 'D16',
-                              'D17', 'D18', 'D19', 'J4', 'Q1', 'Q2', 'R7', 'R9', 'R15', 'R16', 'R28', 'R29', 'R31',
+                              'D17', 'D18', 'D19', 'J1', 'J2', 'J3', 'J4', 'Q1', 'Q2', 'R7', 'R9', 'R15', 'R16', 'R28', 'R29', 'R31',
                               'R32', 'R33', 'R34', 'R35', 'R36', 'RV1', 'RV2'])
 
     def test_changed_joint_count_makes_report_stale(self):

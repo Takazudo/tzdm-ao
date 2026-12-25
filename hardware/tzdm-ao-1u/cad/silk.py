@@ -17,7 +17,7 @@ SILK_GAP = 0.10
 EDGE_GAP = 0.30
 # board revision silk: the adopted a22 routing is A22 (#57), a18 is A18 (#40/#41), a10 stays A10; 'a4' and 'a10-plane' keep the A4 label
 # so they reproduce their committed boards byte for byte
-REVISION = {'a22': 'A24', 'a18': 'A18', 'a18-under': 'A18', 'a10': 'A10'}.get(L.ROUTING, 'A4')
+REVISION = {'a22': 'A25', 'a18': 'A18', 'a18-under': 'A18', 'a10': 'A10'}.get(L.ROUTING, 'A4')
 J4_PINOUT_REACH = 3.0   # mm from the J4 courtyard; check_board.py asserts the same bound
 J4_PINOUT = '+12\nGND\n-12 STRIPE'   # stacked top to bottom like the rows: 9-10 +12 V, 3-8 GND, 1-2 -12 V (ribbon stripe)
 

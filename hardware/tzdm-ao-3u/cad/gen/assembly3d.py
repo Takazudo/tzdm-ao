@@ -59,7 +59,7 @@ CFG = dict(
         'PTV09A housing depth: the drawing side view gives 6.8 from the L datum to the housing front plus 1.2 lugs; '
         'check_board.py and stack.py use "depth 6.0 +/-0.5" (a vertical dimension on the drawing). The model uses 6.8 + 1.2.',
         'PTV09A body bottom, front plate/lug lateral extent and the terminal tip projection are scaled, not dimensioned.',
-        'WQP518MA terminal sections and sleeve-tab bend not dimensioned (A7 hold); nut and thread pitch UNSOURCED. Washer from a seller table.',
+        'Bend of the jack sleeve tab and pitch of its thread are not on its drawing. Washer from a seller table.',
         'Mated socket: Wurth 61201023021 drawing outline (17.38 x 6.0, key 1.0 x 3.70 on either side) with the strain-relief '
         'height scaled (18.2 above the rear); the real cable socket and its key side are unchecked. Cable bend volume and the '
         'M3 standoff are trials or envelopes. See hardware/shared/test/connector/j4-connector.json.',

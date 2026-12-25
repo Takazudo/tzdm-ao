@@ -127,11 +127,6 @@
  "boms": {
   "current": [
    {
-    "mpn": "WQP518MA",
-    "lcsc": null,
-    "qty": 3
-   },
-   {
     "mpn": "1N4148W-7-F",
     "lcsc": "C83528",
     "qty": 12
@@ -312,6 +307,11 @@
     "qty": 3
    },
    {
+    "mpn": "HYCW-PJ301CM-146B",
+    "lcsc": "C56407603",
+    "qty": 3
+   },
+   {
     "mpn": "PTV09A-4225F-B103",
     "lcsc": "C5440403",
     "qty": 2
@@ -323,11 +323,6 @@
    }
   ],
   "proposed": [
-   {
-    "mpn": "WQP518MA",
-    "lcsc": null,
-    "qty": 3
-   },
    {
     "mpn": "1N4148W-7-F",
     "lcsc": "C83528",
@@ -501,6 +496,11 @@
    {
     "mpn": "XL-1005UWC",
     "lcsc": "C20613596",
+    "qty": 3
+   },
+   {
+    "mpn": "HYCW-PJ301CM-146B",
+    "lcsc": "C56407603",
     "qty": 3
    },
    {
@@ -521,11 +521,6 @@
   ],
   "proposed+SOIC": [
    {
-    "mpn": "WQP518MA",
-    "lcsc": null,
-    "qty": 3
-   },
-   {
     "mpn": "1N4148W-7-F",
     "lcsc": "C83528",
     "qty": 12
@@ -698,6 +693,11 @@
    {
     "mpn": "XL-1005UWC",
     "lcsc": "C20613596",
+    "qty": 3
+   },
+   {
+    "mpn": "HYCW-PJ301CM-146B",
+    "lcsc": "C56407603",
     "qty": 3
    },
    {
@@ -731,13 +731,6 @@
    },
    "components": [
     {
-     "basis": "unavailable",
-     "need": 18,
-     "cost": null,
-     "mpn": "WQP518MA",
-     "lcsc": null
-    },
-    {
      "basis": "confirmed",
      "need": 72,
      "purchase": 82,
@@ -1098,6 +1091,16 @@
      "lcsc": "C20613596"
     },
     {
+     "basis": "confirmed",
+     "need": 18,
+     "purchase": 18,
+     "unit": 0.343,
+     "cost": 6.174,
+     "stock": 150,
+     "mpn": "HYCW-PJ301CM-146B",
+     "lcsc": "C56407603"
+    },
+    {
      "basis": "listed, not stocked",
      "need": 12,
      "purchase": 12,
@@ -1118,7 +1121,7 @@
      "lcsc": "C492422"
     }
    ],
-   "components_confirmed": 257.37,
+   "components_confirmed": 263.54,
    "components_listed_not_stocked": 32.44,
    "fees": [
     {
@@ -1174,11 +1177,10 @@
    ],
    "fees_confirmed": 142.08,
    "fixture_conditional": 16.42,
-   "known_total": 399.44,
-   "upper_known_total": 448.31,
-   "per_target_board_known": 79.89,
+   "known_total": 405.62,
+   "upper_known_total": 454.48,
+   "per_target_board_known": 81.12,
    "unavailable": [
-    "WQP518MA (no JLCPCB listing; 18 pcs)",
     "ACASA1003U1003P1AT (stock 0 < purchase 12; listed $10.67)",
     "FRC32C2B2R2JTP (stock 0 < purchase 98; listed $9.11)",
     "PTV09A-4225F-B103 (stock 0 < purchase 12; listed $12.66)",
@@ -1200,13 +1202,6 @@
     "tzdm-ao-3u": 5
    },
    "components": [
-    {
-     "basis": "unavailable",
-     "need": 15,
-     "cost": null,
-     "mpn": "WQP518MA",
-     "lcsc": null
-    },
     {
      "basis": "confirmed",
      "need": 60,
@@ -1568,6 +1563,16 @@
      "lcsc": "C20613596"
     },
     {
+     "basis": "confirmed",
+     "need": 15,
+     "purchase": 15,
+     "unit": 0.343,
+     "cost": 5.145,
+     "stock": 150,
+     "mpn": "HYCW-PJ301CM-146B",
+     "lcsc": "C56407603"
+    },
+    {
      "basis": "listed, not stocked",
      "need": 10,
      "purchase": 10,
@@ -1588,7 +1593,7 @@
      "lcsc": "C492422"
     }
    ],
-   "components_confirmed": 215.19,
+   "components_confirmed": 220.34,
    "components_listed_not_stocked": 29.44,
    "fees": [
     {
@@ -1644,11 +1649,10 @@
    ],
    "fees_confirmed": 139.51,
    "fixture_conditional": 16.42,
-   "known_total": 354.71,
-   "upper_known_total": 400.57,
-   "per_target_board_known": 70.94,
+   "known_total": 359.85,
+   "upper_known_total": 405.72,
+   "per_target_board_known": 71.97,
    "unavailable": [
-    "WQP518MA (no JLCPCB listing; 15 pcs)",
     "ACASA1003U1003P1AT (stock 0 < purchase 11; listed $9.78)",
     "FRC32C2B2R2JTP (stock 0 < purchase 98; listed $9.11)",
     "PTV09A-4225F-B103 (stock 0 < purchase 10; listed $10.55)",
@@ -1674,13 +1678,6 @@
    },
    "components": [
     {
-     "basis": "unavailable",
-     "need": 33,
-     "cost": null,
-     "mpn": "WQP518MA",
-     "lcsc": null
-    },
-    {
      "basis": "confirmed",
      "need": 132,
      "purchase": 142,
@@ -2041,6 +2038,16 @@
      "lcsc": "C20613596"
     },
     {
+     "basis": "confirmed",
+     "need": 33,
+     "purchase": 33,
+     "unit": 0.343,
+     "cost": 11.319,
+     "stock": 150,
+     "mpn": "HYCW-PJ301CM-146B",
+     "lcsc": "C56407603"
+    },
+    {
      "basis": "listed, not stocked",
      "need": 22,
      "purchase": 22,
@@ -2061,7 +2068,7 @@
      "lcsc": "C492422"
     }
    ],
-   "components_confirmed": 435.38,
+   "components_confirmed": 446.7,
    "components_listed_not_stocked": 51.88,
    "fees": [
     {
@@ -2117,11 +2124,10 @@
    ],
    "fees_confirmed": 196.99,
    "fixture_conditional": 16.42,
-   "known_total": 632.37,
-   "upper_known_total": 700.68,
-   "per_target_board_known": 63.24,
+   "known_total": 643.69,
+   "upper_known_total": 711.99,
+   "per_target_board_known": 64.37,
    "unavailable": [
-    "WQP518MA (no JLCPCB listing; 33 pcs)",
     "ACASA1003U1003P1AT (stock 0 < purchase 22; listed $19.56)",
     "FRC32C2B2R2JTP (stock 0 < purchase 98; listed $9.11)",
     "PTV09A-4225F-B103 (stock 0 < purchase 22; listed $23.21)",
@@ -2144,13 +2150,6 @@
     "tzdm-ao-1u": 27
    },
    "components": [
-    {
-     "basis": "unavailable",
-     "need": 81,
-     "cost": null,
-     "mpn": "WQP518MA",
-     "lcsc": null
-    },
     {
      "basis": "confirmed",
      "need": 324,
@@ -2512,6 +2511,16 @@
      "lcsc": "C20613596"
     },
     {
+     "basis": "confirmed",
+     "need": 81,
+     "purchase": 81,
+     "unit": 0.2714,
+     "cost": 21.9834,
+     "stock": 150,
+     "mpn": "HYCW-PJ301CM-146B",
+     "lcsc": "C56407603"
+    },
+    {
      "basis": "listed, not stocked",
      "need": 54,
      "purchase": 54,
@@ -2532,7 +2541,7 @@
      "lcsc": "C492422"
     }
    ],
-   "components_confirmed": 1057.78,
+   "components_confirmed": 1079.76,
    "components_listed_not_stocked": 113.22,
    "fees": [
     {
@@ -2588,11 +2597,10 @@
    ],
    "fees_confirmed": 173.75,
    "fixture_conditional": 16.42,
-   "known_total": 1231.53,
-   "upper_known_total": 1361.16,
-   "per_target_board_known": 49.26,
+   "known_total": 1253.51,
+   "upper_known_total": 1383.15,
+   "per_target_board_known": 50.14,
    "unavailable": [
-    "WQP518MA (no JLCPCB listing; 81 pcs)",
     "ACASA1003U1003P1AT (stock 0 < purchase 54; listed $48.01)",
     "FRC32C2B2R2JTP (stock 0 < purchase 98; listed $9.11)",
     "PTV09A-4225F-B103 (stock 0 < purchase 54; listed $56.09)",
@@ -2614,13 +2622,6 @@
     "tzdm-ao-3u": 25
    },
    "components": [
-    {
-     "basis": "unavailable",
-     "need": 75,
-     "cost": null,
-     "mpn": "WQP518MA",
-     "lcsc": null
-    },
     {
      "basis": "confirmed",
      "need": 300,
@@ -2982,6 +2983,16 @@
      "lcsc": "C20613596"
     },
     {
+     "basis": "confirmed",
+     "need": 75,
+     "purchase": 75,
+     "unit": 0.2714,
+     "cost": 20.355,
+     "stock": 150,
+     "mpn": "HYCW-PJ301CM-146B",
+     "lcsc": "C56407603"
+    },
+    {
      "basis": "listed, not stocked",
      "need": 50,
      "purchase": 50,
@@ -3002,7 +3013,7 @@
      "lcsc": "C492422"
     }
    ],
-   "components_confirmed": 979.73,
+   "components_confirmed": 1000.08,
    "components_listed_not_stocked": 105.5,
    "fees": [
     {
@@ -3058,11 +3069,10 @@
    ],
    "fees_confirmed": 170.27,
    "fixture_conditional": 16.42,
-   "known_total": 1150.0,
-   "upper_known_total": 1271.92,
-   "per_target_board_known": 46.0,
+   "known_total": 1170.35,
+   "upper_known_total": 1292.28,
+   "per_target_board_known": 46.81,
    "unavailable": [
-    "WQP518MA (no JLCPCB listing; 75 pcs)",
     "ACASA1003U1003P1AT (stock 0 < purchase 50; listed $44.45)",
     "FRC32C2B2R2JTP (stock 0 < purchase 98; listed $9.11)",
     "PTV09A-4225F-B103 (stock 0 < purchase 50; listed $51.94)",
@@ -3087,13 +3097,6 @@
     "tzdm-ao-3u": 25
    },
    "components": [
-    {
-     "basis": "unavailable",
-     "need": 156,
-     "cost": null,
-     "mpn": "WQP518MA",
-     "lcsc": null
-    },
     {
      "basis": "confirmed",
      "need": 624,
@@ -3456,6 +3459,16 @@
     },
     {
      "basis": "listed, not stocked",
+     "need": 156,
+     "purchase": 156,
+     "unit": 0.2406,
+     "cost": 37.5336,
+     "stock": 150,
+     "mpn": "HYCW-PJ301CM-146B",
+     "lcsc": "C56407603"
+    },
+    {
+     "basis": "listed, not stocked",
      "need": 104,
      "purchase": 104,
      "unit": 1.0225,
@@ -3476,7 +3489,7 @@
     }
    ],
    "components_confirmed": 1866.28,
-   "components_listed_not_stocked": 208.66,
+   "components_listed_not_stocked": 246.2,
    "fees": [
     {
      "item": "Setup, double-side Standard PCBA",
@@ -3532,12 +3545,12 @@
    "fees_confirmed": 251.28,
    "fixture_conditional": 24.63,
    "known_total": 2117.56,
-   "upper_known_total": 2350.86,
+   "upper_known_total": 2388.39,
    "per_target_board_known": 42.35,
    "unavailable": [
-    "WQP518MA (no JLCPCB listing; 156 pcs)",
     "ACASA1003U1003P1AT (stock 0 < purchase 104; listed $92.47)",
     "FRC32C2B2R2JTP (stock 0 < purchase 106; listed $9.86)",
+    "HYCW-PJ301CM-146B (stock 150 < purchase 156; listed $37.53)",
     "PTV09A-4225F-B103 (stock 0 < purchase 104; listed $106.34)",
     "PCB fabrication, 4-layer 0.8 mm boards in arrays: needs the JLCPCB instant quote, which this round does not request",
     "Front panels (2.0 mm black anodised aluminium, white print): no panel maker is chosen, so there is no price",
@@ -3558,13 +3571,6 @@
     "tzdm-ao-1u": 6
    },
    "components": [
-    {
-     "basis": "unavailable",
-     "need": 18,
-     "cost": null,
-     "mpn": "WQP518MA",
-     "lcsc": null
-    },
     {
      "basis": "confirmed",
      "need": 72,
@@ -3916,6 +3922,16 @@
      "lcsc": "C20613596"
     },
     {
+     "basis": "confirmed",
+     "need": 18,
+     "purchase": 18,
+     "unit": 0.343,
+     "cost": 6.174,
+     "stock": 150,
+     "mpn": "HYCW-PJ301CM-146B",
+     "lcsc": "C56407603"
+    },
+    {
      "basis": "listed, not stocked",
      "need": 12,
      "purchase": 12,
@@ -3946,7 +3962,7 @@
      "lcsc": "C2057327"
     }
    ],
-   "components_confirmed": 257.37,
+   "components_confirmed": 263.54,
    "components_listed_not_stocked": 32.44,
    "fees": [
     {
@@ -4002,11 +4018,10 @@
    ],
    "fees_confirmed": 142.08,
    "fixture_conditional": 16.42,
-   "known_total": 399.44,
-   "upper_known_total": 448.31,
-   "per_target_board_known": 79.89,
+   "known_total": 405.62,
+   "upper_known_total": 454.48,
+   "per_target_board_known": 81.12,
    "unavailable": [
-    "WQP518MA (no JLCPCB listing; 18 pcs)",
     "ACASA1003U1003P1AT (stock 0 < purchase 12; listed $10.67)",
     "FRC32C2B2R2JTP (stock 0 < purchase 98; listed $9.11)",
     "PTV09A-4225F-B103 (stock 0 < purchase 12; listed $12.66)",
@@ -4028,13 +4043,6 @@
     "tzdm-ao-3u": 5
    },
    "components": [
-    {
-     "basis": "unavailable",
-     "need": 15,
-     "cost": null,
-     "mpn": "WQP518MA",
-     "lcsc": null
-    },
     {
      "basis": "confirmed",
      "need": 60,
@@ -4386,6 +4394,16 @@
      "lcsc": "C20613596"
     },
     {
+     "basis": "confirmed",
+     "need": 15,
+     "purchase": 15,
+     "unit": 0.343,
+     "cost": 5.145,
+     "stock": 150,
+     "mpn": "HYCW-PJ301CM-146B",
+     "lcsc": "C56407603"
+    },
+    {
      "basis": "listed, not stocked",
      "need": 10,
      "purchase": 10,
@@ -4416,7 +4434,7 @@
      "lcsc": "C2057327"
     }
    ],
-   "components_confirmed": 215.19,
+   "components_confirmed": 220.34,
    "components_listed_not_stocked": 29.44,
    "fees": [
     {
@@ -4472,11 +4490,10 @@
    ],
    "fees_confirmed": 139.51,
    "fixture_conditional": 16.42,
-   "known_total": 354.71,
-   "upper_known_total": 400.57,
-   "per_target_board_known": 70.94,
+   "known_total": 359.85,
+   "upper_known_total": 405.72,
+   "per_target_board_known": 71.97,
    "unavailable": [
-    "WQP518MA (no JLCPCB listing; 15 pcs)",
     "ACASA1003U1003P1AT (stock 0 < purchase 11; listed $9.78)",
     "FRC32C2B2R2JTP (stock 0 < purchase 98; listed $9.11)",
     "PTV09A-4225F-B103 (stock 0 < purchase 10; listed $10.55)",
@@ -4501,13 +4518,6 @@
     "tzdm-ao-3u": 5
    },
    "components": [
-    {
-     "basis": "unavailable",
-     "need": 33,
-     "cost": null,
-     "mpn": "WQP518MA",
-     "lcsc": null
-    },
     {
      "basis": "confirmed",
      "need": 132,
@@ -4859,6 +4869,16 @@
      "lcsc": "C20613596"
     },
     {
+     "basis": "confirmed",
+     "need": 33,
+     "purchase": 33,
+     "unit": 0.343,
+     "cost": 11.319,
+     "stock": 150,
+     "mpn": "HYCW-PJ301CM-146B",
+     "lcsc": "C56407603"
+    },
+    {
      "basis": "listed, not stocked",
      "need": 22,
      "purchase": 22,
@@ -4889,7 +4909,7 @@
      "lcsc": "C2057327"
     }
    ],
-   "components_confirmed": 435.38,
+   "components_confirmed": 446.7,
    "components_listed_not_stocked": 51.88,
    "fees": [
     {
@@ -4945,11 +4965,10 @@
    ],
    "fees_confirmed": 196.99,
    "fixture_conditional": 16.42,
-   "known_total": 632.37,
-   "upper_known_total": 700.68,
-   "per_target_board_known": 63.24,
+   "known_total": 643.69,
+   "upper_known_total": 711.99,
+   "per_target_board_known": 64.37,
    "unavailable": [
-    "WQP518MA (no JLCPCB listing; 33 pcs)",
     "ACASA1003U1003P1AT (stock 0 < purchase 22; listed $19.56)",
     "FRC32C2B2R2JTP (stock 0 < purchase 98; listed $9.11)",
     "PTV09A-4225F-B103 (stock 0 < purchase 22; listed $23.21)",
@@ -4972,13 +4991,6 @@
     "tzdm-ao-1u": 27
    },
    "components": [
-    {
-     "basis": "unavailable",
-     "need": 81,
-     "cost": null,
-     "mpn": "WQP518MA",
-     "lcsc": null
-    },
     {
      "basis": "confirmed",
      "need": 324,
@@ -5330,6 +5342,16 @@
      "lcsc": "C20613596"
     },
     {
+     "basis": "confirmed",
+     "need": 81,
+     "purchase": 81,
+     "unit": 0.2714,
+     "cost": 21.9834,
+     "stock": 150,
+     "mpn": "HYCW-PJ301CM-146B",
+     "lcsc": "C56407603"
+    },
+    {
      "basis": "listed, not stocked",
      "need": 54,
      "purchase": 54,
@@ -5360,7 +5382,7 @@
      "lcsc": "C2057327"
     }
    ],
-   "components_confirmed": 1057.78,
+   "components_confirmed": 1079.76,
    "components_listed_not_stocked": 113.22,
    "fees": [
     {
@@ -5416,11 +5438,10 @@
    ],
    "fees_confirmed": 173.75,
    "fixture_conditional": 16.42,
-   "known_total": 1231.53,
-   "upper_known_total": 1361.16,
-   "per_target_board_known": 49.26,
+   "known_total": 1253.51,
+   "upper_known_total": 1383.15,
+   "per_target_board_known": 50.14,
    "unavailable": [
-    "WQP518MA (no JLCPCB listing; 81 pcs)",
     "ACASA1003U1003P1AT (stock 0 < purchase 54; listed $48.01)",
     "FRC32C2B2R2JTP (stock 0 < purchase 98; listed $9.11)",
     "PTV09A-4225F-B103 (stock 0 < purchase 54; listed $56.09)",
@@ -5442,13 +5463,6 @@
     "tzdm-ao-3u": 25
    },
    "components": [
-    {
-     "basis": "unavailable",
-     "need": 75,
-     "cost": null,
-     "mpn": "WQP518MA",
-     "lcsc": null
-    },
     {
      "basis": "confirmed",
      "need": 300,
@@ -5800,6 +5814,16 @@
      "lcsc": "C20613596"
     },
     {
+     "basis": "confirmed",
+     "need": 75,
+     "purchase": 75,
+     "unit": 0.2714,
+     "cost": 20.355,
+     "stock": 150,
+     "mpn": "HYCW-PJ301CM-146B",
+     "lcsc": "C56407603"
+    },
+    {
      "basis": "listed, not stocked",
      "need": 50,
      "purchase": 50,
@@ -5830,7 +5854,7 @@
      "lcsc": "C2057327"
     }
    ],
-   "components_confirmed": 979.73,
+   "components_confirmed": 1000.08,
    "components_listed_not_stocked": 105.5,
    "fees": [
     {
@@ -5886,11 +5910,10 @@
    ],
    "fees_confirmed": 170.27,
    "fixture_conditional": 16.42,
-   "known_total": 1150.0,
-   "upper_known_total": 1271.92,
-   "per_target_board_known": 46.0,
+   "known_total": 1170.35,
+   "upper_known_total": 1292.28,
+   "per_target_board_known": 46.81,
    "unavailable": [
-    "WQP518MA (no JLCPCB listing; 75 pcs)",
     "ACASA1003U1003P1AT (stock 0 < purchase 50; listed $44.45)",
     "FRC32C2B2R2JTP (stock 0 < purchase 98; listed $9.11)",
     "PTV09A-4225F-B103 (stock 0 < purchase 50; listed $51.94)",
@@ -5915,13 +5938,6 @@
     "tzdm-ao-3u": 25
    },
    "components": [
-    {
-     "basis": "unavailable",
-     "need": 156,
-     "cost": null,
-     "mpn": "WQP518MA",
-     "lcsc": null
-    },
     {
      "basis": "confirmed",
      "need": 624,
@@ -6274,6 +6290,16 @@
     },
     {
      "basis": "listed, not stocked",
+     "need": 156,
+     "purchase": 156,
+     "unit": 0.2406,
+     "cost": 37.5336,
+     "stock": 150,
+     "mpn": "HYCW-PJ301CM-146B",
+     "lcsc": "C56407603"
+    },
+    {
+     "basis": "listed, not stocked",
      "need": 104,
      "purchase": 104,
      "unit": 1.0225,
@@ -6304,7 +6330,7 @@
     }
    ],
    "components_confirmed": 1866.28,
-   "components_listed_not_stocked": 208.66,
+   "components_listed_not_stocked": 246.2,
    "fees": [
     {
      "item": "Setup, double-side Standard PCBA",
@@ -6360,12 +6386,12 @@
    "fees_confirmed": 251.28,
    "fixture_conditional": 24.63,
    "known_total": 2117.56,
-   "upper_known_total": 2350.86,
+   "upper_known_total": 2388.39,
    "per_target_board_known": 42.35,
    "unavailable": [
-    "WQP518MA (no JLCPCB listing; 156 pcs)",
     "ACASA1003U1003P1AT (stock 0 < purchase 104; listed $92.47)",
     "FRC32C2B2R2JTP (stock 0 < purchase 106; listed $9.86)",
+    "HYCW-PJ301CM-146B (stock 150 < purchase 156; listed $37.53)",
     "PTV09A-4225F-B103 (stock 0 < purchase 104; listed $106.34)",
     "PCB fabrication, 4-layer 0.8 mm boards in arrays: needs the JLCPCB instant quote, which this round does not request",
     "Front panels (2.0 mm black anodised aluminium, white print): no panel maker is chosen, so there is no price",
@@ -6386,13 +6412,6 @@
     "tzdm-ao-1u": 6
    },
    "components": [
-    {
-     "basis": "unavailable",
-     "need": 18,
-     "cost": null,
-     "mpn": "WQP518MA",
-     "lcsc": null
-    },
     {
      "basis": "confirmed",
      "need": 72,
@@ -6742,6 +6761,16 @@
      "stock": 367464,
      "mpn": "XL-1005UWC",
      "lcsc": "C20613596"
+    },
+    {
+     "basis": "confirmed",
+     "need": 18,
+     "purchase": 18,
+     "unit": 0.343,
+     "cost": 6.174,
+     "stock": 150,
+     "mpn": "HYCW-PJ301CM-146B",
+     "lcsc": "C56407603"
     },
     {
      "basis": "listed, not stocked",
@@ -6774,7 +6803,7 @@
      "lcsc": "C2058532"
     }
    ],
-   "components_confirmed": 136.2,
+   "components_confirmed": 142.38,
    "components_listed_not_stocked": 32.44,
    "fees": [
     {
@@ -6830,11 +6859,10 @@
    ],
    "fees_confirmed": 142.08,
    "fixture_conditional": 16.42,
-   "known_total": 278.28,
-   "upper_known_total": 327.14,
-   "per_target_board_known": 55.66,
+   "known_total": 284.45,
+   "upper_known_total": 333.31,
+   "per_target_board_known": 56.89,
    "unavailable": [
-    "WQP518MA (no JLCPCB listing; 18 pcs)",
     "ACASA1003U1003P1AT (stock 0 < purchase 12; listed $10.67)",
     "FRC32C2B2R2JTP (stock 0 < purchase 98; listed $9.11)",
     "PTV09A-4225F-B103 (stock 0 < purchase 12; listed $12.66)",
@@ -6856,13 +6884,6 @@
     "tzdm-ao-3u": 5
    },
    "components": [
-    {
-     "basis": "unavailable",
-     "need": 15,
-     "cost": null,
-     "mpn": "WQP518MA",
-     "lcsc": null
-    },
     {
      "basis": "confirmed",
      "need": 60,
@@ -7214,6 +7235,16 @@
      "lcsc": "C20613596"
     },
     {
+     "basis": "confirmed",
+     "need": 15,
+     "purchase": 15,
+     "unit": 0.343,
+     "cost": 5.145,
+     "stock": 150,
+     "mpn": "HYCW-PJ301CM-146B",
+     "lcsc": "C56407603"
+    },
+    {
      "basis": "listed, not stocked",
      "need": 10,
      "purchase": 10,
@@ -7244,7 +7275,7 @@
      "lcsc": "C2058532"
     }
    ],
-   "components_confirmed": 114.22,
+   "components_confirmed": 119.37,
    "components_listed_not_stocked": 29.44,
    "fees": [
     {
@@ -7300,11 +7331,10 @@
    ],
    "fees_confirmed": 139.51,
    "fixture_conditional": 16.42,
-   "known_total": 253.73,
-   "upper_known_total": 299.6,
-   "per_target_board_known": 50.75,
+   "known_total": 258.88,
+   "upper_known_total": 304.74,
+   "per_target_board_known": 51.78,
    "unavailable": [
-    "WQP518MA (no JLCPCB listing; 15 pcs)",
     "ACASA1003U1003P1AT (stock 0 < purchase 11; listed $9.78)",
     "FRC32C2B2R2JTP (stock 0 < purchase 98; listed $9.11)",
     "PTV09A-4225F-B103 (stock 0 < purchase 10; listed $10.55)",
@@ -7329,13 +7359,6 @@
     "tzdm-ao-3u": 5
    },
    "components": [
-    {
-     "basis": "unavailable",
-     "need": 33,
-     "cost": null,
-     "mpn": "WQP518MA",
-     "lcsc": null
-    },
     {
      "basis": "confirmed",
      "need": 132,
@@ -7687,6 +7710,16 @@
      "lcsc": "C20613596"
     },
     {
+     "basis": "confirmed",
+     "need": 33,
+     "purchase": 33,
+     "unit": 0.343,
+     "cost": 11.319,
+     "stock": 150,
+     "mpn": "HYCW-PJ301CM-146B",
+     "lcsc": "C56407603"
+    },
+    {
      "basis": "listed, not stocked",
      "need": 22,
      "purchase": 22,
@@ -7717,7 +7750,7 @@
      "lcsc": "C2058532"
     }
    ],
-   "components_confirmed": 224.63,
+   "components_confirmed": 235.95,
    "components_listed_not_stocked": 51.88,
    "fees": [
     {
@@ -7773,11 +7806,10 @@
    ],
    "fees_confirmed": 196.99,
    "fixture_conditional": 16.42,
-   "known_total": 421.62,
-   "upper_known_total": 489.93,
-   "per_target_board_known": 42.16,
+   "known_total": 432.94,
+   "upper_known_total": 501.25,
+   "per_target_board_known": 43.29,
    "unavailable": [
-    "WQP518MA (no JLCPCB listing; 33 pcs)",
     "ACASA1003U1003P1AT (stock 0 < purchase 22; listed $19.56)",
     "FRC32C2B2R2JTP (stock 0 < purchase 98; listed $9.11)",
     "PTV09A-4225F-B103 (stock 0 < purchase 22; listed $23.21)",
@@ -7800,13 +7832,6 @@
     "tzdm-ao-1u": 27
    },
    "components": [
-    {
-     "basis": "unavailable",
-     "need": 81,
-     "cost": null,
-     "mpn": "WQP518MA",
-     "lcsc": null
-    },
     {
      "basis": "confirmed",
      "need": 324,
@@ -8158,6 +8183,16 @@
      "lcsc": "C20613596"
     },
     {
+     "basis": "confirmed",
+     "need": 81,
+     "purchase": 81,
+     "unit": 0.2714,
+     "cost": 21.9834,
+     "stock": 150,
+     "mpn": "HYCW-PJ301CM-146B",
+     "lcsc": "C56407603"
+    },
+    {
      "basis": "listed, not stocked",
      "need": 54,
      "purchase": 54,
@@ -8188,7 +8223,7 @@
      "lcsc": "C2058532"
     }
    ],
-   "components_confirmed": 540.49,
+   "components_confirmed": 562.47,
    "components_listed_not_stocked": 113.22,
    "fees": [
     {
@@ -8244,11 +8279,10 @@
    ],
    "fees_confirmed": 173.75,
    "fixture_conditional": 16.42,
-   "known_total": 714.24,
-   "upper_known_total": 843.87,
-   "per_target_board_known": 28.57,
+   "known_total": 736.22,
+   "upper_known_total": 865.86,
+   "per_target_board_known": 29.45,
    "unavailable": [
-    "WQP518MA (no JLCPCB listing; 81 pcs)",
     "ACASA1003U1003P1AT (stock 0 < purchase 54; listed $48.01)",
     "FRC32C2B2R2JTP (stock 0 < purchase 98; listed $9.11)",
     "PTV09A-4225F-B103 (stock 0 < purchase 54; listed $56.09)",
@@ -8270,13 +8304,6 @@
     "tzdm-ao-3u": 25
    },
    "components": [
-    {
-     "basis": "unavailable",
-     "need": 75,
-     "cost": null,
-     "mpn": "WQP518MA",
-     "lcsc": null
-    },
     {
      "basis": "confirmed",
      "need": 300,
@@ -8628,6 +8655,16 @@
      "lcsc": "C20613596"
     },
     {
+     "basis": "confirmed",
+     "need": 75,
+     "purchase": 75,
+     "unit": 0.2714,
+     "cost": 20.355,
+     "stock": 150,
+     "mpn": "HYCW-PJ301CM-146B",
+     "lcsc": "C56407603"
+    },
+    {
      "basis": "listed, not stocked",
      "need": 50,
      "purchase": 50,
@@ -8658,7 +8695,7 @@
      "lcsc": "C2058532"
     }
    ],
-   "components_confirmed": 500.75,
+   "components_confirmed": 521.11,
    "components_listed_not_stocked": 105.5,
    "fees": [
     {
@@ -8714,11 +8751,10 @@
    ],
    "fees_confirmed": 170.27,
    "fixture_conditional": 16.42,
-   "known_total": 671.02,
-   "upper_known_total": 792.95,
-   "per_target_board_known": 26.84,
+   "known_total": 691.38,
+   "upper_known_total": 813.3,
+   "per_target_board_known": 27.66,
    "unavailable": [
-    "WQP518MA (no JLCPCB listing; 75 pcs)",
     "ACASA1003U1003P1AT (stock 0 < purchase 50; listed $44.45)",
     "FRC32C2B2R2JTP (stock 0 < purchase 98; listed $9.11)",
     "PTV09A-4225F-B103 (stock 0 < purchase 50; listed $51.94)",
@@ -8743,13 +8779,6 @@
     "tzdm-ao-3u": 25
    },
    "components": [
-    {
-     "basis": "unavailable",
-     "need": 156,
-     "cost": null,
-     "mpn": "WQP518MA",
-     "lcsc": null
-    },
     {
      "basis": "confirmed",
      "need": 624,
@@ -9099,6 +9128,16 @@
      "stock": 367464,
      "mpn": "XL-1005UWC",
      "lcsc": "C20613596"
+    },
+    {
+     "basis": "listed, not stocked",
+     "need": 156,
+     "purchase": 156,
+     "unit": 0.2406,
+     "cost": 37.5336,
+     "stock": 150,
+     "mpn": "HYCW-PJ301CM-146B",
+     "lcsc": "C56407603"
     },
     {
      "basis": "listed, not stocked",
@@ -9132,7 +9171,7 @@
     }
    ],
    "components_confirmed": 945.21,
-   "components_listed_not_stocked": 208.66,
+   "components_listed_not_stocked": 246.2,
    "fees": [
     {
      "item": "Setup, double-side Standard PCBA",
@@ -9188,12 +9227,12 @@
    "fees_confirmed": 251.28,
    "fixture_conditional": 24.63,
    "known_total": 1196.49,
-   "upper_known_total": 1429.79,
+   "upper_known_total": 1467.32,
    "per_target_board_known": 23.93,
    "unavailable": [
-    "WQP518MA (no JLCPCB listing; 156 pcs)",
     "ACASA1003U1003P1AT (stock 0 < purchase 104; listed $92.47)",
     "FRC32C2B2R2JTP (stock 0 < purchase 106; listed $9.86)",
+    "HYCW-PJ301CM-146B (stock 150 < purchase 156; listed $37.53)",
     "PTV09A-4225F-B103 (stock 0 < purchase 104; listed $106.34)",
     "PCB fabrication, 4-layer 0.8 mm boards in arrays: needs the JLCPCB instant quote, which this round does not request",
     "Front panels (2.0 mm black anodised aluminium, white print): no panel maker is chosen, so there is no price",
@@ -9623,51 +9662,6 @@
    "rank": 3
   },
   {
-   "line_id": "line-wqp518ma",
-   "mpn": "WQP518MA",
-   "manufacturer": "Qingpu",
-   "refs": [
-    "J1",
-    "J2",
-    "J3"
-   ],
-   "qty_per_board": 3,
-   "mount": "THT",
-   "role": "J1 IN, J2 OFFSET CV, J3 OUT 3.5 mm jacks (THT, 3 joints each); the jack nut is the board support",
-   "package": null,
-   "lcsc": null,
-   "identity": "no catalogue row for the exact MPN; inventory UNRESOLVED",
-   "datasheet": {
-    "owner_skill": "component-qingpu-wqp518ma",
-    "source_state": "SOURCE UNAVAILABLE",
-    "manufacturer_sources": [
-     {
-      "source_id": "src-wqp518ma-primary-unavailable",
-      "title": "Qingpu-hosted WQP518MA drawing or datasheet",
-      "availability": "SOURCE UNAVAILABLE",
-      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
-     }
-    ]
-   },
-   "library": null,
-   "stock": null,
-   "moq": null,
-   "attrition": null,
-   "tiers_usd": [],
-   "route_5": "unavailable",
-   "route_25": "unavailable",
-   "cost_per_board_5": null,
-   "lifecycle": {
-    "status": "not checked",
-    "basis": "no manufacturer-hosted part list (owner bundle)"
-   },
-   "action": "consign",
-   "note": "Only JLCPCB Assembly consignment codes and LCSC C53058333 (WQP-WQP518MA, stock 0, pre-sale) are listed; no stocked mechanically compatible 3.5 mm vertical jack was found (PJ-398A-5A C707238 is SMD and different). Fitted-lot coupon and physical holds stay. A21 (#56): no Qingpu-hosted drawing exists (qingpu.com is an ICP-block page); identity stays UNRESOLVED and the jacks are unchanged by owner direction.",
-   "candidates": [],
-   "tier": 0,
-   "rank": 4
-  },
-  {
    "line_id": "line-opa4197ipwr",
    "mpn": "OPA4197IPWR",
    "manufacturer": "Texas Instruments",
@@ -9787,7 +9781,7 @@
     }
    ],
    "tier": 2,
-   "rank": 5
+   "rank": 4
   },
   {
    "line_id": "line-tmux7412frrpr",
@@ -9861,7 +9855,7 @@
    "note": null,
    "candidates": [],
    "tier": 2,
-   "rank": 6
+   "rank": 5
   },
   {
    "line_id": "line-ref5050aidgkr",
@@ -9935,7 +9929,7 @@
    "note": null,
    "candidates": [],
    "tier": 2,
-   "rank": 7
+   "rank": 6
   },
   {
    "line_id": "line-acasn1002u1002p1at",
@@ -10007,6 +10001,82 @@
    },
    "action": "keep",
    "note": null,
+   "candidates": [],
+   "tier": 2,
+   "rank": 7
+  },
+  {
+   "line_id": "line-hycw-pj301cm-146b",
+   "mpn": "HYCW-PJ301CM-146B",
+   "manufacturer": "HOAUC",
+   "refs": [
+    "J1",
+    "J2",
+    "J3"
+   ],
+   "qty_per_board": 3,
+   "mount": "THT",
+   "role": "J1 IN, J2 OFFSET CV, J3 OUT 3.5 mm jacks (THT, 3 joints each); the jack nut is the board support",
+   "package": "Plugin",
+   "lcsc": "C56407603",
+   "identity": "catalogue model equals MPN; inventory UNRESOLVED",
+   "datasheet": {
+    "owner_skill": "component-hoauc-hycw-pj301cm-146b",
+    "source_state": "SOURCE UNAVAILABLE",
+    "manufacturer_sources": [
+     {
+      "source_id": "src-hycw-pj301cm-146b-primary-unavailable",
+      "title": "HOAUC-hosted HYCW-PJ301CM-146B drawing or part list",
+      "availability": "SOURCE UNAVAILABLE",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+     }
+    ]
+   },
+   "library": "Extended",
+   "stock": 150,
+   "moq": 1,
+   "attrition": 0,
+   "tiers_usd": [
+    [
+     1,
+     49,
+     0.343
+    ],
+    [
+     50,
+     149,
+     0.2714
+    ],
+    [
+     150,
+     499,
+     0.2406
+    ],
+    [
+     500,
+     2499,
+     0.2024
+    ],
+    [
+     2500,
+     4999,
+     0.1852
+    ],
+    [
+     5000,
+     -1,
+     0.175
+    ]
+   ],
+   "route_5": "confirmed",
+   "route_25": "confirmed",
+   "cost_per_board_5": 1.029,
+   "lifecycle": {
+    "status": "not checked",
+    "basis": "no manufacturer-hosted part list (owner bundle)"
+   },
+   "action": "keep",
+   "note": "Chosen by the owner on 2026-12-25 (rev A25) after JLCPCB cancelled the pre-order of the Qingpu WQP518MA. Extended part, 150 in stock on that day: look again before an order. The holes follow the maker's drawing; no real jack has been tried in them.",
    "candidates": [],
    "tier": 2,
    "rank": 8

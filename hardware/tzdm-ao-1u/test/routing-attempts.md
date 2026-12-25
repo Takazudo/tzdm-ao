@@ -228,3 +228,7 @@ The Bourns drawing gives 10.6 over the outer edges of the mounting slots, so the
 - U2 (−0.21), D2 (+0.15) and R23 (−0.18) moved in X to keep their courtyards 0.2 from the slot pads. `check_fit.py` asks for 0.6 everywhere else; the owner approved 0.2 for these three parts on 2026-12-24. What ends at U2 moved with it.
 - New paths: the drive leg of OUT_TIP on In1, VEE, REF5, LIN_SNS and LCV_DRV on F, ATTEN_OUT and OUT_AMP on B. OUT_TIP is still a Kelvin pair that meets only at J3.
 - Letting the maze finisher repair the nets did not work: it ripped up REFN5 and joined the two OUT_TIP legs beside U5.
+
+## A25: pins of the new jack on the A24 routing
+
+The routing session keeps the pins of the first jack (`hardware/shared/gen/jack_pads.py`). `correct_jacks` in `cad/route_board.py` moves them to the pins of the HOAUC PJ-301CM, and `cad/route/jack-correction.json` replaces the tracks in the way: CV_CLAMP, IN_PROT, LCV_N, OFFSET_BUFFER, OFFSET_TIP and SW_EN. C26, R7, R16 and R33 move by 0.16 to 0.27 mm, because they were 0.29 to 0.40 mm from the new pads and the soldering room is 0.55 mm at least; VCC and POS_D go round them. KiCad DRC reports 0 violations and 0 unconnected items.

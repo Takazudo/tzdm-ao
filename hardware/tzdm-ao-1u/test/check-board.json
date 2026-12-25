@@ -4,9 +4,9 @@
   "info": {
    "agnd_vias": 40,
    "assembly3d": {
-    "bare_depth_from_panel_rear": 18.3,
+    "bare_depth_from_panel_rear": 19.3,
     "envelopes": 109,
-    "front_gap_min": 1.0,
+    "front_gap_min": 2.0,
     "front_gap_worst_part": "RV1",
     "light_column_intrusions": []
    },
@@ -29,17 +29,15 @@
    ],
    "bom_lines": 39,
    "bom_parts": 103,
-   "bom_without_lcsc": [
-    "WQP518MA"
-   ],
+   "bom_without_lcsc": [],
    "cpl_rows": 103,
    "critical_nets": {
     "/AO/ATTEN_SJ": {
-     "length_mm": 17.61,
+     "length_mm": 17.19,
      "vias": 2
     },
     "/AO/INV_SJ": {
-     "length_mm": 12.82,
+     "length_mm": 12.76,
      "vias": 0
     },
     "/AO/OUT_DRV": {
@@ -55,11 +53,11 @@
      "vias": 2
     },
     "/AO/OUT_TIP": {
-     "length_mm": 116.76,
+     "length_mm": 116.25,
      "vias": 2
     },
     "/AO/REF5": {
-     "length_mm": 86.78,
+     "length_mm": 86.81,
      "vias": 5
     },
     "/AO/REFN5": {
@@ -67,19 +65,19 @@
      "vias": 3
     },
     "/AO/REF_OUT": {
-     "length_mm": 27.74,
+     "length_mm": 27.68,
      "vias": 2
     },
     "/AO/SUM_SJ": {
-     "length_mm": 13.25,
+     "length_mm": 13.46,
      "vias": 0
     },
     "/AO/VCC": {
-     "length_mm": 168.38,
+     "length_mm": 168.47,
      "vias": 7
     },
     "/AO/VEE": {
-     "length_mm": 153.32,
+     "length_mm": 157.06,
      "vias": 11
     }
    },
@@ -95,28 +93,28 @@
      "gnd_pad_to_agnd_via_mm": 0.8,
      "ic": "U2",
      "kind": "decoupling",
-     "pad_to_ic_pin_mm": 2.1,
+     "pad_to_ic_pin_mm": 2.11,
      "rail": "VCC"
     },
     "C12": {
      "gnd_pad_to_agnd_via_mm": 0.8,
      "ic": "U2",
      "kind": "decoupling",
-     "pad_to_ic_pin_mm": 4.81,
+     "pad_to_ic_pin_mm": 4.82,
      "rail": "VEE"
     },
     "C13": {
      "gnd_pad_to_agnd_via_mm": 0.8,
      "ic": "U2",
      "kind": "local",
-     "pad_to_ic_pin_mm": 11.04,
+     "pad_to_ic_pin_mm": 11.0,
      "rail": "VCC"
     },
     "C14": {
      "gnd_pad_to_agnd_via_mm": 0.8,
      "ic": "U2",
      "kind": "local",
-     "pad_to_ic_pin_mm": 7.42,
+     "pad_to_ic_pin_mm": 7.27,
      "rail": "VEE"
     },
     "C15": {
@@ -211,7 +209,7 @@
     "layer": "B.Silkscreen"
    },
    "kelvin_legs_mm": {
-    "drive": 51.37,
+    "drive": 50.86,
     "sense": 65.39
    },
    "panel": [
@@ -221,8 +219,8 @@
    "panel_drc_violations": 0,
    "parity": 0,
    "plane": {
-    "area_mm2": 1267.2,
-    "fraction": 0.836,
+    "area_mm2": 1270.5,
+    "fraction": 0.838,
     "layer": "In2.Cu",
     "net": "/AO/AGND",
     "outlines": 1
@@ -238,7 +236,13 @@
     "RV1",
     "RV2"
    ],
-   "tht_relief_min": 0.6,
+   "tht_exceptions": {
+    "D2 RV2.4": 0.205,
+    "R23 RV2.5": 0.255,
+    "U2 RV1.4": 0.215,
+    "U2 RV1.5": 0.205
+   },
+   "tht_relief_min": 0.551,
    "unconnected": 0
   }
  },
@@ -248,7 +252,7 @@
     "kelvin: OUT_TIP sense (U5.4) and drive (U5.9) join away from the J3 tip pad"
    ],
    "rejected": true,
-   "total": 6
+   "total": 5
   },
   "kelvin via bridge": {
    "first": [
@@ -284,7 +288,7 @@
     "axis: J3 is 0.300 mm from panel hole B_J3"
    ],
    "rejected": true,
-   "total": 27
+   "total": 28
   },
   "silk under body": {
    "first": [
@@ -292,7 +296,7 @@
     "silk: J4 pinout on F.Silkscreen, J4 sits on B.Silkscreen"
    ],
    "rejected": true,
-   "total": 2
+   "total": 3
   },
   "track on plane": {
    "first": [

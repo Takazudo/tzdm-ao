@@ -21,7 +21,7 @@ Board height is 21.6, centred in the 22.5 opening with 0.45 per side. That match
 - Front sweeps use a Ø10 knob and a Ø8 plug barrel, less a 0.6 combined allowance.
 - Rack screw heads are Ø5.5 at the fixing holes.
 - New project trial: knob-to-knob free gap ≥ 6.0 for bare-finger adjustment. This is a trial and NEEDS BENCH.
-- Courtyards are parsed from the shared footprints: PTV09A-4020F 13.50 × 13.35 with pins down, WQP518MA 9.50 × 13.90 with S up, LED0402 2.10 × 1.25.
+- Courtyards are parsed from the shared footprints: PTV09A-4020F 13.50 × 13.35 with pins down, PJ-301CM jack 9.50 × 13.30 with S up (13.90 with the first jack, which the studies used), LED0402 2.10 × 1.25.
 
 ## No layout fits 10HP: the exhaustive packing needs 51.9
 
