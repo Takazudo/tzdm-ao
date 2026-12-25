@@ -16,4 +16,4 @@ PANEL = A.Panel(
     'ao', L.PANEL_W, L.PANEL_H,
     [A.Part(ref, **({'kind': 'lamp'} | face), x=AT[ref][0], y=AT[ref][1], bore=BORE[ref[0]]) for ref, face in FACE.items()],
     [['J1', (LAMP_X, IN_Y), (LAMP_X + 4.9, MID), 'RV1'], ['RV1', (GAP, MID), (GAP, TOP), (SUM, TOP), (SUM, MID), 'J3'],
-     ['J2', (LAMP_X, CV_Y), (LAMP_X + 7.6, FOOT), (SUM, FOOT), (SUM, MID)], ['RV2', (SUM, MID)]])
+     ['J2', (LAMP_X, CV_Y), (LAMP_X + 7.6, FOOT), (SUM, FOOT), (SUM, MID)], ['RV2', (SUM, MID)]], foot_line=True)
