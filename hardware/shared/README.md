@@ -4,7 +4,7 @@ Refs [#4](https://github.com/Takazudo/tzdm-ao/issues/4). **HOLD** for layout, ph
 
 ## Reproduce from repository root
 
-Use KiCad CLI 10.0.9, Python 3.12 and Bash. For the full comparison export OSC pointing at a clean d999b9294e7f78d4cff384ba3511597bba7894d7 checkout of Takazudo/zudo-osc-hole-field and KICAD_SHARE pointing at the KiCad 10.0.9 share directory with symbols and footprints. The PR lane runs offline after installation using committed libraries and skips the separate upstream rebuild.
+Use KiCad CLI 10.0.9, Python 3.12 and Bash. For the full comparison export OSC pointing at a clean d999b9294e7f78d4cff384ba3511597bba7894d7 checkout of Takazudo/zudo-osc-hole-field, CENTRAL at a checkout of Takazudo/tzdm-central that has the pinned commit (the shared jack), and KICAD_SHARE pointing at the KiCad 10.0.9 share directory with symbols and footprints. The PR lane runs offline after installation using committed libraries and skips the separate upstream rebuild.
 
 ```sh
 D=$(mktemp -d)
