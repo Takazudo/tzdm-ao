@@ -90,7 +90,7 @@
         {
           "source": "hardware/tzdm-ao-1u/cad/fab/renders/panel-front.png",
           "publish": "viewer/tzdm-ao-1u/panel-front.png",
-          "sha256": "dc5c22f62724bf58dbc88329fdcc1e0b25bc1f564d82c82bdae2f38c6b07761d",
+          "sha256": "20de91d4e79d2b6d4b21da9a44c6908e889968b027c8f2ad44eaec02a30dbace",
           "entry": ["renders", "panel-front"],
           "width": 1568,
           "height": 536,
@@ -108,7 +108,7 @@
         {
           "source": "hardware/tzdm-ao-1u/cad/fab/renders/board-rear.png",
           "publish": "viewer/tzdm-ao-1u/board-rear.png",
-          "sha256": "169cd6f4e378f7cc774b45b2d50a695c2ed1d3c57e90da7267ab11975de247f8",
+          "sha256": "db8443dc0e9fb572337982a3aa6c23d8495c1913ae31ea7dd74ee888c51cbfae",
           "entry": ["renders", "board-rear"],
           "width": 1568,
           "height": 536,
@@ -195,7 +195,7 @@
         {
           "source": "hardware/tzdm-ao-3u/cad/fab/render/card-iso.png",
           "publish": "viewer/tzdm-ao-3u/card-iso.png",
-          "sha256": "3b7ff8ab6ed643a2a3fe792e5cdd33019962dd04be46c6e0164a87b3f06e71a8",
+          "sha256": "f04ff175eeb6e0e429fb9e47259f33900a3830ccbe35c8a25a52552937b8579a",
           "width": 1176,
           "height": 1176,
           "alt": "KiCad isometric render of the 4HP card front, with the shared WRL boxes for the pots and jacks."
@@ -203,7 +203,7 @@
         {
           "source": "hardware/tzdm-ao-3u/cad/fab/render/panel-front.png",
           "publish": "viewer/tzdm-ao-3u/panel-front.png",
-          "sha256": "efffa6322a41d4bbd2449ec6d38ae487402e8d4d8485092752f50c31e780ea12",
+          "sha256": "e62042c4732142d779549155d6b5c544f73a3d29bb889246312bbe70cd83d4ee",
           "width": 592,
           "height": 1568,
           "alt": "KiCad render of the 4HP panel front: ATTEN and OFFSET pots, IN, CV and OUT jacks, lamp rings."
