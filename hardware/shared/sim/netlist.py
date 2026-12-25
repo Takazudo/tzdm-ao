@@ -85,8 +85,15 @@ def parse(path: Path) -> dict[str, Comp]:
     return comps
 
 
+# The simulation sees a jack only as its contacts, so the make of the jack must not make recorded runs stale.
+# They were recorded with the Qingpu jack of revision A24; the hash keeps that name.
+RECORDED_JACK = {'PJ301CM': 'WQP518MA', 'HYCW-PJ301CM-146B': 'WQP518MA'}
+
+
 def connectivity(comps: dict[str, Comp]):
-    return sorted((c.ref, c.symbol, c.value, c.mpn, tuple(sorted(c.pins.items(), key=lambda kv: kv[0]))) for c in comps.values())
+    def name(s):
+        return RECORDED_JACK.get(s, s)
+    return sorted((c.ref, name(c.symbol), name(c.value), name(c.mpn), tuple(sorted(c.pins.items(), key=lambda kv: kv[0]))) for c in comps.values())
 
 
 def load_verified(outdir: Path | None = None):
@@ -203,7 +210,7 @@ def classify(comps: dict[str, Comp]):
             if n.get('4') or n.get('5'):
                 raise ValueError(f'{ref}: mechanical tab connected')
             elems.append(('POT', ref, n['1'], n['2'], n['3'], 10e3))
-        elif s == 'WQP518MA':
+        elif s == 'PJ301CM':
             role, kind = JACK_FIXTURE.get(ref, (None, None))
             if role != c.role or n.get('TN') is not None:
                 raise ValueError(f'{ref}: unexpected jack role {c.role!r} or connected normal')

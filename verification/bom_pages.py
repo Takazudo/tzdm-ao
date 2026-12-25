@@ -31,7 +31,7 @@ SKILLS = '.claude/skills'
 SOURCING = 'verification/sourcing/sourcing.json'
 OUT = 'doc/src/content/docs/project/{variant}/bom.mdx'
 # Inputs commit holding the current fab CSVs and sourcing (A22 #57: soft-start placed, A21 parts fitted): the CSVs and reports linked below are the ones hashed on each page.
-PINNED = 'd4c59e97dac6e50bf0691b7e7383cd78f6f91534'
+PINNED = '05ad3ecc7f24e01fa01ed6749963b3f5ef4b781b'
 REPO = f'https://github.com/Takazudo/tzdm-ao/blob/{PINNED}/'
 REPO_TREE = REPO.replace('/blob/', '/tree/')
 
@@ -66,9 +66,9 @@ OFF_BOARD = [
     {'item': 'Knob for the PTV09A 25 mm F shaft (12 mm flat)', 'qty': '2', 'method': 'Hand-fit',
      'record': None, 'status': 'Unrecorded: no part chosen',
      'quote': {'tzdm-ao-1u': 'Knob on the 7.0 flat', 'tzdm-ao-3u': 'the Ø10 knob has 4.86 per side'}},
-    {'item': 'Jack nut for WQP518MA, and washer 6 x 9 x 0.5 mm', 'qty': '3 + 3', 'method': 'Hand-fit',
-     'record': None, 'status': 'Nut unrecorded. Washer: SUS304, see the panel style guide of tzdm-central',
-     'quote': {'tzdm-ao-1u': 'WQP nut UNSOURCED', 'tzdm-ao-3u': 'WQP518MA nut and thread pitch'}},
+    {'item': 'Jack nut (M6, 8.0 x 1.9 mm), and washer 6 x 9 x 0.5 mm', 'qty': '3 + 3', 'method': 'Hand-fit',
+     'record': None, 'status': 'Nut: on the HOAUC drawing, whether it comes with parts soldered by JLCPCB is not known. Washer: SUS304, see the panel style guide of tzdm-central',
+     'quote': {'tzdm-ao-1u': 'nut 1.9 by the HOAUC drawing', 'tzdm-ao-3u': 'jack thread pitch'}},
     {'item': 'Light guide, Ø1.8 in a Ø2.2 bore', 'qty': '4', 'method': 'Hand-fit',
      'record': None, 'status': 'Unrecorded: part, retention and colour open',
      'quote': {'tzdm-ao-1u': 'Light guides are not in the BOM', 'tzdm-ao-3u': 'light-guide parts'}},

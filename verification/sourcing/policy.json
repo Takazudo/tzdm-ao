@@ -242,14 +242,14 @@
     }
    ]
   },
-  "line-wqp518ma": {
+  "line-hycw-pj301cm-146b": {
    "role": "J1 IN, J2 OFFSET CV, J3 OUT 3.5 mm jacks (THT, 3 joints each); the jack nut is the board support",
    "lifecycle": {
     "status": "not checked",
     "basis": "no manufacturer-hosted part list (owner bundle)"
    },
-   "action": "consign",
-   "note": "Only JLCPCB Assembly consignment codes and LCSC C53058333 (WQP-WQP518MA, stock 0, pre-sale) are listed; no stocked mechanically compatible 3.5 mm vertical jack was found (PJ-398A-5A C707238 is SMD and different). Fitted-lot coupon and physical holds stay. A21 (#56): no Qingpu-hosted drawing exists (qingpu.com is an ICP-block page); identity stays UNRESOLVED and the jacks are unchanged by owner direction.",
+   "action": "keep",
+   "note": "Chosen by the owner on 2026-12-25 (rev A25) after JLCPCB cancelled the pre-order of the Qingpu WQP518MA. Extended part, 150 in stock on that day: look again before an order. The holes follow the maker's drawing; no real jack has been tried in them.",
    "candidates": []
   },
   "line-ac1210fr-07499rl": {

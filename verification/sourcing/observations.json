@@ -654,127 +654,31 @@
     "pre_order": false
    }
   },
-  "line-wqp518ma": {
-   "mpn": "WQP518MA",
-   "lcsc": "",
-   "searches": [
-    {
-     "keyword": "WQP518MA",
-     "sha256": "afe6663b3ca7085395e6ebaab034081640a774f9b3063134bba8518d5a4ddbe8",
-     "rows": [
-      {
-       "code": "C9900126111",
-       "model": "WQP518MA",
-       "brand": "JLCPCB Assembly",
-       "package": "Plugin",
-       "library": "expand",
-       "stock": 0
-      },
-      {
-       "code": "C9900052034",
-       "model": "WQP-WQP518MA",
-       "brand": "JLCPCB Assembly",
-       "package": "THrough hole",
-       "library": "expand",
-       "stock": 0
-      },
-      {
-       "code": "C9900079089",
-       "model": "WQP-WQP518MA",
-       "brand": "JLCPCB Assembly",
-       "package": "Plugin",
-       "library": "expand",
-       "stock": 0
-      },
-      {
-       "code": "C9900091464",
-       "model": "WQP-WQP518MA",
-       "brand": "JLCPCB Assembly",
-       "package": "Thru hole",
-       "library": "expand",
-       "stock": 0
-      },
-      {
-       "code": "C53058333",
-       "model": "WQP-WQP518MA",
-       "brand": "QingPu",
-       "package": "-",
-       "library": "expand",
-       "stock": 0
-      },
-      {
-       "code": "C9900325702",
-       "model": "WQP-WQP518MA-BM",
-       "brand": "JLCPCB Assembly",
-       "package": "Through hole",
-       "library": "expand",
-       "stock": 0
-      },
-      {
-       "code": "C9900009788",
-       "model": "WQP-WQP518MA / WQP-PJ398SM",
-       "brand": "JLCPCB Assembly",
-       "package": "SW-TH",
-       "library": "expand",
-       "stock": 0
-      }
-     ]
-    },
-    {
-     "keyword": "WQP-WQP518MA",
-     "sha256": "79dedd0f828205fa479aa1a37dd30eb0859b842e6df0d4e77f11cfff64434da5",
-     "rows": [
-      {
-       "code": "C9900052034",
-       "model": "WQP-WQP518MA",
-       "brand": "JLCPCB Assembly",
-       "package": "THrough hole",
-       "library": "expand",
-       "stock": 0
-      },
-      {
-       "code": "C9900079089",
-       "model": "WQP-WQP518MA",
-       "brand": "JLCPCB Assembly",
-       "package": "Plugin",
-       "library": "expand",
-       "stock": 0
-      },
-      {
-       "code": "C9900091464",
-       "model": "WQP-WQP518MA",
-       "brand": "JLCPCB Assembly",
-       "package": "Thru hole",
-       "library": "expand",
-       "stock": 0
-      },
-      {
-       "code": "C53058333",
-       "model": "WQP-WQP518MA",
-       "brand": "QingPu",
-       "package": "-",
-       "library": "expand",
-       "stock": 0
-      },
-      {
-       "code": "C9900325702",
-       "model": "WQP-WQP518MA-BM",
-       "brand": "JLCPCB Assembly",
-       "package": "Through hole",
-       "library": "expand",
-       "stock": 0
-      },
-      {
-       "code": "C9900009788",
-       "model": "WQP-WQP518MA / WQP-PJ398SM",
-       "brand": "JLCPCB Assembly",
-       "package": "SW-TH",
-       "library": "expand",
-       "stock": 0
-      }
-     ]
-    }
-   ]
+  "line-hycw-pj301cm-146b": {
+   "mpn": "HYCW-PJ301CM-146B",
+   "lcsc": "C56407603",
+   "retrieved_utc": "2026-12-25T11:38:05+00:00",
+   "jlcpcb": {
+    "url": "https://jlcpcb.com/partdetail/C56407603",
+    "sha256": "506e2853a2de1893d6ec2d1224096bb424dd4914efc6e5b4bfbf7c938c38b665",
+    "model": "HYCW-PJ301CM-146B",
+    "brand": "HOAUC",
+    "package": "Plugin",
+    "library": "expand",
+    "preferred": false,
+    "assembly_mode": "manualWeld",
+    "stock": 150
+   },
+   "lcsc_page": {
+    "url": "https://www.lcsc.com/product-detail/C56407603.html",
+    "sha256": "9576b90c40fa42b3a22cd162e1fd2610a26561b1ba364167173d3915ed3f62ac",
+    "title": "HYCW-PJ301CM-146B | Audio Connectors | HOAUC | LCSC",
+    "model": "HYCW-PJ301CM-146B",
+    "brand": "HOAUC",
+    "package": "Through Hole",
+    "stock": 150,
+    "pre_order": false
+   }
   },
   "line-pz254v-12-10p": {
    "mpn": "PZ254V-12-10P",

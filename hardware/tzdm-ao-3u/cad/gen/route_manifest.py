@@ -6,7 +6,8 @@
     route_manifest.py check ROUTE_DIR PASS1_DSN
     route_manifest.py sessions ROUTE_DIR
 The DSN's first line holds the export path, so the hash skips it. Part-number fields (PN "...") carry only the
-schematic value, which the router never reads, so the hash skips them too: a value-only change keeps the session.
+schematic value, which the router never reads, so the hash skips them too: a value-only change keeps the session. The jack counts by its first
+footprint name, because the placed board gives it the pads of the session (hardware/shared/gen/jack_pads.py).
 """
 import hashlib
 import json
@@ -18,6 +19,7 @@ from pathlib import Path
 def dsn_hash(path):
     lines = Path(path).read_text().splitlines(keepends=True)
     body = re.sub(r' \(PN (?:"[^"]*"|[^()\s]+)\)', '', ''.join(lines[1:]))
+    body = body.replace('Jack_3.5mm_HOAUC_PJ301CM', 'Jack_3.5mm_QingPu_WQP518MA')
     return hashlib.sha256(body.encode()).hexdigest()
 
 

@@ -21,9 +21,7 @@ INV = ROOT / '.claude/skills/component-spec-audit/references/inventory.json'
 OUT = Path(__file__).with_name('observations.json')
 SEARCH = 'https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList'
 # Extra search keywords for lines without a verified listing; the MPN itself is always searched.
-EXTRA = {
-    'line-wqp518ma': ['WQP-WQP518MA'],
-}
+EXTRA: dict[str, list[str]] = {}
 
 
 def curl(args: list[str], dest: Path) -> bytes:

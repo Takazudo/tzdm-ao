@@ -19,7 +19,8 @@ import pcbnew
 
 sys.dont_write_bytecode = True
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE))
+sys.path[:0] = [str(HERE), str(HERE.parents[2] / 'shared/gen')]
+import jack_pads  # noqa: E402
 import layout as L  # noqa: E402
 from kutil import mm, pt, frame, normalize  # noqa: E402
 from gen_board import STACKUP  # noqa: E402
@@ -163,6 +164,25 @@ LUG_FIXUPS = [
     ('IN_BUFFER', 'F', 0.15, [(13.062, 27.562), (13.062, 40.2), (12.79, 40.472), (12.79, 44.25), ('via', 12.79, 44.25)]),
     ('IN_BUFFER', 'In1', 0.15, [(12.79, 44.25), (12.352, 44.688), (10.683, 44.688)]),
     ('ATTEN_G', 'In1', 0.15, [(11.488, 41.909), (14.15, 44.571), (15.583, 44.571)]),
+]
+
+
+# Around the pads of J1 to J3 at their real place, see correct_jacks.
+JACK_FIXUPS = [
+    ('LCV_HALF', 'In1', 0.15, [(3.054, 87.84), (3.25, 87.75), (3.4, 87.6), (7.25, 87.6), (9.45, 89.8),
+                              (11.85, 89.8), (12.1, 89.55), (12.341, 89.554)]),
+    ('LCV_SNS', 'B', 0.15, [(9.158, 106.541), (9.1, 106.75), (8.65, 107.2), (8.65, 109.3), (11.9, 112.55),
+                              (12.0, 112.55), (12.174, 112.7)]),
+    ('LIN_HALF', 'In1', 0.15, [(8.559, 110.0), (8.75, 109.95), (10.35, 109.95), (18.7, 101.6), (18.7, 97.1),
+                              (18.6, 97.0), (18.517, 96.826)]),
+    ('POS_SOFT', 'In1', 0.3, [(7.881, 61.264), (8.1, 61.3), (8.75, 61.95), (10.55, 61.95), (11.45, 61.05),
+                              (11.45, 59.05), (11.4, 59.0), (11.4, 58.3), (11.407, 58.085)]),
+    ('REF5', 'In1', 0.15, [(6.805, 96.289), (6.9, 96.4), (6.95, 96.4), (7.4, 96.85), (7.4, 97.4), (8.9, 98.9),
+                              (10.95, 98.9), (11.55, 99.5), (11.778, 99.671)]),
+    ('REF_OUT', 'B', 0.15, [(4.725, 68.25), (5.1, 67.85), (7.9, 67.85), (8.6, 67.15), (10.5, 67.15), (11.4, 68.05),
+                              (14.1, 68.05), (14.4, 68.35), (14.5, 68.405)]),
+    ('SW_EN', 'B', 0.15, [(8.399, 97.042), (8.5, 96.85), (9.4, 95.95), (9.4, 95.4), (9.575, 95.15)]),
+    ('VCC', 'B', 0.25, [(8.605, 87.117), (8.8, 87.1), (13.8, 87.1), (14.15, 87.45), (14.307, 87.5)]),
 ]
 
 
@@ -379,16 +399,26 @@ def correct_lugs(board):
                     p.SetSize(pcbnew.VECTOR2I(mm(L.LUG_W), p.GetSize().y))
                     lugs.append(p)
     assert len(lugs) == 4, lugs
+    return drop_blocked(board, lugs)
+
+
+def drop_blocked(board, pads):
     cut = []
     for t in board.GetTracks():
         clear = 0.2 if t.GetNetname().removeprefix(N) in SENSE + RAW else 0.15
-        if any(t.IsOnLayer(ly) and (p.GetEffectiveShape(ly).Collide(t.GetEffectiveShape(ly), mm(clear) - 10)
+        if any(t.GetNetCode() != p.GetNetCode() and t.IsOnLayer(ly) and (p.GetEffectiveShape(ly).Collide(t.GetEffectiveShape(ly), mm(clear) - 10)
                                     or p.GetEffectiveHoleShape().Collide(t.GetEffectiveShape(ly), mm(0.3) - 10))
-               for p in lugs for ly in (pcbnew.F_Cu, pcbnew.In1_Cu, pcbnew.B_Cu)):
+               for p in pads for ly in (pcbnew.F_Cu, pcbnew.In1_Cu, pcbnew.B_Cu)):
             cut.append(t)
     for t in cut:
         board.Remove(t)
     return cut
+
+
+def correct_jacks(board):
+    """Move the jack pads from their place in the routing session to the real one and drop the tracks and vias in the way
+    there. JACK_FIXUPS joins them again."""
+    return drop_blocked(board, jack_pads.correct(board))
 
 
 def finish(pre, out, *sessions):
@@ -396,9 +426,12 @@ def finish(pre, out, *sessions):
     board = pcbnew.LoadBoard(pre)
     import_sessions(board, sessions)
     remove_dangling(board)
-    cut = correct_lugs(board)  # noqa: F841  kept: letting SWIG collect removed items crashes later board calls
+    cut = [correct_lugs(board)]  # kept: letting SWIG collect removed items crashes later board calls
     add_preroutes(board, LUG_FIXUPS)
     remove_dangling(board)  # the ends that LUG_FIXUPS leaves behind
+    cut.append(correct_jacks(board))
+    remove_dangling(board)
+    add_preroutes(board, JACK_FIXUPS)
     add_preroutes(board, FIXUPS)
     add_j4_plane_trim(board)
     if POURS:

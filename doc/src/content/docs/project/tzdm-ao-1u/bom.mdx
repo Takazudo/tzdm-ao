@@ -16,7 +16,7 @@ sidebar_position: 1
 | SMT top (panel side) / bottom | 30 / 67 |
 | THT top / bottom | 5 / 1 |
 | THT solder joints (plated through-hole pads) | 29 |
-| Lines without a verified LCSC code | 1 |
+| Lines without a verified LCSC code | 0 |
 | Lines with an open identity or source gap | 2 |
 | DNP placements | 0 |
 | Test pads without a part | TP1–TP6 |
@@ -43,7 +43,7 @@ Each part number links to its evidence record.
 | D5–D8, D10–D13, D15–D18 | 12 | light bridge switching diode | <span id="diodes-1n4148w-7-f-c83528"></span>[1N4148W-7-F](/docs/components/records/diodes-1n4148w-7-f-c83528/)<br />Diodes Incorporated<br />SOD-123 | C83528 | SMT top ×8, bottom ×4 |
 | D9, D14, D19 | 3 | white magnitude indicator LED 0402 | <span id="xl-1005uwc-c20613596"></span>[XL-1005UWC](/docs/components/records/xl-1005uwc-c20613596/)<br />XINGLIGHT<br />0402 (1.0 x 0.5 x 0.4 mm) | C20613596 | SMT top |
 | D20 | 1 | red indicator LED | <span id="apg1005sec-e-t"></span>[APG1005SEC/E-T](/docs/components/records/apg1005sec-e-t/)<br />Kingbright<br />0402 (1.0 x 0.5 mm) SMD LED | C5360599 | SMT top |
-| J1–J3 | 3 | 3.5 mm panel jack | <span id="wqp518ma"></span>[WQP518MA](/docs/components/records/wqp518ma/)<br />Qingpu<br />3.5 mm mono panel jack, threaded bushing, 3 PCB terminals (THT) | not verified | THT top |
+| J1–J3 | 3 | 3.5 mm panel jack | <span id="hycw-pj301cm-146b"></span>[HYCW-PJ301CM-146B](/docs/components/records/hycw-pj301cm-146b/)<br />HOAUC<br />3.5 mm mono panel jack with switch, threaded bushing, 3 PCB terminals (THT) | C56407603 | THT top |
 | J4 | 1 | Eurorack power header | <span id="pz254v-12-10p"></span>[PZ254V-12-10P](/docs/components/records/pz254v-12-10p/)<br />XFCN<br />2x5 2.54 mm unboxed pin header, through hole, vertical | C492422 | THT bottom |
 | Q1 | 1 | +12 V rail soft-start P-channel pass MOSFET | <span id="ao3401a"></span>[AO3401A](/docs/components/records/ao3401a/)<br />Alpha & Omega Semiconductor<br />SOT-23 | C15127 | SMT bottom |
 | Q2 | 1 | -12 V rail soft-start N-channel pass MOSFET | <span id="ao3400a"></span>[AO3400A](/docs/components/records/ao3400a/)<br />Alpha & Omega Semiconductor<br />SOT-23 | C20917 | SMT top |
@@ -79,14 +79,12 @@ Both variants place every line from the [shared schematic](/docs/architecture/ov
 
 The inventory marks none of this board's placements as do-not-populate.
 
-## 2 lines have open identity or source gaps; 1 have no verified LCSC code
+## 2 lines have open identity or source gaps; 0 have no verified LCSC code
 
 | MPN | Ref | Identity | Source | Record |
 |---|---|---|---|---|
 | XL-1005UWC | D9, D14, D19 | UNRESOLVED | SOURCE UNAVAILABLE | [xl-1005uwc-c20613596](/docs/components/records/xl-1005uwc-c20613596/) |
-| WQP518MA | J1–J3 | UNRESOLVED | SOURCE UNAVAILABLE | [wqp518ma](/docs/components/records/wqp518ma/) |
-
-Order these by exact manufacturer part number, through global sourcing or consignment: [WQP518MA](#wqp518ma).
+| HYCW-PJ301CM-146B | J1–J3 | UNRESOLVED | SOURCE UNAVAILABLE | [hycw-pj301cm-146b](/docs/components/records/hycw-pj301cm-146b/) |
 
 These have an LCSC code but were not stocked on the sourcing snapshot of 2026-12-21; plan pre-order, global sourcing or consignment (see the [sourcing report](https://github.com/Takazudo/tzdm-ao/blob/main/verification/sourcing/sourcing.md)): [ACASA1003U1003P1AT](#acasa1003u1003p1at) (RN2, RN3, stock 0), [FRC32C2B2R2JTP](#frc32c2b2r2jtp) (R1, R2, stock 0).
 
@@ -97,29 +95,29 @@ These have an LCSC code but were not stocked on the sourcing snapshot of 2026-12
 | Eurorack 10-to-16 pin IDC ribbon power cable (2.54 mm, red stripe) | 1 | External harness | not verified | Reference cable Doepfer A-100BM10 (20 cm) with a Wurth 61201023021 socket envelope, candidate records in component-wurth-wr-bhd-idc-socket; fit and length open. Install with the power off | unrecorded |
 | Front panel, 1.5 mm black anodised aluminium with white print | 1 | Separate fabrication | not verified | Generated panel data; panel maker, print method and file format open | unrecorded |
 | Knob for the PTV09A 25 mm F shaft (12 mm flat) | 2 | Hand-fit | not verified | Unrecorded: no part chosen | unrecorded |
-| Jack nut for WQP518MA, and washer 6 x 9 x 0.5 mm | 3 + 3 | Hand-fit | not verified | Nut unrecorded. Washer: SUS304, see the panel style guide of tzdm-central | unrecorded |
+| Jack nut (M6, 8.0 x 1.9 mm), and washer 6 x 9 x 0.5 mm | 3 + 3 | Hand-fit | not verified | Nut: on the HOAUC drawing, whether it comes with parts soldered by JLCPCB is not known. Washer: SUS304, see the panel style guide of tzdm-central | unrecorded |
 | Light guide, Ø1.8 in a Ø2.2 bore | 4 | Hand-fit | not verified | Unrecorded: part, retention and colour open | unrecorded |
 | Panel mounting screw (M3, Ø5.5 head assumed) | 2 slots | Rack hardware | not verified | Unrecorded | unrecorded |
 
-Quantities and dimensions are the ones the [mechanical report](https://github.com/Takazudo/tzdm-ao/blob/d4c59e97dac6e50bf0691b7e7383cd78f6f91534/hardware/tzdm-ao-1u/test/mechanical.md) uses. They are not orders.
+Quantities and dimensions are the ones the [mechanical report](https://github.com/Takazudo/tzdm-ao/blob/05ad3ecc7f24e01fa01ed6749963b3f5ef4b781b/hardware/tzdm-ao-1u/test/mechanical.md) uses. They are not orders.
 
 ## 13 rejected candidates keep their evidence
 
 | MPN | Manufacturer | LCSC | Package | Disposition | Evidence |
 |---|---|---|---|---|---|
-| APHHS1005QWF/D | Kingbright | not verified | 0402 (1.0 x 0.5 mm) SMD LED | Rejected for D9/D14/D19; replaced by XINGLIGHT XL-1005UWC C20613596 in A18 (Takazudo/tzdm-ao#40) because APHHS1005QWF/D has no JLCPCB/LCSC listing (A14 #36) | [Owner bundle](https://github.com/Takazudo/tzdm-ao/tree/d4c59e97dac6e50bf0691b7e7383cd78f6f91534/.claude/skills/component-kingbright-aphhs1005qwf-d) (not published as a record page) |
-| B3B-PH-K-S(LF)(SN) | JST | C131339 | PH 3-circuit top-entry through-hole header | Rejected as the J4 power board header: J4 is now the Eurorack 10-pin bus header XFCN PZ254V-12-10P, fed by a standard 10-to-16 pin IDC ribbon cable | [Owner bundle](https://github.com/Takazudo/tzdm-ao/tree/d4c59e97dac6e50bf0691b7e7383cd78f6f91534/.claude/skills/component-jst-ph) (not published as a record page) |
-| BAS16GW-QX | Nexperia | not verified | SOD123 | Rejected for the light bridges; replaced by Semtech 1N4148W C81598 in A17 (Takazudo/tzdm-ao#39) because BAS16GW-QX has no JLCPCB/LCSC listing (A14 #36) | [Owner bundle](https://github.com/Takazudo/tzdm-ao/tree/d4c59e97dac6e50bf0691b7e7383cd78f6f91534/.claude/skills/component-nexperia-bas16gw-qx) (not published as a record page) |
-| BAT54S,215 | Nexperia | C47546 | SOT23 | Rejected for the AO input clamps; replaced by Diodes Incorporated BAV199-7-F in commit 973a0b8 | [Owner bundle](https://github.com/Takazudo/tzdm-ao/tree/d4c59e97dac6e50bf0691b7e7383cd78f6f91534/.claude/skills/component-nexperia-bat54s-215) (not published as a record page) |
-| C0603C102J5GACTU | KEMET | C2181873 | C0603 | Rejected for C6; replaced by Samsung CL10C102JB8NNNC C163508 in the 2026-12-21 BOM review because C2181873 has a JLCPCB minimum purchase of 179 (about $0.90 per board on a 5-per-format order) while the Samsung part has the same 1 nF, 50 V, C0G, +/-5 % rows, the same 0603 land, 269414 in stock and a minimum of 1 | [Owner bundle](https://github.com/Takazudo/tzdm-ao/tree/d4c59e97dac6e50bf0691b7e7383cd78f6f91534/.claude/skills/component-kemet-c0603c102j5gactu) (not published as a record page) |
-| GRM188R71H104KA93D | Murata | C77055 | C0603 | Rejected for the 100 nF decouplers; replaced by YAGEO CC0603KRX7R9BB104 C14663 in A22 (Takazudo/tzdm-ao#57) because Murata lists GRM188R71H104KA93# as planned for discontinuation with only a 0402 alternative (A21 #56) | [Owner bundle](https://github.com/Takazudo/tzdm-ao/tree/d4c59e97dac6e50bf0691b7e7383cd78f6f91534/.claude/skills/component-murata-grm188r71h104ka93d) (not published as a record page) |
-| OPA4197IDR | Texas Instruments | C2058532 | SOIC-14 D | Rejected for U1-U3 in A22 (Takazudo/tzdm-ao#57): three SOIC-14 bodies do not fit the 3U card at its width | [Owner bundle](https://github.com/Takazudo/tzdm-ao/tree/d4c59e97dac6e50bf0691b7e7383cd78f6f91534/.claude/skills/component-ti-opa4197idr) (not published as a record page) |
-| PHR-3 | JST | not verified | PH 3-circuit crimp housing (external harness) | Rejected as the J4 power cable housing: J4 is now the Eurorack 10-pin bus header XFCN PZ254V-12-10P, fed by a standard 10-to-16 pin IDC ribbon cable | [Owner bundle](https://github.com/Takazudo/tzdm-ao/tree/d4c59e97dac6e50bf0691b7e7383cd78f6f91534/.claude/skills/component-jst-ph) (not published as a record page) |
-| PTV09A-4020F-B103 | Bourns | C5848782 | PTV09A-4 horizontal/rear mount, bushingless, 20 mm flat shaft | Rejected for RV1/RV2; replaced by Bourns PTV09A-4025F-B103 C7262626 in A17 (Takazudo/tzdm-ao#39) because LCSC stock was 8 against two per board (A14 #36) | [Owner bundle](https://github.com/Takazudo/tzdm-ao/tree/d4c59e97dac6e50bf0691b7e7383cd78f6f91534/.claude/skills/component-bourns-ptv09a-4020f-b103) (not published as a record page) |
-| PTV09A-4025F-B103 | Bourns | C7262626 | PTV09A-4 horizontal/rear mount, 25 mm F shaft | Not fitted any more: RV1 and RV2 have their zero in the middle, and the owner rule of 2026-12-24 asks for a centre click there | [Owner bundle](https://github.com/Takazudo/tzdm-ao/tree/d4c59e97dac6e50bf0691b7e7383cd78f6f91534/.claude/skills/component-bourns-ptv09a-4025f-b103) (not published as a record page) |
-| RC1210FR-07499RL | YAGEO | C728384 | R1210 | Rejected for R15/R16; replaced by YAGEO AC1210FR-07499RL C230259 in A17 (Takazudo/tzdm-ao#39) because the JLCPCB minimum purchase of 700 exceeded stock 45 (A14 #36) | [Owner bundle](https://github.com/Takazudo/tzdm-ao/tree/d4c59e97dac6e50bf0691b7e7383cd78f6f91534/.claude/skills/component-yageo-rc-l-resistors) (not published as a record page) |
-| 1N4148W | Semtech Electronics Ltd. | C81598 | SOD-123 | Rejected for the light bridges; replaced by Diodes Incorporated 1N4148W-7-F C83528 in A22 (Takazudo/tzdm-ao#57) because no manufacturer site or hosted data sheet exists for the Semtech part, only an LCSC mirror (A21 #56) | [Owner bundle](https://github.com/Takazudo/tzdm-ao/tree/d4c59e97dac6e50bf0691b7e7383cd78f6f91534/.claude/skills/component-st-semtech-1n4148w) (not published as a record page) |
-| SPH-002T-P0.5S | JST | not verified | PH crimp contact, AWG 30-24 (external harness) | Rejected as the J4 power crimp contact: J4 is now the Eurorack 10-pin bus header XFCN PZ254V-12-10P, fed by a standard 10-to-16 pin IDC ribbon cable | [Owner bundle](https://github.com/Takazudo/tzdm-ao/tree/d4c59e97dac6e50bf0691b7e7383cd78f6f91534/.claude/skills/component-jst-ph) (not published as a record page) |
+| APHHS1005QWF/D | Kingbright | not verified | 0402 (1.0 x 0.5 mm) SMD LED | Rejected for D9/D14/D19; replaced by XINGLIGHT XL-1005UWC C20613596 in A18 (Takazudo/tzdm-ao#40) because APHHS1005QWF/D has no JLCPCB/LCSC listing (A14 #36) | [Owner bundle](https://github.com/Takazudo/tzdm-ao/tree/05ad3ecc7f24e01fa01ed6749963b3f5ef4b781b/.claude/skills/component-kingbright-aphhs1005qwf-d) (not published as a record page) |
+| B3B-PH-K-S(LF)(SN) | JST | C131339 | PH 3-circuit top-entry through-hole header | Rejected as the J4 power board header: J4 is now the Eurorack 10-pin bus header XFCN PZ254V-12-10P, fed by a standard 10-to-16 pin IDC ribbon cable | [Owner bundle](https://github.com/Takazudo/tzdm-ao/tree/05ad3ecc7f24e01fa01ed6749963b3f5ef4b781b/.claude/skills/component-jst-ph) (not published as a record page) |
+| BAS16GW-QX | Nexperia | not verified | SOD123 | Rejected for the light bridges; replaced by Semtech 1N4148W C81598 in A17 (Takazudo/tzdm-ao#39) because BAS16GW-QX has no JLCPCB/LCSC listing (A14 #36) | [Owner bundle](https://github.com/Takazudo/tzdm-ao/tree/05ad3ecc7f24e01fa01ed6749963b3f5ef4b781b/.claude/skills/component-nexperia-bas16gw-qx) (not published as a record page) |
+| BAT54S,215 | Nexperia | C47546 | SOT23 | Rejected for the AO input clamps; replaced by Diodes Incorporated BAV199-7-F in commit 973a0b8 | [Owner bundle](https://github.com/Takazudo/tzdm-ao/tree/05ad3ecc7f24e01fa01ed6749963b3f5ef4b781b/.claude/skills/component-nexperia-bat54s-215) (not published as a record page) |
+| C0603C102J5GACTU | KEMET | C2181873 | C0603 | Rejected for C6; replaced by Samsung CL10C102JB8NNNC C163508 in the 2026-12-21 BOM review because C2181873 has a JLCPCB minimum purchase of 179 (about $0.90 per board on a 5-per-format order) while the Samsung part has the same 1 nF, 50 V, C0G, +/-5 % rows, the same 0603 land, 269414 in stock and a minimum of 1 | [Owner bundle](https://github.com/Takazudo/tzdm-ao/tree/05ad3ecc7f24e01fa01ed6749963b3f5ef4b781b/.claude/skills/component-kemet-c0603c102j5gactu) (not published as a record page) |
+| GRM188R71H104KA93D | Murata | C77055 | C0603 | Rejected for the 100 nF decouplers; replaced by YAGEO CC0603KRX7R9BB104 C14663 in A22 (Takazudo/tzdm-ao#57) because Murata lists GRM188R71H104KA93# as planned for discontinuation with only a 0402 alternative (A21 #56) | [Owner bundle](https://github.com/Takazudo/tzdm-ao/tree/05ad3ecc7f24e01fa01ed6749963b3f5ef4b781b/.claude/skills/component-murata-grm188r71h104ka93d) (not published as a record page) |
+| OPA4197IDR | Texas Instruments | C2058532 | SOIC-14 D | Rejected for U1-U3 in A22 (Takazudo/tzdm-ao#57): three SOIC-14 bodies do not fit the 3U card at its width | [Owner bundle](https://github.com/Takazudo/tzdm-ao/tree/05ad3ecc7f24e01fa01ed6749963b3f5ef4b781b/.claude/skills/component-ti-opa4197idr) (not published as a record page) |
+| PHR-3 | JST | not verified | PH 3-circuit crimp housing (external harness) | Rejected as the J4 power cable housing: J4 is now the Eurorack 10-pin bus header XFCN PZ254V-12-10P, fed by a standard 10-to-16 pin IDC ribbon cable | [Owner bundle](https://github.com/Takazudo/tzdm-ao/tree/05ad3ecc7f24e01fa01ed6749963b3f5ef4b781b/.claude/skills/component-jst-ph) (not published as a record page) |
+| PTV09A-4020F-B103 | Bourns | C5848782 | PTV09A-4 horizontal/rear mount, bushingless, 20 mm flat shaft | Rejected for RV1/RV2; replaced by Bourns PTV09A-4025F-B103 C7262626 in A17 (Takazudo/tzdm-ao#39) because LCSC stock was 8 against two per board (A14 #36) | [Owner bundle](https://github.com/Takazudo/tzdm-ao/tree/05ad3ecc7f24e01fa01ed6749963b3f5ef4b781b/.claude/skills/component-bourns-ptv09a-4020f-b103) (not published as a record page) |
+| PTV09A-4025F-B103 | Bourns | C7262626 | PTV09A-4 horizontal/rear mount, 25 mm F shaft | Not fitted any more: RV1 and RV2 have their zero in the middle, and the owner rule of 2026-12-24 asks for a centre click there | [Owner bundle](https://github.com/Takazudo/tzdm-ao/tree/05ad3ecc7f24e01fa01ed6749963b3f5ef4b781b/.claude/skills/component-bourns-ptv09a-4025f-b103) (not published as a record page) |
+| RC1210FR-07499RL | YAGEO | C728384 | R1210 | Rejected for R15/R16; replaced by YAGEO AC1210FR-07499RL C230259 in A17 (Takazudo/tzdm-ao#39) because the JLCPCB minimum purchase of 700 exceeded stock 45 (A14 #36) | [Owner bundle](https://github.com/Takazudo/tzdm-ao/tree/05ad3ecc7f24e01fa01ed6749963b3f5ef4b781b/.claude/skills/component-yageo-rc-l-resistors) (not published as a record page) |
+| 1N4148W | Semtech Electronics Ltd. | C81598 | SOD-123 | Rejected for the light bridges; replaced by Diodes Incorporated 1N4148W-7-F C83528 in A22 (Takazudo/tzdm-ao#57) because no manufacturer site or hosted data sheet exists for the Semtech part, only an LCSC mirror (A21 #56) | [Owner bundle](https://github.com/Takazudo/tzdm-ao/tree/05ad3ecc7f24e01fa01ed6749963b3f5ef4b781b/.claude/skills/component-st-semtech-1n4148w) (not published as a record page) |
+| SPH-002T-P0.5S | JST | not verified | PH crimp contact, AWG 30-24 (external harness) | Rejected as the J4 power crimp contact: J4 is now the Eurorack 10-pin bus header XFCN PZ254V-12-10P, fed by a standard 10-to-16 pin IDC ribbon cable | [Owner bundle](https://github.com/Takazudo/tzdm-ao/tree/05ad3ecc7f24e01fa01ed6749963b3f5ef4b781b/.claude/skills/component-jst-ph) (not published as a record page) |
 
 Passive candidates rejected during selection are on [A3 passive selection](/docs/research/a3-passive-selection/).
 
@@ -127,9 +125,9 @@ Passive candidates rejected during selection are on [A3 passive selection](/docs
 
 | Input | SHA-256 |
 |---|---|
-| [tzdm-ao-1u-bom.csv](https://github.com/Takazudo/tzdm-ao/blob/d4c59e97dac6e50bf0691b7e7383cd78f6f91534/hardware/tzdm-ao-1u/cad/fab/tzdm-ao-1u-bom.csv) | `187ba6b04678cade` |
-| [tzdm-ao-1u-cpl.csv](https://github.com/Takazudo/tzdm-ao/blob/d4c59e97dac6e50bf0691b7e7383cd78f6f91534/hardware/tzdm-ao-1u/cad/fab/tzdm-ao-1u-cpl.csv) | `6d260b8a514c54b8` |
-| [inventory.json](https://github.com/Takazudo/tzdm-ao/blob/d4c59e97dac6e50bf0691b7e7383cd78f6f91534/.claude/skills/component-spec-audit/references/inventory.json) | `e6d547f00e9eed5e` |
-| [sourcing.json](https://github.com/Takazudo/tzdm-ao/blob/main/verification/sourcing/sourcing.json) (current report) | `057f8340e722925d` |
+| [tzdm-ao-1u-bom.csv](https://github.com/Takazudo/tzdm-ao/blob/05ad3ecc7f24e01fa01ed6749963b3f5ef4b781b/hardware/tzdm-ao-1u/cad/fab/tzdm-ao-1u-bom.csv) | `3f391dc59aef1dfd` |
+| [tzdm-ao-1u-cpl.csv](https://github.com/Takazudo/tzdm-ao/blob/05ad3ecc7f24e01fa01ed6749963b3f5ef4b781b/hardware/tzdm-ao-1u/cad/fab/tzdm-ao-1u-cpl.csv) | `b65fef5956325887` |
+| [inventory.json](https://github.com/Takazudo/tzdm-ao/blob/05ad3ecc7f24e01fa01ed6749963b3f5ef4b781b/.claude/skills/component-spec-audit/references/inventory.json) | `977adad0e84853f0` |
+| [sourcing.json](https://github.com/Takazudo/tzdm-ao/blob/main/verification/sourcing/sourcing.json) (current report) | `8f8721c91d68f7d3` |
 
 `python3 verification/bom_pages.py --check` fails when this page no longer matches its inputs.

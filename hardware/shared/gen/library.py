@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Build the project-local AO symbol/footprint/model library from pinned inputs.
 
-Inputs: a clean read-only checkout of Takazudo/zudo-osc-hole-field at the A2 pin
-and the KiCad 10.0.9 stock libraries. Output is committed so clean checkouts do
+Inputs: a clean read-only checkout of Takazudo/zudo-osc-hole-field at the A2 pin,
+a checkout of Takazudo/tzdm-central that holds the pinned commit (the shared jack)
+and the KiCad 10.0.9 stock libraries. The jack's 3D model is drawn by model_geometry.py. Output is committed so clean checkouts do
 not need either input; `--check` rebuilds in memory and rejects drift.
 """
 from __future__ import annotations
@@ -11,22 +12,29 @@ import argparse
 import hashlib
 import json
 import re
+import subprocess
 import sys
 from pathlib import Path
 
 sys.dont_write_bytecode = True
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+
+import model_geometry  # noqa: E402
+
 LIB = HERE.parent / 'lib'
 NAME = 'tzdm-ao'
 OSC_COMMIT = 'd999b9294e7f78d4cff384ba3511597bba7894d7'
+CENTRAL_COMMIT = '70f7b1be24107650977f50a60f91b6d41b603843'
 KICAD_VERSION = '10.0.9'
 OSC_SYM = 'symbols/zudo-osc-hole-field.kicad_sym'
 OSC_FP = 'footprints/kicad/zudo-osc-hole-field.pretty'
 OSC_3D = 'footprints/kicad/zudo-osc-hole-field.3dshapes'
+JACK_FP = 'Jack_3.5mm_HOAUC_PJ301CM'
 
 # (new symbol name, source, source symbol name, property overrides)
 SYMBOLS = [
-    ('WQP518MA', 'osc', 'WQP518MA', {'Footprint': f'{NAME}:Jack_3.5mm_QingPu_WQP518MA'}),
+    ('PJ301CM', 'central', 'PJ301CM', {'Footprint': f'{NAME}:{JACK_FP}'}),
     # A18 (#40): XINGLIGHT XL-1005UWC replaces APHHS1005QWF/D; same pin 1 cathode, so the Kingbright white symbol is reused.
     ('XL-1005UWC', 'osc', 'Kingbright_White_0402', {'Footprint': f'{NAME}:LED0402-XL-1005UWC', '_pin_type': 'passive', 'Value': 'XL-1005UWC', 'MPN': 'XL-1005UWC', 'Manufacturer': 'XINGLIGHT', 'LCSC': 'C20613596', 'Datasheet': '', 'Description': 'White LED 0402, pin 1 cathode'}),
     ('APG1005SEC-E-T', 'osc', 'Kingbright_Red_0402', {'Footprint': f'{NAME}:LED0402-Kingbright-Red', '_pin_type': 'passive'}),
@@ -97,7 +105,7 @@ FOOTPRINT_EDITS = {
 FOOTPRINTS = [
     ('TI_RRP0016A', 'osc', 'TI_RRP0016A'),
     ('PTV09A-4020F', 'osc', 'PTV09A-4020F'),
-    ('Jack_3.5mm_QingPu_WQP518MA', 'osc', 'Jack_3.5mm_QingPu_WQP518MA'),
+    (JACK_FP, 'central', JACK_FP),
     ('LED0402-XL-1005UWC', 'osc', 'LED0402-Kingbright-White'),
     ('LED0402-Kingbright-Red', 'osc', 'LED0402-Kingbright-Red'),
     ('TSSOP-14_4.4x5mm_P0.65mm', 'osc', 'TSSOP-14_4.4x5mm_P0.65mm'),
@@ -154,19 +162,26 @@ def sha(p: Path) -> str:
     return hashlib.sha256(p.read_bytes()).hexdigest()
 
 
-def build(osc: Path, stock: Path) -> dict[str, bytes]:
+def show(repo: Path, path: str) -> bytes:
+    return subprocess.run(['git', '-C', str(repo), 'show', f'{CENTRAL_COMMIT}:{path}'], capture_output=True, check=True).stdout
+
+
+def build(osc: Path, stock: Path, central: Path) -> dict[str, bytes]:
     out: dict[str, bytes] = {}
-    receipts = {'osc_commit': OSC_COMMIT, 'kicad': KICAD_VERSION, 'symbols': [], 'footprints': [], 'models': []}
+    receipts = {'osc_commit': OSC_COMMIT, 'central_commit': CENTRAL_COMMIT, 'kicad': KICAD_VERSION, 'symbols': [], 'footprints': [], 'models': []}
     osc_sym = (osc / OSC_SYM).read_text()
     syms = []
     for new, src, old, props in SYMBOLS:
         if src == 'osc':
-            text, path = osc_sym, osc / OSC_SYM
+            text, digest = osc_sym, sha(osc / OSC_SYM)
             base = old
+        elif src == 'central':
+            data = show(central, f'catalog/symbols/{old}.kicad_sym')
+            text, digest, base = data.decode(), hashlib.sha256(data).hexdigest(), old
         else:
             lib, base = old.split(':')
             path = stock / 'symbols' / f'{lib}.kicad_sym'
-            text = path.read_text()
+            text, digest = path.read_text(), sha(path)
         body = block(text, f'(symbol "{base}"')
         if '(extends' in body:
             raise ValueError(f'{old}: inherited symbol')
@@ -182,13 +197,16 @@ def build(osc: Path, stock: Path) -> dict[str, bytes]:
             else:
                 body = set_prop(body, k, v)
         syms.append(body.replace('\t', '  '))
-        receipts['symbols'].append({'symbol': new, 'from': f'{src}:{old}', 'source_file_sha256': sha(path)})
+        receipts['symbols'].append({'symbol': new, 'from': f'{src}:{old}', 'source_file_sha256': digest})
     out[f'{NAME}.kicad_sym'] = ('(kicad_symbol_lib\n  (version 20241209)\n  (generator "tzdm_ao_library")\n  (generator_version "10.0")\n  '
                                + '\n  '.join(s.replace('\n', '\n  ') for s in syms) + '\n)\n').encode()
     models = set()
     for new, src, rel in FOOTPRINTS:
-        path = (osc / OSC_FP / f'{rel}.kicad_mod') if src == 'osc' else (stock / 'footprints' / f'{rel}.kicad_mod')
-        text = path.read_text()
+        if src == 'central':
+            data = show(central, f'catalog/footprints/{rel}.kicad_mod')
+        else:
+            data = ((osc / OSC_FP) if src == 'osc' else (stock / 'footprints')).joinpath(f'{rel}.kicad_mod').read_bytes()
+        text = data.decode()
         old_name = re.search(r'\(footprint "([^"]+)"', text)[1]
         text = text.replace(f'(footprint "{old_name}"', f'(footprint "{new}"', 1)
         if src == 'osc':
@@ -200,9 +218,10 @@ def build(osc: Path, stock: Path) -> dict[str, bytes]:
             if text.count(old_text) != 1:
                 raise ValueError(f'{new}: derived edit does not apply once')
             text = text.replace(old_text, new_text)
+        text = text.replace('/tzdm-central.3dshapes/', f'/{NAME}.3dshapes/')
         refs = re.findall(r'\(model "([^"]+)"', text)
         out[f'{NAME}.pretty/{new}.kicad_mod'] = text.encode()
-        entry = {'footprint': new, 'from': f'{src}:{rel}', 'source_sha256': sha(path), 'models': refs}
+        entry = {'footprint': new, 'from': f'{src}:{rel}', 'source_sha256': hashlib.sha256(data).hexdigest(), 'models': refs}
         if new in FOOTPRINT_EDITS:
             entry['derived'] = [r for _, _, r in FOOTPRINT_EDITS[new]]
         receipts['footprints'].append(entry)
@@ -210,6 +229,9 @@ def build(osc: Path, stock: Path) -> dict[str, bytes]:
         p = osc / OSC_3D / m
         out[f'{NAME}.3dshapes/{m}'] = p.read_bytes()
         receipts['models'].append({'model': m, 'sha256': sha(p)})
+    drawn = model_geometry.jack_wrl().encode()
+    out[f'{NAME}.3dshapes/{JACK_FP}.wrl'] = drawn
+    receipts['models'].append({'model': f'{JACK_FP}.wrl', 'sha256': hashlib.sha256(drawn).hexdigest()})
     out['library-receipts.json'] = (json.dumps(receipts, indent=2) + '\n').encode()
     return out
 
@@ -217,10 +239,11 @@ def build(osc: Path, stock: Path) -> dict[str, bytes]:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument('--osc', required=True, type=Path)
+    ap.add_argument('--central', required=True, type=Path)
     ap.add_argument('--stock', default=Path('/usr/share/kicad'), type=Path)
     ap.add_argument('--check', action='store_true')
     a = ap.parse_args()
-    files = build(a.osc, a.stock)
+    files = build(a.osc, a.stock, a.central)
     if a.check:
         bad = [k for k, v in files.items() if not (LIB / k).exists() or (LIB / k).read_bytes() != v]
         extra = [str(p.relative_to(LIB)) for p in LIB.rglob('*') if p.is_file() and str(p.relative_to(LIB)) not in files]

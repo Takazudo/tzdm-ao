@@ -70,7 +70,7 @@ J4_END_STOPS = [[J4_AXIS[0] - 2.5, J4_AXIS[1] + s * 9.09 - (1.2 if s < 0 else 0)
 
 # Panel holes.
 POT_HOLE = 6.8    # Bourns 6.0 +0/-0.1 shaft
-JACK_HOLE = 7.0   # WQP518MA 6.0 thread, tolerance 0.15; the washer in front hides the rest: https://tzdm.zudolab.dev/docs/architecture/panels/
+JACK_HOLE = 7.0   # jack thread 6.0, tolerance 0.15; the washer in front hides the rest: https://tzdm.zudolab.dev/docs/architecture/panels/
 LED_HOLE = 2.2    # trial 1.8 light guide
 # M3 slots, long side across the panel, top right and bottom left: logo and name use the other two corners.
 # https://tzdm.zudolab.dev/docs/architecture/panels/

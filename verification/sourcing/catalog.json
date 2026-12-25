@@ -2088,223 +2088,56 @@
     }
    ]
   },
-  "WQP518MA": {
-   "keyword": "WQP518MA",
-   "sha256": "afe6663b3ca7085395e6ebaab034081640a774f9b3063134bba8518d5a4ddbe8",
+  "HYCW-PJ301CM-146B": {
+   "keyword": "HYCW-PJ301CM-146B",
+   "retrieved_utc": "2026-12-25T11:38:05+00:00",
+   "sha256": "e68bdcc59c128b7c82d786726f6e909707ba8f60ddddc62722a3fee74236f43e",
    "rows": [
     {
-     "code": "C9900126111",
-     "model": "WQP518MA",
-     "brand": "JLCPCB Assembly",
+     "code": "C56407603",
+     "model": "HYCW-PJ301CM-146B",
+     "brand": "HOAUC",
      "package": "Plugin",
      "library": "expand",
      "preferred": false,
-     "stock": 0,
-     "min_purchase": 443,
+     "stock": 150,
+     "min_purchase": 1,
      "loss_number": 0,
      "least_patch": 2,
      "reel": 500,
-     "describe": "Plugin New Arrivals ROHS",
-     "type": "New Arrivals",
-     "datasheet": "",
-     "tiers_usd": [
-      [
-       1,
-       99,
-       0.0396
-      ],
-      [
-       100,
-       -1,
-       0.0204
-      ]
-     ]
-    },
-    {
-     "code": "C9900052034",
-     "model": "WQP-WQP518MA",
-     "brand": "JLCPCB Assembly",
-     "package": "THrough hole",
-     "library": "expand",
-     "preferred": false,
-     "stock": 0,
-     "min_purchase": 443,
-     "loss_number": 0,
-     "least_patch": 2,
-     "reel": 1000,
-     "describe": "THrough hole New Arrivals ROHS",
-     "type": "New Arrivals",
-     "datasheet": "-",
-     "tiers_usd": [
-      [
-       1,
-       99,
-       0.0396
-      ],
-      [
-       100,
-       -1,
-       0.0204
-      ]
-     ]
-    },
-    {
-     "code": "C9900079089",
-     "model": "WQP-WQP518MA",
-     "brand": "JLCPCB Assembly",
-     "package": "Plugin",
-     "library": "expand",
-     "preferred": false,
-     "stock": 0,
-     "min_purchase": 443,
-     "loss_number": 0,
-     "least_patch": 2,
-     "reel": 1000,
-     "describe": "Plugin New Arrivals ROHS",
-     "type": "New Arrivals",
-     "datasheet": "",
-     "tiers_usd": [
-      [
-       1,
-       99,
-       0.0396
-      ],
-      [
-       100,
-       -1,
-       0.0204
-      ]
-     ]
-    },
-    {
-     "code": "C9900091464",
-     "model": "WQP-WQP518MA",
-     "brand": "JLCPCB Assembly",
-     "package": "Thru hole",
-     "library": "expand",
-     "preferred": false,
-     "stock": 0,
-     "min_purchase": 10,
-     "loss_number": 0,
-     "least_patch": 2,
-     "reel": 10,
-     "describe": "Thru hole New Arrivals ROHS",
-     "type": "New Arrivals",
-     "datasheet": "",
-     "tiers_usd": [
-      [
-       1,
-       99,
-       0.0396
-      ],
-      [
-       100,
-       -1,
-       0.0204
-      ]
-     ]
-    },
-    {
-     "code": "C53058333",
-     "model": "WQP-WQP518MA",
-     "brand": "QingPu",
-     "package": "-",
-     "library": "expand",
-     "preferred": false,
-     "stock": 0,
-     "min_purchase": 17,
-     "loss_number": 0,
-     "least_patch": 2,
-     "reel": 500,
-     "describe": "- Audio Connectors ROHS",
+     "describe": "Plugin Audio Connectors ROHS",
      "type": "Audio Connectors",
      "datasheet": "",
      "tiers_usd": [
       [
        1,
-       9,
-       0.5569
+       49,
+       0.343
       ],
       [
-       10,
-       11,
-       0.5569
+       50,
+       149,
+       0.2714
       ],
       [
-       12,
-       199,
-       0.5569
-      ],
-      [
-       200,
+       150,
        499,
-       0.2231
+       0.2406
       ],
       [
        500,
-       999,
-       0.215
+       2499,
+       0.2024
       ],
       [
-       1000,
-       -1,
-       0.2117
-      ]
-     ]
-    },
-    {
-     "code": "C9900325702",
-     "model": "WQP-WQP518MA-BM",
-     "brand": "JLCPCB Assembly",
-     "package": "Through hole",
-     "library": "expand",
-     "preferred": false,
-     "stock": 0,
-     "min_purchase": 443,
-     "loss_number": 0,
-     "least_patch": 2,
-     "reel": 500,
-     "describe": "Through hole SMT ROHS",
-     "type": "SMT",
-     "datasheet": "",
-     "tiers_usd": [
-      [
-       1,
-       99,
-       0.0396
+       2500,
+       4999,
+       0.1852
       ],
       [
-       100,
+       5000,
        -1,
-       0.0204
-      ]
-     ]
-    },
-    {
-     "code": "C9900009788",
-     "model": "WQP-WQP518MA / WQP-PJ398SM",
-     "brand": "JLCPCB Assembly",
-     "package": "SW-TH",
-     "library": "expand",
-     "preferred": false,
-     "stock": 0,
-     "min_purchase": 500,
-     "loss_number": 0,
-     "least_patch": 2,
-     "reel": 500,
-     "describe": "SW-TH SMT ROHS",
-     "type": "SMT",
-     "datasheet": "",
-     "tiers_usd": [
-      [
-       1,
-       999,
-       0.0007
-      ],
-      [
-       1000,
-       -1,
-       0.0003
+       0.175
       ]
      ]
     }

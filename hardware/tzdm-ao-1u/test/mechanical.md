@@ -75,7 +75,7 @@ THT parts:
 
 | Part | Joints |
 | --- | --- |
-| J1–J3 WQP518MA | 3 × 3 |
+| J1–J3 HYCW-PJ301CM-146B | 3 × 3 |
 | RV1–RV2 PTV09A | 2 × 5, including the retained tabs |
 | J4 PZ254V-12-10P | 10 |
 
@@ -83,7 +83,7 @@ That is **29 THT joints**. All are soldered on the rear among SMT parts, except 
 
 - Every rear SMT courtyard is ≥ 0.60 from every front THT pad (measured minimum 0.600). That is a project screen, not an assembler rule.
 - Wave soldering needs a pallet with that access. Otherwise expect selective or hand soldering: up to 22 hand joints.
-- WQP518MA has only consignment JLC codes and LCSC stock 0 (owner bundle, 2026-12-17).
+- HYCW-PJ301CM-146B is an Extended part at JLCPCB with 150 in stock (2026-12-25).
 - PTV09A has LCSC stock 8 against 2 per board.
 - Both feed the A2 "zero hand joints" target as unresolved.
 
@@ -116,8 +116,8 @@ From `cad/stack_drawing.py`, also drawn in `cad/drawings/stack.svg`.
 
 | Quantity | Nominal | Worst | Basis |
 | --- | --- | --- | --- |
-| Board front face | 10.0 | ±0.15 | Jack body 9.0 and its step 1.0 (8 × 6, wider than the hole); the panel lies on the step (WQP518MA drawing, NEEDS BENCH) |
-| Thread past nut (M6, 4.5 thread in front of the step) | 0.70 | 0.30 | Panel 1.5±0.1 (tolerance is a trial), washer 6 × 9 × 0.5 from a seller table, nut 1.8±0.1 is a trial; WQP nut UNSOURCED |
+| Board front face | 10.0 | ±0.15 | Jack body 9.0 and its step 1.0 (7.9 × 6.2, wider than the hole); the panel lies on the step (HOAUC PJ-301CM drawing, NEEDS BENCH) |
+| Thread past nut (M6, 4.6 thread in front of the step) | 0.70 | 0.30 | Panel 1.5±0.1 (tolerance is a trial), washer 6 × 9 × 0.5 from a seller table, nut 1.9 by the HOAUC drawing, its tolerance ±0.1 is a trial |
 | Nut start past the step | 2.00 | 1.75 | The nut lands fully on thread |
 | Pot body to panel rear | 4.00 | 3.35 | PTV09A depth 6.0±0.5 |
 | Pot shaft free in front of panel | 8.50 | 7.75 | L = 20±0.5 from the seating plane. Knob on the 7.0 flat leaves ≥ 0.5 skirt gap. |
@@ -160,7 +160,7 @@ Fidelity per part (receipts in `circuit/cad-receipts/geom-*.receipt.json`; none 
 | Part | Fidelity | Dimensional source | What is modelled |
 | --- | --- | --- | --- |
 | RV1, RV2 PTV09A-4225F-B103 (25 mm F shaft, 12 mm flat) | derived | Bourns PTV09 01/25, PDF index 1, PTV09A-4 side and rear views, F-type table | Housing 10.0 wide, axis 5.5 below its top, 6.8 deep; 1.2 front plate/lugs; Ø6 shaft to L = 25 with a 12 mm flat to 4.5 |
-| J1–J3 WQP518MA | derived | Qingpu WQP-WQP518MA VER 1 (LCSC mirror), PDF index 0 | Body 9 × 10.5 (axis 6 from the top, 4.5 from the bottom), 9 deep; step 8 × 6 × 1.0; M6 thread to 5.5; sleeve tab 0.8 × 1.5 |
+| J1–J3 HYCW-PJ301CM-146B | derived | HOAUC drawing HYC-2610161150, PJ-301CM (LCSC mirror), PDF index 0 | Body 9 × 10.5 (axis 5.7 from the top, 4.8 from the bottom), 9 deep; step 7.9 × 6.2 × 1.0; M6 thread to 5.6; sleeve tab 0.8 × 1.6 |
 | J4 PZ254V-12-10P | derived | XFCN PZ254V-12-XX drawing rev A1 (LCSC mirror) | Insulator 12.7 × 5.0 × 2.5; 0.64 pins 6.0 above it and 3.0 tails below the seating face |
 | D9, D14, D19 XL-1005UWC; D20 APG1005SEC/E-T | derived | XINGLIGHT XL-1005UWC data sheet (LCSC mirror) / Kingbright DSAM9600 V.10A, package dimensions | 1.0 × 0.5 × 0.4 (white), × 0.2 (red) |
 | Mated 10-pin IDC socket and cable bend | envelope | Würth 61201023021 rev 001.001: 17.38 ± 0.15 × 6.0 body, key 1.0 × 3.70 drawn on both sides, body 6.9; strain relief 8.8 scaled, mated top 18.2 (19.1); bend 10 (12) trial | Box over the header |
@@ -188,7 +188,7 @@ Holds:
 
 - **PTV09A depth.** The drawing's side view dimensions 6.8 from the L datum (the seating face) to the housing front, plus 1.2 lugs. The "6.0 ± 0.5" on the same view is the vertical height of the rear step, not a depth. The stack above and `fact-ptv09a-4020f-b103-drawing-4` read it as the depth (pot front 4.0 behind the panel). The model uses 6.8 + 1.2, which leaves 2.0. The owner fact and `stack_drawing.py` need review.
 - Scaled from line work, not dimensioned: the PTV09A body bottom (5.5 below the axis), its front plate/lug height and its terminal tip projection.
-- WQP518MA terminal sections (A7) and sleeve-tab bend are not dimensioned. The nut and thread pitch are UNSOURCED.
+- The bend of the jack sleeve tab and the pitch of its thread are not on the drawing.
 - The IDC socket outline is the Würth drawing; its strain-relief height is scaled and the real cable's socket is unchecked. The bend volume is a trial. The PZ254V drawing is an LCSC-hosted mirror, so its dimensions are NEEDS BENCH.
 - Light guides, knobs and plug barrels are not modelled.
 

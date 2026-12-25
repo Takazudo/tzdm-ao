@@ -11,7 +11,7 @@
       "route": "viewer/tzdm-ao-1u/",
       "info": [
         ["Format", "Intellijel 1U, 14HP"],
-        ["Revision", "A22 board (14HP, A22 re-pack with the soft-start, AGND plane on In2; A24 centre-click pots and corrected pot slots), silk \"rev A24\"; the KiCad title blocks carry no revision field. Status: physical hold"],
+        ["Revision", "A22 board (14HP, A22 re-pack with the soft-start, AGND plane on In2; A24 centre-click pots and corrected pot slots; A25 new jack), silk \"rev A25\"; the KiCad title blocks carry no revision field. Status: physical hold"],
         ["Panel", "70.80 × 39.65 mm, 1.5 mm black anodised aluminium, white print"],
         ["Board", "70.00 × 21.60 mm, 4 layers, 0.8 mm"],
         ["Board front face behind panel rear", "10.0 mm (jack body and its step)"],
@@ -20,7 +20,7 @@
       ],
       "infoSource": "hardware/tzdm-ao-1u/test/mechanical.md",
       "notes": [
-        "Fidelity is labelled per part and switchable under Layers. Drawing-derived (parametric primitives from the manufacturer drawings, not vendor CAD): PTV09A-4025F pots (housing, front plate, D-shaft), WQP518MA jacks (body, step, M6 thread, sleeve tab), the PZ254V-12-10P 2×5 header and both 0402 LEDs. KiCad library package models (KiCad 10.0.9 official 3D library, generic packages, not the exact parts): every passive, diode, transistor and IC; their fit checks still use the courtyard envelope (receipts circuit/cad-receipts/mesh-*.receipt.json). Labelled envelopes: the through-board leads, the mated 10-pin IDC socket drawn to the Würth 61201023021 drawing (polarising key shown on both sides because the cable sets which one it has; strain-relief height scaled), and the trial jack nuts, washers and cable-bend volume.",
+        "Fidelity is labelled per part and switchable under Layers. Drawing-derived (parametric primitives from the manufacturer drawings, not vendor CAD): PTV09A-4025F pots (housing, front plate, D-shaft), HYCW-PJ301CM-146B jacks (body, step, M6 thread, sleeve tab), the PZ254V-12-10P 2×5 header and both 0402 LEDs. KiCad library package models (KiCad 10.0.9 official 3D library, generic packages, not the exact parts): every passive, diode, transistor and IC; their fit checks still use the courtyard envelope (receipts circuit/cad-receipts/mesh-*.receipt.json). Labelled envelopes: the through-board leads, the mated 10-pin IDC socket drawn to the Würth 61201023021 drawing (polarising key shown on both sides because the cable sets which one it has; strain-relief height scaled), and the trial jack nuts, washers and cable-bend volume.",
         "Some derived dimensions are scaled from drawing line work or are A2 trials; they are listed as holds in hardware/tzdm-ao-1u/test/assembly3d.json with the receipts in circuit/cad-receipts/geom-*.receipt.json. The model is a fit-check aid, not fit proof and not a manufacturer model.",
         "The PTV09A housing is modelled 6.8 + 1.2 mm deep from the drawing's side view, which puts the pot front 1.0 mm behind the panel rear; the depth stack table still carries the older 6.0 reading. That conflict is an open hold.",
         "The board export shows pads and solder mask, the board-only model also the silkscreen. The panel is drawn by the same program as its KiCad file; nuts are black for inputs and red for the output. Tracks are omitted to keep each file under 5 MB. Light guides, knobs and plugs are not modelled.",
@@ -38,8 +38,8 @@
               "role": "assembly",
               "source": "hardware/tzdm-ao-1u/cad/fab/3d/tzdm-ao-1u-assembly.glb",
               "publish": "viewer/tzdm-ao-1u/tzdm-ao-1u-assembly.glb",
-              "sha256": "d543330814a08b5919acd84980053618a0a0494999d4a94fa0bfb9e1c00e62b9",
-              "bytes": 3721320,
+              "sha256": "1ebfe17d5e11b64c56bd800bfcbe4c2f03bae5292de8b7e3ed7622d9e251d623",
+              "bytes": 3711108,
               "entry": ["models", "tzdm-ao-1u-assembly.glb"],
               "fields": { "sha256": "sha256", "bytes": "bytes" },
               "sources": {
@@ -60,8 +60,8 @@
               "role": "board",
               "source": "hardware/tzdm-ao-1u/cad/fab/3d/tzdm-ao-1u-board.glb",
               "publish": "viewer/tzdm-ao-1u/tzdm-ao-1u-board.glb",
-              "sha256": "239ae96fd7c10adcc50c2756254e876d54e9a31bcce4a8961b002f7a3cc7424d",
-              "bytes": 3568020,
+              "sha256": "b19754ad03a09439e8e9cc9fad71a94a61cf6c9df36e7b824b5a6fe4b2771212",
+              "bytes": 3568680,
               "entry": ["models", "tzdm-ao-1u-board.glb"],
               "fields": { "sha256": "sha256", "bytes": "bytes" },
               "sources": { "source_sha256": "hardware/tzdm-ao-1u/cad/tzdm-ao-1u.kicad_pcb" }
@@ -99,7 +99,7 @@
         {
           "source": "hardware/tzdm-ao-1u/cad/fab/renders/board-front.png",
           "publish": "viewer/tzdm-ao-1u/board-front.png",
-          "sha256": "77a1b6148d2f189c7c31ac1c2496340723143937e58f406d82acc5f8ce78850c",
+          "sha256": "dbb6fa09ec239baf8b6ca1910dbb2c0780900a97c746d98686ac54eb8b8bd9a1",
           "entry": ["renders", "board-front"],
           "width": 1568,
           "height": 536,
@@ -108,7 +108,7 @@
         {
           "source": "hardware/tzdm-ao-1u/cad/fab/renders/board-rear.png",
           "publish": "viewer/tzdm-ao-1u/board-rear.png",
-          "sha256": "1c7ce26327c22cb231d247127f7fa87ab6e93735c878f205c059a6a291e8fd45",
+          "sha256": "169cd6f4e378f7cc774b45b2d50a695c2ed1d3c57e90da7267ab11975de247f8",
           "entry": ["renders", "board-rear"],
           "width": 1568,
           "height": 536,
@@ -123,7 +123,7 @@
       "route": "viewer/tzdm-ao-3u/",
       "info": [
         ["Format", "Eurorack 3U, 4HP"],
-        ["Revision", "Card A22 (U1 beside the jacks, soft-start added and re-routed in A22; A24 centre-click pots and corrected pot slots), black aluminium panel. Status: physical hold"],
+        ["Revision", "Card A22 (U1 beside the jacks, soft-start added and re-routed in A22; A24 centre-click pots and corrected pot slots; A25 new jack), black aluminium panel. Status: physical hold"],
         ["Panel", "20.00 × 128.50 mm, 1.5 mm black anodised aluminium, white print"],
         ["Card", "19.20 × 108.00 mm, 4 layers, 0.8 mm"],
         ["Card front face behind panel rear", "10.0 mm (jack body and its step)"],
@@ -132,7 +132,7 @@
       ],
       "infoSource": "hardware/tzdm-ao-3u/cad/MECHANICAL.md",
       "notes": [
-        "The assembly model places part geometry on the card from cad/gen/assembly3d.py. Drawing-derived (parametric, not vendor CAD): PTV09A-4025F pots, WQP518MA jacks, the PZ254V-12-10P 2×5 header and the 0402 LEDs. KiCad library package models (KiCad 10.0.9 official 3D library, generic packages, not the exact parts): every passive, diode, transistor and IC; their fit checks still use the courtyard envelope. Labelled envelopes: the through-card leads, the M3 standoff, the mated 10-pin IDC socket drawn to the Würth 61201023021 drawing (key shown on both sides; strain-relief height scaled), and the trial jack nuts, washers and cable bend. Switch them under Layers.",
+        "The assembly model places part geometry on the card from cad/gen/assembly3d.py. Drawing-derived (parametric, not vendor CAD): PTV09A-4025F pots, HYCW-PJ301CM-146B jacks, the PZ254V-12-10P 2×5 header and the 0402 LEDs. KiCad library package models (KiCad 10.0.9 official 3D library, generic packages, not the exact parts): every passive, diode, transistor and IC; their fit checks still use the courtyard envelope. Labelled envelopes: the through-card leads, the M3 standoff, the mated 10-pin IDC socket drawn to the Würth 61201023021 drawing (key shown on both sides; strain-relief height scaled), and the trial jack nuts, washers and cable bend. Switch them under Layers.",
         "Scaled or trial dimensions are holds, listed in hardware/tzdm-ao-3u/test/assembly3d.json with receipts in circuit/cad-receipts/geom-*.receipt.json. The model is a fit-check aid, not fit proof.",
         "The card-and-panel model holds the plain KiCad card: {missing} card parts have no stock 3D model in the fab 3D manifest, so it shows pads, solder mask and silkscreen only, with the panel placed 10.0 mm in front of the card face (CARD_SEAT_Z) and a 0.8 mm card.",
         "Tracks and zones are omitted from the viewer exports. Exploded view moves only the panel (and, in the assembly, nuts and washers) along the mounting axis for reading; it is not an assembly sequence."
@@ -149,8 +149,8 @@
               "role": "assembly",
               "source": "hardware/tzdm-ao-3u/cad/assembly/tzdm-ao-3u-assembly.glb",
               "publish": "viewer/tzdm-ao-3u/tzdm-ao-3u-assembly.glb",
-              "sha256": "cae4c1bea5815e6c7efe277a07e3689cb42dbb3247a625c0cc66a62979acfde9",
-              "bytes": 3665728,
+              "sha256": "dfeb8be603df0ee2da48079b245aba5d4572993425a6c7fa0392131737adf83f",
+              "bytes": 3659060,
               "manifest": "hardware/tzdm-ao-3u/cad/assembly/manifest.json",
               "entry": ["assembly"],
               "fields": { "sha256": "sha256", "bytes": "bytes" },
@@ -172,8 +172,8 @@
               "role": "card",
               "source": "hardware/tzdm-ao-3u/cad/fab/3d/tzdm-ao-3u-card-viewer.glb",
               "publish": "viewer/tzdm-ao-3u/tzdm-ao-3u-card-viewer.glb",
-              "sha256": "7479de8682080faf5274c14843d1b934f788c6bb9de90bbfd1fd9023eb3569c9",
-              "bytes": 3940932,
+              "sha256": "e95e7574e4a3388db72358bf105726ddb77a9617207ec0e050c25585c1d939ef",
+              "bytes": 3940452,
               "entry": ["card"],
               "fields": { "sha256": "viewer_glb_sha256", "bytes": "viewer_glb_bytes", "name": "viewer_glb" },
               "sources": { "source_sha256": "hardware/tzdm-ao-3u/cad/tzdm-ao-3u.kicad_pcb" }
@@ -195,7 +195,7 @@
         {
           "source": "hardware/tzdm-ao-3u/cad/fab/render/card-iso.png",
           "publish": "viewer/tzdm-ao-3u/card-iso.png",
-          "sha256": "00911e06839c9e3d2b63c9de421c894e40488fb553ec73b3c9cdad593a795c80",
+          "sha256": "3b7ff8ab6ed643a2a3fe792e5cdd33019962dd04be46c6e0164a87b3f06e71a8",
           "width": 1176,
           "height": 1176,
           "alt": "KiCad isometric render of the 4HP card front, with the shared WRL boxes for the pots and jacks."
@@ -211,7 +211,7 @@
         {
           "source": "hardware/tzdm-ao-3u/cad/fab/render/card-rear.png",
           "publish": "viewer/tzdm-ao-3u/card-rear.png",
-          "sha256": "92ad5123b4baa3dc02ce4bffe0c984ef21d230e2842101f4087e78e787734401",
+          "sha256": "a0ff42f0f4a8ecf2ca55d7d2624f0af26ff5c29149772abbd42b1aecb195d1c2",
           "width": 592,
           "height": 1568,
           "alt": "KiCad render of the card rear with the ICs and the J4 power header."

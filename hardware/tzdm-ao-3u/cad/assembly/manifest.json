@@ -1,14 +1,14 @@
 {
  "assembly": {
-  "board_sha256": "59e10c9db221b7259a46ac5feb141209223dd886548bbb3ff33bc93bf679fc9a",
-  "bytes": 3665728,
+  "board_sha256": "2b0913cb844a6660019645bc50169d556c163ef87572e36fda3ecd23ed9a0673",
+  "bytes": 3659060,
   "geometry": "model_geometry.py",
-  "geometry_sha256": "306c5a7fb9cabb532b421312c1459eff0c25753d2dff739f5e0ae31657799455",
+  "geometry_sha256": "95c4be62b2e97f3d90145bc38b2384975f48d554169ef8b4300fd0be90c4def1",
   "glb": "assembly/tzdm-ao-3u-assembly.glb",
   "panel_sha256": "bc92b858485d06d595aa906c2b4669ad29027e86b82c4cd34143d91b6dd2e517",
-  "sha256": "cae4c1bea5815e6c7efe277a07e3689cb42dbb3247a625c0cc66a62979acfde9",
+  "sha256": "dfeb8be603df0ee2da48079b245aba5d4572993425a6c7fa0392131737adf83f",
   "source": "gen/assembly3d.py",
-  "source_sha256": "f15f03f4caa8d138a790c5666f10922d4f0b354c5cdf095b529fa6a1c5b82da3"
+  "source_sha256": "2f94dfb06a5ef12cd7e7fc1d05f3a4dc3fc82b5f9dbf0c735980b59174873254"
  },
  "parts": {
   "C1": {
@@ -212,15 +212,15 @@
    "side": "F"
   },
   "J1": {
-   "fp": "Jack_3.5mm_QingPu_WQP518MA",
+   "fp": "Jack_3.5mm_HOAUC_PJ301CM",
    "side": "F"
   },
   "J2": {
-   "fp": "Jack_3.5mm_QingPu_WQP518MA",
+   "fp": "Jack_3.5mm_HOAUC_PJ301CM",
    "side": "F"
   },
   "J3": {
-   "fp": "Jack_3.5mm_QingPu_WQP518MA",
+   "fp": "Jack_3.5mm_HOAUC_PJ301CM",
    "side": "F"
   },
   "J4": {

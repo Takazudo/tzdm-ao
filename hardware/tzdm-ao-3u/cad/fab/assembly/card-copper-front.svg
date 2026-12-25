@@ -206,31 +206,31 @@ d="M 17.0000,37.6750
 17.5000,37.6750
 Z" /> 
 <path style="fill:#C83434; fill-opacity:1.0000; stroke:none;fill-rule:evenodd;"
-d="M 8.6350,48.1850
-8.6350,46.3550
-10.5650,46.3550
-10.5650,48.1850
+d="M 8.6500,48.3500
+8.6500,46.6500
+10.5500,46.6500
+10.5500,48.3500
 Z" /> 
 </g>
 <g style="fill:#C83434; fill-opacity:1.0000; stroke:none;">
-<circle cx="9.6000" cy="58.6700" r="1.0650" /> 
-<circle cx="9.6000" cy="50.3700" r="1.0650" /> 
+<circle cx="9.6000" cy="58.2500" r="1.0000" /> 
+<circle cx="9.6000" cy="50.2500" r="1.0000" /> 
 <path style="fill:#C83434; fill-opacity:1.0000; stroke:none;fill-rule:evenodd;"
-d="M 8.6350,68.1850
-8.6350,66.3550
-10.5650,66.3550
-10.5650,68.1850
+d="M 8.6500,68.3500
+8.6500,66.6500
+10.5500,66.6500
+10.5500,68.3500
 Z" /> 
-<circle cx="9.6000" cy="78.6700" r="1.0650" /> 
-<circle cx="9.6000" cy="70.3700" r="1.0650" /> 
+<circle cx="9.6000" cy="78.2500" r="1.0000" /> 
+<circle cx="9.6000" cy="70.2500" r="1.0000" /> 
 <path style="fill:#C83434; fill-opacity:1.0000; stroke:none;fill-rule:evenodd;"
-d="M 8.6350,88.1850
-8.6350,86.3550
-10.5650,86.3550
-10.5650,88.1850
+d="M 8.6500,88.3500
+8.6500,86.6500
+10.5500,86.6500
+10.5500,88.3500
 Z" /> 
-<circle cx="9.6000" cy="98.6700" r="1.0650" /> 
-<circle cx="9.6000" cy="90.3700" r="1.0650" /> 
+<circle cx="9.6000" cy="98.2500" r="1.0000" /> 
+<circle cx="9.6000" cy="90.2500" r="1.0000" /> 
 <path style="fill:#C83434; fill-opacity:1.0000; stroke:none;fill-rule:evenodd;"
 d="M 11.3500,102.3500
 11.8500,102.3500
@@ -3488,31 +3488,31 @@ Z" />
 <circle cx="9.6000" cy="21.2000" r="1.6000" /> 
 </g>
 <g style="fill:#FFFFFF; fill-opacity:1.0000; stroke:none;">
-<circle cx="9.6000" cy="47.2700" r="0.6100" /> 
+<circle cx="9.6000" cy="47.5000" r="0.6000" /> 
 </g>
 <g style="fill:#FFFFFF; fill-opacity:1.0000; stroke:none;">
-<circle cx="9.6000" cy="58.6700" r="0.7150" /> 
+<circle cx="9.6000" cy="58.2500" r="0.7000" /> 
 </g>
 <g style="fill:#FFFFFF; fill-opacity:1.0000; stroke:none;">
-<circle cx="9.6000" cy="50.3700" r="0.7100" /> 
+<circle cx="9.6000" cy="50.2500" r="0.7000" /> 
 </g>
 <g style="fill:#FFFFFF; fill-opacity:1.0000; stroke:none;">
-<circle cx="9.6000" cy="67.2700" r="0.6100" /> 
+<circle cx="9.6000" cy="67.5000" r="0.6000" /> 
 </g>
 <g style="fill:#FFFFFF; fill-opacity:1.0000; stroke:none;">
-<circle cx="9.6000" cy="78.6700" r="0.7150" /> 
+<circle cx="9.6000" cy="78.2500" r="0.7000" /> 
 </g>
 <g style="fill:#FFFFFF; fill-opacity:1.0000; stroke:none;">
-<circle cx="9.6000" cy="70.3700" r="0.7100" /> 
+<circle cx="9.6000" cy="70.2500" r="0.7000" /> 
 </g>
 <g style="fill:#FFFFFF; fill-opacity:1.0000; stroke:none;">
-<circle cx="9.6000" cy="87.2700" r="0.6100" /> 
+<circle cx="9.6000" cy="87.5000" r="0.6000" /> 
 </g>
 <g style="fill:#FFFFFF; fill-opacity:1.0000; stroke:none;">
-<circle cx="9.6000" cy="98.6700" r="0.7150" /> 
+<circle cx="9.6000" cy="98.2500" r="0.7000" /> 
 </g>
 <g style="fill:#FFFFFF; fill-opacity:1.0000; stroke:none;">
-<circle cx="9.6000" cy="90.3700" r="0.7100" /> 
+<circle cx="9.6000" cy="90.2500" r="0.7000" /> 
 </g>
 <g style="fill:#FFFFFF; fill-opacity:1.0000; stroke:none;">
 <circle cx="7.1000" cy="16.7500" r="0.5000" /> 

@@ -109,21 +109,21 @@
  "mutation_findings": {
   "missing part R7": [
    "completeness: R7 placed 0 times",
-   "drc violations: {'lib_footprint_mismatch': 2}",
+   "drc violations: {'lib_footprint_mismatch': 5}",
    "drc schematic parity issues: 1"
   ],
   "wrong footprint R7 (1206)": [
    "completeness: R7 footprint tzdm-ao:R_1206_3216Metric != tzdm-ao:R_0805_2012Metric",
-   "drc violations: {'lib_footprint_mismatch': 2}",
+   "drc violations: {'lib_footprint_mismatch': 5}",
    "drc schematic parity issues: 1"
   ],
   "shifted jack J2 +0.20 mm X": [
    "axis: J2 0.200 mm from panel PJ2",
-   "drc violations: {'lib_footprint_mismatch': 2}"
+   "drc violations: {'lib_footprint_mismatch': 5}"
   ],
   "overlapping courtyard C8 on C7": [
    "courtyard overlap: ['C8/C7 B']",
-   "drc violations: {'solder_mask_bridge': 2, 'courtyards_overlap': 1, 'shorting_items': 2, 'silk_overlap': 2, 'lib_footprint_mismatch': 2}"
+   "drc violations: {'solder_mask_bridge': 2, 'courtyards_overlap': 1, 'shorting_items': 2, 'silk_overlap': 2, 'lib_footprint_mismatch': 5}"
   ]
  }
 }

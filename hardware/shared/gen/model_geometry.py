@@ -36,10 +36,9 @@ SOURCES = {
                   sha256='411cdb6a62e61f9c5bc2df76ed64ee21d7bcfbee035c1ba36beff08c43f28558',
                   locator='PDF index 1 (printed page not numbered): Product Dimensions (Continued), PTV09A-4 '
                           '(Horizontal/Rear Mount, Bushingless) side and rear views; Shaft Styles F-Type table'),
-    'wqp': dict(source_id='src-wqp518ma-drawing', document='Qingpu drawing WQP-WQP518MA VER 1 (LCSC mirror)',
-                sha256='579fcc1a49665b088530ecf4569badcfba5dd953afc1cc4f673ae54ff53f4eef',
-                locator='PDF index 0, PAGE 1 OF 1: front view (left), side view (middle), PCB LAYOUT (TOP VIEW); '
-                        'title block TOLERANCE +/-0.15'),
+    'hoauc': dict(source_id='src-hycw-pj301cm-146b-drawing', document='HOAUC drawing HYC-2610161150, PJ-301CM (LCSC mirror)',
+                  sha256='11dd26fcf8772144fb2e8bfc59a616cdcbe0c14c4f26210f0fd56e4a5efd9532',
+                  locator='PDF index 0, SHEET NO. 1 OF 1: side view, front views, bottom view, board openings, nut'),
     'xfcn': dict(source_id='src-pz254v-12-10p-drawing', document='XFCN drawing PZ254V-12-XX rev A1 (LCSC mirror)',
                  sha256='8a5b782aa1755a51939628299713db080bf6c9376f2494aa8942d31ff3f71a01',
                  locator='PDF index 0, SHEET 1/1: top, front and end views; dimension table row 2x05 (B 12.70); '
@@ -84,20 +83,21 @@ PARAMS = {
         'tab_w_total': (11.4, 'ptv09', 'rear view, 11.4 across the tabs', 'dimensioned'),
         'terminal_row': (7.0, 'ptv09', 'side view, 7.0 from the axis to the terminal row', 'dimensioned'),
     },
-    'wqp518ma': {
-        'front_w': (9.0, 'wqp', 'front view, 9', 'dimensioned'),
-        'axis_to_top': (6.0, 'wqp', 'front view, 6 from the axis to the top', 'dimensioned'),
-        'axis_to_bottom': (4.5, 'wqp', 'front view, 4.5 from the axis to the bottom (sleeve side)', 'dimensioned'),
-        'depth': (9.0, 'wqp', 'side view, body 9', 'dimensioned'),
-        'collar': (1.0, 'wqp', 'side view, 1.00 step in front of the body; the panel lies on it', 'dimensioned'),
-        'step_w': (8.0, 'wqp', 'front view, step 8 wide', 'dimensioned'),
-        'step_l': (6.0, 'wqp', 'front view, step 6 along the terminals', 'dimensioned'),
-        'bushing': (5.5, 'wqp', 'side view, 5.5 from the body to the end of the thread', 'dimensioned'),
-        'thread_d': (6.0, 'wqp', 'side view, thread dia 6', 'dimensioned'),
-        'tol': (0.15, 'wqp', 'title block TOLERANCE +/-0.15', 'dimensioned'),
-        'terminal_len': (3.5, 'wqp', 'side view, 3.5 terminals behind the body', 'dimensioned'),
-        'sleeve_tab_w': (0.8, 'wqp', 'front view, sleeve tab 0.8 wide', 'dimensioned'),
-        'sleeve_tab_drop': (1.5, 'wqp', 'front view, sleeve tab 1.5 below the body', 'dimensioned'),
+    'pj301cm': {
+        'front_w': (9.0, 'hoauc', 'front view, 9.00 +/-0.15', 'dimensioned'),
+        'axis_to_top': (5.7, 'hoauc', 'front views, 10.50 +/-0.20 less 4.80 (tip side)', 'dimensioned'),
+        'axis_to_bottom': (4.8, 'hoauc', 'front view with the step, 4.80 from the axis to the body edge on the sleeve side', 'dimensioned'),
+        'depth': (9.0, 'hoauc', 'side view, 9.00 +/-0.15', 'dimensioned'),
+        'collar': (1.0, 'hoauc', 'bottom view, 10.00 +/-0.15 less 9.00: a step in front of the body; the panel lies on it', 'dimensioned'),
+        'step_w': (7.9, 'hoauc', 'front view with the step, 7.90 +/-0.15', 'dimensioned'),
+        'step_l': (6.2, 'hoauc', 'front view with the step, 6.20 +/-0.15 along the terminals', 'dimensioned'),
+        'bushing': (5.6, 'hoauc', 'side view, 5.60 +/-0.15 from the body to the end of the thread', 'dimensioned'),
+        'thread_d': (6.0, 'hoauc', 'side view, thread dia 6.00', 'dimensioned'),
+        'tol': (0.15, 'hoauc', 'side and front views, +/-0.15 on width and depth; +/-0.20 on 10.50', 'dimensioned'),
+        'terminal_len': (3.3, 'hoauc', 'side view, 12.30 +/-0.20 less 9.00 behind the body', 'dimensioned'),
+        'sleeve_tab_w': (0.8, 'hoauc', 'rear view, sleeve terminal 0.80 wide', 'dimensioned'),
+        'sleeve_tab_drop': (1.6, 'hoauc', 'side view: middle of the sleeve terminal 8.00 + 2.75 - 4.50 from the axis, half of its 0.30, '
+                                          'less 4.80', 'dimensioned'),
     },
     'pz254v-12-10p': {
         'length': (12.7, 'xfcn', 'table row 2x05, B = 12.70 +/-0.35', 'dimensioned'),
@@ -126,8 +126,8 @@ PARAMS = {
     'hardware': {
         'washer': (0.5, 'trial', 'seller table 0.45 to 0.5, https://ja.aliexpress.com/item/32918722399.html, 6x9x0.5, chosen by the owner', 'trial'),
         'washer_d': (9.0, 'trial', 'seller table 8.91 to 8.96, same washer', 'trial'),
-        'nut': (1.8, 'trial', 'WQP518MA nut UNSOURCED, A2 trial 1.8', 'trial'),
-        'nut_d': (8.0, 'trial', 'layout NUT_D trial 8.0', 'trial'),
+        'nut': (1.9, 'hoauc', 'nut figure, 1.90', 'dimensioned'),
+        'nut_d': (8.0, 'hoauc', 'nut figure, dia 8.00', 'dimensioned'),
         'standoff_d': (6.35, 'trial', '3U M3 hex 5.5 AF = 6.35 across corners (trial)', 'trial'),
     },
 }
@@ -156,8 +156,8 @@ ENVELOPE_HEIGHT = {
 MODELS = {
     'PTV09A-4020F': dict(model_id='geom-ptv09a-4225f-b103', record_id='rec-ptv09a-4225f-b103',
                          mpn='PTV09A-4225F-B103', params='ptv09a', fidelity='derived', sources=['ptv09']),
-    'Jack_3.5mm_QingPu_WQP518MA': dict(model_id='geom-wqp518ma', record_id='rec-wqp518ma', mpn='WQP-WQP518MA',
-                                       params='wqp518ma', fidelity='derived', sources=['wqp', 'trial']),
+    'Jack_3.5mm_HOAUC_PJ301CM': dict(model_id='geom-hycw-pj301cm-146b', record_id='rec-hycw-pj301cm-146b', mpn='HYCW-PJ301CM-146B',
+                                       params='pj301cm', fidelity='derived', sources=['hoauc', 'trial']),
     'PinHeader_2x05_P2.54mm_Vertical': dict(model_id='geom-pz254v-12-10p-idc', record_id='rec-pz254v-12-10p',
                                              mpn='PZ254V-12-10P + Wurth 61201023021 IDC socket envelope',
                                              params='pz254v-12-10p', fidelity='derived',
@@ -236,6 +236,36 @@ def courtyard_of(fp):
     return (min(xs), min(ys), max(xs), max(ys))
 
 
+def jack_body(v=pv):
+    """The jack without its terminals, in the part frame."""
+    g = 'pj301cm'
+    w = v(g, 'front_w') / 2
+    d, c, b = v(g, 'depth'), v(g, 'collar'), v(g, 'bushing')
+    return [feat('body', ('rect', -w, -v(g, 'axis_to_bottom'), w, v(g, 'axis_to_top')), 0, d, 'derived'),
+            feat('collar', ('rect', -v(g, 'step_w') / 2, -v(g, 'step_l') / 2, v(g, 'step_w') / 2, v(g, 'step_l') / 2), d, d + c, 'derived',
+                 note='step of 7.9 x 6.2, wider than the panel hole'),
+            feat('thread', ('circle', 0, 0, v(g, 'thread_d')), d + c, d + b, 'derived'),
+            feat('sleeve-tab', ('rect', -v(g, 'sleeve_tab_w') / 2, -v(g, 'axis_to_bottom') - v(g, 'sleeve_tab_drop'),
+                                v(g, 'sleeve_tab_w') / 2, -v(g, 'axis_to_bottom')), 0, v(g, 'sleeve_tab_drop'), 'derived',
+                 note='tab leaving the body bottom; its bend to the board is not dimensioned')]
+
+
+def jack_wrl():
+    """KiCad VRML model (0.1 inch units, x right, y up, z out of the board) of the jack without its terminals."""
+    k, out = 1 / 2.54, ['#VRML V2.0 utf8', '# Generated by hardware/shared/gen/model_geometry.py from the manufacturer drawing; not vendor CAD']
+    for f in jack_body():
+        ring = outline(f['shape'])
+        n = len(ring)
+        points = [(x * k, -y * k, h * k) for h in (f['h0'], f['h1']) for x, y in ring]
+        faces = [q for i in range(n) for q in ((i, (i + 1) % n, n + (i + 1) % n), (i, n + (i + 1) % n, n + i))]
+        faces += [q for i in range(1, n - 1) for q in ((0, i + 1, i), (n, n + i, n + i + 1))]
+        rgb = ' '.join(f'{c / 255:.3f}' for c in colour({'fp': 'Jack'}, f)[:3])
+        out.append(f'Shape {{ appearance Appearance {{ material Material {{ diffuseColor {rgb} }} }}\n geometry IndexedFaceSet {{ solid FALSE\n'
+                   f'  coord Coordinate {{ point [ {", ".join(" ".join(f"{q:.5f}" for q in p) for p in points)} ] }}\n'
+                   f'  coordIndex [ {", ".join(f"{i}, {j}, {m}, -1" for i, j, m in faces)} ] }} }}')
+    return '\n'.join(out) + '\n'
+
+
 def model_features(fp, params=None):
     """Features of a drawing-derived model in its footprint frame, or None if the footprint has no model."""
     P = copy.deepcopy(PARAMS) if params is None else params
@@ -257,20 +287,13 @@ def model_features(fp, params=None):
             f.append(feat(f'lead-{n}', ('rect', x - sx / 2, y - sy / 2, x + sx / 2, y + sy / 2), -v(g, 'rear_projection'), 0,
                           'envelope', through=True, note='pad copper x 3.8 rear projection (tab tip) envelope'))
         return f
-    if fp == 'Jack_3.5mm_QingPu_WQP518MA':
-        g = 'wqp518ma'
-        w = v(g, 'front_w') / 2
-        d, c, b = v(g, 'depth'), v(g, 'collar'), v(g, 'bushing')
-        f = [feat('body', ('rect', -w, -v(g, 'axis_to_bottom'), w, v(g, 'axis_to_top')), 0, d, 'derived'),
-             feat('collar', ('rect', -v(g, 'step_w') / 2, -v(g, 'step_l') / 2, v(g, 'step_w') / 2, v(g, 'step_l') / 2), d, d + c, 'derived',
-                  note='step of 8 x 6, wider than the panel hole'),
-             feat('thread', ('circle', 0, 0, v(g, 'thread_d')), d + c, d + b, 'derived'),
-             feat('sleeve-tab', ('rect', -v(g, 'sleeve_tab_w') / 2, -v(g, 'axis_to_bottom') - v(g, 'sleeve_tab_drop'),
-                                 v(g, 'sleeve_tab_w') / 2, -v(g, 'axis_to_bottom')), 0, v(g, 'sleeve_tab_drop'), 'derived',
-                  note='tab leaving the body bottom; its bend to the board is not dimensioned')]
+    if fp == 'Jack_3.5mm_HOAUC_PJ301CM':
+        g = 'pj301cm'
+        d, c = v(g, 'depth'), v(g, 'collar')
+        f = jack_body(v)
         for n, (x, y, sx, sy) in sorted(pads_of(fp).items()):
             f.append(feat(f'terminal-{n}', ('rect', x - sx / 2, y - sy / 2, x + sx / 2, y + sy / 2), -v(g, 'terminal_len'), 0,
-                          'envelope', through=True, note='pad copper x 3.5 terminal length envelope (section unproven, A7)'))
+                          'envelope', through=True, note='pad copper x 3.3 terminal length envelope'))
         hw = 'hardware'
         z0 = d + c  # panel rear plane in the part frame: the panel lies on the step
         return f, (z0, v(hw, 'washer'), v(hw, 'nut'), v(hw, 'nut_d'), v(hw, 'washer_d'))
@@ -653,8 +676,8 @@ def check(asm):
             # The step carries the panel at its corners, also when the thread stands at the side of the hole.
             ax = shape_centre(th['shape'])
             d_hole = nearest_hole(asm, *ax)['d']
-            lip = math.hypot(pv('wqp518ma', 'step_w'), pv('wqp518ma', 'step_l')) / 2 - d_hole / 2 - (d_hole - pv('wqp518ma', 'thread_d')) / 2 - c['feature_tol']['jack']
-            cover = hw['washer_d'][0] / 2 - d_hole / 2 - (d_hole - pv('wqp518ma', 'thread_d')) / 2
+            lip = math.hypot(pv('pj301cm', 'step_w'), pv('pj301cm', 'step_l')) / 2 - d_hole / 2 - (d_hole - pv('pj301cm', 'thread_d')) / 2 - c['feature_tol']['jack']
+            cover = hw['washer_d'][0] / 2 - d_hole / 2 - (d_hole - pv('pj301cm', 'thread_d')) / 2
             proj[p['ref']].update(step_beyond_hole_worst=round(lip, 3), washer_beyond_hole_worst=round(cover, 3))
             if lip < 0.5 - EPS:
                 fails.append(f"seat: {p['ref']} step reaches only {lip:.3f} over the edge of its hole")

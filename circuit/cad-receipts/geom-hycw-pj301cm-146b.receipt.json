@@ -1,11 +1,11 @@
 {
   "receipt_version": 1,
   "identity": {
-    "asset_id": "geom-wqp518ma",
-    "record_id": "rec-wqp518ma",
+    "asset_id": "geom-hycw-pj301cm-146b",
+    "record_id": "rec-hycw-pj301cm-146b",
     "manufacturer": null,
-    "mpn": "WQP-WQP518MA",
-    "package": "Jack_3.5mm_QingPu_WQP518MA",
+    "mpn": "HYCW-PJ301CM-146B",
+    "package": "Jack_3.5mm_HOAUC_PJ301CM",
     "variant_notes": "Parametric assembly geometry for fit checks; not vendor CAD"
   },
   "acquisition": {
@@ -26,97 +26,97 @@
   },
   "fidelity": {
     "class": "derived",
-    "reason": "Parametric primitives built from the dimensions listed under derivation.parameters. Features marked envelope in the model are labelled bounding volumes, not part geometry. Parameters with status scaled, family or trial are not printed dimensions and are holds: hardware.washer, hardware.washer_d, hardware.nut, hardware.nut_d.",
+    "reason": "Parametric primitives built from the dimensions listed under derivation.parameters. Features marked envelope in the model are labelled bounding volumes, not part geometry. Parameters with status scaled, family or trial are not printed dimensions and are holds: hardware.washer, hardware.washer_d.",
     "evidence": [
-      "Qingpu drawing WQP-WQP518MA VER 1 (LCSC mirror): PDF index 0, PAGE 1 OF 1: front view (left), side view (middle), PCB LAYOUT (TOP VIEW); title block TOLERANCE +/-0.15",
+      "HOAUC drawing HYC-2610161150, PJ-301CM (LCSC mirror): PDF index 0, SHEET NO. 1 OF 1: side view, front views, bottom view, board openings, nut",
       "A2 trial values (hardware/tzdm-ao-1u/cad/stack_drawing.py P, hardware/tzdm-ao-3u/cad/gen/stack.py): not supplier-confirmed"
     ]
   },
   "derivation": {
     "derived": true,
     "input_sha256": {
-      "src-wqp518ma-drawing": "579fcc1a49665b088530ecf4569badcfba5dd953afc1cc4f673ae54ff53f4eef",
-      "hardware/shared/lib/tzdm-ao.pretty/Jack_3.5mm_QingPu_WQP518MA.kicad_mod": "5c38448a4f0caa6498a1adb3438111489013654aa436b8e20156e97e3933f2c3"
+      "src-hycw-pj301cm-146b-drawing": "11dd26fcf8772144fb2e8bfc59a616cdcbe0c14c4f26210f0fd56e4a5efd9532",
+      "hardware/shared/lib/tzdm-ao.pretty/Jack_3.5mm_HOAUC_PJ301CM.kicad_mod": "8dc12f904400d1f17370eb790527694d44ea2219c5b2e8cece8d6dafe4f96a3c"
     },
     "tool": "hardware/shared/gen/model_geometry.py model_features()",
     "tool_version": "sha256 of the tool is recorded per assembly in the variant manifests",
     "parameters": {
       "front_w": {
         "value": 9.0,
-        "source": "wqp",
-        "locator": "front view, 9",
+        "source": "hoauc",
+        "locator": "front view, 9.00 +/-0.15",
         "status": "dimensioned"
       },
       "axis_to_top": {
-        "value": 6.0,
-        "source": "wqp",
-        "locator": "front view, 6 from the axis to the top",
+        "value": 5.7,
+        "source": "hoauc",
+        "locator": "front views, 10.50 +/-0.20 less 4.80 (tip side)",
         "status": "dimensioned"
       },
       "axis_to_bottom": {
-        "value": 4.5,
-        "source": "wqp",
-        "locator": "front view, 4.5 from the axis to the bottom (sleeve side)",
+        "value": 4.8,
+        "source": "hoauc",
+        "locator": "front view with the step, 4.80 from the axis to the body edge on the sleeve side",
         "status": "dimensioned"
       },
       "depth": {
         "value": 9.0,
-        "source": "wqp",
-        "locator": "side view, body 9",
+        "source": "hoauc",
+        "locator": "side view, 9.00 +/-0.15",
         "status": "dimensioned"
       },
       "collar": {
         "value": 1.0,
-        "source": "wqp",
-        "locator": "side view, 1.00 step in front of the body; the panel lies on it",
+        "source": "hoauc",
+        "locator": "bottom view, 10.00 +/-0.15 less 9.00: a step in front of the body; the panel lies on it",
         "status": "dimensioned"
       },
       "step_w": {
-        "value": 8.0,
-        "source": "wqp",
-        "locator": "front view, step 8 wide",
+        "value": 7.9,
+        "source": "hoauc",
+        "locator": "front view with the step, 7.90 +/-0.15",
         "status": "dimensioned"
       },
       "step_l": {
-        "value": 6.0,
-        "source": "wqp",
-        "locator": "front view, step 6 along the terminals",
+        "value": 6.2,
+        "source": "hoauc",
+        "locator": "front view with the step, 6.20 +/-0.15 along the terminals",
         "status": "dimensioned"
       },
       "bushing": {
-        "value": 5.5,
-        "source": "wqp",
-        "locator": "side view, 5.5 from the body to the end of the thread",
+        "value": 5.6,
+        "source": "hoauc",
+        "locator": "side view, 5.60 +/-0.15 from the body to the end of the thread",
         "status": "dimensioned"
       },
       "thread_d": {
         "value": 6.0,
-        "source": "wqp",
-        "locator": "side view, thread dia 6",
+        "source": "hoauc",
+        "locator": "side view, thread dia 6.00",
         "status": "dimensioned"
       },
       "tol": {
         "value": 0.15,
-        "source": "wqp",
-        "locator": "title block TOLERANCE +/-0.15",
+        "source": "hoauc",
+        "locator": "side and front views, +/-0.15 on width and depth; +/-0.20 on 10.50",
         "status": "dimensioned"
       },
       "terminal_len": {
-        "value": 3.5,
-        "source": "wqp",
-        "locator": "side view, 3.5 terminals behind the body",
+        "value": 3.3,
+        "source": "hoauc",
+        "locator": "side view, 12.30 +/-0.20 less 9.00 behind the body",
         "status": "dimensioned"
       },
       "sleeve_tab_w": {
         "value": 0.8,
-        "source": "wqp",
-        "locator": "front view, sleeve tab 0.8 wide",
+        "source": "hoauc",
+        "locator": "rear view, sleeve terminal 0.80 wide",
         "status": "dimensioned"
       },
       "sleeve_tab_drop": {
-        "value": 1.5,
-        "source": "wqp",
-        "locator": "front view, sleeve tab 1.5 below the body",
+        "value": 1.6,
+        "source": "hoauc",
+        "locator": "side view: middle of the sleeve terminal 8.00 + 2.75 - 4.50 from the axis, half of its 0.30, less 4.80",
         "status": "dimensioned"
       },
       "hardware.washer": {
@@ -132,20 +132,20 @@
         "status": "trial"
       },
       "hardware.nut": {
-        "value": 1.8,
-        "source": "trial",
-        "locator": "WQP518MA nut UNSOURCED, A2 trial 1.8",
-        "status": "trial"
+        "value": 1.9,
+        "source": "hoauc",
+        "locator": "nut figure, 1.90",
+        "status": "dimensioned"
       },
       "hardware.nut_d": {
         "value": 8.0,
-        "source": "trial",
-        "locator": "layout NUT_D trial 8.0",
-        "status": "trial"
+        "source": "hoauc",
+        "locator": "nut figure, dia 8.00",
+        "status": "dimensioned"
       }
     },
     "output_sha256": {
-      "features (canonical JSON)": "aa8b33284ecaa6a3bb4f7771eb2e17c236fc3d214fdc30a0e0458caa2ac4eb88"
+      "features (canonical JSON)": "edc5e9121f9eb962a30b3ab8b9030e2118bfc7442ed14b8511ae497eaf314d48"
     },
     "features": [
       {
@@ -166,7 +166,7 @@
           9.0,
           10.0
         ],
-        "note": "step of 8 x 6, wider than the panel hole"
+        "note": "step of 7.9 x 6.2, wider than the panel hole"
       },
       {
         "name": "thread",
@@ -174,7 +174,7 @@
         "shape": "circle",
         "h": [
           10.0,
-          14.5
+          14.6
         ],
         "note": ""
       },
@@ -184,7 +184,7 @@
         "shape": "rect",
         "h": [
           0,
-          1.5
+          1.6
         ],
         "note": "tab leaving the body bottom; its bend to the board is not dimensioned"
       },
@@ -193,36 +193,36 @@
         "fidelity": "envelope",
         "shape": "rect",
         "h": [
-          -3.5,
+          -3.3,
           0
         ],
-        "note": "pad copper x 3.5 terminal length envelope (section unproven, A7)"
+        "note": "pad copper x 3.3 terminal length envelope"
       },
       {
         "name": "terminal-T",
         "fidelity": "envelope",
         "shape": "rect",
         "h": [
-          -3.5,
+          -3.3,
           0
         ],
-        "note": "pad copper x 3.5 terminal length envelope (section unproven, A7)"
+        "note": "pad copper x 3.3 terminal length envelope"
       },
       {
         "name": "terminal-TN",
         "fidelity": "envelope",
         "shape": "rect",
         "h": [
-          -3.5,
+          -3.3,
           0
         ],
-        "note": "pad copper x 3.5 terminal length envelope (section unproven, A7)"
+        "note": "pad copper x 3.3 terminal length envelope"
       }
     ]
   },
   "cad_use": {
     "symbol": null,
-    "footprint": "tzdm-ao:Jack_3.5mm_QingPu_WQP518MA",
+    "footprint": "tzdm-ao:Jack_3.5mm_HOAUC_PJ301CM",
     "model_path": null,
     "transform": {
       "offset": [

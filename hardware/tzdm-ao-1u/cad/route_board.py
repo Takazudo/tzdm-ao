@@ -23,7 +23,8 @@ import uuid
 
 import pcbnew
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path[:0] = [str(Path(__file__).resolve().parent), str(Path(__file__).resolve().parents[2] / 'shared/gen')]
+import jack_pads  # noqa: E402
 import layout as L  # noqa: E402
 import maze  # noqa: E402
 import silk  # noqa: E402
@@ -32,6 +33,7 @@ PCB = L.CAD / 'tzdm-ao-1u.kicad_pcb'
 SES = L.CAD / 'route' / L.ROUTINGS[L.ROUTING]['ses']
 PLACEMENT = L.CAD / 'placement.json'
 LUG_FIX = L.CAD / 'route' / 'lug-correction.json'
+JACK_FIX = L.CAD / 'route' / 'jack-correction.json'
 FREEROUTING = '/opt/tools/freerouting-2.1.0.jar'
 NS = uuid.UUID('6f4b8d0e-2c55-4c41-9a1f-0a0e1a401001')
 
@@ -788,10 +790,10 @@ def remove_conflicts(board):
     return [t.GetNetname() for t in cut]
 
 
-def correct_lugs(board, path=None):
+def correct_lugs(board):
     """Move the potentiometer lugs from their place in the routing session to the real one. U2, D2 and R23 make room (0.2 from
     courtyard to lug), and route/lug-correction.json replaces the tracks and vias in the way."""
-    fix = json.loads((path or LUG_FIX).read_text())
+    fix = json.loads(LUG_FIX.read_text())
     lugs = 0
     for fp in board.GetFootprints():
         if fp.GetFPID().GetUniStringLibItemName() != L.POT_FP:
@@ -803,6 +805,20 @@ def correct_lugs(board, path=None):
                 p.SetSize(pcbnew.VECTOR2I(mm(L.LUG_W), p.GetSize().y))
                 lugs += 1
     assert lugs == 4, lugs
+    shift_parts(board, fix)
+    return dict(replace_tracks(board, fix, LUG_FIX), moved=sorted(fix['shift']))
+
+
+def correct_jacks(board):
+    """Move the jack pads from their place in the routing session to the real one. R7, R16, R33 and C26 make room (0.55 from
+    courtyard to pad), and route/jack-correction.json replaces the tracks and vias in the way."""
+    jack_pads.correct(board)
+    fix = json.loads(JACK_FIX.read_text())
+    shift_parts(board, fix)
+    return dict(replace_tracks(board, fix, JACK_FIX), moved=sorted(fix['shift']))
+
+
+def shift_parts(board, fix):
     places = json.loads(PLACEMENT.read_text())
     for ref, (dx, dy) in fix['shift'].items():
         fp = board.FindFootprintByReference(ref)
@@ -811,6 +827,8 @@ def correct_lugs(board, path=None):
         places[ref]['y'] = round(pcbnew.ToMM(fp.GetPosition().y) - L.ORIGIN[1], 3)
     PLACEMENT.write_text(json.dumps(places, indent=1, sort_keys=True) + '\n')
 
+
+def replace_tracks(board, fix, path):
     at = lambda v: (round(pcbnew.ToMM(v.x), 4), round(pcbnew.ToMM(v.y), 4))   # noqa: E731
     have = {}
     for t in board.GetTracks():
@@ -823,7 +841,7 @@ def correct_lugs(board, path=None):
     for row in fix['remove']:
         t = have.get(tuple(row))
         if t is None:
-            raise SystemExit(f'correct_lugs: {row} is not on the board; the routing changed, derive route/lug-correction.json again')
+            raise SystemExit(f'{row} is not on the board; the routing changed, derive route/{path.name} again')
         board.Remove(t)
         _REMOVED.append(t)
     for net, kind, *v in fix['add']:
@@ -840,7 +858,7 @@ def correct_lugs(board, path=None):
             t.SetLayer(board.GetLayerID(kind))
         t.SetNet(board.FindNet(net))
         board.Add(t)
-    return dict(removed=len(fix['remove']), added=len(fix['add']), moved=sorted(fix['shift']))
+    return dict(removed=len(fix['remove']), added=len(fix['add']))
 
 
 _REMOVED = []   # removed items stay referenced: letting SWIG collect them crashes later board calls
@@ -999,6 +1017,7 @@ def main():
         print('U2/C12 VEE stub', u2_vee_stub(board))
         filler.Fill(board.Zones())
     print('potentiometer lugs corrected', correct_lugs(board))
+    print('jack pads corrected', correct_jacks(board))
     filler.Fill(board.Zones())
     pro = Path(a.pcb).with_suffix('.kicad_pro')
     keep = pro.read_bytes() if pro.exists() else None   # SaveBoard rewrites the shared-generator-owned project

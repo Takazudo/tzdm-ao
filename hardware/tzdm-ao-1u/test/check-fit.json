@@ -40,7 +40,13 @@
     "RV1",
     "RV2"
    ],
-   "tht_relief_min": 0.6,
+   "tht_exceptions": {
+    "D2 RV2.4": 0.205,
+    "R23 RV2.5": 0.255,
+    "U2 RV1.4": 0.215,
+    "U2 RV1.5": 0.205
+   },
+   "tht_relief_min": 0.551,
    "unconnected": 0
   }
  },
@@ -50,7 +56,7 @@
     "placement: J2 placed 0 times"
    ],
    "rejected": true,
-   "total": 3
+   "total": 2
   },
   "overlapping courtyard": {
    "first": [
@@ -64,7 +70,7 @@
     "axis: J3 is 0.300 mm from panel hole B_J3"
    ],
    "rejected": true,
-   "total": 25
+   "total": 26
   },
   "wrong footprint": {
    "first": [

@@ -4,7 +4,7 @@ description: "Intellijel 1U at 14HP: routed four-layer board, black aluminium pa
 sidebar_position: 3
 ---
 
-One [shared channel](/docs/architecture/overview/) on ±12 V. **Unverified · physical hold**. Revision A24 (silk "rev A24"), routed and DRC-clean, with fab data for review. Nothing is ordered, fitted or bench-proven. [Parts list (BOM)](/docs/project/tzdm-ao-1u/bom/)
+One [shared channel](/docs/architecture/overview/) on ±12 V. **Unverified · physical hold**. Revision A25 (silk "rev A25"), routed and DRC-clean, with fab data for review. Nothing is ordered, fitted or bench-proven. [Parts list (BOM)](/docs/project/tzdm-ao-1u/bom/)
 
 ## 14HP selected: 10HP is 2.20 mm short and 12HP did not route
 
@@ -26,6 +26,10 @@ The smallest part arrangement needs 51.90 mm with A2 allowances, 2.20 mm more th
 <img src="/img/tzdm-ao-1u/panel.svg" alt="Front panel of tzdm-ao-1u: white lines run round the parts and along the signal path on black metal" width="566" height="317" style={{ "max-width": "100%", height: "auto" }} />
 
 The panel follows the [style of all tzdm panels](https://tzdm.zudolab.dev/docs/architecture/panels/). Black nuts mark inputs, the red nut the output. Lines and names are drawn from the part positions, so the panel follows when parts move. **No panel has been made**; [open points for the panel maker](https://tzdm.zudolab.dev/docs/architecture/panels/#open-before-a-panel-is-ordered).
+
+## A25: new jack, HOAUC HYCW-PJ301CM-146B
+
+The pins of the new jack are 0.1 to 0.4 mm away from those of the Qingpu WQP518MA. The holes moved with them, and six nets have new tracks beside J1 and J2. IN_PROT and SW_EN now have two and one via more. Four rear parts moved by 0.16 to 0.27 mm, so that 0.55 mm stays free round each jack pin for soldering: C26, R7, R16 and R33.
 
 ## A24: pot slots corrected, pots with a centre click
 
@@ -64,11 +68,11 @@ A18 re-placed the board with decoupler groups and re-routed it. Measured on the 
 
 The four accepted regressions and the J4 end-stop zones, still occupied by TP2/TP4 and C4/TP3, are listed for a later re-pack in [next actions](/docs/project/next-actions/). Copper images: [top before](https://github.com/Takazudo/tzdm-ao/blob/a88ad1f1ffccf3c2e1b212bdb3da1163dd89e0db/hardware/tzdm-ao-1u/cad/drawings/a18/before-top.png) · [top after](https://github.com/Takazudo/tzdm-ao/blob/a88ad1f1ffccf3c2e1b212bdb3da1163dd89e0db/hardware/tzdm-ao-1u/cad/drawings/a18/after-top.png) · [rear before](https://github.com/Takazudo/tzdm-ao/blob/a88ad1f1ffccf3c2e1b212bdb3da1163dd89e0db/hardware/tzdm-ao-1u/cad/drawings/a18/before-bottom.png) · [rear after](https://github.com/Takazudo/tzdm-ao/blob/a88ad1f1ffccf3c2e1b212bdb3da1163dd89e0db/hardware/tzdm-ao-1u/cad/drawings/a18/after-bottom.png) · [In1](https://github.com/Takazudo/tzdm-ao/blob/a88ad1f1ffccf3c2e1b212bdb3da1163dd89e0db/hardware/tzdm-ao-1u/cad/drawings/a18/after-in1.png) · [In2](https://github.com/Takazudo/tzdm-ao/blob/a88ad1f1ffccf3c2e1b212bdb3da1163dd89e0db/hardware/tzdm-ao-1u/cad/drawings/a18/after-in2.png)
 
-## 3D view: the A24 assembly with drawing-derived pots, jacks and header
+## 3D view: the A25 assembly with drawing-derived pots, jacks and header
 
 <iframe src="/viewer/tzdm-ao-1u/" title="tzdm-ao-1u interactive 3D viewer" loading="lazy" width="100%" height="760" style={{ border: "0", display: "block" }} />
 
-The viewer opens on the A24 assembly: the board from KiCad, the black panel with its print, the PTV09A-4225F pots, WQP518MA jacks, PZ254V-12-10P header and 0402 lamps built from their manufacturer drawings, every passive, diode, transistor and IC as its generic KiCad library package model, and the leads, mated socket and trial hardware as labelled envelopes. None of these are manufacturer models, and the fit checks still use the courtyard envelopes; scaled dimensions are listed as holds, and the model is a fit-check aid, not fit proof. The board-only view adds the silkscreen, including "rev A24". Nothing is downloaded until you press **Load 3D model**. The viewer recomputes each file's SHA-256 and refuses one that differs from the hash pinned at build time. Without WebGL it shows the KiCad renders. [Open the larger viewer](/viewer/tzdm-ao-1u/)
+The viewer opens on the A25 assembly: the board from KiCad, the black panel with its print, the PTV09A-4225F pots, HYCW-PJ301CM-146B jacks, PZ254V-12-10P header and 0402 lamps built from their manufacturer drawings, every passive, diode, transistor and IC as its generic KiCad library package model, and the leads, mated socket and trial hardware as labelled envelopes. None of these are manufacturer models, and the fit checks still use the courtyard envelopes; scaled dimensions are listed as holds, and the model is a fit-check aid, not fit proof. The board-only view adds the silkscreen, including "rev A25". Nothing is downloaded until you press **Load 3D model**. The viewer recomputes each file's SHA-256 and refuses one that differs from the hash pinned at build time. Without WebGL it shows the KiCad renders. [Open the larger viewer](/viewer/tzdm-ao-1u/)
 
 ## Depth: 19.3 mm bare, 39.0 mm installed (nominal)
 

@@ -42,12 +42,12 @@
     "tht_top": 5,
     "tht_bottom": 1,
     "tht_joints": 29,
-    "verified_lcsc": 100,
+    "verified_lcsc": 103,
     "verified_lcsc_smt": 97,
-    "verified_lcsc_tht": 3,
-    "unresolved": 3,
+    "verified_lcsc_tht": 6,
+    "unresolved": 0,
     "unresolved_smt": 0,
-    "unresolved_tht": 3
+    "unresolved_tht": 0
    },
    "changed_since_baseline": [
     {
@@ -199,6 +199,21 @@
      "ref": "D19",
      "before": "APHHS1005QWF/D (SMT, 0 joints)",
      "after": "XL-1005UWC (SMT, 0 joints)"
+    },
+    {
+     "ref": "J1",
+     "before": "WQP518MA (THT, 3 joints)",
+     "after": "HYCW-PJ301CM-146B (THT, 3 joints)"
+    },
+    {
+     "ref": "J2",
+     "before": "WQP518MA (THT, 3 joints)",
+     "after": "HYCW-PJ301CM-146B (THT, 3 joints)"
+    },
+    {
+     "ref": "J3",
+     "before": "WQP518MA (THT, 3 joints)",
+     "after": "HYCW-PJ301CM-146B (THT, 3 joints)"
     },
     {
      "ref": "J4",
@@ -324,12 +339,12 @@
     "tht_top": 5,
     "tht_bottom": 1,
     "tht_joints": 29,
-    "verified_lcsc": 100,
+    "verified_lcsc": 103,
     "verified_lcsc_smt": 97,
-    "verified_lcsc_tht": 3,
-    "unresolved": 3,
+    "verified_lcsc_tht": 6,
+    "unresolved": 0,
     "unresolved_smt": 0,
-    "unresolved_tht": 3
+    "unresolved_tht": 0
    },
    "changed_since_baseline": [
     {
@@ -483,6 +498,21 @@
      "after": "XL-1005UWC (SMT, 0 joints)"
     },
     {
+     "ref": "J1",
+     "before": "WQP518MA (THT, 3 joints)",
+     "after": "HYCW-PJ301CM-146B (THT, 3 joints)"
+    },
+    {
+     "ref": "J2",
+     "before": "WQP518MA (THT, 3 joints)",
+     "after": "HYCW-PJ301CM-146B (THT, 3 joints)"
+    },
+    {
+     "ref": "J3",
+     "before": "WQP518MA (THT, 3 joints)",
+     "after": "HYCW-PJ301CM-146B (THT, 3 joints)"
+    },
+    {
      "ref": "J4",
      "before": "B3B-PH-K-S(LF)(SN) (THT, 3 joints)",
      "after": "PZ254V-12-10P (THT, 10 joints)"
@@ -579,60 +609,6 @@
   }
  },
  "lines": [
-  {
-   "line_id": "line-wqp518ma",
-   "mpn": "WQP518MA",
-   "manufacturer": "Qingpu",
-   "owner_skill": "component-qingpu-wqp518ma",
-   "lcsc": "",
-   "mount": "THT",
-   "joints_per_placement": 3,
-   "refs": {
-    "tzdm-ao-1u": [
-     "J1",
-     "J2",
-     "J3"
-    ],
-    "tzdm-ao-3u": [
-     "J1",
-     "J2",
-     "J3"
-    ]
-   },
-   "qty_per_board": 3,
-   "assembly_class": "manual",
-   "stock_state": "no listing",
-   "route": "consignment for hand or THT soldering",
-   "identity_state": "UNRESOLVED",
-   "source_state": "SOURCE UNAVAILABLE",
-   "searches": [
-    {
-     "keyword": "WQP518MA",
-     "sha256": "afe6663b3ca7085395e6ebaab034081640a774f9b3063134bba8518d5a4ddbe8",
-     "rows": [
-      "C9900126111 WQP518MA (JLCPCB Assembly, stock 0)",
-      "C9900052034 WQP-WQP518MA (JLCPCB Assembly, stock 0)",
-      "C9900079089 WQP-WQP518MA (JLCPCB Assembly, stock 0)",
-      "C9900091464 WQP-WQP518MA (JLCPCB Assembly, stock 0)",
-      "C53058333 WQP-WQP518MA (QingPu, stock 0)",
-      "C9900325702 WQP-WQP518MA-BM (JLCPCB Assembly, stock 0)",
-      "C9900009788 WQP-WQP518MA / WQP-PJ398SM (JLCPCB Assembly, stock 0)"
-     ]
-    },
-    {
-     "keyword": "WQP-WQP518MA",
-     "sha256": "79dedd0f828205fa479aa1a37dd30eb0859b842e6df0d4e77f11cfff64434da5",
-     "rows": [
-      "C9900052034 WQP-WQP518MA (JLCPCB Assembly, stock 0)",
-      "C9900079089 WQP-WQP518MA (JLCPCB Assembly, stock 0)",
-      "C9900091464 WQP-WQP518MA (JLCPCB Assembly, stock 0)",
-      "C53058333 WQP-WQP518MA (QingPu, stock 0)",
-      "C9900325702 WQP-WQP518MA-BM (JLCPCB Assembly, stock 0)",
-      "C9900009788 WQP-WQP518MA / WQP-PJ398SM (JLCPCB Assembly, stock 0)"
-     ]
-    }
-   ]
-  },
   {
    "line_id": "line-1n4148w-7-f",
    "mpn": "1N4148W-7-F",
@@ -2052,6 +2028,46 @@
    }
   },
   {
+   "line_id": "line-hycw-pj301cm-146b",
+   "mpn": "HYCW-PJ301CM-146B",
+   "manufacturer": "HOAUC",
+   "owner_skill": "component-hoauc-hycw-pj301cm-146b",
+   "lcsc": "C56407603",
+   "mount": "THT",
+   "joints_per_placement": 3,
+   "refs": {
+    "tzdm-ao-1u": [
+     "J1",
+     "J2",
+     "J3"
+    ],
+    "tzdm-ao-3u": [
+     "J1",
+     "J2",
+     "J3"
+    ]
+   },
+   "qty_per_board": 3,
+   "assembly_class": "manual",
+   "stock_state": "in stock",
+   "route": "JLCPCB THT/manual soldering from stock",
+   "identity_state": "UNRESOLVED",
+   "source_state": "SOURCE UNAVAILABLE",
+   "jlcpcb": {
+    "url": "https://jlcpcb.com/partdetail/C56407603",
+    "sha256": "506e2853a2de1893d6ec2d1224096bb424dd4914efc6e5b4bfbf7c938c38b665",
+    "library": "expand",
+    "assembly_mode": "manualWeld",
+    "stock": 150
+   },
+   "lcsc_page": {
+    "url": "https://www.lcsc.com/product-detail/C56407603.html",
+    "sha256": "9576b90c40fa42b3a22cd162e1fd2610a26561b1ba364167173d3915ed3f62ac",
+    "stock": 150,
+    "pre_order": false
+   }
+  },
+  {
    "line_id": "line-ptv09a-4225f-b103",
    "mpn": "PTV09A-4225F-B103",
    "manufacturer": "Bourns",
@@ -2136,15 +2152,15 @@
    "basis": "one per RV1/RV2; hardware/tzdm-ao-1u/test/mechanical.md (Pot shaft row), width-study.md (Ø10 knob trial)"
   },
   {
-   "item": "WQP518MA panel nut",
+   "item": "Jack panel nut",
    "per_board": {
     "tzdm-ao-1u": 3,
     "tzdm-ao-3u": 3
    },
-   "basis": "one per J1-J3; nut is the board support (hardware/tzdm-ao-1u/test/mechanical.md, hardware/tzdm-ao-3u/cad/MECHANICAL.md); whether the jack ships with it is UNSOURCED"
+   "basis": "one per J1-J3; nut is the board support (hardware/tzdm-ao-1u/test/mechanical.md, hardware/tzdm-ao-3u/cad/MECHANICAL.md); the HOAUC drawing shows it (M6, 8.0 x 1.9), whether it comes with parts soldered by JLCPCB is not known"
   },
   {
-   "item": "WQP518MA washer",
+   "item": "Jack washer",
    "per_board": {
     "tzdm-ao-1u": 3,
     "tzdm-ao-3u": 3

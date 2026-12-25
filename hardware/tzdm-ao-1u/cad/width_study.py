@@ -1,6 +1,6 @@
 """1U width decision study for tzdm-ao-1u.
 
-Uses the exact courtyards of the shared footprints (PTV09A-4020F, WQP518MA, LED0402)
+Uses the exact courtyards of the shared footprints (PTV09A-4020F, PJ301CM, LED0402)
 with the unchanged A2 allowances. Part 1 is an exhaustive search over rotations,
 row/stack assignment and left-to-right order of the five panel parts, giving the
 smallest board width any rectangular-courtyard arrangement can use. Part 2 measures
@@ -20,7 +20,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import layout as L  # noqa: E402
 
 POT = L.parse_courtyard('PTV09A-4020F')
-JACK = L.parse_courtyard('Jack_3.5mm_QingPu_WQP518MA')
+JACK = L.parse_courtyard('Jack_3.5mm_HOAUC_PJ301CM')
 LED = L.parse_courtyard('LED0402-XL-1005UWC')
 H_AVAIL = L.BOARD_H - 2 * L.EDGE_ALLOW
 # widths that pass mechanically but could not be routed (evidence: test/routing-attempts.md)
