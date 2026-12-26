@@ -35,11 +35,11 @@
  "models": {
   "tzdm-ao-1u-assembly.glb": {
    "board_sha256": "6ba815070bcff6929c512ca50ef55fc69e0a9e0d8c3cbd45c8972d4837d35c5a",
-   "bytes": 3710172,
+   "bytes": 3690156,
    "geometry": "model_geometry.py",
    "geometry_sha256": "95c4be62b2e97f3d90145bc38b2384975f48d554169ef8b4300fd0be90c4def1",
-   "panel_sha256": "89932112b30e4fa00417eb885269d8f2413c3793a3e6af37015df9677af4a520",
-   "sha256": "d65e5a5a6b955f3f022e8dd08b6d4a5a16b5c7ebeaa1e61f478080b0d3561a82",
+   "panel_sha256": "3644729c24164ac2bf7df4cb3b8a9fea8193870ce0d2a090865a6e504d56ecbf",
+   "sha256": "bf53aac62b91e752f49f93f1a954732492b24fcccce654d71d82302022e6a2ba",
    "source": "assembly3d.py",
    "source_sha256": "28c239f5d77a1f1571dc00a34d953873424d736ab4df0406847f81cdad9ee30b"
   },
@@ -50,10 +50,10 @@
    "source_sha256": "6ba815070bcff6929c512ca50ef55fc69e0a9e0d8c3cbd45c8972d4837d35c5a"
   },
   "tzdm-ao-1u-panel.glb": {
-   "bytes": 159056,
-   "sha256": "e98c2232cfc0b176815b9e1a33ca96dee79c7e659863636bf403ad02bcbd8798",
+   "bytes": 139040,
+   "sha256": "97e829e7de8726b2274c690318cdde1d5c4c21990c9344b8b9fe097e0a209f66",
    "source": "tzdm-ao-1u-panel.kicad_pcb",
-   "source_sha256": "89932112b30e4fa00417eb885269d8f2413c3793a3e6af37015df9677af4a520"
+   "source_sha256": "3644729c24164ac2bf7df4cb3b8a9fea8193870ce0d2a090865a6e504d56ecbf"
   }
  },
  "panel": "tzdm-ao-1u-panel.kicad_pcb",
@@ -71,11 +71,11 @@
   "tzdm-ao-1u-panel-PTH.drl",
   "tzdm-ao-1u-panel-job.gbrjob"
  ],
- "panel_sha256": "89932112b30e4fa00417eb885269d8f2413c3793a3e6af37015df9677af4a520",
+ "panel_sha256": "3644729c24164ac2bf7df4cb3b8a9fea8193870ce0d2a090865a6e504d56ecbf",
  "renders": {
   "board-front": "dbb6fa09ec239baf8b6ca1910dbb2c0780900a97c746d98686ac54eb8b8bd9a1",
   "board-rear": "db8443dc0e9fb572337982a3aa6c23d8495c1913ae31ea7dd74ee888c51cbfae",
-  "panel-front": "20de91d4e79d2b6d4b21da9a44c6908e889968b027c8f2ad44eaec02a30dbace",
+  "panel-front": "4e94d86b0da4ad39e95ba9d72e671aeec9fc425b7ed726e8f9dcb949a774ff89",
   "panel-rear": "8267de83e5df1c0eeea3697f13d2137408d4a993296c9dd81dcb282c4e128bde"
  }
 }
