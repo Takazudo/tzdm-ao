@@ -39,7 +39,7 @@
               "source": "hardware/tzdm-ao-1u/cad/fab/3d/tzdm-ao-1u-assembly.glb",
               "publish": "viewer/tzdm-ao-1u/tzdm-ao-1u-assembly.glb",
               "sha256": "bf53aac62b91e752f49f93f1a954732492b24fcccce654d71d82302022e6a2ba",
-              "bytes": 3710172,
+              "bytes": 3690156,
               "entry": ["models", "tzdm-ao-1u-assembly.glb"],
               "fields": { "sha256": "sha256", "bytes": "bytes" },
               "sources": {
@@ -78,7 +78,7 @@
               "source": "hardware/tzdm-ao-1u/cad/fab/3d/tzdm-ao-1u-panel.glb",
               "publish": "viewer/tzdm-ao-1u/tzdm-ao-1u-panel.glb",
               "sha256": "97e829e7de8726b2274c690318cdde1d5c4c21990c9344b8b9fe097e0a209f66",
-              "bytes": 159056,
+              "bytes": 139040,
               "entry": ["models", "tzdm-ao-1u-panel.glb"],
               "fields": { "sha256": "sha256", "bytes": "bytes" },
               "sources": { "source_sha256": "hardware/tzdm-ao-1u/cad/tzdm-ao-1u-panel.kicad_pcb" }
@@ -150,7 +150,7 @@
               "source": "hardware/tzdm-ao-3u/cad/assembly/tzdm-ao-3u-assembly.glb",
               "publish": "viewer/tzdm-ao-3u/tzdm-ao-3u-assembly.glb",
               "sha256": "c497c84f3cb876bbc7fea4b11e687b45ba2e39840741f141d8e97bdd3f551c5b",
-              "bytes": 3658556,
+              "bytes": 3638720,
               "manifest": "hardware/tzdm-ao-3u/cad/assembly/manifest.json",
               "entry": ["assembly"],
               "fields": { "sha256": "sha256", "bytes": "bytes" },
@@ -183,7 +183,7 @@
               "source": "hardware/tzdm-ao-3u/cad/fab/3d/tzdm-ao-3u-panel-viewer.glb",
               "publish": "viewer/tzdm-ao-3u/tzdm-ao-3u-panel-viewer.glb",
               "sha256": "0f0e4c8244e65c1d2d84c4e378be6c149f4d03ee505709de974045369618ed75",
-              "bytes": 168380,
+              "bytes": 148544,
               "entry": ["panel"],
               "fields": { "sha256": "viewer_glb_sha256", "bytes": "viewer_glb_bytes", "name": "viewer_glb" },
               "sources": { "source_sha256": "hardware/tzdm-ao-3u/cad/tzdm-ao-3u-panel.kicad_pcb" }
